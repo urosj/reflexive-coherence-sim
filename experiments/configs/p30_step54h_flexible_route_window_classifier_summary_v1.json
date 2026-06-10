@@ -1,0 +1,950 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "all_fixed_rows_reclassified": true,
+    "analysis_only": true,
+    "source_54g_loaded": true,
+    "source_54g_timing_shift_detected": true,
+    "thresholds_reused_not_retuned": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 54H reclassifies Step 53/54 rows with a flexible route window.\n\n54E used a fixed conjunction:\n\n  support route by step 90\n  plus near route by step 100\n\n54F/54G showed that this fixed timing was too rigid. Seed 2749 missed the\nstep90 support threshold but still reached C3 by step120 and strict domain\nrelease. 54H therefore keeps the same observed components but changes the\nclassification from a fixed instant to a route window:\n\n  near route by step100\n  plus reservoir catch-up by step120\n  plus C3/release classification\n\nThis is not a new CUDA search and not a threshold retune. It asks whether the\nexisting evidence defines a reusable route-window class.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "c3_near_threshold": 0.02452361283940263,
+    "c3_support_threshold": 0.45672936737537384,
+    "flex_route_count": 3,
+    "flex_route_release_count": 3,
+    "flexible_route_definition": {
+      "c3_by120": "step120 near and support both pass Step 53T thresholds",
+      "near_by100": "step100 near_fraction_of_high_structured_mass >= Step 54E near threshold",
+      "reservoir_by120": "step120 support_fraction_of_high_structured_mass >= Step 53T reservoir threshold",
+      "strict_release": "domain near delta >= 0.04, domain support delta < 0, late context role present"
+    },
+    "interpretation": "The fixed step90 support threshold was too narrow. A flexible route window captures the 2749 timing-shifted row without changing thresholds: early near routing by step100 plus support reservoir catch-up by step120 selects the strict-release rows in this small row set. This is still diagnostic because the route remains rare and non-promoting.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Decide whether the flexible route class is a reusable naturalization object or only a rare diagnostic, before any further CUDA is considered.",
+      "step_id": "54I",
+      "title": "Flexible Route Availability Boundary"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "flexible_route_window_selects_c3_release_small_n",
+    "route_near_threshold": 0.04199417121708393,
+    "route_rows": [
+      {
+        "c3_by_120": true,
+        "c3_near_step120": 0.05831557884812355,
+        "c3_support_step120": 0.5177980661392212,
+        "c3_support_threshold": 0.45672936737537384,
+        "cuda_device": "0",
+        "domain_near_delta": 0.05575491487979889,
+        "domain_support_delta": -0.055625081062316895,
+        "flex_route_available": true,
+        "flex_route_class": "flex_route_c3_release",
+        "late_context_role": "split_marked_late_context_role",
+        "near_by100": true,
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "split_marked_early_discriminant",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 1.0217143297195435,
+            "global_peak_delta_reference_to_plus40": -0.4297206997871399,
+            "near_fraction_delta_reference_to_plus40": 0.02367420122027397,
+            "nearest_role_class_within_15": "isolated_early_split_onset_context_discriminant_not_generator",
+            "nearest_split_onset_within_15": 70,
+            "reference_step": 70,
+            "seed": 2741,
+            "split_execution_eligible_at_reference": true,
+            "split_reason_at_reference": "execution_gate_pass_prepare_only",
+            "support_fraction_delta_reference_to_plus40": 0.14254164695739746
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              198
+            ],
+            "context_role_class": "split_marked_domain_context_role",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.5040076971054077,
+            "global_peak_delta_reference_to_plus40": 0.039586544036865234,
+            "near_fraction_delta_reference_to_plus40": 0.05575491487979889,
+            "nearest_role_class_within_15": "domain_aligned_ca1_band_entry_candidate",
+            "nearest_split_onset_within_15": 150,
+            "reference_step": 150,
+            "seed": 2741,
+            "split_execution_eligible_at_reference": true,
+            "split_reason_at_reference": "execution_gate_pass_prepare_only",
+            "support_fraction_delta_reference_to_plus40": -0.055625081062316895
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              276,
+              324
+            ],
+            "context_role_class": "split_marked_late_context_role",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.6352015733718872,
+            "global_peak_delta_reference_to_plus40": 0.06349670886993408,
+            "near_fraction_delta_reference_to_plus40": 0.08681517839431763,
+            "nearest_role_class_within_15": "late_postgap_split_onset_to_closure_recoupling_candidate",
+            "nearest_split_onset_within_15": 260,
+            "reference_step": 260,
+            "seed": 2741,
+            "split_execution_eligible_at_reference": true,
+            "split_reason_at_reference": "execution_gate_pass_prepare_only",
+            "support_fraction_delta_reference_to_plus40": -0.08691316843032837
+          }
+        ],
+        "reservoir_by120": true,
+        "route_available": true,
+        "route_near_step100": 0.045035332441329956,
+        "route_near_threshold": 0.04199417121708393,
+        "route_support_step90": 0.29001113772392273,
+        "route_support_threshold": 0.28418728709220886,
+        "row_class": "route_available_c3_and_strict_release",
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741",
+        "seed": 2741,
+        "seed_context_class": "split_marked_domain_late_context_sequence",
+        "split_onset_steps": [
+          70,
+          150,
+          260
+        ],
+        "split_taxonomy_class": "role_taxonomy_reproduced",
+        "strict_domain_release": true
+      },
+      {
+        "c3_by_120": true,
+        "c3_near_step120": 0.035401515662670135,
+        "c3_support_step120": 0.5209908485412598,
+        "c3_support_threshold": 0.45672936737537384,
+        "cuda_device": "1",
+        "domain_near_delta": 0.058474449440836906,
+        "domain_support_delta": -0.04909485578536987,
+        "flex_route_available": true,
+        "flex_route_class": "flex_route_c3_release",
+        "late_context_role": "split_unmarked_late_context_role",
+        "near_by100": true,
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "unmarked_early_relaxation",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 1.1367647647857666,
+            "global_peak_delta_reference_to_plus40": -0.15073120594024658,
+            "near_fraction_delta_reference_to_plus40": 0.008282853290438652,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 70,
+            "seed": 2742,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": 0.18323707580566406
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              175,
+              218
+            ],
+            "context_role_class": "split_unmarked_domain_context_role",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.6287693381309509,
+            "global_peak_delta_reference_to_plus40": 0.03917151689529419,
+            "near_fraction_delta_reference_to_plus40": 0.058474449440836906,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 150,
+            "seed": 2742,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": -0.04909485578536987
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              296
+            ],
+            "context_role_class": "split_unmarked_late_context_role",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.7227619886398315,
+            "global_peak_delta_reference_to_plus40": 0.08420330286026001,
+            "near_fraction_delta_reference_to_plus40": 0.050885677337646484,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 260,
+            "seed": 2742,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": -0.06340408325195312
+          }
+        ],
+        "reservoir_by120": true,
+        "route_available": true,
+        "route_near_step100": 0.045869920402765274,
+        "route_near_threshold": 0.04199417121708393,
+        "route_support_step90": 0.2904486656188965,
+        "route_support_threshold": 0.28418728709220886,
+        "row_class": "route_available_c3_and_strict_release",
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742",
+        "seed": 2742,
+        "seed_context_class": "split_unmarked_domain_late_context_sequence",
+        "split_onset_steps": [],
+        "split_taxonomy_class": "split_onset_surface_absent",
+        "strict_domain_release": true
+      },
+      {
+        "c3_by_120": false,
+        "c3_near_step120": 0.0,
+        "c3_support_step120": 0.024571871384978294,
+        "c3_support_threshold": 0.45672936737537384,
+        "cuda_device": "2",
+        "domain_near_delta": 0.0,
+        "domain_support_delta": 0.0,
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "late_context_role": "late_context_role_absent_or_weak",
+        "near_by100": false,
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "split_marked_early_discriminant",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.9492648243904114,
+            "global_peak_delta_reference_to_plus40": -0.4133005738258362,
+            "near_fraction_delta_reference_to_plus40": -0.01759570650756359,
+            "nearest_role_class_within_15": "isolated_early_split_onset_context_discriminant_not_generator",
+            "nearest_split_onset_within_15": 80,
+            "reference_step": 70,
+            "seed": 2743,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": -0.20837846398353577
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              171,
+              218
+            ],
+            "context_role_class": "domain_context_role_absent_or_weak",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.449389785528183,
+            "global_peak_delta_reference_to_plus40": 0.006870895624160767,
+            "near_fraction_delta_reference_to_plus40": 0.0,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 150,
+            "seed": 2743,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": 0.0
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              274,
+              324
+            ],
+            "context_role_class": "late_context_role_absent_or_weak",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.48895588517189026,
+            "global_peak_delta_reference_to_plus40": 0.027216166257858276,
+            "near_fraction_delta_reference_to_plus40": 1.0429630492581055e-05,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 260,
+            "seed": 2743,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": 0.018600881099700928
+          }
+        ],
+        "reservoir_by120": false,
+        "route_available": false,
+        "route_near_step100": 0.0,
+        "route_near_threshold": 0.04199417121708393,
+        "route_support_step90": 0.24711203575134277,
+        "route_support_threshold": 0.28418728709220886,
+        "row_class": "route_not_available",
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2743",
+        "seed": 2743,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "split_onset_steps": [
+          80,
+          110
+        ],
+        "split_taxonomy_class": "split_onset_surface_present_roles_unresolved",
+        "strict_domain_release": false
+      },
+      {
+        "c3_by_120": false,
+        "c3_near_step120": 0.0,
+        "c3_support_step120": 0.1850135326385498,
+        "c3_support_threshold": 0.45672936737537384,
+        "cuda_device": "0",
+        "domain_near_delta": 0.0,
+        "domain_support_delta": 0.0660649489145726,
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "late_context_role": "late_context_role_absent_or_weak",
+        "near_by100": false,
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "unmarked_early_relaxation",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.8625611662864685,
+            "global_peak_delta_reference_to_plus40": -0.3122404217720032,
+            "near_fraction_delta_reference_to_plus40": -0.023648450151085854,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 70,
+            "seed": 2744,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": -0.0368478000164032
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              191
+            ],
+            "context_role_class": "domain_context_role_absent_or_weak",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.4790598154067993,
+            "global_peak_delta_reference_to_plus40": 0.031569063663482666,
+            "near_fraction_delta_reference_to_plus40": 0.0,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 150,
+            "seed": 2744,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": 0.0660649489145726
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              293
+            ],
+            "context_role_class": "late_context_role_absent_or_weak",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.5831758975982666,
+            "global_peak_delta_reference_to_plus40": 0.046503424644470215,
+            "near_fraction_delta_reference_to_plus40": 0.007847955217584968,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 260,
+            "seed": 2744,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": 0.029241114854812622
+          }
+        ],
+        "reservoir_by120": false,
+        "route_available": false,
+        "route_near_step100": 0.0,
+        "route_near_threshold": 0.04199417121708393,
+        "route_support_step90": 0.21029947698116302,
+        "route_support_threshold": 0.28418728709220886,
+        "row_class": "route_not_available",
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2744",
+        "seed": 2744,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "split_onset_steps": [
+          50,
+          90
+        ],
+        "split_taxonomy_class": "split_onset_surface_present_roles_unresolved",
+        "strict_domain_release": false
+      },
+      {
+        "c3_by_120": false,
+        "c3_near_step120": 0.0,
+        "c3_support_step120": 0.566620409488678,
+        "c3_support_threshold": 0.45672936737537384,
+        "cuda_device": "1",
+        "domain_near_delta": 0.007875245995819569,
+        "domain_support_delta": 0.007974863052368164,
+        "flex_route_available": false,
+        "flex_route_class": "reservoir_by120_without_near_by100",
+        "late_context_role": "split_unmarked_late_context_role",
+        "near_by100": false,
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "unmarked_early_relaxation",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.9784560799598694,
+            "global_peak_delta_reference_to_plus40": -0.30172789096832275,
+            "near_fraction_delta_reference_to_plus40": -0.030799059197306633,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 70,
+            "seed": 2745,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": 0.2083231806755066
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              191
+            ],
+            "context_role_class": "domain_context_role_absent_or_weak",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.5205718874931335,
+            "global_peak_delta_reference_to_plus40": 0.03622192144393921,
+            "near_fraction_delta_reference_to_plus40": 0.007875245995819569,
+            "nearest_role_class_within_15": "split_onset_role_unresolved",
+            "nearest_split_onset_within_15": 140,
+            "reference_step": 150,
+            "seed": 2745,
+            "split_execution_eligible_at_reference": true,
+            "split_reason_at_reference": "execution_gate_pass_prepare_only",
+            "support_fraction_delta_reference_to_plus40": 0.007974863052368164
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              271,
+              314
+            ],
+            "context_role_class": "split_unmarked_late_context_role",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.6454785466194153,
+            "global_peak_delta_reference_to_plus40": 0.0698578953742981,
+            "near_fraction_delta_reference_to_plus40": 0.06642351299524307,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 260,
+            "seed": 2745,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": -0.06989222764968872
+          }
+        ],
+        "reservoir_by120": true,
+        "route_available": false,
+        "route_near_step100": 0.0,
+        "route_near_threshold": 0.04199417121708393,
+        "route_support_step90": 0.278363436460495,
+        "route_support_threshold": 0.28418728709220886,
+        "row_class": "route_not_available",
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745",
+        "seed": 2745,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "split_onset_steps": [
+          90,
+          120,
+          140
+        ],
+        "split_taxonomy_class": "split_onset_surface_present_roles_unresolved",
+        "strict_domain_release": false
+      },
+      {
+        "c3_by_120": false,
+        "c3_near_step120": 0.019335923716425896,
+        "c3_support_step120": 0.3956606686115265,
+        "c3_support_threshold": 0.45672936737537384,
+        "cuda_device": "0",
+        "domain_near_delta": 0.02874432224780321,
+        "domain_support_delta": 0.056597769260406494,
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "late_context_role": "split_unmarked_late_context_role",
+        "near_by100": false,
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "split_marked_early_discriminant",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 1.1690013408660889,
+            "global_peak_delta_reference_to_plus40": -0.3357182741165161,
+            "near_fraction_delta_reference_to_plus40": -0.014990434050559998,
+            "nearest_role_class_within_15": "isolated_early_split_onset_context_discriminant_not_generator",
+            "nearest_split_onset_within_15": 80,
+            "reference_step": 70,
+            "seed": 2746,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": 0.10346251726150513
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              180
+            ],
+            "context_role_class": "split_unmarked_domain_context_role",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.5109527111053467,
+            "global_peak_delta_reference_to_plus40": 0.02861940860748291,
+            "near_fraction_delta_reference_to_plus40": 0.02874432224780321,
+            "nearest_role_class_within_15": "split_onset_role_unresolved",
+            "nearest_split_onset_within_15": 140,
+            "reference_step": 150,
+            "seed": 2746,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": 0.056597769260406494
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              275,
+              322
+            ],
+            "context_role_class": "split_unmarked_late_context_role",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.5971259474754333,
+            "global_peak_delta_reference_to_plus40": 0.04760092496871948,
+            "near_fraction_delta_reference_to_plus40": 0.05362005531787872,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 260,
+            "seed": 2746,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": -0.08805245161056519
+          }
+        ],
+        "reservoir_by120": false,
+        "route_available": false,
+        "route_near_step100": 0.03755074739456177,
+        "route_near_threshold": 0.04199417121708393,
+        "route_support_step90": 0.2490968108177185,
+        "route_support_threshold": 0.28418728709220886,
+        "row_class": "route_not_available",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+        "seed": 2746,
+        "seed_context_class": "split_unmarked_domain_late_context_sequence",
+        "split_onset_steps": [
+          40,
+          80,
+          110,
+          140,
+          160,
+          230
+        ],
+        "split_taxonomy_class": "split_onset_surface_present_roles_unresolved",
+        "strict_domain_release": false
+      },
+      {
+        "c3_by_120": false,
+        "c3_near_step120": 0.012477832846343517,
+        "c3_support_step120": 0.44580668210983276,
+        "c3_support_threshold": 0.45672936737537384,
+        "cuda_device": "1",
+        "domain_near_delta": 0.0028402358293533325,
+        "domain_support_delta": 0.00779348611831665,
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "late_context_role": "split_unmarked_late_context_role",
+        "near_by100": false,
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "unmarked_early_relaxation",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 1.1570944786071777,
+            "global_peak_delta_reference_to_plus40": -0.29416781663894653,
+            "near_fraction_delta_reference_to_plus40": -0.01303046103566885,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 70,
+            "seed": 2747,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": 0.14367979764938354
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              193
+            ],
+            "context_role_class": "domain_context_role_absent_or_weak",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.5461141467094421,
+            "global_peak_delta_reference_to_plus40": 0.028447091579437256,
+            "near_fraction_delta_reference_to_plus40": 0.0028402358293533325,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 150,
+            "seed": 2747,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": 0.00779348611831665
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              270,
+              323
+            ],
+            "context_role_class": "split_unmarked_late_context_role",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.6427587270736694,
+            "global_peak_delta_reference_to_plus40": 0.06702172756195068,
+            "near_fraction_delta_reference_to_plus40": 0.038753315806388855,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 260,
+            "seed": 2747,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": -0.067718505859375
+          }
+        ],
+        "reservoir_by120": false,
+        "route_available": false,
+        "route_near_step100": 0.03171272203326225,
+        "route_near_threshold": 0.04199417121708393,
+        "route_support_step90": 0.25956159830093384,
+        "route_support_threshold": 0.28418728709220886,
+        "row_class": "route_not_available",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2747",
+        "seed": 2747,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "split_onset_steps": [
+          110
+        ],
+        "split_taxonomy_class": "split_onset_surface_present_roles_unresolved",
+        "strict_domain_release": false
+      },
+      {
+        "c3_by_120": false,
+        "c3_near_step120": 0.028362315148115158,
+        "c3_support_step120": 0.3705492317676544,
+        "c3_support_threshold": 0.45672936737537384,
+        "cuda_device": "2",
+        "domain_near_delta": 0.019008325412869453,
+        "domain_support_delta": 0.21368610858917236,
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "late_context_role": "split_unmarked_late_context_role",
+        "near_by100": false,
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "early_context_unresolved",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 1.1690717935562134,
+            "global_peak_delta_reference_to_plus40": 0.04017293453216553,
+            "near_fraction_delta_reference_to_plus40": -0.003860762342810631,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 70,
+            "seed": 2748,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": 0.11073081195354462
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              195
+            ],
+            "context_role_class": "domain_context_role_absent_or_weak",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.6717421412467957,
+            "global_peak_delta_reference_to_plus40": -0.018054604530334473,
+            "near_fraction_delta_reference_to_plus40": 0.019008325412869453,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 150,
+            "seed": 2748,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": 0.21368610858917236
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              292
+            ],
+            "context_role_class": "split_unmarked_late_context_role",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.5690784454345703,
+            "global_peak_delta_reference_to_plus40": 0.0379292368888855,
+            "near_fraction_delta_reference_to_plus40": 0.03404867649078369,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 260,
+            "seed": 2748,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": -0.13889318704605103
+          }
+        ],
+        "reservoir_by120": false,
+        "route_available": false,
+        "route_near_step100": 0.038953009992837906,
+        "route_near_threshold": 0.04199417121708393,
+        "route_support_step90": 0.24290311336517334,
+        "route_support_threshold": 0.28418728709220886,
+        "row_class": "route_not_available",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+        "seed": 2748,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "split_onset_steps": [
+          100
+        ],
+        "split_taxonomy_class": "split_onset_surface_present_roles_unresolved",
+        "strict_domain_release": false
+      },
+      {
+        "c3_by_120": true,
+        "c3_near_step120": 0.07424462586641312,
+        "c3_support_step120": 0.566375732421875,
+        "c3_support_threshold": 0.45672936737537384,
+        "cuda_device": "0",
+        "domain_near_delta": 0.04910553991794586,
+        "domain_support_delta": -0.0374026894569397,
+        "flex_route_available": true,
+        "flex_route_class": "flex_route_c3_release",
+        "late_context_role": "split_unmarked_late_context_role",
+        "near_by100": true,
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "split_marked_early_discriminant",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 1.1607060432434082,
+            "global_peak_delta_reference_to_plus40": -0.1751004457473755,
+            "near_fraction_delta_reference_to_plus40": 0.0367308184504509,
+            "nearest_role_class_within_15": "isolated_early_split_onset_context_discriminant_not_generator",
+            "nearest_split_onset_within_15": 70,
+            "reference_step": 70,
+            "seed": 2749,
+            "split_execution_eligible_at_reference": true,
+            "split_reason_at_reference": "execution_gate_pass_prepare_only",
+            "support_fraction_delta_reference_to_plus40": 0.2626051604747772
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              170,
+              204
+            ],
+            "context_role_class": "split_unmarked_domain_context_role",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.6658506989479065,
+            "global_peak_delta_reference_to_plus40": 0.053870201110839844,
+            "near_fraction_delta_reference_to_plus40": 0.04910553991794586,
+            "nearest_role_class_within_15": "split_onset_role_unresolved",
+            "nearest_split_onset_within_15": 140,
+            "reference_step": 150,
+            "seed": 2749,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": -0.0374026894569397
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              277,
+              316
+            ],
+            "context_role_class": "split_unmarked_late_context_role",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.7776584029197693,
+            "global_peak_delta_reference_to_plus40": 0.08992511034011841,
+            "near_fraction_delta_reference_to_plus40": 0.06637626886367798,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 260,
+            "seed": 2749,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": -0.07704967260360718
+          }
+        ],
+        "reservoir_by120": true,
+        "route_available": false,
+        "route_near_step100": 0.058761756867170334,
+        "route_near_threshold": 0.04199417121708393,
+        "route_support_step90": 0.2692069709300995,
+        "route_support_threshold": 0.28418728709220886,
+        "row_class": "route_not_available",
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749",
+        "seed": 2749,
+        "seed_context_class": "split_unmarked_domain_late_context_sequence",
+        "split_onset_steps": [
+          50,
+          70,
+          100,
+          140
+        ],
+        "split_taxonomy_class": "split_onset_surface_present_roles_unresolved",
+        "strict_domain_release": true
+      },
+      {
+        "c3_by_120": false,
+        "c3_near_step120": 0.005129828117787838,
+        "c3_support_step120": 0.2834308445453644,
+        "c3_support_threshold": 0.45672936737537384,
+        "cuda_device": "1",
+        "domain_near_delta": 0.0,
+        "domain_support_delta": 0.005256259813904762,
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "late_context_role": "late_context_role_absent_or_weak",
+        "near_by100": false,
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "split_marked_early_discriminant",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.8896485567092896,
+            "global_peak_delta_reference_to_plus40": -0.12961602210998535,
+            "near_fraction_delta_reference_to_plus40": -0.010142654180526733,
+            "nearest_role_class_within_15": "isolated_early_split_onset_context_discriminant_not_generator",
+            "nearest_split_onset_within_15": 80,
+            "reference_step": 70,
+            "seed": 2750,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": 0.06582918763160706
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              175,
+              217
+            ],
+            "context_role_class": "domain_context_role_absent_or_weak",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.5288316607475281,
+            "global_peak_delta_reference_to_plus40": 0.02115762233734131,
+            "near_fraction_delta_reference_to_plus40": 0.0,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 150,
+            "seed": 2750,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": 0.005256259813904762
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              269,
+              312
+            ],
+            "context_role_class": "late_context_role_absent_or_weak",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.5581176280975342,
+            "global_peak_delta_reference_to_plus40": 0.03268122673034668,
+            "near_fraction_delta_reference_to_plus40": 0.033256782684475183,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 260,
+            "seed": 2750,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": 0.09404732286930084
+          }
+        ],
+        "reservoir_by120": false,
+        "route_available": false,
+        "route_near_step100": 0.010691785253584385,
+        "route_near_threshold": 0.04199417121708393,
+        "route_support_step90": 0.19559910893440247,
+        "route_support_threshold": 0.28418728709220886,
+        "row_class": "route_not_available",
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2750",
+        "seed": 2750,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "split_onset_steps": [
+          50,
+          80
+        ],
+        "split_taxonomy_class": "split_onset_surface_present_roles_unresolved",
+        "strict_domain_release": false
+      },
+      {
+        "c3_by_120": false,
+        "c3_near_step120": 0.0,
+        "c3_support_step120": 0.08129189163446426,
+        "c3_support_threshold": 0.45672936737537384,
+        "cuda_device": "2",
+        "domain_near_delta": 0.0,
+        "domain_support_delta": 0.023688772693276405,
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "late_context_role": "late_context_role_absent_or_weak",
+        "near_by100": false,
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "unmarked_early_relaxation",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.9597160220146179,
+            "global_peak_delta_reference_to_plus40": -0.3818698525428772,
+            "near_fraction_delta_reference_to_plus40": -0.022699544206261635,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 70,
+            "seed": 2751,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": -0.1315336748957634
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              192
+            ],
+            "context_role_class": "domain_context_role_absent_or_weak",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.48551586270332336,
+            "global_peak_delta_reference_to_plus40": 0.025095969438552856,
+            "near_fraction_delta_reference_to_plus40": 0.0,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 150,
+            "seed": 2751,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": 0.023688772693276405
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              293
+            ],
+            "context_role_class": "late_context_role_absent_or_weak",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.5465633273124695,
+            "global_peak_delta_reference_to_plus40": 0.03344762325286865,
+            "near_fraction_delta_reference_to_plus40": 0.002469210186973214,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 260,
+            "seed": 2751,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": 0.011394083499908447
+          }
+        ],
+        "reservoir_by120": false,
+        "route_available": false,
+        "route_near_step100": 0.0,
+        "route_near_threshold": 0.04199417121708393,
+        "route_support_step90": 0.2018079161643982,
+        "route_support_threshold": 0.28418728709220886,
+        "row_class": "route_not_available",
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2751",
+        "seed": 2751,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "split_onset_steps": [],
+        "split_taxonomy_class": "split_onset_surface_absent",
+        "strict_domain_release": false
+      }
+    ],
+    "route_support_threshold_retained_for_reference": 0.28418728709220886
+  },
+  "schema_name": "P30Step54HFlexibleRouteWindowClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53f_summary": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/p30_step53f_fixed_role_taxonomy_replication_summary.json",
+    "source_53j_summary": "outputs/p30/step53j-fixed-context-role-availability-gate-v1/p30_step53j_fixed_context_role_availability_gate_summary.json",
+    "source_53p_summary": "outputs/p30/step53p-pre-domain-near-carrier-availability-gate-v1/p30_step53p_pre_domain_near_carrier_availability_gate_summary.json",
+    "source_53t_summary": "outputs/p30/step53t-selector-reservoir-composition-classifier-v1/p30_step53t_selector_reservoir_composition_classifier_summary.json",
+    "source_54e_summary": "outputs/p30/step54e-early-routing-conjunction-classifier-v1/p30_step54e_early_routing_conjunction_classifier_summary.json",
+    "source_54f_summary": "outputs/p30/step54f-early-route-availability-gate-v1/p30_step54f_early_route_availability_gate_summary.json",
+    "source_54g_summary": "outputs/p30/step54g-early-route-availability-classifier-v1/p30_step54g_early_route_availability_classifier_summary.json"
+  },
+  "verdict": "step54h_flexible_route_window_selects_c3_release_small_n_non_promoting"
+}

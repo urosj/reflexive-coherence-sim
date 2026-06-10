@@ -1,0 +1,64 @@
+{
+  "schema_id": "p24_policy_ids_schema_v1",
+  "policy_id": "p24_policy_ids_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false,
+    "phase": "p24_search_program"
+  },
+  "purpose": "Canonical id registry for all P24 contracts so every summary/row can emit stable policy lineage.",
+  "intent": [
+    "Prevent policy-id drift across runners and documents.",
+    "Make campaign outputs machine-auditable by id rather than filename heuristics.",
+    "Keep educational and operational contracts synchronized."
+  ],
+  "educational_notes": {
+    "why_this_exists": "P24 has many contracts; a single registry prevents accidental mismatch and teaches contributors where truth ids come from.",
+    "how_to_use": "Import this file first in every P24 runner and emit the referenced ids in outputs.",
+    "what_not_to_do": "Do not hardcode policy ids in multiple runners without updating this registry."
+  },
+  "p24_policy_ids": {
+    "p24_campaign_contract_policy_id": "p24_campaign_contract_v1",
+    "p24_phase_taxonomy_contract_policy_id": "p24_phase_taxonomy_contract_v1",
+    "p24_search_verdict_contract_policy_id": "p24_search_verdict_contract_v1",
+    "p24_determinism_rerun_contract_policy_id": "p24_determinism_rerun_contract_v1",
+    "p24_visualization_contract_policy_id": "p24_visualization_contract_v1",
+    "p24_log_reconstruction_contract_policy_id": "p24_log_reconstruction_contract_v1",
+    "p24_startup_provenance_contract_policy_id": "p24_startup_provenance_contract_v1",
+    "p24_negative_result_retention_contract_policy_id": "p24_negative_result_retention_contract_v1",
+    "p24_stage_gate_contract_policy_id": "p24_stage_gate_contract_v1",
+    "p24_orchestrator_interface_map_policy_id": "p24_orchestrator_interface_map_v1",
+    "p24_canonicalization_contract_policy_id": "p24_canonicalization_contract_v1",
+    "p24_control_comparator_contract_policy_id": "p24_control_comparator_contract_v1",
+    "p24_search_budget_contract_policy_id": "p24_search_budget_contract_v1",
+    "p24_window_checkpoint_contract_policy_id": "p24_window_checkpoint_contract_v1",
+    "p24_redistribution_contract_policy_id": "p24_redistribution_contract_v1",
+    "p24_plateau_authority_contract_policy_id": "p24_plateau_authority_contract_v1",
+    "p24_verdict_rederivation_contract_policy_id": "p24_verdict_rederivation_contract_v1",
+    "p24_stage_f_metric_contract_policy_id": "p24_stage_f_metric_contract_v1",
+    "p24_runtime_enum_lock_policy_id": "p24_runtime_enum_lock_v1",
+    "p24_runtime_enum_mapping_policy_id": "p24_runtime_enum_mapping_v1"
+  },
+  "p24_schema_ids": {
+    "p24_campaign_summary_schema_id": "p24_campaign_summary_schema_v1",
+    "p24_stage_rows_schema_id": "p24_stage_rows_schema_v1",
+    "p24_verdict_rows_schema_id": "p24_verdict_rows_schema_v1",
+    "p24_manifest_schema_id": "p24_manifest_schema_v1",
+    "p24_candidate_vs_nearby_miss_rows_schema_id": "p24_candidate_vs_nearby_miss_rows_schema_v1",
+    "p24_comparator_package_summary_schema_id": "p24_comparator_package_summary_schema_v1",
+    "p24_expansion_trace_rows_schema_id": "p24_expansion_trace_rows_schema_v1",
+    "p24_branch_summary_schema_id": "p24_branch_summary_schema_v1",
+    "p24_window_checkpoint_coverage_report_schema_id": "p24_window_checkpoint_coverage_report_schema_v1",
+    "p24_envelope_cell_summary_schema_id": "p24_envelope_cell_summary_schema_v1",
+    "p24_campaign_startup_packet_schema_id": "p24_campaign_startup_packet_schema_v1",
+    "p24_campaign_preflight_report_schema_id": "p24_campaign_preflight_report_schema_v1",
+    "p24_campaign_stage_execution_plan_schema_id": "p24_campaign_stage_execution_plan_schema_v1",
+    "p24_campaign_output_completeness_report_schema_id": "p24_campaign_output_completeness_report_schema_v1",
+    "p24_visualization_summary_schema_id": "p24_visualization_summary_schema_v1",
+    "p24_rejected_regimes_rows_schema_id": "p24_rejected_regimes_rows_schema_v1",
+    "p24_redistribution_decision_rows_schema_id": "p24_redistribution_decision_rows_schema_v1",
+    "p24_verdict_rederivation_check_report_schema_id": "p24_verdict_rederivation_check_report_schema_v1",
+    "p24_governed_campaign_conformance_report_schema_id": "p24_governed_campaign_conformance_report_schema_v1"
+  }
+}

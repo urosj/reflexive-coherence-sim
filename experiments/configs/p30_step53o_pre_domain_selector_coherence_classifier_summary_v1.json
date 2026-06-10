@@ -1,0 +1,96 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "multiple_pre_domain_steps_checked": true,
+    "near_selector_features_present": true,
+    "source_53n_candidate_found": true,
+    "source_53n_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 53O classifies whether the 53N pre-domain selector is coherent enough for\na bounded CUDA gate.\n\nThe guard is important: a selector is useful only if it is a reusable\npre-domain function, not merely a single separating scalar. 53O checks whether\nthe same class of feature appears across multiple pre-domain steps and whether\nit distinguishes the full sequence from the late-only row.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "coherent_steps": [
+      110,
+      120,
+      130,
+      140
+    ],
+    "delta_features": [
+      {
+        "effect_size_rough": 9.992649975336743,
+        "feature": "delta_110_140__near_fraction_of_high_structured_mass",
+        "full_mean": 0.014906358905136585,
+        "full_values": [
+          0.012348946183919907,
+          0.017463771626353264
+        ],
+        "non_full_mean": 0.00026391370920464396,
+        "non_full_values": [
+          0.0,
+          0.0,
+          0.0007917411276139319
+        ],
+        "perfect_separation": "full_gt_non_full"
+      },
+      {
+        "effect_size_rough": 2.8592380214748814,
+        "feature": "delta_130_140__near_fraction_of_high_structured_mass",
+        "full_mean": 0.004173997789621353,
+        "full_values": [
+          0.001812174916267395,
+          0.006535820662975311
+        ],
+        "non_full_mean": 0.00026391370920464396,
+        "non_full_values": [
+          0.0,
+          0.0,
+          0.0007917411276139319
+        ],
+        "perfect_separation": "full_gt_non_full"
+      }
+    ],
+    "interpretation": "The selector is not split eligibility and not domain-step transport itself. It is pre-domain near-carrier presence: high-structured mass is already in the near region before the domain update in the rows that compose into the full domain/late sequence.",
+    "next_step": {
+      "mode": "bounded_cuda_gated",
+      "purpose": "Run a small fixed-seed CUDA gate to test availability of the pre-domain near-carrier selector and its relation to the domain/late sequence. Do not tune geometry or support mass.",
+      "step_id": "53P",
+      "title": "Pre-Domain Near-Carrier Availability Gate"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "pre_domain_near_carrier_selector_coherent_small_n",
+    "selector_class": "pre_domain_near_carrier_presence",
+    "top_feature": {
+      "effect_size_rough": 13.257852059180774,
+      "feature": "step140__near_fraction_of_high_structured_mass",
+      "full_mean": 0.056341832503676414,
+      "full_values": [
+        0.0644281804561615,
+        0.04825548455119133
+      ],
+      "non_full_mean": 0.00026391370920464396,
+      "non_full_values": [
+        0.0,
+        0.0,
+        0.0007917411276139319
+      ],
+      "perfect_separation": "full_gt_non_full"
+    }
+  },
+  "schema_name": "P30Step53OPreDomainSelectorCoherenceClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53n_summary": "outputs/p30/step53n-pre-domain-transport-selector-audit-v1/p30_step53n_pre_domain_transport_selector_audit_summary.json"
+  },
+  "verdict": "step53o_pre_domain_near_carrier_selector_coherent_small_n_non_promoting"
+}

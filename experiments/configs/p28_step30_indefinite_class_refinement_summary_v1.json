@@ -1,0 +1,1723 @@
+{
+  "schema_id": "p28_step30_indefinite_class_refinement_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_30",
+  "generated_at_utc": "2026-05-11T07:09:53Z",
+  "purpose": "Refine the shared indefinite neutral class to test whether real L1r targets differ from active nulls.",
+  "step24_active_null_ref": "experiments/configs/p28_step24_active_null_replication_summary_v1.json",
+  "step29_l2_neutral_ref": "experiments/configs/p28_step29_l2_neutral_class_feasibility_summary_v1.json",
+  "step29_verdict": "neutral_L2_exploratory_in_L1r_regions",
+  "refinement_policy": {
+    "class_scope": "indefinite only",
+    "features": [
+      "indefinite_fraction",
+      "direction_stability",
+      "anisotropy",
+      "eigen_balance",
+      "curvature_strength",
+      "flux_hessian_alignment_conditioned_on_indefinite"
+    ],
+    "semantic_labels_blocked": [
+      "basin_like",
+      "ridge_like",
+      "saddle_like"
+    ],
+    "promotion_gate": "real stable indefinite refinement, direction delta >= 0.03, anisotropy delta >= 0, flux-Hessian delta >= 0.05"
+  },
+  "row_count": 24,
+  "failure_count": 0,
+  "failures": [],
+  "overall": {
+    "n": 24,
+    "real_stable_count": 24,
+    "active_null_stable_count": 15,
+    "real_beats_active_null_count": 10,
+    "indefinite_fraction_delta": {
+      "n": 24,
+      "mean": 1.8902338190638188,
+      "std": 2.085979270047653,
+      "min": -2.483388704318938,
+      "max": 5.228571428571428
+    },
+    "direction_stability_delta": {
+      "n": 24,
+      "mean": 0.14380817588621064,
+      "std": 0.16769067827463335,
+      "min": -0.046657411428542406,
+      "max": 0.4654064155295964
+    },
+    "anisotropy_delta": {
+      "n": 24,
+      "mean": 0.024281857129525034,
+      "std": 0.09251903265847798,
+      "min": -0.09618843385399045,
+      "max": 0.18884050924277773
+    },
+    "eigen_balance_delta": {
+      "n": 24,
+      "mean": -0.021828040917788713,
+      "std": 0.0669415877825513,
+      "min": -0.13975982903271852,
+      "max": 0.06124695114648692
+    },
+    "curvature_strength_delta": {
+      "n": 24,
+      "mean": -11505.40669602449,
+      "std": 13949.71139072342,
+      "min": -40886.274858436096,
+      "max": 3647.7929541587223
+    },
+    "flux_hessian_indefinite_delta": {
+      "n": 24,
+      "mean": 0.25550688495149715,
+      "std": 0.16175766414915377,
+      "min": -0.11373302232118443,
+      "max": 0.5297115264969308
+    },
+    "real_direction_stability": {
+      "n": 24,
+      "mean": 0.9697558138432205,
+      "std": 0.016168881722028954,
+      "min": 0.9220025111698531,
+      "max": 0.9885318528697583
+    },
+    "real_anisotropy": {
+      "n": 24,
+      "mean": 0.8387385655692503,
+      "std": 0.017459752085757656,
+      "min": 0.8115111076848764,
+      "max": 0.8728707362329123
+    },
+    "real_flux_hessian_indefinite": {
+      "n": 24,
+      "mean": 0.834010224771094,
+      "std": 0.09570776037366727,
+      "min": 0.6136409003279503,
+      "max": 0.9439874858871302
+    }
+  },
+  "by_region_id": {
+    "east_organelle_moderate_membrane": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 7,
+      "real_beats_active_null_count": 4,
+      "indefinite_fraction_delta": {
+        "n": 12,
+        "mean": 1.6466843704150727,
+        "std": 2.2406012078902444,
+        "min": -2.483388704318938,
+        "max": 5.181395348837208
+      },
+      "direction_stability_delta": {
+        "n": 12,
+        "mean": 0.1449634008759659,
+        "std": 0.18237407934567593,
+        "min": -0.046657411428542406,
+        "max": 0.4532159749871453
+      },
+      "anisotropy_delta": {
+        "n": 12,
+        "mean": 0.010860263433162515,
+        "std": 0.09410354677663484,
+        "min": -0.09618843385399045,
+        "max": 0.1445339600768556
+      },
+      "eigen_balance_delta": {
+        "n": 12,
+        "mean": -0.0134624082609188,
+        "std": 0.06821683273699965,
+        "min": -0.11148026067632753,
+        "max": 0.06124695114648692
+      },
+      "curvature_strength_delta": {
+        "n": 12,
+        "mean": -12685.885012217892,
+        "std": 14197.31296628036,
+        "min": -40886.274858436096,
+        "max": 1774.5639180709109
+      },
+      "flux_hessian_indefinite_delta": {
+        "n": 12,
+        "mean": 0.1809258819322421,
+        "std": 0.15915367989033632,
+        "min": -0.11373302232118443,
+        "max": 0.4733345875193397
+      },
+      "real_direction_stability": {
+        "n": 12,
+        "mean": 0.9569563511397181,
+        "std": 0.013277494782818726,
+        "min": 0.9220025111698531,
+        "max": 0.9677684678581093
+      },
+      "real_anisotropy": {
+        "n": 12,
+        "mean": 0.8222760296625435,
+        "std": 0.004809524315778241,
+        "min": 0.8115111076848764,
+        "max": 0.8276693429882069
+      },
+      "real_flux_hessian_indefinite": {
+        "n": 12,
+        "mean": 0.7632278564820129,
+        "std": 0.07784869204710357,
+        "min": 0.6136409003279503,
+        "max": 0.8531202258239493
+      }
+    },
+    "east_organelle_pressure_baffle": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 8,
+      "real_beats_active_null_count": 6,
+      "indefinite_fraction_delta": {
+        "n": 12,
+        "mean": 2.1337832677125648,
+        "std": 1.88777450704888,
+        "min": -1.2714285714285722,
+        "max": 5.228571428571428
+      },
+      "direction_stability_delta": {
+        "n": 12,
+        "mean": 0.14265295089645538,
+        "std": 0.15158282638107912,
+        "min": 0.011667854722147819,
+        "max": 0.4654064155295964
+      },
+      "anisotropy_delta": {
+        "n": 12,
+        "mean": 0.03770345082588755,
+        "std": 0.0889032448084897,
+        "min": -0.0577078154886661,
+        "max": 0.18884050924277773
+      },
+      "eigen_balance_delta": {
+        "n": 12,
+        "mean": -0.03019367357465863,
+        "std": 0.06456662033536276,
+        "min": -0.13975982903271852,
+        "max": 0.036930938568295386
+      },
+      "curvature_strength_delta": {
+        "n": 12,
+        "mean": -10324.928379831092,
+        "std": 13595.519195545254,
+        "min": -39206.56826673482,
+        "max": 3647.7929541587223
+      },
+      "flux_hessian_indefinite_delta": {
+        "n": 12,
+        "mean": 0.3300878879707521,
+        "std": 0.1260021348098077,
+        "min": 0.0670140667097604,
+        "max": 0.5297115264969308
+      },
+      "real_direction_stability": {
+        "n": 12,
+        "mean": 0.982555276546723,
+        "std": 0.004349840638166301,
+        "min": 0.9734326675410157,
+        "max": 0.9885318528697583
+      },
+      "real_anisotropy": {
+        "n": 12,
+        "mean": 0.8552011014759571,
+        "std": 0.006672644504913762,
+        "min": 0.8463855351411275,
+        "max": 0.8728707362329123
+      },
+      "real_flux_hessian_indefinite": {
+        "n": 12,
+        "mean": 0.9047925930601751,
+        "std": 0.04732065740054371,
+        "min": 0.7692407919050794,
+        "max": 0.9439874858871302
+      }
+    }
+  },
+  "by_region_class": {
+    "membrane_boundary": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 7,
+      "real_beats_active_null_count": 4,
+      "indefinite_fraction_delta": {
+        "n": 12,
+        "mean": 1.6466843704150727,
+        "std": 2.2406012078902444,
+        "min": -2.483388704318938,
+        "max": 5.181395348837208
+      },
+      "direction_stability_delta": {
+        "n": 12,
+        "mean": 0.1449634008759659,
+        "std": 0.18237407934567593,
+        "min": -0.046657411428542406,
+        "max": 0.4532159749871453
+      },
+      "anisotropy_delta": {
+        "n": 12,
+        "mean": 0.010860263433162515,
+        "std": 0.09410354677663484,
+        "min": -0.09618843385399045,
+        "max": 0.1445339600768556
+      },
+      "eigen_balance_delta": {
+        "n": 12,
+        "mean": -0.0134624082609188,
+        "std": 0.06821683273699965,
+        "min": -0.11148026067632753,
+        "max": 0.06124695114648692
+      },
+      "curvature_strength_delta": {
+        "n": 12,
+        "mean": -12685.885012217892,
+        "std": 14197.31296628036,
+        "min": -40886.274858436096,
+        "max": 1774.5639180709109
+      },
+      "flux_hessian_indefinite_delta": {
+        "n": 12,
+        "mean": 0.1809258819322421,
+        "std": 0.15915367989033632,
+        "min": -0.11373302232118443,
+        "max": 0.4733345875193397
+      },
+      "real_direction_stability": {
+        "n": 12,
+        "mean": 0.9569563511397181,
+        "std": 0.013277494782818726,
+        "min": 0.9220025111698531,
+        "max": 0.9677684678581093
+      },
+      "real_anisotropy": {
+        "n": 12,
+        "mean": 0.8222760296625435,
+        "std": 0.004809524315778241,
+        "min": 0.8115111076848764,
+        "max": 0.8276693429882069
+      },
+      "real_flux_hessian_indefinite": {
+        "n": 12,
+        "mean": 0.7632278564820129,
+        "std": 0.07784869204710357,
+        "min": 0.6136409003279503,
+        "max": 0.8531202258239493
+      }
+    },
+    "organelle_baffle": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 8,
+      "real_beats_active_null_count": 6,
+      "indefinite_fraction_delta": {
+        "n": 12,
+        "mean": 2.1337832677125648,
+        "std": 1.88777450704888,
+        "min": -1.2714285714285722,
+        "max": 5.228571428571428
+      },
+      "direction_stability_delta": {
+        "n": 12,
+        "mean": 0.14265295089645538,
+        "std": 0.15158282638107912,
+        "min": 0.011667854722147819,
+        "max": 0.4654064155295964
+      },
+      "anisotropy_delta": {
+        "n": 12,
+        "mean": 0.03770345082588755,
+        "std": 0.0889032448084897,
+        "min": -0.0577078154886661,
+        "max": 0.18884050924277773
+      },
+      "eigen_balance_delta": {
+        "n": 12,
+        "mean": -0.03019367357465863,
+        "std": 0.06456662033536276,
+        "min": -0.13975982903271852,
+        "max": 0.036930938568295386
+      },
+      "curvature_strength_delta": {
+        "n": 12,
+        "mean": -10324.928379831092,
+        "std": 13595.519195545254,
+        "min": -39206.56826673482,
+        "max": 3647.7929541587223
+      },
+      "flux_hessian_indefinite_delta": {
+        "n": 12,
+        "mean": 0.3300878879707521,
+        "std": 0.1260021348098077,
+        "min": 0.0670140667097604,
+        "max": 0.5297115264969308
+      },
+      "real_direction_stability": {
+        "n": 12,
+        "mean": 0.982555276546723,
+        "std": 0.004349840638166301,
+        "min": 0.9734326675410157,
+        "max": 0.9885318528697583
+      },
+      "real_anisotropy": {
+        "n": 12,
+        "mean": 0.8552011014759571,
+        "std": 0.006672644504913762,
+        "min": 0.8463855351411275,
+        "max": 0.8728707362329123
+      },
+      "real_flux_hessian_indefinite": {
+        "n": 12,
+        "mean": 0.9047925930601751,
+        "std": 0.04732065740054371,
+        "min": 0.7692407919050794,
+        "max": 0.9439874858871302
+      }
+    }
+  },
+  "by_source_family": {
+    "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 10,
+      "real_beats_active_null_count": 3,
+      "indefinite_fraction_delta": {
+        "n": 12,
+        "mean": 0.8864384356814544,
+        "std": 1.9996696516264914,
+        "min": -2.483388704318938,
+        "max": 4.224884792626729
+      },
+      "direction_stability_delta": {
+        "n": 12,
+        "mean": 0.0531071860997639,
+        "std": 0.09350353220530558,
+        "min": -0.046657411428542406,
+        "max": 0.2558403954003373
+      },
+      "anisotropy_delta": {
+        "n": 12,
+        "mean": -0.024386924655119324,
+        "std": 0.04716247192443365,
+        "min": -0.0778640832757369,
+        "max": 0.06996099083972263
+      },
+      "eigen_balance_delta": {
+        "n": 12,
+        "mean": 0.014512962444832958,
+        "std": 0.03229079494991392,
+        "min": -0.04961906269404258,
+        "max": 0.04990706229041595
+      },
+      "curvature_strength_delta": {
+        "n": 12,
+        "mean": -5254.3811049536625,
+        "std": 11102.692370255625,
+        "min": -30557.845827605735,
+        "max": 3647.7929541587223
+      },
+      "flux_hessian_indefinite_delta": {
+        "n": 12,
+        "mean": 0.22074410572202743,
+        "std": 0.1543818907570476,
+        "min": -0.11373302232118443,
+        "max": 0.47642525077411635
+      },
+      "real_direction_stability": {
+        "n": 12,
+        "mean": 0.9680775264486626,
+        "std": 0.01893955590736438,
+        "min": 0.9220025111698531,
+        "max": 0.9885318528697583
+      },
+      "real_anisotropy": {
+        "n": 12,
+        "mean": 0.8367836901630453,
+        "std": 0.015338965412372552,
+        "min": 0.8115111076848764,
+        "max": 0.853856345972791
+      },
+      "real_flux_hessian_indefinite": {
+        "n": 12,
+        "mean": 0.8417746671241435,
+        "std": 0.07493967450218499,
+        "min": 0.7424810181043203,
+        "max": 0.9368408345499428
+      }
+    },
+    "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 5,
+      "real_beats_active_null_count": 7,
+      "indefinite_fraction_delta": {
+        "n": 12,
+        "mean": 2.8940292024461836,
+        "std": 1.6397347258326793,
+        "min": -0.6754445964432279,
+        "max": 5.228571428571428
+      },
+      "direction_stability_delta": {
+        "n": 12,
+        "mean": 0.23450916567265737,
+        "std": 0.17619329592541919,
+        "min": -0.014970059530366009,
+        "max": 0.4654064155295964
+      },
+      "anisotropy_delta": {
+        "n": 12,
+        "mean": 0.07295063891416939,
+        "std": 0.10078662316644692,
+        "min": -0.09618843385399045,
+        "max": 0.18884050924277773
+      },
+      "eigen_balance_delta": {
+        "n": 12,
+        "mean": -0.058169044280410385,
+        "std": 0.07265204649833683,
+        "min": -0.13975982903271852,
+        "max": 0.06124695114648692
+      },
+      "curvature_strength_delta": {
+        "n": 12,
+        "mean": -17756.432287095322,
+        "std": 13702.863789003386,
+        "min": -40886.274858436096,
+        "max": -329.56855243132395
+      },
+      "flux_hessian_indefinite_delta": {
+        "n": 12,
+        "mean": 0.2902696641809668,
+        "std": 0.16149431565459563,
+        "min": -0.0768610245302529,
+        "max": 0.5297115264969308
+      },
+      "real_direction_stability": {
+        "n": 12,
+        "mean": 0.9714341012377784,
+        "std": 0.012590686921541644,
+        "min": 0.9543171917679486,
+        "max": 0.9866241560232435
+      },
+      "real_anisotropy": {
+        "n": 12,
+        "mean": 0.8406934409754553,
+        "std": 0.019150951677728855,
+        "min": 0.816679130489187,
+        "max": 0.8728707362329123
+      },
+      "real_flux_hessian_indefinite": {
+        "n": 12,
+        "mean": 0.8262457824180444,
+        "std": 0.11217585679140381,
+        "min": 0.6136409003279503,
+        "max": 0.9439874858871302
+      }
+    }
+  },
+  "by_envelope": {
+    "E1_p21e_dt_drop_adaptive_homeostat_i3": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 7,
+      "real_beats_active_null_count": 7,
+      "indefinite_fraction_delta": {
+        "n": 12,
+        "mean": 2.108112286825843,
+        "std": 2.2728008097436745,
+        "min": -2.483388704318938,
+        "max": 5.228571428571428
+      },
+      "direction_stability_delta": {
+        "n": 12,
+        "mean": 0.17994789626307653,
+        "std": 0.1801916365800224,
+        "min": -0.023153358537791324,
+        "max": 0.4654064155295964
+      },
+      "anisotropy_delta": {
+        "n": 12,
+        "mean": 0.05763140548379853,
+        "std": 0.0962441235540364,
+        "min": -0.0778640832757369,
+        "max": 0.18884050924277773
+      },
+      "eigen_balance_delta": {
+        "n": 12,
+        "mean": -0.04657583898694451,
+        "std": 0.07011385845782792,
+        "min": -0.13975982903271852,
+        "max": 0.04990706229041595
+      },
+      "curvature_strength_delta": {
+        "n": 12,
+        "mean": -10568.898147515285,
+        "std": 11184.697545141584,
+        "min": -26857.587274201043,
+        "max": 3647.7929541587223
+      },
+      "flux_hessian_indefinite_delta": {
+        "n": 12,
+        "mean": 0.2445350923077613,
+        "std": 0.14074368800070863,
+        "min": -0.0768610245302529,
+        "max": 0.4613824173182659
+      },
+      "real_direction_stability": {
+        "n": 12,
+        "mean": 0.9705193003235135,
+        "std": 0.01336009106690759,
+        "min": 0.9375866311264502,
+        "max": 0.9866241560232435
+      },
+      "real_anisotropy": {
+        "n": 12,
+        "mean": 0.8397414156274247,
+        "std": 0.019015092069343445,
+        "min": 0.8115111076848764,
+        "max": 0.8728707362329123
+      },
+      "real_flux_hessian_indefinite": {
+        "n": 12,
+        "mean": 0.8290359149499298,
+        "std": 0.12019046191071657,
+        "min": 0.6136409003279503,
+        "max": 0.9439874858871302
+      }
+    },
+    "E2_adaptive_i3_homeostat_off": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 8,
+      "real_beats_active_null_count": 3,
+      "indefinite_fraction_delta": {
+        "n": 12,
+        "mean": 1.6723553513017946,
+        "std": 1.8552771911326145,
+        "min": -1.9021887824897394,
+        "max": 4.224884792626729
+      },
+      "direction_stability_delta": {
+        "n": 12,
+        "mean": 0.10766845550934474,
+        "std": 0.14546182485171222,
+        "min": -0.046657411428542406,
+        "max": 0.3735719426168036
+      },
+      "anisotropy_delta": {
+        "n": 12,
+        "mean": -0.009067691224748467,
+        "std": 0.0750481627927583,
+        "min": -0.09618843385399045,
+        "max": 0.13689604892520868
+      },
+      "eigen_balance_delta": {
+        "n": 12,
+        "mean": 0.0029197571513670828,
+        "std": 0.05311772005000114,
+        "min": -0.1014273174221378,
+        "max": 0.06124695114648692
+      },
+      "curvature_strength_delta": {
+        "n": 12,
+        "mean": -12441.915244533697,
+        "std": 16196.831173714187,
+        "min": -40886.274858436096,
+        "max": -304.12043153261766
+      },
+      "flux_hessian_indefinite_delta": {
+        "n": 12,
+        "mean": 0.2664786775952329,
+        "std": 0.17967063656119708,
+        "min": -0.11373302232118443,
+        "max": 0.5297115264969308
+      },
+      "real_direction_stability": {
+        "n": 12,
+        "mean": 0.9689923273629275,
+        "std": 0.018525863428047813,
+        "min": 0.9220025111698531,
+        "max": 0.9885318528697583
+      },
+      "real_anisotropy": {
+        "n": 12,
+        "mean": 0.837735715511076,
+        "std": 0.01568759837923795,
+        "min": 0.816679130489187,
+        "max": 0.8583048586476587
+      },
+      "real_flux_hessian_indefinite": {
+        "n": 12,
+        "mean": 0.8389845345922581,
+        "std": 0.061844289475919724,
+        "min": 0.7424810181043203,
+        "max": 0.9232281071352652
+      }
+    }
+  },
+  "rows": [
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "indefinite_fraction": 9.069767441860465,
+        "direction_stability_mean": 0.9375866311264502,
+        "anisotropy_mean": 0.8212692831767198,
+        "eigen_balance_mean": 0.10618959379645844,
+        "curvature_strength_mean": 3863.748106286697,
+        "flux_hessian_alignment_indefinite": 0.7768833546998464,
+        "flux_weight_sum_indefinite": 732820.8226536063,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "indefinite_fraction": 6.973684210526316,
+        "direction_stability_mean": 0.9607399896642416,
+        "anisotropy_mean": 0.8991333664524567,
+        "eigen_balance_mean": 0.05628253150604249,
+        "curvature_strength_mean": 5636.925665940221,
+        "flux_hessian_alignment_indefinite": 0.5374515427420704,
+        "flux_weight_sum_indefinite": 192702.93027224342,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": 2.0960832313341493,
+      "direction_stability_delta": -0.023153358537791324,
+      "anisotropy_delta": -0.0778640832757369,
+      "eigen_balance_delta": 0.04990706229041595,
+      "curvature_strength_delta": -1773.177559653524,
+      "flux_hessian_indefinite_delta": 0.23943181195777596,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "indefinite_fraction": 9.114285714285714,
+        "direction_stability_mean": 0.9783732544386327,
+        "anisotropy_mean": 0.853856345972791,
+        "eigen_balance_mean": 0.0853182928153515,
+        "curvature_strength_mean": 4986.018051394848,
+        "flux_hessian_alignment_indefinite": 0.9313595095866886,
+        "flux_weight_sum_indefinite": 435855.6142990431,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "indefinite_fraction": 6.973684210526316,
+        "direction_stability_mean": 0.9607399896642416,
+        "anisotropy_mean": 0.8991333664524567,
+        "eigen_balance_mean": 0.05628253150604249,
+        "curvature_strength_mean": 5636.925665940221,
+        "flux_hessian_alignment_indefinite": 0.5374515427420704,
+        "flux_weight_sum_indefinite": 192702.93027224342,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": 2.140601503759398,
+      "direction_stability_delta": 0.01763326477439109,
+      "anisotropy_delta": -0.04527702047966564,
+      "eigen_balance_delta": 0.02903576130930901,
+      "curvature_strength_delta": -650.9076145453728,
+      "flux_hessian_indefinite_delta": 0.39390796684461815,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "indefinite_fraction": 8.511627906976743,
+        "direction_stability_mean": 0.9674555367218786,
+        "anisotropy_mean": 0.8115111076848764,
+        "eigen_balance_mean": 0.11221493497848456,
+        "curvature_strength_mean": 3624.9582812946055,
+        "flux_hessian_alignment_indefinite": 0.79318558603055,
+        "flux_weight_sum_indefinite": 747067.1963828166,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "indefinite_fraction": 7.7631578947368425,
+        "direction_stability_mean": 0.9595640290636589,
+        "anisotropy_mean": 0.8854598458816217,
+        "eigen_balance_mean": 0.06477850936323254,
+        "curvature_strength_mean": 5537.428352195699,
+        "flux_hessian_alignment_indefinite": 0.6765375410544604,
+        "flux_weight_sum_indefinite": 184504.25973266407,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": 0.7484700122399008,
+      "direction_stability_delta": 0.007891507658219665,
+      "anisotropy_delta": -0.0739487381967453,
+      "eigen_balance_delta": 0.04743642561525202,
+      "curvature_strength_delta": -1912.470070901093,
+      "flux_hessian_indefinite_delta": 0.1166480449760896,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "indefinite_fraction": 8.285714285714286,
+        "direction_stability_mean": 0.9827036267666589,
+        "anisotropy_mean": 0.8525634977588937,
+        "eigen_balance_mean": 0.08608710045685072,
+        "curvature_strength_mean": 5137.60783927389,
+        "flux_hessian_alignment_indefinite": 0.924064463791725,
+        "flux_weight_sum_indefinite": 536764.7619477744,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "indefinite_fraction": 7.7631578947368425,
+        "direction_stability_mean": 0.9595640290636589,
+        "anisotropy_mean": 0.8854598458816217,
+        "eigen_balance_mean": 0.06477850936323254,
+        "curvature_strength_mean": 5537.428352195699,
+        "flux_hessian_alignment_indefinite": 0.6765375410544604,
+        "flux_weight_sum_indefinite": 184504.25973266407,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": 0.522556390977444,
+      "direction_stability_delta": 0.023139597703000003,
+      "anisotropy_delta": -0.032896348122728014,
+      "eigen_balance_delta": 0.021308591093618184,
+      "curvature_strength_delta": -399.8205129218086,
+      "flux_hessian_indefinite_delta": 0.24752692273726462,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "south_organelle_pressure_baffle",
+      "active_null_region_class": "organelle_baffle",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "indefinite_fraction": 7.3023255813953485,
+        "direction_stability_mean": 0.9660125153141691,
+        "anisotropy_mean": 0.8243550667380165,
+        "eigen_balance_mean": 0.10475579772885818,
+        "curvature_strength_mean": 3346.5845383147816,
+        "flux_hessian_alignment_indefinite": 0.837209045115779,
+        "flux_weight_sum_indefinite": 515840.8807932785,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "south_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 56.0,
+        "indefinite_fraction": 9.785714285714286,
+        "direction_stability_mean": 0.9147194260707489,
+        "anisotropy_mean": 0.8158195485625283,
+        "eigen_balance_mean": 0.1141342968543295,
+        "curvature_strength_mean": 1572.0206202438708,
+        "flux_hessian_alignment_indefinite": 0.6172568840088192,
+        "flux_weight_sum_indefinite": 29928.063729295147,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": -2.483388704318938,
+      "direction_stability_delta": 0.05129308924342024,
+      "anisotropy_delta": 0.008535518175488255,
+      "eigen_balance_delta": -0.009378499125471326,
+      "curvature_strength_delta": 1774.5639180709109,
+      "flux_hessian_indefinite_delta": 0.2199521611069598,
+      "real_beats_active_null_indefinite_refinement": true
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "south_organelle_pressure_baffle",
+      "active_null_region_class": "organelle_baffle",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "indefinite_fraction": 8.514285714285714,
+        "direction_stability_mean": 0.9793598972831442,
+        "anisotropy_mean": 0.8463855351411275,
+        "eigen_balance_mean": 0.09017704859016555,
+        "curvature_strength_mean": 5219.813574402593,
+        "flux_hessian_alignment_indefinite": 0.9368408345499428,
+        "flux_weight_sum_indefinite": 649670.8148591013,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "south_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 56.0,
+        "indefinite_fraction": 9.785714285714286,
+        "direction_stability_mean": 0.9147194260707489,
+        "anisotropy_mean": 0.8158195485625283,
+        "eigen_balance_mean": 0.1141342968543295,
+        "curvature_strength_mean": 1572.0206202438708,
+        "flux_hessian_alignment_indefinite": 0.6172568840088192,
+        "flux_weight_sum_indefinite": 29928.063729295147,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": -1.2714285714285722,
+      "direction_stability_delta": 0.06464047121239536,
+      "anisotropy_delta": 0.030565986578599214,
+      "eigen_balance_delta": -0.023957248264163955,
+      "curvature_strength_delta": 3647.7929541587223,
+      "flux_hessian_indefinite_delta": 0.31958395054112365,
+      "real_beats_active_null_indefinite_refinement": true
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "south_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "indefinite_fraction": 6.686046511627907,
+        "direction_stability_mean": 0.9220025111698531,
+        "anisotropy_mean": 0.8269222527801016,
+        "eigen_balance_mean": 0.1019324067410243,
+        "curvature_strength_mean": 4258.4742655634645,
+        "flux_hessian_alignment_indefinite": 0.7447902001229841,
+        "flux_weight_sum_indefinite": 704318.2176715783,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "south_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 68.0,
+        "indefinite_fraction": 8.588235294117647,
+        "direction_stability_mean": 0.9686599225983955,
+        "anisotropy_mean": 0.8929162768913315,
+        "eigen_balance_mean": 0.05964580868987174,
+        "curvature_strength_mean": 6076.131077798925,
+        "flux_hessian_alignment_indefinite": 0.6038259188439631,
+        "flux_weight_sum_indefinite": 37699.04569882555,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": -1.9021887824897394,
+      "direction_stability_delta": -0.046657411428542406,
+      "anisotropy_delta": -0.0659940241112299,
+      "eigen_balance_delta": 0.04228659805115256,
+      "curvature_strength_delta": -1817.6568122354602,
+      "flux_hessian_indefinite_delta": 0.14096428127902105,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "south_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "indefinite_fraction": 8.285714285714286,
+        "direction_stability_mean": 0.986823833059432,
+        "anisotropy_mean": 0.8531554049147794,
+        "eigen_balance_mean": 0.08622592694295277,
+        "curvature_strength_mean": 5764.161438731351,
+        "flux_hessian_alignment_indefinite": 0.7692407919050794,
+        "flux_weight_sum_indefinite": 467918.12995358557,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "south_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 68.0,
+        "indefinite_fraction": 8.588235294117647,
+        "direction_stability_mean": 0.9686599225983955,
+        "anisotropy_mean": 0.8929162768913315,
+        "eigen_balance_mean": 0.05964580868987174,
+        "curvature_strength_mean": 6076.131077798925,
+        "flux_hessian_alignment_indefinite": 0.6038259188439631,
+        "flux_weight_sum_indefinite": 37699.04569882555,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": -0.30252100840336027,
+      "direction_stability_delta": 0.018163910461036492,
+      "anisotropy_delta": -0.03976087197655209,
+      "eigen_balance_delta": 0.026580118253081028,
+      "curvature_strength_delta": -311.96963906757355,
+      "flux_hessian_indefinite_delta": 0.16541487306111635,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "subthreshold_channel_nucleus_to_west_organelle",
+      "active_null_region_class": "nucleus_identity_anchor",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "indefinite_fraction": 8.534883720930232,
+        "direction_stability_mean": 0.9668795232348505,
+        "anisotropy_mean": 0.8207038571115274,
+        "eigen_balance_mean": 0.10663054364884711,
+        "curvature_strength_mean": 4094.456360520315,
+        "flux_hessian_alignment_indefinite": 0.7424810181043203,
+        "flux_weight_sum_indefinite": 675999.2763825983,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_channel_nucleus_to_west_organelle",
+        "region_class": "nucleus_identity_anchor",
+        "mask_area_pixels": 31.0,
+        "indefinite_fraction": 5.032258064516129,
+        "direction_stability_mean": 0.7175922721406783,
+        "anisotropy_mean": 0.7817012888756047,
+        "eigen_balance_mean": 0.13554311736175478,
+        "curvature_strength_mean": 34652.30218812605,
+        "flux_hessian_alignment_indefinite": 0.8562140404255048,
+        "flux_weight_sum_indefinite": 27516.636193178176,
+        "indefinite_refinement_stable": false
+      },
+      "indefinite_fraction_delta": 3.5026256564141027,
+      "direction_stability_delta": 0.24928725109417216,
+      "anisotropy_delta": 0.03900256823592263,
+      "eigen_balance_delta": -0.028912573712907674,
+      "curvature_strength_delta": -30557.845827605735,
+      "flux_hessian_indefinite_delta": -0.11373302232118443,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "subthreshold_channel_nucleus_to_west_organelle",
+      "active_null_region_class": "nucleus_identity_anchor",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "indefinite_fraction": 9.257142857142858,
+        "direction_stability_mean": 0.9734326675410157,
+        "anisotropy_mean": 0.8516622797153274,
+        "eigen_balance_mean": 0.0859240546677122,
+        "curvature_strength_mean": 5554.109740578171,
+        "flux_hessian_alignment_indefinite": 0.9232281071352652,
+        "flux_weight_sum_indefinite": 580721.5749490246,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_channel_nucleus_to_west_organelle",
+        "region_class": "nucleus_identity_anchor",
+        "mask_area_pixels": 31.0,
+        "indefinite_fraction": 5.032258064516129,
+        "direction_stability_mean": 0.7175922721406783,
+        "anisotropy_mean": 0.7817012888756047,
+        "eigen_balance_mean": 0.13554311736175478,
+        "curvature_strength_mean": 34652.30218812605,
+        "flux_hessian_alignment_indefinite": 0.8562140404255048,
+        "flux_weight_sum_indefinite": 27516.636193178176,
+        "indefinite_refinement_stable": false
+      },
+      "indefinite_fraction_delta": 4.224884792626729,
+      "direction_stability_delta": 0.2558403954003373,
+      "anisotropy_delta": 0.06996099083972263,
+      "eigen_balance_delta": -0.04961906269404258,
+      "curvature_strength_delta": -29098.19244754788,
+      "flux_hessian_indefinite_delta": 0.0670140667097604,
+      "real_beats_active_null_indefinite_refinement": true
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "indefinite_fraction": 7.872093023255814,
+        "direction_stability_mean": 0.9677684678581093,
+        "anisotropy_mean": 0.8273282003498614,
+        "eigen_balance_mean": 0.10293561820605376,
+        "curvature_strength_mean": 4124.406184851413,
+        "flux_hessian_alignment_indefinite": 0.8106904023355463,
+        "flux_weight_sum_indefinite": 665043.6644381119,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "indefinite_fraction": 6.605263157894737,
+        "direction_stability_mean": 0.9685464025556697,
+        "anisotropy_mean": 0.8919933622454446,
+        "eigen_balance_mean": 0.06000642057041626,
+        "curvature_strength_mean": 5773.175400513931,
+        "flux_hessian_alignment_indefinite": 0.43489744133787844,
+        "flux_weight_sum_indefinite": 191279.54977987698,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": 1.2668298653610766,
+      "direction_stability_delta": -0.0007779346975603785,
+      "anisotropy_delta": -0.06466516189558313,
+      "eigen_balance_delta": 0.0429291976356375,
+      "curvature_strength_delta": -1648.769215662518,
+      "flux_hessian_indefinite_delta": 0.3757929609976679,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "indefinite_fraction": 8.7,
+        "direction_stability_mean": 0.9885318528697583,
+        "anisotropy_mean": 0.8516914506125209,
+        "eigen_balance_mean": 0.08654559945653102,
+        "curvature_strength_mean": 5469.054968981313,
+        "flux_hessian_alignment_indefinite": 0.9113226921119948,
+        "flux_weight_sum_indefinite": 465712.3092346682,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "indefinite_fraction": 6.605263157894737,
+        "direction_stability_mean": 0.9685464025556697,
+        "anisotropy_mean": 0.8919933622454446,
+        "eigen_balance_mean": 0.06000642057041626,
+        "curvature_strength_mean": 5773.175400513931,
+        "flux_hessian_alignment_indefinite": 0.43489744133787844,
+        "flux_weight_sum_indefinite": 191279.54977987698,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": 2.094736842105262,
+      "direction_stability_delta": 0.019985450314088604,
+      "anisotropy_delta": -0.040301911632923626,
+      "eigen_balance_delta": 0.02653917888611476,
+      "curvature_strength_delta": -304.12043153261766,
+      "flux_hessian_indefinite_delta": 0.47642525077411635,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "cell4_pressure_neutral_hub_ridge",
+      "active_null_region_class": "routing_hub",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "indefinite_fraction": 9.081395348837209,
+        "direction_stability_mean": 0.965172862916044,
+        "anisotropy_mean": 0.8204875815545639,
+        "eigen_balance_mean": 0.10704465204959705,
+        "curvature_strength_mean": 3691.6794886922708,
+        "flux_hessian_alignment_indefinite": 0.7192407023241367,
+        "flux_weight_sum_indefinite": 541070.7043124223,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "cell4_pressure_neutral_hub_ridge",
+        "region_class": "routing_hub",
+        "mask_area_pixels": 30.0,
+        "indefinite_fraction": 3.9,
+        "direction_stability_mean": 0.7166648306538638,
+        "anisotropy_mean": 0.6840302269901346,
+        "eigen_balance_mean": 0.21309628718649204,
+        "curvature_strength_mean": 22690.68325825256,
+        "flux_hessian_alignment_indefinite": 0.5740280233851663,
+        "flux_weight_sum_indefinite": 18284.66708737379,
+        "indefinite_refinement_stable": false
+      },
+      "indefinite_fraction_delta": 5.181395348837208,
+      "direction_stability_delta": 0.2485080322621802,
+      "anisotropy_delta": 0.1364573545644293,
+      "eigen_balance_delta": -0.10605163513689499,
+      "curvature_strength_delta": -18999.003769560288,
+      "flux_hessian_indefinite_delta": 0.14521267893897039,
+      "real_beats_active_null_indefinite_refinement": true
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "cell4_pressure_neutral_hub_ridge",
+      "active_null_region_class": "routing_hub",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "indefinite_fraction": 9.128571428571428,
+        "direction_stability_mean": 0.9773969381969342,
+        "anisotropy_mean": 0.8728707362329123,
+        "eigen_balance_mean": 0.07333645815377351,
+        "curvature_strength_mean": 5244.417618514727,
+        "flux_hessian_alignment_indefinite": 0.9439874858871302,
+        "flux_weight_sum_indefinite": 500363.94022221724,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "cell4_pressure_neutral_hub_ridge",
+        "region_class": "routing_hub",
+        "mask_area_pixels": 30.0,
+        "indefinite_fraction": 3.9,
+        "direction_stability_mean": 0.7166648306538638,
+        "anisotropy_mean": 0.6840302269901346,
+        "eigen_balance_mean": 0.21309628718649204,
+        "curvature_strength_mean": 22690.68325825256,
+        "flux_hessian_alignment_indefinite": 0.5740280233851663,
+        "flux_weight_sum_indefinite": 18284.66708737379,
+        "indefinite_refinement_stable": false
+      },
+      "indefinite_fraction_delta": 5.228571428571428,
+      "direction_stability_delta": 0.2607321075430704,
+      "anisotropy_delta": 0.18884050924277773,
+      "eigen_balance_delta": -0.13975982903271852,
+      "curvature_strength_delta": -17446.265639737834,
+      "flux_hessian_indefinite_delta": 0.3699594625019639,
+      "real_beats_active_null_indefinite_refinement": true
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "subthreshold_branch_hub_to_west_organelle",
+      "active_null_region_class": "valley_corridor",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "indefinite_fraction": 8.19767441860465,
+        "direction_stability_mean": 0.958409647094135,
+        "anisotropy_mean": 0.8271068092066991,
+        "eigen_balance_mean": 0.10358901510276317,
+        "curvature_strength_mean": 3497.4488050552422,
+        "flux_hessian_alignment_indefinite": 0.6136409003279503,
+        "flux_weight_sum_indefinite": 338578.3933546618,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_branch_hub_to_west_organelle",
+        "region_class": "valley_corridor",
+        "mask_area_pixels": 29.0,
+        "indefinite_fraction": 4.586206896551724,
+        "direction_stability_mean": 0.5051936721069897,
+        "anisotropy_mean": 0.6885903835395328,
+        "eigen_balance_mean": 0.21086359045959144,
+        "curvature_strength_mean": 30355.036079256286,
+        "flux_hessian_alignment_indefinite": 0.6905019248582032,
+        "flux_weight_sum_indefinite": 103024.56913428992,
+        "indefinite_refinement_stable": false
+      },
+      "indefinite_fraction_delta": 3.6114675220529264,
+      "direction_stability_delta": 0.4532159749871453,
+      "anisotropy_delta": 0.13851642566716627,
+      "eigen_balance_delta": -0.10727457535682827,
+      "curvature_strength_delta": -26857.587274201043,
+      "flux_hessian_indefinite_delta": -0.0768610245302529,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "subthreshold_channel_nucleus_to_west_organelle",
+      "active_null_region_class": "nucleus_identity_anchor",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "indefinite_fraction": 7.785714285714286,
+        "direction_stability_mean": 0.9866241560232435,
+        "anisotropy_mean": 0.8573143115124998,
+        "eigen_balance_mean": 0.08257739123023643,
+        "curvature_strength_mean": 5303.976056545032,
+        "flux_hessian_alignment_indefinite": 0.9398653413802296,
+        "flux_weight_sum_indefinite": 415427.3654958061,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_channel_nucleus_to_west_organelle",
+        "region_class": "nucleus_identity_anchor",
+        "mask_area_pixels": 34.0,
+        "indefinite_fraction": 4.970588235294118,
+        "direction_stability_mean": 0.8401061767451754,
+        "anisotropy_mean": 0.761572996587795,
+        "eigen_balance_mean": 0.15667013179916423,
+        "curvature_strength_mean": 20622.948741278466,
+        "flux_hessian_alignment_indefinite": 0.5993346913340295,
+        "flux_weight_sum_indefinite": 139785.28676815666,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": 2.815126050420168,
+      "direction_stability_delta": 0.1465179792780681,
+      "anisotropy_delta": 0.09574131492470483,
+      "eigen_balance_delta": -0.0740927405689278,
+      "curvature_strength_delta": -15318.972684733433,
+      "flux_hessian_indefinite_delta": 0.3405306500462001,
+      "real_beats_active_null_indefinite_refinement": true
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "subthreshold_branch_hub_to_west_organelle",
+      "active_null_region_class": "valley_corridor",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "indefinite_fraction": 8.05813953488372,
+        "direction_stability_mean": 0.9626398979872497,
+        "anisotropy_mean": 0.8276693429882069,
+        "eigen_balance_mean": 0.10343575178995763,
+        "curvature_strength_mean": 3429.976338650295,
+        "flux_hessian_alignment_indefinite": 0.6139587018205347,
+        "flux_weight_sum_indefinite": 358000.6300826228,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_branch_hub_to_west_organelle",
+        "region_class": "valley_corridor",
+        "mask_area_pixels": 29.0,
+        "indefinite_fraction": 4.896551724137931,
+        "direction_stability_mean": 0.5190902244840266,
+        "anisotropy_mean": 0.6831353829113513,
+        "eigen_balance_mean": 0.21491601246628517,
+        "curvature_strength_mean": 28666.439460532263,
+        "flux_hessian_alignment_indefinite": 0.45681263656637816,
+        "flux_weight_sum_indefinite": 90852.88427564452,
+        "indefinite_refinement_stable": false
+      },
+      "indefinite_fraction_delta": 3.1615878107457895,
+      "direction_stability_delta": 0.44354967350322305,
+      "anisotropy_delta": 0.1445339600768556,
+      "eigen_balance_delta": -0.11148026067632753,
+      "curvature_strength_delta": -25236.463121881967,
+      "flux_hessian_indefinite_delta": 0.15714606525415653,
+      "real_beats_active_null_indefinite_refinement": true
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "subthreshold_branch_hub_to_west_organelle",
+      "active_null_region_class": "valley_corridor",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "indefinite_fraction": 8.442857142857143,
+        "direction_stability_mean": 0.984496640013623,
+        "anisotropy_mean": 0.8615073695617884,
+        "eigen_balance_mean": 0.08031289247568826,
+        "curvature_strength_mean": 5011.973066255566,
+        "flux_hessian_alignment_indefinite": 0.9181950538846441,
+        "flux_weight_sum_indefinite": 344189.84468530293,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_branch_hub_to_west_organelle",
+        "region_class": "valley_corridor",
+        "mask_area_pixels": 29.0,
+        "indefinite_fraction": 4.896551724137931,
+        "direction_stability_mean": 0.5190902244840266,
+        "anisotropy_mean": 0.6831353829113513,
+        "eigen_balance_mean": 0.21491601246628517,
+        "curvature_strength_mean": 28666.439460532263,
+        "flux_hessian_alignment_indefinite": 0.45681263656637816,
+        "flux_weight_sum_indefinite": 90852.88427564452,
+        "indefinite_refinement_stable": false
+      },
+      "indefinite_fraction_delta": 3.5463054187192125,
+      "direction_stability_delta": 0.4654064155295964,
+      "anisotropy_delta": 0.17837198665043708,
+      "eigen_balance_delta": -0.1346031199905969,
+      "curvature_strength_delta": -23654.466394276697,
+      "flux_hessian_indefinite_delta": 0.4613824173182659,
+      "real_beats_active_null_indefinite_refinement": true
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "south_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "indefinite_fraction": 8.162790697674419,
+        "direction_stability_mean": 0.9583794842979805,
+        "anisotropy_mean": 0.816679130489187,
+        "eigen_balance_mean": 0.10961222517632792,
+        "curvature_strength_mean": 3816.174721698773,
+        "flux_hessian_alignment_indefinite": 0.8408612327558413,
+        "flux_weight_sum_indefinite": 274777.5240659503,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "south_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 68.0,
+        "indefinite_fraction": 8.838235294117647,
+        "direction_stability_mean": 0.9733495438283465,
+        "anisotropy_mean": 0.9128675643431775,
+        "eigen_balance_mean": 0.048365274029841,
+        "curvature_strength_mean": 5881.617589730961,
+        "flux_hessian_alignment_indefinite": 0.5392039328274414,
+        "flux_weight_sum_indefinite": 29882.39947747852,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": -0.6754445964432279,
+      "direction_stability_delta": -0.014970059530366009,
+      "anisotropy_delta": -0.09618843385399045,
+      "eigen_balance_delta": 0.06124695114648692,
+      "curvature_strength_delta": -2065.4428680321885,
+      "flux_hessian_indefinite_delta": 0.30165729992839996,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "south_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "indefinite_fraction": 9.242857142857142,
+        "direction_stability_mean": 0.9850173985504943,
+        "anisotropy_mean": 0.8551597488545114,
+        "eigen_balance_mean": 0.08529621259813638,
+        "curvature_strength_mean": 5552.049037299637,
+        "flux_hessian_alignment_indefinite": 0.8498434974332819,
+        "flux_weight_sum_indefinite": 181611.53436337537,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "south_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 68.0,
+        "indefinite_fraction": 8.838235294117647,
+        "direction_stability_mean": 0.9733495438283465,
+        "anisotropy_mean": 0.9128675643431775,
+        "eigen_balance_mean": 0.048365274029841,
+        "curvature_strength_mean": 5881.617589730961,
+        "flux_hessian_alignment_indefinite": 0.5392039328274414,
+        "flux_weight_sum_indefinite": 29882.39947747852,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": 0.40462184873949525,
+      "direction_stability_delta": 0.011667854722147819,
+      "anisotropy_delta": -0.0577078154886661,
+      "eigen_balance_delta": 0.036930938568295386,
+      "curvature_strength_delta": -329.56855243132395,
+      "flux_hessian_indefinite_delta": 0.3106395646058405,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "indefinite_fraction": 8.569767441860465,
+        "direction_stability_mean": 0.9543171917679486,
+        "anisotropy_mean": 0.8185562146570228,
+        "eigen_balance_mean": 0.10745812065627386,
+        "curvature_strength_mean": 3826.295517626651,
+        "flux_hessian_alignment_indefinite": 0.8531202258239493,
+        "flux_weight_sum_indefinite": 311919.552071386,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "indefinite_fraction": 5.815789473684211,
+        "direction_stability_mean": 0.9277914118778292,
+        "anisotropy_mean": 0.8902963181979228,
+        "eigen_balance_mean": 0.06189844492372709,
+        "curvature_strength_mean": 6076.788204142347,
+        "flux_hessian_alignment_indefinite": 0.3797856383046096,
+        "flux_weight_sum_indefinite": 112498.80743373971,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": 2.7539779681762546,
+      "direction_stability_delta": 0.026525779890119394,
+      "anisotropy_delta": -0.07174010354089999,
+      "eigen_balance_delta": 0.04555967573254677,
+      "curvature_strength_delta": -2250.4926865156963,
+      "flux_hessian_indefinite_delta": 0.4733345875193397,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "indefinite_fraction": 9.742857142857142,
+        "direction_stability_mean": 0.9823274330803587,
+        "anisotropy_mean": 0.8583048586476587,
+        "eigen_balance_mean": 0.08263909188999273,
+        "curvature_strength_mean": 5250.706875539892,
+        "flux_hessian_alignment_indefinite": 0.9094971648015403,
+        "flux_weight_sum_indefinite": 196756.50526418115,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "indefinite_fraction": 5.815789473684211,
+        "direction_stability_mean": 0.9277914118778292,
+        "anisotropy_mean": 0.8902963181979228,
+        "eigen_balance_mean": 0.06189844492372709,
+        "curvature_strength_mean": 6076.788204142347,
+        "flux_hessian_alignment_indefinite": 0.3797856383046096,
+        "flux_weight_sum_indefinite": 112498.80743373971,
+        "indefinite_refinement_stable": true
+      },
+      "indefinite_fraction_delta": 3.9270676691729314,
+      "direction_stability_delta": 0.05453602120252954,
+      "anisotropy_delta": -0.031991459550264056,
+      "eigen_balance_delta": 0.02074064696626564,
+      "curvature_strength_delta": -826.081328602455,
+      "flux_hessian_indefinite_delta": 0.5297115264969308,
+      "real_beats_active_null_indefinite_refinement": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "subthreshold_branch_hub_to_west_organelle",
+      "active_null_region_class": "valley_corridor",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "indefinite_fraction": 7.395348837209302,
+        "direction_stability_mean": 0.956851944187948,
+        "anisotropy_mean": 0.8247235092137392,
+        "eigen_balance_mean": 0.10408620626388497,
+        "curvature_strength_mean": 3855.962789715509,
+        "flux_hessian_alignment_indefinite": 0.8126729083227159,
+        "flux_weight_sum_indefinite": 311863.51207426854,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_branch_hub_to_west_organelle",
+        "region_class": "valley_corridor",
+        "mask_area_pixels": 29.0,
+        "indefinite_fraction": 4.896551724137931,
+        "direction_stability_mean": 0.6120036781205772,
+        "anisotropy_mean": 0.7110456298614654,
+        "eigen_balance_mean": 0.1919034718579725,
+        "curvature_strength_mean": 44742.237648151604,
+        "flux_hessian_alignment_indefinite": 0.6211081702427542,
+        "flux_weight_sum_indefinite": 38512.43946388743,
+        "indefinite_refinement_stable": false
+      },
+      "indefinite_fraction_delta": 2.4987971130713715,
+      "direction_stability_delta": 0.34484826606737073,
+      "anisotropy_delta": 0.1136778793522738,
+      "eigen_balance_delta": -0.08781726559408752,
+      "curvature_strength_delta": -40886.274858436096,
+      "flux_hessian_indefinite_delta": 0.19156473807996166,
+      "real_beats_active_null_indefinite_refinement": true
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "subthreshold_branch_hub_to_west_organelle",
+      "active_null_region_class": "valley_corridor",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "indefinite_fraction": 7.171428571428572,
+        "direction_stability_mean": 0.9855756207373808,
+        "anisotropy_mean": 0.847941678786674,
+        "eigen_balance_mean": 0.09047615443583469,
+        "curvature_strength_mean": 5535.66938141678,
+        "flux_hessian_alignment_indefinite": 0.9000661742545791,
+        "flux_weight_sum_indefinite": 256229.95471438047,
+        "indefinite_refinement_stable": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_branch_hub_to_west_organelle",
+        "region_class": "valley_corridor",
+        "mask_area_pixels": 29.0,
+        "indefinite_fraction": 4.896551724137931,
+        "direction_stability_mean": 0.6120036781205772,
+        "anisotropy_mean": 0.7110456298614654,
+        "eigen_balance_mean": 0.1919034718579725,
+        "curvature_strength_mean": 44742.237648151604,
+        "flux_hessian_alignment_indefinite": 0.6211081702427542,
+        "flux_weight_sum_indefinite": 38512.43946388743,
+        "indefinite_refinement_stable": false
+      },
+      "indefinite_fraction_delta": 2.274876847290641,
+      "direction_stability_delta": 0.3735719426168036,
+      "anisotropy_delta": 0.13689604892520868,
+      "eigen_balance_delta": -0.1014273174221378,
+      "curvature_strength_delta": -39206.56826673482,
+      "flux_hessian_indefinite_delta": 0.2789580040118249,
+      "real_beats_active_null_indefinite_refinement": true
+    }
+  ],
+  "verdict": {
+    "status": "indefinite_refinement_exploratory_partial_signal",
+    "interpretation": "Within the shared indefinite regime, some real-vs-active-null separation exists, but it is too weak for L2 promotion.",
+    "claim_boundary": "Step 30 is a neutral within-indefinite refinement probe. It does not emit semantic basin/ridge/saddle classes, experience, agency, spark, collapse, transfer, leakage proof, transit proof, or PyGRC-equivalent event semantics."
+  }
+}

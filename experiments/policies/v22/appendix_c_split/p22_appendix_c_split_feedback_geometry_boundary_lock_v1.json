@@ -1,0 +1,66 @@
+{
+  "schema_id": "p22_appendix_c_split_feedback_geometry_boundary_lock_schema_v1",
+  "policy_id": "p22_appendix_c_split_feedback_geometry_boundary_lock_v1",
+  "version": 1,
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "runtime_split_operator_in_scope": true,
+    "phase": "appendix_je_j0_boundary_lock"
+  },
+  "boundary_progression": [
+    {
+      "appendix": "F",
+      "semantic_role": "descriptive_preview_only_bounded_consequence"
+    },
+    {
+      "appendix": "G",
+      "semantic_role": "bounded_actionable_seedability_support_affecting_consequence"
+    },
+    {
+      "appendix": "H",
+      "semantic_role": "split_era_instrumentation_validation"
+    },
+    {
+      "appendix": "I_EXEC",
+      "semantic_role": "bounded_true_split_execution_contract_semantic_commit"
+    },
+    {
+      "appendix": "J_PROPOSAL",
+      "semantic_role": "split_feedback_geometry_contract_proposal"
+    },
+    {
+      "appendix": "J_EXEC",
+      "semantic_role": "first_feedback_coupled_split_wave"
+    }
+  ],
+  "lineage_requirements": {
+    "required_prior_layers": [
+      "witness",
+      "event",
+      "preview_action",
+      "seedable_action",
+      "instrumentation",
+      "split_execution"
+    ],
+    "execution_requires_all_prior_layers_validated": true
+  },
+  "boundary_guardrails": {
+    "proposal_layer_is_non_executing": true,
+    "j_exec_first_feedback_coupled_stage": true,
+    "event_vs_latched_state_separation_required": true,
+    "feedback_state_persists_until_termination_policy": true,
+    "feedback_coupling_must_be_core_path_not_semantic_resolver": true,
+    "j_exec_acceptance_requires_non_split_divergence_post_activation": true,
+    "execution_tranche_must_remain_restricted": true
+  },
+  "non_claim_boundary": {
+    "claim_lane_promotion_allowed": false,
+    "unrestricted_branching_allowed": false,
+    "merge_semantics_without_separate_versioning_allowed": false
+  },
+  "notes": {
+    "intent": "J0 semantic boundary lock for first feedback-coupled split wave. Contract only; no runtime feedback coupling in this phase.",
+    "next_dependency": "J1 split feedback execution policy lock."
+  }
+}

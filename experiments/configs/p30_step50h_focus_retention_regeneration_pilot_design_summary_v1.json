@@ -1,0 +1,146 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only_no_cuda": true,
+    "design_defers_coupling_until_alignment": true,
+    "design_has_probe_exclusions": true,
+    "source_50g_loaded": true
+  },
+  "claim_boundary": {
+    "analysis_only": true,
+    "design_only": true,
+    "native_rc_evidence": false,
+    "no_abundance_claim": true,
+    "no_agency_claim": true,
+    "no_basin_object_claim": true,
+    "no_collapse_claim": true,
+    "no_cuda": true,
+    "no_identity_claim": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "no_reproduction_claim": true
+  },
+  "classes": [
+    {
+      "class_id": "step50h_focus_retention_regeneration_pilot_design",
+      "definition": "Defines the next no-probe pilot after the selector-field phase split classification.",
+      "introduced_by": "P30 Step 50H",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "focus_retention_or_regeneration_pilot_defined",
+      "definition": "The next experiment is defined around retaining or regenerating field focus into the selector-competent window.",
+      "introduced_by": "P30 Step 50H",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "coupling_validation_deferred_until_alignment",
+      "definition": "No fixed-coupling consequence test should be counted until selector-field alignment appears before coupling.",
+      "introduced_by": "P30 Step 50H",
+      "promotion_allowed": false
+    }
+  ],
+  "date": "2026-05-29",
+  "design_contract": {
+    "allowed_surfaces": [
+      "authored initial geometry/load variants",
+      "ordinary PDE evolution",
+      "prepare-window selection",
+      "field-dump diagnostics",
+      "fixed existing split feedback only after pre-event alignment appears"
+    ],
+    "design_id": "p30_step50h_focus_retention_regeneration_pilot_design",
+    "forbidden_as_naturalization_evidence": [
+      "local_c_polarity_probe_v1",
+      "post_split_explicit_C_delta",
+      "feedback_strength_scaling_as_primary_search",
+      "probe-only support lobes",
+      "counting broad fixed-coupling C delta as local focusing"
+    ],
+    "gates": [
+      {
+        "evidence": "50G alignment class selector_field_aligned_candidate.",
+        "gate_id": "G1_prepare_alignment",
+        "requirement": "At least one no-probe prepare row is selector-competent and high-field-focus before coupling."
+      },
+      {
+        "evidence": "50E-style source/control separation or a stricter replacement metric.",
+        "gate_id": "G2_source_control_specificity",
+        "requirement": "Aligned rows must be source-favored or control-rejecting under the field-level metrics."
+      },
+      {
+        "evidence": "50B/49ZZ-style matched C delta; broad consequence is not enough.",
+        "gate_id": "G3_fixed_coupling_consequence",
+        "requirement": "Only after G1/G2, run fixed existing split feedback and classify post-event consequence."
+      },
+      {
+        "evidence": "No reproduction, abundance, or recurrent polarity claim before this gate.",
+        "gate_id": "G4_recurrence_deferred",
+        "requirement": "Recurrence/availability is tested only after local source-specific consequence appears."
+      }
+    ],
+    "method_rule": "classification_before_coupling_validation",
+    "next_step": {
+      "first_phase": "CUDA prepare-only natural geometry/envelope panel with field dumps",
+      "name": "No-Probe Focus Retention/Regeneration Prepare Pilot",
+      "second_phase": "run 50E/50G-style classification on the new prepare surface",
+      "step_id": "50I",
+      "third_phase": "run fixed-coupling validation only if pre-event selector-field alignment appears"
+    },
+    "pilot_axes": [
+      {
+        "axis_id": "focus_retention",
+        "natural_changes_to_try": [
+          "slower envelope or longer carrier-body support",
+          "wider body support around the source family",
+          "reduced depletion near the split neighborhood",
+          "late-window prepare selection before any feedback validation"
+        ],
+        "observed_basis": "50G top field-focus rows are mostly selector-weak and pre-mature; 50G selector rows are later and weaker.",
+        "question": "Can the high field-focus phase be held until the mature selector window?"
+      },
+      {
+        "axis_id": "focus_regeneration",
+        "natural_changes_to_try": [
+          "geometry that creates a delayed neck/saddle concentration",
+          "two-stage support body with a later narrowing phase",
+          "source-family variants that preserve the y3185 selector but increase late local gradients"
+        ],
+        "observed_basis": "field concentration appears naturally but at the wrong phase.",
+        "question": "Can the regime regenerate a second split-neighborhood concentration event in the mature selector window?"
+      },
+      {
+        "axis_id": "selector_phase_shift",
+        "natural_changes_to_try": [
+          "move y3185 selector geometry toward the high-focus y3175/y3180 families",
+          "adjust north-cap support without changing to explicit probe support",
+          "select earlier windows only if they satisfy the same 50D/50G joint criteria"
+        ],
+        "observed_basis": "high field-focus rows have low selector score or non-joint selector status.",
+        "question": "Can selector competence appear earlier, while field concentration is still present?"
+      }
+    ],
+    "source_class": "selector_field_phase_split_gap",
+    "target_missing_alignment": "selector_competence_and_split_neighborhood_field_focus"
+  },
+  "interpretation": "50H defines the next naturalization experiment as a prepare-first cultivation branch. The system already expresses selector competence and field concentration, but not in the same phase. Therefore the next pilot should try to retain or regenerate split-neighborhood field concentration into the mature selector window before any fixed-coupling validation is counted.",
+  "intro": "Step 50H turns the 50G classification into the next admissible experiment.\n\n50G showed a selector-field phase split:\n\n  field concentration exists, mostly in selector-weak rows;\n  selector competence exists, mostly later and field-weakened;\n  no row in the existing panel aligns both.\n\nTherefore the next naturalization experiment should not amplify feedback and\nshould not add a local C/polarity probe. It should cultivate the missing\nalignment before coupling: retain or regenerate split-neighborhood field\nconcentration into the mature selector window.\n",
+  "next_step_recommendation": "Run Step 50I as a no-probe prepare pilot over natural geometry/envelope variants. The first success criterion is not post-event consequence; it is pre-event selector-field alignment under the 50E/50G metrics.",
+  "phase_status": "completed_focus_retention_regeneration_pilot_design",
+  "post_result_classification": {
+    "first_required_gate": "G1_prepare_alignment",
+    "next_cultivation_object": "retain_or_regenerate_field_focus_into_selector_window",
+    "next_step_id": "50I",
+    "overall_class": "focus_retention_or_regeneration_pilot_defined",
+    "verdict": "step50h_focus_retention_regeneration_pilot_defined_non_promoting"
+  },
+  "promotion_status": "non_promoting_design_only",
+  "schema_name": "P30Step50HFocusRetentionRegenerationPilotDesignSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "50g": "outputs/p30/step50g-selector-field-alignment-axis-classifier-v1/p30_step50g_selector_field_alignment_axis_classifier_summary.json"
+  },
+  "step_id": "50H",
+  "verdict": "step50h_focus_retention_regeneration_pilot_defined_non_promoting"
+}

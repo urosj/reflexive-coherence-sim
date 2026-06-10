@@ -1,0 +1,108 @@
+{
+  "schema_name": "P26GFamilyA8Seed2703ProbeSummary",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_29h",
+  "summary_id": "p26g_family_a8_seed2703_probe_summary_v1",
+  "purpose": "Evaluate the A8 true-basin buffered-relief candidate on the single most informative seed before all-seed screening.",
+  "inputs": {
+    "prediction_record_ref": "experiments/configs/p26g_family_a8_prediction_record_v1.json",
+    "static_review_ref": "experiments/configs/p26g_family_a8_static_review_v1.json"
+  },
+  "candidate": {
+    "candidate_id": "a8_true_basin_buffered_relief",
+    "source_ref": "configs/landscapes/p26g-family-a8-true-basin-buffered-relief-routeb-positive-v1.json",
+    "field_ref": "outputs/p26/p26g-family-a8-true-basin-buffered-relief-fields-512/positive/init_field.npz"
+  },
+  "probe_scope": {
+    "seed": 2703,
+    "perturbations": [
+      -0.025,
+      0.0,
+      0.05
+    ],
+    "steps": 600,
+    "lane": "positive",
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "detector_or_solver_changed": false
+  },
+  "probe_result": {
+    "manifest_ref": "outputs/p26/p26g-family-a8-true-basin-buffered-relief-positive-seed2703-probe-v1/campaign_manifest.json",
+    "technical_status": "pass",
+    "triplet_pass_count": 2,
+    "triplet_run_count": 3,
+    "clears_seed2703_probe": false,
+    "failed_runs": [
+      {
+        "run_id": "minus025-positive-seed-2703",
+        "seed": 2703,
+        "perturbation": -0.025,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.01,
+        "appendix_c_action_seedable_action_fraction": 0.0,
+        "appendix_c_split_execution_eligible_fraction": 0.0,
+        "normal_form_authoritative_fit_ok_fraction": 0.7049180327868853,
+        "normal_form_sigma080_mu_positive_fraction": 0.0967741935483871,
+        "hook_stream": "outputs/p26/p26g-family-a8-true-basin-buffered-relief-positive-seed2703-probe-v1/minus025-positive-seed-2703/telemetry/simulation-v22-cuda-seed-2703-1777994985-241586.jsonl",
+        "pass_seed_probe_triplet": false
+      }
+    ],
+    "runs": [
+      {
+        "run_id": "minus025-positive-seed-2703",
+        "seed": 2703,
+        "perturbation": -0.025,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.01,
+        "appendix_c_action_seedable_action_fraction": 0.0,
+        "appendix_c_split_execution_eligible_fraction": 0.0,
+        "normal_form_authoritative_fit_ok_fraction": 0.7049180327868853,
+        "normal_form_sigma080_mu_positive_fraction": 0.0967741935483871,
+        "hook_stream": "outputs/p26/p26g-family-a8-true-basin-buffered-relief-positive-seed2703-probe-v1/minus025-positive-seed-2703/telemetry/simulation-v22-cuda-seed-2703-1777994985-241586.jsonl",
+        "pass_seed_probe_triplet": false
+      },
+      {
+        "run_id": "plus000-positive-seed-2703",
+        "seed": 2703,
+        "perturbation": 0.0,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.09833333333333333,
+        "appendix_c_action_seedable_action_fraction": 0.03333333333333333,
+        "appendix_c_split_execution_eligible_fraction": 0.03333333333333333,
+        "normal_form_authoritative_fit_ok_fraction": 0.39344262295081966,
+        "normal_form_sigma080_mu_positive_fraction": 0.06451612903225806,
+        "hook_stream": "outputs/p26/p26g-family-a8-true-basin-buffered-relief-positive-seed2703-probe-v1/plus000-positive-seed-2703/telemetry/simulation-v22-cuda-seed-2703-1777994985-241587.jsonl",
+        "pass_seed_probe_triplet": true
+      },
+      {
+        "run_id": "plus050-positive-seed-2703",
+        "seed": 2703,
+        "perturbation": 0.05,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.06333333333333334,
+        "appendix_c_action_seedable_action_fraction": 0.016666666666666666,
+        "appendix_c_split_execution_eligible_fraction": 0.016666666666666666,
+        "normal_form_authoritative_fit_ok_fraction": 0.36065573770491804,
+        "normal_form_sigma080_mu_positive_fraction": 0.1935483870967742,
+        "hook_stream": "outputs/p26/p26g-family-a8-true-basin-buffered-relief-positive-seed2703-probe-v1/plus050-positive-seed-2703/telemetry/simulation-v22-cuda-seed-2703-1777994985-241588.jsonl",
+        "pass_seed_probe_triplet": true
+      }
+    ]
+  },
+  "classification": "failed_seed2703_probe_negative_loading_event_only",
+  "primary_findings": [
+    "A8 preserved baseline seed-2703 action/split and repaired the +5% seed-2703 action/split surface relative to A5.",
+    "A8 failed the -2.5% seed-2703 edge: event was nonzero, but action/split remained zero.",
+    "The local inner daughter buffers did not create a true basin across loading signs for seed 2703; they improved positive-loading seedability but disturbed negative-loading action/split eligibility.",
+    "A8 should not be promoted to full all-seed positive-only screening in this form."
+  ],
+  "next_design_implication": "If continuing Family A, reduce or move the daughter buffers off the central axis, or separate negative-loading persistence from positive-loading seedability with off-axis rather than inner-axis buffers.",
+  "step30_assessment": {
+    "eligible_for_step30_validation": false,
+    "reason": "The one-seed positive probe failed before all-seed positive robustness and retained-control validation."
+  },
+  "claim_boundary": {
+    "claim_upgrade_allowed": false,
+    "full_step30_pass_claimed": false
+  }
+}

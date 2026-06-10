@@ -1,0 +1,395 @@
+{
+  "schema_id": "p28_step28_l1r_generalization_probe_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_28",
+  "generated_at_utc": "2026-05-11T06:51:48Z",
+  "purpose": "Test whether selected-region L1r generalizes to a region-class or global true-L1 layer.",
+  "input_refs": {
+    "step21_geometry_search": "experiments/configs/p28_step21_hessian_stable_geometry_search_summary_v1.json",
+    "step22_local_null_flux_test": "experiments/configs/p28_step22_true_l1_flux_on_geometry_qualified_targets_summary_v1.json",
+    "step24_active_null_replication": "experiments/configs/p28_step24_active_null_replication_summary_v1.json",
+    "step27_l1r_closeout": "experiments/configs/p28_step27_l1r_closeout_summary_v1.json"
+  },
+  "input_verdicts": {
+    "step21": "hessian_stable_targets_found_true_L1_test_ready",
+    "step22": "true_L1_direction_feasible_in_geometry_qualified_regions",
+    "step24": "true_L1_direction_reduced_but_still_feasible_under_active_nulls",
+    "step27": "L1r_selected_region_true_hessian_direction_closed"
+  },
+  "promotion_policy": {
+    "L1r": "selected region only",
+    "L1c_candidate_requires": [
+      "multiple region ids in the same region class",
+      "multiple source families",
+      "three-seed coverage",
+      "active-null wins at 0.15 margin >= 60%",
+      "positive mean flux-Hessian delta"
+    ],
+    "global_L1_requires": [
+      "multiple region classes",
+      "multiple source families and envelopes",
+      "active-null replicated wins across region classes",
+      "non-null-competitive behavior"
+    ]
+  },
+  "local_null_summary": {
+    "n": 36,
+    "region_id_count": 3,
+    "region_ids": [
+      "east_organelle_internal_damping_pocket",
+      "east_organelle_moderate_membrane",
+      "east_organelle_pressure_baffle"
+    ],
+    "region_class_count": 2,
+    "region_classes": [
+      "membrane_boundary",
+      "organelle_baffle"
+    ],
+    "source_family_count": 2,
+    "source_families": [
+      "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit"
+    ],
+    "envelope_count": 2,
+    "envelopes": [
+      "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "E2_adaptive_i3_homeostat_off"
+    ],
+    "seed_count": 3,
+    "seeds": [
+      "2701",
+      "2702",
+      "2703"
+    ],
+    "wins_005": 30,
+    "wins_010": 30,
+    "wins_015": 28,
+    "wins_020": 27,
+    "mean_flux_hessian_delta": 0.5480843161657363
+  },
+  "active_null_summary": {
+    "n": 24,
+    "region_id_count": 2,
+    "region_ids": [
+      "east_organelle_moderate_membrane",
+      "east_organelle_pressure_baffle"
+    ],
+    "region_class_count": 2,
+    "region_classes": [
+      "membrane_boundary",
+      "organelle_baffle"
+    ],
+    "source_family_count": 2,
+    "source_families": [
+      "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit"
+    ],
+    "envelope_count": 2,
+    "envelopes": [
+      "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "E2_adaptive_i3_homeostat_off"
+    ],
+    "seed_count": 3,
+    "seeds": [
+      "2701",
+      "2702",
+      "2703"
+    ],
+    "wins_005": 19,
+    "wins_010": 16,
+    "wins_015": 14,
+    "wins_020": 11,
+    "mean_flux_hessian_delta": 0.1480508500361299
+  },
+  "region_id_active_null_summary": {
+    "east_organelle_moderate_membrane": {
+      "n": 12,
+      "region_id_count": 1,
+      "region_ids": [
+        "east_organelle_moderate_membrane"
+      ],
+      "region_class_count": 1,
+      "region_classes": [
+        "membrane_boundary"
+      ],
+      "source_family_count": 2,
+      "source_families": [
+        "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+        "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit"
+      ],
+      "envelope_count": 2,
+      "envelopes": [
+        "E1_p21e_dt_drop_adaptive_homeostat_i3",
+        "E2_adaptive_i3_homeostat_off"
+      ],
+      "seed_count": 3,
+      "seeds": [
+        "2701",
+        "2702",
+        "2703"
+      ],
+      "wins_005": 8,
+      "wins_010": 8,
+      "wins_015": 7,
+      "wins_020": 4,
+      "mean_flux_hessian_delta": 0.12536511127318753
+    },
+    "east_organelle_pressure_baffle": {
+      "n": 12,
+      "region_id_count": 1,
+      "region_ids": [
+        "east_organelle_pressure_baffle"
+      ],
+      "region_class_count": 1,
+      "region_classes": [
+        "organelle_baffle"
+      ],
+      "source_family_count": 2,
+      "source_families": [
+        "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+        "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit"
+      ],
+      "envelope_count": 2,
+      "envelopes": [
+        "E1_p21e_dt_drop_adaptive_homeostat_i3",
+        "E2_adaptive_i3_homeostat_off"
+      ],
+      "seed_count": 3,
+      "seeds": [
+        "2701",
+        "2702",
+        "2703"
+      ],
+      "wins_005": 11,
+      "wins_010": 8,
+      "wins_015": 7,
+      "wins_020": 7,
+      "mean_flux_hessian_delta": 0.17073658879907225
+    }
+  },
+  "region_class_candidates": {
+    "membrane_boundary": {
+      "n": 12,
+      "region_id_count": 1,
+      "region_ids": [
+        "east_organelle_moderate_membrane"
+      ],
+      "region_class_count": 1,
+      "region_classes": [
+        "membrane_boundary"
+      ],
+      "source_family_count": 2,
+      "source_families": [
+        "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+        "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit"
+      ],
+      "envelope_count": 2,
+      "envelopes": [
+        "E1_p21e_dt_drop_adaptive_homeostat_i3",
+        "E2_adaptive_i3_homeostat_off"
+      ],
+      "seed_count": 3,
+      "seeds": [
+        "2701",
+        "2702",
+        "2703"
+      ],
+      "wins_005": 8,
+      "wins_010": 8,
+      "wins_015": 7,
+      "wins_020": 4,
+      "mean_flux_hessian_delta": 0.12536511127318753,
+      "pass_015_rate": 0.5833333333333334,
+      "pass_020_rate": 0.3333333333333333,
+      "eligible_for_L1c_region_class": false,
+      "blocking_reasons": [
+        "requires_multiple_region_ids_per_class",
+        "active_null_strict_margin_rate_below_threshold"
+      ]
+    },
+    "organelle_baffle": {
+      "n": 12,
+      "region_id_count": 1,
+      "region_ids": [
+        "east_organelle_pressure_baffle"
+      ],
+      "region_class_count": 1,
+      "region_classes": [
+        "organelle_baffle"
+      ],
+      "source_family_count": 2,
+      "source_families": [
+        "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+        "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit"
+      ],
+      "envelope_count": 2,
+      "envelopes": [
+        "E1_p21e_dt_drop_adaptive_homeostat_i3",
+        "E2_adaptive_i3_homeostat_off"
+      ],
+      "seed_count": 3,
+      "seeds": [
+        "2701",
+        "2702",
+        "2703"
+      ],
+      "wins_005": 11,
+      "wins_010": 8,
+      "wins_015": 7,
+      "wins_020": 7,
+      "mean_flux_hessian_delta": 0.17073658879907225,
+      "pass_015_rate": 0.5833333333333334,
+      "pass_020_rate": 0.5833333333333334,
+      "eligible_for_L1c_region_class": false,
+      "blocking_reasons": [
+        "requires_multiple_region_ids_per_class",
+        "active_null_strict_margin_rate_below_threshold"
+      ]
+    }
+  },
+  "source_family_active_null_summary": {
+    "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit": {
+      "n": 12,
+      "region_id_count": 2,
+      "region_ids": [
+        "east_organelle_moderate_membrane",
+        "east_organelle_pressure_baffle"
+      ],
+      "region_class_count": 2,
+      "region_classes": [
+        "membrane_boundary",
+        "organelle_baffle"
+      ],
+      "source_family_count": 1,
+      "source_families": [
+        "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit"
+      ],
+      "envelope_count": 2,
+      "envelopes": [
+        "E1_p21e_dt_drop_adaptive_homeostat_i3",
+        "E2_adaptive_i3_homeostat_off"
+      ],
+      "seed_count": 3,
+      "seeds": [
+        "2701",
+        "2702",
+        "2703"
+      ],
+      "wins_005": 11,
+      "wins_010": 10,
+      "wins_015": 9,
+      "wins_020": 6,
+      "mean_flux_hessian_delta": 0.16891829461734212
+    },
+    "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit": {
+      "n": 12,
+      "region_id_count": 2,
+      "region_ids": [
+        "east_organelle_moderate_membrane",
+        "east_organelle_pressure_baffle"
+      ],
+      "region_class_count": 2,
+      "region_classes": [
+        "membrane_boundary",
+        "organelle_baffle"
+      ],
+      "source_family_count": 1,
+      "source_families": [
+        "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit"
+      ],
+      "envelope_count": 2,
+      "envelopes": [
+        "E1_p21e_dt_drop_adaptive_homeostat_i3",
+        "E2_adaptive_i3_homeostat_off"
+      ],
+      "seed_count": 3,
+      "seeds": [
+        "2701",
+        "2702",
+        "2703"
+      ],
+      "wins_005": 8,
+      "wins_010": 6,
+      "wins_015": 5,
+      "wins_020": 5,
+      "mean_flux_hessian_delta": 0.12718340545491766
+    }
+  },
+  "envelope_active_null_summary": {
+    "E1_p21e_dt_drop_adaptive_homeostat_i3": {
+      "n": 12,
+      "region_id_count": 2,
+      "region_ids": [
+        "east_organelle_moderate_membrane",
+        "east_organelle_pressure_baffle"
+      ],
+      "region_class_count": 2,
+      "region_classes": [
+        "membrane_boundary",
+        "organelle_baffle"
+      ],
+      "source_family_count": 2,
+      "source_families": [
+        "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+        "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit"
+      ],
+      "envelope_count": 1,
+      "envelopes": [
+        "E1_p21e_dt_drop_adaptive_homeostat_i3"
+      ],
+      "seed_count": 3,
+      "seeds": [
+        "2701",
+        "2702",
+        "2703"
+      ],
+      "wins_005": 9,
+      "wins_010": 7,
+      "wins_015": 7,
+      "wins_020": 5,
+      "mean_flux_hessian_delta": 0.12218299164413483
+    },
+    "E2_adaptive_i3_homeostat_off": {
+      "n": 12,
+      "region_id_count": 2,
+      "region_ids": [
+        "east_organelle_moderate_membrane",
+        "east_organelle_pressure_baffle"
+      ],
+      "region_class_count": 2,
+      "region_classes": [
+        "membrane_boundary",
+        "organelle_baffle"
+      ],
+      "source_family_count": 2,
+      "source_families": [
+        "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+        "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit"
+      ],
+      "envelope_count": 1,
+      "envelopes": [
+        "E2_adaptive_i3_homeostat_off"
+      ],
+      "seed_count": 3,
+      "seeds": [
+        "2701",
+        "2702",
+        "2703"
+      ],
+      "wins_005": 10,
+      "wins_010": 9,
+      "wins_015": 7,
+      "wins_020": 6,
+      "mean_flux_hessian_delta": 0.17391870842812493
+    }
+  },
+  "verdict": {
+    "status": "L1r_selected_region_only_global_L1_still_blocked",
+    "interpretation": "Step 28 does not promote L1c or global true L1. The active-null-replicated evidence remains restricted to selected region ids, with one region id per represented class. This is sufficient for L1r but insufficient for a region-class or global true-L1 layer."
+  },
+  "next_step": {
+    "recommended_step": "Step 29 - L2 Neutral Curvature-Class Feasibility on L1r Regions",
+    "rationale": "The L1 generalization boundary is now frozen: L1r remains selected-region only and global true L1 remains blocked. It is safe to proceed to neutral L2 feasibility without accidentally backfilling L2 semantics into L1r."
+  }
+}

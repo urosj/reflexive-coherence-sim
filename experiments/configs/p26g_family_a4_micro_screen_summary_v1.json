@@ -1,0 +1,106 @@
+{
+  "schema_name": "P26GFamilyA4MicroScreenSummary",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26g_step_29d",
+  "summary_id": "p26g_family_a4_micro_screen_summary_v1",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "prediction_record_ref": "experiments/configs/p26g_family_a4_prediction_record_v1.json",
+  "static_review_ref": "experiments/configs/p26g_family_a4_micro_screen_static_review_v1.json",
+  "campaign_manifest_ref": "outputs/p26/p26g-family-a4-micro-screen-v1/campaign_manifest.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "grid": {
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1
+  },
+  "steps": 600,
+  "seeds": [2701, 2702, 2703],
+  "run_count": 6,
+  "all_runs_passed": true,
+  "positive_only_screen": true,
+  "detector_or_threshold_changes": false,
+  "solver_changes": false,
+  "paper25_gate_relaxation": false,
+  "candidate_results": {
+    "positive_a4_anchor_persistence": {
+      "2701": {
+        "event": 0.09833333333333333,
+        "action": 0.03333333333333333,
+        "split": 0.03333333333333333,
+        "event_windows": 59,
+        "action_windows": 20,
+        "split_windows": 20,
+        "seed_screen_pass": true
+      },
+      "2702": {
+        "event": 0.09833333333333333,
+        "action": 0.03666666666666667,
+        "split": 0.03666666666666667,
+        "event_windows": 59,
+        "action_windows": 22,
+        "split_windows": 22,
+        "seed_screen_pass": true
+      },
+      "2703": {
+        "event": 0.09833333333333333,
+        "action": 0.03,
+        "split": 0.03,
+        "event_windows": 59,
+        "action_windows": 18,
+        "split_windows": 18,
+        "seed_screen_pass": true
+      },
+      "candidate_screen_pass": true
+    },
+    "positive_a4_half_bridge": {
+      "2701": {
+        "event": 0.013333333333333334,
+        "action": 0.0033333333333333335,
+        "split": 0.0033333333333333335,
+        "event_windows": 8,
+        "action_windows": 2,
+        "split_windows": 2,
+        "seed_screen_pass": true
+      },
+      "2702": {
+        "event": 0.10166666666666667,
+        "action": 0.03333333333333333,
+        "split": 0.03333333333333333,
+        "event_windows": 61,
+        "action_windows": 20,
+        "split_windows": 20,
+        "seed_screen_pass": true
+      },
+      "2703": {
+        "event": 0.10166666666666667,
+        "action": 0.04666666666666667,
+        "split": 0.04666666666666667,
+        "event_windows": 61,
+        "action_windows": 28,
+        "split_windows": 28,
+        "seed_screen_pass": true
+      },
+      "candidate_screen_pass": true
+    }
+  },
+  "candidate_selection": {
+    "selected_candidate": "positive_a4_anchor_persistence",
+    "selection_reason": "Both A4 candidates clear all three positive seeds. positive_a4_anchor_persistence is selected for full validation because action/split persistence is balanced across seeds, while positive_a4_half_bridge remains weak on seed 2701.",
+    "full_validation_required_before_step30": true
+  },
+  "prediction_review": {
+    "a2_a3_field_effect_prediction_supported": true,
+    "interpretation": "The A4 result supports the prediction that A3 over-shifted the central timing basin. Local daughter-anchor persistence restored action/split across seeds without central-bridge escalation."
+  },
+  "gate_review": {
+    "candidate_found": true,
+    "step30_allowed": false,
+    "next_required_action": "run_full_9_run_step29_validation_panel_for_selected_candidate"
+  },
+  "non_claims": [
+    "This is positive-only screen evidence.",
+    "This artifact does not reopen P20 robustness or claim audit.",
+    "The selected candidate must pass full control/positive/holdout validation before Step 30 can proceed."
+  ]
+}

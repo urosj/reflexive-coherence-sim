@@ -1,0 +1,75 @@
+{
+  "checks": {
+    "ca1_bridge_available": true,
+    "future_validation_bounded": true,
+    "next_step_is_feasibility_before_cuda": true,
+    "preferred_generator_is_phase_retention": true,
+    "probe_and_feedback_blocked": true,
+    "source_52b_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "baseline_anchor": {
+      "bridge_step": 190,
+      "family": "50AP / 50AI exact-C0-compatible ring6/cap30 anchor",
+      "observed_boundary": "CA1 at bridge, selector-rich later, no CA2",
+      "selector_step": 280
+    },
+    "class": "phase_retention_fixed_generator_contrast_defined",
+    "future_minimal_validation_if_accepted": {
+      "failure_classes": [
+        "field_retained_selector_lost",
+        "selector_retained_field_not_lifted",
+        "CA1_bridge_reproduced_without_CA2",
+        "component_availability_collapsed"
+      ],
+      "maximum_prepare_rows": 2,
+      "maximum_validation_cells": 6,
+      "phase_windows": [
+        160,
+        190,
+        280
+      ],
+      "row_shape": "baseline + one fixed retention contrast",
+      "success_class": "CA2_phase_retention_component_coavailability_candidate"
+    },
+    "missing_function": "retain field/near support from the CA1 bridge into the later selector-competent phase without explicit probe support",
+    "next_step": {
+      "mode": "analysis_only_feasibility",
+      "purpose": "Check whether the fixed retention contrast can be implemented with existing v22 runner/geometry helpers without changing PDE logic.",
+      "step_id": "52D",
+      "title": "Fixed Phase-Retention Contrast Feasibility"
+    },
+    "not_claimed": [
+      "generator implemented",
+      "CUDA validation dispatched",
+      "CA2 found",
+      "naturalization"
+    ],
+    "preferred_generator": {
+      "allowed_mechanism": "authored initial geometry / ordinary PDE evolution only",
+      "blocked_mechanisms": [
+        "local_c_polarity_probe_v1",
+        "split feedback",
+        "post-split explicit C delta",
+        "moving phase windows after seeing results",
+        "adding geometry variants inside the validation step"
+      ],
+      "description": "A fixed topology contrast that adds a weak carrier/body retention support around the exact-C0 ring6/cap30 anchor, intended to preserve the field/near component into the selector-rich window.",
+      "generator_id": "phase_retention_body_reflux_support"
+    },
+    "source_bridge": {
+      "component_class": "CA1_two_component_coavailability_precursor",
+      "field_focus_fraction": 0.8654675460721196,
+      "load_id": "50AI_core0482_ring6_s00475",
+      "prepare_step": 190,
+      "selector_fraction": 1.0568410097572565,
+      "source_family": "50AI"
+    }
+  },
+  "report": "outputs/p30/step52c-fixed-generator-contrast-design-v1/p30_step52c_fixed_generator_contrast_design_report.md",
+  "schema_name": "P30Step52CFixedGeneratorContrastDesignConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step52c-fixed-generator-contrast-design-v1/p30_step52c_fixed_generator_contrast_design_summary.json",
+  "verdict": "step52c_phase_retention_fixed_generator_contrast_defined_non_promoting"
+}

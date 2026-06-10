@@ -1,0 +1,108 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only_design": true,
+    "cm4_reference_rows_present": true,
+    "late_relation_controls_present": true,
+    "no_additive_repair_contract": true,
+    "source_59t_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 59U defines the smallest CUDA gate allowed by the current composition\nevidence.\n\nThe test must not repair near misses by adding the missing ingredient. It must\nfirst ask whether the on-time CM4 edge relation can be reproduced under the\nsame declared baseline families while matched controls remain off-time or\ncomponent-incomplete.\n",
+  "phase_status": "completed_analysis_only_cuda_gate_design",
+  "post_result_classification": {
+    "interpretation": "The next CUDA run, if executed, should be a preservation/reproduction gate for the on-time relation. It is not a generator proof yet. It decides whether the relation is stable enough to become a legitimate object for later perturbation or naturalization tests.",
+    "next_step": {
+      "mode": "bounded_cuda_then_immediate_classifier",
+      "purpose": "Run the 59U no-intervention gate and classify whether CM4 on-time relation is reproduced and whether controls remain off-time.",
+      "step_id": "59V",
+      "title": "CM4 On-Time Edge Reproduction CUDA Gate"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "cm4_on_time_edge_preservation_cuda_gate_defined",
+    "test_contract": {
+      "allowed_operation": "rerun declared baseline row families with field dumps sufficient for step85/90 relation classification",
+      "failure_classes": [
+        "cm4_reference_not_reproduced_relation_fragile",
+        "controls_become_on_time_relation_regime_more_available_than_archive",
+        "hardware_or_runtime_stratum_sensitive_relation",
+        "field_dump_or_mask_mismatch_unresolved"
+      ],
+      "forbidden_operations": [
+        "add balance context to material-only rows",
+        "add material to balance-only rows",
+        "force route opposition",
+        "change v22/v23 equations",
+        "tune thresholds after seeing output"
+      ],
+      "mode": "bounded_cuda_reproduction_gate",
+      "no_intervention": true,
+      "primary_gate": "on_time_counterbalanced_relation_at_step85",
+      "success_shape": [
+        "CM4 reference rows reproduce relation at step85",
+        "late-relation controls remain off-time or are explicitly reclassified as newly available CM4",
+        "no additive repair is used",
+        "result is classified immediately after CUDA"
+      ]
+    },
+    "test_rows": [
+      {
+        "expected_gate_class": "on_time_cm4_relation_reproduced",
+        "reason": "reference row expressed on-time CM4 relation in the archive",
+        "role": "cm4_reference",
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+      },
+      {
+        "expected_gate_class": "on_time_cm4_relation_reproduced",
+        "reason": "reference row expressed on-time CM4 relation in the archive",
+        "role": "cm4_reference",
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+      },
+      {
+        "expected_gate_class": "on_time_cm4_relation_reproduced",
+        "reason": "reference row expressed on-time CM4 relation in the archive",
+        "role": "cm4_reference",
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+      },
+      {
+        "expected_gate_class": "late_relation_remains_off_time_or_reclassified",
+        "reason": "control reached relation after the recovery-relevant gate and must not be repaired additively",
+        "role": "late_relation_control",
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745"
+      },
+      {
+        "expected_gate_class": "late_relation_remains_off_time_or_reclassified",
+        "reason": "control reached relation after the recovery-relevant gate and must not be repaired additively",
+        "role": "late_relation_control",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+      },
+      {
+        "expected_gate_class": "late_relation_remains_off_time_or_reclassified",
+        "reason": "control reached relation after the recovery-relevant gate and must not be repaired additively",
+        "role": "late_relation_control",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+      },
+      {
+        "expected_gate_class": "late_relation_remains_off_time_or_reclassified",
+        "reason": "control reached relation after the recovery-relevant gate and must not be repaired additively",
+        "role": "late_relation_control",
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753"
+      }
+    ]
+  },
+  "schema_name": "P30Step59UCM4EdgePreservationTestDesignSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_59t": "outputs/p30/step59t-on-time-edge-generator-boundary-v1/p30_step59t_on_time_edge_generator_boundary_summary.json"
+  },
+  "verdict": "step59u_cm4_on_time_edge_preservation_cuda_gate_defined_non_promoting"
+}

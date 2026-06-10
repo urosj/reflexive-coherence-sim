@@ -1,0 +1,312 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "candidate_loaded": true,
+    "seventeen_rows_loaded": true,
+    "source_57g_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 57H guards the Step 57G composite against overfit.\n\n57G found one perfect material-plus-turning composite on the existing 55M\nsurface:\n\n  step85 material mass above the weakest positive,\n  and delta_85_90 J_outward above the weakest positive.\n\nThat is a classifier candidate, not a generator. Because the thresholds are\npositive-envelope thresholds, the composite may simply hug the observed\npositive boundary. 57H therefore asks:\n\n  if one positive row is withheld, does the rule trained on the others still\n  select it?\n  are the selected positives sitting exactly on the threshold?\n  are negatives excluded by a meaningful margin or only barely?\n\nIf it fails this guard, the object remains a useful at90 approach description\nbut not a robust naturalization handle.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "baseline_evaluation": {
+      "false_positive_count": 0,
+      "selected_rows": [
+        {
+          "coformation_class": "TM4_turn_material_coformed_capture",
+          "j_margin": 0.0006025019101798534,
+          "j_value": -0.00034102005884051323,
+          "material_margin": 0.0,
+          "material_value": 6.056342601776123,
+          "post90_material_recovery_pass": true,
+          "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+        },
+        {
+          "coformation_class": "TM4_turn_material_coformed_capture",
+          "j_margin": 0.0,
+          "j_value": -0.0009435219690203667,
+          "material_margin": 1.2546567916870117,
+          "material_value": 7.310999393463135,
+          "post90_material_recovery_pass": true,
+          "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+        },
+        {
+          "coformation_class": "TM4_turn_material_coformed_capture",
+          "j_margin": 0.00039954204112291336,
+          "j_value": -0.0005439799278974533,
+          "material_margin": 1.6532387733459473,
+          "material_value": 7.70958137512207,
+          "post90_material_recovery_pass": true,
+          "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+        }
+      ],
+      "true_positive_count": 3
+    },
+    "candidate": {
+      "false_negative_count": 0,
+      "false_positive_count": 0,
+      "j_direction": "gt",
+      "j_feature": "delta_85_90__j_out",
+      "j_threshold": -0.0009435219690203667,
+      "material_direction": "gt",
+      "material_feature": "step85__mass",
+      "material_threshold": 6.056342601776123,
+      "phase_class": "at90_approach",
+      "selected_count": 3,
+      "selected_rows": [
+        {
+          "coformation_class": "TM4_turn_material_coformed_capture",
+          "j_value": -0.00034102005884051323,
+          "material_value": 6.056342601776123,
+          "post90_material_recovery_pass": true,
+          "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+        },
+        {
+          "coformation_class": "TM4_turn_material_coformed_capture",
+          "j_value": -0.0009435219690203667,
+          "material_value": 7.310999393463135,
+          "post90_material_recovery_pass": true,
+          "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+        },
+        {
+          "coformation_class": "TM4_turn_material_coformed_capture",
+          "j_value": -0.0005439799278974533,
+          "material_value": 7.70958137512207,
+          "post90_material_recovery_pass": true,
+          "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+        }
+      ],
+      "true_positive_count": 3
+    },
+    "interpretation": "57H demotes the perfect 57G composite from robust handle to boundary-envelope classifier. It selects the existing rows only because the thresholds are set by the weakest positives; withholding weak positives raises thresholds enough to lose them. The composite is useful as an at90 approach description, but it should not drive a new CUDA design as if it were a stable naturalization handle.",
+    "leave_one_positive_out_pass_count": 1,
+    "leave_one_positive_out_rows": [
+      {
+        "false_positive_count": 0,
+        "held_j_value": -0.00034102005884051323,
+        "held_material_value": 6.056342601776123,
+        "held_out_passes": false,
+        "held_out_row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741",
+        "j_threshold": -0.0009435219690203667,
+        "material_threshold": 7.310999393463135,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_margin": 0.0,
+            "j_value": -0.0009435219690203667,
+            "material_margin": 0.0,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_margin": 0.00039954204112291336,
+            "j_value": -0.0005439799278974533,
+            "material_margin": 0.39858198165893555,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ]
+      },
+      {
+        "false_positive_count": 0,
+        "held_j_value": -0.0009435219690203667,
+        "held_material_value": 7.310999393463135,
+        "held_out_passes": false,
+        "held_out_row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742",
+        "j_threshold": -0.0005439799278974533,
+        "material_threshold": 6.056342601776123,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_margin": 0.00020295986905694008,
+            "j_value": -0.00034102005884051323,
+            "material_margin": 0.0,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_margin": 0.0,
+            "j_value": -0.0005439799278974533,
+            "material_margin": 1.6532387733459473,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ]
+      },
+      {
+        "false_positive_count": 0,
+        "held_j_value": -0.0005439799278974533,
+        "held_material_value": 7.70958137512207,
+        "held_out_passes": true,
+        "held_out_row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749",
+        "j_threshold": -0.0009435219690203667,
+        "material_threshold": 6.056342601776123,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_margin": 0.0006025019101798534,
+            "j_value": -0.00034102005884051323,
+            "material_margin": 0.0,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_margin": 0.0,
+            "j_value": -0.0009435219690203667,
+            "material_margin": 1.2546567916870117,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_margin": 0.00039954204112291336,
+            "j_value": -0.0005439799278974533,
+            "material_margin": 1.6532387733459473,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ]
+      }
+    ],
+    "nearest_negative_margins": [
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "exclusion_margin": -9.956024587154388e-05,
+        "j_margin": -9.956024587154388e-05,
+        "j_value": -0.0010430822148919106,
+        "material_margin": 0.6653165817260742,
+        "material_value": 6.721659183502197,
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+      },
+      {
+        "coformation_class": "TM1_material_without_turn",
+        "exclusion_margin": -0.001374554354697466,
+        "j_margin": -0.001374554354697466,
+        "j_value": -0.0023180763237178326,
+        "material_margin": 1.4837965965270996,
+        "material_value": 7.540139198303223,
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "exclusion_margin": -0.022054195404052734,
+        "j_margin": 8.724839426577091e-05,
+        "j_value": -0.0008562735747545958,
+        "material_margin": -0.022054195404052734,
+        "material_value": 6.03428840637207,
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "exclusion_margin": -0.09820842742919922,
+        "j_margin": -0.00038405763916671276,
+        "j_value": -0.0013275796081870794,
+        "material_margin": -0.09820842742919922,
+        "material_value": 5.958134174346924,
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2747"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "exclusion_margin": -1.0103397369384766,
+        "j_margin": 0.00011431891471147537,
+        "j_value": -0.0008292030543088913,
+        "material_margin": -1.0103397369384766,
+        "material_value": 5.0460028648376465,
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "exclusion_margin": -1.6277093887329102,
+        "j_margin": -0.0003330849576741457,
+        "j_value": -0.0012766069266945124,
+        "material_margin": -1.6277093887329102,
+        "material_value": 4.428633213043213,
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2754"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "exclusion_margin": -2.4893667697906494,
+        "j_margin": -0.00041493040043860674,
+        "j_value": -0.0013584523694589734,
+        "material_margin": -2.4893667697906494,
+        "material_value": 3.5669758319854736,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2750"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "exclusion_margin": -2.512883186340332,
+        "j_margin": 0.0008916293736547232,
+        "j_value": -5.18925953656435e-05,
+        "material_margin": -2.512883186340332,
+        "material_value": 3.543459415435791,
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2752"
+      }
+    ],
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Close the arc as integration progress; do not launch CUDA from this brittle composite.",
+      "step_id": "57I",
+      "title": "Step 57 Closure"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "composite_handle_is_positive_envelope_boundary_not_robust",
+    "positive_margins": [
+      {
+        "j_margin": 0.0006025019101798534,
+        "j_value": -0.00034102005884051323,
+        "material_margin": 0.0,
+        "material_value": 6.056342601776123,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+      },
+      {
+        "j_margin": 0.0,
+        "j_value": -0.0009435219690203667,
+        "material_margin": 1.2546567916870117,
+        "material_value": 7.310999393463135,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+      },
+      {
+        "j_margin": 0.00039954204112291336,
+        "j_value": -0.0005439799278974533,
+        "material_margin": 1.6532387733459473,
+        "material_value": 7.70958137512207,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+      }
+    ],
+    "robustness_read": {
+      "baseline_perfect_on_existing_surface": true,
+      "leave_one_positive_out_passes_all": false,
+      "not_pre90": true,
+      "phase_class": "at90_approach",
+      "positive_boundary_hugging": true
+    },
+    "zero_margin_positive_count": 2
+  },
+  "schema_name": "P30Step57HCompositeRobustnessGuardSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_56k_summary": "outputs/p30/step56k-pre-recovery-precursor-audit-v1/p30_step56k_pre_recovery_precursor_audit_summary.json",
+    "source_57g_summary": "outputs/p30/step57g-bounded-composite-handle-audit-v1/p30_step57g_bounded_composite_handle_audit_summary.json"
+  },
+  "verdict": "step57h_composite_handle_is_positive_envelope_boundary_not_robust_non_promoting"
+}

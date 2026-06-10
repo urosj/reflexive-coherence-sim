@@ -1,0 +1,287 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_campaign_summary_schema_v1",
+  "title": "p24_campaign_summary_schema_v1",
+  "description": "Schema for P24 campaign summary outputs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "campaign_id",
+    "generated_at_utc",
+    "campaign_status",
+    "campaign_completion_status",
+    "fail_closed_reason_codes",
+    "startup_packet",
+    "stage_summary",
+    "verdict_summary",
+    "comparator_summary",
+    "negative_result_summary",
+    "expansion_summary",
+    "window_checkpoint_coverage",
+    "runtime_enum_lock_policy_id",
+    "runtime_enum_mapping_table_hashes",
+    "prior_provenance",
+    "downgrade_history",
+    "evidence_roots",
+    "canonicalization",
+    "checks"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p24_campaign_summary_schema_v1"
+    },
+    "policy_id": {"type": "string"},
+    "campaign_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "authoritativeness": {
+      "type": "string",
+      "enum": [
+        "authoritative_campaign",
+        "non_authoritative_probe"
+      ]
+    },
+    "campaign_conversion_required": {"type": "boolean"},
+    "rerun_under_campaign_required": {"type": "boolean"},
+    "probe_mode_non_authoritative_flag": {"type": "boolean"},
+    "probe_verdict_policy": {
+      "type": "string",
+      "enum": [
+        "authoritative_verdict_rows",
+        "verdict_rows_omitted",
+        "non_authoritative_probe_result_forced"
+      ]
+    },
+    "authoritative_ladder_claims_blocked": {"type": "boolean"},
+    "campaign_status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "blocked",
+        "partial",
+        "partial_fail_closed",
+        "failed_preflight"
+      ]
+    },
+    "campaign_completion_status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "blocked",
+        "partial",
+        "failed_preflight"
+      ]
+    },
+    "fail_closed_reason_codes": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "startup_packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inherited_root_ids",
+        "upstream_summary_hashes",
+        "selected_cells",
+        "selected_envelopes",
+        "selected_tier",
+        "selected_prior_band",
+        "selected_prior_registry_policy_id",
+        "selected_prior_source_ids",
+        "selected_comparator_package",
+        "selected_comparator_package_id",
+        "selected_window_profile",
+        "selected_checkpoint_profile",
+        "selected_canonicalization_profile_id",
+        "selected_search_budget_profile_id",
+        "campaign_horizon_steps",
+        "allow_probe_split_diagnostics",
+        "policy_bundle_hash"
+      ],
+      "properties": {
+        "inherited_root_ids": {"type": "array", "items": {"type": "string"}},
+        "upstream_summary_hashes": {"type": "array", "items": {"type": "string"}},
+        "selected_cells": {"type": "array", "items": {"type": "string"}},
+        "selected_envelopes": {"type": "array", "items": {"type": "string"}},
+        "selected_tier": {"type": "string"},
+        "selected_prior_band": {"type": "string"},
+        "selected_prior_registry_policy_id": {"type": "string"},
+        "selected_prior_source_ids": {"type": "array", "items": {"type": "string"}},
+        "selected_comparator_package": {"type": "string"},
+        "selected_comparator_package_id": {"type": "string"},
+        "selected_window_profile": {"type": "string"},
+        "selected_checkpoint_profile": {"type": "string"},
+        "selected_canonicalization_profile_id": {"type": "string"},
+        "selected_search_budget_profile_id": {"type": "string"},
+        "campaign_horizon_steps": {"type": "integer"},
+        "allow_probe_split_diagnostics": {"type": "boolean"},
+        "policy_bundle_hash": {"type": "string"}
+      }
+    },
+    "stage_summary": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "verdict_summary": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "comparator_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "comparator_package_id",
+        "required_families",
+        "emitted_families",
+        "minimum_required_set",
+        "minimum_required_set_satisfied",
+        "split_neutral_baseline_present",
+        "prior_band_neighbor_failure_present",
+        "adapt3_adapt50_pair_present",
+        "candidate_vs_nearby_miss_rows_path",
+        "parity_checks",
+        "allowed_differences_applied"
+      ],
+      "properties": {
+        "comparator_package_id": {"type": "string"},
+        "required_families": {"type": "array", "items": {"type": "string"}},
+        "emitted_families": {"type": "array", "items": {"type": "string"}},
+        "minimum_required_set": {"type": "array", "items": {"type": "string"}},
+        "minimum_required_set_satisfied": {"type": "boolean"},
+        "split_neutral_baseline_present": {"type": "boolean"},
+        "prior_band_neighbor_failure_present": {"type": "boolean"},
+        "adapt3_adapt50_pair_present": {"type": "boolean"},
+        "candidate_vs_nearby_miss_rows_path": {"type": "string"},
+        "parity_checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "same_startup_packet_check_passed",
+            "same_tier_check_passed",
+            "same_policy_bundle_check_passed",
+            "same_window_checkpoint_profile_check_passed",
+            "allowed_differences_only_flag"
+          ],
+          "properties": {
+            "same_startup_packet_check_passed": {"type": "boolean"},
+            "same_tier_check_passed": {"type": "boolean"},
+            "same_policy_bundle_check_passed": {"type": "boolean"},
+            "same_window_checkpoint_profile_check_passed": {"type": "boolean"},
+            "allowed_differences_only_flag": {"type": "boolean"}
+          }
+        },
+        "allowed_differences_applied": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "negative_result_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_output_file",
+        "retained_rejection_count",
+        "rejection_class_counts",
+        "reason_code_counts",
+        "next_expansion_boundary_note"
+      ],
+      "properties": {
+        "required_output_file": {"type": "string"},
+        "retained_rejection_count": {"type": "integer"},
+        "rejection_class_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "reason_code_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "next_expansion_boundary_note": {"type": "string"}
+      }
+    },
+    "expansion_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "search_budget_profile_id",
+        "expansion_wave_count",
+        "branch_status_counts",
+        "stop_trigger_counts",
+        "rollback_event_count",
+        "frozen_band_ids",
+        "exhausted_branch_count",
+        "widening_stop_force_rule_passed"
+      ],
+      "properties": {
+        "search_budget_profile_id": {"type": "string"},
+        "expansion_wave_count": {"type": "integer"},
+        "branch_status_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "stop_trigger_counts": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "rollback_event_count": {"type": "integer"},
+        "frozen_band_ids": {"type": "array", "items": {"type": "string"}},
+        "exhausted_branch_count": {"type": "integer"},
+        "widening_stop_force_rule_passed": {"type": "boolean"}
+      }
+    },
+    "window_checkpoint_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "window_profile_id",
+        "checkpoint_profile_id",
+        "window_ids_covered",
+        "checkpoint_ids_covered",
+        "missing_window_ids",
+        "missing_checkpoint_ids",
+        "cross_envelope_comparability_passed"
+      ],
+      "properties": {
+        "window_profile_id": {"type": "string"},
+        "checkpoint_profile_id": {"type": "string"},
+        "window_ids_covered": {"type": "array", "items": {"type": "string"}},
+        "checkpoint_ids_covered": {"type": "array", "items": {"type": "string"}},
+        "missing_window_ids": {"type": "array", "items": {"type": "string"}},
+        "missing_checkpoint_ids": {"type": "array", "items": {"type": "string"}},
+        "cross_envelope_comparability_passed": {"type": "boolean"}
+      }
+    },
+    "runtime_enum_lock_policy_id": {"type": "string"},
+    "runtime_enum_mapping_table_hashes": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "prior_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prior_source_ids",
+        "selected_prior_band",
+        "inside_prior_band_flag",
+        "expansion_step_index",
+        "prior_band_exit_reason_code"
+      ],
+      "properties": {
+        "prior_source_ids": {"type": "array", "items": {"type": "string"}},
+        "selected_prior_band": {"type": "string"},
+        "inside_prior_band_flag": {"type": "boolean"},
+        "expansion_step_index": {"type": "integer"},
+        "prior_band_exit_reason_code": {"type": "string"}
+      }
+    },
+    "downgrade_history": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "evidence_roots": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "canonicalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonicalization_profile_id", "policy_id"],
+      "properties": {
+        "canonicalization_profile_id": {"type": "string"},
+        "policy_id": {"type": "string"}
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

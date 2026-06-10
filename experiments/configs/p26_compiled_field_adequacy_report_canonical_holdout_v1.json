@@ -1,0 +1,116 @@
+{
+  "compile_seconds": 0.0037592469998344313,
+  "compile_timestamp_utc": "2026-05-04T09:06:58+00:00",
+  "compiler_version": "0.3.0",
+  "declared_lane_role": "holdout",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "dx": 0.1,
+  "emitted_artifacts": [
+    "basin_assignment_seed_report",
+    "compatibility_hints_report",
+    "effective_measure_proxy_report",
+    "geometry_summary_report"
+  ],
+  "init_field_path": "outputs/p26/canonical-holdout/init_field.npz",
+  "init_field_sha256": "94c31ca402f4c97f176e4185944ab26196362e0934039c58a8af7eab1e98c816",
+  "interpretation_cautions": [],
+  "lowering_lane": "pde_native",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "nx": 128,
+  "ny": 128,
+  "paper_id": "paper_26",
+  "reports": {
+    "basin_assignment_seed_report": {
+      "basin_label_by_name": {
+        "carrier_support": 1,
+        "left_reservoir": 2,
+        "lower_shell": 5,
+        "right_reservoir": 3,
+        "spindle_core": 6,
+        "upper_shell": 4
+      },
+      "basin_pixel_counts": {
+        "carrier_support": 9224,
+        "left_reservoir": 364,
+        "lower_shell": 254,
+        "right_reservoir": 364,
+        "spindle_core": 732,
+        "upper_shell": 254
+      },
+      "nonzero_label_count": 11192
+    },
+    "compatibility_hints_report": {
+      "declared_corridors": [
+        {
+          "from": "left_reservoir",
+          "name": "left_inlet",
+          "status": "corridor_linked",
+          "to": "spindle_core"
+        },
+        {
+          "from": "spindle_core",
+          "name": "right_outlet",
+          "status": "corridor_linked",
+          "to": "right_reservoir"
+        }
+      ],
+      "isolated_basins": [
+        "carrier_support",
+        "lower_shell",
+        "upper_shell"
+      ]
+    },
+    "effective_measure_proxy_report": {
+      "area_fraction": 0.05322265625,
+      "area_pixels": 872,
+      "c0_max": 0.6454833745956421,
+      "c0_mean": 0.22796882920374628,
+      "threshold": 0.5
+    },
+    "geometry_summary_report": {
+      "composition_mode": "blend",
+      "distance_mode": "euclidean",
+      "primitive_pixel_counts": {
+        "carrier_boundary": 968,
+        "carrier_support": 11192,
+        "left_inlet": 86,
+        "left_reservoir": 364,
+        "lower_clamp": 1422,
+        "lower_shell": 254,
+        "right_outlet": 86,
+        "right_reservoir": 364,
+        "spindle_core": 732,
+        "spindle_guard": 672,
+        "upper_clamp": 1422,
+        "upper_shell": 254
+      },
+      "primitive_type_counts": {
+        "basin": 6,
+        "ridge": 4,
+        "valley": 2
+      },
+      "ridge_asymmetry_primitive_names": [
+        "lower_clamp",
+        "spindle_guard",
+        "upper_clamp"
+      ]
+    }
+  },
+  "representation_adequacy_version": "1.0.0",
+  "requested_artifacts": [
+    "basin_assignment_seed_report",
+    "compatibility_hints_report",
+    "effective_measure_proxy_report",
+    "geometry_summary_report"
+  ],
+  "required_diagnostic_channels_emitted": true,
+  "schema_id": "p26_compiled_field_adequacy_report_v1",
+  "schema_version": "1.0.0",
+  "semantic_authority": "direct_source",
+  "source_adequacy_contract_ref": "experiments/configs/p26_source_adequacy_contract_canonical_bundle_v1.json",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "source_semantics_mode": "compact_kernel",
+  "spec_path": "configs/landscapes/p26-spindle-center-coupling-blocked.json",
+  "spec_sha256": "41d3e8708bb7c82d7ca770ddb2a60f4a6aa28e4cd81bf092bedd6e1052ebbae2",
+  "translation_mode": "lossless_source_normalization"
+}

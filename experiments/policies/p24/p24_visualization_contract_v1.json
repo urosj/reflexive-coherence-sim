@@ -1,0 +1,50 @@
+{
+  "schema_id": "p24_visualization_contract_schema_v1",
+  "policy_id": "p24_visualization_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Define how visualization supports interpretation without overriding authoritative topology/decision channels.",
+  "intent": [
+    "Preserve P1d authority in visual workflows.",
+    "Standardize checkpoint panels for cross-campaign comparisons.",
+    "Expose disagreement explicitly rather than smoothing it away."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Visuals can accidentally become the truth source; this contract prevents that and teaches correct reading order.",
+    "how_to_use": "Require panel titles/captions to include P1d and P1e-v3 side by side with cmp status.",
+    "what_not_to_do": "Do not certify separation/autonomy from visual appearance alone."
+  },
+  "contract": {
+    "required_panel_labels": [
+      "P1d=<taxonomy_shape_class>",
+      "P1e-v3=<taxonomy_shape_class_v3_projection>",
+      "cmp=agreement|disagree"
+    ],
+    "required_window_ids": [
+      "growth_window",
+      "maturation_window",
+      "differentiation_window",
+      "bifurcation_onset_window",
+      "redistribution_window",
+      "persistence_window"
+    ],
+    "required_checkpoint_ids": [
+      "pre_growth",
+      "mature_parent",
+      "pre_bifurcation",
+      "immediate_post_bifurcation",
+      "late_redistribution",
+      "persistence_tail"
+    ],
+    "window_checkpoint_contract_policy_id": "p24_window_checkpoint_contract_v1",
+    "window_panel_correspondence_required": true,
+    "non_override_rules": {
+      "p1d_authoritative": true,
+      "p1ev3_projection_diagnostic_only": true,
+      "visual_evidence_non_certifying": true
+    }
+  }
+}

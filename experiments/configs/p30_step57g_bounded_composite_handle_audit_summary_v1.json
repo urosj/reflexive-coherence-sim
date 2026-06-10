@@ -1,0 +1,973 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "bounded_feature_families": true,
+    "seventeen_rows_loaded": true,
+    "source_57f_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 57G tests one bounded composite class over existing rows.\n\n57F showed that pre90 material growth is a real local handle but leaks on the\nbroader 55M surface. It also identified the missing object as turning-readiness\nor context coupling beyond material growth.\n\n57G therefore does not run a new CUDA panel and does not search arbitrary\nfeatures. It tests only conjunctive rules of the form:\n\n  material-readiness feature\n  AND\n  J_outward / J_turning-readiness feature\n\nThe thresholds are positive-envelope thresholds over the existing 56K labels.\nThat makes the result a classifier candidate only. If a composite separates\nthe existing surface, the next step must audit robustness and overfit before\nany naturalization claim or new design run.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "at90_perfect_composite_candidates": [
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 0,
+        "j_direction": "gt",
+        "j_feature": "delta_85_90__j_out",
+        "j_threshold": -0.0009435219690203667,
+        "material_direction": "gt",
+        "material_feature": "step85__mass",
+        "material_threshold": 6.056342601776123,
+        "phase_class": "at90_approach",
+        "selected_count": 3,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.00034102005884051323,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0009435219690203667,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0005439799278974533,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      }
+    ],
+    "best_candidate": {
+      "false_negative_count": 0,
+      "false_positive_count": 0,
+      "j_direction": "gt",
+      "j_feature": "delta_85_90__j_out",
+      "j_threshold": -0.0009435219690203667,
+      "material_direction": "gt",
+      "material_feature": "step85__mass",
+      "material_threshold": 6.056342601776123,
+      "phase_class": "at90_approach",
+      "selected_count": 3,
+      "selected_rows": [
+        {
+          "coformation_class": "TM4_turn_material_coformed_capture",
+          "j_value": -0.00034102005884051323,
+          "material_value": 6.056342601776123,
+          "post90_material_recovery_pass": true,
+          "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+        },
+        {
+          "coformation_class": "TM4_turn_material_coformed_capture",
+          "j_value": -0.0009435219690203667,
+          "material_value": 7.310999393463135,
+          "post90_material_recovery_pass": true,
+          "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+        },
+        {
+          "coformation_class": "TM4_turn_material_coformed_capture",
+          "j_value": -0.0005439799278974533,
+          "material_value": 7.70958137512207,
+          "post90_material_recovery_pass": true,
+          "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+        }
+      ],
+      "true_positive_count": 3
+    },
+    "candidate_count": 33,
+    "interpretation": "57G finds whether a bounded material-plus-turning composite can select post90 recovery on the existing 55M surface. A perfect result is still a classifier candidate only because thresholds are label-envelope thresholds over existing rows; it must pass a robustness guard before guiding any new CUDA design.",
+    "j_features": [
+      "delta_70_75__j_out",
+      "delta_70_90__j_out",
+      "delta_75_80__j_out",
+      "delta_80_85__j_out",
+      "delta_80_90__j_out",
+      "delta_85_90__j_out",
+      "step70__j_out",
+      "step75__j_out",
+      "step80__j_out",
+      "step85__j_out",
+      "step90__j_out"
+    ],
+    "material_features": [
+      "step70__mass",
+      "step80__mass",
+      "step85__mass"
+    ],
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Audit whether the at90-approach composite is a stable classifier or only a label-envelope artifact.",
+      "step_id": "57H",
+      "title": "Composite Robustness Guard"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "at90_approach_material_turning_composite_selects_post90_recovery_existing_surface",
+    "perfect_composite_candidates": [
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 0,
+        "j_direction": "gt",
+        "j_feature": "delta_85_90__j_out",
+        "j_threshold": -0.0009435219690203667,
+        "material_direction": "gt",
+        "material_feature": "step85__mass",
+        "material_threshold": 6.056342601776123,
+        "phase_class": "at90_approach",
+        "selected_count": 3,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.00034102005884051323,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0009435219690203667,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0005439799278974533,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      }
+    ],
+    "pre90_perfect_composite_candidates": [],
+    "top_composite_candidates": [
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 0,
+        "j_direction": "gt",
+        "j_feature": "delta_85_90__j_out",
+        "j_threshold": -0.0009435219690203667,
+        "material_direction": "gt",
+        "material_feature": "step85__mass",
+        "material_threshold": 6.056342601776123,
+        "phase_class": "at90_approach",
+        "selected_count": 3,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.00034102005884051323,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0009435219690203667,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0005439799278974533,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 1,
+        "j_direction": "gt",
+        "j_feature": "delta_85_90__j_out",
+        "j_threshold": -0.0009435219690203667,
+        "material_direction": "gt",
+        "material_feature": "step80__mass",
+        "material_threshold": 3.853699207305908,
+        "phase_class": "at90_approach",
+        "selected_count": 4,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.00034102005884051323,
+            "material_value": 4.4725775718688965,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0009435219690203667,
+            "material_value": 3.853699207305908,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": -0.0008562735747545958,
+            "material_value": 4.326728343963623,
+            "post90_material_recovery_pass": false,
+            "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0005439799278974533,
+            "material_value": 5.525522232055664,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 2,
+        "j_direction": "gt",
+        "j_feature": "delta_70_75__j_out",
+        "j_threshold": -0.001259262891835533,
+        "material_direction": "gt",
+        "material_feature": "step85__mass",
+        "material_threshold": 6.056342601776123,
+        "phase_class": "pre90",
+        "selected_count": 5,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.001259262891835533,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.0018264979589730501,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": 0.004096234682947397,
+            "material_value": 7.540139198303223,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": 0.004194061737507582,
+            "material_value": 6.721659183502197,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.005616005975753069,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 2,
+        "j_direction": "lt",
+        "j_feature": "delta_75_80__j_out",
+        "j_threshold": -0.0011587043991312385,
+        "material_direction": "gt",
+        "material_feature": "step85__mass",
+        "material_threshold": 6.056342601776123,
+        "phase_class": "pre90",
+        "selected_count": 5,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0011587043991312385,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.002558060921728611,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": -0.005309493048116565,
+            "material_value": 7.540139198303223,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": -0.0036580320447683334,
+            "material_value": 6.721659183502197,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.002243136055767536,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 2,
+        "j_direction": "gt",
+        "j_feature": "delta_80_85__j_out",
+        "j_threshold": -0.000841422937810421,
+        "material_direction": "gt",
+        "material_feature": "step85__mass",
+        "material_threshold": 6.056342601776123,
+        "phase_class": "pre90",
+        "selected_count": 5,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.000841422937810421,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.0019764574244618416,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": 0.0024881151039153337,
+            "material_value": 7.540139198303223,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": 0.0006250455044209957,
+            "material_value": 6.721659183502197,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.003393367864191532,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 2,
+        "j_direction": "lt",
+        "j_feature": "step70__j_out",
+        "j_threshold": 0.004816877190023661,
+        "material_direction": "gt",
+        "material_feature": "step85__mass",
+        "material_threshold": 6.056342601776123,
+        "phase_class": "pre90",
+        "selected_count": 5,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -8.411020098719746e-05,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.0031295313965529203,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": 0.004211119841784239,
+            "material_value": 7.540139198303223,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": 0.004774018656462431,
+            "material_value": 6.721659183502197,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.004816877190023661,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 2,
+        "j_direction": "gt",
+        "j_feature": "step75__j_out",
+        "j_threshold": -0.0013433730928227305,
+        "material_direction": "gt",
+        "material_feature": "step85__mass",
+        "material_threshold": 6.056342601776123,
+        "phase_class": "pre90",
+        "selected_count": 5,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0013433730928227305,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.0049560293555259705,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": 0.008307354524731636,
+            "material_value": 7.540139198303223,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": 0.008968080393970013,
+            "material_value": 6.721659183502197,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.01043288316577673,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 2,
+        "j_direction": "lt",
+        "j_feature": "step80__j_out",
+        "j_threshold": 0.008189747110009193,
+        "material_direction": "gt",
+        "material_feature": "step85__mass",
+        "material_threshold": 6.056342601776123,
+        "phase_class": "pre90",
+        "selected_count": 5,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.002502077491953969,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.0023979684337973595,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": 0.0029978614766150713,
+            "material_value": 7.540139198303223,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": 0.005310048349201679,
+            "material_value": 6.721659183502197,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.008189747110009193,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 2,
+        "j_direction": "gt",
+        "j_feature": "step85__j_out",
+        "j_threshold": -0.00334350042976439,
+        "material_direction": "gt",
+        "material_feature": "step85__mass",
+        "material_threshold": 6.056342601776123,
+        "phase_class": "pre90",
+        "selected_count": 5,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.00334350042976439,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.004374425858259201,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": 0.005485976580530405,
+            "material_value": 7.540139198303223,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": 0.005935093853622675,
+            "material_value": 6.721659183502197,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.011583114974200726,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 2,
+        "j_direction": "gt",
+        "j_feature": "delta_80_90__j_out",
+        "j_threshold": -0.0011824429966509342,
+        "material_direction": "gt",
+        "material_feature": "step80__mass",
+        "material_threshold": 3.853699207305908,
+        "phase_class": "at90_approach",
+        "selected_count": 5,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0011824429966509342,
+            "material_value": 4.4725775718688965,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.001032935455441475,
+            "material_value": 3.853699207305908,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": 0.00017003878019750118,
+            "material_value": 4.53019905090332,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": -0.00041803671047091484,
+            "material_value": 4.253868579864502,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.002849387936294079,
+            "material_value": 5.525522232055664,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 2,
+        "j_direction": "gt",
+        "j_feature": "delta_70_90__j_out",
+        "j_threshold": -0.0036004102876177058,
+        "material_direction": "gt",
+        "material_feature": "step85__mass",
+        "material_threshold": 6.056342601776123,
+        "phase_class": "at90_approach",
+        "selected_count": 5,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0036004102876177058,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.00030137249268591404,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": -0.0010432195849716663,
+            "material_value": 7.540139198303223,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": 0.00011799298226833344,
+            "material_value": 6.721659183502197,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.006222257856279612,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 2,
+        "j_direction": "gt",
+        "j_feature": "delta_80_90__j_out",
+        "j_threshold": -0.0011824429966509342,
+        "material_direction": "gt",
+        "material_feature": "step85__mass",
+        "material_threshold": 6.056342601776123,
+        "phase_class": "at90_approach",
+        "selected_count": 5,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0011824429966509342,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.001032935455441475,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": 0.00017003878019750118,
+            "material_value": 7.540139198303223,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": -0.00041803671047091484,
+            "material_value": 6.721659183502197,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.002849387936294079,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 2,
+        "j_direction": "gt",
+        "j_feature": "step90__j_out",
+        "j_threshold": -0.0036845204886049032,
+        "material_direction": "gt",
+        "material_feature": "step85__mass",
+        "material_threshold": 6.056342601776123,
+        "phase_class": "at90_approach",
+        "selected_count": 5,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0036845204886049032,
+            "material_value": 6.056342601776123,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.0034309038892388344,
+            "material_value": 7.310999393463135,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": 0.0031679002568125725,
+            "material_value": 7.540139198303223,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": 0.004892011638730764,
+            "material_value": 6.721659183502197,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.011039135046303272,
+            "material_value": 7.70958137512207,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 3,
+        "j_direction": "gt",
+        "j_feature": "delta_70_75__j_out",
+        "j_threshold": -0.001259262891835533,
+        "material_direction": "gt",
+        "material_feature": "step80__mass",
+        "material_threshold": 3.853699207305908,
+        "phase_class": "pre90",
+        "selected_count": 6,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.001259262891835533,
+            "material_value": 4.4725775718688965,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.0018264979589730501,
+            "material_value": 3.853699207305908,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": 0.0015994629357010126,
+            "material_value": 4.326728343963623,
+            "post90_material_recovery_pass": false,
+            "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": 0.004096234682947397,
+            "material_value": 4.53019905090332,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": 0.004194061737507582,
+            "material_value": 4.253868579864502,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.005616005975753069,
+            "material_value": 5.525522232055664,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 3,
+        "j_direction": "lt",
+        "j_feature": "delta_75_80__j_out",
+        "j_threshold": -0.0011587043991312385,
+        "material_direction": "gt",
+        "material_feature": "step80__mass",
+        "material_threshold": 3.853699207305908,
+        "phase_class": "pre90",
+        "selected_count": 6,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.0011587043991312385,
+            "material_value": 4.4725775718688965,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.002558060921728611,
+            "material_value": 3.853699207305908,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": -0.00221184897236526,
+            "material_value": 4.326728343963623,
+            "post90_material_recovery_pass": false,
+            "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": -0.005309493048116565,
+            "material_value": 4.53019905090332,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": -0.0036580320447683334,
+            "material_value": 4.253868579864502,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.002243136055767536,
+            "material_value": 5.525522232055664,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      },
+      {
+        "false_negative_count": 0,
+        "false_positive_count": 3,
+        "j_direction": "gt",
+        "j_feature": "delta_80_85__j_out",
+        "j_threshold": -0.000841422937810421,
+        "material_direction": "gt",
+        "material_feature": "step80__mass",
+        "material_threshold": 3.853699207305908,
+        "phase_class": "pre90",
+        "selected_count": 6,
+        "selected_rows": [
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": -0.000841422937810421,
+            "material_value": 4.4725775718688965,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.0019764574244618416,
+            "material_value": 3.853699207305908,
+            "post90_material_recovery_pass": true,
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": -0.00041618465911597013,
+            "material_value": 4.326728343963623,
+            "post90_material_recovery_pass": false,
+            "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745"
+          },
+          {
+            "coformation_class": "TM1_material_without_turn",
+            "j_value": 0.0024881151039153337,
+            "material_value": 4.53019905090332,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+          },
+          {
+            "coformation_class": "TM0_no_turn_material_coformation",
+            "j_value": 0.0006250455044209957,
+            "material_value": 4.253868579864502,
+            "post90_material_recovery_pass": false,
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          },
+          {
+            "coformation_class": "TM4_turn_material_coformed_capture",
+            "j_value": 0.003393367864191532,
+            "material_value": 5.525522232055664,
+            "post90_material_recovery_pass": true,
+            "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          }
+        ],
+        "true_positive_count": 3
+      }
+    ]
+  },
+  "schema_name": "P30Step57GBoundedCompositeHandleAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_56k_summary": "outputs/p30/step56k-pre-recovery-precursor-audit-v1/p30_step56k_pre_recovery_precursor_audit_summary.json",
+    "source_57f_summary": "outputs/p30/step57f-local-handle-general-precursor-reconciliation-v1/p30_step57f_local_handle_general_precursor_reconciliation_summary.json"
+  },
+  "verdict": "step57g_at90_approach_material_turning_composite_selects_post90_recovery_existing_surface_non_promoting"
+}

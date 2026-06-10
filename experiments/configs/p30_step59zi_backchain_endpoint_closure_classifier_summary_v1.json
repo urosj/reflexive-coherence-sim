@@ -1,0 +1,384 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "analysis_only": true,
+    "classification_complete": true,
+    "component_summaries_loaded": true,
+    "full_backchain_present": true,
+    "rows_loaded": true,
+    "source_59zh_expected_class": true
+  },
+  "date": "2026-06-01",
+  "intro": "Step 59ZI classifies the Step 59ZH result against endpoint closure.\n\n59ZH found one fresh row that passes the decomposed 59ZD backchain. That is a\nreal observation, but it is not automatically a passing 59ZB selector. The\nbackchain was assembled from component thresholds:\n\n  preloaded band at step80\n  sufficient 80->85 arrival\n  retained margin\n  gate opposition\n\nComponentwise thresholds can pass while the endpoint mass floor still fails.\n59ZI therefore asks whether the backchain pass actually closes the endpoint\nselector, or whether it exposes a composability gap between parts and the\nobserved whole.\n",
+  "phase_status": "completed_analysis_only_backchain_endpoint_closure_classifier",
+  "post_result_classification": {
+    "classified_rows": [
+      {
+        "backchain_class": "near_backchain_condition",
+        "backchain_parts": {
+          "gate_opposition": true,
+          "margin_retained": true,
+          "preloaded_band": false,
+          "sufficient_gate_arrival": true
+        },
+        "band_mass80": 3.7832648754119873,
+        "band_mass85": 5.649423122406006,
+        "component": "52e_retention",
+        "endpoint_59zb_closure": false,
+        "endpoint_closure_class": "near_backchain_without_endpoint_closure",
+        "endpoint_historical_closure": false,
+        "fresh_route_class": "fresh_near_backchain",
+        "historical_gate85_floor": 6.056342601776123,
+        "historical_gate85_floor_pass": false,
+        "margin_retained": true,
+        "mass_delta_80_85": 1.8661582469940186,
+        "missing_parts": [
+          "preloaded_band"
+        ],
+        "opposition85": true,
+        "route": "primary_opposition_completion",
+        "row_id": "52e_prepare_52E_phase_retention_body_reflux_support_seed2767",
+        "seed": 2767,
+        "selector_mass_floor": 6.0,
+        "selector_mass_floor_pass": false
+      },
+      {
+        "backchain_class": "relation_scaffold_without_material_arrival",
+        "backchain_parts": {
+          "gate_opposition": true,
+          "margin_retained": true,
+          "preloaded_band": false,
+          "sufficient_gate_arrival": false
+        },
+        "band_mass80": 2.3078389167785645,
+        "band_mass85": 3.47710919380188,
+        "component": "52e_retention",
+        "endpoint_59zb_closure": false,
+        "endpoint_closure_class": "incomplete_backchain_without_endpoint_closure",
+        "endpoint_historical_closure": false,
+        "fresh_route_class": "fresh_route_incomplete",
+        "historical_gate85_floor": 6.056342601776123,
+        "historical_gate85_floor_pass": false,
+        "margin_retained": true,
+        "mass_delta_80_85": 1.1692702770233154,
+        "missing_parts": [
+          "preloaded_band",
+          "sufficient_gate_arrival"
+        ],
+        "opposition85": true,
+        "route": "primary_opposition_completion",
+        "row_id": "52e_prepare_52E_phase_retention_body_reflux_support_seed2768",
+        "seed": 2768,
+        "selector_mass_floor": 6.0,
+        "selector_mass_floor_pass": false
+      },
+      {
+        "backchain_class": "backchain_condition_absent",
+        "backchain_parts": {
+          "gate_opposition": false,
+          "margin_retained": false,
+          "preloaded_band": true,
+          "sufficient_gate_arrival": false
+        },
+        "band_mass80": 5.241375923156738,
+        "band_mass85": 6.406911849975586,
+        "component": "52e_retention",
+        "endpoint_59zb_closure": false,
+        "endpoint_closure_class": "incomplete_backchain_without_endpoint_closure",
+        "endpoint_historical_closure": false,
+        "fresh_route_class": "fresh_route_incomplete",
+        "historical_gate85_floor": 6.056342601776123,
+        "historical_gate85_floor_pass": true,
+        "margin_retained": false,
+        "mass_delta_80_85": 1.1655359268188477,
+        "missing_parts": [
+          "sufficient_gate_arrival",
+          "margin_retained",
+          "gate_opposition"
+        ],
+        "opposition85": false,
+        "route": "primary_opposition_completion",
+        "row_id": "52e_prepare_52E_phase_retention_body_reflux_support_seed2769",
+        "seed": 2769,
+        "selector_mass_floor": 6.0,
+        "selector_mass_floor_pass": true
+      },
+      {
+        "backchain_class": "near_backchain_condition",
+        "backchain_parts": {
+          "gate_opposition": true,
+          "margin_retained": false,
+          "preloaded_band": true,
+          "sufficient_gate_arrival": true
+        },
+        "band_mass80": 4.7640581130981445,
+        "band_mass85": 8.076521873474121,
+        "component": "53j_context",
+        "component_overall_class": "fixed_context_role_available_singleton_or_partial",
+        "component_row_class": null,
+        "endpoint_59zb_closure": false,
+        "endpoint_closure_class": "near_backchain_without_endpoint_closure",
+        "endpoint_historical_closure": false,
+        "fresh_route_class": "fresh_near_backchain",
+        "historical_gate85_floor": 6.056342601776123,
+        "historical_gate85_floor_pass": true,
+        "margin_retained": false,
+        "mass_delta_80_85": 3.3124637603759766,
+        "missing_parts": [
+          "margin_retained"
+        ],
+        "opposition85": true,
+        "route": "primary_opposition_completion",
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2770",
+        "seed": 2770,
+        "seed_context_class": "split_unmarked_domain_late_context_sequence",
+        "selector_available": null,
+        "selector_mass_floor": 6.0,
+        "selector_mass_floor_pass": true,
+        "split_onset_steps": [
+          50,
+          70,
+          110
+        ],
+        "split_taxonomy_class": "split_onset_surface_present_roles_unresolved"
+      },
+      {
+        "backchain_class": "backchain_condition_absent",
+        "backchain_parts": {
+          "gate_opposition": false,
+          "margin_retained": true,
+          "preloaded_band": false,
+          "sufficient_gate_arrival": false
+        },
+        "band_mass80": 1.7363312244415283,
+        "band_mass85": 2.3333654403686523,
+        "component": "53j_context",
+        "component_overall_class": "fixed_context_role_available_singleton_or_partial",
+        "component_row_class": null,
+        "endpoint_59zb_closure": false,
+        "endpoint_closure_class": "incomplete_backchain_without_endpoint_closure",
+        "endpoint_historical_closure": false,
+        "fresh_route_class": "fresh_route_incomplete",
+        "historical_gate85_floor": 6.056342601776123,
+        "historical_gate85_floor_pass": false,
+        "margin_retained": true,
+        "mass_delta_80_85": 0.597034215927124,
+        "missing_parts": [
+          "preloaded_band",
+          "sufficient_gate_arrival",
+          "gate_opposition"
+        ],
+        "opposition85": false,
+        "route": "primary_opposition_completion",
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2771",
+        "seed": 2771,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "selector_available": null,
+        "selector_mass_floor": 6.0,
+        "selector_mass_floor_pass": false,
+        "split_onset_steps": [
+          50,
+          100
+        ],
+        "split_taxonomy_class": "split_onset_surface_present_roles_unresolved"
+      },
+      {
+        "backchain_class": "arrival_opposition_without_preload_or_margin",
+        "backchain_parts": {
+          "gate_opposition": true,
+          "margin_retained": false,
+          "preloaded_band": false,
+          "sufficient_gate_arrival": true
+        },
+        "band_mass80": 3.0916965007781982,
+        "band_mass85": 4.951816558837891,
+        "component": "53j_context",
+        "component_overall_class": "fixed_context_role_available_singleton_or_partial",
+        "component_row_class": null,
+        "endpoint_59zb_closure": false,
+        "endpoint_closure_class": "incomplete_backchain_without_endpoint_closure",
+        "endpoint_historical_closure": false,
+        "fresh_route_class": "fresh_route_incomplete",
+        "historical_gate85_floor": 6.056342601776123,
+        "historical_gate85_floor_pass": false,
+        "margin_retained": false,
+        "mass_delta_80_85": 1.8601200580596924,
+        "missing_parts": [
+          "preloaded_band",
+          "margin_retained"
+        ],
+        "opposition85": true,
+        "route": "primary_opposition_completion",
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2772",
+        "seed": 2772,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "selector_available": null,
+        "selector_mass_floor": 6.0,
+        "selector_mass_floor_pass": false,
+        "split_onset_steps": [
+          50,
+          70,
+          110,
+          240,
+          260
+        ],
+        "split_taxonomy_class": "split_onset_surface_present_roles_unresolved"
+      },
+      {
+        "backchain_class": "backchain_condition_absent",
+        "backchain_parts": {
+          "gate_opposition": false,
+          "margin_retained": true,
+          "preloaded_band": false,
+          "sufficient_gate_arrival": true
+        },
+        "band_mass80": 1.6477789878845215,
+        "band_mass85": 3.427732467651367,
+        "component": "53p_margin",
+        "component_overall_class": "pre_domain_selector_not_available_in_extension_rows",
+        "component_row_class": "selector_not_available_no_full_sequence",
+        "endpoint_59zb_closure": false,
+        "endpoint_closure_class": "incomplete_backchain_without_endpoint_closure",
+        "endpoint_historical_closure": false,
+        "fresh_route_class": "fresh_route_incomplete",
+        "historical_gate85_floor": 6.056342601776123,
+        "historical_gate85_floor_pass": false,
+        "margin_retained": true,
+        "mass_delta_80_85": 1.7799534797668457,
+        "missing_parts": [
+          "preloaded_band",
+          "gate_opposition"
+        ],
+        "opposition85": false,
+        "route": "secondary_margin_stress",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2773",
+        "seed": 2773,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "selector_available": false,
+        "selector_mass_floor": 6.0,
+        "selector_mass_floor_pass": false,
+        "split_onset_steps": [
+          130,
+          180,
+          270
+        ],
+        "split_taxonomy_class": "split_onset_surface_present_roles_unresolved"
+      },
+      {
+        "backchain_class": "arrival_opposition_without_preload_or_margin",
+        "backchain_parts": {
+          "gate_opposition": true,
+          "margin_retained": false,
+          "preloaded_band": false,
+          "sufficient_gate_arrival": true
+        },
+        "band_mass80": 2.539515972137451,
+        "band_mass85": 4.530741214752197,
+        "component": "53p_margin",
+        "component_overall_class": "pre_domain_selector_not_available_in_extension_rows",
+        "component_row_class": "selector_not_available_no_full_sequence",
+        "endpoint_59zb_closure": false,
+        "endpoint_closure_class": "incomplete_backchain_without_endpoint_closure",
+        "endpoint_historical_closure": false,
+        "fresh_route_class": "fresh_route_incomplete",
+        "historical_gate85_floor": 6.056342601776123,
+        "historical_gate85_floor_pass": false,
+        "margin_retained": false,
+        "mass_delta_80_85": 1.991225242614746,
+        "missing_parts": [
+          "preloaded_band",
+          "margin_retained"
+        ],
+        "opposition85": true,
+        "route": "secondary_margin_stress",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2774",
+        "seed": 2774,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "selector_available": false,
+        "selector_mass_floor": 6.0,
+        "selector_mass_floor_pass": false,
+        "split_onset_steps": [
+          40,
+          140
+        ],
+        "split_taxonomy_class": "split_onset_surface_present_roles_unresolved"
+      },
+      {
+        "backchain_class": "backchain_condition_pass",
+        "backchain_parts": {
+          "gate_opposition": true,
+          "margin_retained": true,
+          "preloaded_band": true,
+          "sufficient_gate_arrival": true
+        },
+        "band_mass80": 3.94075083732605,
+        "band_mass85": 5.720731735229492,
+        "component": "53p_margin",
+        "component_overall_class": "pre_domain_selector_not_available_in_extension_rows",
+        "component_row_class": "selector_not_available_no_full_sequence",
+        "endpoint_59zb_closure": false,
+        "endpoint_closure_class": "backchain_pass_without_selector_endpoint_closure",
+        "endpoint_historical_closure": false,
+        "fresh_route_class": "fresh_full_backchain_pass",
+        "historical_gate85_floor": 6.056342601776123,
+        "historical_gate85_floor_pass": false,
+        "margin_retained": true,
+        "mass_delta_80_85": 1.7799808979034424,
+        "missing_parts": [],
+        "opposition85": true,
+        "route": "secondary_margin_stress",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2775",
+        "seed": 2775,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "selector_available": false,
+        "selector_mass_floor": 6.0,
+        "selector_mass_floor_pass": false,
+        "split_onset_steps": [],
+        "split_taxonomy_class": "split_onset_surface_absent"
+      }
+    ],
+    "component_overall_classes": {
+      "52e_retention": "component_availability_collapsed",
+      "53j_context": "fixed_context_role_available_singleton_or_partial",
+      "53p_margin": "pre_domain_selector_not_available_in_extension_rows"
+    },
+    "endpoint_closed_count": 0,
+    "full_backchain_count": 1,
+    "full_backchain_without_endpoint_count": 1,
+    "interpretation": "59ZH found a fresh decomposed-backchain pass, but 59ZI shows it does not close the 59ZB endpoint selector. The pass row satisfies component thresholds for preload, arrival, margin, and opposition, while remaining below the endpoint gate-mass floor. This is a concrete component-composability warning: passing independently defined parts is not the same as expressing the observed whole.",
+    "next_step": {
+      "mode": "analysis_only_before_more_cuda",
+      "purpose": "Revise the 59ZD backchain so endpoint closure is an explicit rung, then re-audit legacy and fresh rows before treating any completion route as a generator candidate.",
+      "step_id": "59ZJ",
+      "title": "Endpoint-Closed Backchain Revision"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "componentwise_backchain_pass_without_endpoint_selector_closure",
+    "selector_available_full_backchain_count": 0,
+    "thresholds": {
+      "historical_min_band_mass80": 3.853699207305908,
+      "historical_min_band_mass85": 6.056342601776123,
+      "historical_min_mass_acceleration": -0.21805286407470703,
+      "historical_min_mass_delta_80_85": 1.5837650299072266,
+      "historical_min_outer_ring_mass80": 0.22468301653862,
+      "selector_mass_floor_59zb": 6.0
+    }
+  },
+  "schema_name": "P30Step59ZIBackchainEndpointClosureClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_59zb": "outputs/p30/step59zb-fresh-seed-availability-result-classifier-v1/p30_step59zb_fresh_seed_availability_result_classifier_summary.json",
+    "source_59zd": "outputs/p30/step59zd-gate-time-mass-arrival-generator-backchain-v1/p30_step59zd_gate_time_mass_arrival_generator_backchain_summary.json",
+    "source_59zh": "outputs/p30/step59zh-fresh-completion-route-availability-gate-v1/p30_step59zh_fresh_completion_route_availability_gate_summary.json"
+  },
+  "verdict": "step59zi_componentwise_backchain_pass_without_endpoint_closure_non_promoting"
+}

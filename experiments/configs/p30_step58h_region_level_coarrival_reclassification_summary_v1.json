@@ -1,0 +1,58 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "no_positive_reference_spatial_separator": true,
+    "source_58g_expected_class": true,
+    "surplus_unique_spatial_present": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 58H reclassifies the 58G result.\n\n58G did not show that positive references share a cellwise spatial co-arrival\nsignature. The surplus row was actually unique in the opposite direction: low\nmass-weighted/noncollapse overlap in the inner band, while still satisfying\nthe scalar synchronized-co-arrival condition.\n\nThat changes the interpretation. The retained object is not:\n\n  material cells and non-collapsing J cells are the same cells.\n\nIt is closer to:\n\n  the local support band contains enough material,\n  while the band-level vector context does not collapse.\n\nIn other words, robustness may require region-level complementarity rather\nthan cellwise co-location. The material-bearing cells can be embedded in a\nbroader support context whose unweighted field phase supplies the condition.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "interpretation": "58H blocks the tempting but unsupported reading that robustness requires material/J co-location at the cell level. The surplus reference passed the scalar co-arrival condition while being uniquely low on several mass-weighted noncollapse metrics. The next useful audit is therefore complementary subregions: does ambient or low-material support carry the band-level J context around the material-bearing cells?",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Split the local support band into material-bearing and ambient/low-material subregions and test whether positives are explained by complementary context rather than cellwise co-location.",
+      "step_id": "58I",
+      "title": "Complementary Subregion Context Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "region_level_coarrival_without_cellwise_colocalization",
+    "positive_reference_spatial_separator_count": 0,
+    "retained_object": {
+      "name": "region_level_complementary_coarrival",
+      "not_this": "cellwise_material_j_colocalization",
+      "why_it_matters": "This preserves the emergence-condition framing while avoiding a false spatial promotion. The condition may be a relation between subregions of the support surface, not a pointwise overlap property.",
+      "working_definition": "Material is available in the local support band while the wider band-level J context remains non-collapsing; the material-bearing cells need not themselves carry the noncollapse signal."
+    },
+    "source_58g_class": "spatial_coarrival_separates_surplus_reference_only",
+    "surplus_low_spatial_metrics": [
+      "noncollapse_mass_fraction85",
+      "noncollapse_mass_fraction90",
+      "dj_positive_fraction_high90_cells",
+      "dj_high90_weighted"
+    ],
+    "surplus_unique_spatial_metrics": [
+      "noncollapse_mass_fraction85",
+      "noncollapse_mass_fraction90",
+      "dj_positive_fraction_high90_cells",
+      "dj_high90_weighted"
+    ]
+  },
+  "schema_name": "P30Step58HRegionLevelCoarrivalReclassificationSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_58g_summary": "outputs/p30/step58g-spatial-synchronized-coarrival-audit-v1/p30_step58g_spatial_synchronized_coarrival_audit_summary.json"
+  },
+  "verdict": "step58h_region_level_coarrival_without_cellwise_colocalization_non_promoting"
+}

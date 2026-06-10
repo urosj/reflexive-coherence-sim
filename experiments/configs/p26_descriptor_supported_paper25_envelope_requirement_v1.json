@@ -1,0 +1,45 @@
+{
+  "schema_name": "P26DescriptorSupportedPaper25EnvelopeRequirement",
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-05-04T12:40:00Z",
+  "paper_id": "paper_26",
+  "requirement_id": "p26_descriptor_supported_paper25_envelope_requirement_v1",
+  "scope": "Paper-26B rich basin and region descriptors may not support collapse, commitment, transfer-success, or continuation language unless a stronger Paper-25 runtime envelope passes.",
+  "current_status": "requirement_defined_current_runs_missing",
+  "required_envelope": {
+    "same_seed_control_positive_holdout_panel": true,
+    "seed_replicate_panel": true,
+    "retained_negative_same_claim_scope": true,
+    "explicit_closure_functional_or_ambiguity_to_selection_proxy": true,
+    "replayable_telemetry_field_dumps_and_diagnostics": true,
+    "descriptor_aware_step_6_7_8_10_11_chain": true
+  },
+  "current_descriptor_artifacts": {
+    "positive_descriptor": "experiments/configs/p26_rich_region_descriptor_canonical_positive_v1.json",
+    "positive_compiled_report": "experiments/configs/p26_compiled_field_adequacy_report_canonical_positive_rich_descriptor_v1.json",
+    "positive_runtime_diagnostics": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_positive_rich_descriptor_v1.json",
+    "holdout_descriptor": "experiments/configs/p26_rich_region_descriptor_canonical_holdout_v1.json",
+    "holdout_compiled_report": "experiments/configs/p26_compiled_field_adequacy_report_canonical_holdout_rich_descriptor_v1.json",
+    "holdout_runtime_diagnostics": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_rich_descriptor_v1.json"
+  },
+  "current_blockers": [
+    "canonical rich descriptors are defined_not_authoritative and source_authority=false",
+    "current spindle telemetry is near-matched rather than same-seed control/positive/holdout panel evidence",
+    "no seed-replicate panel has been attached to the descriptor-aware chain",
+    "no explicit closure-functional or ambiguity-to-selection proxy has been validated",
+    "Step-11 descriptor_authority_audit marks descriptor claim support as disallowed"
+  ],
+  "allowed_current_use": [
+    "source-side authoring precondition",
+    "compiler-attached descriptor support proxy",
+    "runtime-diagnostic anchor for region-specific review",
+    "artifact/audit linkage for future descriptor-aware lanes"
+  ],
+  "blocked_current_use": [
+    "semantic transfer success",
+    "collapse or commitment language",
+    "candidate continuation support",
+    "source-authoritative rich basin ontology claims"
+  ],
+  "verdict": "descriptor_supported_claim_language_blocked_until_requirement_passes"
+}

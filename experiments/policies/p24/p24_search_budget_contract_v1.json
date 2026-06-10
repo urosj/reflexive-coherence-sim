@@ -1,0 +1,229 @@
+{
+  "schema_id": "p24_search_budget_contract_schema_v1",
+  "policy_id": "p24_search_budget_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Constrain search expansion so 'controlled expansion' is operational, bounded, and reviewable.",
+  "intent": [
+    "Limit expansion radius and free-axis count per wave.",
+    "Require promotion before widening search.",
+    "Require stop and rollback behavior for unproductive expansion."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Unbounded expansion erases interpretability and makes logs unteachable.",
+    "how_to_use": "Check expansion trace fields against limits at every wave transition.",
+    "what_not_to_do": "Do not widen multiple axes without passing promotion gates."
+  },
+  "contract": {
+    "search_budget_profile_id": "p24_search_budget_profile_v1",
+    "prior_registry_reference": {
+      "registry_policy_id": "p24_axis1_prior_registry_v1",
+      "registry_path": "experiments/configs/p24_axis1_prior_registry_v1.json",
+      "band_collection_path": "axis1_prior_bands",
+      "required_band_fields": [
+        "prior_band_id",
+        "prior_source_ids",
+        "parameter_family_id",
+        "prior_kind",
+        "allowed_band",
+        "expansion_order",
+        "neighborhood_rule"
+      ],
+      "selected_prior_band_must_exist_in_registry": true,
+      "prior_source_ids_must_match_selected_band": true,
+      "forbid_duplicate_band_ranges_outside_registry": true
+    },
+    "axis_families": [
+      "axis_I",
+      "axis_II",
+      "axis_III"
+    ],
+    "max_expansion_radius_by_axis_family": {
+      "axis_I": {
+        "max_radius": 3,
+        "max_single_wave_increment": 1
+      },
+      "axis_II": {
+        "max_radius": 2,
+        "max_single_wave_increment": 1
+      },
+      "axis_III": {
+        "max_radius": 2,
+        "max_single_wave_increment": 1
+      }
+    },
+    "max_simultaneous_free_axes_per_wave": 2,
+    "prior_band_first_rule": {
+      "required": true,
+      "initial_waves_must_remain_inside_prior_band": true,
+      "minimum_in_band_waves_before_any_expansion": 1,
+      "requires_explicit_prior_source_ids": true,
+      "selected_prior_band_must_be_registry_defined": true
+    },
+    "local_expansion_conditions": {
+      "expansion_requires_previous_wave_status_any_of": [
+        "deepen_success_candidate",
+        "deepen_success_near_miss_informative"
+      ],
+      "minimum_comparator_set_must_be_satisfied": true,
+      "forbid_expansion_when_branch_status_any_of": [
+        "rollback_pending",
+        "branch_exhausted",
+        "band_frozen_for_deepening"
+      ],
+      "requires_stage_gate_rerun_stability_pass": true
+    },
+    "promotion_required_before_widening": true,
+    "stop_conditions": {
+      "consecutive_wave_no_candidate_count_exceeded": {
+        "enabled": true,
+        "threshold": 2
+      },
+      "downgrade_dominance_threshold_exceeded": {
+        "enabled": true,
+        "threshold": 0.6
+      },
+      "insufficient_evidence_fraction_threshold_exceeded": {
+        "enabled": true,
+        "threshold": 0.5
+      },
+      "comparator_minimum_set_failure": {
+        "enabled": true
+      }
+    },
+    "rollback_conditions": {
+      "rollback_required_on_stop": true,
+      "rollback_to_last_stable_prior_band": true,
+      "max_rollbacks_per_branch": 2,
+      "rollback_requires_reason_code_emission": true
+    },
+    "branch_exhaustion_conditions": {
+      "close_branch_if": [
+        "axis_radius_ceiling_reached_and_stop_triggered",
+        "rollback_budget_exhausted",
+        "repeated_uninformative_cycles_exceeded"
+      ],
+      "repeated_uninformative_cycles_threshold": 2,
+      "branch_close_requires_reason_code_emission": true
+    },
+    "freeze_promising_band_conditions": {
+      "freeze_instead_of_widening_if_all_true": [
+        "interesting_candidate_detected",
+        "minimum_comparator_set_satisfied",
+        "rerun_stability_passed"
+      ],
+      "freeze_action_label": "freeze_band_for_deep_study",
+      "freeze_requires_band_id_and_reason_code": true
+    },
+    "branch_action_enum": [
+      "widen_local",
+      "deepen_current_band",
+      "rollback_prior_band",
+      "freeze_band_for_deep_study",
+      "close_branch_exhausted"
+    ],
+    "anti_drift_decision_priority_order": [
+      "freeze_band_for_deep_study",
+      "rollback_prior_band",
+      "close_branch_exhausted",
+      "deepen_current_band",
+      "widen_local"
+    ],
+    "widening_stop_force_rule": {
+      "if_stop_triggered_then_action_must_be_one_of": [
+        "deepen_current_band",
+        "rollback_prior_band",
+        "freeze_band_for_deep_study",
+        "close_branch_exhausted"
+      ]
+    },
+    "required_expansion_trace_fields": [
+      "campaign_id",
+      "expansion_wave_id",
+      "expansion_step_index",
+      "search_budget_profile_id",
+      "axis_radius_by_family",
+      "free_axis_count",
+      "inside_prior_band_flag",
+      "prior_band_exit_reason_code",
+      "expansion_action",
+      "stop_trigger_reason_codes",
+      "rollback_target_band_id",
+      "frozen_band_id",
+      "branch_status",
+      "branch_exhausted_flag"
+    ],
+    "required_emission_surfaces": {
+      "stage_rows_required_fields": [
+        "expansion_wave_id",
+        "expansion_step_index",
+        "expansion_action",
+        "branch_status",
+        "search_budget_profile_id",
+        "inside_prior_band_flag",
+        "prior_band_exit_reason_code",
+        "prior_source_ids"
+      ],
+      "verdict_rows_required_fields": [
+        "expansion_wave_id",
+        "expansion_step_index",
+        "branch_status",
+        "search_budget_profile_id",
+        "inside_prior_band_flag",
+        "prior_band_exit_reason_code",
+        "prior_source_ids"
+      ],
+      "campaign_summary_required_fields": [
+        "expansion_summary"
+      ],
+      "manifest_required_fields": [
+        "expansion_trace_digest",
+        "search_budget_profile_id"
+      ],
+      "artifact_files_required": [
+        "p24_expansion_trace_rows_v1.jsonl",
+        "p24_branch_summary_v1.json"
+      ]
+    },
+    "budget_unit_model": {
+      "unit_definitions": {
+        "branch_count": "Number of governed branches opened in campaign lineage.",
+        "widen_action_count": "Count of controlled widen actions.",
+        "deepen_action_count": "Count of deepen actions.",
+        "rollback_action_count": "Count of rollback actions.",
+        "stage_retry_count": "Retry count at the same stage gate.",
+        "synthetic_coverage_count": "Number of synthetic contract-coverage supplements.",
+        "blocked_leaf_count": "Number of unresolved blocked leaves in lineage."
+      },
+      "max_units": {
+        "branch_count": 12,
+        "widen_action_count": 6,
+        "deepen_action_count": 10,
+        "rollback_action_count": 3,
+        "stage_retry_count": 3,
+        "synthetic_coverage_count": 4,
+        "blocked_leaf_count": 4
+      },
+      "action_unit_costs": {
+        "widen_local": {
+          "widen_action_count": 1
+        },
+        "deepen_current_band": {
+          "deepen_action_count": 1
+        },
+        "rollback_prior_band": {
+          "rollback_action_count": 1
+        },
+        "freeze_band_for_deep_study": {},
+        "close_branch_exhausted": {}
+      },
+      "exhausted_requires_unit_explanation": true,
+      "rollback_must_be_budget_visible": true,
+      "freeze_must_not_alias_exhausted": true,
+      "close_must_not_alias_give_up_without_reason_code": true
+    }
+  }
+}

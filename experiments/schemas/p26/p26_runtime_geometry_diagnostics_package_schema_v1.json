@@ -1,0 +1,519 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_runtime_geometry_diagnostics_package_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_runtime_geometry_diagnostics_package_v1",
+  "description": "Runtime geometry-bearing diagnostics package contract for Paper-26 lanes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "diagnostic_package_version",
+    "generated_at_utc",
+    "lane_id",
+    "compiled_field_adequacy_report_ref",
+    "compiled_field_adequacy_report_schema_id",
+    "compiled_field_adequacy_report_schema_version",
+    "diagnostic_pack_version",
+    "provenance",
+    "package_status",
+    "claim_readiness_blockers",
+    "diagnostics"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p26_runtime_geometry_diagnostics_package_v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "paper_id": {
+      "type": "string",
+      "const": "paper_26"
+    },
+    "diagnostic_package_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "lane_id": {
+      "type": "string"
+    },
+    "compiled_field_adequacy_report_ref": {
+      "type": "string"
+    },
+    "compiled_field_adequacy_report_schema_id": {
+      "type": "string",
+      "const": "p26_compiled_field_adequacy_report_v1"
+    },
+    "compiled_field_adequacy_report_schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "diagnostic_pack_version": {
+      "type": "string",
+      "pattern": "^p26_diag_pack_v[0-9]+$"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declared_lane_role",
+        "matched_comparator_bundle_id",
+        "source_bundle_id",
+        "source_semantics_mode",
+        "translation_mode",
+        "lowering_lane",
+        "semantic_authority"
+      ],
+      "properties": {
+        "declared_lane_role": {
+          "type": "string",
+          "enum": [
+            "control",
+            "boundary",
+            "holdout"
+          ]
+        },
+        "matched_comparator_bundle_id": {
+          "type": "string"
+        },
+        "source_bundle_id": {
+          "type": "string"
+        },
+        "source_semantics_mode": {
+          "type": "string",
+          "enum": [
+            "compact_kernel",
+            "kernel_plus_pde_extension"
+          ]
+        },
+        "translation_mode": {
+          "type": "string",
+          "enum": [
+            "lossless_source_normalization",
+            "direct_translation",
+            "explicit_enrichment"
+          ]
+        },
+        "lowering_lane": {
+          "type": "string",
+          "enum": [
+            "pde_native",
+            "compatibility",
+            "mixed"
+          ]
+        },
+        "semantic_authority": {
+          "type": "string",
+          "enum": [
+            "direct_source",
+            "explicit_enrichment",
+            "runtime_only"
+          ]
+        }
+      }
+    },
+    "package_status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "incomplete",
+        "downgrade_required"
+      ]
+    },
+    "claim_readiness_blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effective_measure",
+        "basin_compatibility",
+        "curvature_soft_mode",
+        "readback_flux",
+        "transition_window_summary"
+      ],
+      "properties": {
+        "effective_measure": {
+          "$ref": "#/definitions/effective_measure_diagnostic"
+        },
+        "basin_compatibility": {
+          "$ref": "#/definitions/basin_compatibility_diagnostic"
+        },
+        "curvature_soft_mode": {
+          "$ref": "#/definitions/curvature_soft_mode_diagnostic"
+        },
+        "readback_flux": {
+          "$ref": "#/definitions/readback_flux_diagnostic"
+        },
+        "transition_window_summary": {
+          "$ref": "#/definitions/transition_window_summary_diagnostic"
+        },
+        "rich_region_descriptor_proxies": {
+          "$ref": "#/definitions/rich_region_descriptor_proxy_diagnostic"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "anchor_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchor_kind",
+        "anchor_id",
+        "realization_method"
+      ],
+      "properties": {
+        "anchor_kind": {
+          "type": "string"
+        },
+        "anchor_id": {
+          "type": "string"
+        },
+        "realization_method": {
+          "type": "string"
+        }
+      }
+    },
+    "diagnostic_common": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "diagnostic_type",
+        "evidence_class",
+        "interpretation_boundary",
+        "artifact_ref",
+        "scope_linked",
+        "comparator_linked",
+        "status",
+        "anchor_metadata"
+      ],
+      "properties": {
+        "diagnostic_type": {
+          "type": "string",
+          "enum": [
+            "direct_measurement",
+            "bounded_proxy",
+            "open_target_placeholder"
+          ]
+        },
+        "evidence_class": {
+          "type": "string",
+          "enum": [
+            "direct_runtime_measurement",
+            "compile_attached_proxy",
+            "offline_proxy",
+            "open_target_placeholder"
+          ]
+        },
+        "interpretation_boundary": {
+          "type": "string"
+        },
+        "artifact_ref": {
+          "type": "string"
+        },
+        "scope_linked": {
+          "type": "boolean"
+        },
+        "comparator_linked": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "available",
+            "placeholder"
+          ]
+        },
+        "anchor_metadata": {
+          "$ref": "#/definitions/anchor_metadata"
+        }
+      }
+    },
+    "effective_measure_diagnostic": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/diagnostic_common"
+        },
+        {
+          "type": "object",
+          "required": [
+            "summary"
+          ],
+          "properties": {
+            "summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "threshold",
+                "area_fraction",
+                "c0_max",
+                "c0_mean"
+              ],
+              "properties": {
+                "threshold": {
+                  "type": "number",
+                  "exclusiveMinimum": 0.0,
+                  "maximum": 1.0
+                },
+                "area_fraction": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 1.0
+                },
+                "c0_max": {
+                  "type": "number",
+                  "minimum": 0.0
+                },
+                "c0_mean": {
+                  "type": "number",
+                  "minimum": 0.0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "basin_compatibility_diagnostic": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/diagnostic_common"
+        },
+        {
+          "type": "object",
+          "required": [
+            "summary"
+          ],
+          "properties": {
+            "summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "declared_corridors_count",
+                "isolated_basins_count"
+              ],
+              "properties": {
+                "declared_corridors_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "isolated_basins_count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "curvature_soft_mode_diagnostic": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/diagnostic_common"
+        },
+        {
+          "type": "object",
+          "required": [
+            "summary"
+          ],
+          "properties": {
+            "summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "proxy_source",
+                "rms"
+              ],
+              "properties": {
+                "proxy_source": {
+                  "type": "string"
+                },
+                "rms": {
+                  "type": "number",
+                  "minimum": 0.0
+                },
+                "hotspot_threshold": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0.0
+                },
+                "ridge_overlap": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0.0,
+                  "maximum": 1.0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "readback_flux_diagnostic": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/diagnostic_common"
+        },
+        {
+          "type": "object",
+          "required": [
+            "summary"
+          ],
+          "properties": {
+            "summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "proxy_source"
+              ],
+              "properties": {
+                "proxy_source": {
+                  "type": "string"
+                },
+                "available": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "rms": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0.0
+                },
+                "placeholder_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "transition_window_summary_diagnostic": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/diagnostic_common"
+        },
+        {
+          "type": "object",
+          "required": [
+            "summary"
+          ],
+          "properties": {
+            "summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "measurement_source"
+              ],
+              "properties": {
+                "measurement_source": {
+                  "type": "string"
+                },
+                "window_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "placeholder_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rich_region_descriptor_proxy_diagnostic": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/diagnostic_common"
+        },
+        {
+          "type": "object",
+          "required": [
+            "summary"
+          ],
+          "properties": {
+            "summary": {
+              "type": "object",
+              "additionalProperties": true,
+              "required": [
+                "descriptor_bundle_id",
+                "descriptor_status",
+                "source_authority",
+                "lowering_status",
+                "descriptor_count",
+                "region_proxy_count",
+                "expected_diagnostics_count",
+                "non_claims_count",
+                "region_proxies"
+              ],
+              "properties": {
+                "descriptor_bundle_id": {
+                  "type": "string"
+                },
+                "descriptor_status": {
+                  "type": "string"
+                },
+                "source_authority": {
+                  "type": "boolean"
+                },
+                "lowering_status": {
+                  "type": "string"
+                },
+                "descriptor_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "region_proxy_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "expected_diagnostics_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "non_claims_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "region_proxies": {
+                  "type": "array"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

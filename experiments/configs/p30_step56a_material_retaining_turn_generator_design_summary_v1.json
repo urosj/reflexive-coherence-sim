@@ -1,0 +1,88 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "constraints_loaded": true,
+    "selected_one_design": true,
+    "source_55r_expected_function": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 56A begins a new arc from the retained function, not from a proxy score.\n\n55R retained material-retaining late relative outward-J turn formation. The\nfirst bounded design should therefore test the smallest unresolved mechanism\nfrom the 55P failure:\n\n  did the lip fail because a lip cannot make synchrony,\n  or because the lip was funded by the shoulder/material-feeding reservoir?\n\n56A selects a donor-surface test. Keep the same lip geometry that produced\nturn, but preserve the shoulder exactly and fund the lip from core mass\ninstead. This is a single mechanistic contrast, not a parameter sweep.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "candidate_mechanisms": [
+      {
+        "candidate_id": "inner_lip_shoulder_transfer",
+        "reason": "55P showed turn gain with material-floor depletion and N-rung regression.",
+        "status": "demoted"
+      },
+      {
+        "candidate_id": "support_mass_increase",
+        "reason": "Would test added support, not material-retaining native geometry.",
+        "status": "rejected"
+      },
+      {
+        "candidate_id": "domain_cadence_reduction",
+        "reason": "Changing domain cadence changes RC-like bifurcation handling rather than the retained source function.",
+        "status": "rejected"
+      },
+      {
+        "candidate_id": "core_funded_inner_lip_shoulder_preserved",
+        "reason": "Reuses the lip that produced turn while preserving the shoulder reservoir. This directly tests whether the missing object is donor-surface compatibility rather than lip geometry.",
+        "status": "selected"
+      }
+    ],
+    "interpretation": "56A keeps the arc bounded by testing the donor surface, not scanning lip size or seed space. If core-funded lip preserves material and forms turn, shoulder depletion was the 55P failure. If it still fails, the lip geometry itself is demoted as a material-retaining turn generator.",
+    "next_step": {
+      "mode": "cuda_bounded_probe",
+      "purpose": "Run the selected one-row donor-surface contrast on the material-only control seed.",
+      "step_id": "56B",
+      "title": "Core-Funded Lip Synchrony Conversion Probe"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "core_funded_lip_material_retention_design_selected",
+    "selected_design_contract": {
+      "acceptance_function": {
+        "must_form_late_relative_turn": {
+          "rule": "A candidate must reach the observed TM4 floor for delta_80_100__j_outward_unweighted_mean.",
+          "threshold": 0.0017561661661602557
+        },
+        "must_not_regress_ladder": {
+          "55p_design_ladder_rung": "N0_support_bias_only",
+          "baseline_ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+          "rule": "A designed row must not drop below the matched control's N rung while claiming functional progress."
+        },
+        "must_preserve_material_floor": {
+          "rule": "A candidate must keep step90 inner-near high mass at or above the TM4 positive floor.",
+          "threshold": 7.333425045013428
+        },
+        "must_reach_coupled_window_floor": {
+          "rule": "A candidate must reach the observed TM4 floor for step90 material multiplied by late relative turn.",
+          "threshold": 0.012878712946124832
+        }
+      },
+      "claim_boundary": "bounded_source_geometry_design_probe_not_naturalization",
+      "design_id": "core_funded_inner_lip_shoulder_preserved",
+      "donor_surface": "core_mask_not_shoulder_mask",
+      "preserve_shoulder_values": true,
+      "source_geometry": "same_inner_lip_as_55j_55p",
+      "total_mass_policy": "baseline_total_applied_mass_preserved",
+      "transfer_fraction_reference": "same_fraction_as_55p_for_single-mechanism_contrast"
+    }
+  },
+  "schema_name": "P30Step56AMaterialRetainingTurnGeneratorDesignSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_55r_summary": "outputs/p30/step55r-material-retaining-turn-constraints-v1/p30_step55r_material_retaining_turn_constraints_summary.json"
+  },
+  "verdict": "step56a_core_funded_lip_material_retention_design_selected_non_promoting"
+}

@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26G Family A10 Smaller Nucleus Same-Support Cell-1 Control 30AA v1",
+    "author": "Paper-26G Step-30AA retained-control nucleus-circumference test",
+    "date": "2026-05-09",
+    "description": "Follow-up to Steps 30-T through 30-Y. It tests whether the retained-control nucleus has too much circumference/lever arm under relief. The nucleus radius is reduced while preserving a nucleus identity role with a 30-T-like soft membrane and the same outer pressure-buffered cell architecture. No daughter basins, route channels, localized counter-support, angular modulation, or explicit flux are authored.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "smaller_nucleus_cell_carrier",
+      "parent": null,
+      "center": [0.5, 0.5],
+      "radius": 0.340,
+      "coherence": 0.750
+    },
+    {
+      "type": "ridge",
+      "name": "compliant_outer_cell_membrane",
+      "parent": "smaller_nucleus_cell_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.340,
+      "outer_radius": 0.384,
+      "interior_coherence": 0.750,
+      "exterior_coherence": 0.190,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.030,
+      "orientation_deg": 18.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "smaller_nuclear_interior",
+      "parent": "smaller_nucleus_cell_carrier",
+      "center": [0.500, 0.503],
+      "radius": 0.100,
+      "coherence": 0.858
+    },
+    {
+      "type": "ridge",
+      "name": "soft_smaller_nuclear_membrane",
+      "parent": "smaller_nuclear_interior",
+      "ridge_type": "boundary",
+      "inner_radius": 0.100,
+      "outer_radius": 0.154,
+      "interior_coherence": 0.858,
+      "exterior_coherence": 0.820,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.002,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "broad_perinuclear_pressure_buffer",
+      "parent": "smaller_nuclear_interior",
+      "ridge_type": "internal",
+      "inner_radius": 0.154,
+      "outer_radius": 0.242,
+      "interior_coherence": 0.820,
+      "exterior_coherence": 0.784,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.004,
+      "orientation_deg": 6.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "cytoplasmic_pressure_damping_shell",
+      "parent": "smaller_nuclear_interior",
+      "ridge_type": "internal",
+      "inner_radius": 0.242,
+      "outer_radius": 0.304,
+      "interior_coherence": 0.784,
+      "exterior_coherence": 0.748,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.008,
+      "orientation_deg": 16.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "outer_cytoplasmic_compliance_gradient",
+      "parent": "smaller_nuclear_interior",
+      "ridge_type": "internal",
+      "inner_radius": 0.304,
+      "outer_radius": 0.330,
+      "interior_coherence": 0.748,
+      "exterior_coherence": 0.726,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.014,
+      "orientation_deg": 24.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "outer_pressure_compliance_sheath",
+      "parent": "smaller_nucleus_cell_carrier",
+      "ridge_type": "internal",
+      "inner_radius": 0.330,
+      "outer_radius": 0.366,
+      "interior_coherence": 0.720,
+      "exterior_coherence": 0.690,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.020,
+      "orientation_deg": 30.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    }
+  ]
+}

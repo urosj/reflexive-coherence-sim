@@ -1,0 +1,226 @@
+{
+  "anchor_late_prepare_count": 4,
+  "assigned_classes": [
+    "step48c_loaded_late_prepare_anchor",
+    "step48c_gate_adjacent_prepare_comparator",
+    "step48c_overcap_late_suppressed_prepare_member",
+    "step48c_gate_late_axis_split",
+    "step48c_no_singleton_execute_anchor"
+  ],
+  "axis_split": {
+    "gate_late_axes_split": true,
+    "interpretation": "The best late/loaded prepare member and the best gate member are different supports."
+  },
+  "axis_thresholds": {
+    "gate_competent": "gate_pass_count >= 2",
+    "late_strong": "late_prepare_count > Step 47G anchor late count",
+    "loaded_coupled": "loaded_overlap_mean >= 0.60",
+    "singleton_execute_anchor_candidate": "stable_prepare and loaded_coupled and gate_competent and late_strong",
+    "stable_prepare": "prepare_seed_count == row_count"
+  },
+  "claim_boundary": {
+    "audit_only_no_cuda": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_commitment_promotion": true,
+    "no_execute_split_requested": true,
+    "no_executed_split_claim": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "paper_30_extension_only": true
+  },
+  "classification_result": {
+    "do_not_use_singleton_execute_split": true,
+    "paired_comparator": "48B_y3170_northcap40",
+    "primary_anchor": "48B_y3180_northcap30",
+    "reason": "48B_y3180_northcap30 improves the loaded/late prepare axis, but 48B_y3170_northcap40 is the stronger gate-adjacent member. The axes remain split, so the next branch should preserve both as a paired anchor/comparator rather than prematurely executing split on one singleton."
+  },
+  "date": "2026-05-25",
+  "gate_adjacent_prepare_comparators": [
+    "48B_y3170_northcap40"
+  ],
+  "late_suppressed_members": [
+    "48B_y3180_northcap50"
+  ],
+  "loaded_late_prepare_anchors": [
+    "48B_y3180_northcap30"
+  ],
+  "method": {
+    "classification_question": "Given the observed stable/late prepare surfaces, what class is this property, and is any single support ready to serve as the next execute-split anchor?",
+    "cuda_dispatched": false,
+    "min_loaded_overlap": 0.6,
+    "mode": "post_48b_observation_first_classification",
+    "required_gate_pass_count": 2
+  },
+  "next_recommended_step": "P30 Step 48D should run a bounded paired-anchor execute-eligibility design only after preserving 48C's axis split: 48B_y3180_northcap30 as loaded/late prepare anchor, 48B_y3170_northcap40 as gate-adjacent comparator. If execute_split is enabled, it must be explicitly labeled as first split-execution probe, not basin proof.",
+  "rankings": {
+    "by_balanced_gate_late_overlap_proxy": [
+      "48B_y3170_northcap40",
+      "48B_y3180_northcap30",
+      "48B_y3180_northcap50"
+    ],
+    "by_gate_adjacency": [
+      "48B_y3170_northcap40",
+      "48B_y3180_northcap30",
+      "48B_y3180_northcap50"
+    ],
+    "by_loaded_late_prepare": [
+      "48B_y3180_northcap30",
+      "48B_y3170_northcap40",
+      "48B_y3180_northcap50"
+    ]
+  },
+  "rows": {
+    "48B_y3170_northcap40": {
+      "assigned_classes": [
+        "step48b_stable_seedable_prepare_candidate",
+        "step48b_late_recurrent_seedable_prepare_candidate",
+        "step48c_gate_adjacent_prepare_comparator"
+      ],
+      "body_lineage_mean": 0.4009151964818609,
+      "event_report_only_count": 91,
+      "gate_competent": true,
+      "gate_pass_count": 2,
+      "gate_pass_fraction": 0.6666666666666666,
+      "late_prepare_count": 2,
+      "late_recurrent": true,
+      "late_strong_over_47g_anchor": false,
+      "late_to_prepare_ratio": 0.09523809523809523,
+      "load_id": "48B_y3170_northcap40",
+      "loaded_coupled": false,
+      "loaded_overlap_mean": 0.5520412901856201,
+      "loaded_overlap_min": 0.4954954954954955,
+      "overlap_with_proposal_B_body": 0.35348951306267634,
+      "overlap_with_shared_body": 0.26481049920274746,
+      "peak_lineage_mean": 0.8525060381904591,
+      "prepare_seed_count": 3,
+      "prepare_step_count": 21,
+      "prepare_to_event_ratio": 0.23076923076923078,
+      "prepare_window_counts": {
+        "early": 9,
+        "late": 2,
+        "mid": 10
+      },
+      "row_count": 3,
+      "score_mean": 0.62671061733616,
+      "shape_meta": {
+        "base_area": 8153,
+        "base_y": 0.317,
+        "morphed_area": 8153,
+        "north_cap_cells_added": 126,
+        "north_cap_fraction": 0.4,
+        "south_boundary_cells_removed": 126,
+        "target_area": 8155,
+        "target_y": 0.31
+      },
+      "shape_strategy": "area_preserving_north_cap_south_trim_prepare_search",
+      "singleton_execute_anchor_candidate": false,
+      "source_role": "slightly_north_base_with_anchor_cap_fraction",
+      "stable_prepare": true
+    },
+    "48B_y3180_northcap30": {
+      "assigned_classes": [
+        "step48b_stable_seedable_prepare_candidate",
+        "step48b_late_recurrent_seedable_prepare_candidate",
+        "step48c_loaded_late_prepare_anchor"
+      ],
+      "body_lineage_mean": 0.39679300476432894,
+      "event_report_only_count": 113,
+      "gate_competent": false,
+      "gate_pass_count": 1,
+      "gate_pass_fraction": 0.3333333333333333,
+      "late_prepare_count": 11,
+      "late_recurrent": true,
+      "late_strong_over_47g_anchor": true,
+      "late_to_prepare_ratio": 0.3333333333333333,
+      "load_id": "48B_y3180_northcap30",
+      "loaded_coupled": true,
+      "loaded_overlap_mean": 0.6539314404623638,
+      "loaded_overlap_min": 0.6260162601626016,
+      "overlap_with_proposal_B_body": 0.3608045131223939,
+      "overlap_with_shared_body": 0.27225901398086827,
+      "peak_lineage_mean": 0.8507075614604761,
+      "prepare_seed_count": 3,
+      "prepare_step_count": 33,
+      "prepare_to_event_ratio": 0.2920353982300885,
+      "prepare_window_counts": {
+        "early": 5,
+        "late": 11,
+        "mid": 17
+      },
+      "row_count": 3,
+      "score_mean": 0.6237502831124025,
+      "shape_meta": {
+        "base_area": 8154,
+        "base_y": 0.318,
+        "morphed_area": 8154,
+        "north_cap_cells_added": 108,
+        "north_cap_fraction": 0.3,
+        "south_boundary_cells_removed": 108,
+        "target_area": 8155,
+        "target_y": 0.31
+      },
+      "shape_strategy": "area_preserving_north_cap_south_trim_prepare_search",
+      "singleton_execute_anchor_candidate": false,
+      "source_role": "less_cap_than_late_recurrent_anchor",
+      "stable_prepare": true
+    },
+    "48B_y3180_northcap50": {
+      "assigned_classes": [
+        "step48b_stable_seedable_prepare_candidate",
+        "step48c_overcap_late_suppressed_prepare_member"
+      ],
+      "body_lineage_mean": 0.3721637128110193,
+      "event_report_only_count": 46,
+      "gate_competent": false,
+      "gate_pass_count": 0,
+      "gate_pass_fraction": 0.0,
+      "late_prepare_count": 0,
+      "late_recurrent": false,
+      "late_strong_over_47g_anchor": false,
+      "late_to_prepare_ratio": 0.0,
+      "load_id": "48B_y3180_northcap50",
+      "loaded_coupled": false,
+      "loaded_overlap_mean": 0.5817662376357469,
+      "loaded_overlap_min": 0.5590551181102362,
+      "overlap_with_proposal_B_body": 0.35197449104733874,
+      "overlap_with_shared_body": 0.2634289919058131,
+      "peak_lineage_mean": 0.8435024257354957,
+      "prepare_seed_count": 3,
+      "prepare_step_count": 9,
+      "prepare_to_event_ratio": 0.1956521739130435,
+      "prepare_window_counts": {
+        "early": 3,
+        "mid": 6
+      },
+      "row_count": 3,
+      "score_mean": 0.6078330692732575,
+      "shape_meta": {
+        "base_area": 8154,
+        "base_y": 0.318,
+        "morphed_area": 8154,
+        "north_cap_cells_added": 180,
+        "north_cap_fraction": 0.5,
+        "south_boundary_cells_removed": 180,
+        "target_area": 8155,
+        "target_y": 0.31
+      },
+      "shape_strategy": "area_preserving_north_cap_south_trim_prepare_search",
+      "singleton_execute_anchor_candidate": false,
+      "source_role": "more_cap_than_late_recurrent_anchor",
+      "stable_prepare": true
+    }
+  },
+  "schema_name": "P30Step48CStableLatePrepareClassifierSummary",
+  "schema_version": "1.0.0",
+  "singleton_execute_anchor_candidates": [],
+  "source_step48a_summary": "outputs/p30/step48a-prepare-to-split-ladder-bridge-v1/p30_step48a_prepare_to_split_ladder_bridge_summary.json",
+  "source_step48a_verdict": "step48a_prepare_to_split_ladder_bridge_defined_non_promoting",
+  "source_step48b_summary": "outputs/p30/step48b-stable-prepare-search-v1/p30_step48b_stable_prepare_search_summary.json",
+  "source_step48b_verdict": "step48b_late_recurrent_prepare_improved_candidate_non_promoting",
+  "status": "completed_audit_only_no_cuda",
+  "top_gate_adjacency": "48B_y3170_northcap40",
+  "top_loaded_late_prepare": "48B_y3180_northcap30",
+  "verdict": "step48c_loaded_late_and_gate_adjacent_axes_split_no_singleton_execute_anchor_non_promoting"
+}

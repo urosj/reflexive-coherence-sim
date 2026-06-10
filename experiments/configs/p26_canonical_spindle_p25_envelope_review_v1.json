@@ -1,0 +1,128 @@
+{
+  "schema_name": "P26CanonicalSpindlePaper25EnvelopeReview",
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-05-04T12:10:00Z",
+  "paper_id": "paper_26",
+  "review_scope": "Paper-25 envelope alignment review for the canonical P26 spindle simulation-v22-cuda telemetry runs",
+  "paper25_controls_checked": [
+    {
+      "paper25_ref": "25C-ConservedIdentity-ClaimLanguageReference",
+      "control": "claim-language ladder",
+      "status": "pass_with_downgrade",
+      "finding": "The current artifacts do not promote high-flux relaxation windows to continuation, spark, commitment, collapse, split, or autonomy language."
+    },
+    {
+      "paper25_ref": "25D-ConservedIdentity-AuthorityOrderAndClaimPrecedence",
+      "control": "authority order",
+      "status": "pass",
+      "finding": "Telemetry is recorded as runtime evidence, while Paper-25 language remains interpretive grammar and does not override the Step-3 certificate or Step-11 claim audit."
+    },
+    {
+      "paper25_ref": "25E-ConservedIdentity-EvidenceClassMapping",
+      "control": "evidence class mapping",
+      "status": "pass_with_boundary",
+      "finding": "The spindle runs support EC1 runtime observations for flux/readback and event-window artifacts, plus EC4 representation caution. They do not satisfy EC3-plus-intervention requirements for collapse-committed spark language."
+    },
+    {
+      "paper25_ref": "25G-ConservedIdentity-FixedSubstrateProjectionBoundary",
+      "control": "fixed-substrate projection caution",
+      "status": "pass",
+      "finding": "Step-8 blockers preserve that high-flux windows and concentration-like field behavior are not semantic-transfer, closure, spark, or commitment evidence by themselves."
+    },
+    {
+      "paper25_ref": "25J-ConservedIdentity-CollapseAsCommitment-FormalizationNote",
+      "control": "commitment gates CL-G1..CL-G6",
+      "status": "not_satisfied_for_commitment_language",
+      "finding": "The runs provide transition-window observability and retained comparison evidence, but not intervention-grade or equivalently discriminating ambiguity-to-selection evidence."
+    },
+    {
+      "paper25_ref": "25M-ConservedIdentity-ClosureFunctional-PreSpec",
+      "control": "closure-functional candidate discipline",
+      "status": "not_satisfied_for_closure_functional_claim",
+      "finding": "The envelope records runtime proxies and transition windows; it does not define or validate a closure-functional object that separates continuation from pile-up."
+    },
+    {
+      "paper25_ref": "25O-ConservedIdentity-CounterexamplePreservationLock",
+      "control": "claim-relevant retained counterexample",
+      "status": "pass_with_near_matched_limitation",
+      "finding": "The positive and guarded holdout spindle lanes are retained in the same canonical comparator bundle and block success-only overread. The current run seeds differ, so this remains near-matched representation-development evidence rather than a strong same-seed collapse/commitment panel."
+    }
+  ],
+  "runtime_envelope": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "model_class": "rc_v16",
+    "grid": {
+      "nx": 128,
+      "ny": 128,
+      "dx": 0.1
+    },
+    "headless_steps": 600,
+    "closure_mode": "soft",
+    "nonlocal_mode": "on",
+    "domain_mode": "fixed",
+    "homeostat_mode": "off",
+    "operator_diagnostics": true,
+    "operator_diagnostics_interval": 10,
+    "storage_mode": "disk",
+    "snapshot_interval": 50,
+    "init_mode": "field",
+    "init_field_key": "C0",
+    "init_flux_hints": "off",
+    "readback_hooks": true,
+    "readback_field_dump": true,
+    "readback_field_downsample": 4,
+    "readback_field_interval": 10,
+    "readback_beta_rb": 1.0,
+    "readback_null_mode": "off",
+    "readback_delay_steps": 20,
+    "appendix_c_event_enabled": false,
+    "appendix_c_action_enabled": false,
+    "appendix_c_split_enabled": false,
+    "v_guard_claim_gate_enabled": false
+  },
+  "lane_runs": [
+    {
+      "lane_id": "p26_spindle_transfer_mediation_lane",
+      "seed": 2601,
+      "init_field": "outputs/p26/canonical-positive/init_field.npz",
+      "hook_stream": "outputs/p26/runtime-telemetry/canonical-positive/simulation-v22-cuda-seed-2601-1777886367-37509.jsonl",
+      "field_dump": "outputs/p26/runtime-telemetry/canonical-positive/simulation-v22-cuda-seed-2601-1777886367-37509.fields.npz",
+      "transition_window_steps": [1, 38],
+      "flux_rms_mean": 0.9730210520544157,
+      "flux_rms_max": 63.99222373962402
+    },
+    {
+      "lane_id": "p26_spindle_center_coupling_blocked_lane",
+      "seed": 2602,
+      "init_field": "outputs/p26/canonical-holdout/init_field.npz",
+      "hook_stream": "outputs/p26/runtime-telemetry/canonical-holdout/simulation-v22-cuda-seed-2602-1777886428-38075.jsonl",
+      "field_dump": "outputs/p26/runtime-telemetry/canonical-holdout/simulation-v22-cuda-seed-2602-1777886428-38075.fields.npz",
+      "transition_window_steps": [1, 46],
+      "flux_rms_mean": 1.3066199790684672,
+      "flux_rms_max": 74.71728515625
+    }
+  ],
+  "alignment_verdict": "aligned_for_p26_representation_development_not_for_p25_commitment_or_collapse_claims",
+  "blocking_limitations": [
+    "different seeds make the current pair near-matched rather than same-seed matched",
+    "600-step single-run lanes do not establish rerun-stable or intervention-grade commitment evidence",
+    "appendix-c event/action/split layers were disabled, so no semantic event emission or split/commitment action evidence was produced",
+    "v_guard claim gate was disabled, so runtime telemetry is exploratory evidence rather than simulator-side claim certification",
+    "no closure-functional object was defined or validated against the 25M CF criteria"
+  ],
+  "recommended_next_envelope_for_p26b_or_later": {
+    "paired_seed_policy": "same-seed positive/holdout/control panels plus at least one seed-replicate panel",
+    "minimum_lanes": [
+      "control",
+      "positive spindle",
+      "guarded holdout"
+    ],
+    "minimum_evidence_additions": [
+      "same-seed matched telemetry",
+      "seed-replicate stability",
+      "explicit closure-functional candidate/proxy evaluation",
+      "intervention or equivalently discriminating ambiguity-to-selection test",
+      "retained counterexample role bound to the same claim"
+    ]
+  }
+}

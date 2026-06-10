@@ -1,0 +1,436 @@
+{
+  "frg_suite": "A",
+  "sim_script": "simulations/active/simulation-v17-cuda.py",
+  "seed": 1,
+  "steps": 200,
+  "tierA_snapshot_step": 200,
+  "DeltaJ": 0.0030166953802108765,
+  "DeltaG": 0.01788330078125,
+  "DeltaL": 0.014766097068786621,
+  "CAI": {
+    "DeltaJ_preClamp": 0.0030168741941452026,
+    "DeltaJ_postClamp": 0.0030166953802108765,
+    "DeltaK_raw": 1.0602525435388088e-06,
+    "DeltaK_reg": 1.632794737815857e-05,
+    "DeltaG_preBlend": 0.01788330078125,
+    "DeltaG_postBlend": 0.00494384765625
+  },
+  "beta_rb_baseline": 1.0,
+  "beta_rb_test": 1.02,
+  "beta_rb_frg2": 1.04,
+  "delta_beta1": 0.020000000000000018,
+  "delta_beta2": 0.040000000000000036,
+  "ocr_mask_q": 5.0,
+  "ocr_mask_source": "reference",
+  "baseline_branch_label": "reference branch (`baseline/`)",
+  "frg_envelope_clean": false,
+  "frg_attribution": "non_attributable_rotation_envelope",
+  "rotation_mode_mismatch_allowed": true,
+  "rotation_envelope_issues": [
+    "rot_outside_domain_l1_nonzero:baseline",
+    "rot_outside_domain_l1_nonzero:rb",
+    "rot_outside_domain_l1_nonzero:rb2"
+  ],
+  "rotation_envelope_warnings": [],
+  "rotation_config_hash": null,
+  "rotation_config_hash_by_branch": {
+    "baseline": "96e2d341f959bd46988c8d6af713fdb239d09091fe6b48cd6cc4ba62d7a9a2ea",
+    "rb": "96e2d341f959bd46988c8d6af713fdb239d09091fe6b48cd6cc4ba62d7a9a2ea",
+    "rb2": "96e2d341f959bd46988c8d6af713fdb239d09091fe6b48cd6cc4ba62d7a9a2ea"
+  },
+  "rot_vortex_json_hash_by_branch": {
+    "baseline": null,
+    "rb": null,
+    "rb2": null
+  },
+  "rot_vortex_json_path_by_branch": {
+    "baseline": null,
+    "rb": null,
+    "rb2": null
+  },
+  "rotation_mode_by_branch": {
+    "baseline": "warmup_vortex",
+    "rb": "warmup_vortex",
+    "rb2": "warmup_vortex"
+  },
+  "rot_params_resolved_by_branch": {
+    "baseline": {
+      "rotation_mode": "warmup_vortex",
+      "omega": 0.5,
+      "rot_sigma_world": 0.05,
+      "rot_sigma_px": 0.5,
+      "rot_blur_passes": 1,
+      "rot_cap_speed_mode": "auto",
+      "rot_cap_speed_explicit": null,
+      "rot_core_radius": 0.0,
+      "rot_warmup_steps": 200,
+      "rot_warmup_ramp": 20,
+      "rot_warmup_decay": 20,
+      "rot_memory_gamma": null,
+      "rot_seed_kind": "gaussian",
+      "rot_seed_center_mode": "auto_com",
+      "rot_seed_center": null,
+      "rot_seed_strength": 2.0,
+      "rot_seed_radius": 6.46,
+      "rot_seed_width": 0.03,
+      "rot_vortex_json_path": null,
+      "rot_vortex_json_hash": null,
+      "rot_seed_specs_resolved": [
+        {
+          "kind": "gaussian",
+          "center_mode": "auto_com",
+          "center": [
+            25.728673934936523,
+            25.371334075927734
+          ],
+          "strength": 2.0,
+          "radius": 6.46,
+          "width": 0.03
+        }
+      ],
+      "rot_seed_center_resolved": [
+        25.728673934936523,
+        25.371334075927734
+      ]
+    },
+    "rb": {
+      "rotation_mode": "warmup_vortex",
+      "omega": 0.5,
+      "rot_sigma_world": 0.05,
+      "rot_sigma_px": 0.5,
+      "rot_blur_passes": 1,
+      "rot_cap_speed_mode": "auto",
+      "rot_cap_speed_explicit": null,
+      "rot_core_radius": 0.0,
+      "rot_warmup_steps": 200,
+      "rot_warmup_ramp": 20,
+      "rot_warmup_decay": 20,
+      "rot_memory_gamma": null,
+      "rot_seed_kind": "gaussian",
+      "rot_seed_center_mode": "auto_com",
+      "rot_seed_center": null,
+      "rot_seed_strength": 2.0,
+      "rot_seed_radius": 6.46,
+      "rot_seed_width": 0.03,
+      "rot_vortex_json_path": null,
+      "rot_vortex_json_hash": null,
+      "rot_seed_specs_resolved": [
+        {
+          "kind": "gaussian",
+          "center_mode": "auto_com",
+          "center": [
+            25.728673934936523,
+            25.371334075927734
+          ],
+          "strength": 2.0,
+          "radius": 6.46,
+          "width": 0.03
+        }
+      ],
+      "rot_seed_center_resolved": [
+        25.728673934936523,
+        25.371334075927734
+      ]
+    },
+    "rb2": {
+      "rotation_mode": "warmup_vortex",
+      "omega": 0.5,
+      "rot_sigma_world": 0.05,
+      "rot_sigma_px": 0.5,
+      "rot_blur_passes": 1,
+      "rot_cap_speed_mode": "auto",
+      "rot_cap_speed_explicit": null,
+      "rot_core_radius": 0.0,
+      "rot_warmup_steps": 200,
+      "rot_warmup_ramp": 20,
+      "rot_warmup_decay": 20,
+      "rot_memory_gamma": null,
+      "rot_seed_kind": "gaussian",
+      "rot_seed_center_mode": "auto_com",
+      "rot_seed_center": null,
+      "rot_seed_strength": 2.0,
+      "rot_seed_radius": 6.46,
+      "rot_seed_width": 0.03,
+      "rot_vortex_json_path": null,
+      "rot_vortex_json_hash": null,
+      "rot_seed_specs_resolved": [
+        {
+          "kind": "gaussian",
+          "center_mode": "auto_com",
+          "center": [
+            25.728673934936523,
+            25.371334075927734
+          ],
+          "strength": 2.0,
+          "radius": 6.46,
+          "width": 0.03
+        }
+      ],
+      "rot_seed_center_resolved": [
+        25.728673934936523,
+        25.371334075927734
+      ]
+    }
+  },
+  "dt_policy_by_branch": {
+    "baseline": "fixed",
+    "rb": "fixed",
+    "rb2": "fixed"
+  },
+  "rotation_sidecar_by_branch": {
+    "baseline": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/baseline/rotation_config.json",
+    "rb": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "rb2": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/rb2/rotation_config.json"
+  },
+  "FRG1_A": 10.48869780097774,
+  "FRG2_A": 4.596420246023733,
+  "FRG_ratio_A": 0.4382260155874473,
+  "FRG_ratio_A_stepwise_median": 0.43311523314497025,
+  "FRG_ratio_A_stepwise_count": 200,
+  "FRG_inc_1to2": 10.287135337355558,
+  "OCR_global_A": 0.06612127384874204,
+  "OCR_active_A": 0.07159244419543687,
+  "active_mask_overlap_rb_ref_median": 0.925381903642773,
+  "active_mask_overlap_rb2_ref_median": 0.9433654986092543,
+  "active_mask_overlap_rb2_rb_median": 0.9234042967323555,
+  "active_mask_overlap_samples_rb_ref": 200,
+  "active_mask_overlap_samples_rb2_ref": 200,
+  "active_mask_overlap_samples_rb2_rb": 200,
+  "FRG_noise": null,
+  "FRG_noise_median": null,
+  "FRG_noise_samples": 0,
+  "FRG_noise_enabled": false,
+  "trajectory_length": 200,
+  "OCR_global_median_rb": 0.06612127384874204,
+  "OCR_active_median_rb": 0.07159244419543687,
+  "OCR_global_median_neg": null,
+  "OCR_active_median_neg": null,
+  "FRG1_median": 10.48869780097774,
+  "FRG2_median": 4.596420246023733,
+  "FRG_saturation_ratio": 0.4382260155874473,
+  "FRG_saturation_ratio_stepwise_median": 0.43311523314497025,
+  "FRG1_median_neg": null,
+  "FRG2_median_neg": null,
+  "FRG_saturation_ratio_neg": null,
+  "RLI_origin_step": 1,
+  "RLI_origin_coverage": 0.0500030517578125,
+  "DeltaRLI_mean": 0.00031691909815527707,
+  "DeltaRLI_auc": 0.05703283418592134,
+  "DeltaRLI_mean_neg": null,
+  "DeltaRLI_auc_neg": null,
+  "LCE_C_max": 0.09108817357028226,
+  "LCE_C_auc": 12.393328289013855,
+  "LCE_J_max": 0.31908753158224623,
+  "LCE_J_auc": 38.926669215966506,
+  "LCE_g_max": 0.008608310090764217,
+  "LCE_g_auc": 0.8989814719330017,
+  "LCE_G_max": 0.008608310090764217,
+  "LCE_G_auc": 0.8989814719330017,
+  "ALI_global_median_rb": 0.2920360267162323,
+  "ALI_active_median_rb": 0.8452460467815399,
+  "ALI_global_median_neg": null,
+  "ALI_active_median_neg": null,
+  "negative_control": null,
+  "negative_control_pass": null,
+  "morphology_by_branch": {
+    "baseline": {
+      "samples": 200,
+      "tail_samples": 100,
+      "steps_first": 1,
+      "steps_last": 200,
+      "metrics_full": {
+        "Rg_median": 12.537732124328613,
+        "Aq_median": 0.050048828125,
+        "p2r_median": 8.63976764678955,
+        "core_mass_frac_median": 0.4098653010019365
+      },
+      "metrics_tail": {
+        "Rg_median": 12.542674541473389,
+        "Aq_median": 0.050048828125,
+        "p2r_median": 9.316337585449219,
+        "core_mass_frac_median": 0.4163388719799127,
+        "ringness_median": 0.5836611280200873
+      },
+      "ratios": {
+        "R_tail_over_init": 1.0754760791478055,
+        "A_tail_over_init": 0.9999999999800195,
+        "p2r_tail_over_init": 3.3776066846180073
+      }
+    },
+    "rb": {
+      "samples": 200,
+      "tail_samples": 100,
+      "steps_first": 1,
+      "steps_last": 200,
+      "metrics_full": {
+        "Rg_median": 12.521048545837402,
+        "Aq_median": 0.050048828125,
+        "p2r_median": 9.086341381072998,
+        "core_mass_frac_median": 0.4101791500063463
+      },
+      "metrics_tail": {
+        "Rg_median": 12.519291400909424,
+        "Aq_median": 0.050048828125,
+        "p2r_median": 9.357086658477783,
+        "core_mass_frac_median": 0.41693077806359286,
+        "ringness_median": 0.5830692219364071
+      },
+      "ratios": {
+        "R_tail_over_init": 1.0734711712440856,
+        "A_tail_over_init": 0.9999999999800195,
+        "p2r_tail_over_init": 3.3923798300049235
+      }
+    },
+    "rb2": {
+      "samples": 200,
+      "tail_samples": 100,
+      "steps_first": 1,
+      "steps_last": 200,
+      "metrics_full": {
+        "Rg_median": 12.513203144073486,
+        "Aq_median": 0.050048828125,
+        "p2r_median": 9.055292129516602,
+        "core_mass_frac_median": 0.41021307990873646
+      },
+      "metrics_tail": {
+        "Rg_median": 12.513203144073486,
+        "Aq_median": 0.050048828125,
+        "p2r_median": 11.530837535858154,
+        "core_mass_frac_median": 0.416889590428218,
+        "ringness_median": 0.5831104095717821
+      },
+      "ratios": {
+        "R_tail_over_init": 1.072949131458668,
+        "A_tail_over_init": 0.9999999999800195,
+        "p2r_tail_over_init": 4.180466513756582
+      }
+    }
+  },
+  "morphology_support_q": 0.05,
+  "morphology_metric_contract": {
+    "Rg": "mass-weighted radius proxy (from post_core_pre_closure::Rg_C)",
+    "Aq": "support fraction at fixed support_q policy (from post_core_pre_closure::Aq_C)",
+    "p2r": "max(C)/(rms(C)+eps) (from post_core_pre_closure::p2r_C)",
+    "core_mass_frac": "COM-centered core mass fraction (computed from C_field frames)",
+    "source_file": "simulations/helpers/field_persistence_metrics.py",
+    "version_tag": "paper16-v1"
+  },
+  "non_implosion_pass": true,
+  "implosion_detected": false,
+  "validity_label": "warning",
+  "validity_reason": "clamp_dependent",
+  "validity_precedence": [
+    "CFL_fail",
+    "forcing_like",
+    "clamp_dependent",
+    "implosion"
+  ],
+  "validity_reasons": [
+    "clamp-dependent"
+  ],
+  "rationale_labels": {
+    "implosion": false,
+    "forcing_like": false,
+    "CFL_risk": false,
+    "CFL_fail": false,
+    "clamp_dependent": true
+  },
+  "rationale_ordered": [
+    "clamp_dependent"
+  ],
+  "forcing_like": false,
+  "rot_cfl_status_rb": "ok",
+  "rot_saturation_frac_rb": 0.0,
+  "rot_saturation_frac_max_rb": 0.1,
+  "readback_score": 0.9702,
+  "readback_score_components": {
+    "presence": 1.0,
+    "structure": 1.0,
+    "dominance": 1.0,
+    "causal": 0.9702,
+    "causal_frg": 0.99,
+    "causal_lce": 0.98,
+    "thresholds": {
+      "tau_rb": 1e-06,
+      "tau_cv": 0.05,
+      "tau_frg": 0.005,
+      "tau_lce": 0.01,
+      "ocr_lo": 0.01,
+      "ocr_hi": 5.0
+    }
+  },
+  "readback_score_label": "ranking_heuristic_not_truth_predicate",
+  "thresholds_source": "experiments/scripts/landscape_readback_thresholds.json",
+  "thresholds": {
+    "OCR_active_min": 0.05,
+    "FRG_min": 0.005,
+    "FRG1_min": 0.005,
+    "FRG2_min": 0.005,
+    "FRG_saturation_ratio_min": 0.6,
+    "ALI_redundant_min": 0.9,
+    "LCE_auc_min": 0.01,
+    "DeltaRLI_auc_abs_min": 0.01,
+    "seed_var_max": 0.1
+  },
+  "flags": {
+    "RB_dominated": false,
+    "Saturation_clamp": true,
+    "Redundant_channel": false,
+    "Non_reproducible": null,
+    "Closure_dependent": null,
+    "Negative_control_fail": null,
+    "CFL_risk": false,
+    "FRG_envelope_dirty": true
+  },
+  "decision": "Weak-effective",
+  "decision_loose": "Weak-effective",
+  "decision_loose_A": "Weak-effective",
+  "decision_strict": "Not-effective",
+  "decision_strict_A": "Not-effective",
+  "paper15_effective": false,
+  "strict_gates": {
+    "OCR_active": true,
+    "FRG1": true,
+    "FRG2": true,
+    "FRG_ratio": false,
+    "LCE_auc": true,
+    "|DeltaRLI_auc|": true
+  },
+  "strict_margins": {
+    "OCR_active": 0.021592444195436863,
+    "FRG1": 10.483697800977739,
+    "FRG2": 4.591420246023733,
+    "FRG_ratio": -0.1617739844125527,
+    "LCE_auc": 12.383328289013855,
+    "|DeltaRLI_auc|": 0.047032834185921336
+  },
+  "strict_margin_OCR": 0.021592444195436863,
+  "strict_margin_FRG1": 10.483697800977739,
+  "strict_margin_FRG2": 4.591420246023733,
+  "strict_margin_FRG_ratio": -0.1617739844125527,
+  "strict_margin_LCE": 12.383328289013855,
+  "strict_margin_abs_DeltaRLI": 0.047032834185921336,
+  "strict_failed_thresholds": [
+    "FRG_ratio"
+  ],
+  "artifacts": {
+    "baseline_telemetry": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/baseline/telemetry.jsonl",
+    "rb_telemetry": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/rb/telemetry.jsonl",
+    "rb2_telemetry": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/rb2/telemetry.jsonl",
+    "baseline_repeat_telemetry": null,
+    "neg1_telemetry": null,
+    "neg2_telemetry": null,
+    "baseline_rotation_config": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/baseline/rotation_config.json",
+    "rb_rotation_config": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "rb2_rotation_config": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/rb2/rotation_config.json",
+    "baseline_fields": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/baseline/fields.npz",
+    "rb_fields": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/rb/fields.npz",
+    "rb2_fields": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/rb2/fields.npz",
+    "baseline_repeat_fields": null,
+    "neg1_fields": null,
+    "neg2_fields": null,
+    "figures_dir": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/figures",
+    "series": "outputs/v17-cell1-rotation-area2-readback14-s200/gaussian-strong-full/simulation-v17-cuda/seed-1/series.npz",
+    "morphology_source": "simulations/helpers/field_persistence_metrics.py"
+  }
+}

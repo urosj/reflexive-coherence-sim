@@ -1,0 +1,181 @@
+{
+  "schema_id": "p26_descriptor_event_evidence_bridge_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "bridge_id": "p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_2_v1",
+  "generated_at_utc": "2026-05-04T15:42:00Z",
+  "lane_id": "p26_spindle_center_coupling_blocked_lane",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "rich_region_descriptor_ref": "experiments/configs/p26_rich_region_descriptor_canonical_holdout_v1.json",
+  "compiled_field_adequacy_report_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_holdout_rich_descriptor_v1.json",
+  "runtime_geometry_diagnostics_package_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_rich_descriptor_v1.json",
+  "event_artifact_package_ref": "experiments/configs/p26_event_artifact_package_canonical_holdout_v1.json",
+  "paper20_24_evidence_links": [
+    {
+      "link_id": "holdout_p20_perturb_return_placeholder",
+      "source_paper": "paper_20",
+      "artifact_ref": null,
+      "artifact_schema_or_contract": "Paper-20 perturb/return evidence packet",
+      "evidence_family": "p20_perturb_return",
+      "availability_status": "placeholder_not_yet_available",
+      "availability_reason_code": "paper20_artifact_not_attached",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": false,
+      "descriptor_localization_available": false,
+      "comparator_scope_match": false,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "No Paper-20 perturb/return artifact is attached for the canonical holdout spindle lane."
+      ]
+    },
+    {
+      "link_id": "holdout_p21_spark_proxy_placeholder",
+      "source_paper": "paper_21",
+      "artifact_ref": null,
+      "artifact_schema_or_contract": "Paper-21 spark-proxy sensitivity packet",
+      "evidence_family": "p21_spark_proxy_sensitivity",
+      "availability_status": "placeholder_not_yet_available",
+      "availability_reason_code": "paper21_artifact_not_attached",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": false,
+      "descriptor_localization_available": false,
+      "comparator_scope_match": false,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "No Paper-21 spark-proxy artifact is attached for the canonical holdout spindle lane."
+      ]
+    },
+    {
+      "link_id": "holdout_step19_2_p22_normal_form_witness",
+      "source_paper": "paper_22",
+      "artifact_ref": "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+      "artifact_schema_or_contract": "Step-19.2 fixed-detector normal-form and Appendix-C witness summary",
+      "evidence_family": "p22_normal_form_witness",
+      "availability_status": "available",
+      "availability_reason_code": "current_spindle_step7_8_only",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": true,
+      "descriptor_localization_available": true,
+      "comparator_scope_match": true,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "Step-19.2 evidence is stable fixed-detector candidate evidence but remains audit input only until claim gates pass."
+      ]
+    },
+    {
+      "link_id": "holdout_step19_2_p23_basin_split_validation",
+      "source_paper": "paper_23",
+      "artifact_ref": "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+      "artifact_schema_or_contract": "Step-19.2 fixed-detector split eligibility summary",
+      "evidence_family": "p23_basin_split_validation",
+      "availability_status": "available",
+      "availability_reason_code": "current_spindle_step7_8_only",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": true,
+      "descriptor_localization_available": true,
+      "comparator_scope_match": true,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "Step-19.2 evidence is stable fixed-detector candidate evidence but remains audit input only until claim gates pass."
+      ]
+    },
+    {
+      "link_id": "holdout_step19_2_p24_comparator_control",
+      "source_paper": "paper_24",
+      "artifact_ref": "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+      "artifact_schema_or_contract": "Step-19.2 same-seed control/positive/sharpened-holdout comparator panel summary",
+      "evidence_family": "p24_comparator_control",
+      "availability_status": "available",
+      "availability_reason_code": "current_spindle_step7_8_only",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": true,
+      "descriptor_localization_available": true,
+      "comparator_scope_match": true,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "Step-19.2 evidence is stable fixed-detector candidate evidence but remains audit input only until claim gates pass."
+      ]
+    }
+  ],
+  "descriptor_event_evidence_records": [
+    {
+      "record_id": "holdout_spindle_descriptor_localized_guarded_window",
+      "candidate_event_type": "candidate_blocked_transfer",
+      "descriptor_ids": [
+        "holdout_left_reservoir",
+        "holdout_spindle_core",
+        "holdout_right_reservoir",
+        "holdout_guarded_center_corridor",
+        "holdout_spindle_guard_role"
+      ],
+      "descriptor_roles": [
+        "reservoir",
+        "guarded_sink",
+        "transport_corridor",
+        "retained_negative_boundary"
+      ],
+      "event_window_ref": "experiments/configs/p26_canonical_holdout_event_window_bundle_v1.json#/transition_window",
+      "field_dump_refs": [
+        "experiments/configs/p26_canonical_holdout_time_resolved_field_dump_manifest_v1.json"
+      ],
+      "telemetry_refs": [
+        "experiments/configs/p26_canonical_holdout_runtime_telemetry_evidence_v1.json",
+        "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_rich_descriptor_v1.json",
+        "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+        "experiments/configs/p26_step19_2_positive_stability_seed_review_v1.json"
+      ],
+      "supporting_evidence_links": [
+        "holdout_step19_2_p22_normal_form_witness",
+        "holdout_step19_2_p23_basin_split_validation",
+        "holdout_step19_2_p24_comparator_control"
+      ],
+      "required_predicates": {
+        "pre_event_ambiguity_or_instability": "pass",
+        "descriptor_region_activation": "pass",
+        "transition_window_detected": "pass",
+        "post_event_persistence_or_relaxation": "pass",
+        "matched_holdout_contrast": "pass",
+        "same_seed_or_replicate_scope": "pass",
+        "paper25_boundary_pass": "not_required"
+      },
+      "failed_or_missing_predicates": [],
+      "descriptor_expectation_reason_codes": [],
+      "retained_negative_ref": "experiments/configs/p26_canonical_spindle_retained_negative_comparison_v1.json",
+      "claim_ceiling": "localized_observation_only",
+      "record_status": "localized_observation",
+      "interpretation_boundary": "Step-19.2 holdout serves as a stable retained-negative comparator with low residual leakage; it is not itself claim-supporting event evidence."
+    }
+  ],
+  "retained_negative_scope": {
+    "retained_negative_ref": "experiments/configs/p26_canonical_spindle_retained_negative_comparison_v1.json",
+    "same_claim_scope": true,
+    "matched_comparator_bundle": true,
+    "required_for_claim_support": true,
+    "status": "attached_with_stable_discrimination",
+    "interpretation_boundary": "Step-19.2 keeps the sharpened retained negative and shows all positive seeds beating holdout on event/action/split fractions."
+  },
+  "paper25_claim_boundary": {
+    "paper25_envelope_status": "present_and_aligned_candidate_evidence_audit_pending",
+    "paper25_envelope_ref": "experiments/configs/p26_step19_2_positive_stability_seed_review_v1.json",
+    "paper25_requirement_ref": "experiments/configs/p26_descriptor_supported_paper25_envelope_requirement_v1.json",
+    "claim_support_allowed": false,
+    "stronger_event_language_allowed": false,
+    "allowed_current_uses": [
+      "descriptor-localized observation",
+      "fixed-detector candidate evidence under audit",
+      "non-promoting PDE-native topological phenomenology context"
+    ],
+    "blocked_current_uses": [
+      "candidate continuation support without retained-negative discrimination",
+      "semantic transfer success",
+      "collapse language",
+      "commitment language",
+      "formal spark language"
+    ],
+    "upgrade_policy": "Step-19.2 stable candidate evidence must be consumed by Step-10, Step-11, and Step-16; promotion remains blocked until canonical artifact and certificate gates pass."
+  },
+  "bridge_status": "descriptor_localization_only"
+}

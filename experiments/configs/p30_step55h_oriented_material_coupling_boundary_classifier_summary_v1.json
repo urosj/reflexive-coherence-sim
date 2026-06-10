@@ -1,0 +1,97 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "coupled_boundary_classified": true,
+    "source_55g_expected_class": true,
+    "source_55g_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 55H classifies what survived after the orientation backtest.\n\nOrientation alone was too loose when expressed as a midpoint gate: fresh seed\n2754 passed the boundary without capture. Across all 14 rows, however, the N4\nrows still have a higher orientation floor, and coupling orientation to\ninner-near material gives a much wider margin.\n\nSo the retained object is not raw orientation. It is oriented material\ncoupling: outward J turn with enough inner-near material in the capture window.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "coupled_boundary": {
+      "direction": "positive_gt_negative",
+      "effect_size_rough": 3.926098347260608,
+      "feature": "orientation_material_coupling_step90",
+      "negative_max": 0.0067690324893121545,
+      "negative_mean": -0.0027523322824492395,
+      "negative_values": [
+        -0.00743936306284973,
+        -0.008868114108954994,
+        -0.013138516333896302,
+        0.005795892650206413,
+        0.0021714505130052686,
+        0.004404243143429465,
+        -0.011229169804977707,
+        -0.008206147914623886,
+        0.00034287472311281264,
+        -0.0008778374007051282,
+        0.0067690324893121545
+      ],
+      "positive_mean": 0.014478907845224718,
+      "positive_min": 0.012878712946124832,
+      "positive_values": [
+        0.012878712946124832,
+        0.01341753139915225,
+        0.017140479190397073
+      ],
+      "separates": true
+    },
+    "coupled_boundary_gap": 0.006109680456812677,
+    "interpretation": "The useful object is now a coupled local function: outward J turn with material available in the inner-near band. This is more reusable than raw support or raw orientation, but still not naturalization. It defines what a regime or geometry should generate.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Translate the oriented-material coupling object into the smallest natural regime/geometry design question, without launching a broad parameter search.",
+      "step_id": "55I",
+      "title": "Oriented-Material Capture Regime Design"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "orientation_boundary": {
+      "direction": "positive_gt_negative",
+      "effect_size_rough": 2.652233972692903,
+      "feature": "orientation_value",
+      "negative_max": 0.0015588481910526752,
+      "negative_mean": -0.001301281206410336,
+      "negative_values": [
+        -0.004906283167656511,
+        -0.002527244942029938,
+        -0.0018858919356716797,
+        0.0007323992904275656,
+        0.0003548252861946821,
+        0.0006527812220156193,
+        -0.002516385691706091,
+        -0.005682571361830924,
+        7.833802374079823e-05,
+        -0.00017290818504989147,
+        0.0015588481910526752
+      ],
+      "positive_mean": 0.0018173318239860237,
+      "positive_min": 0.0017561661661602557,
+      "positive_values": [
+        0.0017561661661602557,
+        0.0017900769598782063,
+        0.001905752345919609
+      ],
+      "separates": true
+    },
+    "orientation_boundary_gap": 0.00019731797510758042,
+    "overall_class": "oriented_material_coupling_wider_margin_capture_boundary_candidate",
+    "retained_object": "oriented_material_coupling_for_inner_near_capture"
+  },
+  "schema_name": "P30Step55HOrientedMaterialCouplingBoundaryClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_55g_summary": "outputs/p30/step55g-orientation-capture-maturation-coupling-audit-v1/p30_step55g_orientation_capture_maturation_coupling_audit_summary.json"
+  },
+  "verdict": "step55h_oriented_material_coupling_wider_margin_capture_boundary_candidate_non_promoting"
+}

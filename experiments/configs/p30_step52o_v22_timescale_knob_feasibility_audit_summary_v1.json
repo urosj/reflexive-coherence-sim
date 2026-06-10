@@ -1,0 +1,98 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "controls_classified": true,
+    "next_step_can_be_design_not_cuda": true,
+    "preferred_single_candidate_defined": true,
+    "source_52n_loaded": true,
+    "source_52n_timescale_design_confirmed": true,
+    "support_mass_controls_deferred": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 52O audits existing v22 controls for a legitimate timescale contrast.\n\nThe next contrast must preserve the baseline initial C0/support surface and\navoid support-mass tuning. Therefore the audit separates declared regime\ntimescale knobs from geometry, support, probe, and operator-strength knobs.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "control_audit": [
+      {
+        "control": "domain_adapt_interval",
+        "fixed_contrast_direction": "increase interval from 50 to a slower declared value",
+        "reason": "Existing active E4 regime already uses adaptive domain updates; changing cadence is a declared timescale contrast without changing initial C0.",
+        "regime_timescale": true,
+        "status": "preferred_first_candidate",
+        "support_mass_tuning": false,
+        "surface_preserving": true
+      },
+      {
+        "control": "domain_adapt_strength",
+        "reason": "Changes adaptive-domain strength, not just timing; may be useful later but is less clean than cadence.",
+        "regime_timescale": false,
+        "status": "secondary_regime_shape_candidate",
+        "support_mass_tuning": false,
+        "surface_preserving": true
+      },
+      {
+        "control": "homeostat_ema_gamma",
+        "reason": "It changes homeostat temporal tracking, but homeostat action is source-coupled and can become support tuning.",
+        "regime_timescale": true,
+        "status": "deferred_high_risk",
+        "support_mass_tuning": true,
+        "surface_preserving": true
+      },
+      {
+        "control": "homeostat_gain_or_cap",
+        "reason": "Directly changes homeostat source/action magnitude; too close to the support-mass trap.",
+        "regime_timescale": false,
+        "status": "deferred_support_tuning_risk",
+        "support_mass_tuning": true,
+        "surface_preserving": true
+      },
+      {
+        "control": "nonlocal_strength_or_kernel_passes",
+        "reason": "Potentially changes global transport/smoothing, but it is broader than the first timescale test.",
+        "regime_timescale": false,
+        "status": "deferred_broad_regime_change",
+        "support_mass_tuning": false,
+        "surface_preserving": true
+      },
+      {
+        "control": "readback_delay_or_beta_rb",
+        "reason": "Readback controls alter the operator path; useful for later theory but less direct for field-loss timing in the active E4 regime.",
+        "regime_timescale": "partial",
+        "status": "deferred_operator_path_change",
+        "support_mass_tuning": false,
+        "surface_preserving": true
+      }
+    ],
+    "method_decision": "The next step should define one fixed domain-adapt-cadence contrast using the locked baseline initial C0. It should not run a cadence sweep and should not touch homeostat gain/cap or support mass.",
+    "next_step": {
+      "mode": "analysis_only_design",
+      "purpose": "Define one declared slower-domain-cadence contrast before any CUDA.",
+      "step_id": "52P",
+      "title": "Fixed Domain-Cadence Contrast Design"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning"
+    ],
+    "overall_class": "domain_adapt_cadence_preferred_timescale_contrast",
+    "preferred_candidate": {
+      "control": "domain_adapt_interval",
+      "fixed_contrast_direction": "increase interval from 50 to a slower declared value",
+      "reason": "Existing active E4 regime already uses adaptive domain updates; changing cadence is a declared timescale contrast without changing initial C0.",
+      "regime_timescale": true,
+      "status": "preferred_first_candidate",
+      "support_mass_tuning": false,
+      "surface_preserving": true
+    }
+  },
+  "schema_name": "P30Step52OV22TimescaleKnobFeasibilityAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_52n_summary": "outputs/p30/step52n-timescale-preserving-generator-design-v1/p30_step52n_timescale_preserving_generator_design_summary.json"
+  },
+  "verdict": "step52o_v22_timescale_knob_feasibility_audit_prefers_domain_cadence_non_promoting"
+}

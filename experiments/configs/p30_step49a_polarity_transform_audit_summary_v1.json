@@ -1,0 +1,2137 @@
+{
+  "aggregate_by_load": {
+    "48B_y3170_northcap40": {
+      "bipolar_transform_candidate_rows": 0,
+      "no_meaningful_transform_rows": 3,
+      "peak_delta_magnitude_max": 0.04300457660008327,
+      "peak_projection_balance_median": 0.5818193537987641,
+      "peak_projection_lobe_separation_median": 4.082460377772132,
+      "peak_source_sink_balance_median": 0.9369102775658316,
+      "peak_source_sink_lobe_separation_median": 0.6849560668244763,
+      "polarity_multiplication_candidate_rows": 0,
+      "projection_polarity_rows": 3,
+      "raw_component_multiplicity_rows": 1,
+      "resolution_limited_rows": 3,
+      "row_count": 3,
+      "source_sink_polarity_rows": 3,
+      "unresolved_polarity_scar_rows": 3
+    },
+    "48B_y3180_northcap30": {
+      "bipolar_transform_candidate_rows": 0,
+      "no_meaningful_transform_rows": 3,
+      "peak_delta_magnitude_max": 0.012090106565538045,
+      "peak_projection_balance_median": 0.38624541363791887,
+      "peak_projection_lobe_separation_median": 10.048984901222614,
+      "peak_source_sink_balance_median": 0.856901175224714,
+      "peak_source_sink_lobe_separation_median": 2.0159930049315116,
+      "polarity_multiplication_candidate_rows": 0,
+      "projection_polarity_rows": 3,
+      "raw_component_multiplicity_rows": 3,
+      "resolution_limited_rows": 3,
+      "row_count": 3,
+      "source_sink_polarity_rows": 3,
+      "unresolved_polarity_scar_rows": 3
+    }
+  },
+  "assigned_classes": [
+    "step49a_post_split_delta_polarity_present",
+    "step49a_source_sink_delta_polarity_present",
+    "step49a_unresolved_polarity_scar",
+    "step49a_single_axis_polarized_scar",
+    "step49a_polarity_multiplication_absent",
+    "step49a_resolution_limited_split_polarity",
+    "step49a_no_meaningful_polarity_transform_yet"
+  ],
+  "bipolar_transform_candidate_row_count": 0,
+  "claim_boundary": {
+    "audit_only_no_cuda": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_commitment_promotion": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "not_copied_cell_identity": true,
+    "paper_30_extension_only": true
+  },
+  "classification": {
+    "localized_post_split_geometry_observed": true,
+    "meaningful_polarity_transform_observed": false,
+    "polarity_multiplication_observed": false,
+    "polarity_present": true,
+    "post_split_difference_observed": true,
+    "result_interpretation": "Step 49A finds polarity in the Step 48F geometry, but at the current dumped field resolution it remains an unresolved/single-axis polarity scar rather than a resolved polarity transform or polarity multiplication. The result supports the Step 49 ladder up to post-split polarity-bearing difference, not meaningful recursive bipolar generation."
+  },
+  "date": "2026-05-25",
+  "method": {
+    "axis_alignment_threshold": 0.5,
+    "balance_threshold": 0.2,
+    "comparison": "Existing Step 48F feedback fields are compared with matched Step 48D no-feedback execute fields.",
+    "cuda_dispatched": false,
+    "fields": [
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_J_postclamp__J_mag_field"
+    ],
+    "mode": "observation_first_polarity_transform_audit",
+    "polarity_surfaces": [
+      "signed delta-J projection onto split and principal axes",
+      "source/sink divergence of delta-J"
+    ],
+    "resolved_separation_threshold": 4.0,
+    "roi_radius": 20
+  },
+  "next_recommended_step": "If continuing, design Step 49B to make polarity resolvable: widen pole spacing, place the split between stronger pre-existing poles, or increase field dump resolution.",
+  "polarity_multiplication_candidate_row_count": 0,
+  "projection_polarity_row_count": 6,
+  "row_classifications": [
+    {
+      "assigned_row_classes": [
+        "step49a_post_split_delta_polarity_present",
+        "step49a_source_sink_delta_polarity_present",
+        "step49a_unresolved_polarity_scar",
+        "step49a_single_axis_polarized_scar",
+        "step49a_polarity_multiplication_absent",
+        "step49a_resolution_limited_split_polarity",
+        "step49a_no_meaningful_polarity_transform_yet"
+      ],
+      "final_step": 600,
+      "load_id": "48B_y3170_northcap40",
+      "metrics": {
+        "bipolar_transform_candidate": false,
+        "peak_delta_magnitude_max": 0.04300457660008327,
+        "peak_projection_balance": 0.5627522788777388,
+        "peak_projection_lobe_separation_px": 4.082460377772132,
+        "peak_source_sink_balance": 0.9775934752568908,
+        "peak_source_sink_lobe_separation_px": 1.5838301102033407,
+        "polarity_multiplication_candidate": false,
+        "pre_projection_balance": 0.69148965000141,
+        "pre_source_sink_balance": 0.8140604568628176,
+        "projection_bipolar_resolved": false,
+        "projection_polarity_present": true,
+        "raw_component_multiplicity": false,
+        "resolution_limited": true,
+        "source_sink_bipolar_resolved": false,
+        "source_sink_polarity_present": true
+      },
+      "peak_delta_step": 150,
+      "post_delta_final_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.9643788158118142,
+          "lobe_separation_px": 5.818406462996949,
+          "negative_area_fraction": 0.0297441998810232,
+          "negative_centroid_xy": [
+            67.59311154760451,
+            56.933223111445415
+          ],
+          "negative_component_count": 7,
+          "negative_component_sizes": [
+            13,
+            7,
+            6,
+            5,
+            4,
+            4,
+            3
+          ],
+          "negative_l1": 0.1235703899805003,
+          "negative_max_abs": 0.005557060765568167,
+          "positive_area_fraction": 0.03152885187388459,
+          "positive_centroid_xy": [
+            61.86348443530609,
+            57.945758010922745
+          ],
+          "positive_component_count": 7,
+          "positive_component_sizes": [
+            12,
+            8,
+            8,
+            4,
+            3,
+            3,
+            3
+          ],
+          "positive_l1": 0.11750828907224786,
+          "positive_max": 0.005398645589593798,
+          "signed_balance": 0.9509421236818217
+        },
+        "magnitude": {
+          "l1": 1.132586271627422,
+          "max": 0.009379158448428042,
+          "mean": 0.0006737574489157775
+        },
+        "principal_axis_xy": [
+          -0.9036306079411418,
+          0.4283126479476442
+        ],
+        "principal_projection": {
+          "axis_alignment_abs": 0.46644227824358797,
+          "lobe_separation_px": 6.910191436889776,
+          "negative_area_fraction": 0.04342653182629387,
+          "negative_centroid_xy": [
+            68.7057585476717,
+            51.32568315929187
+          ],
+          "negative_component_count": 3,
+          "negative_component_sizes": [
+            50,
+            15,
+            5
+          ],
+          "negative_l1": 0.287068075143209,
+          "negative_max_abs": 0.007655943532983875,
+          "positive_area_fraction": 0.03390838786436645,
+          "positive_centroid_xy": [
+            68.41119875049873,
+            58.229593661344616
+          ],
+          "positive_component_count": 8,
+          "positive_component_sizes": [
+            19,
+            9,
+            7,
+            6,
+            4,
+            4,
+            3,
+            3
+          ],
+          "positive_l1": 0.19097953149258662,
+          "positive_max": 0.006728955785193934,
+          "signed_balance": 0.6652761070603658
+        },
+        "principal_split_alignment_abs": 0.9036306079411418
+      },
+      "post_delta_peak_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.2533651814165475,
+          "lobe_separation_px": 1.5838301102033407,
+          "negative_area_fraction": 0.001189767995240928,
+          "negative_centroid_xy": [
+            67.76143402461234,
+            66.23856597538766
+          ],
+          "negative_component_count": 0,
+          "negative_component_sizes": [],
+          "negative_l1": 0.026987836201442406,
+          "negative_max_abs": 0.020549456734443083,
+          "positive_area_fraction": 0.001189767995240928,
+          "positive_centroid_xy": [
+            68.25719310105163,
+            67.74280689894837
+          ],
+          "positive_component_count": 0,
+          "positive_component_sizes": [],
+          "positive_l1": 0.027606399678916205,
+          "positive_max": 0.02050622413662495,
+          "signed_balance": 0.9775934752568908
+        },
+        "magnitude": {
+          "l1": 0.2984946683675842,
+          "max": 0.04300457660008327,
+          "mean": 0.00017756970158690316
+        },
+        "principal_axis_xy": [
+          -0.839452734786687,
+          0.5434327060999846
+        ],
+        "principal_projection": {
+          "axis_alignment_abs": 0.3693821980465344,
+          "lobe_separation_px": 3.873380009877225,
+          "negative_area_fraction": 0.000594883997620464,
+          "negative_centroid_xy": [
+            68.0,
+            67.0
+          ],
+          "negative_component_count": 0,
+          "negative_component_sizes": [],
+          "negative_l1": 0.011093440326066217,
+          "negative_max_abs": 0.011093440326066217,
+          "positive_area_fraction": 0.018441403926234383,
+          "positive_centroid_xy": [
+            67.24499718471345,
+            63.200915445817785
+          ],
+          "positive_component_count": 2,
+          "positive_component_sizes": [
+            5,
+            4
+          ],
+          "positive_l1": 0.023147708025965195,
+          "positive_max": 0.0016190394471612096,
+          "signed_balance": 0.4792457341185792
+        },
+        "principal_split_alignment_abs": 0.839452734786687,
+        "split_axis_projection": {
+          "axis_alignment_abs": 0.008682081980170694,
+          "lobe_separation_px": 4.082460377772132,
+          "negative_area_fraction": 0.000594883997620464,
+          "negative_centroid_xy": [
+            68.0,
+            67.0
+          ],
+          "negative_component_count": 0,
+          "negative_component_sizes": [],
+          "negative_l1": 0.013266730704344809,
+          "negative_max_abs": 0.013266730704344809,
+          "positive_area_fraction": 0.028554431885782272,
+          "positive_centroid_xy": [
+            67.96455574431938,
+            62.91769349009428
+          ],
+          "positive_component_count": 5,
+          "positive_component_sizes": [
+            5,
+            4,
+            3,
+            3,
+            3
+          ],
+          "positive_l1": 0.023574725864818902,
+          "positive_max": 0.0011559957638382912,
+          "signed_balance": 0.5627522788777388
+        }
+      },
+      "post_steps": [
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "pre_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.8337043374449458,
+          "lobe_separation_px": 0.267971998144807,
+          "negative_area_fraction": 0.07198096371207614,
+          "negative_centroid_xy": [
+            61.54120892309791,
+            63.454764267420984
+          ],
+          "negative_component_count": 16,
+          "negative_component_sizes": [
+            21,
+            14,
+            12,
+            9,
+            7,
+            5,
+            5,
+            4
+          ],
+          "negative_l1": 221.04395500492683,
+          "negative_max_abs": 4.339155673980713,
+          "positive_area_fraction": 0.10113027959547888,
+          "positive_centroid_xy": [
+            61.30318593367425,
+            63.57786604764996
+          ],
+          "positive_component_count": 18,
+          "positive_component_sizes": [
+            19,
+            18,
+            18,
+            14,
+            14,
+            11,
+            11,
+            7
+          ],
+          "positive_l1": 271.5326031886798,
+          "positive_max": 3.686285972595215,
+          "signed_balance": 0.8140604568628176
+        },
+        "principal_projection": {
+          "axis_alignment_abs": 0.7678900310969227,
+          "lobe_separation_px": 5.990551117136693,
+          "negative_area_fraction": 0.09994051160023795,
+          "negative_centroid_xy": [
+            61.257966748896315,
+            62.05503208027794
+          ],
+          "negative_component_count": 9,
+          "negative_component_sizes": [
+            61,
+            30,
+            28,
+            20,
+            13,
+            4,
+            4,
+            3
+          ],
+          "negative_l1": 346.232274674854,
+          "negative_max_abs": 4.21173321854492,
+          "positive_area_fraction": 0.1570493753718025,
+          "positive_centroid_xy": [
+            62.370350174983976,
+            67.94139817494052
+          ],
+          "positive_component_count": 12,
+          "positive_component_sizes": [
+            100,
+            39,
+            22,
+            18,
+            17,
+            13,
+            12,
+            10
+          ],
+          "positive_l1": 500.7049269271752,
+          "positive_max": 4.225864381470799,
+          "signed_balance": 0.69148965000141
+        }
+      },
+      "pre_step": 100,
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2704",
+      "row_role": "gate_adjacent_prepare_comparator",
+      "seed": 2704,
+      "split_metadata": {
+        "daughter_centroids_512": [
+          [
+            244.0,
+            265.0
+          ],
+          [
+            246.0,
+            265.0
+          ]
+        ],
+        "daughter_centroids_field": [
+          [
+            61.0,
+            66.25
+          ],
+          [
+            61.5,
+            66.25
+          ]
+        ],
+        "daughter_separation_field_px": 0.5,
+        "split_axis_xy": [
+          1.0,
+          0.0
+        ],
+        "split_midpoint_field": [
+          61.25,
+          66.25
+        ]
+      },
+      "split_step": 120
+    },
+    {
+      "assigned_row_classes": [
+        "step49a_post_split_delta_polarity_present",
+        "step49a_source_sink_delta_polarity_present",
+        "step49a_unresolved_polarity_scar",
+        "step49a_single_axis_polarized_scar",
+        "step49a_polarity_multiplication_absent",
+        "step49a_resolution_limited_split_polarity",
+        "step49a_no_meaningful_polarity_transform_yet"
+      ],
+      "final_step": 600,
+      "load_id": "48B_y3170_northcap40",
+      "metrics": {
+        "bipolar_transform_candidate": false,
+        "peak_delta_magnitude_max": 0.011502268432668432,
+        "peak_projection_balance": 0.5818193537987641,
+        "peak_projection_lobe_separation_px": 3.6730206442329827,
+        "peak_source_sink_balance": 0.725473613284544,
+        "peak_source_sink_lobe_separation_px": 0.33462977098974517,
+        "polarity_multiplication_candidate": false,
+        "pre_projection_balance": 0.7625698782939746,
+        "pre_source_sink_balance": 0.8176395103943974,
+        "projection_bipolar_resolved": false,
+        "projection_polarity_present": true,
+        "raw_component_multiplicity": true,
+        "resolution_limited": true,
+        "source_sink_bipolar_resolved": false,
+        "source_sink_polarity_present": true
+      },
+      "peak_delta_step": 600,
+      "post_delta_final_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.8854680269599542,
+          "lobe_separation_px": 0.33462977098974517,
+          "negative_area_fraction": 0.015466983938132063,
+          "negative_centroid_xy": [
+            73.06279745793593,
+            57.71882125787911
+          ],
+          "negative_component_count": 2,
+          "negative_component_sizes": [
+            9,
+            7
+          ],
+          "negative_l1": 0.0803438727853063,
+          "negative_max_abs": 0.007468965515727177,
+          "positive_area_fraction": 0.029149315883402735,
+          "positive_centroid_xy": [
+            73.39730221561193,
+            57.72796733489437
+          ],
+          "positive_component_count": 7,
+          "positive_component_sizes": [
+            9,
+            9,
+            7,
+            6,
+            6,
+            4,
+            3
+          ],
+          "positive_l1": 0.11074678846216557,
+          "positive_max": 0.005424217219115235,
+          "signed_balance": 0.725473613284544
+        },
+        "magnitude": {
+          "l1": 0.9013774773034164,
+          "max": 0.011502268432668432,
+          "mean": 0.0005362150370633055
+        },
+        "principal_axis_xy": [
+          -0.8978383832247973,
+          0.44032514987027715
+        ],
+        "principal_projection": {
+          "axis_alignment_abs": 0.689426077105231,
+          "lobe_separation_px": 3.6730206442329827,
+          "negative_area_fraction": 0.012492563950029744,
+          "negative_centroid_xy": [
+            72.98515928300975,
+            57.96553109035686
+          ],
+          "negative_component_count": 4,
+          "negative_component_sizes": [
+            5,
+            5,
+            5,
+            3
+          ],
+          "negative_l1": 0.0661747829041836,
+          "negative_max_abs": 0.00689784204041808,
+          "positive_area_fraction": 0.03152885187388459,
+          "positive_centroid_xy": [
+            69.54006653985651,
+            56.691789890569964
+          ],
+          "positive_component_count": 4,
+          "positive_component_sizes": [
+            30,
+            6,
+            4,
+            3
+          ],
+          "positive_l1": 0.17948853223329464,
+          "positive_max": 0.006411016308310806,
+          "signed_balance": 0.36868529749951545
+        },
+        "principal_split_alignment_abs": 0.8978383832247973
+      },
+      "post_delta_peak_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.8854680269599542,
+          "lobe_separation_px": 0.33462977098974517,
+          "negative_area_fraction": 0.015466983938132063,
+          "negative_centroid_xy": [
+            73.06279745793593,
+            57.71882125787911
+          ],
+          "negative_component_count": 2,
+          "negative_component_sizes": [
+            9,
+            7
+          ],
+          "negative_l1": 0.0803438727853063,
+          "negative_max_abs": 0.007468965515727177,
+          "positive_area_fraction": 0.029149315883402735,
+          "positive_centroid_xy": [
+            73.39730221561193,
+            57.72796733489437
+          ],
+          "positive_component_count": 7,
+          "positive_component_sizes": [
+            9,
+            9,
+            7,
+            6,
+            6,
+            4,
+            3
+          ],
+          "positive_l1": 0.11074678846216557,
+          "positive_max": 0.005424217219115235,
+          "signed_balance": 0.725473613284544
+        },
+        "magnitude": {
+          "l1": 0.9013774773034164,
+          "max": 0.011502268432668432,
+          "mean": 0.0005362150370633055
+        },
+        "principal_axis_xy": [
+          -0.8978383832247973,
+          0.44032514987027715
+        ],
+        "principal_projection": {
+          "axis_alignment_abs": 0.689426077105231,
+          "lobe_separation_px": 3.6730206442329827,
+          "negative_area_fraction": 0.012492563950029744,
+          "negative_centroid_xy": [
+            72.98515928300975,
+            57.96553109035686
+          ],
+          "negative_component_count": 4,
+          "negative_component_sizes": [
+            5,
+            5,
+            5,
+            3
+          ],
+          "negative_l1": 0.0661747829041836,
+          "negative_max_abs": 0.00689784204041808,
+          "positive_area_fraction": 0.03152885187388459,
+          "positive_centroid_xy": [
+            69.54006653985651,
+            56.691789890569964
+          ],
+          "positive_component_count": 4,
+          "positive_component_sizes": [
+            30,
+            6,
+            4,
+            3
+          ],
+          "positive_l1": 0.17948853223329464,
+          "positive_max": 0.006411016308310806,
+          "signed_balance": 0.36868529749951545
+        },
+        "principal_split_alignment_abs": 0.8978383832247973,
+        "split_axis_projection": {
+          "axis_alignment_abs": 0.8593898945200231,
+          "lobe_separation_px": 3.660829807598307,
+          "negative_area_fraction": 0.023200475907198096,
+          "negative_centroid_xy": [
+            72.55742102856647,
+            55.7358041274701
+          ],
+          "negative_component_count": 3,
+          "negative_component_sizes": [
+            17,
+            15,
+            3
+          ],
+          "negative_l1": 0.1480274665809702,
+          "negative_max_abs": 0.009807146154344082,
+          "positive_area_fraction": 0.019631171921475312,
+          "positive_centroid_xy": [
+            75.70350117077413,
+            57.60766272763381
+          ],
+          "positive_component_count": 6,
+          "positive_component_sizes": [
+            9,
+            5,
+            5,
+            4,
+            3,
+            3
+          ],
+          "positive_l1": 0.08612524495060825,
+          "positive_max": 0.0055897776037454605,
+          "signed_balance": 0.5818193537987641
+        }
+      },
+      "post_steps": [
+        450,
+        500,
+        550,
+        600
+      ],
+      "pre_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.9572413671571484,
+          "lobe_separation_px": 4.290888781985574,
+          "negative_area_fraction": 0.11124330755502677,
+          "negative_centroid_xy": [
+            66.98516425866114,
+            65.19153696736451
+          ],
+          "negative_component_count": 29,
+          "negative_component_sizes": [
+            13,
+            11,
+            10,
+            8,
+            8,
+            8,
+            7,
+            7
+          ],
+          "negative_l1": 0.3443116452951358,
+          "negative_max_abs": 0.004531240207143128,
+          "positive_area_fraction": 0.06841165972635337,
+          "positive_centroid_xy": [
+            71.17017162545409,
+            64.2442039323349
+          ],
+          "positive_component_count": 20,
+          "positive_component_sizes": [
+            16,
+            6,
+            5,
+            5,
+            5,
+            5,
+            4,
+            4
+          ],
+          "positive_l1": 0.2815228050822043,
+          "positive_max": 0.00599076331127435,
+          "signed_balance": 0.8176395103943974
+        },
+        "principal_projection": {
+          "axis_alignment_abs": 0.9472128653152248,
+          "lobe_separation_px": 1.9229020086296673,
+          "negative_area_fraction": 0.15288518738845924,
+          "negative_centroid_xy": [
+            67.00508728547354,
+            64.18593603910749
+          ],
+          "negative_component_count": 23,
+          "negative_component_sizes": [
+            35,
+            31,
+            23,
+            22,
+            19,
+            14,
+            10,
+            9
+          ],
+          "negative_l1": 0.44526948859782417,
+          "negative_max_abs": 0.003742642291075675,
+          "positive_area_fraction": 0.20523497917906008,
+          "positive_centroid_xy": [
+            68.2850181339696,
+            62.75089974762906
+          ],
+          "positive_component_count": 17,
+          "positive_component_sizes": [
+            140,
+            72,
+            40,
+            23,
+            13,
+            7,
+            6,
+            4
+          ],
+          "positive_l1": 0.5839064737175083,
+          "positive_max": 0.00381789019329904,
+          "signed_balance": 0.7625698782939746
+        }
+      },
+      "pre_step": 400,
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2705",
+      "row_role": "gate_adjacent_prepare_comparator",
+      "seed": 2705,
+      "split_metadata": {
+        "daughter_centroids_512": [
+          [
+            268.0,
+            266.0
+          ],
+          [
+            270.0,
+            266.0
+          ]
+        ],
+        "daughter_centroids_field": [
+          [
+            67.0,
+            66.5
+          ],
+          [
+            67.5,
+            66.5
+          ]
+        ],
+        "daughter_separation_field_px": 0.5,
+        "split_axis_xy": [
+          1.0,
+          0.0
+        ],
+        "split_midpoint_field": [
+          67.25,
+          66.5
+        ]
+      },
+      "split_step": 420
+    },
+    {
+      "assigned_row_classes": [
+        "step49a_post_split_delta_polarity_present",
+        "step49a_source_sink_delta_polarity_present",
+        "step49a_unresolved_polarity_scar",
+        "step49a_single_axis_polarized_scar",
+        "step49a_polarity_multiplication_absent",
+        "step49a_resolution_limited_split_polarity",
+        "step49a_no_meaningful_polarity_transform_yet"
+      ],
+      "final_step": 600,
+      "load_id": "48B_y3170_northcap40",
+      "metrics": {
+        "bipolar_transform_candidate": false,
+        "peak_delta_magnitude_max": 0.018428751415852436,
+        "peak_projection_balance": 0.9628573137666825,
+        "peak_projection_lobe_separation_px": 6.750024228006168,
+        "peak_source_sink_balance": 0.9369102775658316,
+        "peak_source_sink_lobe_separation_px": 0.6849560668244763,
+        "polarity_multiplication_candidate": false,
+        "pre_projection_balance": 0.7929436722869826,
+        "pre_source_sink_balance": 0.728586269293138,
+        "projection_bipolar_resolved": false,
+        "projection_polarity_present": true,
+        "raw_component_multiplicity": false,
+        "resolution_limited": true,
+        "source_sink_bipolar_resolved": false,
+        "source_sink_polarity_present": true
+      },
+      "peak_delta_step": 150,
+      "post_delta_final_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.8796466299573753,
+          "lobe_separation_px": 2.1630244802174596,
+          "negative_area_fraction": 0.0148720999405116,
+          "negative_centroid_xy": [
+            73.50463443839837,
+            57.41979541685645
+          ],
+          "negative_component_count": 2,
+          "negative_component_sizes": [
+            9,
+            4
+          ],
+          "negative_l1": 0.05554333313648385,
+          "negative_max_abs": 0.005277214804664254,
+          "positive_area_fraction": 0.016061867935752528,
+          "positive_centroid_xy": [
+            71.37162512396925,
+            57.06070466707495
+          ],
+          "positive_component_count": 3,
+          "positive_component_sizes": [
+            6,
+            5,
+            3
+          ],
+          "positive_l1": 0.04942835325773842,
+          "positive_max": 0.004941028615576215,
+          "signed_balance": 0.8899061411435393
+        },
+        "magnitude": {
+          "l1": 0.7623009115300808,
+          "max": 0.01027183576986507,
+          "mean": 0.00045348061364073813
+        },
+        "principal_axis_xy": [
+          -0.946400754131071,
+          0.3229947562734418
+        ],
+        "principal_projection": {
+          "axis_alignment_abs": 0.13337771007153948,
+          "lobe_separation_px": 8.650911723791353,
+          "negative_area_fraction": 0.002379535990481856,
+          "negative_centroid_xy": [
+            69.57976377696912,
+            50.489386429069704
+          ],
+          "negative_component_count": 0,
+          "negative_component_sizes": [],
+          "negative_l1": 0.017753685031383963,
+          "negative_max_abs": 0.008814032517240424,
+          "positive_area_fraction": 0.042236763831052945,
+          "positive_centroid_xy": [
+            73.44099141648846,
+            58.230781314272406
+          ],
+          "positive_component_count": 5,
+          "positive_component_sizes": [
+            34,
+            18,
+            6,
+            5,
+            3
+          ],
+          "positive_l1": 0.2075970828336321,
+          "positive_max": 0.005911609674670347,
+          "signed_balance": 0.08551991573798623
+        },
+        "principal_split_alignment_abs": 0.946400754131071
+      },
+      "post_delta_peak_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.7883988352538157,
+          "lobe_separation_px": 0.6849560668244763,
+          "negative_area_fraction": 0.003569303985722784,
+          "negative_centroid_xy": [
+            75.03635921078293,
+            59.067878874397394
+          ],
+          "negative_component_count": 0,
+          "negative_component_sizes": [],
+          "negative_l1": 0.02798198528762441,
+          "negative_max_abs": 0.0086862628813833,
+          "positive_area_fraction": 0.004164187983343248,
+          "positive_centroid_xy": [
+            75.26979369543943,
+            58.423927669062074
+          ],
+          "positive_component_count": 0,
+          "positive_component_sizes": [],
+          "positive_l1": 0.029866237950045615,
+          "positive_max": 0.008709561079740524,
+          "signed_balance": 0.9369102775658316
+        },
+        "magnitude": {
+          "l1": 0.33835444717242347,
+          "max": 0.018428751415852436,
+          "mean": 0.00020128164614659338
+        },
+        "principal_axis_xy": [
+          -0.8470256421121135,
+          0.5315520309476409
+        ],
+        "principal_projection": {
+          "axis_alignment_abs": 0.5888680800177278,
+          "lobe_separation_px": 1.2442381610542004,
+          "negative_area_fraction": 0.006543723973825104,
+          "negative_centroid_xy": [
+            76.94307988216404,
+            57.41726797152839
+          ],
+          "negative_component_count": 0,
+          "negative_component_sizes": [],
+          "negative_l1": 0.026787065879809446,
+          "negative_max_abs": 0.005629106201198504,
+          "positive_area_fraction": 0.004759071980963712,
+          "positive_centroid_xy": [
+            75.78792641358282,
+            56.95493793200217
+          ],
+          "positive_component_count": 1,
+          "positive_component_sizes": [
+            3
+          ],
+          "positive_l1": 0.027820389892474172,
+          "positive_max": 0.006989707410319233,
+          "signed_balance": 0.9628573137666825
+        },
+        "principal_split_alignment_abs": 0.8470256421121135,
+        "split_axis_projection": {
+          "axis_alignment_abs": 0.4515196681525092,
+          "lobe_separation_px": 6.750024228006168,
+          "negative_area_fraction": 0.001784651992861392,
+          "negative_centroid_xy": [
+            80.6282555144214,
+            51.6282555144214
+          ],
+          "negative_component_count": 0,
+          "negative_component_sizes": [],
+          "negative_l1": 0.018426330760121346,
+          "negative_max_abs": 0.007921906188130379,
+          "positive_area_fraction": 0.004759071980963712,
+          "positive_centroid_xy": [
+            77.58048681497066,
+            57.65104000610949
+          ],
+          "positive_component_count": 0,
+          "positive_component_sizes": [],
+          "positive_l1": 0.029211821558419615,
+          "positive_max": 0.007204500958323479,
+          "signed_balance": 0.6307833533513555
+        }
+      },
+      "post_steps": [
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "pre_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.9193529259504243,
+          "lobe_separation_px": 1.381194612069094,
+          "negative_area_fraction": 0.03331350386674598,
+          "negative_centroid_xy": [
+            71.90190471140376,
+            56.544242534745464
+          ],
+          "negative_component_count": 10,
+          "negative_component_sizes": [
+            9,
+            8,
+            4,
+            4,
+            4,
+            4,
+            4,
+            3
+          ],
+          "negative_l1": 135.91373379484867,
+          "negative_max_abs": 6.181448519229889,
+          "positive_area_fraction": 0.05889351576442594,
+          "positive_centroid_xy": [
+            71.00594484067207,
+            57.59541067850133
+          ],
+          "positive_component_count": 9,
+          "positive_component_sizes": [
+            26,
+            12,
+            10,
+            9,
+            8,
+            5,
+            4,
+            4
+          ],
+          "positive_l1": 186.54446223191917,
+          "positive_max": 4.446914866566658,
+          "signed_balance": 0.728586269293138
+        },
+        "principal_projection": {
+          "axis_alignment_abs": 0.9509351159812243,
+          "lobe_separation_px": 2.02817511693894,
+          "negative_area_fraction": 0.061867935752528254,
+          "negative_centroid_xy": [
+            70.6040565741992,
+            59.331123563954115
+          ],
+          "negative_component_count": 6,
+          "negative_component_sizes": [
+            34,
+            34,
+            13,
+            8,
+            7,
+            5
+          ],
+          "negative_l1": 221.77844631625973,
+          "negative_max_abs": 4.797329472928022,
+          "positive_area_fraction": 0.07971445568114217,
+          "positive_centroid_xy": [
+            72.05284367058222,
+            57.911789123336135
+          ],
+          "positive_component_count": 7,
+          "positive_component_sizes": [
+            34,
+            30,
+            28,
+            22,
+            10,
+            5,
+            4
+          ],
+          "positive_l1": 279.6900386084342,
+          "positive_max": 5.419072318693003,
+          "signed_balance": 0.7929436722869826
+        }
+      },
+      "pre_step": 100,
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2706",
+      "row_role": "gate_adjacent_prepare_comparator",
+      "seed": 2706,
+      "split_metadata": {
+        "daughter_centroids_512": [
+          [
+            285.0,
+            213.0
+          ],
+          [
+            287.0,
+            213.0
+          ]
+        ],
+        "daughter_centroids_field": [
+          [
+            71.25,
+            53.25
+          ],
+          [
+            71.75,
+            53.25
+          ]
+        ],
+        "daughter_separation_field_px": 0.5,
+        "split_axis_xy": [
+          1.0,
+          0.0
+        ],
+        "split_midpoint_field": [
+          71.5,
+          53.25
+        ]
+      },
+      "split_step": 110
+    },
+    {
+      "assigned_row_classes": [
+        "step49a_post_split_delta_polarity_present",
+        "step49a_source_sink_delta_polarity_present",
+        "step49a_unresolved_polarity_scar",
+        "step49a_single_axis_polarized_scar",
+        "step49a_polarity_multiplication_absent",
+        "step49a_resolution_limited_split_polarity",
+        "step49a_no_meaningful_polarity_transform_yet"
+      ],
+      "final_step": 600,
+      "load_id": "48B_y3180_northcap30",
+      "metrics": {
+        "bipolar_transform_candidate": false,
+        "peak_delta_magnitude_max": 0.00758494547994231,
+        "peak_projection_balance": 0.38624541363791887,
+        "peak_projection_lobe_separation_px": 15.744892383499442,
+        "peak_source_sink_balance": 0.3820154040949383,
+        "peak_source_sink_lobe_separation_px": 3.9403344249499934,
+        "polarity_multiplication_candidate": false,
+        "pre_projection_balance": 0.8092055699866691,
+        "pre_source_sink_balance": 0.4718991094737176,
+        "projection_bipolar_resolved": false,
+        "projection_polarity_present": true,
+        "raw_component_multiplicity": true,
+        "resolution_limited": true,
+        "source_sink_bipolar_resolved": false,
+        "source_sink_polarity_present": true
+      },
+      "peak_delta_step": 550,
+      "post_delta_final_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.971744216901053,
+          "lobe_separation_px": 2.665949969879862,
+          "negative_area_fraction": 0.03509815585960738,
+          "negative_centroid_xy": [
+            64.25835328403315,
+            56.64696607268346
+          ],
+          "negative_component_count": 9,
+          "negative_component_sizes": [
+            12,
+            11,
+            7,
+            5,
+            4,
+            4,
+            3,
+            3
+          ],
+          "negative_l1": 0.12065365146781915,
+          "negative_max_abs": 0.005181526328669861,
+          "positive_area_fraction": 0.04937537180249851,
+          "positive_centroid_xy": [
+            66.87669054335204,
+            56.14536938373419
+          ],
+          "positive_component_count": 9,
+          "positive_component_sizes": [
+            32,
+            9,
+            8,
+            6,
+            4,
+            4,
+            4,
+            3
+          ],
+          "positive_l1": 0.1633245923812865,
+          "positive_max": 0.004365774633697583,
+          "signed_balance": 0.7387353594990113
+        },
+        "magnitude": {
+          "l1": 1.060328258395146,
+          "max": 0.007568573413155542,
+          "mean": 0.0006307723131440488
+        },
+        "principal_axis_xy": [
+          -0.9099791991102771,
+          0.41465390048402856
+        ],
+        "principal_projection": {
+          "axis_alignment_abs": 0.9999408802940457,
+          "lobe_separation_px": 14.281092712748142,
+          "negative_area_fraction": 0.03152885187388459,
+          "negative_centroid_xy": [
+            61.16938635452081,
+            57.442240668360185
+          ],
+          "negative_component_count": 6,
+          "negative_component_sizes": [
+            14,
+            13,
+            9,
+            5,
+            3,
+            3
+          ],
+          "negative_l1": 0.17043008640596005,
+          "negative_max_abs": 0.006316474947547314,
+          "positive_area_fraction": 0.026174895895300417,
+          "positive_centroid_xy": [
+            74.0997248577425,
+            51.37957168001761
+          ],
+          "positive_component_count": 3,
+          "positive_component_sizes": [
+            31,
+            5,
+            5
+          ],
+          "positive_l1": 0.17776639025005023,
+          "positive_max": 0.0071082674082703,
+          "signed_balance": 0.9587306473750704
+        },
+        "principal_split_alignment_abs": 0.9099791991102771
+      },
+      "post_delta_peak_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.9937061189838868,
+          "lobe_separation_px": 3.9403344249499934,
+          "negative_area_fraction": 0.030933967876264127,
+          "negative_centroid_xy": [
+            69.84212165912734,
+            53.909469369667214
+          ],
+          "negative_component_count": 5,
+          "negative_component_sizes": [
+            16,
+            7,
+            7,
+            3,
+            3
+          ],
+          "negative_l1": 0.0831163959173864,
+          "negative_max_abs": 0.0034118600451620296,
+          "positive_area_fraction": 0.007138607971445568,
+          "positive_centroid_xy": [
+            73.60096258484508,
+            52.727373656285494
+          ],
+          "positive_component_count": 0,
+          "positive_component_sizes": [],
+          "positive_l1": 0.031751743573295244,
+          "positive_max": 0.00687267653120216,
+          "signed_balance": 0.3820154040949383
+        },
+        "magnitude": {
+          "l1": 0.7200400108845281,
+          "max": 0.00758494547994231,
+          "mean": 0.00042834028012167047
+        },
+        "principal_axis_xy": [
+          -0.914330162338261,
+          0.4049695719908957
+        ],
+        "principal_projection": {
+          "axis_alignment_abs": 0.9454079567506701,
+          "lobe_separation_px": 14.926492649607802,
+          "negative_area_fraction": 0.027364663890541343,
+          "negative_centroid_xy": [
+            72.65093195843625,
+            52.899203768129965
+          ],
+          "negative_component_count": 2,
+          "negative_component_sizes": [
+            37,
+            4
+          ],
+          "negative_l1": 0.16558453048711835,
+          "negative_max_abs": 0.006837321496432205,
+          "positive_area_fraction": 0.013087447947650209,
+          "positive_centroid_xy": [
+            57.77832042883269,
+            54.16633008712866
+          ],
+          "positive_component_count": 2,
+          "positive_component_sizes": [
+            9,
+            6
+          ],
+          "positive_l1": 0.049664110856801294,
+          "positive_max": 0.004172023744732986,
+          "signed_balance": 0.29993206920174775
+        },
+        "principal_split_alignment_abs": 0.914330162338261,
+        "split_axis_projection": {
+          "axis_alignment_abs": 0.9999993864077674,
+          "lobe_separation_px": 15.744892383499442,
+          "negative_area_fraction": 0.014277215942891136,
+          "negative_centroid_xy": [
+            56.988784195793414,
+            52.9180670980868
+          ],
+          "negative_component_count": 2,
+          "negative_component_sizes": [
+            8,
+            5
+          ],
+          "negative_l1": 0.04633040011685807,
+          "negative_max_abs": 0.0040172996232286096,
+          "positive_area_fraction": 0.022605591909577633,
+          "positive_centroid_xy": [
+            72.73366691834919,
+            52.9006251674748
+          ],
+          "positive_component_count": 1,
+          "positive_component_sizes": [
+            29
+          ],
+          "positive_l1": 0.11995068026953959,
+          "positive_max": 0.0075813522562384605,
+          "signed_balance": 0.38624541363791887
+        }
+      },
+      "post_steps": [
+        450,
+        500,
+        550,
+        600
+      ],
+      "pre_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.8637124520690913,
+          "lobe_separation_px": 2.9896867581410493,
+          "negative_area_fraction": 0.1041046995835812,
+          "negative_centroid_xy": [
+            62.24441165500134,
+            62.57340027997274
+          ],
+          "negative_component_count": 25,
+          "negative_component_sizes": [
+            21,
+            18,
+            12,
+            11,
+            7,
+            7,
+            6,
+            5
+          ],
+          "negative_l1": 0.41216346818271177,
+          "negative_max_abs": 0.005494472454302013,
+          "positive_area_fraction": 0.03390838786436645,
+          "positive_centroid_xy": [
+            63.78457958345521,
+            60.01095815107186
+          ],
+          "positive_component_count": 9,
+          "positive_component_sizes": [
+            6,
+            6,
+            5,
+            4,
+            4,
+            4,
+            4,
+            3
+          ],
+          "positive_l1": 0.1944995735930206,
+          "positive_max": 0.00960366998333484,
+          "signed_balance": 0.4718991094737176
+        },
+        "principal_projection": {
+          "axis_alignment_abs": 0.6787946897190077,
+          "lobe_separation_px": 0.6143448446554718,
+          "negative_area_fraction": 0.17430101130279596,
+          "negative_centroid_xy": [
+            61.930247482572994,
+            62.866557334520415
+          ],
+          "negative_component_count": 22,
+          "negative_component_sizes": [
+            80,
+            51,
+            48,
+            16,
+            9,
+            9,
+            8,
+            7
+          ],
+          "negative_l1": 0.5807489354433449,
+          "negative_max_abs": 0.004228495135344929,
+          "positive_area_fraction": 0.15348007138607972,
+          "positive_centroid_xy": [
+            61.34772678956345,
+            62.671392710752585
+          ],
+          "positive_component_count": 17,
+          "positive_component_sizes": [
+            45,
+            38,
+            34,
+            34,
+            19,
+            18,
+            12,
+            6
+          ],
+          "positive_l1": 0.46994527332458325,
+          "positive_max": 0.0038499791719195328,
+          "signed_balance": 0.8092055699866691
+        }
+      },
+      "pre_step": 400,
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2704",
+      "row_role": "loaded_late_prepare_anchor",
+      "seed": 2704,
+      "split_metadata": {
+        "daughter_centroids_512": [
+          [
+            246.0,
+            256.0
+          ],
+          [
+            248.0,
+            256.0
+          ]
+        ],
+        "daughter_centroids_field": [
+          [
+            61.5,
+            64.0
+          ],
+          [
+            62.0,
+            64.0
+          ]
+        ],
+        "daughter_separation_field_px": 0.5,
+        "split_axis_xy": [
+          1.0,
+          0.0
+        ],
+        "split_midpoint_field": [
+          61.75,
+          64.0
+        ]
+      },
+      "split_step": 430
+    },
+    {
+      "assigned_row_classes": [
+        "step49a_post_split_delta_polarity_present",
+        "step49a_source_sink_delta_polarity_present",
+        "step49a_unresolved_polarity_scar",
+        "step49a_single_axis_polarized_scar",
+        "step49a_polarity_multiplication_absent",
+        "step49a_resolution_limited_split_polarity",
+        "step49a_no_meaningful_polarity_transform_yet"
+      ],
+      "final_step": 600,
+      "load_id": "48B_y3180_northcap30",
+      "metrics": {
+        "bipolar_transform_candidate": false,
+        "peak_delta_magnitude_max": 0.012090106565538045,
+        "peak_projection_balance": 0.21416366619159022,
+        "peak_projection_lobe_separation_px": 10.048984901222614,
+        "peak_source_sink_balance": 0.8921125304271252,
+        "peak_source_sink_lobe_separation_px": 2.0159930049315116,
+        "polarity_multiplication_candidate": false,
+        "pre_projection_balance": 0.032909888895142445,
+        "pre_source_sink_balance": 0.6466813411303263,
+        "projection_bipolar_resolved": false,
+        "projection_polarity_present": true,
+        "raw_component_multiplicity": true,
+        "resolution_limited": true,
+        "source_sink_bipolar_resolved": false,
+        "source_sink_polarity_present": true
+      },
+      "peak_delta_step": 600,
+      "post_delta_final_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.15295498263627127,
+          "lobe_separation_px": 2.0159930049315116,
+          "negative_area_fraction": 0.0362879238548483,
+          "negative_centroid_xy": [
+            74.92234352844092,
+            59.56678360359693
+          ],
+          "negative_component_count": 6,
+          "negative_component_sizes": [
+            21,
+            8,
+            8,
+            7,
+            6,
+            3
+          ],
+          "negative_l1": 0.1372331333514012,
+          "negative_max_abs": 0.005309448955813423,
+          "positive_area_fraction": 0.026174895895300417,
+          "positive_centroid_xy": [
+            73.89246193638795,
+            57.833702041095265
+          ],
+          "positive_component_count": 5,
+          "positive_component_sizes": [
+            16,
+            7,
+            5,
+            5,
+            4
+          ],
+          "positive_l1": 0.12242739785256163,
+          "positive_max": 0.0065295182866975665,
+          "signed_balance": 0.8921125304271252
+        },
+        "magnitude": {
+          "l1": 1.1198595169251837,
+          "max": 0.012090106565538045,
+          "mean": 0.000666186506201775
+        },
+        "principal_axis_xy": [
+          -0.9276888267527488,
+          0.3733543098962545
+        ],
+        "principal_projection": {
+          "axis_alignment_abs": 0.15565397084175897,
+          "lobe_separation_px": 10.048984901222614,
+          "negative_area_fraction": 0.03152885187388459,
+          "negative_centroid_xy": [
+            74.0695739210546,
+            55.02325611494414
+          ],
+          "negative_component_count": 4,
+          "negative_component_sizes": [
+            30,
+            11,
+            3,
+            3
+          ],
+          "negative_l1": 0.20065390799566293,
+          "negative_max_abs": 0.007917985128002857,
+          "positive_area_fraction": 0.006543723973825104,
+          "positive_centroid_xy": [
+            79.22673491673098,
+            63.647975705149626
+          ],
+          "positive_component_count": 2,
+          "positive_component_sizes": [
+            4,
+            3
+          ],
+          "positive_l1": 0.04297277657202121,
+          "positive_max": 0.00876713125521482,
+          "signed_balance": 0.21416366619159022
+        },
+        "principal_split_alignment_abs": 0.9276888267527488
+      },
+      "post_delta_peak_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.15295498263627127,
+          "lobe_separation_px": 2.0159930049315116,
+          "negative_area_fraction": 0.0362879238548483,
+          "negative_centroid_xy": [
+            74.92234352844092,
+            59.56678360359693
+          ],
+          "negative_component_count": 6,
+          "negative_component_sizes": [
+            21,
+            8,
+            8,
+            7,
+            6,
+            3
+          ],
+          "negative_l1": 0.1372331333514012,
+          "negative_max_abs": 0.005309448955813423,
+          "positive_area_fraction": 0.026174895895300417,
+          "positive_centroid_xy": [
+            73.89246193638795,
+            57.833702041095265
+          ],
+          "positive_component_count": 5,
+          "positive_component_sizes": [
+            16,
+            7,
+            5,
+            5,
+            4
+          ],
+          "positive_l1": 0.12242739785256163,
+          "positive_max": 0.0065295182866975665,
+          "signed_balance": 0.8921125304271252
+        },
+        "magnitude": {
+          "l1": 1.1198595169251837,
+          "max": 0.012090106565538045,
+          "mean": 0.000666186506201775
+        },
+        "principal_axis_xy": [
+          -0.9276888267527488,
+          0.3733543098962545
+        ],
+        "principal_projection": {
+          "axis_alignment_abs": 0.15565397084175897,
+          "lobe_separation_px": 10.048984901222614,
+          "negative_area_fraction": 0.03152885187388459,
+          "negative_centroid_xy": [
+            74.0695739210546,
+            55.02325611494414
+          ],
+          "negative_component_count": 4,
+          "negative_component_sizes": [
+            30,
+            11,
+            3,
+            3
+          ],
+          "negative_l1": 0.20065390799566293,
+          "negative_max_abs": 0.007917985128002857,
+          "positive_area_fraction": 0.006543723973825104,
+          "positive_centroid_xy": [
+            79.22673491673098,
+            63.647975705149626
+          ],
+          "positive_component_count": 2,
+          "positive_component_sizes": [
+            4,
+            3
+          ],
+          "positive_l1": 0.04297277657202121,
+          "positive_max": 0.00876713125521482,
+          "signed_balance": 0.21416366619159022
+        },
+        "principal_split_alignment_abs": 0.9276888267527488,
+        "split_axis_projection": {
+          "axis_alignment_abs": 0.8047771458449351,
+          "lobe_separation_px": 9.487052668897158,
+          "negative_area_fraction": 0.007733491969066032,
+          "negative_centroid_xy": [
+            79.88079104097416,
+            63.0788168741602
+          ],
+          "negative_component_count": 3,
+          "negative_component_sizes": [
+            5,
+            3,
+            3
+          ],
+          "negative_l1": 0.06448170237490558,
+          "negative_max_abs": 0.010524749290198088,
+          "positive_area_fraction": 0.0529446757882213,
+          "positive_centroid_xy": [
+            72.24582787161853,
+            57.44751988811766
+          ],
+          "positive_component_count": 6,
+          "positive_component_sizes": [
+            45,
+            11,
+            10,
+            7,
+            6,
+            6
+          ],
+          "positive_l1": 0.3039026441556416,
+          "positive_max": 0.0073379159439355135,
+          "signed_balance": 0.21217881323165366
+        }
+      },
+      "post_steps": [
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "pre_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.31928908822745133,
+          "lobe_separation_px": 2.734818455731122,
+          "negative_area_fraction": 0.02558001189767995,
+          "negative_centroid_xy": [
+            68.43701279206431,
+            67.77016270979239
+          ],
+          "negative_component_count": 4,
+          "negative_component_sizes": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "negative_l1": 0.24431242768332595,
+          "negative_max_abs": 0.01606396643910557,
+          "positive_area_fraction": 0.04283164782867341,
+          "positive_centroid_xy": [
+            67.79009710989149,
+            65.11295890015218
+          ],
+          "positive_component_count": 7,
+          "positive_component_sizes": [
+            7,
+            4,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "positive_l1": 0.3777941501393798,
+          "positive_max": 0.014421228610444814,
+          "signed_balance": 0.6466813411303263
+        },
+        "principal_projection": {
+          "axis_alignment_abs": 0.9290002755704496,
+          "lobe_separation_px": 11.220024579418105,
+          "negative_area_fraction": 0.1766805472932778,
+          "negative_centroid_xy": [
+            68.61081125212722,
+            65.49374679191251
+          ],
+          "negative_component_count": 29,
+          "negative_component_sizes": [
+            45,
+            39,
+            24,
+            20,
+            19,
+            17,
+            12,
+            9
+          ],
+          "negative_l1": 0.7274075413219232,
+          "negative_max_abs": 0.005297284220788009,
+          "positive_area_fraction": 0.001189767995240928,
+          "positive_centroid_xy": [
+            62.019540551513444,
+            74.57362025545686
+          ],
+          "positive_component_count": 0,
+          "positive_component_sizes": [],
+          "positive_l1": 0.023938901366393227,
+          "positive_max": 0.01912773212634832,
+          "signed_balance": 0.032909888895142445
+        }
+      },
+      "pre_step": 250,
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2705",
+      "row_role": "loaded_late_prepare_anchor",
+      "seed": 2705,
+      "split_metadata": {
+        "daughter_centroids_512": [
+          [
+            270.0,
+            263.0
+          ],
+          [
+            272.0,
+            263.0
+          ]
+        ],
+        "daughter_centroids_field": [
+          [
+            67.5,
+            65.75
+          ],
+          [
+            68.0,
+            65.75
+          ]
+        ],
+        "daughter_separation_field_px": 0.5,
+        "split_axis_xy": [
+          1.0,
+          0.0
+        ],
+        "split_midpoint_field": [
+          67.75,
+          65.75
+        ]
+      },
+      "split_step": 250
+    },
+    {
+      "assigned_row_classes": [
+        "step49a_post_split_delta_polarity_present",
+        "step49a_source_sink_delta_polarity_present",
+        "step49a_unresolved_polarity_scar",
+        "step49a_single_axis_polarized_scar",
+        "step49a_polarity_multiplication_absent",
+        "step49a_resolution_limited_split_polarity",
+        "step49a_no_meaningful_polarity_transform_yet"
+      ],
+      "final_step": 600,
+      "load_id": "48B_y3180_northcap30",
+      "metrics": {
+        "bipolar_transform_candidate": false,
+        "peak_delta_magnitude_max": 0.008850145615945978,
+        "peak_projection_balance": 0.8327570125045589,
+        "peak_projection_lobe_separation_px": 5.205646740767566,
+        "peak_source_sink_balance": 0.856901175224714,
+        "peak_source_sink_lobe_separation_px": 1.8156530010435201,
+        "polarity_multiplication_candidate": false,
+        "pre_projection_balance": 0.18267937276697915,
+        "pre_source_sink_balance": 0.591900972459351,
+        "projection_bipolar_resolved": false,
+        "projection_polarity_present": true,
+        "raw_component_multiplicity": true,
+        "resolution_limited": true,
+        "source_sink_bipolar_resolved": false,
+        "source_sink_polarity_present": true
+      },
+      "peak_delta_step": 600,
+      "post_delta_final_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.8909166669307362,
+          "lobe_separation_px": 1.8156530010435201,
+          "negative_area_fraction": 0.055324211778703156,
+          "negative_centroid_xy": [
+            67.43364080980243,
+            60.244596537316234
+          ],
+          "negative_component_count": 11,
+          "negative_component_sizes": [
+            26,
+            10,
+            9,
+            9,
+            8,
+            5,
+            5,
+            4
+          ],
+          "negative_l1": 0.2029535108690652,
+          "negative_max_abs": 0.005160556611372158,
+          "positive_area_fraction": 0.04759071980963712,
+          "positive_centroid_xy": [
+            65.81897336812068,
+            61.07492470916834
+          ],
+          "positive_component_count": 9,
+          "positive_component_sizes": [
+            21,
+            11,
+            10,
+            9,
+            7,
+            5,
+            4,
+            4
+          ],
+          "positive_l1": 0.17391110197968374,
+          "positive_max": 0.004349505179561675,
+          "signed_balance": 0.856901175224714
+        },
+        "magnitude": {
+          "l1": 1.2834050856202652,
+          "max": 0.008850145615945978,
+          "mean": 0.0007634771479002173
+        },
+        "principal_axis_xy": [
+          -0.999993739185817,
+          0.0035385857582083974
+        ],
+        "principal_projection": {
+          "axis_alignment_abs": 0.9655581941635691,
+          "lobe_separation_px": 5.205646740767566,
+          "negative_area_fraction": 0.03985722784057109,
+          "negative_centroid_xy": [
+            59.80354818959481,
+            58.30858117645649
+          ],
+          "negative_component_count": 6,
+          "negative_component_sizes": [
+            34,
+            14,
+            5,
+            5,
+            4,
+            3
+          ],
+          "negative_l1": 0.2345600099637122,
+          "negative_max_abs": 0.006764408529244098,
+          "positive_area_fraction": 0.0362879238548483,
+          "positive_centroid_xy": [
+            64.82507877570929,
+            56.93636087257641
+          ],
+          "positive_component_count": 5,
+          "positive_component_sizes": [
+            30,
+            9,
+            5,
+            5,
+            4
+          ],
+          "positive_l1": 0.19533149315042056,
+          "positive_max": 0.007155719314693478,
+          "signed_balance": 0.8327570125045589
+        },
+        "principal_split_alignment_abs": 0.999993739185817
+      },
+      "post_delta_peak_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.8909166669307362,
+          "lobe_separation_px": 1.8156530010435201,
+          "negative_area_fraction": 0.055324211778703156,
+          "negative_centroid_xy": [
+            67.43364080980243,
+            60.244596537316234
+          ],
+          "negative_component_count": 11,
+          "negative_component_sizes": [
+            26,
+            10,
+            9,
+            9,
+            8,
+            5,
+            5,
+            4
+          ],
+          "negative_l1": 0.2029535108690652,
+          "negative_max_abs": 0.005160556611372158,
+          "positive_area_fraction": 0.04759071980963712,
+          "positive_centroid_xy": [
+            65.81897336812068,
+            61.07492470916834
+          ],
+          "positive_component_count": 9,
+          "positive_component_sizes": [
+            21,
+            11,
+            10,
+            9,
+            7,
+            5,
+            4,
+            4
+          ],
+          "positive_l1": 0.17391110197968374,
+          "positive_max": 0.004349505179561675,
+          "signed_balance": 0.856901175224714
+        },
+        "magnitude": {
+          "l1": 1.2834050856202652,
+          "max": 0.008850145615945978,
+          "mean": 0.0007634771479002173
+        },
+        "principal_axis_xy": [
+          -0.999993739185817,
+          0.0035385857582083974
+        ],
+        "principal_projection": {
+          "axis_alignment_abs": 0.9655581941635691,
+          "lobe_separation_px": 5.205646740767566,
+          "negative_area_fraction": 0.03985722784057109,
+          "negative_centroid_xy": [
+            59.80354818959481,
+            58.30858117645649
+          ],
+          "negative_component_count": 6,
+          "negative_component_sizes": [
+            34,
+            14,
+            5,
+            5,
+            4,
+            3
+          ],
+          "negative_l1": 0.2345600099637122,
+          "negative_max_abs": 0.006764408529244098,
+          "positive_area_fraction": 0.0362879238548483,
+          "positive_centroid_xy": [
+            64.82507877570929,
+            56.93636087257641
+          ],
+          "positive_component_count": 5,
+          "positive_component_sizes": [
+            30,
+            9,
+            5,
+            5,
+            4
+          ],
+          "positive_l1": 0.19533149315042056,
+          "positive_max": 0.007155719314693478,
+          "signed_balance": 0.8327570125045589
+        },
+        "principal_split_alignment_abs": 0.999993739185817,
+        "split_axis_projection": {
+          "axis_alignment_abs": 0.964186675315556,
+          "lobe_separation_px": 5.1974820448454775,
+          "negative_area_fraction": 0.0362879238548483,
+          "negative_centroid_xy": [
+            64.82551911751261,
+            56.935265464919816
+          ],
+          "negative_component_count": 5,
+          "negative_component_sizes": [
+            30,
+            9,
+            5,
+            5,
+            4
+          ],
+          "negative_l1": 0.1948796880315058,
+          "negative_max_abs": 0.007145076408050954,
+          "positive_area_fraction": 0.03985722784057109,
+          "positive_centroid_xy": [
+            59.814176184680754,
+            58.313765234976856
+          ],
+          "positive_component_count": 6,
+          "positive_component_sizes": [
+            34,
+            14,
+            5,
+            5,
+            4,
+            3
+          ],
+          "positive_l1": 0.23514029997841135,
+          "positive_max": 0.006767696933820844,
+          "signed_balance": 0.8287804687218568
+        }
+      },
+      "post_steps": [
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "pre_polarity": {
+        "divergence_source_sink": {
+          "axis_alignment_abs": 0.6947138888400329,
+          "lobe_separation_px": 1.8378662377425983,
+          "negative_area_fraction": 0.007733491969066032,
+          "negative_centroid_xy": [
+            66.95493769807277,
+            56.57824600549685
+          ],
+          "negative_component_count": 0,
+          "negative_component_sizes": [],
+          "negative_l1": 0.14788910892093554,
+          "negative_max_abs": 0.03430751815903932,
+          "positive_area_fraction": 0.0148720999405116,
+          "positive_centroid_xy": [
+            66.73638542034035,
+            58.40307126007114
+          ],
+          "positive_component_count": 1,
+          "positive_component_sizes": [
+            3
+          ],
+          "positive_l1": 0.2498544787085848,
+          "positive_max": 0.027887165488209575,
+          "signed_balance": 0.591900972459351
+        },
+        "principal_projection": {
+          "axis_alignment_abs": 0.8505209426752544,
+          "lobe_separation_px": 8.986664853263695,
+          "negative_area_fraction": 0.01189767995240928,
+          "negative_centroid_xy": [
+            65.37680306776993,
+            55.950855018687996
+          ],
+          "negative_component_count": 3,
+          "negative_component_sizes": [
+            4,
+            4,
+            3
+          ],
+          "negative_l1": 0.14275279404091998,
+          "negative_max_abs": 0.020575972522913776,
+          "positive_area_fraction": 0.11302795954788816,
+          "positive_centroid_xy": [
+            62.142581071455524,
+            64.33536175811167
+          ],
+          "positive_component_count": 26,
+          "positive_component_sizes": [
+            15,
+            15,
+            12,
+            11,
+            10,
+            10,
+            9,
+            6
+          ],
+          "positive_l1": 0.7814390419602084,
+          "positive_max": 0.011649518709614108,
+          "signed_balance": 0.18267937276697915
+        }
+      },
+      "pre_step": 200,
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2706",
+      "row_role": "loaded_late_prepare_anchor",
+      "seed": 2706,
+      "split_metadata": {
+        "daughter_centroids_512": [
+          [
+            248.0,
+            277.0
+          ],
+          [
+            250.0,
+            277.0
+          ]
+        ],
+        "daughter_centroids_field": [
+          [
+            62.0,
+            69.25
+          ],
+          [
+            62.5,
+            69.25
+          ]
+        ],
+        "daughter_separation_field_px": 0.5,
+        "split_axis_xy": [
+          1.0,
+          0.0
+        ],
+        "split_midpoint_field": [
+          62.25,
+          69.25
+        ]
+      },
+      "split_step": 210
+    }
+  ],
+  "row_count": 6,
+  "schema_name": "P30Step49APolarityTransformAuditSummary",
+  "schema_version": "1.0.0",
+  "source_sink_polarity_row_count": 6,
+  "source_step48f_manifest": "outputs/p30/step48f-split-feedback-intervention-v1/p30_step48f_split_feedback_intervention_manifest.json",
+  "source_step48f_summary": "outputs/p30/step48f-split-feedback-intervention-v1/p30_step48f_split_feedback_intervention_summary.json",
+  "source_step48g_summary": "outputs/p30/step48g-feedback-geometry-classifier-v1/p30_step48g_feedback_geometry_classifier_summary.json",
+  "source_step48g_verdict": "step48g_feedback_geometry_classified_as_latched_split_neighborhood_scar_non_promoting",
+  "status": "completed_audit_only_no_cuda",
+  "unresolved_polarity_scar_row_count": 6,
+  "verdict": "step49a_polarity_present_but_unresolved_no_transform_non_promoting"
+}

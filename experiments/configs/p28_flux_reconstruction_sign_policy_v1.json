@@ -1,0 +1,123 @@
+{
+  "schema_name": "p28_flux_reconstruction_sign_policy",
+  "schema_version": "1.0.0",
+  "paper_id": "P28",
+  "step_id": "28A-Step3B",
+  "generated_at_local": "2026-05-10",
+  "purpose": "Define flux-source, step-alignment, and sign-convention policy before implementing Paper-28 flux-curvature diagnostics.",
+  "policy_status": "locked_for_initial_retrospective_analysis",
+  "runtime_scope": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "telemetry_source": "simulations.helpers.readback_hooks.InMemoryHookRecorder",
+    "source_inventory_ref": "experiments/configs/p28_flux_curvature_artifact_inventory_v1.json",
+    "core_runtime_change_required": false
+  },
+  "flux_reconstruction_policy": {
+    "preferred_mode": "stored",
+    "stored_mode": {
+      "required_keys": [
+        "post_J_postclamp__Jx_field",
+        "post_J_postclamp__Jy_field",
+        "post_gradC__gradC_dx_field",
+        "post_gradC__gradC_dy_field",
+        "post_core_pre_closure__C_field"
+      ],
+      "flux_semantics": "post-clamp v22 flux components emitted by the runtime hook after J guard scaling.",
+      "gradient_semantics": "runtime-computed gradC emitted by the same simulation run.",
+      "step_alignment_rule": "Use only the intersection of stored J steps, gradC steps, and C steps. Do not interpolate between steps for initial L0/L1/L2 reports. If post_J_postclamp is emitted more than once for a sampled step, use the first occurrence because that is the convention used by the Step-3B sign calibration.",
+      "resolution_rule": "Use the stored telemetry resolution as the analysis grid. Regional masks must be projected to that grid before scoring."
+    },
+    "reconstructed_operator_mode": {
+      "status": "deferred",
+      "allowed_only_if": [
+        "stored J components are absent",
+        "consecutive C snapshots are present",
+        "runtime operator provenance is exact enough to reconstruct the flux equation",
+        "the reconstruction method is validated against at least one stored-J run from the same runtime family"
+      ],
+      "forbidden_shortcut": "Do not infer flux from visual displacement, video motion, or apparent region movement.",
+      "initial_step28_use": "Do not use reconstructed_operator mode for the first retrospective comparison."
+    },
+    "unavailable_mode": {
+      "condition": "If neither stored J nor policy-valid reconstructed operator flux is available, mark the run unavailable for alignment scoring.",
+      "non_failure_rule": "Unavailable runs are preserved as inventory facts, not treated as failed evidence."
+    }
+  },
+  "sign_convention_policy": {
+    "raw_alignment_formula": "A_raw = (J_C dot grad C) / (|J_C| |grad C| + eps)",
+    "calibrated_runtime_family": "simulation-v22-cuda stored post_J_postclamp flux with post_gradC gradients",
+    "compatible_alignment_sign": -1,
+    "compatible_alignment_formula": "A_compatible = compatible_alignment_sign * A_raw",
+    "tension_fraction_rule": "Compute tension from calibrated compatible alignment, not raw sign: E_tension = fraction where A_compatible < 0, with declared weighting policy.",
+    "sign_scope": "The sign calibration applies only to stored v22 post-clamp flux and stored v22 gradC fields. Reconstructed flux or another runtime family requires a new sign calibration.",
+    "signed_comparison_rule": "Signed cross-run comparison is allowed only when flux_source, runtime family, field keys, and compatible_alignment_sign match."
+  },
+  "calibration_evidence": {
+    "calibration_anchor": "30AC stable retained-control screen",
+    "calibration_campaign_ref": "outputs/p26/p26g-step30ac-pressure-lobe-circularized-screen-v1",
+    "calibration_landscape_ref": "configs/landscapes/p26g-family-a10-pressure-lobe-circularized-cell1-control-30ac-v1.json",
+    "calibration_runs": {
+      "run_count": 9,
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "perturbations": [
+        -0.025,
+        0.0,
+        0.05
+      ],
+      "steps": 600,
+      "telemetry_step_cadence": 10
+    },
+    "weighted_raw_alignment_summary": {
+      "mean": -0.991098,
+      "min": -0.992901,
+      "max": -0.988249,
+      "interpretation": "Stable support-preserving control flow is negative under raw J dot gradC for this stored v22 convention; therefore compatible alignment is -A_raw."
+    },
+    "sanity_comparators": [
+      {
+        "campaign_ref": "outputs/p26/p26g-step30w-membrane-only-cell0-screen-v1",
+        "role": "leaky/rejected control",
+        "run_count": 9,
+        "weighted_raw_alignment_mean": -0.991108
+      },
+      {
+        "campaign_ref": "outputs/p26/p26g-step30p-distributed-identity-gradient-screen-v1",
+        "role": "leaky/rejected control",
+        "run_count": 9,
+        "weighted_raw_alignment_mean": -0.993594
+      }
+    ],
+    "calibration_warning": "Global raw sign is a convention check, not a discriminator. Leaky controls share the same global negative sign, so Paper-28 discrimination must rely on regional masks, occupancy, tension localization, persistence, null masks, and lane comparisons."
+  },
+  "report_requirements": {
+    "required_analysis_provenance_fields": [
+      "flux_source",
+      "flux_field_keys",
+      "gradient_field_keys",
+      "C_field_key",
+      "stored_step_intersection",
+      "compatible_alignment_sign",
+      "sign_calibration_ref",
+      "raw_alignment_formula",
+      "compatible_alignment_formula",
+      "duplicate_J_step_policy"
+    ],
+    "required_downgrade_flags": [
+      "flux_unavailable",
+      "step_intersection_empty",
+      "sign_not_calibrated",
+      "mixed_flux_sources",
+      "mixed_sign_conventions"
+    ]
+  },
+  "step3b_conclusion": {
+    "retrospective_L0_allowed_after_step4_and_step6": true,
+    "preferred_flux_source_for_initial_analysis": "stored",
+    "compatible_alignment_sign_locked": true,
+    "next_step": "28A-Step4"
+  }
+}

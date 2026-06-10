@@ -1,0 +1,319 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_source_adequacy_contract_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_source_adequacy_contract_v1",
+  "description": "Machine-readable source adequacy contract for a P26 lane bundle.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "generated_at_utc",
+    "source_bundle_id",
+    "intended_claim_ceiling",
+    "source_adequacy_status",
+    "scope",
+    "claim_requirements",
+    "landscapes",
+    "comparator_set",
+    "source_semantics_boundary",
+    "richer_field_proposals",
+    "forbidden_source_imports_present",
+    "pass_predicates_satisfied",
+    "fail_predicates_triggered",
+    "reason_codes"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p26_source_adequacy_contract_v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "paper_id": {
+      "type": "string",
+      "const": "paper_26"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "source_bundle_id": {
+      "type": "string"
+    },
+    "intended_claim_ceiling": {
+      "type": "string",
+      "enum": [
+        "descriptive",
+        "precursor",
+        "candidate_continuation_support",
+        "bounded_collapse_probe"
+      ]
+    },
+    "source_adequacy_status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "incomplete",
+        "downgrade_required"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "anchor",
+        "policy_readback_condition_id"
+      ],
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "anchor": {
+          "type": "string"
+        },
+        "tuple_id": {
+          "type": "string"
+        },
+        "policy_readback_condition_id": {
+          "type": "string"
+        }
+      }
+    },
+    "claim_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requires_multi_basin_context",
+        "requires_declared_comparator",
+        "requires_declared_holdout"
+      ],
+      "properties": {
+        "requires_multi_basin_context": {
+          "type": "boolean"
+        },
+        "requires_declared_comparator": {
+          "type": "boolean"
+        },
+        "requires_declared_holdout": {
+          "type": "boolean"
+        }
+      }
+    },
+    "landscapes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/landscape_entry"
+      }
+    },
+    "comparator_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "landscape_ids",
+        "matched_policy_readback_conditions"
+      ],
+      "properties": {
+        "landscape_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "matched_policy_readback_conditions": {
+          "type": "boolean"
+        }
+      }
+    },
+    "source_semantics_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "portable_kernel_meaning_explicit",
+        "pde_extension_meaning_explicit",
+        "runtime_only_diagnostics_excluded_from_source_truth",
+        "existing_basin_ridge_valley_sufficient",
+        "richer_source_semantics_required"
+      ],
+      "properties": {
+        "portable_kernel_meaning_explicit": {
+          "type": "boolean"
+        },
+        "pde_extension_meaning_explicit": {
+          "type": "boolean"
+        },
+        "runtime_only_diagnostics_excluded_from_source_truth": {
+          "type": "boolean"
+        },
+        "existing_basin_ridge_valley_sufficient": {
+          "type": "boolean"
+        },
+        "richer_source_semantics_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "richer_field_proposals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/richer_field_proposal"
+      }
+    },
+    "forbidden_source_imports_present": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "solved_gradient",
+          "solved_hessian",
+          "solved_flux",
+          "event_conclusion",
+          "runtime_state_cache",
+          "hidden_lowering_private_blob"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "pass_predicates_satisfied": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fail_predicates_triggered": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "no_multi_basin_context",
+          "no_declared_holdout",
+          "no_declared_comparator",
+          "claim_scope_underspecified",
+          "geometry_semantics_too_thin",
+          "no_precursor_observable_anchor",
+          "runtime_trace_only_not_source_authorable",
+          "existing_structure_already_authors_condition",
+          "unsupported_extension_reinterpreted",
+          "no_direct_translation_path"
+        ]
+      },
+      "uniqueItems": true
+    }
+  },
+  "definitions": {
+    "landscape_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "landscape_id",
+        "path",
+        "role",
+        "declared_scope_attached",
+        "source_semantics_mode",
+        "pde_extension_field_names",
+        "primitive_counts"
+      ],
+      "properties": {
+        "landscape_id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "schema_name": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "control",
+            "boundary",
+            "holdout"
+          ]
+        },
+        "declared_scope_attached": {
+          "type": "boolean"
+        },
+        "source_semantics_mode": {
+          "type": "string",
+          "enum": [
+            "compact_kernel",
+            "kernel_plus_pde_extension"
+          ]
+        },
+        "pde_extension_field_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "primitive_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "basin",
+            "ridge",
+            "valley"
+          ],
+          "properties": {
+            "basin": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ridge": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "valley": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "richer_field_proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field_name",
+        "distinction_summary",
+        "pre_run_geometry_bearing",
+        "existing_structure_cannot_author",
+        "direct_translation_path_defined"
+      ],
+      "properties": {
+        "field_name": {
+          "type": "string"
+        },
+        "distinction_summary": {
+          "type": "string"
+        },
+        "pre_run_geometry_bearing": {
+          "type": "boolean"
+        },
+        "existing_structure_cannot_author": {
+          "type": "boolean"
+        },
+        "direct_translation_path_defined": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

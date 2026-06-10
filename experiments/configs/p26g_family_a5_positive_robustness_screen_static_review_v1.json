@@ -1,0 +1,84 @@
+{
+  "schema_name": "P26GFamilyA5PositiveRobustnessScreenStaticReview",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_29e",
+  "review_id": "p26g_family_a5_positive_robustness_screen_static_review_v1",
+  "purpose": "Record the static derivation and field-loading deltas for Step-29-E A5 positive-lane robustness candidates before CUDA screening.",
+  "inputs": {
+    "prediction_record_ref": "experiments/configs/p26g_family_a5_prediction_record_v1.json",
+    "robustness_failure_analysis_ref": "experiments/configs/p26g_step30a_robustness_failure_analysis_v1.json",
+    "baseline_candidate": {
+      "candidate_id": "a4_anchor_persistence",
+      "source_ref": "configs/landscapes/p26g-family-a4-anchor-persistence-routeb-positive-v1.json",
+      "field_ref": "outputs/p26/p26g-family-a4-anchor-validation-fields-512/positive/init_field.npz",
+      "field_sha256": "sha256:363a4391d90428f48bb1c99f7208bfcfeb5406aa4d1a0b34a9cac133faa90d84"
+    }
+  },
+  "runtime_surface": {
+    "compiler": "experiments/scripts/build_coherence_landscape.py",
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1,
+    "solver_for_screen": "simulations/active/simulation-v22-cuda.py",
+    "solver_semantics_changed": false,
+    "detector_thresholds_changed": false
+  },
+  "candidate_static_metrics": [
+    {
+      "candidate_id": "a5_anchor_loading_window",
+      "source_ref": "configs/landscapes/p26g-family-a5-anchor-loading-window-routeb-positive-v1.json",
+      "source_sha256": "sha256:6ae80f3d7ca38e9bfc4f605c2db3a2a737d9eea5197cdbf997b94f430328cc50",
+      "field_ref": "outputs/p26/p26g-family-a5-anchor-loading-window-fields-512/positive/init_field.npz",
+      "field_sha256": "sha256:0e07511b61147e4d08b55e75f8f2c39b69fb9f24ad39c2cb254265127faaf669",
+      "design_intent": "Mild positive-lane loading-window widening: increase daughter-support radius and anchor radius without A3-style central bridge escalation.",
+      "c0_metrics": {
+        "min": 0.0,
+        "max": 0.9850000143051147,
+        "mean": 0.362221896648407,
+        "sum": 94954.296875,
+        "area_gt_0_05": 0.80706787109375,
+        "area_gt_0_10": 0.798553466796875,
+        "area_gt_0_20": 0.7769775390625,
+        "area_gt_0_30": 0.357940673828125
+      },
+      "delta_vs_a4": {
+        "mean": 0.000972718000412,
+        "sum": 254.9921875,
+        "area_gt_0_30": 0.000091552734375
+      }
+    },
+    {
+      "candidate_id": "a5_anchor_relief_window",
+      "source_ref": "configs/landscapes/p26g-family-a5-anchor-relief-window-routeb-positive-v1.json",
+      "source_sha256": "sha256:964a56757cd65e6f9325d4e3762f03a283353bdfff3c8f84f3b164e1be7d093d",
+      "field_ref": "outputs/p26/p26g-family-a5-anchor-relief-window-fields-512/positive/init_field.npz",
+      "field_sha256": "sha256:9c0ae99835fe649009907d6f6e714f34e208f64816ab0baae222f66e07357002",
+      "design_intent": "Local support persistence without global parent-shell mass increase: widen and raise relief bands while preserving A4 central and anchor geometry.",
+      "c0_metrics": {
+        "min": 0.0,
+        "max": 0.9850000143051147,
+        "mean": 0.3609727621078491,
+        "sum": 94626.84375,
+        "area_gt_0_05": 0.80706787109375,
+        "area_gt_0_10": 0.798553466796875,
+        "area_gt_0_20": 0.7769775390625,
+        "area_gt_0_30": 0.3571624755859375
+      },
+      "delta_vs_a4": {
+        "mean": -0.0002764165401459,
+        "sum": -72.4609375,
+        "area_gt_0_30": -0.0006866455078125
+      }
+    }
+  ],
+  "screen_plan": {
+    "scope": "positive_lane_only",
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "lanes": ["positive"],
+    "acceptance": "A candidate clears the 29-E screen only if every seed and perturbation has nonzero Appendix-C event, action, and split fractions.",
+    "non_claim_boundary": "Passing this screen would repair the positive-lane part of Step-30 failure only; it would not resolve retained-control leakage."
+  },
+  "review_status": "ready_for_positive_only_cuda_screen"
+}

@@ -1,0 +1,78 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only_design": true,
+    "source_55j_available": true,
+    "source_59c_expected_class": true,
+    "source_59d_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 59E defines the first concrete capture-balance coformation test.\n\nThe design is intentionally small. 59D says the next CUDA step must not repeat\none existing family. 59C says the missing relation is coupled material plus\nbalance. The closest prior intervention was 55J:\n\n  interface capture lip, mass-preserving,\n  shoulder transfer fraction 0.20.\n\nThat probe produced balance-without-material rows. Interpreted through Step\n59, the probe likely over-withdrew material support while introducing useful\nvector-context structure. 59E therefore defines one withdrawn candidate:\n\n  interface capture lip,\n  mass-preserving,\n  shoulder transfer fraction 0.10.\n\nThis is not a dose sweep. It is a single bounded withdrawal test: preserve more\nof the material support while keeping a reduced lip context, then classify\nwhether material and balance co-form.\n",
+  "phase_status": "completed_analysis_only_design",
+  "post_result_classification": {
+    "candidate": {
+      "basis": "55J interface lip produced balance without material; Step 59 asks whether weaker lip support preserves material while retaining balance.",
+      "candidate_parameters": {
+        "field_downsample": 1,
+        "field_interval": 5,
+        "lip_radius": 4,
+        "mass_policy": "mass_preserving_shoulder_to_inner_lip_no_total_increase",
+        "seeds": [
+          2752,
+          2753,
+          2754
+        ],
+        "shoulder_transfer_fraction": 0.1,
+        "steps": 360
+      },
+      "failure_shape": [
+        "still balance_without_material",
+        "reverts to material_without_balance",
+        "only threshold-edge singleton",
+        "controls collapse into indistinguishable positives"
+      ],
+      "name": "withdrawn_interface_lip_capture_balance_coformation",
+      "required_classification": [
+        "material_plus_balance_positive",
+        "material_without_balance",
+        "balance_without_material",
+        "route_class",
+        "route_collapse_or_route_plurality"
+      ],
+      "step_id": "59F",
+      "success_shape": [
+        "at least one row reaches material_plus_balance_positive",
+        "material floor improves relative to 55J 0.20 rows",
+        "balance margin is not lost relative to balance-only controls",
+        "route outcome is classified rather than forced"
+      ]
+    },
+    "next_step": {
+      "mode": "bounded_cuda_single_candidate",
+      "purpose": "Run the single 0.10 mass-preserving interface-lip candidate and classify it through the Step 59 material/balance route ladder.",
+      "step_id": "59F",
+      "title": "Withdrawn Interface-Lip Coformation CUDA Test"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "single_withdrawn_lip_coformation_cuda_candidate_defined",
+    "source_55j_class": "interface_capture_lip_does_not_lift_capture_maturity",
+    "why_single_candidate": "The candidate is selected from a named failure mode, not from a parameter sweep. 55J at 0.20 supplied balance without enough material; 59F should withdraw half the lip transfer to test coformation preservation."
+  },
+  "schema_name": "P30Step59ECaptureBalanceCoformationTestDesignSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_55j_summary": "outputs/p30/step55j-interface-capture-lip-design-probe-v1/p30_step55j_interface_capture_lip_design_probe_summary.json",
+    "source_59c_summary": "outputs/p30/step59c-balance-failure-mode-decomposition-v1/p30_step59c_balance_failure_mode_decomposition_summary.json",
+    "source_59d_summary": "outputs/p30/step59d-balance-condition-family-boundary-v1/p30_step59d_balance_condition_family_boundary_summary.json"
+  },
+  "verdict": "step59e_single_withdrawn_lip_coformation_cuda_candidate_defined_non_promoting"
+}

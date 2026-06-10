@@ -1,0 +1,104 @@
+{
+  "schema_id": "p28_step41_l4_comparator_policy_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_41",
+  "generated_at_utc": "2026-05-11T11:23:04Z",
+  "purpose": "Define the comparator policy and report-readiness gate for targeted L4 post_K_raw/rb_term evidence.",
+  "source_refs": {
+    "step40_l4_l3a_target_rerun": "experiments/configs/p28_step40_l4_l3a_target_rerun_summary_v1.json"
+  },
+  "target_scope": {
+    "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+    "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "seeds": [
+      2701,
+      2702,
+      2703
+    ],
+    "regions": [
+      "east_organelle_pressure_baffle",
+      "east_organelle_moderate_membrane"
+    ],
+    "scope_label": "selected_authored_region_only"
+  },
+  "stage_policy": {
+    "candidate_stages": [
+      {
+        "stage": "post_K_raw",
+        "status": "candidate_targeted_L4r_stage",
+        "allowed_interpretation": "raw operator tensor direction contrast in selected authored regions"
+      },
+      {
+        "stage": "post_K_raw::rb_term",
+        "status": "candidate_targeted_L4rb_stage",
+        "allowed_interpretation": "readback-term tensor direction contrast in selected authored regions"
+      }
+    ],
+    "blocked_stages": [
+      {
+        "stage": "post_g_postblend",
+        "status": "blocked_null_competitive_in_step40",
+        "blocked_interpretation": "final/postblend induced metric alignment"
+      }
+    ],
+    "stage_equivalence_forbidden": true
+  },
+  "comparator_policy": {
+    "required_current_comparators": [
+      "rotated_flux",
+      "spatial_roll_flux",
+      "step_roll_flux"
+    ],
+    "required_before_broadening_scope": [
+      "active_region_null",
+      "same_region_tensor_axis_or_tensor_shuffle_null",
+      "cross_stage_negative_check_against_post_g_postblend"
+    ],
+    "pass_rule_current_targeted": "real_alignment_mean > max(rotated_flux, spatial_roll_flux, step_roll_flux) + 0.02 for every selected seed-region corner",
+    "pass_rule_strong_rb_term": "rb_term real_minus_max_null_delta floor > 0.50 across selected seed-region corners",
+    "null_selection_rule": "Use max-null authority; no single weak null can promote L4."
+  },
+  "readiness_checks": {
+    "targeted_three_seed_panel_passed": true,
+    "authored_target_regions_used": true,
+    "post_K_raw_passes_all_target_seed_region_corners": true,
+    "rb_term_passes_all_target_seed_region_corners": true,
+    "post_g_postblend_remains_blocked": true,
+    "post_K_raw_delta_floor_above_minimum": true,
+    "rb_term_delta_floor_above_strong_minimum": true,
+    "formal_report_layer_still_blocked_pending_schema": true
+  },
+  "readiness_summary": {
+    "post_K_raw_delta_floor": 0.16525431877946617,
+    "rb_term_delta_floor": 0.6496585569360372,
+    "ready_for_step42_optional_layer_decision": true,
+    "allowed_step42_options": [
+      "formalize_L4r_post_K_raw_operator_direction_selected_region",
+      "formalize_L4rb_readback_term_direction_selected_region",
+      "keep_L4_prototype_only_if_schema_or_comparator_policy_is_too_narrow"
+    ]
+  },
+  "allowed_language": [
+    "targeted post_K_raw operator-direction contrast in selected authored regions",
+    "targeted rb_term direction contrast in selected authored regions",
+    "stage-specific L4 prototype evidence"
+  ],
+  "blocked_language": [
+    "formal global L4",
+    "final induced metric aligns with flux",
+    "post_g_postblend alignment",
+    "experience or agency claim",
+    "semantic event claim",
+    "PyGRC-equivalent event semantics"
+  ],
+  "verdict": {
+    "status": "L4_comparator_policy_ready_for_narrow_optional_layer_decision",
+    "step41_pass": true,
+    "summary": "Step 41 locks a max-null comparator policy and finds Step-40 targeted post_K_raw/rb_term evidence ready for a narrow optional layer decision. post_g_postblend remains blocked and global/formal L4 remains unavailable."
+  },
+  "next_step_decision": {
+    "recommended_step": "Step 42 - Narrow Optional L4 Layer Decision",
+    "guard": "Any formalization must be selected-region, stage-specific, and non-semantic; post_g_postblend remains blocked."
+  }
+}

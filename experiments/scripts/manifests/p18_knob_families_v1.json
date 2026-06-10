@@ -1,0 +1,75 @@
+{
+  "schema_id": "p18_knob_families_v1",
+  "known_knobs": {
+    "RC_READBACK_BETA_RB": "readback",
+    "alpha_id": "identity",
+    "alpha_id_scale": "identity",
+    "closure_mode": "closure",
+    "collapse_softness": "closure",
+    "domain_adapt_interval": "domain",
+    "domain_adapt_strength": "domain",
+    "domain_mode": "domain",
+    "eta_id": "identity",
+    "eta_id_scale": "identity",
+    "homeostat_cap": "homeostat",
+    "homeostat_ema_gamma": "homeostat",
+    "homeostat_gain": "homeostat",
+    "homeostat_mode": "homeostat",
+    "homeostat_setpoint": "homeostat",
+    "homeostat_target": "homeostat",
+    "kappa_grad": "core",
+    "kappa_grad_scale": "core",
+    "k_iso_eps": "core",
+    "lam_pot": "core",
+    "lam_pot_scale": "core",
+    "mobility": "core",
+    "mobility_scale": "core",
+    "nonlocal_kernel_passes": "nonlocal",
+    "nonlocal_mode": "nonlocal",
+    "nonlocal_strength": "nonlocal",
+    "spark_softness": "closure",
+    "xi_grad": "core",
+    "xi_grad_scale": "core",
+    "zeta_flux": "core",
+    "zeta_flux_scale": "core"
+  },
+  "campaign_kind_whitelists": {
+    "core_only": [
+      "core",
+      "closure",
+      "nonlocal",
+      "domain"
+    ],
+    "domain_only": [
+      "domain",
+      "closure"
+    ],
+    "homeostat_only": [
+      "homeostat",
+      "domain",
+      "closure"
+    ],
+    "mixed": [
+      "core",
+      "closure",
+      "nonlocal",
+      "domain",
+      "homeostat",
+      "identity",
+      "readback"
+    ]
+  },
+  "campaign_kind_enforcement": {
+    "mode": "skip"
+  },
+  "blocked_in_core_only": [
+    "RC_READBACK_BETA_RB"
+  ],
+  "blocked_core_only_policy": {
+    "mode": "skip",
+    "skip_reason_code": "blocked_core_only_readback_lever"
+  },
+  "unknown_parameter_policy": {
+    "mode": "fail_manifest_validation"
+  }
+}

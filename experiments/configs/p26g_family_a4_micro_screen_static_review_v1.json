@@ -1,0 +1,116 @@
+{
+  "schema_name": "P26GFamilyA4MicroScreenStaticReview",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26g_step_29d",
+  "review_id": "p26g_family_a4_micro_screen_static_review_v1",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "prediction_record_ref": "experiments/configs/p26g_family_a4_prediction_record_v1.json",
+  "prior_step29b_summary_ref": "experiments/configs/p26g_family_a2_shape_validation_campaign_summary_v1.json",
+  "prior_step29c_summary_ref": "experiments/configs/p26g_family_a3_bridge_validation_campaign_summary_v1.json",
+  "review_scope": "Three-positive-seed A4 micro-screen for P26G Family A.4.",
+  "runtime_envelope_for_later_steps": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1,
+    "steps": 600,
+    "seeds": [2701, 2702, 2703],
+    "lanes": ["positive_a4_half_bridge", "positive_a4_anchor_persistence"],
+    "appendix_c_event_action_split_gates_preserved": true,
+    "v_guard_claim_gate_enabled": true
+  },
+  "source_artifacts": {
+    "positive_a4_half_bridge": {
+      "landscape_spec": "configs/landscapes/p26g-family-a4-half-bridge-routeb-positive-v1.json",
+      "landscape_sha256": "c14b508674b4a8ed7fd4bd251f23a85e5a6644c1d43f893bd5f5e4e2f55f345f"
+    },
+    "positive_a4_anchor_persistence": {
+      "landscape_spec": "configs/landscapes/p26g-family-a4-anchor-persistence-routeb-positive-v1.json",
+      "landscape_sha256": "f968f37e3f199de300fd2f3dad35f7d336c999903925fb3613bbfdf84978ec71"
+    }
+  },
+  "validation_results": {
+    "positive_a4_half_bridge_landscape_spec_valid": true,
+    "positive_a4_anchor_persistence_landscape_spec_valid": true,
+    "detector_or_solver_changes": false,
+    "paper25_gate_changes": false
+  },
+  "repair_target": {
+    "failure_mode": "a2_seed2701_action_split_zero_vs_a3_bridge_seed2702_seed2703_action_split_zero",
+    "micro_screen_strategy": "screen both candidates across all three positive seeds before any full control/holdout validation."
+  },
+  "compiled_static_metrics": {
+    "positive_a2_shape_reference": {
+      "c0_mass": 94579.28637874126,
+      "c0_mean": 0.3607913451337481,
+      "mass_delta_vs_step19_2_fraction": -0.016999352071,
+      "support_fraction": {
+        "c0_gt_0_3": 0.7157135009765625,
+        "c0_gt_0_5": 0.26169586181640625,
+        "c0_gt_0_7": 0.10015869140625,
+        "c0_gt_0_9": 0.10015869140625
+      }
+    },
+    "positive_a3_bridge_reference": {
+      "c0_mass": 94462.46636539698,
+      "c0_mean": 0.3603457121482734,
+      "mass_delta_vs_step19_2_fraction": -0.018213509559,
+      "support_fraction": {
+        "c0_gt_0_3": 0.71527099609375,
+        "c0_gt_0_5": 0.26064300537109375,
+        "c0_gt_0_7": 0.0992584228515625,
+        "c0_gt_0_9": 0.0992584228515625
+      }
+    },
+    "positive_a4_half_bridge": {
+      "c0_mass": 94472.7963540554,
+      "c0_mean": 0.3603851179277626,
+      "mass_delta_vs_step19_2_fraction": -0.018106145823,
+      "support_fraction": {
+        "c0_gt_0_3": 0.715484619140625,
+        "c0_gt_0_5": 0.26085662841796875,
+        "c0_gt_0_7": 0.099395751953125,
+        "c0_gt_0_9": 0.099395751953125
+      },
+      "design_delta_vs_a2_shape": {
+        "central_soft_separatrix_width_delta": 0.0015,
+        "central_soft_separatrix_coherence_delta": 0.0075,
+        "relief_band_width_delta": 0.0005,
+        "relief_band_coherence_delta": 0.005
+      }
+    },
+    "positive_a4_anchor_persistence": {
+      "c0_mass": 94699.30633699894,
+      "c0_mean": 0.3612491849403341,
+      "mass_delta_vs_step19_2_fraction": -0.015751936265,
+      "support_fraction": {
+        "c0_gt_0_3": 0.715850830078125,
+        "c0_gt_0_5": 0.26197052001953125,
+        "c0_gt_0_7": 0.100433349609375,
+        "c0_gt_0_9": 0.100433349609375
+      },
+      "design_delta_vs_a2_shape": {
+        "central_soft_separatrix_width_delta": 0.0,
+        "central_soft_separatrix_coherence_delta": 0.0,
+        "relief_band_width_delta": 0.0,
+        "relief_band_coherence_delta": 0.0,
+        "daughter_anchor_radius_delta": 0.002,
+        "daughter_anchor_coherence_delta": 0.005
+      }
+    }
+  },
+  "static_checks": {
+    "landscape_specs_validate": "pass",
+    "three_positive_seed_screen_recorded": "pass",
+    "a4_half_bridge_interpolates_a2_to_a3": "pass",
+    "a4_anchor_persistence_keeps_central_geometry_near_a2": "pass",
+    "ready_for_cuda_micro_screen": "pass"
+  },
+  "review_status": "pass_ready_for_step_29d_micro_screen",
+  "non_claims": [
+    "The micro-screen omits control and holdout by design and cannot reopen Step 30.",
+    "A candidate must still pass full control/positive/holdout validation before Step 30 can proceed.",
+    "No detector, solver, threshold, runtime-mode, or Paper-25 gate changes are introduced."
+  ]
+}

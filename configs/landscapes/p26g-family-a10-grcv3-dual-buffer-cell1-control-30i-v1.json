@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26G Family A10 GRCV3 Dual-Buffer Cell-1 Control 30I v1",
+    "author": "Paper-26G Step-30I retained-control dual-buffer repair",
+    "date": "2026-05-08",
+    "description": "Dual-buffer repair of the Step-30H shock-absorbing cell-1-equivalent retained control. The design preserves the useful outer pressure-absorbing sheath that suppressed +5 percent leakage, removes the localized counter-pressure support that likely caused -2.5 percent relief leakage, and adds a continuous internal tightening collar around the nucleus so negative pressure contracts inward rather than forming a second support.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "intact_asymmetric_cytoplasm_carrier",
+      "parent": null,
+      "center": [0.5, 0.5],
+      "radius": 0.335,
+      "coherence": 0.765
+    },
+    {
+      "type": "ridge",
+      "name": "elastic_plasma_membrane",
+      "parent": "intact_asymmetric_cytoplasm_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.335,
+      "outer_radius": 0.374,
+      "interior_coherence": 0.765,
+      "exterior_coherence": 0.18,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.10,
+      "orientation_deg": 29.0,
+      "angular_modulation_amplitude": 0.035,
+      "angular_modulation_phase_deg": 210.0
+    },
+    {
+      "type": "ridge",
+      "name": "continuous_outer_pressure_absorbing_sheath",
+      "parent": "intact_asymmetric_cytoplasm_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.374,
+      "outer_radius": 0.424,
+      "interior_coherence": 0.70,
+      "exterior_coherence": 0.30,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.04,
+      "orientation_deg": -58.0,
+      "angular_modulation_amplitude": 0.018,
+      "angular_modulation_phase_deg": 35.0
+    },
+    {
+      "type": "basin",
+      "name": "slightly_offset_nucleus_role_region",
+      "parent": "intact_asymmetric_cytoplasm_carrier",
+      "center": [0.493, 0.519],
+      "radius": 0.101,
+      "coherence": 0.84
+    },
+    {
+      "type": "ridge",
+      "name": "compliant_but_cohesive_nuclear_envelope",
+      "parent": "slightly_offset_nucleus_role_region",
+      "ridge_type": "boundary",
+      "inner_radius": 0.101,
+      "outer_radius": 0.158,
+      "interior_coherence": 0.84,
+      "exterior_coherence": 0.755,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.04,
+      "orientation_deg": -18.0,
+      "angular_modulation_amplitude": 0.012,
+      "angular_modulation_phase_deg": 35.0
+    },
+    {
+      "type": "ridge",
+      "name": "continuous_inner_tightening_collar",
+      "parent": "slightly_offset_nucleus_role_region",
+      "ridge_type": "internal",
+      "inner_radius": 0.158,
+      "outer_radius": 0.224,
+      "interior_coherence": 0.775,
+      "exterior_coherence": 0.72,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.03,
+      "orientation_deg": 8.0,
+      "angular_modulation_amplitude": 0.008,
+      "angular_modulation_phase_deg": 140.0
+    }
+  ]
+}

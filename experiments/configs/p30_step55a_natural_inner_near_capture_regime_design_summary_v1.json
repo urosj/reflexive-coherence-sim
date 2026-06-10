@@ -1,0 +1,66 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "regime_design_defined": true,
+    "source_54t_expected_closure": true,
+    "source_54t_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 55A starts a new arc from the Step 54 closure.\n\nStep 54 found a meaningful object:\n\n  inner-near capture magnitude\n  under support-biased substrate\n\nbut the fresh fixed-baseline gate did not make it available. Therefore Step 55\nmust not keep tuning the fixed baseline. It must ask what regime or geometry\ncould make inner-near capture a native precondition.\n",
+  "phase_status": "completed_analysis_only_design",
+  "post_result_classification": {
+    "candidate_axes": [
+      {
+        "axis": "interface_capture_geometry",
+        "question": "Does the support boundary contain a catchment shape that converts support-biased mass into inner-near structured mass rather than leaving it trapped in support?"
+      },
+      {
+        "axis": "pre_domain_phase_alignment",
+        "question": "Does capture require a phase relation between early relaxation and the protected domain update window, rather than an absolute support level?"
+      },
+      {
+        "axis": "local_gradient_or_flux_orientation",
+        "question": "Does the inner-near band need a local flux/gradient direction that points into the carrier boundary, not merely high C mass near the source?"
+      },
+      {
+        "axis": "support_body_release_shape",
+        "question": "Does the reservoir need a releasable body/shoulder shape, as opposed to a compact support pile-up that remains support-local?"
+      }
+    ],
+    "method_guard": "Step 55 should test one declared capture-generating function at a time. A CUDA run is allowed only after the analysis step specifies which function is being tested and what classification would count as N0/N1/N2/N3/N4. Do not run broad seed or geometry panels to chase N4.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Choose the first reusable capture-generating function to test and define the smallest classification gate before any CUDA run.",
+      "step_id": "55B",
+      "title": "Capture-Function Axis Selection"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "not_the_object": [
+      "more support mass",
+      "fixed baseline seed search",
+      "near threshold tuning",
+      "outer-near expansion",
+      "split eligibility"
+    ],
+    "overall_class": "natural_inner_near_capture_regime_design_defined",
+    "regime_design_question": "What local geometry/regime condition makes the field generate inner-near capture between steps 70 and 100 while preserving RC cadence and without explicit probe support?",
+    "retained_object": "endogenous_inner_near_capture_under_support_biased_substrate",
+    "source_boundary": "inner_near_capture_specific_but_not_available_in_fresh_gate"
+  },
+  "schema_name": "P30Step55ANaturalInnerNearCaptureRegimeDesignSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_54t_summary": "outputs/p30/step54t-inner-near-capture-gate-classifier-v1/p30_step54t_inner_near_capture_gate_classifier_summary.json"
+  },
+  "verdict": "step55a_natural_inner_near_capture_regime_design_defined_non_promoting"
+}

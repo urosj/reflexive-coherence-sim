@@ -1,0 +1,123 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "no_cuda_run_required": true,
+    "role_classes_assigned": true,
+    "source_53a_loaded": true,
+    "source_53c_composite_reframe": true,
+    "source_53c_loaded": true,
+    "three_onset_windows_scored": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 53D role-resolves split-eligibility onset.\n\n53B found split onset as the first single event-local discriminant. 53C warned\nthat this should not become a new proxy target, because onset appears in more\nthan one role. 53D compares the three onset windows at 70, 150, and 260 using\nexisting context rows, transition rows, domain cadence, split-band duration,\nand closure-birth timing.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "interpretation": "Split onset is not one object. Step 70 is an isolated early discriminant; step 150 is a domain-aligned CA1-band entry; step 260 is a late post-gap entry followed by closure recoupling.",
+    "next_step": {
+      "mode": "analysis_only_first",
+      "purpose": "Define the smallest future test for the role-resolved composite: CA1-band entry and late post-gap entry should be compared against the isolated early onset without tuning a proxy.",
+      "step_id": "53E",
+      "title": "Composite Generator Minimal Test Design"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "onset_roles": [
+      {
+        "closure_births_after_onset_within_70": [],
+        "context_change_norm_at_onset": 0.1758283064734383,
+        "domain_at_onset": false,
+        "domain_distance": 20,
+        "eligible_group": [
+          70
+        ],
+        "eligible_group_end": 70,
+        "eligible_group_len": 1,
+        "global_peak_delta_onset_to_plus40": -0.4297206997871399,
+        "mean_context_change_norm_onset_to_plus40": 0.20254109528821282,
+        "near_fraction_delta_onset_to_plus40": 0.02367420122027397,
+        "onset_global_peak_c": 1.0217143297195435,
+        "onset_step": 70,
+        "post20_global_peak_c": 1.3095154762268066,
+        "post40_global_peak_c": 0.5919936299324036,
+        "pre_global_peak_c": 0.7766478657722473,
+        "role_class": "isolated_early_split_onset_context_discriminant_not_generator",
+        "support_fraction_delta_onset_to_plus40": 0.14254164695739746
+      },
+      {
+        "closure_births_after_onset_within_70": [
+          198
+        ],
+        "context_change_norm_at_onset": 0.15996613275597601,
+        "domain_at_onset": true,
+        "domain_distance": 0,
+        "eligible_group": [
+          150,
+          160,
+          170,
+          180,
+          190
+        ],
+        "eligible_group_end": 190,
+        "eligible_group_len": 5,
+        "global_peak_delta_onset_to_plus40": 0.039586544036865234,
+        "mean_context_change_norm_onset_to_plus40": 0.05821474419981347,
+        "near_fraction_delta_onset_to_plus40": 0.05575491487979889,
+        "onset_global_peak_c": 0.5040076971054077,
+        "onset_step": 150,
+        "post20_global_peak_c": 0.5221010446548462,
+        "post40_global_peak_c": 0.543594241142273,
+        "pre_global_peak_c": 0.5544151067733765,
+        "role_class": "domain_aligned_ca1_band_entry_candidate",
+        "support_fraction_delta_onset_to_plus40": -0.055625081062316895
+      },
+      {
+        "closure_births_after_onset_within_70": [
+          276,
+          324
+        ],
+        "context_change_norm_at_onset": 0.017940987437306072,
+        "domain_at_onset": false,
+        "domain_distance": 10,
+        "eligible_group": [
+          260,
+          270,
+          280,
+          290,
+          300,
+          310,
+          320
+        ],
+        "eligible_group_end": 320,
+        "eligible_group_len": 7,
+        "global_peak_delta_onset_to_plus40": 0.06349670886993408,
+        "mean_context_change_norm_onset_to_plus40": 0.015903465750589384,
+        "near_fraction_delta_onset_to_plus40": 0.08681517839431763,
+        "onset_global_peak_c": 0.6352015733718872,
+        "onset_step": 260,
+        "post20_global_peak_c": 0.6661117076873779,
+        "post40_global_peak_c": 0.6986982822418213,
+        "pre_global_peak_c": 0.6196838617324829,
+        "role_class": "late_postgap_split_onset_to_closure_recoupling_candidate",
+        "support_fraction_delta_onset_to_plus40": -0.08691316843032837
+      }
+    ],
+    "overall_class": "role_resolved_split_onset_composite_generator_candidates"
+  },
+  "schema_name": "P30Step53DRoleResolvedSplitOnsetWindowAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53a_rows": "outputs/p30/step53a-event-local-generator-surface-inventory-v1/p30_step53a_event_local_generator_surface_inventory_context_rows.jsonl",
+    "source_53a_summary": "outputs/p30/step53a-event-local-generator-surface-inventory-v1/p30_step53a_event_local_generator_surface_inventory_summary.json",
+    "source_53a_transitions": "outputs/p30/step53a-event-local-generator-surface-inventory-v1/p30_step53a_event_local_generator_surface_inventory_transitions.jsonl",
+    "source_53c_summary": "outputs/p30/step53c-composite-event-local-generator-reframing-v1/p30_step53c_composite_event_local_generator_reframing_summary.json"
+  },
+  "verdict": "step53d_role_resolved_split_onset_composite_generator_candidates_non_promoting"
+}

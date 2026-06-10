@@ -1,0 +1,77 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "source_54f_completed": true,
+    "source_54f_loaded": true,
+    "three_rows_classified": true,
+    "timing_reclassification_completed": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 54G classifies the 54F route-availability result.\n\n54F's scalar class says the fixed step90/step100 route was not available in\nextension rows. The row detail is more important: seed 2749 reached C3 by step\n120 and strict domain release despite missing the fixed step90 support\nthreshold. Therefore 54G asks whether the route object is timing-shifted rather\nthan absent.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "interpretation": "The fixed step90/step100 route was too rigid. 54F found a timing-shifted row that reaches C3 and strict release after missing the original step90 support threshold. The next object is a flexible route window, not another fixed-threshold seed search.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Reclassify all Step 53/54 rows using a route window rather than fixed step90/step100 timing.",
+      "step_id": "54H",
+      "title": "Flexible Route Window Classifier"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "early_route_timing_shifted_c3_release_singleton",
+    "timing_rows": [
+      {
+        "c3_by_120": true,
+        "c3_near_step120": 0.07424462586641312,
+        "c3_support_step120": 0.566375732421875,
+        "original_row_class": "route_not_available",
+        "route_available": false,
+        "route_near_step100": 0.058761756867170334,
+        "route_support_step90": 0.2692069709300995,
+        "seed": 2749,
+        "strict_domain_release": true,
+        "timing_class": "timing_shifted_route_c3_release"
+      },
+      {
+        "c3_by_120": false,
+        "c3_near_step120": 0.005129828117787838,
+        "c3_support_step120": 0.2834308445453644,
+        "original_row_class": "route_not_available",
+        "route_available": false,
+        "route_near_step100": 0.010691785253584385,
+        "route_support_step90": 0.19559910893440247,
+        "seed": 2750,
+        "strict_domain_release": false,
+        "timing_class": "route_c3_release_absent"
+      },
+      {
+        "c3_by_120": false,
+        "c3_near_step120": 0.0,
+        "c3_support_step120": 0.08129189163446426,
+        "original_row_class": "route_not_available",
+        "route_available": false,
+        "route_near_step100": 0.0,
+        "route_support_step90": 0.2018079161643982,
+        "seed": 2751,
+        "strict_domain_release": false,
+        "timing_class": "route_c3_release_absent"
+      }
+    ]
+  },
+  "schema_name": "P30Step54GEarlyRouteAvailabilityClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_54f_summary": "outputs/p30/step54f-early-route-availability-gate-v1/p30_step54f_early_route_availability_gate_summary.json"
+  },
+  "verdict": "step54g_early_route_timing_shifted_c3_release_singleton_non_promoting"
+}

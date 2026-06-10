@@ -1,0 +1,180 @@
+{
+  "bundle_id": "v19_claim_calibration_bundle_v4",
+  "calibration_axes": [
+    "fixed_L_vary_dx"
+  ],
+  "calibration_confidence": "partial",
+  "calibration_envelope_set": [
+    {
+      "dx": 0.2,
+      "nx": 64,
+      "ny": 64,
+      "steps": 2000
+    },
+    {
+      "dx": 0.1,
+      "nx": 128,
+      "ny": 128,
+      "steps": 2000
+    },
+    {
+      "dx": 0.025,
+      "nx": 512,
+      "ny": 512,
+      "steps": 2000
+    }
+  ],
+  "calibration_metric_allowlist": [
+    "C_emergency_fallback_frac",
+    "J_guard_severity_mean",
+    "J_guard_severity_p95",
+    "dt_adv_fallback_fraction",
+    "v_guard_severity_mean",
+    "v_guard_severity_p95"
+  ],
+  "calibration_seeds": [
+    1,
+    42,
+    99
+  ],
+  "created_from_runs": [
+    {
+      "run_id": "nx064_seed001",
+      "run_summary_hash": "123346f934e27915bd93e8a683c536a506b72351f1a8dcc8a62d5a5fd191ae29",
+      "sim_identity_hash": "b0b8d145aeff3f6b1f20b907b6f1a2f5576c4cc6560d826da46e5415dc06e756"
+    },
+    {
+      "run_id": "nx064_seed042",
+      "run_summary_hash": "0ecabf59d133045921ef793641fb3a8defaded17b166e7a50b5c9614ff4fb1a3",
+      "sim_identity_hash": "b0b8d145aeff3f6b1f20b907b6f1a2f5576c4cc6560d826da46e5415dc06e756"
+    },
+    {
+      "run_id": "nx064_seed099",
+      "run_summary_hash": "3ffc705207cce70f5dc6713ea3273f86310547bec8c9d7e982a59af51f92cc4b",
+      "sim_identity_hash": "b0b8d145aeff3f6b1f20b907b6f1a2f5576c4cc6560d826da46e5415dc06e756"
+    },
+    {
+      "run_id": "nx128_seed001",
+      "run_summary_hash": "9d87363f0c402a4ec4dd4db3be160e850855e1b6c000ce1b607d55c6cd911289",
+      "sim_identity_hash": "b0b8d145aeff3f6b1f20b907b6f1a2f5576c4cc6560d826da46e5415dc06e756"
+    },
+    {
+      "run_id": "nx128_seed042",
+      "run_summary_hash": "b87b6e09a9b78c1efc109afb9e2f9b729d9d1bbff4e881522e7611848f49d0a4",
+      "sim_identity_hash": "b0b8d145aeff3f6b1f20b907b6f1a2f5576c4cc6560d826da46e5415dc06e756"
+    },
+    {
+      "run_id": "nx128_seed099",
+      "run_summary_hash": "d41f9bef76f9991aaf2de147aee71402585e9400679a67f7bbf4318cf9b2a4ae",
+      "sim_identity_hash": "b0b8d145aeff3f6b1f20b907b6f1a2f5576c4cc6560d826da46e5415dc06e756"
+    },
+    {
+      "run_id": "nx512_seed001",
+      "run_summary_hash": "b89109601b14b9213077c3f00468f1dbc5f3156c4ba4384f7be53302fee2dd86",
+      "sim_identity_hash": "b0b8d145aeff3f6b1f20b907b6f1a2f5576c4cc6560d826da46e5415dc06e756"
+    },
+    {
+      "run_id": "nx512_seed042",
+      "run_summary_hash": "a93e90d7aa1e2a4875ee395cd58d508efffe10c94d988712c22a792b8661f336",
+      "sim_identity_hash": "b0b8d145aeff3f6b1f20b907b6f1a2f5576c4cc6560d826da46e5415dc06e756"
+    },
+    {
+      "run_id": "nx512_seed099",
+      "run_summary_hash": "5e3bc48e2de5237680984daa8f2a50d65d03ed4a89ba2f5f6c9baa25b3b07789",
+      "sim_identity_hash": "b0b8d145aeff3f6b1f20b907b6f1a2f5576c4cc6560d826da46e5415dc06e756"
+    }
+  ],
+  "device_class": "cuda",
+  "generated_at": "derived_from_run_set",
+  "ignored_calibration_candidates": [
+    "C_emergency_fallback_severity_mean",
+    "C_emergency_fallback_severity_p95",
+    "I_cap_severity_mean",
+    "I_cap_severity_p95",
+    "K_reg_severity_mean",
+    "K_reg_severity_p95",
+    "domain_scale_cap_severity_mean",
+    "domain_scale_cap_severity_p95",
+    "homeostat_sat_severity_mean",
+    "homeostat_sat_severity_p95",
+    "metric_reg_fallback_frac",
+    "metric_reg_severity_mean",
+    "metric_reg_severity_p95"
+  ],
+  "n_runs_ignored": 0,
+  "n_runs_total": 9,
+  "n_runs_used_for_thresholds": 9,
+  "policy_id": "p19_claim_calibration_policy_v2_fixedL_vary_dx_candidate",
+  "policy_ids": {
+    "claim_policy_id": "p19_claim_calibration_policy_v2_fixedL_vary_dx_candidate"
+  },
+  "recipe": {
+    "id": "v1_percentile95",
+    "invalid_quantile": 0.99,
+    "method": "nearest_rank_quantiles",
+    "warn_quantile": 0.95
+  },
+  "resolved_thresholds": {
+    "C_emergency_fallback_frac": 0.0,
+    "J_guard_severity_mean": 0.8599074334353208,
+    "J_guard_severity_p95": 0.23106840252876282,
+    "dt_adv_fallback_fraction": 0.0,
+    "v_guard_severity_mean": 0.011416854351758987,
+    "v_guard_severity_p95": 0.0
+  },
+  "robust_stat_method": {
+    "invalid_quantile": 0.99,
+    "method": "nearest_rank_quantiles",
+    "warn_quantile": 0.95
+  },
+  "schema_id": "v19_calibration_bundle_v1",
+  "schema_versions": {
+    "J_guard_step_witness_stage": "post_J_guard",
+    "K_reg_policy_id": "v19_k_reg_relative_spd_v1",
+    "K_reg_step_witness_stage": "post_closure",
+    "device_class": "cuda",
+    "guard_schema_version": "v19_guard_v1",
+    "metric_reg_policy_id": "v19_metric_reg_relative_spd_v1",
+    "metric_reg_step_witness_stage": "post_closure",
+    "v_guard_quantile_method": "nearest_rank_kthvalue",
+    "v_guard_step_witness_stage": "post_v_guard"
+  },
+  "sim_family": "v19",
+  "source_hashes": {
+    "policy_id": "p19_claim_calibration_policy_v2_fixedL_vary_dx_candidate",
+    "recipe_id": "v1_percentile95",
+    "run_set_hash": "5c0a4baebbb464c7b6ad59484f82099b83fb55b562af76d8a488374f4a00b8b7"
+  },
+  "thresholds": {
+    "C_emergency_fallback_frac": {
+      "enabled": true,
+      "invalid": 0.0,
+      "warn": 0.0
+    },
+    "J_guard_severity_mean": {
+      "enabled": true,
+      "invalid": 0.8599074334353208,
+      "warn": 0.8599074334353208
+    },
+    "J_guard_severity_p95": {
+      "enabled": true,
+      "invalid": 0.23106840252876282,
+      "warn": 0.23106840252876282
+    },
+    "dt_adv_fallback_fraction": {
+      "enabled": true,
+      "invalid": 0.0,
+      "warn": 0.0
+    },
+    "v_guard_severity_mean": {
+      "enabled": false,
+      "invalid": 0.011416854351758987,
+      "warn": 0.011416854351758987
+    },
+    "v_guard_severity_p95": {
+      "enabled": false,
+      "invalid": 0.0,
+      "warn": 0.0
+    }
+  }
+}

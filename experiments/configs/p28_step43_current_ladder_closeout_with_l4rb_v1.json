@@ -1,0 +1,132 @@
+{
+  "schema_id": "p28_step43_current_ladder_closeout_with_l4rb_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_43",
+  "generated_at_utc": "2026-05-11T11:37:57Z",
+  "purpose": "Freeze the current P28 flux-curvature diagnostic ladder after L4rb formalization.",
+  "source_refs": {
+    "step31_ladder_closeout": "experiments/configs/p28_step31_flux_curvature_classification_ladder_closeout_summary_v1.json",
+    "step35_l3a_report_layer": "experiments/configs/p28_step35_l3a_report_layer_decision_v1.json",
+    "step42_l4rb_report_layer": "experiments/configs/p28_step42_l4rb_report_layer_decision_v1.json"
+  },
+  "working_diagnostic_layers": [
+    {
+      "layer": "L0",
+      "status": "reportable",
+      "diagnostic": "flux-gradient geometry-use, tension, and persistence under runtime envelope",
+      "claim_scope": "diagnostic geometry-use only",
+      "source_step": "Steps 7-8"
+    },
+    {
+      "layer": "L1d",
+      "status": "reportable",
+      "diagnostic": "structure-tensor direction-channel proxy",
+      "claim_scope": "direction-channel proxy, not Hessian curvature",
+      "source_step": "Steps 13-16"
+    },
+    {
+      "layer": "L1r",
+      "status": "optional_reportable_selected_region",
+      "diagnostic": "geometry-qualified, active-null-replicated true Hessian-direction alignment",
+      "claim_scope": "selected-region direction only",
+      "source_step": "Steps 21-28"
+    },
+    {
+      "layer": "L3a",
+      "status": "optional_reportable_targeted_region",
+      "diagnostic": "targeted curvature-update correlation in cell-4/E1 stratum",
+      "claim_scope": "targeted_update_correlation_cell4_E1_only",
+      "source_step": "Steps 32-35"
+    },
+    {
+      "layer": "L4rb",
+      "status": "optional_reportable_selected_region",
+      "diagnostic": "selected-region readback-term tensor-direction contrast",
+      "claim_scope": "selected_region_readback_term_direction_only",
+      "source_step": "Steps 36-42"
+    }
+  ],
+  "exploratory_or_blocked_layers": [
+    {
+      "layer": "L2-neutral",
+      "status": "exploratory_stable_but_non_discriminating",
+      "reason": "neutral Hessian classes are stable in L1r regions but mostly shared with active nulls"
+    },
+    {
+      "layer": "L2-indefinite-refined",
+      "status": "exploratory_partial_signal",
+      "reason": "within-indefinite refinement shows partial signal, strongest in pressure-baffle, but is not reportable"
+    },
+    {
+      "layer": "L2-semantic",
+      "status": "blocked",
+      "reason": "basin/ridge/saddle semantic classing remains blocked"
+    },
+    {
+      "layer": "L3b",
+      "status": "blocked",
+      "reason": "reinforcement/erosion/no-change classes remain mixed and unpromoted"
+    },
+    {
+      "layer": "broad_L4_induced_geometry",
+      "status": "blocked",
+      "reason": "full induced-geometry alignment is not emitted; Step 42 formalizes only selected-region rb_term direction"
+    },
+    {
+      "layer": "post_g_postblend_alignment",
+      "status": "blocked",
+      "reason": "post_g_postblend was null-competitive in Step 40 and is not equivalent to post_K_raw::rb_term"
+    }
+  ],
+  "current_ladder_sentence": "P28 supports selected-region flux-curvature/operator-direction readback across L0, L1d, L1r, targeted L3a, and L4rb, while broad L2 semantic curvature classes and full induced-geometry L4 remain blocked.",
+  "claim_boundary": {
+    "paper_status": "diagnostic_classification_ladder_current_state",
+    "not_claimed": [
+      "subjective experience",
+      "agency",
+      "semantic transfer",
+      "formal spark",
+      "formal collapse",
+      "global true L1",
+      "semantic L2 curvature classes",
+      "general L3 reinforcement/erosion/no-change",
+      "broad L4 induced-geometry alignment",
+      "post_g_postblend alignment",
+      "PyGRC-equivalent event semantics"
+    ]
+  },
+  "checks": {
+    "step31_static_directional_ladder_closed": true,
+    "step35_targeted_l3a_formalized": true,
+    "step42_l4rb_formalized": true,
+    "broad_L4_kept_blocked": true,
+    "post_g_postblend_kept_blocked": true
+  },
+  "deferred_followups": [
+    {
+      "followup": "L2 narrowing pass",
+      "status": "deferred",
+      "scope": "return to L2 using the cell_4_stable_withtransit/E1 narrowing strategy; no semantic curvature names unless separately gated"
+    },
+    {
+      "followup": "higher-cadence L3a/L3b telemetry",
+      "status": "deferred",
+      "scope": "use Step-35 target scope; do not widen L3a/L3b language"
+    },
+    {
+      "followup": "broader L4 validation",
+      "status": "deferred",
+      "scope": "requires active-region/tensor-shuffle/cross-stage controls before any broadening beyond L4rb"
+    }
+  ],
+  "verdict": {
+    "status": "P28_current_flux_curvature_diagnostic_ladder_closed_with_L4rb",
+    "step43_pass": true,
+    "summary": "Step 43 freezes the current P28 ladder: L0, L1d, L1r, targeted L3a, and L4rb are working diagnostic layers; L2, L3b, broad L4, post_g_postblend, and all semantic/experience claims remain blocked or deferred."
+  },
+  "next_step_decision": {
+    "recommended_step": "P28 closeout/retrospective update or deferred L2/L3/L4 followup selection",
+    "guard": "Do not expand the ladder until the current closeout is reflected in the paper narrative."
+  }
+}

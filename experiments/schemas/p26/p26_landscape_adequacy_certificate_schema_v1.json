@@ -1,0 +1,539 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_landscape_adequacy_certificate_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_landscape_adequacy_certificate_v1",
+  "description": "Machine-readable adequacy certificate for a single P26 landscape lane.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "generated_at_utc",
+    "lane_id",
+    "scope",
+    "intended_claim_ceiling",
+    "certificate_status",
+    "authorability_status",
+    "certificate_reason_codes",
+    "provenance",
+    "surfaces"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p26_landscape_adequacy_certificate_v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "paper_id": {
+      "type": "string",
+      "const": "paper_26"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "lane_id": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "anchor",
+        "policy_readback_condition_id",
+        "lane_role"
+      ],
+      "properties": {
+        "family": {
+          "type": "string"
+        },
+        "anchor": {
+          "type": "string"
+        },
+        "tuple_id": {
+          "type": "string"
+        },
+        "policy_readback_condition_id": {
+          "type": "string"
+        },
+        "lane_role": {
+          "type": "string",
+          "enum": [
+            "control",
+            "boundary",
+            "holdout"
+          ]
+        }
+      }
+    },
+    "intended_claim_ceiling": {
+      "type": "string",
+      "enum": [
+        "descriptive",
+        "precursor",
+        "candidate_continuation_support",
+        "bounded_collapse_probe"
+      ]
+    },
+    "certificate_status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "representation_insufficient",
+        "incomplete_artifacts",
+        "claim_downgrade_required"
+      ]
+    },
+    "authorability_status": {
+      "type": "string",
+      "enum": [
+        "not_tested",
+        "existing_structure_sufficient",
+        "source_gap_open",
+        "runtime_trace_only_not_source_authorable"
+      ]
+    },
+    "certificate_reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "source_adequacy_failed",
+          "compiled_field_adequacy_failed",
+          "geometry_bearing_diagnostics_failed",
+          "dynamic_observability_failed",
+          "representation_boundary_annotation_failed",
+          "claim_control_compatibility_failed",
+          "incomplete_required_artifacts",
+          "claim_downgrade_required",
+          "authorability_not_resolved"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adequacy_schema_version",
+        "diagnostic_pack_version",
+        "declared_lane_role",
+        "matched_comparator_bundle_id",
+        "source_semantics_mode",
+        "translation_mode",
+        "lowering_lane",
+        "semantic_authority"
+      ],
+      "properties": {
+        "adequacy_schema_version": {
+          "type": "string",
+          "const": "p26_landscape_adequacy_certificate_v1"
+        },
+        "diagnostic_pack_version": {
+          "type": "string"
+        },
+        "declared_lane_role": {
+          "type": "string",
+          "enum": [
+            "control",
+            "boundary",
+            "holdout"
+          ]
+        },
+        "matched_comparator_bundle_id": {
+          "type": "string"
+        },
+        "source_semantics_mode": {
+          "type": "string",
+          "enum": [
+            "compact_kernel",
+            "kernel_plus_pde_extension"
+          ]
+        },
+        "translation_mode": {
+          "type": "string",
+          "enum": [
+            "lossless_source_normalization",
+            "direct_translation",
+            "explicit_enrichment"
+          ]
+        },
+        "lowering_lane": {
+          "type": "string",
+          "enum": [
+            "pde_native",
+            "compatibility",
+            "mixed"
+          ]
+        },
+        "semantic_authority": {
+          "type": "string",
+          "enum": [
+            "direct_source",
+            "explicit_enrichment",
+            "runtime_only"
+          ]
+        }
+      }
+    },
+    "surfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_adequacy",
+        "compiled_field_adequacy",
+        "geometry_bearing_diagnostics",
+        "dynamic_observability",
+        "representation_boundary_annotation",
+        "claim_control_compatibility"
+      ],
+      "properties": {
+        "source_adequacy": {
+          "$ref": "#/definitions/source_adequacy_surface"
+        },
+        "compiled_field_adequacy": {
+          "$ref": "#/definitions/compiled_field_adequacy_surface"
+        },
+        "geometry_bearing_diagnostics": {
+          "$ref": "#/definitions/geometry_bearing_diagnostics_surface"
+        },
+        "dynamic_observability": {
+          "$ref": "#/definitions/dynamic_observability_surface"
+        },
+        "representation_boundary_annotation": {
+          "$ref": "#/definitions/representation_boundary_annotation_surface"
+        },
+        "claim_control_compatibility": {
+          "$ref": "#/definitions/claim_control_compatibility_surface"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "surface_status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "incomplete",
+        "downgrade_required"
+      ]
+    },
+    "source_adequacy_surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface_status",
+        "declared_family_present",
+        "declared_anchor_present",
+        "declared_comparator_set_present",
+        "declared_policy_conditions_present",
+        "declared_landscape_roles_present",
+        "source_structure_sufficient_for_claim",
+        "source_semantics_authority_tagged",
+        "source_adequacy_contract_ref",
+        "source_adequacy_contract_schema_id",
+        "source_adequacy_contract_schema_version",
+        "source_adequacy_contract_bundle_id",
+        "source_adequacy_contract_status",
+        "authorability_check_required",
+        "authorability_check_completed",
+        "pass_predicates_satisfied",
+        "fail_predicates_triggered",
+        "reason_codes"
+      ],
+      "properties": {
+        "surface_status": {
+          "$ref": "#/definitions/surface_status"
+        },
+        "declared_family_present": {"type": "boolean"},
+        "declared_anchor_present": {"type": "boolean"},
+        "declared_comparator_set_present": {"type": "boolean"},
+        "declared_policy_conditions_present": {"type": "boolean"},
+        "declared_landscape_roles_present": {"type": "boolean"},
+        "source_structure_sufficient_for_claim": {"type": "boolean"},
+        "source_semantics_authority_tagged": {"type": "boolean"},
+        "source_adequacy_contract_ref": {"type": "string"},
+        "source_adequacy_contract_schema_id": {
+          "type": "string",
+          "const": "p26_source_adequacy_contract_v1"
+        },
+        "source_adequacy_contract_schema_version": {
+          "type": "string",
+          "const": "1.0.0"
+        },
+        "source_adequacy_contract_bundle_id": {"type": "string"},
+        "source_adequacy_contract_status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "incomplete",
+            "downgrade_required"
+          ]
+        },
+        "authorability_check_required": {"type": "boolean"},
+        "authorability_check_completed": {"type": "boolean"},
+        "pass_predicates_satisfied": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "fail_predicates_triggered": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "no_multi_basin_context",
+              "no_declared_holdout",
+              "no_declared_comparator",
+              "claim_scope_underspecified",
+              "geometry_semantics_too_thin",
+              "no_precursor_observable_anchor",
+              "runtime_trace_only_not_source_authorable",
+              "existing_structure_already_authors_condition",
+              "unsupported_extension_reinterpreted",
+              "no_direct_translation_path"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "compiled_field_adequacy_surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface_status",
+        "c0_generated_reproducibly",
+        "compiler_provenance_recorded",
+        "translation_mode_recorded",
+        "lowering_lane_recorded",
+        "semantic_authority_recorded",
+        "required_diagnostic_channels_emitted",
+        "pass_predicates_satisfied",
+        "fail_predicates_triggered",
+        "reason_codes"
+      ],
+      "properties": {
+        "surface_status": {
+          "$ref": "#/definitions/surface_status"
+        },
+        "c0_generated_reproducibly": {"type": "boolean"},
+        "compiler_provenance_recorded": {"type": "boolean"},
+        "translation_mode_recorded": {"type": "boolean"},
+        "lowering_lane_recorded": {"type": "boolean"},
+        "semantic_authority_recorded": {"type": "boolean"},
+        "required_diagnostic_channels_emitted": {"type": "boolean"},
+        "pass_predicates_satisfied": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "fail_predicates_triggered": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "c0_missing",
+              "compiler_provenance_missing",
+              "translation_mode_missing",
+              "lowering_lane_missing",
+              "semantic_authority_missing",
+              "diagnostic_channel_missing",
+              "artifact_emission_failed"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "geometry_bearing_diagnostics_surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface_status",
+        "effective_measure_present",
+        "basin_assignment_or_compatibility_present",
+        "curvature_or_soft_mode_present",
+        "readback_or_flux_present",
+        "counterexample_lane_linkage_present",
+        "matched_comparator_linkage_present",
+        "pass_predicates_satisfied",
+        "fail_predicates_triggered",
+        "reason_codes"
+      ],
+      "properties": {
+        "surface_status": {
+          "$ref": "#/definitions/surface_status"
+        },
+        "effective_measure_present": {"type": "boolean"},
+        "basin_assignment_or_compatibility_present": {"type": "boolean"},
+        "curvature_or_soft_mode_present": {"type": "boolean"},
+        "readback_or_flux_present": {"type": "boolean"},
+        "counterexample_lane_linkage_present": {"type": "boolean"},
+        "matched_comparator_linkage_present": {"type": "boolean"},
+        "pass_predicates_satisfied": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "fail_predicates_triggered": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "effective_measure_missing",
+              "basin_compatibility_missing",
+              "curvature_soft_mode_missing",
+              "readback_flux_missing",
+              "counterexample_linkage_missing",
+              "matched_comparator_linkage_missing"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "dynamic_observability_surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface_status",
+        "time_resolved_field_dumps_present",
+        "transition_windows_present",
+        "selected_nonselected_trajectories_present",
+        "matched_diagnostic_envelope_present",
+        "pass_predicates_satisfied",
+        "fail_predicates_triggered",
+        "reason_codes"
+      ],
+      "properties": {
+        "surface_status": {
+          "$ref": "#/definitions/surface_status"
+        },
+        "time_resolved_field_dumps_present": {"type": "boolean"},
+        "transition_windows_present": {"type": "boolean"},
+        "selected_nonselected_trajectories_present": {"type": "boolean"},
+        "matched_diagnostic_envelope_present": {"type": "boolean"},
+        "pass_predicates_satisfied": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "fail_predicates_triggered": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "time_resolved_fields_missing",
+              "transition_window_missing",
+              "selected_nonselected_trajectory_missing",
+              "matched_diagnostic_envelope_missing"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "representation_boundary_annotation_surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface_status",
+        "fixed_substrate_caution_attached",
+        "amplitude_not_silently_overread",
+        "explicit_enrichment_not_silently_treated_as_direct_source",
+        "pass_predicates_satisfied",
+        "fail_predicates_triggered",
+        "reason_codes"
+      ],
+      "properties": {
+        "surface_status": {
+          "$ref": "#/definitions/surface_status"
+        },
+        "fixed_substrate_caution_attached": {"type": "boolean"},
+        "amplitude_not_silently_overread": {"type": "boolean"},
+        "explicit_enrichment_not_silently_treated_as_direct_source": {"type": "boolean"},
+        "pass_predicates_satisfied": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "fail_predicates_triggered": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "fixed_substrate_caution_missing",
+              "amplitude_overread_risk",
+              "explicit_enrichment_overread_risk"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "claim_control_compatibility_surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface_status",
+        "paper25_language_ladder_applied",
+        "counterexamples_retained",
+        "claim_downgraded_if_observability_failed",
+        "pass_predicates_satisfied",
+        "fail_predicates_triggered",
+        "reason_codes"
+      ],
+      "properties": {
+        "surface_status": {
+          "$ref": "#/definitions/surface_status"
+        },
+        "paper25_language_ladder_applied": {"type": "boolean"},
+        "counterexamples_retained": {"type": "boolean"},
+        "claim_downgraded_if_observability_failed": {"type": "boolean"},
+        "pass_predicates_satisfied": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "fail_predicates_triggered": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "paper25_language_ladder_missing",
+              "counterexamples_not_retained",
+              "claim_not_downgraded_when_required"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

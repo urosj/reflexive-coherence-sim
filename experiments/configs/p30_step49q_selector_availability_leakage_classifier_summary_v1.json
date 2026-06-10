@@ -1,0 +1,261 @@
+{
+  "assigned_classes": [
+    "step49q_post_result_classifier",
+    "step49q_automatic_result_classification_layer_needed",
+    "step49q_no_recurrent_polarity_generation_yet",
+    "step49q_selector_reproduction_small_pool",
+    "step49q_selector_availability_sparse",
+    "step49q_scar_control_absent",
+    "step49q_premature_high_delta_leakage"
+  ],
+  "claim_boundary": {
+    "classification_only_no_cuda": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "paper_30_extension_only": true,
+    "post_result_classifier_not_new_experiment": true,
+    "simulator_v22_unchanged": true
+  },
+  "classification": {
+    "combine_with_future_steps": true,
+    "practical_impact": {
+      "future_classifier_requirement": "Separate low-delta mature-selector pair-like geometry from high-delta pre-mature leakage pair-like geometry.",
+      "premature_leakage_implication": "Pre-mature is not a clean negative control because a high-delta route can also produce pair-like geometry.",
+      "prevents_wrong_object_optimization": true,
+      "scar_control_implication": "Resolved-neck scar controls require either a new comparator class or a prepare/search design that intentionally regenerates them.",
+      "selector_availability_implication": "The next search should broaden independent selector availability rather than merely rerun selected rows.",
+      "selector_reproduction_implication": "The mature non-resolved-neck selector can produce low-delta pair-like geometry when found."
+    },
+    "recurrent_polarity_generation_observed": false,
+    "result_interpretation": "The separated properties prevent the next design from optimizing against the wrong object. Before 49Q, 49P could be compressed to a partial, non-promoting pass/fail result. After 49Q, the actionable structure is different: selector reproduction works in a small selected pool; selector availability is sparse; scar-control availability is absent; and the pre-mature boundary is leaky through a high-delta route. Each property implies a different next move. Selector reproduction says the mature non-resolved-neck selector is not imaginary: when that class is found, it can still produce low-delta pair-like geometry. Selector availability says the blocker is not merely outcome stability, but finding enough independent examples, so the next search should broaden availability rather than rerun the selected rows. Scar-control availability says the old resolved-neck scar comparator is not naturally regenerated in this prepare regime, so we need either a new comparator class or a prepare/search design that intentionally regenerates that control. Pre-mature leakage says pre-mature is not a clean negative control: it can produce pair-like geometry by a different high-delta route. Future classifiers therefore must distinguish low-delta mature-selector pair-like geometry from high-delta pre-mature leakage pair-like geometry. The practical gain is that we no longer ask why 49P did not promote. We ask which property to improve or classify next: more selector availability, scar controls, isolation of low-delta pair-like from high-delta leakage, or whether the two routes are valid but distinct classes.",
+    "run_step_then_classify_result_properties": true
+  },
+  "date": "2026-05-26",
+  "intro": "Step 49Q is the explicit post-result classifier for Step 49P.\n\n49P did the experimental work: it generated a fresh prepare-search panel, ran\nmatched no-feedback/feedback execute rows, and emitted observed post-split\nclasses.\n\n49Q does not run CUDA and does not ask whether 49P \"passed.\" It asks what 49P\nrevealed as separate properties:\n\n  selector reproduction,\n  selector availability,\n  scar-control availability,\n  pre-mature leakage,\n  and the need to make this post-result classification phase automatic.\n\nThis is the methodological correction:\n\n  run step N,\n  observe result classes,\n  classify what the result changed or revealed,\n  then define step N+1.\n\nFor 49Q we keep this as a separate step. For future substantial P30 runners,\nthe same post-result classification layer should be integrated into the runner\nitself so every result-bearing step emits both result metrics and the\nsecond-pass classification of what those metrics mean.\n",
+  "method": {
+    "cuda_dispatched": false,
+    "future_runner_contract": "substantial P30 runners should emit this layer automatically after result metrics",
+    "mode": "post_result_classification_after_result_bearing_step",
+    "simulator_v22_modified": false
+  },
+  "next_recommended_step": "For the next result-bearing step, combine the run and post-result classifier in one runner. Design decisions should be based on the separated 49Q properties, not on the single 49P verdict.",
+  "outcome_aggregate_by_role": {
+    "non_resolved_neck_selector_candidate": {
+      "class_counts": {
+        "local_pair_multiplicity_like": 1,
+        "resolved_local_pair_multiplicity_like": 1
+      },
+      "high_delta_rows": 0,
+      "load_count": 1,
+      "low_delta_rows": 2,
+      "median_peak_delta": 0.010574689124936365,
+      "pair_like_rows": 2,
+      "row_count": 2,
+      "seed_count": 2,
+      "single_bipolar_rows": 0
+    },
+    "pre_mature_unresolved_control": {
+      "class_counts": {
+        "local_pair_multiplicity_like": 1,
+        "resolved_single_bipolar_scar": 2
+      },
+      "high_delta_rows": 1,
+      "load_count": 3,
+      "low_delta_rows": 2,
+      "median_peak_delta": 0.013305355059409552,
+      "pair_like_rows": 1,
+      "row_count": 3,
+      "seed_count": 3,
+      "single_bipolar_rows": 2
+    }
+  },
+  "post_result_classification": {
+    "automatic_classification_layer": {
+      "49q_is_separate_only_because_49p_already_completed": true,
+      "class": "future_steps_should_emit_post_result_classification_automatically",
+      "integrate_into_future_runners": true,
+      "rule": "run_step_then_classify_result_properties_before_defining_next_step"
+    },
+    "premature_boundary": {
+      "class": "pre_mature_high_delta_leakage_not_clean_boundary",
+      "leakage_rows": [
+        {
+          "assigned_pair_classes": [
+            "step49c_polarity_multiplication_component_classifier",
+            "step49c_local_polarity_pair_multiplicity_candidate",
+            "step49c_component_pair_texture_without_resolved_transform",
+            "step49c_no_recurrent_polarity_generation_yet"
+          ],
+          "candidate_id": "48b_48B_y3180_northcap30_seed2723::step50::6c50cbe607c8",
+          "expectation_met": false,
+          "expected_class": "not_pair_like_selector_family",
+          "feedback_row_id": "49p_feedback_y3180_northcap30_seed2723_step50_pre_mature_unresolved_control_6c50cbe6",
+          "load_id": "48B_y3180_northcap30",
+          "low_delta_observed": false,
+          "neck_distance_px": 10.097011216642562,
+          "neck_lobe_separation_px": 1.1324022282756403,
+          "observed_post_split_class": "local_pair_multiplicity_like",
+          "observed_pre_split_axis": "pre_mature_neck_distant_control_axis",
+          "pair_like_observed": true,
+          "pair_metrics": {
+            "component_count_max": 64,
+            "local_pair_center_spread_max": 118.78888489733907,
+            "local_pair_count_max": 26,
+            "local_pair_multiplicity": true,
+            "local_pair_paired_l1_fraction_max": 0.8626234481649767,
+            "multiplicity_surfaces": [
+              "principal_projection",
+              "divergence_source_sink"
+            ],
+            "peak_delta_magnitude_max": 0.9488500405811509,
+            "step49b_bipolar_transform_candidate": false,
+            "step49b_polarity_multiplication_candidate": false
+          },
+          "peak_delta_magnitude_max": 0.9488500405811509,
+          "prepare_step": 50,
+          "seed": 2723,
+          "selection_reason": "fresh pre-mature unresolved/non-selector control",
+          "selection_role": "pre_mature_unresolved_control",
+          "selector_class": "selector_polarity_present_neck_distant",
+          "selector_score": 0.02125073512707167,
+          "single_bipolar_observed": false
+        }
+      ],
+      "premature_high_delta_pair_like_rows": 1,
+      "premature_pair_like_rows": 1,
+      "premature_rows": 3
+    },
+    "scar_control_availability": {
+      "class": "scar_control_unavailable_in_fresh_prepare_search",
+      "scar_pool_rows": 0,
+      "selected_scar_rows": 0,
+      "selected_scar_single_bipolar_rows": 0
+    },
+    "selected_row_count": 5,
+    "selector_availability": {
+      "class": "selector_pool_present_but_independent_selection_sparse",
+      "selected_selector_rows": 2,
+      "selector_pool_loads": 1,
+      "selector_pool_rows": 14,
+      "selector_pool_sources": 2
+    },
+    "selector_reproduction": {
+      "broad_stability_observed": false,
+      "class": "selector_axis_reproduced_in_small_fresh_pool",
+      "low_delta_rows": 2,
+      "pair_like_rows": 2,
+      "selected_selector_load_count": 1,
+      "selected_selector_source_count": 2,
+      "selector_rows": 2
+    },
+    "source_49p_classification": {
+      "premature_control_rows": 3,
+      "premature_controls_remain_non_selector": false,
+      "premature_pair_like_rows": 1,
+      "recurrent_polarity_generation_observed": false,
+      "resolved_neck_scar_rows": 0,
+      "resolved_neck_scar_single_bipolar_rows": 0,
+      "resolved_neck_scar_specificity_observed": false,
+      "result_interpretation": "49P generated a fresh prepare-search panel before execute_split. Selector candidates produced pair-like geometry in 2 / 2 rows, low-delta feedback in 2 / 2 rows, and both in 2 / 2 rows. Resolved-neck scar controls produced single-bipolar scars in 0 / 0 rows. Pre-mature controls produced pair-like geometry in 1 / 3 rows. This validates or rejects selector stability only; it does not test recurrent polarity generation.",
+      "selector_low_delta_rows": 2,
+      "selector_pair_like_low_delta_rows": 2,
+      "selector_pair_like_rows": 2,
+      "selector_required_rows": 2,
+      "selector_rows": 2,
+      "selector_stability_observed": true
+    }
+  },
+  "prepare_surface": {
+    "candidate_count": 54,
+    "role_summary": {
+      "non_resolved_neck_selector_pool": {
+        "axis_counts": {
+          "mature_compact_or_unresolved_non_resolved_neck_axis": 6,
+          "mature_neck_distant_or_edge_non_resolved_neck_axis": 8
+        },
+        "load_count": 1,
+        "load_counts": {
+          "48B_y3180_northcap50": 14
+        },
+        "row_count": 14,
+        "seed_count": 2,
+        "selector_class_counts": {
+          "selector_neck_proximal_compact_or_unresolved": 6,
+          "selector_polarity_present_neck_distant": 8
+        },
+        "source_count": 2,
+        "source_counts": {
+          "48b_48B_y3180_northcap50_seed2722": 4,
+          "48b_48B_y3180_northcap50_seed2723": 10
+        }
+      },
+      "pre_mature_unresolved_control_pool": {
+        "axis_counts": {
+          "pre_mature_compact_or_unresolved_control_axis": 10,
+          "pre_mature_neck_distant_control_axis": 26
+        },
+        "load_count": 3,
+        "load_counts": {
+          "48B_y3170_northcap40": 9,
+          "48B_y3180_northcap30": 15,
+          "48B_y3180_northcap50": 12
+        },
+        "row_count": 36,
+        "seed_count": 4,
+        "selector_class_counts": {
+          "selector_neck_proximal_compact_or_unresolved": 3,
+          "selector_neck_proximal_resolved_polarity": 5,
+          "selector_polarity_present_neck_distant": 24,
+          "selector_weak_or_no_polarity": 4
+        },
+        "source_count": 10,
+        "source_counts": {
+          "48b_48B_y3170_northcap40_seed2722": 4,
+          "48b_48B_y3170_northcap40_seed2723": 1,
+          "48b_48B_y3170_northcap40_seed2724": 4,
+          "48b_48B_y3180_northcap30_seed2721": 8,
+          "48b_48B_y3180_northcap30_seed2723": 5,
+          "48b_48B_y3180_northcap30_seed2724": 2,
+          "48b_48B_y3180_northcap50_seed2721": 3,
+          "48b_48B_y3180_northcap50_seed2722": 2,
+          "48b_48B_y3180_northcap50_seed2723": 4,
+          "48b_48B_y3180_northcap50_seed2724": 3
+        }
+      },
+      "unreadable_or_zero_score_prepare_row": {
+        "axis_counts": {
+          "pre_mature_neck_distant_control_axis": 4
+        },
+        "load_count": 1,
+        "load_counts": {
+          "48B_y3170_northcap40": 4
+        },
+        "row_count": 4,
+        "seed_count": 4,
+        "selector_class_counts": {
+          "selector_unreadable_no_pre_field": 4
+        },
+        "source_count": 4,
+        "source_counts": {
+          "48b_48B_y3170_northcap40_seed2721": 1,
+          "48b_48B_y3170_northcap40_seed2722": 1,
+          "48b_48B_y3170_northcap40_seed2723": 1,
+          "48b_48B_y3170_northcap40_seed2724": 1
+        }
+      }
+    },
+    "source_run_count": 11
+  },
+  "schema_name": "P30Step49QSelectorAvailabilityLeakageClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_step49p_outcomes": "outputs/p30/step49p-prepare-backed-selector-stability-v1/p30_step49p_prepare_backed_selector_stability_outcome_rows.jsonl",
+  "source_step49p_prepare_manifest": "outputs/p30/step49p-prepare-backed-selector-stability-v1/prepare_search/p30_step49p_prepare_search_manifest.json",
+  "source_step49p_selection": "outputs/p30/step49p-prepare-backed-selector-stability-v1/p30_step49p_prepare_backed_selector_stability_selection_catalog.json",
+  "source_step49p_summary": "outputs/p30/step49p-prepare-backed-selector-stability-v1/p30_step49p_prepare_backed_selector_stability_summary.json",
+  "status": "completed_classification_only_no_cuda",
+  "verdict": "step49q_selector_reproduction_separated_from_availability_and_leakage_non_promoting"
+}

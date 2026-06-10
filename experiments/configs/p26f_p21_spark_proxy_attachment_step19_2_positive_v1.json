@@ -1,0 +1,72 @@
+{
+  "schema_id": "p26f_evidence_attachment_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "attachment_id": "p26f_p21_spark_proxy_attachment_step19_2_positive_v1",
+  "evidence_family": "p21_spark_proxy_sensitivity",
+  "source_paper": "paper_21",
+  "attachment_mode": "methodological_context_only",
+  "lane_id": "p26_spindle_transfer_mediation_lane",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "descriptor_refs": [
+    "experiments/configs/p26_rich_region_descriptor_canonical_positive_v1.json"
+  ],
+  "source_artifact_refs": [
+    "experiments/configs/p26f_p20_p24_attachment_inventory_v1.json",
+    "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json"
+  ],
+  "retained_negative_refs": [
+    "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_2_v1.json"
+  ],
+  "evidence_summary": {
+    "status": "not_available",
+    "p25_evidence_classification": "not_available",
+    "p25_claim_ceiling": "not_available",
+    "fixed_substrate_caution": true,
+    "holdout_evidence_classification": "diagnostic",
+    "summary_metrics": {
+      "sensitivity_sweep_requested": [
+        0.95,
+        1.0,
+        1.05
+      ],
+      "sensitivity_sweep_executed": false,
+      "skip_reason": "simulation_v22_available_spark_threshold_knobs_affect_runtime_spark_mask_identity_dynamics_not_analysis_only_detector_thresholds",
+      "fixed_detector_scope_preserved": true,
+      "solver_or_detector_semantics_changed": false
+    }
+  },
+  "claim_boundary": {
+    "claim_support_allowed": false,
+    "non_promoting": true,
+    "allowed_claim_ceiling": "not_available",
+    "blocked_stronger_terms": [
+      "semantic_transfer",
+      "collapse",
+      "commitment",
+      "formal_spark",
+      "split_capable_branch",
+      "pygrc_equivalent_graph_event"
+    ],
+    "non_promoting_note": "P21 spark-proxy sensitivity is explicitly not run in Step 24 because the available threshold knobs would change runtime scope; this record is a non-promoting skip record, not evidence support."
+  },
+  "scope_compatibility": {
+    "all_required_scope_checks_pass": true,
+    "scope_checks": {
+      "lane_id_match": true,
+      "runtime_code_surface_match": true,
+      "diagnostic_pack_match": true,
+      "comparator_bundle_match": true,
+      "descriptor_scope_match": true,
+      "retained_negative_scope_match": true,
+      "seed_replicate_scope_match": true
+    },
+    "reason_codes": [
+      "threshold_sweep_would_change_runtime_semantics",
+      "fixed_detector_scope_preserved_by_explicit_skip"
+    ]
+  }
+}

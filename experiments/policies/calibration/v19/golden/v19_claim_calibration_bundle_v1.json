@@ -1,0 +1,160 @@
+{
+  "bundle_id": "v19_claim_calibration_bundle_v1",
+  "calibration_envelope_set": [
+    {
+      "dx": 0.1,
+      "nx": 64,
+      "ny": 64,
+      "steps": 40
+    },
+    {
+      "dx": 0.1,
+      "nx": 128,
+      "ny": 128,
+      "steps": 40
+    },
+    {
+      "dx": 0.1,
+      "nx": 512,
+      "ny": 512,
+      "steps": 40
+    }
+  ],
+  "calibration_metric_allowlist": [
+    "C_emergency_fallback_frac",
+    "J_guard_severity_mean",
+    "J_guard_severity_p95",
+    "dt_adv_fallback_fraction",
+    "v_guard_severity_mean",
+    "v_guard_severity_p95"
+  ],
+  "calibration_seeds": [
+    1,
+    42,
+    43
+  ],
+  "created_from_runs": [
+    {
+      "run_id": "nx064_seed001",
+      "run_summary_hash": "84023ff5523c5fead5b80830e421f310c78cd9d6c4f033d6ccb581bf6fec96ee",
+      "sim_identity_hash": "84af8c72d4aaaf6eb5129e73b20e1ab1b0d45fb1f54da8e9724c29d39863643b"
+    },
+    {
+      "run_id": "nx064_seed042",
+      "run_summary_hash": "3670916d3a9775533d9afef778b66c55a72a5b1273931761a00fe426cd979ea9",
+      "sim_identity_hash": "84af8c72d4aaaf6eb5129e73b20e1ab1b0d45fb1f54da8e9724c29d39863643b"
+    },
+    {
+      "run_id": "nx064_seed043",
+      "run_summary_hash": "cbe583e6e531754e56e9d07d14f29a04fc4721eaff68f5c4bf4ef3739d08a51a",
+      "sim_identity_hash": "84af8c72d4aaaf6eb5129e73b20e1ab1b0d45fb1f54da8e9724c29d39863643b"
+    },
+    {
+      "run_id": "nx128_seed001",
+      "run_summary_hash": "09f91fcbfe56125843936d678ed560bf009a23192cb30ea5544b780915797c86",
+      "sim_identity_hash": "84af8c72d4aaaf6eb5129e73b20e1ab1b0d45fb1f54da8e9724c29d39863643b"
+    },
+    {
+      "run_id": "nx128_seed042",
+      "run_summary_hash": "c69e3d74dfc4b1c686c7c0d55a4ee92def0f94754271626d7cffe6e8735d7b7e",
+      "sim_identity_hash": "84af8c72d4aaaf6eb5129e73b20e1ab1b0d45fb1f54da8e9724c29d39863643b"
+    },
+    {
+      "run_id": "nx128_seed043",
+      "run_summary_hash": "330786a038b8c830727b174558e0391e420963866e0999fc0086aff117e55b28",
+      "sim_identity_hash": "84af8c72d4aaaf6eb5129e73b20e1ab1b0d45fb1f54da8e9724c29d39863643b"
+    },
+    {
+      "run_id": "nx512_seed001",
+      "run_summary_hash": "fcf2046e335c912147a7a0b81ecfe76eb062229f336d6befc891d33366090f15",
+      "sim_identity_hash": "84af8c72d4aaaf6eb5129e73b20e1ab1b0d45fb1f54da8e9724c29d39863643b"
+    },
+    {
+      "run_id": "nx512_seed042",
+      "run_summary_hash": "372d59ae37401551a9b4f184a730e37ef0869360d195c6cb11c51a5a47c1b6d3",
+      "sim_identity_hash": "84af8c72d4aaaf6eb5129e73b20e1ab1b0d45fb1f54da8e9724c29d39863643b"
+    },
+    {
+      "run_id": "nx512_seed043",
+      "run_summary_hash": "b02abdfc4f2ba1d337405be211bd7566bbd660052582f15e66726294e5385e77",
+      "sim_identity_hash": "84af8c72d4aaaf6eb5129e73b20e1ab1b0d45fb1f54da8e9724c29d39863643b"
+    }
+  ],
+  "generated_at": "derived_from_run_set",
+  "ignored_calibration_candidates": [],
+  "n_runs_ignored": 0,
+  "n_runs_total": 9,
+  "n_runs_used_for_thresholds": 9,
+  "policy_id": "p19_claim_calibration_policy_v1",
+  "policy_ids": {
+    "claim_policy_id": "p19_claim_calibration_policy_v1"
+  },
+  "recipe": {
+    "id": "v1_percentile95",
+    "invalid_quantile": 0.99,
+    "method": "nearest_rank_quantiles",
+    "warn_quantile": 0.95
+  },
+  "resolved_thresholds": {
+    "C_emergency_fallback_frac": 0.0,
+    "J_guard_severity_mean": 0.0215,
+    "J_guard_severity_p95": 0.05375,
+    "dt_adv_fallback_fraction": 0.0,
+    "v_guard_severity_mean": 0.03225,
+    "v_guard_severity_p95": 0.043
+  },
+  "robust_stat_method": {
+    "invalid_quantile": 0.99,
+    "method": "nearest_rank_quantiles",
+    "warn_quantile": 0.95
+  },
+  "schema_id": "v19_calibration_bundle_v1",
+  "schema_versions": {
+    "J_guard_step_witness_stage": "post_J_guard",
+    "K_reg_policy_id": "v19_k_reg_relative_spd_v1",
+    "K_reg_step_witness_stage": "post_closure",
+    "guard_schema_version": "v19_guard_v1",
+    "metric_reg_policy_id": "v19_metric_reg_relative_spd_v1",
+    "metric_reg_step_witness_stage": "post_closure",
+    "v_guard_quantile_method": "nearest_rank_kthvalue",
+    "v_guard_step_witness_stage": "post_v_guard"
+  },
+  "sim_family": "v19",
+  "source_hashes": {
+    "policy_id": "p19_claim_calibration_policy_v1",
+    "recipe_id": "v1_percentile95",
+    "run_set_hash": "b20ca06651b85a673a658221854d3e249cf6ee373a5a57f79da3678d7502a978"
+  },
+  "thresholds": {
+    "C_emergency_fallback_frac": {
+      "enabled": true,
+      "invalid": 0.0,
+      "warn": 0.0
+    },
+    "J_guard_severity_mean": {
+      "enabled": true,
+      "invalid": 0.0215,
+      "warn": 0.0215
+    },
+    "J_guard_severity_p95": {
+      "enabled": true,
+      "invalid": 0.05375,
+      "warn": 0.05375
+    },
+    "dt_adv_fallback_fraction": {
+      "enabled": true,
+      "invalid": 0.0,
+      "warn": 0.0
+    },
+    "v_guard_severity_mean": {
+      "enabled": false,
+      "invalid": 0.03225,
+      "warn": 0.03225
+    },
+    "v_guard_severity_p95": {
+      "enabled": false,
+      "invalid": 0.043,
+      "warn": 0.043
+    }
+  }
+}

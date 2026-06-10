@@ -1,0 +1,282 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_topological_phenomenology_claim_tier_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_topological_phenomenology_claim_tier_v1",
+  "description": "Step-17 Paper-26D contract for descriptor-localized topological phenomenology support. This tier is non-promoting and blocks collapse, commitment, semantic-transfer, formal-spark, basin-birth, and PyGRC-equivalent event wording.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "claim_tier_id",
+    "generated_at_utc",
+    "bundle_id",
+    "source_bundle_id",
+    "matched_comparator_bundle_id",
+    "runtime_code_surface",
+    "diagnostic_pack_version",
+    "claim_tier",
+    "claim_status",
+    "allowed_claim_wording",
+    "blocked_claim_wording",
+    "lane_evidence",
+    "topology_bearing_predicates",
+    "retained_negative_ref",
+    "paper25_boundary",
+    "final_blocker_summary",
+    "interpretation_boundary"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p26_topological_phenomenology_claim_tier_v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "paper_id": {
+      "type": "string",
+      "const": "paper_26"
+    },
+    "claim_tier_id": {
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "bundle_id": {
+      "type": "string"
+    },
+    "source_bundle_id": {
+      "type": "string"
+    },
+    "matched_comparator_bundle_id": {
+      "type": "string"
+    },
+    "runtime_code_surface": {
+      "type": "string"
+    },
+    "diagnostic_pack_version": {
+      "type": "string",
+      "pattern": "^p26_diag_pack_v[0-9]+$"
+    },
+    "claim_tier": {
+      "type": "string",
+      "const": "descriptor_localized_topological_phenomenology_support"
+    },
+    "claim_status": {
+      "type": "string",
+      "enum": [
+        "supported_non_promoting",
+        "blocked_missing_descriptor_localization",
+        "blocked_missing_runtime_diagnostics",
+        "blocked_missing_retained_negative",
+        "blocked_descriptor_expectation_not_met",
+        "blocked_claim_overread"
+      ]
+    },
+    "allowed_claim_wording": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "blocked_claim_wording": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "lane_evidence": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/definitions/lane_evidence"
+      }
+    },
+    "topology_bearing_predicates": {
+      "$ref": "#/definitions/topology_bearing_predicates"
+    },
+    "retained_negative_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "paper25_boundary": {
+      "$ref": "#/definitions/paper25_boundary"
+    },
+    "final_blocker_summary": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "interpretation_boundary": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "definitions": {
+    "lane_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lane_id",
+        "lane_role",
+        "rich_region_descriptor_ref",
+        "runtime_geometry_diagnostics_package_ref",
+        "event_artifact_package_ref",
+        "descriptor_event_bridge_ref",
+        "e2e_pipeline_verification_ref",
+        "descriptor_localization_pass",
+        "runtime_diagnostics_present",
+        "event_artifacts_present",
+        "bridge_status",
+        "e2e_verification_status",
+        "paper25_envelope_status"
+      ],
+      "properties": {
+        "lane_id": {
+          "type": "string"
+        },
+        "lane_role": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "holdout"
+          ]
+        },
+        "rich_region_descriptor_ref": {
+          "type": "string"
+        },
+        "runtime_geometry_diagnostics_package_ref": {
+          "type": "string"
+        },
+        "event_artifact_package_ref": {
+          "type": "string"
+        },
+        "descriptor_event_bridge_ref": {
+          "type": "string"
+        },
+        "e2e_pipeline_verification_ref": {
+          "type": "string"
+        },
+        "descriptor_localization_pass": {
+          "type": "boolean"
+        },
+        "runtime_diagnostics_present": {
+          "type": "boolean"
+        },
+        "event_artifacts_present": {
+          "type": "boolean"
+        },
+        "bridge_status": {
+          "type": "string"
+        },
+        "e2e_verification_status": {
+          "type": "string"
+        },
+        "paper25_envelope_status": {
+          "type": "string"
+        }
+      }
+    },
+    "topology_bearing_predicates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "descriptor_region_support_measurable",
+        "corridor_flux_or_readback_bounded",
+        "clamp_guard_ridge_support_measurable",
+        "transition_window_present",
+        "positive_holdout_contrast_present",
+        "no_source_result_smuggling",
+        "no_hidden_descriptor_expectation_failure"
+      ],
+      "properties": {
+        "descriptor_region_support_measurable": {
+          "$ref": "#/definitions/predicate_status"
+        },
+        "corridor_flux_or_readback_bounded": {
+          "$ref": "#/definitions/predicate_status"
+        },
+        "clamp_guard_ridge_support_measurable": {
+          "$ref": "#/definitions/predicate_status"
+        },
+        "transition_window_present": {
+          "$ref": "#/definitions/predicate_status"
+        },
+        "positive_holdout_contrast_present": {
+          "$ref": "#/definitions/predicate_status"
+        },
+        "no_source_result_smuggling": {
+          "$ref": "#/definitions/predicate_status"
+        },
+        "no_hidden_descriptor_expectation_failure": {
+          "$ref": "#/definitions/predicate_status"
+        }
+      }
+    },
+    "predicate_status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "missing",
+        "not_required"
+      ]
+    },
+    "paper25_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paper25_envelope_status",
+        "stronger_claims_blocked",
+        "claim_readiness_allowed",
+        "allowed_current_uses",
+        "blocked_current_uses"
+      ],
+      "properties": {
+        "paper25_envelope_status": {
+          "type": "string",
+          "enum": [
+            "missing",
+            "partial",
+            "pass",
+            "failed"
+          ]
+        },
+        "stronger_claims_blocked": {
+          "type": "boolean"
+        },
+        "claim_readiness_allowed": {
+          "type": "boolean"
+        },
+        "allowed_current_uses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "blocked_current_uses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

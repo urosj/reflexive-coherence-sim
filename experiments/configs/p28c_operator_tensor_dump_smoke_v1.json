@@ -1,0 +1,365 @@
+{
+  "schema_id": "p28c_operator_tensor_dump_smoke_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28c",
+  "step_id": "step_8",
+  "generated_at_utc": "2026-05-11T10:28:30Z",
+  "purpose": "Validate default-on operator tensor telemetry smoke for P28 L4 provenance.",
+  "source_refs": {
+    "operator_tensor_contract": "experiments/configs/p28c_operator_tensor_telemetry_contract_v1.json",
+    "step7_default_off_regression": "experiments/configs/p28c_default_off_regression_v1.json",
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py"
+  },
+  "runtime_code_hash_after_step8": "93e31a6cb76dcbdddb6098a42f4f900a4bedaa947f9b82631ba868e9ce29fa64",
+  "default_on_smoke": {
+    "command": "RC_READBACK_OPERATOR_TENSOR_DUMP=1 RC_READBACK_HOOKS=1 RC_READBACK_FIELD_DUMP=1 RC_READBACK_FIELD_DOWNSAMPLE=4 RC_READBACK_FIELD_INTERVAL=1 RC_READBACK_TELEMETRY_BASE_DIR=outputs/p28c/step8-default-on-tensor-telemetry-smoke-v1/default-on-telemetry ./venv/bin/python simulations/active/simulation-v22-cuda.py --headless --headless-steps 4 --nx 64 --ny 64 --seed 2803 --storage-mode memory --snapshot-interval 100 --closure-mode soft --nonlocal-mode off --domain-mode fixed --operator-diagnostics --operator-diagnostics-interval 1",
+    "log_ref": "outputs/p28c/step8-default-on-tensor-telemetry-smoke-v1/default_on_tensor_smoke.log",
+    "log_sha256": "48318abd0cc007e7565f77ddad714c874f5e0588bddbcaf9fe2dc80dddb5952e",
+    "telemetry_jsonl_ref": "outputs/p28c/step8-default-on-tensor-telemetry-smoke-v1/default-on-telemetry/simulation-v22-cuda-seed-2803-1778495304-440125.jsonl",
+    "telemetry_jsonl_sha256": "a2f6504f5bf69df4ba7dd12414033cdc2c51c718d0386e43c4692e9006826e38",
+    "field_dump_ref": "outputs/p28c/step8-default-on-tensor-telemetry-smoke-v1/default-on-telemetry/simulation-v22-cuda-seed-2803-1778495304-440125.fields.npz",
+    "field_dump_sha256": "c934076ae637e50ed0c5071079b5355f6b452c0dc36a90d2c5d7a32ef675a3cd",
+    "operator_tensor_dump_enabled": true,
+    "operator_tensor_l4_availability_hint": "tensor_payloads_present_l4_analyzer_not_yet_enabled",
+    "field_key_count": 27,
+    "tensor_field_count": 15,
+    "tensor_field_keys": [
+      "post_K_raw__K_raw_xx_field",
+      "post_K_raw__K_raw_xy_field",
+      "post_K_raw__K_raw_yy_field",
+      "post_K_raw__grad_term_xx_field",
+      "post_K_raw__grad_term_xy_field",
+      "post_K_raw__grad_term_yy_field",
+      "post_K_raw__id_term_xx_field",
+      "post_K_raw__id_term_xy_field",
+      "post_K_raw__id_term_yy_field",
+      "post_K_raw__rb_term_xx_field",
+      "post_K_raw__rb_term_xy_field",
+      "post_K_raw__rb_term_yy_field",
+      "post_g_postblend__g_xx_field",
+      "post_g_postblend__g_xy_field",
+      "post_g_postblend__g_yy_field"
+    ],
+    "required_tensor_fields_present": [
+      "post_K_raw__K_raw_xx_field",
+      "post_K_raw__K_raw_xy_field",
+      "post_K_raw__K_raw_yy_field"
+    ],
+    "preferred_tensor_fields_present": [
+      "post_K_raw__grad_term_xx_field",
+      "post_K_raw__grad_term_xy_field",
+      "post_K_raw__grad_term_yy_field",
+      "post_K_raw__id_term_xx_field",
+      "post_K_raw__id_term_xy_field",
+      "post_K_raw__id_term_yy_field",
+      "post_K_raw__rb_term_xx_field",
+      "post_K_raw__rb_term_xy_field",
+      "post_K_raw__rb_term_yy_field",
+      "post_g_postblend__g_xx_field",
+      "post_g_postblend__g_xy_field",
+      "post_g_postblend__g_yy_field"
+    ],
+    "spatial_shape_refs": {
+      "post_gradC__gradC_dx_field": [
+        16,
+        16
+      ],
+      "post_J_postclamp__Jx_field": [
+        16,
+        16
+      ],
+      "post_core_pre_closure__C_field": [
+        16,
+        16
+      ],
+      "post_K_raw__K_raw_xx_field": [
+        16,
+        16
+      ],
+      "post_K_raw__K_raw_xy_field": [
+        16,
+        16
+      ],
+      "post_K_raw__K_raw_yy_field": [
+        16,
+        16
+      ],
+      "post_g_postblend__g_xx_field": [
+        16,
+        16
+      ]
+    },
+    "tensor_step_refs": {
+      "post_K_raw__K_raw_xx_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_K_raw__K_raw_xy_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_K_raw__K_raw_yy_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_K_raw__grad_term_xx_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_K_raw__grad_term_xy_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_K_raw__grad_term_yy_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_K_raw__id_term_xx_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_K_raw__id_term_xy_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_K_raw__id_term_yy_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_K_raw__rb_term_xx_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_K_raw__rb_term_xy_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_K_raw__rb_term_yy_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_g_postblend__g_xx_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_g_postblend__g_xy_field": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "post_g_postblend__g_yy_field": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "tensor_field_stats": {
+      "post_K_raw__K_raw_xx_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 1.0,
+        "all_zero": false,
+        "min": 0.5323852300643921,
+        "max": 3.3369479179382324,
+        "mean": 1.3078439235687256,
+        "abs_max": 3.3369479179382324
+      },
+      "post_K_raw__K_raw_xy_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 1.0,
+        "all_zero": false,
+        "min": -0.36210721731185913,
+        "max": 0.4393436014652252,
+        "mean": -0.0080818310379982,
+        "abs_max": 0.4393436014652252
+      },
+      "post_K_raw__K_raw_yy_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 1.0,
+        "all_zero": false,
+        "min": 0.5918405055999756,
+        "max": 2.0574698448181152,
+        "mean": 1.32151198387146,
+        "abs_max": 2.0574698448181152
+      },
+      "post_K_raw__grad_term_xx_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 1.0,
+        "all_zero": false,
+        "min": 3.8909320210223086e-08,
+        "max": 2.0902960300445557,
+        "mean": 0.09307943284511566,
+        "abs_max": 2.0902960300445557
+      },
+      "post_K_raw__grad_term_xy_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 1.0,
+        "all_zero": false,
+        "min": -0.2613556683063507,
+        "max": 0.3542942702770233,
+        "mean": -0.0057927463203668594,
+        "abs_max": 0.3542942702770233
+      },
+      "post_K_raw__grad_term_yy_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 1.0,
+        "all_zero": false,
+        "min": 2.2690251455514954e-07,
+        "max": 0.9503031373023987,
+        "mean": 0.09880141913890839,
+        "abs_max": 0.9503031373023987
+      },
+      "post_K_raw__id_term_xx_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 0.75,
+        "all_zero": false,
+        "min": 0.0,
+        "max": 0.185406893491745,
+        "mean": 0.004657967481762171,
+        "abs_max": 0.185406893491745
+      },
+      "post_K_raw__id_term_xy_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 0.75,
+        "all_zero": false,
+        "min": -0.02886885032057762,
+        "max": 0.10196993499994278,
+        "mean": -0.00023020742810331285,
+        "abs_max": 0.10196993499994278
+      },
+      "post_K_raw__id_term_yy_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 0.75,
+        "all_zero": false,
+        "min": 0.0,
+        "max": 0.07791424542665482,
+        "mean": 0.006453525274991989,
+        "abs_max": 0.07791424542665482
+      },
+      "post_K_raw__rb_term_xx_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 1.0,
+        "all_zero": false,
+        "min": 2.519537360967661e-07,
+        "max": 0.19999997317790985,
+        "mean": 0.09626848250627518,
+        "abs_max": 0.19999997317790985
+      },
+      "post_K_raw__rb_term_xy_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 1.0,
+        "all_zero": false,
+        "min": -0.09999679028987885,
+        "max": 0.09999646991491318,
+        "mean": -0.0022950409911572933,
+        "abs_max": 0.09999679028987885
+      },
+      "post_K_raw__rb_term_yy_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 1.0,
+        "all_zero": false,
+        "min": 1.282407691149956e-08,
+        "max": 0.19999976456165314,
+        "mean": 0.10298715531826019,
+        "abs_max": 0.19999976456165314
+      },
+      "post_g_postblend__g_xx_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 1.0,
+        "all_zero": false,
+        "min": 0.9466963410377502,
+        "max": 1.0656399726867676,
+        "mean": 0.9912352561950684,
+        "abs_max": 1.0656399726867676
+      },
+      "post_g_postblend__g_xy_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 1.0,
+        "all_zero": false,
+        "min": -0.025814000517129898,
+        "max": 0.02243593893945217,
+        "mean": 0.0003586588427424431,
+        "abs_max": 0.025814000517129898
+      },
+      "post_g_postblend__g_yy_field": {
+        "nonfinite_count": 0,
+        "finite_fraction": 1.0,
+        "nonzero_fraction": 1.0,
+        "all_zero": false,
+        "min": 0.9559032320976257,
+        "max": 1.0389817953109741,
+        "mean": 0.989759087562561,
+        "abs_max": 1.0389817953109741
+      }
+    }
+  },
+  "checks": {
+    "step7_default_off_regression_passed": true,
+    "operator_tensor_flag_enabled": true,
+    "contract_id_matches": true,
+    "contract_version_matches": true,
+    "coordinate_convention_matches_contract": true,
+    "stage_semantics_present": true,
+    "required_tensor_fields_present": true,
+    "preferred_tensor_fields_present": true,
+    "no_missing_preferred_tensor_fields": true,
+    "only_expected_tensor_keys_added": true,
+    "tensor_spatial_shapes_match_reference_fields": true,
+    "k_tensor_steps_match_interval": true,
+    "g_tensor_steps_match_interval": true,
+    "tensor_values_finite_dominate": true,
+    "tensor_nonfinite_counts_are_zero": true,
+    "tensor_values_not_all_zero": true,
+    "l4_availability_hint_is_provenance_only": true
+  },
+  "verdict": {
+    "status": "operator_tensor_telemetry_present_for_l4_provenance",
+    "step8_pass": true,
+    "summary": "Default-on tensor telemetry is present, shape-compatible, finite-dominant, and provenance-complete for later L4 analyzer work."
+  },
+  "next_step": {
+    "recommended_step": "28C Step 9 - Define P28 L4 Reopen Criteria",
+    "guard": "Telemetry is provenance-ready; L4 analyzer remains disabled until reopen criteria are recorded."
+  }
+}

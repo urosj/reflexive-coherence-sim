@@ -1,0 +1,2413 @@
+{
+  "aggregate": {
+    "G3_emitted_row_count": 0,
+    "G4_emitted_row_count": 0,
+    "executed_row_count": 18,
+    "row_count": 18
+  },
+  "artifact_hashes": {
+    "experiments/scripts/p29_analyze_step10_g5_g6_persistence_retuning.py": "3a33a875142ee5456ce0ac8bbfb677e6d5cc4b5bc460e571ce8e545348a94862",
+    "experiments/scripts/p29_analyze_step8_g0_g2.py": "bc76c7dac9f7486a2780d2becd2a1448fa40058bf91fddf0a5e1b0f8e7a7f393",
+    "experiments/scripts/p29_analyze_step9_g3_g4_region_gates.py": "f3c9bd1c92b54a4e942398883c627c7a19f060ca67bee6fb1d93abe4142c78ff",
+    "experiments/scripts/p29_build_step11_initial_panel_summary.py": "19e45291435d2ee6a93a5f2fe60b3bd32ae676efda4f543cde631d95233b527a",
+    "experiments/scripts/p29_run_step7_replay_harness.py": "1f5bc9a45f6ff66e9ae27c1d07c7ef033fac0ae1c1b68815dda95830da1fb590"
+  },
+  "date": "2026-05-13",
+  "matrix_contract": {
+    "blocked": [
+      "G5",
+      "G6",
+      "G7",
+      "candidate_geometric_learning_without_G4"
+    ],
+    "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "primary_ranking": "G4 target-minus-max-eligible-active-null margin",
+    "pulse_fractions": [
+      0.025,
+      0.05,
+      0.1
+    ],
+    "scope": "G0-G4 only",
+    "secondary_ranking": "G3 target-minus-shifted/local-null margin",
+    "seeds": [
+      2701,
+      2702,
+      2703
+    ],
+    "targets": [
+      "east_organelle_pressure_baffle",
+      "east_organelle_moderate_membrane"
+    ]
+  },
+  "rows": [
+    {
+      "pulse_fraction": 0.025,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701",
+      "row_id": "east_organelle_moderate_membrane__pulse0p025__seed2701",
+      "seed": 2701,
+      "stages": {
+        "harness": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_run_step7_replay_harness.py",
+            "--out-root",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701",
+            "--seeds",
+            "2701",
+            "--headless-steps",
+            "600",
+            "--field-interval",
+            "50",
+            "--cuda-devices",
+            "0",
+            "1",
+            "2",
+            "3",
+            "--target-region",
+            "east_organelle_moderate_membrane",
+            "--pulse-fraction",
+            "0.025",
+            "--include-no-exposure",
+            "--include-sham",
+            "--include-reset-replay",
+            "--allow-overwrite",
+            "--stage-parallel",
+            "--execute"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/logs/harness.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 737.436
+        },
+        "step10": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step10_g5_g6_persistence_retuning.py",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/step10-g5-g6",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/step10-g5-g6/p29_step10_g5_g6_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/logs/step10.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.121
+        },
+        "step11": {
+          "command": [
+            "python3",
+            "experiments/scripts/p29_build_step11_initial_panel_summary.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/p29_step7_replay_harness_manifest_v1.json",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--step10-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/step10-g5-g6/p29_step10_g5_g6_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/p29_step11_initial_aftereffect_panel_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/logs/step11.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.166
+        },
+        "step8": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step8_g0_g2.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/step8-g0-g2",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/step8-g0-g2/p29_step8_g0_g2_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/logs/step8.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.244
+        },
+        "step9": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step9_g3_g4_region_gates.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/step9-g3-g4",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--target-regions",
+            "east_organelle_moderate_membrane"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2701/logs/step9.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.271
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.016405953531694717,
+            "target_minus_shifted_C_response_delta": -19.640527825703806,
+            "target_region": "east_organelle_moderate_membrane"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_moderate_membrane"
+    },
+    {
+      "pulse_fraction": 0.025,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702",
+      "row_id": "east_organelle_moderate_membrane__pulse0p025__seed2702",
+      "seed": 2702,
+      "stages": {
+        "harness": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_run_step7_replay_harness.py",
+            "--out-root",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702",
+            "--seeds",
+            "2702",
+            "--headless-steps",
+            "600",
+            "--field-interval",
+            "50",
+            "--cuda-devices",
+            "0",
+            "1",
+            "2",
+            "3",
+            "--target-region",
+            "east_organelle_moderate_membrane",
+            "--pulse-fraction",
+            "0.025",
+            "--include-no-exposure",
+            "--include-sham",
+            "--include-reset-replay",
+            "--allow-overwrite",
+            "--stage-parallel",
+            "--execute"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/logs/harness.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 729.618
+        },
+        "step10": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step10_g5_g6_persistence_retuning.py",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/step10-g5-g6",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/step10-g5-g6/p29_step10_g5_g6_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/logs/step10.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.124
+        },
+        "step11": {
+          "command": [
+            "python3",
+            "experiments/scripts/p29_build_step11_initial_panel_summary.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/p29_step7_replay_harness_manifest_v1.json",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--step10-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/step10-g5-g6/p29_step10_g5_g6_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/p29_step11_initial_aftereffect_panel_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/logs/step11.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.169
+        },
+        "step8": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step8_g0_g2.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/step8-g0-g2",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/step8-g0-g2/p29_step8_g0_g2_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/logs/step8.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.221
+        },
+        "step9": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step9_g3_g4_region_gates.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/step9-g3-g4",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--target-regions",
+            "east_organelle_moderate_membrane"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2702/logs/step9.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.296
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.01453555303522025,
+            "target_minus_shifted_C_response_delta": -19.457682916602835,
+            "target_region": "east_organelle_moderate_membrane"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_moderate_membrane"
+    },
+    {
+      "pulse_fraction": 0.025,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703",
+      "row_id": "east_organelle_moderate_membrane__pulse0p025__seed2703",
+      "seed": 2703,
+      "stages": {
+        "harness": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_run_step7_replay_harness.py",
+            "--out-root",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703",
+            "--seeds",
+            "2703",
+            "--headless-steps",
+            "600",
+            "--field-interval",
+            "50",
+            "--cuda-devices",
+            "0",
+            "1",
+            "2",
+            "3",
+            "--target-region",
+            "east_organelle_moderate_membrane",
+            "--pulse-fraction",
+            "0.025",
+            "--include-no-exposure",
+            "--include-sham",
+            "--include-reset-replay",
+            "--allow-overwrite",
+            "--stage-parallel",
+            "--execute"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/logs/harness.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 728.951
+        },
+        "step10": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step10_g5_g6_persistence_retuning.py",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/step10-g5-g6",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/step10-g5-g6/p29_step10_g5_g6_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/logs/step10.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.123
+        },
+        "step11": {
+          "command": [
+            "python3",
+            "experiments/scripts/p29_build_step11_initial_panel_summary.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/p29_step7_replay_harness_manifest_v1.json",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--step10-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/step10-g5-g6/p29_step10_g5_g6_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/p29_step11_initial_aftereffect_panel_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/logs/step11.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.173
+        },
+        "step8": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step8_g0_g2.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/step8-g0-g2",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/step8-g0-g2/p29_step8_g0_g2_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/logs/step8.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.215
+        },
+        "step9": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step9_g3_g4_region_gates.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/step9-g3-g4",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--target-regions",
+            "east_organelle_moderate_membrane"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p025__seed2703/logs/step9.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.282
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.01514114771867936,
+            "target_minus_shifted_C_response_delta": -18.891074112225414,
+            "target_region": "east_organelle_moderate_membrane"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_moderate_membrane"
+    },
+    {
+      "pulse_fraction": 0.05,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701",
+      "row_id": "east_organelle_moderate_membrane__pulse0p050__seed2701",
+      "seed": 2701,
+      "stages": {
+        "harness": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_run_step7_replay_harness.py",
+            "--out-root",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701",
+            "--seeds",
+            "2701",
+            "--headless-steps",
+            "600",
+            "--field-interval",
+            "50",
+            "--cuda-devices",
+            "0",
+            "1",
+            "2",
+            "3",
+            "--target-region",
+            "east_organelle_moderate_membrane",
+            "--pulse-fraction",
+            "0.05",
+            "--include-no-exposure",
+            "--include-sham",
+            "--include-reset-replay",
+            "--allow-overwrite",
+            "--stage-parallel",
+            "--execute"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/logs/harness.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 726.453
+        },
+        "step10": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step10_g5_g6_persistence_retuning.py",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/step10-g5-g6",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/step10-g5-g6/p29_step10_g5_g6_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/logs/step10.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.132
+        },
+        "step11": {
+          "command": [
+            "python3",
+            "experiments/scripts/p29_build_step11_initial_panel_summary.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/p29_step7_replay_harness_manifest_v1.json",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--step10-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/step10-g5-g6/p29_step10_g5_g6_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/p29_step11_initial_aftereffect_panel_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/logs/step11.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.166
+        },
+        "step8": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step8_g0_g2.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/step8-g0-g2",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/step8-g0-g2/p29_step8_g0_g2_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/logs/step8.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.259
+        },
+        "step9": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step9_g3_g4_region_gates.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/step9-g3-g4",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--target-regions",
+            "east_organelle_moderate_membrane"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2701/logs/step9.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.305
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.017057404037162716,
+            "target_minus_shifted_C_response_delta": -19.647100369731906,
+            "target_region": "east_organelle_moderate_membrane"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_moderate_membrane"
+    },
+    {
+      "pulse_fraction": 0.05,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702",
+      "row_id": "east_organelle_moderate_membrane__pulse0p050__seed2702",
+      "seed": 2702,
+      "stages": {
+        "harness": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_run_step7_replay_harness.py",
+            "--out-root",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702",
+            "--seeds",
+            "2702",
+            "--headless-steps",
+            "600",
+            "--field-interval",
+            "50",
+            "--cuda-devices",
+            "0",
+            "1",
+            "2",
+            "3",
+            "--target-region",
+            "east_organelle_moderate_membrane",
+            "--pulse-fraction",
+            "0.05",
+            "--include-no-exposure",
+            "--include-sham",
+            "--include-reset-replay",
+            "--allow-overwrite",
+            "--stage-parallel",
+            "--execute"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/logs/harness.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 724.153
+        },
+        "step10": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step10_g5_g6_persistence_retuning.py",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/step10-g5-g6",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/step10-g5-g6/p29_step10_g5_g6_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/logs/step10.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.154
+        },
+        "step11": {
+          "command": [
+            "python3",
+            "experiments/scripts/p29_build_step11_initial_panel_summary.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/p29_step7_replay_harness_manifest_v1.json",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--step10-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/step10-g5-g6/p29_step10_g5_g6_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/p29_step11_initial_aftereffect_panel_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/logs/step11.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.17
+        },
+        "step8": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step8_g0_g2.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/step8-g0-g2",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/step8-g0-g2/p29_step8_g0_g2_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/logs/step8.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.265
+        },
+        "step9": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step9_g3_g4_region_gates.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/step9-g3-g4",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--target-regions",
+            "east_organelle_moderate_membrane"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2702/logs/step9.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.307
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.01594446814500783,
+            "target_minus_shifted_C_response_delta": -19.452664453729664,
+            "target_region": "east_organelle_moderate_membrane"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_moderate_membrane"
+    },
+    {
+      "pulse_fraction": 0.05,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703",
+      "row_id": "east_organelle_moderate_membrane__pulse0p050__seed2703",
+      "seed": 2703,
+      "stages": {
+        "harness": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_run_step7_replay_harness.py",
+            "--out-root",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703",
+            "--seeds",
+            "2703",
+            "--headless-steps",
+            "600",
+            "--field-interval",
+            "50",
+            "--cuda-devices",
+            "0",
+            "1",
+            "2",
+            "3",
+            "--target-region",
+            "east_organelle_moderate_membrane",
+            "--pulse-fraction",
+            "0.05",
+            "--include-no-exposure",
+            "--include-sham",
+            "--include-reset-replay",
+            "--allow-overwrite",
+            "--stage-parallel",
+            "--execute"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/logs/harness.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 723.931
+        },
+        "step10": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step10_g5_g6_persistence_retuning.py",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/step10-g5-g6",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/step10-g5-g6/p29_step10_g5_g6_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/logs/step10.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.155
+        },
+        "step11": {
+          "command": [
+            "python3",
+            "experiments/scripts/p29_build_step11_initial_panel_summary.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/p29_step7_replay_harness_manifest_v1.json",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--step10-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/step10-g5-g6/p29_step10_g5_g6_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/p29_step11_initial_aftereffect_panel_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/logs/step11.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.166
+        },
+        "step8": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step8_g0_g2.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/step8-g0-g2",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/step8-g0-g2/p29_step8_g0_g2_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/logs/step8.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.226
+        },
+        "step9": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step9_g3_g4_region_gates.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/step9-g3-g4",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--target-regions",
+            "east_organelle_moderate_membrane"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p050__seed2703/logs/step9.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.305
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.01590365938586724,
+            "target_minus_shifted_C_response_delta": -18.85105030162426,
+            "target_region": "east_organelle_moderate_membrane"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_moderate_membrane"
+    },
+    {
+      "pulse_fraction": 0.1,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701",
+      "row_id": "east_organelle_moderate_membrane__pulse0p100__seed2701",
+      "seed": 2701,
+      "stages": {
+        "harness": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_run_step7_replay_harness.py",
+            "--out-root",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701",
+            "--seeds",
+            "2701",
+            "--headless-steps",
+            "600",
+            "--field-interval",
+            "50",
+            "--cuda-devices",
+            "0",
+            "1",
+            "2",
+            "3",
+            "--target-region",
+            "east_organelle_moderate_membrane",
+            "--pulse-fraction",
+            "0.1",
+            "--include-no-exposure",
+            "--include-sham",
+            "--include-reset-replay",
+            "--allow-overwrite",
+            "--stage-parallel",
+            "--execute"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/logs/harness.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 735.379
+        },
+        "step10": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step10_g5_g6_persistence_retuning.py",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/step10-g5-g6",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/step10-g5-g6/p29_step10_g5_g6_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/logs/step10.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.154
+        },
+        "step11": {
+          "command": [
+            "python3",
+            "experiments/scripts/p29_build_step11_initial_panel_summary.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/p29_step7_replay_harness_manifest_v1.json",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--step10-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/step10-g5-g6/p29_step10_g5_g6_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/p29_step11_initial_aftereffect_panel_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/logs/step11.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.166
+        },
+        "step8": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step8_g0_g2.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/step8-g0-g2",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/step8-g0-g2/p29_step8_g0_g2_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/logs/step8.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.22
+        },
+        "step9": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step9_g3_g4_region_gates.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/step9-g3-g4",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--target-regions",
+            "east_organelle_moderate_membrane"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2701/logs/step9.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.28
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.018804555213249197,
+            "target_minus_shifted_C_response_delta": -19.657801076620135,
+            "target_region": "east_organelle_moderate_membrane"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_moderate_membrane"
+    },
+    {
+      "pulse_fraction": 0.1,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702",
+      "row_id": "east_organelle_moderate_membrane__pulse0p100__seed2702",
+      "seed": 2702,
+      "stages": {
+        "harness": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_run_step7_replay_harness.py",
+            "--out-root",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702",
+            "--seeds",
+            "2702",
+            "--headless-steps",
+            "600",
+            "--field-interval",
+            "50",
+            "--cuda-devices",
+            "0",
+            "1",
+            "2",
+            "3",
+            "--target-region",
+            "east_organelle_moderate_membrane",
+            "--pulse-fraction",
+            "0.1",
+            "--include-no-exposure",
+            "--include-sham",
+            "--include-reset-replay",
+            "--allow-overwrite",
+            "--stage-parallel",
+            "--execute"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/logs/harness.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 733.966
+        },
+        "step10": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step10_g5_g6_persistence_retuning.py",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/step10-g5-g6",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/step10-g5-g6/p29_step10_g5_g6_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/logs/step10.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.159
+        },
+        "step11": {
+          "command": [
+            "python3",
+            "experiments/scripts/p29_build_step11_initial_panel_summary.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/p29_step7_replay_harness_manifest_v1.json",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--step10-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/step10-g5-g6/p29_step10_g5_g6_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/p29_step11_initial_aftereffect_panel_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/logs/step11.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.167
+        },
+        "step8": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step8_g0_g2.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/step8-g0-g2",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/step8-g0-g2/p29_step8_g0_g2_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/logs/step8.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.241
+        },
+        "step9": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step9_g3_g4_region_gates.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/step9-g3-g4",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--target-regions",
+            "east_organelle_moderate_membrane"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2702/logs/step9.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.302
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.016239145570377866,
+            "target_minus_shifted_C_response_delta": -19.542638181689675,
+            "target_region": "east_organelle_moderate_membrane"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_moderate_membrane"
+    },
+    {
+      "pulse_fraction": 0.1,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703",
+      "row_id": "east_organelle_moderate_membrane__pulse0p100__seed2703",
+      "seed": 2703,
+      "stages": {
+        "harness": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_run_step7_replay_harness.py",
+            "--out-root",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703",
+            "--seeds",
+            "2703",
+            "--headless-steps",
+            "600",
+            "--field-interval",
+            "50",
+            "--cuda-devices",
+            "0",
+            "1",
+            "2",
+            "3",
+            "--target-region",
+            "east_organelle_moderate_membrane",
+            "--pulse-fraction",
+            "0.1",
+            "--include-no-exposure",
+            "--include-sham",
+            "--include-reset-replay",
+            "--allow-overwrite",
+            "--stage-parallel",
+            "--execute"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/logs/harness.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 734.05
+        },
+        "step10": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step10_g5_g6_persistence_retuning.py",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/step10-g5-g6",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/step10-g5-g6/p29_step10_g5_g6_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/logs/step10.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.124
+        },
+        "step11": {
+          "command": [
+            "python3",
+            "experiments/scripts/p29_build_step11_initial_panel_summary.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/p29_step7_replay_harness_manifest_v1.json",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--step10-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/step10-g5-g6/p29_step10_g5_g6_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/p29_step11_initial_aftereffect_panel_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/logs/step11.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.169
+        },
+        "step8": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step8_g0_g2.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/step8-g0-g2",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/step8-g0-g2/p29_step8_g0_g2_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/logs/step8.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.247
+        },
+        "step9": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step9_g3_g4_region_gates.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/step9-g3-g4",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--target-regions",
+            "east_organelle_moderate_membrane"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_moderate_membrane__pulse0p100__seed2703/logs/step9.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.281
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.01623111849121872,
+            "target_minus_shifted_C_response_delta": -18.95395038659667,
+            "target_region": "east_organelle_moderate_membrane"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_moderate_membrane"
+    },
+    {
+      "pulse_fraction": 0.025,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p025__seed2701",
+      "row_id": "east_organelle_pressure_baffle__pulse0p025__seed2701",
+      "seed": 2701,
+      "stages": {
+        "resume": {
+          "status": "skipped_completed",
+          "summary_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p025__seed2701/p29_step11_initial_aftereffect_panel_summary_v1.json"
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.010285384060851,
+            "target_minus_shifted_C_response_delta": -0.13833943179474484,
+            "target_region": "east_organelle_pressure_baffle"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_pressure_baffle"
+    },
+    {
+      "pulse_fraction": 0.025,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p025__seed2702",
+      "row_id": "east_organelle_pressure_baffle__pulse0p025__seed2702",
+      "seed": 2702,
+      "stages": {
+        "resume": {
+          "status": "skipped_completed",
+          "summary_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p025__seed2702/p29_step11_initial_aftereffect_panel_summary_v1.json"
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.009396753540750646,
+            "target_minus_shifted_C_response_delta": -0.13909420217593227,
+            "target_region": "east_organelle_pressure_baffle"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_pressure_baffle"
+    },
+    {
+      "pulse_fraction": 0.025,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p025__seed2703",
+      "row_id": "east_organelle_pressure_baffle__pulse0p025__seed2703",
+      "seed": 2703,
+      "stages": {
+        "resume": {
+          "status": "skipped_completed",
+          "summary_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p025__seed2703/p29_step11_initial_aftereffect_panel_summary_v1.json"
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.009569413400492444,
+            "target_minus_shifted_C_response_delta": -0.13547378396740917,
+            "target_region": "east_organelle_pressure_baffle"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_pressure_baffle"
+    },
+    {
+      "pulse_fraction": 0.05,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p050__seed2701",
+      "row_id": "east_organelle_pressure_baffle__pulse0p050__seed2701",
+      "seed": 2701,
+      "stages": {
+        "resume": {
+          "status": "skipped_completed",
+          "summary_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p050__seed2701/p29_step11_initial_aftereffect_panel_summary_v1.json"
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.010678461517700022,
+            "target_minus_shifted_C_response_delta": -0.13829357859830393,
+            "target_region": "east_organelle_pressure_baffle"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_pressure_baffle"
+    },
+    {
+      "pulse_fraction": 0.05,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p050__seed2702",
+      "row_id": "east_organelle_pressure_baffle__pulse0p050__seed2702",
+      "seed": 2702,
+      "stages": {
+        "resume": {
+          "status": "skipped_completed",
+          "summary_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p050__seed2702/p29_step11_initial_aftereffect_panel_summary_v1.json"
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.009901160561805789,
+            "target_minus_shifted_C_response_delta": -0.1402955073878096,
+            "target_region": "east_organelle_pressure_baffle"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_pressure_baffle"
+    },
+    {
+      "pulse_fraction": 0.05,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p050__seed2703",
+      "row_id": "east_organelle_pressure_baffle__pulse0p050__seed2703",
+      "seed": 2703,
+      "stages": {
+        "resume": {
+          "status": "skipped_completed",
+          "summary_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p050__seed2703/p29_step11_initial_aftereffect_panel_summary_v1.json"
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.010378659059506967,
+            "target_minus_shifted_C_response_delta": -0.1376027927675212,
+            "target_region": "east_organelle_pressure_baffle"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_pressure_baffle"
+    },
+    {
+      "pulse_fraction": 0.1,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2701",
+      "row_id": "east_organelle_pressure_baffle__pulse0p100__seed2701",
+      "seed": 2701,
+      "stages": {
+        "resume": {
+          "status": "skipped_completed",
+          "summary_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2701/p29_step11_initial_aftereffect_panel_summary_v1.json"
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.011984796683625953,
+            "target_minus_shifted_C_response_delta": -0.14658637757982662,
+            "target_region": "east_organelle_pressure_baffle"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_pressure_baffle"
+    },
+    {
+      "pulse_fraction": 0.1,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2702",
+      "row_id": "east_organelle_pressure_baffle__pulse0p100__seed2702",
+      "seed": 2702,
+      "stages": {
+        "resume": {
+          "status": "skipped_completed",
+          "summary_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2702/p29_step11_initial_aftereffect_panel_summary_v1.json"
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.010849155359573537,
+            "target_minus_shifted_C_response_delta": -0.14769307194442094,
+            "target_region": "east_organelle_pressure_baffle"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_pressure_baffle"
+    },
+    {
+      "pulse_fraction": 0.1,
+      "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703",
+      "row_id": "east_organelle_pressure_baffle__pulse0p100__seed2703",
+      "seed": 2703,
+      "stages": {
+        "harness": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_run_step7_replay_harness.py",
+            "--out-root",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703",
+            "--seeds",
+            "2703",
+            "--headless-steps",
+            "600",
+            "--field-interval",
+            "50",
+            "--cuda-devices",
+            "0",
+            "1",
+            "2",
+            "3",
+            "--target-region",
+            "east_organelle_pressure_baffle",
+            "--pulse-fraction",
+            "0.1",
+            "--include-no-exposure",
+            "--include-sham",
+            "--include-reset-replay",
+            "--allow-overwrite",
+            "--stage-parallel",
+            "--execute"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/logs/harness.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 738.324
+        },
+        "step10": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step10_g5_g6_persistence_retuning.py",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/step10-g5-g6",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/step10-g5-g6/p29_step10_g5_g6_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/logs/step10.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.139
+        },
+        "step11": {
+          "command": [
+            "python3",
+            "experiments/scripts/p29_build_step11_initial_panel_summary.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/p29_step7_replay_harness_manifest_v1.json",
+            "--step8-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+            "--step9-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--step10-summary",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/step10-g5-g6/p29_step10_g5_g6_summary_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/p29_step11_initial_aftereffect_panel_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/logs/step11.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.174
+        },
+        "step8": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step8_g0_g2.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/step8-g0-g2",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/step8-g0-g2/p29_step8_g0_g2_summary_v1.json"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/logs/step8.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.22
+        },
+        "step9": {
+          "command": [
+            "venv/bin/python",
+            "experiments/scripts/p29_analyze_step9_g3_g4_region_gates.py",
+            "--manifest",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/p29_step7_replay_harness_manifest_v1.json",
+            "--out-dir",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/step9-g3-g4",
+            "--summary-path",
+            "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/step9-g3-g4/p29_step9_g3_g4_summary_v1.json",
+            "--target-regions",
+            "east_organelle_pressure_baffle"
+          ],
+          "log_path": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p100__seed2703/logs/step9.log",
+          "returncode": 0,
+          "status": "pass",
+          "wall_seconds": 0.272
+        }
+      },
+      "summary": {
+        "G3_G4_rows": [
+          {
+            "G3_gate_status": "failed_margin",
+            "G4_gate_status": "failed_margin",
+            "target_minus_max_active_null_C_response_delta": -0.012036485108414041,
+            "target_minus_shifted_C_response_delta": -0.1394744110537618,
+            "target_region": "east_organelle_pressure_baffle"
+          }
+        ],
+        "G3_emitted_count": 0,
+        "G4_emitted_count": 0,
+        "acceptance_passed": true,
+        "claim_ceiling": "diagnostic_response_only",
+        "g_ladder_status": {
+          "G0": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G1": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G2": {
+            "count": 1,
+            "source": "step8",
+            "status": "emitted"
+          },
+          "G3": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G4": {
+            "count": 0,
+            "source": "step9",
+            "status": "failed"
+          },
+          "G5": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G6": {
+            "count": 0,
+            "source": "step10",
+            "status": "unavailable"
+          },
+          "G7": {
+            "count": 0,
+            "reason_codes": [
+              "not_applicable_for_first_panel"
+            ],
+            "source": "step11_audit",
+            "status": "unavailable"
+          }
+        },
+        "step11_verdict": "step11_initial_panel_audit_passed_non_promoting"
+      },
+      "target_region": "east_organelle_pressure_baffle"
+    }
+  ],
+  "schema_name": "P29Step13G3G4SearchMatrixSummary",
+  "schema_version": "1.0.0",
+  "step": "29A_step13",
+  "verdict": {
+    "interpretation": "The executed search rows did not emit G3 or G4 under the declared gates.",
+    "status": "step13_no_g3_g4_candidates_found"
+  }
+}

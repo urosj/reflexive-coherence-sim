@@ -1,0 +1,1040 @@
+{
+  "schema_id": "p28_step12_512_readback_resolution_probe_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_12",
+  "generated_at_utc": "2026-05-10T19:55:13Z",
+  "purpose": "Test whether 512x512 readback changes P28 L1/L2 Hessian stability compared with existing 128x128 readback.",
+  "plan_ref": "experiments/configs/p26h_domain_homeostasis_envelope_comparison_plan_v1.json",
+  "stage_a_manifest_ref": "outputs/p26/p26h-stage-a-envelope-matrix-v2/campaign_manifest.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "simulation_code_changes": "none",
+  "readback_override": {
+    "RC_READBACK_FIELD_DOWNSAMPLE": "1",
+    "RC_READBACK_FIELD_INTERVAL": "10",
+    "RC_FIELD_PERSIST_DOWNSAMPLE": "1",
+    "scope": "environment_only_for_step12_runs"
+  },
+  "alias_id": "cell_1_stable",
+  "seed": 2701,
+  "steps": 120,
+  "envelopes": [
+    "E0_p26g_fixed_baseline",
+    "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "E2_adaptive_i3_homeostat_off",
+    "E4_p21e_adaptive_homeostat_i50_counterexample"
+  ],
+  "runs": [
+    {
+      "run_id": "cell_1_stable__E0_p26g_fixed_baseline__seed2701",
+      "alias_id": "cell_1_stable",
+      "landscape_ref": "configs/landscapes/cell-1-stable.json",
+      "envelope_id": "E0_p26g_fixed_baseline",
+      "envelope_role": "fixed_domain_replay_reference",
+      "seed": 2701,
+      "cuda_device": "0",
+      "init_field": "outputs/p26/p26h-stage-a-fields-512/cell_1_stable/init_field.npz",
+      "command": [
+        "venv/bin/python",
+        "simulations/active/simulation-v22-cuda.py",
+        "--headless",
+        "--headless-steps",
+        "120",
+        "--nx",
+        "512",
+        "--ny",
+        "512",
+        "--dx",
+        "0.1",
+        "--seed",
+        "2701",
+        "--storage-mode",
+        "disk",
+        "--snapshot-interval",
+        "200",
+        "--snapshot-dir",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E0_p26g_fixed_baseline__seed2701/snapshots",
+        "--operator-diagnostics",
+        "--operator-diagnostics-interval",
+        "10",
+        "--init-mode",
+        "field",
+        "--init-field",
+        "outputs/p26/p26h-stage-a-fields-512/cell_1_stable/init_field.npz",
+        "--init-field-key",
+        "C0",
+        "--init-flux-hints",
+        "off",
+        "--closure-mode",
+        "soft",
+        "--nonlocal-mode",
+        "on",
+        "--domain-mode",
+        "fixed",
+        "--homeostat-mode",
+        "off",
+        "--normal-form-witness-enabled",
+        "--normal-form-witness-policy-id",
+        "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1",
+        "--normal-form-witness-every-n-steps",
+        "10",
+        "--v-guard-claim-gate-enabled",
+        "--appendix-c-event-enabled",
+        "--appendix-c-event-regime-label",
+        "routeb_legible_split_support",
+        "--appendix-c-action-enabled",
+        "--appendix-c-action-policy-id",
+        "p26_appendix_c_action_policy_p26h_step12_512_probe_v1",
+        "--appendix-c-action-policy-path",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/policies/p26_appendix_c_action_policy_p26h_step12_512_probe_v1.json",
+        "--appendix-c-action-packet-id",
+        "p26h::cell_1_stable::E0_p26g_fixed_baseline::seed2701",
+        "--appendix-c-instrumentation-enabled",
+        "--appendix-c-instrumentation-policy-id",
+        "p26_appendix_c_instrumentation_policy_p26h_step12_512_probe_v1",
+        "--appendix-c-instrumentation-policy-path",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/policies/p26_appendix_c_instrumentation_policy_p26h_step12_512_probe_v1.json",
+        "--appendix-c-split-enabled",
+        "--appendix-c-split-policy-id",
+        "p26_appendix_c_split_execution_policy_p26h_step12_512_probe_v1",
+        "--appendix-c-split-policy-path",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/policies/p26_appendix_c_split_execution_policy_p26h_step12_512_probe_v1.json",
+        "--appendix-c-split-packet-id",
+        "p26h::cell_1_stable::E0_p26g_fixed_baseline::seed2701"
+      ],
+      "readback_env": {
+        "RC_READBACK_FIELD_DOWNSAMPLE": "1",
+        "RC_READBACK_FIELD_INTERVAL": "10",
+        "RC_FIELD_PERSIST_DOWNSAMPLE": "1"
+      },
+      "status": "pass",
+      "returncode": 0,
+      "wall_seconds": 82.569,
+      "log_path": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E0_p26g_fixed_baseline__seed2701/simulation.log",
+      "hook_stream": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E0_p26g_fixed_baseline__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442816-288719.jsonl",
+      "field_dump": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E0_p26g_fixed_baseline__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442816-288719.fields.npz"
+    },
+    {
+      "run_id": "cell_1_stable__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "alias_id": "cell_1_stable",
+      "landscape_ref": "configs/landscapes/cell-1-stable.json",
+      "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "envelope_role": "known_21e_dt_drop_transfer_envelope",
+      "seed": 2701,
+      "cuda_device": "1",
+      "init_field": "outputs/p26/p26h-stage-a-fields-512/cell_1_stable/init_field.npz",
+      "command": [
+        "venv/bin/python",
+        "simulations/active/simulation-v22-cuda.py",
+        "--headless",
+        "--headless-steps",
+        "120",
+        "--nx",
+        "512",
+        "--ny",
+        "512",
+        "--dx",
+        "0.1",
+        "--seed",
+        "2701",
+        "--storage-mode",
+        "disk",
+        "--snapshot-interval",
+        "200",
+        "--snapshot-dir",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/snapshots",
+        "--operator-diagnostics",
+        "--operator-diagnostics-interval",
+        "10",
+        "--init-mode",
+        "field",
+        "--init-field",
+        "outputs/p26/p26h-stage-a-fields-512/cell_1_stable/init_field.npz",
+        "--init-field-key",
+        "C0",
+        "--init-flux-hints",
+        "off",
+        "--closure-mode",
+        "soft",
+        "--nonlocal-mode",
+        "on",
+        "--domain-mode",
+        "adaptive",
+        "--domain-adapt-strength",
+        "0.3",
+        "--domain-adapt-interval",
+        "3",
+        "--homeostat-mode",
+        "domain",
+        "--homeostat-target",
+        "A_active",
+        "--homeostat-setpoint",
+        "VALUE",
+        "--homeostat-gain",
+        "0.0005",
+        "--homeostat-cap",
+        "0.02",
+        "--homeostat-ema-gamma",
+        "0.02",
+        "--homeostat-source-balance",
+        "global",
+        "--homeostat-source-shape",
+        "mask_high",
+        "--normal-form-witness-enabled",
+        "--normal-form-witness-policy-id",
+        "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1",
+        "--normal-form-witness-every-n-steps",
+        "10",
+        "--v-guard-claim-gate-enabled",
+        "--appendix-c-event-enabled",
+        "--appendix-c-event-regime-label",
+        "routeb_legible_split_support",
+        "--appendix-c-action-enabled",
+        "--appendix-c-action-policy-id",
+        "p26_appendix_c_action_policy_p26h_step12_512_probe_v1",
+        "--appendix-c-action-policy-path",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/policies/p26_appendix_c_action_policy_p26h_step12_512_probe_v1.json",
+        "--appendix-c-action-packet-id",
+        "p26h::cell_1_stable::E1_p21e_dt_drop_adaptive_homeostat_i3::seed2701",
+        "--appendix-c-instrumentation-enabled",
+        "--appendix-c-instrumentation-policy-id",
+        "p26_appendix_c_instrumentation_policy_p26h_step12_512_probe_v1",
+        "--appendix-c-instrumentation-policy-path",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/policies/p26_appendix_c_instrumentation_policy_p26h_step12_512_probe_v1.json",
+        "--appendix-c-split-enabled",
+        "--appendix-c-split-policy-id",
+        "p26_appendix_c_split_execution_policy_p26h_step12_512_probe_v1",
+        "--appendix-c-split-policy-path",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/policies/p26_appendix_c_split_execution_policy_p26h_step12_512_probe_v1.json",
+        "--appendix-c-split-packet-id",
+        "p26h::cell_1_stable::E1_p21e_dt_drop_adaptive_homeostat_i3::seed2701"
+      ],
+      "readback_env": {
+        "RC_READBACK_FIELD_DOWNSAMPLE": "1",
+        "RC_READBACK_FIELD_INTERVAL": "10",
+        "RC_FIELD_PERSIST_DOWNSAMPLE": "1"
+      },
+      "status": "pass",
+      "returncode": 0,
+      "wall_seconds": 87.309,
+      "log_path": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/simulation.log",
+      "hook_stream": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442815-288720.jsonl",
+      "field_dump": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442815-288720.fields.npz"
+    },
+    {
+      "run_id": "cell_1_stable__E2_adaptive_i3_homeostat_off__seed2701",
+      "alias_id": "cell_1_stable",
+      "landscape_ref": "configs/landscapes/cell-1-stable.json",
+      "envelope_id": "E2_adaptive_i3_homeostat_off",
+      "envelope_role": "adaptive_domain_without_homeostasis_isolation",
+      "seed": 2701,
+      "cuda_device": "2",
+      "init_field": "outputs/p26/p26h-stage-a-fields-512/cell_1_stable/init_field.npz",
+      "command": [
+        "venv/bin/python",
+        "simulations/active/simulation-v22-cuda.py",
+        "--headless",
+        "--headless-steps",
+        "120",
+        "--nx",
+        "512",
+        "--ny",
+        "512",
+        "--dx",
+        "0.1",
+        "--seed",
+        "2701",
+        "--storage-mode",
+        "disk",
+        "--snapshot-interval",
+        "200",
+        "--snapshot-dir",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E2_adaptive_i3_homeostat_off__seed2701/snapshots",
+        "--operator-diagnostics",
+        "--operator-diagnostics-interval",
+        "10",
+        "--init-mode",
+        "field",
+        "--init-field",
+        "outputs/p26/p26h-stage-a-fields-512/cell_1_stable/init_field.npz",
+        "--init-field-key",
+        "C0",
+        "--init-flux-hints",
+        "off",
+        "--closure-mode",
+        "soft",
+        "--nonlocal-mode",
+        "on",
+        "--domain-mode",
+        "adaptive",
+        "--domain-adapt-strength",
+        "0.3",
+        "--domain-adapt-interval",
+        "3",
+        "--homeostat-mode",
+        "off",
+        "--normal-form-witness-enabled",
+        "--normal-form-witness-policy-id",
+        "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1",
+        "--normal-form-witness-every-n-steps",
+        "10",
+        "--v-guard-claim-gate-enabled",
+        "--appendix-c-event-enabled",
+        "--appendix-c-event-regime-label",
+        "routeb_legible_split_support",
+        "--appendix-c-action-enabled",
+        "--appendix-c-action-policy-id",
+        "p26_appendix_c_action_policy_p26h_step12_512_probe_v1",
+        "--appendix-c-action-policy-path",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/policies/p26_appendix_c_action_policy_p26h_step12_512_probe_v1.json",
+        "--appendix-c-action-packet-id",
+        "p26h::cell_1_stable::E2_adaptive_i3_homeostat_off::seed2701",
+        "--appendix-c-instrumentation-enabled",
+        "--appendix-c-instrumentation-policy-id",
+        "p26_appendix_c_instrumentation_policy_p26h_step12_512_probe_v1",
+        "--appendix-c-instrumentation-policy-path",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/policies/p26_appendix_c_instrumentation_policy_p26h_step12_512_probe_v1.json",
+        "--appendix-c-split-enabled",
+        "--appendix-c-split-policy-id",
+        "p26_appendix_c_split_execution_policy_p26h_step12_512_probe_v1",
+        "--appendix-c-split-policy-path",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/policies/p26_appendix_c_split_execution_policy_p26h_step12_512_probe_v1.json",
+        "--appendix-c-split-packet-id",
+        "p26h::cell_1_stable::E2_adaptive_i3_homeostat_off::seed2701"
+      ],
+      "readback_env": {
+        "RC_READBACK_FIELD_DOWNSAMPLE": "1",
+        "RC_READBACK_FIELD_INTERVAL": "10",
+        "RC_FIELD_PERSIST_DOWNSAMPLE": "1"
+      },
+      "status": "pass",
+      "returncode": 0,
+      "wall_seconds": 86.649,
+      "log_path": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E2_adaptive_i3_homeostat_off__seed2701/simulation.log",
+      "hook_stream": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E2_adaptive_i3_homeostat_off__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442816-288721.jsonl",
+      "field_dump": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E2_adaptive_i3_homeostat_off__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442816-288721.fields.npz"
+    },
+    {
+      "run_id": "cell_1_stable__E4_p21e_adaptive_homeostat_i50_counterexample__seed2701",
+      "alias_id": "cell_1_stable",
+      "landscape_ref": "configs/landscapes/cell-1-stable.json",
+      "envelope_id": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "envelope_role": "slow_cadence_counterexample",
+      "seed": 2701,
+      "cuda_device": "3",
+      "init_field": "outputs/p26/p26h-stage-a-fields-512/cell_1_stable/init_field.npz",
+      "command": [
+        "venv/bin/python",
+        "simulations/active/simulation-v22-cuda.py",
+        "--headless",
+        "--headless-steps",
+        "120",
+        "--nx",
+        "512",
+        "--ny",
+        "512",
+        "--dx",
+        "0.1",
+        "--seed",
+        "2701",
+        "--storage-mode",
+        "disk",
+        "--snapshot-interval",
+        "200",
+        "--snapshot-dir",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E4_p21e_adaptive_homeostat_i50_counterexample__seed2701/snapshots",
+        "--operator-diagnostics",
+        "--operator-diagnostics-interval",
+        "10",
+        "--init-mode",
+        "field",
+        "--init-field",
+        "outputs/p26/p26h-stage-a-fields-512/cell_1_stable/init_field.npz",
+        "--init-field-key",
+        "C0",
+        "--init-flux-hints",
+        "off",
+        "--closure-mode",
+        "soft",
+        "--nonlocal-mode",
+        "on",
+        "--domain-mode",
+        "adaptive",
+        "--domain-adapt-strength",
+        "0.3",
+        "--domain-adapt-interval",
+        "50",
+        "--homeostat-mode",
+        "domain",
+        "--homeostat-target",
+        "A_active",
+        "--homeostat-setpoint",
+        "VALUE",
+        "--homeostat-gain",
+        "0.0005",
+        "--homeostat-cap",
+        "0.02",
+        "--homeostat-ema-gamma",
+        "0.02",
+        "--homeostat-source-balance",
+        "global",
+        "--homeostat-source-shape",
+        "mask_high",
+        "--normal-form-witness-enabled",
+        "--normal-form-witness-policy-id",
+        "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1",
+        "--normal-form-witness-every-n-steps",
+        "10",
+        "--v-guard-claim-gate-enabled",
+        "--appendix-c-event-enabled",
+        "--appendix-c-event-regime-label",
+        "routeb_legible_split_support",
+        "--appendix-c-action-enabled",
+        "--appendix-c-action-policy-id",
+        "p26_appendix_c_action_policy_p26h_step12_512_probe_v1",
+        "--appendix-c-action-policy-path",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/policies/p26_appendix_c_action_policy_p26h_step12_512_probe_v1.json",
+        "--appendix-c-action-packet-id",
+        "p26h::cell_1_stable::E4_p21e_adaptive_homeostat_i50_counterexample::seed2701",
+        "--appendix-c-instrumentation-enabled",
+        "--appendix-c-instrumentation-policy-id",
+        "p26_appendix_c_instrumentation_policy_p26h_step12_512_probe_v1",
+        "--appendix-c-instrumentation-policy-path",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/policies/p26_appendix_c_instrumentation_policy_p26h_step12_512_probe_v1.json",
+        "--appendix-c-split-enabled",
+        "--appendix-c-split-policy-id",
+        "p26_appendix_c_split_execution_policy_p26h_step12_512_probe_v1",
+        "--appendix-c-split-policy-path",
+        "outputs/p28/step12-512-readback-resolution-probe-v1/policies/p26_appendix_c_split_execution_policy_p26h_step12_512_probe_v1.json",
+        "--appendix-c-split-packet-id",
+        "p26h::cell_1_stable::E4_p21e_adaptive_homeostat_i50_counterexample::seed2701"
+      ],
+      "readback_env": {
+        "RC_READBACK_FIELD_DOWNSAMPLE": "1",
+        "RC_READBACK_FIELD_INTERVAL": "10",
+        "RC_FIELD_PERSIST_DOWNSAMPLE": "1"
+      },
+      "status": "pass",
+      "returncode": 0,
+      "wall_seconds": 83.643,
+      "log_path": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E4_p21e_adaptive_homeostat_i50_counterexample__seed2701/simulation.log",
+      "hook_stream": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E4_p21e_adaptive_homeostat_i50_counterexample__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442815-288722.jsonl",
+      "field_dump": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E4_p21e_adaptive_homeostat_i50_counterexample__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442815-288722.fields.npz"
+    }
+  ],
+  "failure_count": 0,
+  "failures": [],
+  "analysis_rows": [
+    {
+      "envelope_id": "E0_p26g_fixed_baseline",
+      "resolution_mode": "128_matched_window",
+      "field_dump_ref": "outputs/p26/p26h-stage-a-envelope-matrix-v2/cell_1_stable__E0_p26g_fixed_baseline__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778406286-91235.fields.npz",
+      "grid_shape": [
+        128,
+        128
+      ],
+      "l0": {
+        "sampled_step_count": 2,
+        "sampled_steps": [
+          50,
+          100
+        ],
+        "alignment_mean": 0.9706392809939697,
+        "tension_fraction": 0.006616879686316397,
+        "persistence_fraction": 1.0
+      },
+      "hessian_stability": {
+        "threshold": 0.00014908035538520258,
+        "pair_results": {
+          "central_raw_vs_smooth3_central": {
+            "class_agreement_weighted": 0.5842884020405058,
+            "dominant_eigenvector_alignment_weighted": 0.7515943533307663,
+            "status": "fail"
+          },
+          "central_raw_vs_smooth5_central": {
+            "class_agreement_weighted": 0.37968198650023366,
+            "dominant_eigenvector_alignment_weighted": 0.6621939478393015,
+            "status": "fail"
+          },
+          "smooth3_central_vs_smooth5_central": {
+            "class_agreement_weighted": 0.4880164157534638,
+            "dominant_eigenvector_alignment_weighted": 0.6969822781830497,
+            "status": "fail"
+          }
+        },
+        "conservative_all_pair_status": "fail",
+        "smoothed_pair_status": "fail"
+      }
+    },
+    {
+      "envelope_id": "E0_p26g_fixed_baseline",
+      "resolution_mode": "512_matched_steps",
+      "field_dump_ref": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E0_p26g_fixed_baseline__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442816-288719.fields.npz",
+      "grid_shape": [
+        512,
+        512
+      ],
+      "l0": {
+        "sampled_step_count": 2,
+        "sampled_steps": [
+          50,
+          100
+        ],
+        "alignment_mean": 0.9681141654721334,
+        "tension_fraction": 0.008072331587368902,
+        "persistence_fraction": 1.0
+      },
+      "hessian_stability": {
+        "threshold": 0.00010004123423578059,
+        "pair_results": {
+          "central_raw_vs_smooth3_central": {
+            "class_agreement_weighted": 0.40790811740585614,
+            "dominant_eigenvector_alignment_weighted": 0.61934811551604,
+            "status": "fail"
+          },
+          "central_raw_vs_smooth5_central": {
+            "class_agreement_weighted": 0.620941943228951,
+            "dominant_eigenvector_alignment_weighted": 0.7690986543261389,
+            "status": "fail"
+          },
+          "smooth3_central_vs_smooth5_central": {
+            "class_agreement_weighted": 0.3544620183609811,
+            "dominant_eigenvector_alignment_weighted": 0.7111213494124016,
+            "status": "fail"
+          }
+        },
+        "conservative_all_pair_status": "fail",
+        "smoothed_pair_status": "fail"
+      }
+    },
+    {
+      "envelope_id": "E0_p26g_fixed_baseline",
+      "resolution_mode": "512_dense_120",
+      "field_dump_ref": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E0_p26g_fixed_baseline__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442816-288719.fields.npz",
+      "grid_shape": [
+        512,
+        512
+      ],
+      "l0": {
+        "sampled_step_count": 12,
+        "sampled_steps": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110,
+          120
+        ],
+        "alignment_mean": 0.9921893644838764,
+        "tension_fraction": 0.0016908579219910938,
+        "persistence_fraction": 0.9166666666666666
+      },
+      "hessian_stability": {
+        "threshold": 7.843916667261135e-05,
+        "pair_results": {
+          "central_raw_vs_smooth3_central": {
+            "class_agreement_weighted": 0.7266077199296144,
+            "dominant_eigenvector_alignment_weighted": 0.7597335225776628,
+            "status": "fail"
+          },
+          "central_raw_vs_smooth5_central": {
+            "class_agreement_weighted": 0.7302795260586262,
+            "dominant_eigenvector_alignment_weighted": 0.8114353638391908,
+            "status": "fail"
+          },
+          "smooth3_central_vs_smooth5_central": {
+            "class_agreement_weighted": 0.5908164477599609,
+            "dominant_eigenvector_alignment_weighted": 0.6855440374365058,
+            "status": "fail"
+          }
+        },
+        "conservative_all_pair_status": "fail",
+        "smoothed_pair_status": "fail"
+      }
+    },
+    {
+      "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "resolution_mode": "128_matched_window",
+      "field_dump_ref": "outputs/p26/p26h-stage-a-envelope-matrix-v2/cell_1_stable__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778406286-91234.fields.npz",
+      "grid_shape": [
+        128,
+        128
+      ],
+      "l0": {
+        "sampled_step_count": 2,
+        "sampled_steps": [
+          50,
+          100
+        ],
+        "alignment_mean": 0.9325143767522921,
+        "tension_fraction": 0.01911082246443825,
+        "persistence_fraction": 1.0
+      },
+      "hessian_stability": {
+        "threshold": 2.3633633937581533e-07,
+        "pair_results": {
+          "central_raw_vs_smooth3_central": {
+            "class_agreement_weighted": 0.5012043534999338,
+            "dominant_eigenvector_alignment_weighted": 0.725332016667426,
+            "status": "fail"
+          },
+          "central_raw_vs_smooth5_central": {
+            "class_agreement_weighted": 0.3942455597700589,
+            "dominant_eigenvector_alignment_weighted": 0.6832691671631311,
+            "status": "fail"
+          },
+          "smooth3_central_vs_smooth5_central": {
+            "class_agreement_weighted": 0.5313449465185487,
+            "dominant_eigenvector_alignment_weighted": 0.7236353557804704,
+            "status": "fail"
+          }
+        },
+        "conservative_all_pair_status": "fail",
+        "smoothed_pair_status": "fail"
+      }
+    },
+    {
+      "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "resolution_mode": "512_matched_steps",
+      "field_dump_ref": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442815-288720.fields.npz",
+      "grid_shape": [
+        512,
+        512
+      ],
+      "l0": {
+        "sampled_step_count": 2,
+        "sampled_steps": [
+          50,
+          100
+        ],
+        "alignment_mean": 0.9295702695663675,
+        "tension_fraction": 0.022144812053497748,
+        "persistence_fraction": 1.0
+      },
+      "hessian_stability": {
+        "threshold": 1.9691663152824237e-06,
+        "pair_results": {
+          "central_raw_vs_smooth3_central": {
+            "class_agreement_weighted": 0.7054995374404212,
+            "dominant_eigenvector_alignment_weighted": 0.8067928391776933,
+            "status": "fail"
+          },
+          "central_raw_vs_smooth5_central": {
+            "class_agreement_weighted": 0.6919533567945764,
+            "dominant_eigenvector_alignment_weighted": 0.7811788022401869,
+            "status": "fail"
+          },
+          "smooth3_central_vs_smooth5_central": {
+            "class_agreement_weighted": 0.6003191541222878,
+            "dominant_eigenvector_alignment_weighted": 0.725727061391568,
+            "status": "fail"
+          }
+        },
+        "conservative_all_pair_status": "fail",
+        "smoothed_pair_status": "fail"
+      }
+    },
+    {
+      "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "resolution_mode": "512_dense_120",
+      "field_dump_ref": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442815-288720.fields.npz",
+      "grid_shape": [
+        512,
+        512
+      ],
+      "l0": {
+        "sampled_step_count": 12,
+        "sampled_steps": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110,
+          120
+        ],
+        "alignment_mean": 0.9390543351873907,
+        "tension_fraction": 0.02177666551667479,
+        "persistence_fraction": 0.8333333333333334
+      },
+      "hessian_stability": {
+        "threshold": 1.7894530161884307e-06,
+        "pair_results": {
+          "central_raw_vs_smooth3_central": {
+            "class_agreement_weighted": 0.7053687475230631,
+            "dominant_eigenvector_alignment_weighted": 0.8064029259897596,
+            "status": "fail"
+          },
+          "central_raw_vs_smooth5_central": {
+            "class_agreement_weighted": 0.7052039059733468,
+            "dominant_eigenvector_alignment_weighted": 0.7892795804344277,
+            "status": "fail"
+          },
+          "smooth3_central_vs_smooth5_central": {
+            "class_agreement_weighted": 0.608368904811773,
+            "dominant_eigenvector_alignment_weighted": 0.7347899474768871,
+            "status": "fail"
+          }
+        },
+        "conservative_all_pair_status": "fail",
+        "smoothed_pair_status": "fail"
+      }
+    },
+    {
+      "envelope_id": "E2_adaptive_i3_homeostat_off",
+      "resolution_mode": "128_matched_window",
+      "field_dump_ref": "outputs/p26/p26h-stage-a-envelope-matrix-v2/cell_1_stable__E2_adaptive_i3_homeostat_off__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778406286-91236.fields.npz",
+      "grid_shape": [
+        128,
+        128
+      ],
+      "l0": {
+        "sampled_step_count": 2,
+        "sampled_steps": [
+          50,
+          100
+        ],
+        "alignment_mean": 0.9422519195481398,
+        "tension_fraction": 0.016186484767054116,
+        "persistence_fraction": 1.0
+      },
+      "hessian_stability": {
+        "threshold": 2.711478131574562e-07,
+        "pair_results": {
+          "central_raw_vs_smooth3_central": {
+            "class_agreement_weighted": 0.5023880569817569,
+            "dominant_eigenvector_alignment_weighted": 0.7360654727157738,
+            "status": "fail"
+          },
+          "central_raw_vs_smooth5_central": {
+            "class_agreement_weighted": 0.398227229766092,
+            "dominant_eigenvector_alignment_weighted": 0.6845479181041226,
+            "status": "fail"
+          },
+          "smooth3_central_vs_smooth5_central": {
+            "class_agreement_weighted": 0.5219219121412203,
+            "dominant_eigenvector_alignment_weighted": 0.7384395272256622,
+            "status": "fail"
+          }
+        },
+        "conservative_all_pair_status": "fail",
+        "smoothed_pair_status": "fail"
+      }
+    },
+    {
+      "envelope_id": "E2_adaptive_i3_homeostat_off",
+      "resolution_mode": "512_matched_steps",
+      "field_dump_ref": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E2_adaptive_i3_homeostat_off__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442816-288721.fields.npz",
+      "grid_shape": [
+        512,
+        512
+      ],
+      "l0": {
+        "sampled_step_count": 2,
+        "sampled_steps": [
+          50,
+          100
+        ],
+        "alignment_mean": 0.9294604208825831,
+        "tension_fraction": 0.02318713043654955,
+        "persistence_fraction": 1.0
+      },
+      "hessian_stability": {
+        "threshold": 2.1457672119140625e-06,
+        "pair_results": {
+          "central_raw_vs_smooth3_central": {
+            "class_agreement_weighted": 0.7029006395125218,
+            "dominant_eigenvector_alignment_weighted": 0.8063966267212818,
+            "status": "fail"
+          },
+          "central_raw_vs_smooth5_central": {
+            "class_agreement_weighted": 0.6968122874271737,
+            "dominant_eigenvector_alignment_weighted": 0.779415038233529,
+            "status": "fail"
+          },
+          "smooth3_central_vs_smooth5_central": {
+            "class_agreement_weighted": 0.6053766628820337,
+            "dominant_eigenvector_alignment_weighted": 0.7233268903389558,
+            "status": "fail"
+          }
+        },
+        "conservative_all_pair_status": "fail",
+        "smoothed_pair_status": "fail"
+      }
+    },
+    {
+      "envelope_id": "E2_adaptive_i3_homeostat_off",
+      "resolution_mode": "512_dense_120",
+      "field_dump_ref": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E2_adaptive_i3_homeostat_off__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442816-288721.fields.npz",
+      "grid_shape": [
+        512,
+        512
+      ],
+      "l0": {
+        "sampled_step_count": 12,
+        "sampled_steps": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110,
+          120
+        ],
+        "alignment_mean": 0.9390961778889241,
+        "tension_fraction": 0.022222775849027484,
+        "persistence_fraction": 0.8333333333333334
+      },
+      "hessian_stability": {
+        "threshold": 1.9077624741416635e-06,
+        "pair_results": {
+          "central_raw_vs_smooth3_central": {
+            "class_agreement_weighted": 0.7053673180549137,
+            "dominant_eigenvector_alignment_weighted": 0.8069410129209041,
+            "status": "fail"
+          },
+          "central_raw_vs_smooth5_central": {
+            "class_agreement_weighted": 0.7087704525945567,
+            "dominant_eigenvector_alignment_weighted": 0.7906237527997205,
+            "status": "fail"
+          },
+          "smooth3_central_vs_smooth5_central": {
+            "class_agreement_weighted": 0.6122204634355553,
+            "dominant_eigenvector_alignment_weighted": 0.7345260178876799,
+            "status": "fail"
+          }
+        },
+        "conservative_all_pair_status": "fail",
+        "smoothed_pair_status": "fail"
+      }
+    },
+    {
+      "envelope_id": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "resolution_mode": "128_matched_window",
+      "field_dump_ref": "outputs/p26/p26h-stage-a-envelope-matrix-v2/cell_1_stable__E4_p21e_adaptive_homeostat_i50_counterexample__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778406630-93833.fields.npz",
+      "grid_shape": [
+        128,
+        128
+      ],
+      "l0": {
+        "sampled_step_count": 2,
+        "sampled_steps": [
+          50,
+          100
+        ],
+        "alignment_mean": 0.9782412173592488,
+        "tension_fraction": 0.0034192586729916543,
+        "persistence_fraction": 1.0
+      },
+      "hessian_stability": {
+        "threshold": 3.925575446775948e-05,
+        "pair_results": {
+          "central_raw_vs_smooth3_central": {
+            "class_agreement_weighted": 0.5708357110192747,
+            "dominant_eigenvector_alignment_weighted": 0.7357575653679098,
+            "status": "fail"
+          },
+          "central_raw_vs_smooth5_central": {
+            "class_agreement_weighted": 0.4108644050641842,
+            "dominant_eigenvector_alignment_weighted": 0.649670953993272,
+            "status": "fail"
+          },
+          "smooth3_central_vs_smooth5_central": {
+            "class_agreement_weighted": 0.5304439926491367,
+            "dominant_eigenvector_alignment_weighted": 0.7070961592385928,
+            "status": "fail"
+          }
+        },
+        "conservative_all_pair_status": "fail",
+        "smoothed_pair_status": "fail"
+      }
+    },
+    {
+      "envelope_id": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "resolution_mode": "512_matched_steps",
+      "field_dump_ref": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E4_p21e_adaptive_homeostat_i50_counterexample__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442815-288722.fields.npz",
+      "grid_shape": [
+        512,
+        512
+      ],
+      "l0": {
+        "sampled_step_count": 2,
+        "sampled_steps": [
+          50,
+          100
+        ],
+        "alignment_mean": 0.9776171776800964,
+        "tension_fraction": 0.004229337406302107,
+        "persistence_fraction": 1.0
+      },
+      "hessian_stability": {
+        "threshold": 2.9087973715424877e-05,
+        "pair_results": {
+          "central_raw_vs_smooth3_central": {
+            "class_agreement_weighted": 0.3965237936045845,
+            "dominant_eigenvector_alignment_weighted": 0.7055559990841006,
+            "status": "fail"
+          },
+          "central_raw_vs_smooth5_central": {
+            "class_agreement_weighted": 0.631124226162981,
+            "dominant_eigenvector_alignment_weighted": 0.7942576856277135,
+            "status": "fail"
+          },
+          "smooth3_central_vs_smooth5_central": {
+            "class_agreement_weighted": 0.35664017628559097,
+            "dominant_eigenvector_alignment_weighted": 0.7524999415890119,
+            "status": "fail"
+          }
+        },
+        "conservative_all_pair_status": "fail",
+        "smoothed_pair_status": "fail"
+      }
+    },
+    {
+      "envelope_id": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "resolution_mode": "512_dense_120",
+      "field_dump_ref": "outputs/p28/step12-512-readback-resolution-probe-v1/cell_1_stable__E4_p21e_adaptive_homeostat_i50_counterexample__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778442815-288722.fields.npz",
+      "grid_shape": [
+        512,
+        512
+      ],
+      "l0": {
+        "sampled_step_count": 12,
+        "sampled_steps": [
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110,
+          120
+        ],
+        "alignment_mean": 0.9943794433468403,
+        "tension_fraction": 0.0008678679434998563,
+        "persistence_fraction": 0.9166666666666666
+      },
+      "hessian_stability": {
+        "threshold": 2.9088111199181143e-05,
+        "pair_results": {
+          "central_raw_vs_smooth3_central": {
+            "class_agreement_weighted": 0.7268760321896242,
+            "dominant_eigenvector_alignment_weighted": 0.7645227257334001,
+            "status": "fail"
+          },
+          "central_raw_vs_smooth5_central": {
+            "class_agreement_weighted": 0.7299820713629617,
+            "dominant_eigenvector_alignment_weighted": 0.8127076919024977,
+            "status": "fail"
+          },
+          "smooth3_central_vs_smooth5_central": {
+            "class_agreement_weighted": 0.5897933838360313,
+            "dominant_eigenvector_alignment_weighted": 0.6855878864183428,
+            "status": "fail"
+          }
+        },
+        "conservative_all_pair_status": "fail",
+        "smoothed_pair_status": "fail"
+      }
+    }
+  ],
+  "mode_summary": {
+    "128_matched_window": {
+      "n": 4,
+      "conservative_hessian_pass_count": 0,
+      "smoothed_pair_pass_count": 0,
+      "alignment_mean": {
+        "n": 4,
+        "mean": 0.9559116986634126,
+        "min": 0.9325143767522921,
+        "max": 0.9782412173592488
+      },
+      "tension_fraction": {
+        "n": 4,
+        "mean": 0.011333361397700104,
+        "min": 0.0034192586729916543,
+        "max": 0.01911082246443825
+      },
+      "persistence_fraction": {
+        "n": 4,
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "512_dense_120": {
+      "n": 4,
+      "conservative_hessian_pass_count": 0,
+      "smoothed_pair_pass_count": 0,
+      "alignment_mean": {
+        "n": 4,
+        "mean": 0.9661798302267579,
+        "min": 0.9390543351873907,
+        "max": 0.9943794433468403
+      },
+      "tension_fraction": {
+        "n": 4,
+        "mean": 0.011639541807798305,
+        "min": 0.0008678679434998563,
+        "max": 0.022222775849027484
+      },
+      "persistence_fraction": {
+        "n": 4,
+        "mean": 0.875,
+        "min": 0.8333333333333334,
+        "max": 0.9166666666666666
+      }
+    },
+    "512_matched_steps": {
+      "n": 4,
+      "conservative_hessian_pass_count": 0,
+      "smoothed_pair_pass_count": 0,
+      "alignment_mean": {
+        "n": 4,
+        "mean": 0.9511905084002951,
+        "min": 0.9294604208825831,
+        "max": 0.9776171776800964
+      },
+      "tension_fraction": {
+        "n": 4,
+        "mean": 0.014408402870929577,
+        "min": 0.004229337406302107,
+        "max": 0.02318713043654955
+      },
+      "persistence_fraction": {
+        "n": 4,
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "verdict": {
+    "status": "higher_resolution_readback_does_not_resolve_hessian_stability",
+    "interpretation": "The bounded 512-readback probe does not pass the Hessian stability gate. L1/L2 remain blocked pending method revision, additional smoothing policy, or different telemetry design.",
+    "baseline_128_conservative_pass_count": 0,
+    "matched_512_conservative_pass_count": 0,
+    "dense_512_conservative_pass_count": 0,
+    "claim_boundary": "Step 12 is a readback-resolution feasibility probe and does not promote L1/L2 curvature claims."
+  }
+}

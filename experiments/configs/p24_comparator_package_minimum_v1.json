@@ -1,0 +1,57 @@
+{
+  "schema_id": "p24_comparator_package_minimum_schema_v1",
+  "policy_id": "p24_comparator_package_minimum_v1",
+  "purpose": "Minimum comparator package example required before marking a regime as interesting in P24 campaigns.",
+  "intent": [
+    "Provide a concrete comparator package fixture for preflight validation.",
+    "Pin required comparator families and parity checks.",
+    "Clarify minimum required set semantics for interesting-candidate gating."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Comparator requirements are easy to describe abstractly but drift in implementation without concrete fixtures.",
+    "how_to_use": "Reference this package shape in campaign startup and comparator summary emission.",
+    "what_not_to_do": "Do not mark a candidate as interesting when minimum comparator families are missing."
+  },
+  "comparator_package_id": "p24_cmp_pkg_example_v1",
+  "required_families": [
+    "baseline_neutral",
+    "neighbor_failure",
+    "candidate_vs_near_miss"
+  ],
+  "conditionally_required_families": [
+    {
+      "family_id": "adapt_pair",
+      "required_when": "both_envelopes_in_scope"
+    }
+  ],
+  "emitted_families": [
+    "baseline_neutral",
+    "neighbor_failure",
+    "adapt_pair",
+    "candidate_vs_near_miss"
+  ],
+  "minimum_required_set": [
+    "baseline_neutral",
+    "neighbor_failure",
+    "candidate_vs_near_miss"
+  ],
+  "minimum_required_set_satisfied": true,
+  "parity_checks": {
+    "same_startup_packet_check_passed": true,
+    "same_tier_check_passed": true,
+    "same_policy_bundle_check_passed": true,
+    "same_window_checkpoint_profile_check_passed": true,
+    "allowed_differences_only_flag": true
+  },
+  "allowed_differences_applied": [
+    "selected_envelope_only"
+  ],
+  "selected_controls": {
+    "split_neutral_baseline_root": "outputs/p22/S202...",
+    "prior_band_neighbor_failure_roots": [
+      "outputs/p24/neighbor-failure-example-root"
+    ],
+    "adapt_pairing_mode": "adapt3_vs_adapt50",
+    "candidate_vs_nearby_miss_rows_path": "p24_candidate_vs_nearby_miss_rows_v1.jsonl"
+  }
+}

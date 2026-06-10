@@ -1,0 +1,143 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "band_boundaries_classified": true,
+    "source_54o_expected_mixed_shape": true,
+    "source_54o_loaded": true,
+    "transport_rows_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 54P classifies the transport shape found by 54O.\n\n54O's row-level result matters more than the coarse class label. Outer-near\nbehavior is mixed, so \"two-band near expansion\" is not the right object. But\nthe route rows all show a strong inner-near lift from step70 to step100, while\nnon-route rows show only weak, absent, or subthreshold inner lift.\n\n54P therefore asks whether the reusable boundary is inner-near capture rather\nthan broad near expansion or support redistribution.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "band_delta_boundaries": {
+      "background_high_fraction_delta_70_100": {
+        "direction": null,
+        "key": "background_high_fraction_delta_70_100",
+        "non_route_max": 0.2037423849105835,
+        "non_route_min": -0.11142057180404663,
+        "non_route_values": [
+          0.2037423849105835,
+          0.06536775827407837,
+          -0.11142057180404663,
+          -0.0560874342918396,
+          -0.0888066291809082,
+          -0.07220488786697388,
+          -0.04922610521316528,
+          0.1337462067604065
+        ],
+        "route_max": -0.1094198226928711,
+        "route_min": -0.20471802353858948,
+        "route_values": [
+          -0.1094198226928711,
+          -0.12950700521469116,
+          -0.20471802353858948
+        ],
+        "separates": false
+      },
+      "inner_near_high_fraction_delta_70_100": {
+        "direction": "route_gt_non_route",
+        "key": "inner_near_high_fraction_delta_70_100",
+        "non_route_max": 0.008607864379882812,
+        "non_route_min": -0.02933843620121479,
+        "non_route_values": [
+          -0.016878973692655563,
+          -0.022976770997047424,
+          -0.02933843620121479,
+          0.0068587493151426315,
+          0.006159700453281403,
+          0.008607864379882812,
+          -0.006023754365742207,
+          -0.022161655128002167
+        ],
+        "route_max": 0.02579306997358799,
+        "route_min": 0.017861824482679367,
+        "route_values": [
+          0.017861824482679367,
+          0.021393513306975365,
+          0.02579306997358799
+        ],
+        "separates": true
+      },
+      "outer_near_high_fraction_delta_70_100": {
+        "direction": null,
+        "key": "outer_near_high_fraction_delta_70_100",
+        "non_route_max": 0.0001287326158490032,
+        "non_route_min": -0.0014606204349547625,
+        "non_route_values": [
+          -0.0007167307194322348,
+          -0.0006716808420605958,
+          -0.0014606204349547625,
+          -0.0011314438306726515,
+          0.0001287326158490032,
+          -0.0005866431165486574,
+          0.0,
+          -0.0005378914065659046
+        ],
+        "route_max": 0.0019675528164952993,
+        "route_min": -0.0012315231142565608,
+        "route_values": [
+          -0.0012315231142565608,
+          0.0019675528164952993,
+          0.0014977653045207262
+        ],
+        "separates": false
+      },
+      "support_high_fraction_delta_70_100": {
+        "direction": null,
+        "key": "support_high_fraction_delta_70_100",
+        "non_route_max": 0.14221960306167603,
+        "non_route_min": -0.18614672869443893,
+        "non_route_values": [
+          -0.18614672869443893,
+          -0.04171916842460632,
+          0.14221960306167603,
+          0.05036017298698425,
+          0.08251813054084778,
+          0.06418375670909882,
+          0.055249810218811035,
+          -0.11104666441679001
+        ],
+        "route_max": 0.17742708325386047,
+        "route_min": 0.09278970956802368,
+        "route_values": [
+          0.09278970956802368,
+          0.10614567995071411,
+          0.17742708325386047
+        ],
+        "separates": false
+      }
+    },
+    "demoted_objects": [
+      "outer_near_expansion",
+      "support_delta_as_selector",
+      "broad_near_expansion"
+    ],
+    "interpretation": "The route is not selected by support redistribution alone. The reusable observed boundary is inner-near capture magnitude between steps 70 and 100. Support remains a bias/substrate, while outer-near expansion is optional. The generator is still unresolved: we now know what local capture would need to be cultivated, but not what makes the field do it.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Define the next minimal generator question around endogenous inner-near capture, without turning the capture magnitude into another threshold-tuning target.",
+      "step_id": "54Q",
+      "title": "Inner-Near Capture Generator Design"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "inner_near_capture_magnitude_selects_route_support_bias_not_selector",
+    "retained_object": "inner_near_capture_magnitude"
+  },
+  "schema_name": "P30Step54PTransportShapeBoundaryClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_54o_summary": "outputs/p30/step54o-banded-near-lift-transport-audit-v1/p30_step54o_banded_near_lift_transport_audit_summary.json"
+  },
+  "verdict": "step54p_inner_near_capture_magnitude_selects_route_support_bias_not_selector_non_promoting"
+}

@@ -1,0 +1,262 @@
+{
+  "schema_name": "p28_region_mask_policy",
+  "schema_version": "1.0.0",
+  "paper_id": "P28",
+  "step_id": "28A-Step4",
+  "generated_at_local": "2026-05-10",
+  "purpose": "Define region mask extraction, projection, comparability, and resolution limits for Paper-28 retrospective flux-curvature diagnostics.",
+  "policy_status": "locked_for_initial_retrospective_analysis",
+  "dependencies": {
+    "artifact_inventory_ref": "experiments/configs/p28_flux_curvature_artifact_inventory_v1.json",
+    "flux_sign_policy_ref": "experiments/configs/p28_flux_reconstruction_sign_policy_v1.json"
+  },
+  "scope": {
+    "runtime_telemetry_grid": "128x128 for existing P26G/P26H field dumps",
+    "authored_source_grid": "512x512 for existing P26G/P26H source fields",
+    "coordinate_domain": "[0,1]x[0,1]",
+    "distance_mode": "euclidean unless the source landscape declares otherwise",
+    "core_runtime_change_required": false,
+    "mask_generation_required_before_analyzer": false,
+    "policy_only_step": true
+  },
+  "extraction_order": [
+    {
+      "priority": 1,
+      "mask_source": "explicit_mask",
+      "description": "Use explicit region masks if a future artifact provides them in telemetry coordinates or with a documented projection transform."
+    },
+    {
+      "priority": 2,
+      "mask_source": "landscape_primitive_reconstruction",
+      "description": "Reconstruct masks from named LandscapeSpec primitives using normalized geometry parameters."
+    },
+    {
+      "priority": 3,
+      "mask_source": "source_field_threshold_regions",
+      "description": "Use initial field support/occupancy thresholds only for whole support or fallback regions, not for naming fine mechanisms."
+    },
+    {
+      "priority": 4,
+      "mask_source": "whole_field",
+      "description": "Use whole-field fallback only when no region mask is reconstructable; whole-field fallback blocks regional claims."
+    }
+  ],
+  "projection_policy": {
+    "preferred_projection": "generate_masks_directly_on_telemetry_grid",
+    "telemetry_grid_rule": "Evaluate normalized primitive geometry on the same grid shape as the stored telemetry arrays.",
+    "fractional_mask_rule": "If implemented, use per-cell supersampling for fractional coverage before reducing to scalar regional weights.",
+    "binary_mask_rule": "Binary masks may be used only when fractional masks are unavailable; report binary mask use as lower-fidelity.",
+    "source_to_telemetry_rule": "Do not compare 512x512 source masks directly to 128x128 telemetry. Project or regenerate masks to telemetry coordinates first.",
+    "no_visual_tracing_rule": "Do not trace regions from PNG/MP4 previews or visual impressions."
+  },
+  "primitive_reconstruction_rules": {
+    "basin": {
+      "mask_geometry": "circle or declared elliptic variant around center with radius",
+      "region_class_default": "support",
+      "notes": "Name-based overrides may classify nucleus, daughter, organelle, reserve shoulder, buffer, carrier, or hub."
+    },
+    "ridge": {
+      "mask_geometry": "annulus or declared elliptic annulus between inner_radius and outer_radius",
+      "region_class_default": "membrane_boundary",
+      "notes": "Boundary and internal ridges remain shape masks, not semantic proof of containment."
+    },
+    "valley": {
+      "mask_geometry": "tube around straight/polyline/bezier path with declared width",
+      "region_class_default": "valley_corridor",
+      "notes": "Width must be checked against telemetry pixel size before channel-level claims."
+    }
+  },
+  "minimum_region_classes": [
+    "whole_field",
+    "carrier_support",
+    "nucleus_identity_anchor",
+    "membrane_boundary",
+    "cytoplasm_support",
+    "valley_corridor",
+    "reserve_shoulder_buffer",
+    "daughter_support",
+    "organelle_baffle",
+    "routing_hub"
+  ],
+  "name_based_classification_hints": {
+    "nucleus_identity_anchor": [
+      "nucleus",
+      "nuclear",
+      "identity_anchor",
+      "moderate_nuclear_interior",
+      "central_30ac_nucleus"
+    ],
+    "membrane_boundary": [
+      "membrane",
+      "boundary",
+      "confinement_shell",
+      "outer_cell_membrane",
+      "hard_inner_membrane"
+    ],
+    "cytoplasm_support": [
+      "cytoplasmic",
+      "perinuclear",
+      "pressure_shell",
+      "carrier",
+      "cell_carrier",
+      "parent_spindle_shell"
+    ],
+    "valley_corridor": [
+      "valley",
+      "channel",
+      "corridor",
+      "relief_band",
+      "separatrix",
+      "branch"
+    ],
+    "reserve_shoulder_buffer": [
+      "reserve_shoulder",
+      "counterpart_buffer",
+      "inner_daughter_buffer",
+      "buffer"
+    ],
+    "daughter_support": [
+      "daughter_support"
+    ],
+    "organelle_baffle": [
+      "organelle",
+      "baffle",
+      "damping_pocket"
+    ],
+    "routing_hub": [
+      "hub",
+      "routing"
+    ]
+  },
+  "comparability_classes": {
+    "explicit_same_class": "Both reports use explicit masks with the same documented mask schema and same telemetry-grid projection.",
+    "reconstructed_same_method": "Both reports reconstruct masks from landscape primitives using the same primitive rules, projection, and thresholds.",
+    "mixed_exploratory": "Reports use different mask sources or different projection methods; comparisons may be shown only as exploratory.",
+    "whole_field_only": "Only whole-field masks are available; regional claims are blocked."
+  },
+  "resolution_policy": {
+    "telemetry_pixel_size_domain_units": 0.0078125,
+    "minimum_reportable_mask_area_pixels": 16,
+    "minimum_component_width_pixels_for_component_claim": 2.0,
+    "minimum_component_width_pixels_for_strong_component_claim": 4.0,
+    "resolution_labels": {
+      "well_resolved": "component width >= 4 telemetry pixels and area >= 16 pixels",
+      "marginal": "component width >= 2 and < 4 telemetry pixels, or area barely above threshold",
+      "under_resolved": "component width < 2 telemetry pixels or area < 16 pixels"
+    },
+    "claim_rules": [
+      "well_resolved masks may support broad regional metric interpretation after null-mask checks.",
+      "marginal masks may support exploratory component metrics but not strong component-level mechanism claims.",
+      "under_resolved masks must be aggregated into a broader parent region or marked unavailable/resolution_limited."
+    ]
+  },
+  "initial_target_resolution_assessment": [
+    {
+      "target": "30AC stable control",
+      "key_components": [
+        "nucleus",
+        "inner nuclear membrane",
+        "perinuclear buffer",
+        "cytoplasmic pressure shell",
+        "outer membrane"
+      ],
+      "assessment": "mostly_well_resolved",
+      "notes": "Major annular regions are several telemetry pixels thick or larger; fine membrane boundaries still require projection provenance."
+    },
+    {
+      "target": "A10 positive",
+      "key_components": [
+        "daughter supports",
+        "central soft separatrix",
+        "upper/lower relief bands",
+        "counterpart buffers",
+        "outer reserve shoulders"
+      ],
+      "assessment": "mixed",
+      "notes": "Daughter supports and central separatrix are broad enough for regional analysis; reserve shoulders and relief bands are marginal and should not carry strong fine-component claims without a resolution check."
+    },
+    {
+      "target": "A9 positive",
+      "key_components": [
+        "pre-A10 daughter/buffer geometry"
+      ],
+      "assessment": "mixed",
+      "notes": "Usable as an A10 comparator after applying the same reconstruction method and resolution labels."
+    },
+    {
+      "target": "30W/30P leaky controls",
+      "key_components": [
+        "membrane-only or distributed identity-gradient control regions"
+      ],
+      "assessment": "mostly_well_resolved_for_broad_regions",
+      "notes": "Useful for stable-vs-leaky regional tension, but not for claiming fine membrane microstructure."
+    },
+    {
+      "target": "B17 cell-3 stable-withtransit",
+      "key_components": [
+        "subthreshold channels",
+        "organelles",
+        "central nucleus"
+      ],
+      "assessment": "channels_under_resolved",
+      "notes": "Channel widths around 0.005-0.0066 domain units are below or near one telemetry pixel at 128x128. Transport analysis should aggregate channels into broader corridor neighborhoods or remain exploratory unless lower-downsample telemetry is collected."
+    },
+    {
+      "target": "B21 cell-4 stable-withtransit",
+      "key_components": [
+        "hub",
+        "branch valleys",
+        "organelles",
+        "central nucleus"
+      ],
+      "assessment": "branches_under_resolved_hub_marginal",
+      "notes": "Branch widths around 0.004-0.0044 domain units are under-resolved; hub radius is marginal. B21 may support broad hub/neighborhood flux-readback but not branch-level route claims from existing telemetry."
+    },
+    {
+      "target": "P26H Stage A/B envelope panels",
+      "key_components": [
+        "stable-cell aliases under envelope variants"
+      ],
+      "assessment": "broad_region_only_initially",
+      "notes": "Coarser temporal cadence and same 128x128 spatial readback make these best for envelope-level broad-region comparison after masks are validated on Step-30/33 campaigns."
+    }
+  ],
+  "null_mask_policy": {
+    "required_for_region_specific_signal": true,
+    "allowed_nulls": [
+      "shifted_mask_same_area",
+      "rotated_mask_same_center",
+      "shuffled_region_labels",
+      "parent_region_subsample_same_area"
+    ],
+    "rule": "A regional signal must not be treated as region-specific unless it beats at least one declared null mask or the report explicitly marks the result as non-specific."
+  },
+  "report_requirements": {
+    "required_region_fields": [
+      "region_id",
+      "region_class",
+      "source_primitive_refs",
+      "mask_source",
+      "mask_projection_method",
+      "mask_comparability_class",
+      "telemetry_grid_shape",
+      "mask_area_pixels",
+      "min_component_width_pixels",
+      "resolution_label",
+      "resolution_claim_ceiling"
+    ],
+    "required_downgrade_flags": [
+      "whole_field_only",
+      "mixed_mask_sources",
+      "under_resolved_region",
+      "null_mask_not_run",
+      "source_telemetry_resolution_mismatch_unhandled"
+    ]
+  },
+  "step4_conclusion": {
+    "regional_analysis_allowed_after_report_contract": true,
+    "fine_component_claims_allowed_from_existing_telemetry": false,
+    "broad_region_claims_allowed_from_existing_telemetry": true,
+    "next_step": "28A-Step6"
+  }
+}

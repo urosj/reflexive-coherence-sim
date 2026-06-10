@@ -1,0 +1,145 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "material_floor_loaded": true,
+    "relevant_rows_loaded": true,
+    "source_56g_expected_object": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 56H asks what retained net turn means locally.\n\n56G demoted positive turn pulses and retained net turn through the release\nwindow. Inspecting the 5-step trajectories reveals a more concrete boundary:\n\n  after material reaches the step90 floor,\n  the local outward-J component must recover from step90 to step95.\n\nTM1 has the material floor but fails that post-90 recovery. TM2 has recovery\nbut lacks the material floor. TM4 has both. This is the first compact local\nfield-phase boundary since the lip family was demoted.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "boundary_rows": [
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "j_delta_90_95": 0.0016095368191599846,
+        "ladder_rung": "N4_domain_release_composition",
+        "mass_at_90": 7.333425045013428,
+        "material_floor_pass": true,
+        "post90_material_recovery_pass": true,
+        "post90_recovery_pass": true,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+      },
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "j_delta_90_95": 0.0008668801747262478,
+        "ladder_rung": "N4_domain_release_composition",
+        "mass_at_90": 7.495505332946777,
+        "material_floor_pass": true,
+        "post90_material_recovery_pass": true,
+        "post90_recovery_pass": true,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+      },
+      {
+        "coformation_class": "TM1_material_without_turn",
+        "j_delta_90_95": -0.0003359462134540081,
+        "ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "mass_at_90": 7.913569450378418,
+        "material_floor_pass": true,
+        "post90_material_recovery_pass": false,
+        "post90_recovery_pass": false,
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+      },
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "j_delta_90_95": 0.0005896398797631264,
+        "ladder_rung": "N4_domain_release_composition",
+        "mass_at_90": 8.994074821472168,
+        "material_floor_pass": true,
+        "post90_material_recovery_pass": true,
+        "post90_recovery_pass": true,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+      },
+      {
+        "coformation_class": "TM2_turn_without_material",
+        "j_delta_90_95": 0.0009333569323644042,
+        "ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "mass_at_90": 2.949202299118042,
+        "material_floor_pass": false,
+        "post90_material_recovery_pass": false,
+        "post90_recovery_pass": true,
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2753"
+      },
+      {
+        "coformation_class": "TM2_turn_without_material",
+        "j_delta_90_95": 0.0015938466076477198,
+        "ladder_rung": "N0_support_bias_only",
+        "mass_at_90": 4.5013251304626465,
+        "material_floor_pass": false,
+        "post90_material_recovery_pass": false,
+        "post90_recovery_pass": true,
+        "row_id": "55p_prepare_55P_minimal_synchrony_conversion_lip_seed2746"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "j_delta_90_95": -0.00014085788279771805,
+        "ladder_rung": "C0_absent_or_relaxing",
+        "mass_at_90": 3.886321544647217,
+        "material_floor_pass": false,
+        "post90_material_recovery_pass": false,
+        "post90_recovery_pass": false,
+        "row_id": "56b_prepare_56B_core_funded_lip_shoulder_preserved_seed2746"
+      }
+    ],
+    "interpretation": "56H finds a compact local phase boundary over the selected controls: step90 material floor plus positive J recovery from step90 to step95. This separates TM4 from the material-only and turn-only controls without returning to static lip tuning.",
+    "material_floor": 7.333425045013428,
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Backtest the post90 material-recovery boundary across all available 55M rows.",
+      "step_id": "56I",
+      "title": "Post-90 Recovery Boundary Backtest"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "post90_turn_recovery_under_material_floor_selects_coformation",
+    "selected_rows": [
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "j_delta_90_95": 0.0016095368191599846,
+        "ladder_rung": "N4_domain_release_composition",
+        "mass_at_90": 7.333425045013428,
+        "material_floor_pass": true,
+        "post90_material_recovery_pass": true,
+        "post90_recovery_pass": true,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741"
+      },
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "j_delta_90_95": 0.0008668801747262478,
+        "ladder_rung": "N4_domain_release_composition",
+        "mass_at_90": 7.495505332946777,
+        "material_floor_pass": true,
+        "post90_material_recovery_pass": true,
+        "post90_recovery_pass": true,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+      },
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "j_delta_90_95": 0.0005896398797631264,
+        "ladder_rung": "N4_domain_release_composition",
+        "mass_at_90": 8.994074821472168,
+        "material_floor_pass": true,
+        "post90_material_recovery_pass": true,
+        "post90_recovery_pass": true,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749"
+      }
+    ]
+  },
+  "schema_name": "P30Step56HNetTurnRetentionBoundaryAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_55m_summary": "outputs/p30/step55m-outward-j-turn-formation-driver-audit-v1/p30_step55m_outward_j_turn_formation_driver_audit_summary.json",
+    "source_56f_summary": "outputs/p30/step56f-local-field-phase-trajectory-audit-v1/p30_step56f_local_field_phase_trajectory_audit_summary.json",
+    "source_56g_summary": "outputs/p30/step56g-local-trajectory-boundary-classifier-v1/p30_step56g_local_trajectory_boundary_classifier_summary.json"
+  },
+  "verdict": "step56h_post90_turn_recovery_under_material_floor_selects_coformation_non_promoting"
+}

@@ -1,0 +1,182 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "candidate_path_selected": true,
+    "cm4_on_time_rows_present": true,
+    "late_relation_rows_present": true,
+    "source_59s_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 59T defines the generator boundary after the on-time relation result.\n\n59S showed that the CM4 material/balance edge is not selected by eventual\nrelation availability. Several near misses reach the relation late. The next\nvalid generator question must therefore preserve or create the relation at the\nrecovery-relevant phase, not merely add the missing ingredient or improve the\nrelation sometime later.\n",
+  "phase_status": "completed_analysis_only_generator_boundary",
+  "post_result_classification": {
+    "boundary_class_counts": {
+      "cm4_reference_edge": 3,
+      "margin_deficit_with_material_and_opposition": 2,
+      "mass_deficit_with_balance_and_opposition": 4,
+      "opposition_deficit_with_mass_and_margin": 1,
+      "subthreshold_or_mixed_boundary": 7
+    },
+    "candidate_paths": [
+      {
+        "basis": "margin-deficit rows have mass and opposition but fail the edge margin at step85",
+        "candidate_id": "repair_high_mass_margin_deficit",
+        "reason": "59K already tried an additive balance-context repair on this family and converted it to balance-only compensation. A phase-aware analysis is required before any repair attempt.",
+        "status": "rejected_for_now"
+      },
+      {
+        "basis": "low-mass rows have opposition and balance margin but lack the material floor",
+        "candidate_id": "repair_low_mass_balance_edge",
+        "reason": "Adding material would repeat additive composability unless the intervention preserves timing and route opposition. This is not the smallest next test.",
+        "status": "deferred"
+      },
+      {
+        "basis": "one row has mass and balance edge but both subregions collapse at step85",
+        "candidate_id": "force_route_opposition",
+        "reason": "This targets route-ownership formation directly, but the evidence base is single-row and would likely become a new local optimization branch.",
+        "status": "deferred"
+      },
+      {
+        "basis": "three rows already express the relation at the recovery-relevant window",
+        "candidate_id": "cm4_on_time_edge_preservation",
+        "reason": "This asks whether the observed relation can be preserved or reproduced. It tests composition as timing/role compatibility instead of repairing missing ingredients.",
+        "status": "selected_next"
+      }
+    ],
+    "cm4_on_time_rows": [
+      {
+        "actual_cm4_reference": true,
+        "boundary_class": "cm4_reference_edge",
+        "first_relation_step": 85,
+        "last_relation_step": 95,
+        "max_relation_run": 1,
+        "relation_at_gate": true,
+        "relation_steps": [
+          85,
+          95
+        ],
+        "route_class": "material_led_against_ambient_drag",
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741",
+        "timing_gate_class": "cm4_on_time_relation"
+      },
+      {
+        "actual_cm4_reference": true,
+        "boundary_class": "cm4_reference_edge",
+        "first_relation_step": 85,
+        "last_relation_step": 95,
+        "max_relation_run": 3,
+        "relation_at_gate": true,
+        "relation_steps": [
+          85,
+          90,
+          95
+        ],
+        "route_class": "material_led_against_ambient_drag",
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742",
+        "timing_gate_class": "cm4_on_time_relation"
+      },
+      {
+        "actual_cm4_reference": true,
+        "boundary_class": "cm4_reference_edge",
+        "first_relation_step": 85,
+        "last_relation_step": 90,
+        "max_relation_run": 2,
+        "relation_at_gate": true,
+        "relation_steps": [
+          85,
+          90
+        ],
+        "route_class": "ambient_led_against_material_drag",
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749",
+        "timing_gate_class": "cm4_on_time_relation"
+      }
+    ],
+    "generator_boundary": "Do not attempt ingredient repair until the on-time CM4 edge relation has been tested as a preservation/reproduction object. The required object is phase-aligned counterbalance, not mass, margin, or route opposition in isolation.",
+    "late_relation_rows": [
+      {
+        "actual_cm4_reference": false,
+        "boundary_class": "opposition_deficit_with_mass_and_margin",
+        "first_relation_step": 90,
+        "last_relation_step": 90,
+        "max_relation_run": 1,
+        "relation_at_gate": false,
+        "relation_steps": [
+          90
+        ],
+        "route_class": "both_subregions_collapsing",
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745",
+        "timing_gate_class": "late_relation_without_cm4_recovery"
+      },
+      {
+        "actual_cm4_reference": false,
+        "boundary_class": "margin_deficit_with_material_and_opposition",
+        "first_relation_step": 90,
+        "last_relation_step": 95,
+        "max_relation_run": 2,
+        "relation_at_gate": false,
+        "relation_steps": [
+          90,
+          95
+        ],
+        "route_class": "material_led_against_ambient_drag",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+        "timing_gate_class": "late_relation_without_cm4_recovery"
+      },
+      {
+        "actual_cm4_reference": false,
+        "boundary_class": "margin_deficit_with_material_and_opposition",
+        "first_relation_step": 90,
+        "last_relation_step": 95,
+        "max_relation_run": 2,
+        "relation_at_gate": false,
+        "relation_steps": [
+          90,
+          95
+        ],
+        "route_class": "material_led_against_ambient_drag",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+        "timing_gate_class": "late_relation_without_cm4_recovery"
+      },
+      {
+        "actual_cm4_reference": false,
+        "boundary_class": "mass_deficit_with_balance_and_opposition",
+        "first_relation_step": 95,
+        "last_relation_step": 95,
+        "max_relation_run": 1,
+        "relation_at_gate": false,
+        "relation_steps": [
+          95
+        ],
+        "route_class": "ambient_led_against_material_drag",
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753",
+        "timing_gate_class": "late_relation_without_cm4_recovery"
+      }
+    ],
+    "next_step": {
+      "mode": "analysis_design_before_cuda",
+      "purpose": "Define a minimal CUDA gate that perturbs or repeats CM4 reference rows and evaluates whether the on-time relation survives. Include matched late-relation and ingredient-only controls.",
+      "step_id": "59U",
+      "title": "CM4 On-Time Edge Preservation Test Design"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "on_time_edge_generator_boundary_prefers_preservation_before_repair",
+    "selected_next_object": "cm4_on_time_edge_preservation"
+  },
+  "schema_name": "P30Step59TOnTimeEdgeGeneratorBoundarySummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_59q": "outputs/p30/step59q-counterbalanced-edge-near-miss-boundary-v1/p30_step59q_counterbalanced_edge_near_miss_boundary_summary.json",
+    "source_59s": "outputs/p30/step59s-on-time-relation-gate-classifier-v1/p30_step59s_on_time_relation_gate_classifier_summary.json"
+  },
+  "verdict": "step59t_on_time_edge_generator_boundary_defined_non_promoting"
+}

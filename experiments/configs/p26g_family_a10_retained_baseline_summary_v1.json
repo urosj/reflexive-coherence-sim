@@ -1,0 +1,78 @@
+{
+  "schema_name": "P26GFamilyA10RetainedBaselineSummary",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_29k",
+  "summary_id": "p26g_family_a10_retained_baseline_summary_v1",
+  "purpose": "Validate whether A10 positive-only robustness survives the required same-seed control/positive/holdout baseline panel before Step-30 P20 robustness.",
+  "inputs": {
+    "a10_prediction_record_ref": "experiments/configs/p26g_family_a10_prediction_record_v1.json",
+    "a10_positive_robustness_summary_ref": "experiments/configs/p26g_family_a10_positive_robustness_screen_summary_v1.json",
+    "assembled_field_root": "outputs/p26/p26g-family-a10-basin-ecology-retained-fields-512"
+  },
+  "candidate": {
+    "candidate_id": "a10_basin_ecology",
+    "positive_source_ref": "configs/landscapes/p26g-family-a10-basin-ecology-routeb-positive-v1.json",
+    "control_field_ref": "outputs/p26/p26g-family-a10-basin-ecology-retained-fields-512/control/init_field.npz",
+    "positive_field_ref": "outputs/p26/p26g-family-a10-basin-ecology-retained-fields-512/positive/init_field.npz",
+    "holdout_field_ref": "outputs/p26/p26g-family-a10-basin-ecology-retained-fields-512/holdout/init_field.npz",
+    "control_and_holdout_source": "Existing Family-A retained control and holdout fields were reused; only the positive lane changed to A10."
+  },
+  "run_scope": {
+    "manifest_ref": "outputs/p26/p26g-family-a10-basin-ecology-retained-baseline-v1/campaign_manifest.json",
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "grid": {
+      "nx": 512,
+      "ny": 512,
+      "dx": 0.1
+    },
+    "steps": 600,
+    "seeds": [2701, 2702, 2703],
+    "lanes": ["control", "positive", "holdout"],
+    "perturbations": [0.0],
+    "run_count": 9,
+    "all_runs_passed": true,
+    "detector_or_solver_changed": false
+  },
+  "baseline_results": {
+    "2701": {
+      "control": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "positive": {"event": 0.085, "action": 0.03833333333333333, "split": 0.03833333333333333},
+      "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "positive_minus_holdout": {"event": 0.085, "action": 0.03833333333333333, "split": 0.03833333333333333},
+      "seed_gate_pass": true
+    },
+    "2702": {
+      "control": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "positive": {"event": 0.095, "action": 0.035, "split": 0.035},
+      "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "positive_minus_holdout": {"event": 0.095, "action": 0.035, "split": 0.035},
+      "seed_gate_pass": true
+    },
+    "2703": {
+      "control": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "positive": {"event": 0.085, "action": 0.03833333333333333, "split": 0.03833333333333333},
+      "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "positive_minus_holdout": {"event": 0.085, "action": 0.03833333333333333, "split": 0.03833333333333333},
+      "seed_gate_pass": true
+    }
+  },
+  "gate_review": {
+    "positive_beats_holdout_all_seeds": true,
+    "control_leakage_observed": false,
+    "holdout_leakage_observed": false,
+    "ready_for_step30_b": true,
+    "classification": "retained_baseline_pass_ready_for_step30_b"
+  },
+  "primary_findings": [
+    "A10 retained baseline passes all three same-seed control/positive/holdout comparisons.",
+    "Control and holdout event/action/split fractions remain zero at baseline for seeds 2701, 2702, and 2703.",
+    "Positive beats holdout on event/action/split for all three seeds.",
+    "The baseline pass permits the A10 Step-30B P20 robustness panel, but does not itself promote claim language."
+  ],
+  "claim_boundary": {
+    "claim_upgrade_allowed": false,
+    "step30_pass_claimed": false,
+    "reason": "Baseline retained-negative validation is a precondition for Step 30B, not a claim-upgrade result."
+  }
+}

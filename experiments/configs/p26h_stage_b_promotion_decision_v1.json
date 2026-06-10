@@ -1,0 +1,91 @@
+{
+  "schema_name": "P26HStageBPromotionDecision",
+  "schema_version": "1.0.0",
+  "decision_id": "p26h_stage_b_promotion_decision_v1",
+  "paper_id": "paper_26",
+  "step_id": "p26_step_36",
+  "stage_a_summary_ref": "experiments/configs/p26h_stage_a_domain_homeostasis_matrix_summary_v1.json",
+  "stage_a_manifest_ref": "outputs/p26/p26h-stage-a-envelope-matrix-v2/campaign_manifest.json",
+  "decision_status": "promote_selected_pairs_to_three_seed_stage_b",
+  "claim_boundary": "non_promoting_envelope_robustness_and_controlled_deformation_review",
+  "selected_aliases": [
+    {
+      "alias_id": "cell_1_stable",
+      "role": "non_transit_stable_control",
+      "selection_reason": "Retains one stable cell control to distinguish general envelope robustness from transit-specific behavior."
+    },
+    {
+      "alias_id": "cell_3_stable_withtransit",
+      "role": "cell3_transit_variant",
+      "selection_reason": "Stage A showed strong envelope-sensitive spark-proxy/normal-form surface shifts while preserving stability."
+    },
+    {
+      "alias_id": "cell_4_stable_withtransit",
+      "role": "cell4_transit_variant",
+      "selection_reason": "Stage A showed strong envelope-sensitive spark-proxy/normal-form surface shifts while preserving stability."
+    }
+  ],
+  "selected_envelopes": [
+    {
+      "envelope_id": "E0_p26g_fixed_baseline",
+      "role": "fixed_baseline",
+      "selection_reason": "Required reference for stability and diagnostic-surface comparison."
+    },
+    {
+      "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "role": "fast_adaptive_homeostat_pressure",
+      "selection_reason": "Tests whether 21E-style fast adaptive/homeostatic pressure preserves stability across seeds."
+    },
+    {
+      "envelope_id": "E2_adaptive_i3_homeostat_off",
+      "role": "fast_adaptive_without_homeostat_isolation",
+      "selection_reason": "Separates adaptive-domain cadence effects from homeostat-source effects."
+    },
+    {
+      "envelope_id": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "role": "slow_cadence_counterexample",
+      "selection_reason": "Tests whether interval=3 differs from the interval=50 counterexample across seeds."
+    }
+  ],
+  "selected_seeds": [
+    2701,
+    2702,
+    2703
+  ],
+  "stage_b_run_count": 36,
+  "excluded_envelopes": [
+    {
+      "envelope_id": "E3_fixed_domain_homeostat_on",
+      "exclusion_reason": "Stage A homeostat engagement remained effectively zero under fixed domain, making it lower priority than E1/E2/E4."
+    }
+  ],
+  "excluded_aliases": [
+    {
+      "alias_id": "cell_2_stable",
+      "exclusion_reason": "Omitted to keep Stage B bounded; cell_1_stable covers non-transit stable control role."
+    },
+    {
+      "alias_id": "cell_3_stable",
+      "exclusion_reason": "Omitted in favor of cell_3_stable_withtransit because Stage B prioritizes transit-capable aliases."
+    },
+    {
+      "alias_id": "cell_4_stable",
+      "exclusion_reason": "Omitted in favor of cell_4_stable_withtransit because Stage B prioritizes transit-capable aliases."
+    }
+  ],
+  "classification_targets": [
+    "adaptive_domain_fast_cadence_preserves_stability",
+    "fast_cadence_no_instability_preserved",
+    "slow_cadence_no_dt_drop_counterexample",
+    "transit_signal_strengthened_non_promoting",
+    "transit_signal_reversed_or_mixed"
+  ],
+  "success_criteria": [
+    "all selected rows complete without runtime failure",
+    "Appendix-C event/action/split eligibility remains zero or is explicitly reviewed as destabilization",
+    "dt-drop/spark absence is interpreted as stable-cell robustness, not failed spark transfer",
+    "E1/E2/E4 diagnostic-surface differences are reproducible across seeds or recorded as seed-sensitive",
+    "no claim-promoting language is introduced"
+  ],
+  "stage_b_command": "./venv/bin/python experiments/scripts/p26h_run_stage_a_envelope_matrix.py --stage-id stage_b --out-root outputs/p26/p26h-stage-b-envelope-replicate-v1 --field-root outputs/p26/p26h-stage-a-fields-512 --aliases cell_1_stable cell_3_stable_withtransit cell_4_stable_withtransit --envelopes E0_p26g_fixed_baseline E1_p21e_dt_drop_adaptive_homeostat_i3 E2_adaptive_i3_homeostat_off E4_p21e_adaptive_homeostat_i50_counterexample --seeds 2701 2702 2703 --max-workers 4 --cuda-devices 0 1 2 3 --allow-overwrite"
+}

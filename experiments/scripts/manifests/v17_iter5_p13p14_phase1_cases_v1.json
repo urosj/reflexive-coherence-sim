@@ -1,0 +1,102 @@
+{
+  "manifest_id": "v17_iter5_p13p14_phase1_cases_v1",
+  "description": "Phase-1 persistence-safe search: strict-clean by default, low-authority VALUE-homeostat and seed-only rotation sweeps.",
+  "cases": [
+    {
+      "case_id": "baseline-off",
+      "group": "baseline",
+      "preset_name": "baseline_off",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode fixed --homeostat-mode off --homeostat-target A_active --homeostat-setpoint init --homeostat-gain 0.0 --homeostat-cap 0.0 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "rotation-seed-s0p75",
+      "group": "rotation_only",
+      "preset_name": "rotation_seed_0p75_v1",
+      "sim_extra_args": "--rotation-mode seed_only --rot-seed-kind ring --rot-seed-center auto_com --rot-seed-strength 0.75 --rot-seed-radius 0.32 --rot-seed-width 0.03 --closure-mode soft --nonlocal-mode off --domain-mode fixed --homeostat-mode off --homeostat-target A_active --homeostat-setpoint init --homeostat-gain 0.0 --homeostat-cap 0.0 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "rotation-seed-s1p00",
+      "group": "rotation_only",
+      "preset_name": "rotation_seed_1p00_v1",
+      "sim_extra_args": "--rotation-mode seed_only --rot-seed-kind ring --rot-seed-center auto_com --rot-seed-strength 1.0 --rot-seed-radius 0.32 --rot-seed-width 0.03 --closure-mode soft --nonlocal-mode off --domain-mode fixed --homeostat-mode off --homeostat-target A_active --homeostat-setpoint init --homeostat-gain 0.0 --homeostat-cap 0.0 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "rotation-seed-s1p25",
+      "group": "rotation_only",
+      "preset_name": "rotation_seed_1p25_v1",
+      "sim_extra_args": "--rotation-mode seed_only --rot-seed-kind ring --rot-seed-center auto_com --rot-seed-strength 1.25 --rot-seed-radius 0.32 --rot-seed-width 0.03 --closure-mode soft --nonlocal-mode off --domain-mode fixed --homeostat-mode off --homeostat-target A_active --homeostat-setpoint init --homeostat-gain 0.0 --homeostat-cap 0.0 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "homeostat-v-g0p0005-cap0p01-i2",
+      "group": "homeostat_only",
+      "preset_name": "homeostat_value_small_1_v1",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 2 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.0005 --homeostat-cap 0.01 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "homeostat-v-g0p001-cap0p01-i2",
+      "group": "homeostat_only",
+      "preset_name": "homeostat_value_small_2_v1",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 2 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.001 --homeostat-cap 0.01 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "homeostat-v-g0p001-cap0p02-i2",
+      "group": "homeostat_only",
+      "preset_name": "homeostat_value_small_3_v1",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 2 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.001 --homeostat-cap 0.02 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "homeostat-v-g0p002-cap0p02-i2",
+      "group": "homeostat_only",
+      "preset_name": "homeostat_value_small_4_v1",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 2 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.002 --homeostat-cap 0.02 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "homeostat-v-g0p001-cap0p03-i1",
+      "group": "homeostat_only",
+      "preset_name": "homeostat_value_small_5_v1",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 1 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.001 --homeostat-cap 0.03 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "homeostat-v-g0p002-cap0p03-i1",
+      "group": "homeostat_only",
+      "preset_name": "homeostat_value_small_6_v1",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 1 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.002 --homeostat-cap 0.03 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "homeostat-v-g0p0015-cap0p05-i1",
+      "group": "homeostat_only",
+      "preset_name": "homeostat_value_small_7_v1",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 1 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.0015 --homeostat-cap 0.05 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "homeostat-v-g0p0005-cap0p02-i3",
+      "group": "homeostat_only",
+      "preset_name": "homeostat_value_small_8_v1",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 3 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.0005 --homeostat-cap 0.02 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "combined-s0p75-v-g0p001-cap0p02-i2",
+      "group": "combined",
+      "preset_name": "combined_seed075_h1a_v1",
+      "sim_extra_args": "--rotation-mode seed_only --rot-seed-kind ring --rot-seed-center auto_com --rot-seed-strength 0.75 --rot-seed-radius 0.32 --rot-seed-width 0.03 --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 2 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.001 --homeostat-cap 0.02 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "combined-s0p75-v-g0p001-cap0p03-i1",
+      "group": "combined",
+      "preset_name": "combined_seed075_h1b_v1",
+      "sim_extra_args": "--rotation-mode seed_only --rot-seed-kind ring --rot-seed-center auto_com --rot-seed-strength 0.75 --rot-seed-radius 0.32 --rot-seed-width 0.03 --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 1 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.001 --homeostat-cap 0.03 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "combined-s1p00-v-g0p001-cap0p02-i2",
+      "group": "combined",
+      "preset_name": "combined_seed100_h1a_v1",
+      "sim_extra_args": "--rotation-mode seed_only --rot-seed-kind ring --rot-seed-center auto_com --rot-seed-strength 1.0 --rot-seed-radius 0.32 --rot-seed-width 0.03 --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 2 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.001 --homeostat-cap 0.02 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "combined-s1p00-v-g0p001-cap0p03-i1",
+      "group": "combined",
+      "preset_name": "combined_seed100_h1b_v1",
+      "sim_extra_args": "--rotation-mode seed_only --rot-seed-kind ring --rot-seed-center auto_com --rot-seed-strength 1.0 --rot-seed-radius 0.32 --rot-seed-width 0.03 --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 1 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.001 --homeostat-cap 0.03 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    }
+  ]
+}

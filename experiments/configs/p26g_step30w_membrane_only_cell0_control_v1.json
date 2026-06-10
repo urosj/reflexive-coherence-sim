@@ -1,0 +1,108 @@
+{
+  "schema_name": "P26GStep30WMembraneOnlyCell0Control",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30w",
+  "screen_id": "p26g_step30w_membrane_only_cell0_control_v1",
+  "generated_at_utc": "2026-05-09T00:00:00Z",
+  "purpose": "Test whether a membrane-only cell-0-like retained control with the late-30* pressure-buffered membrane can serve as a stable retained-control fallback without solving the nested-cell building-block problem.",
+  "hypothesis": {
+    "basis": "30T-30V showed the nested nucleus/nuclear-membrane stack can leak, but the original Step-30 gate only requires a non-leaky retained control.",
+    "prediction": "If the nested nucleus is the main source of retained-control leakage, removing it and retaining only a pressure-buffered one-compartment membrane should reduce baseline and perturbation split proxies.",
+    "risk": "The nucleus may also provide baseline identity; removing it may make the one-compartment control too weakly anchored at rest."
+  },
+  "inputs": {
+    "original_cell0_ref": "configs/landscapes/cell-0.json",
+    "step30t_record_ref": "experiments/configs/p26g_step30t_residual_tuned_nuclear_membrane_control_v1.json",
+    "step30v_record_ref": "experiments/configs/p26g_step30v_controlled_asymmetry_nuclear_membrane_control_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-membrane-only-cell0-control-30w-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30w-membrane-only-cell0-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30w-membrane-only-cell0-screen-v1/campaign_manifest.json"
+  },
+  "design_summary": {
+    "removes_nucleus": true,
+    "removes_nuclear_membrane": true,
+    "one_compartment_cell": true,
+    "pressure_buffered_outer_membrane": true,
+    "new_primitives_added": false,
+    "angular_modulation_present": false,
+    "localized_counter_support_present": false,
+    "daughter_channel_flux_primitives_present": false,
+    "interior": {
+      "radius": 0.34,
+      "coherence": 0.76
+    },
+    "outer_pressure_buffer_stack": [
+      {"name": "broad_cytoplasmic_pressure_damping_shell", "radii": [0.22, 0.304], "coherence": [0.76, 0.744]},
+      {"name": "outer_cytoplasmic_compliance_gradient", "radii": [0.304, 0.33], "coherence": [0.744, 0.724]},
+      {"name": "outer_pressure_compliance_sheath", "radii": [0.33, 0.366], "coherence": [0.72, 0.69]},
+      {"name": "pressure_buffered_outer_cell_membrane", "radii": [0.34, 0.384], "coherence": [0.76, 0.19]}
+    ]
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 9,
+    "new_cuda_runs_supplemental_corner": 0
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.016666666666666666, "action": 0.01, "split": 0.01, "fit_ok": 0.4426229508196721, "mu080": 0.41935483870967744},
+      "2702": {"event": 0.013333333333333334, "action": 0.006666666666666667, "split": 0.006666666666666667, "fit_ok": 0.45901639344262296, "mu080": 0.25806451612903225},
+      "2703": {"event": 0.01, "action": 0.0016666666666666668, "split": 0.0016666666666666668, "fit_ok": 0.4262295081967213, "mu080": 0.3548387096774194}
+    },
+    "baseline": {
+      "2701": {"event": 0.03, "action": 0.015, "split": 0.015, "fit_ok": 0.36065573770491804, "mu080": 0.2903225806451613},
+      "2702": {"event": 0.023333333333333334, "action": 0.018333333333333333, "split": 0.018333333333333333, "fit_ok": 0.4262295081967213, "mu080": 0.3548387096774194},
+      "2703": {"event": 0.0033333333333333335, "action": 0.0033333333333333335, "split": 0.0033333333333333335, "fit_ok": 0.3442622950819672, "mu080": 0.22580645161290322}
+    },
+    "plus050": {
+      "2701": {"event": 0.0033333333333333335, "action": 0.0, "split": 0.0, "fit_ok": 0.7049180327868853, "mu080": 0.3225806451612903},
+      "2702": {"event": 0.0033333333333333335, "action": 0.0033333333333333335, "split": 0.0033333333333333335, "fit_ok": 0.45901639344262296, "mu080": 0.2903225806451613},
+      "2703": {"event": 0.006666666666666667, "action": 0.0033333333333333335, "split": 0.0033333333333333335, "fit_ok": 0.45901639344262296, "mu080": 0.3548387096774194}
+    }
+  },
+  "comparison_to_prior": {
+    "step30t_baseline_max_split": 0.011666666666666667,
+    "step30w_baseline_max_split": 0.018333333333333333,
+    "step30t_minus025_max_split": 0.01,
+    "step30w_minus025_max_split": 0.01,
+    "step30t_plus050_max_split": 0.0016666666666666668,
+    "step30w_plus050_max_split": 0.0033333333333333335,
+    "step30t_max_split": 0.011666666666666667,
+    "step30w_max_split": 0.018333333333333333,
+    "directional_result": "membrane_only_fallback_avoids_major_pressure_failure_but_worsens_baseline_identity"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "baseline_improved_vs_30t": false,
+    "relief_improved_vs_30t": false,
+    "plus050_improved_vs_30t": false,
+    "membrane_only_fallback_accepted": false,
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "membrane_only_cell0_rejected_baseline_identity_worse_than_nested_cell"
+  },
+  "interpretation": {
+    "primary_finding": "The membrane-only cell-0 fallback did not pass the retained-control gate. Baseline max split increased to 0.018333 compared with 30-T 0.011667.",
+    "secondary_finding": "Pressure loading remained low and no nuclear-ring pressure failure appeared, but baseline identity worsened without the nucleus/nuclear membrane.",
+    "why_it_matters": "The nucleus is not only a leakage source. In the best late-loop candidates it also provides baseline identity. Removing it gives a simpler control, but not a more stable one under the current detector envelope.",
+    "design_inference": "The retained-control path should not simply fall back to membrane-only cell-0. The strongest current path remains the pressure-buffered nuclear membrane family, with either controlled asymmetry interpolation or later smaller-nucleus-area testing.",
+    "program_inference": "This ablation separates the two questions: membrane buffering is useful, but a one-compartment membrane-only PDE cell is not enough to replace the nested cell as a robust retained control."
+  },
+  "non_claims": [
+    "Step 30-W does not close Step 30.",
+    "Step 30-W does not justify checking Step 31.",
+    "Step 30-W does not permit replacing the retained control.",
+    "Step 30-W is a retained-control ablation/fallback test, not evidence that nested-cell geometry is unnecessary.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

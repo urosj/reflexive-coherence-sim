@@ -1,0 +1,196 @@
+{
+  "schema_name": "P26GFamilyA6PositiveRobustnessScreenSummary",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_29f",
+  "summary_id": "p26g_family_a6_positive_robustness_screen_summary_v1",
+  "purpose": "Evaluate whether the A6 balanced-relief candidate clears the positive-only robustness screen after the A5 near miss.",
+  "inputs": {
+    "prediction_record_ref": "experiments/configs/p26g_family_a6_prediction_record_v1.json",
+    "static_review_ref": "experiments/configs/p26g_family_a6_positive_robustness_screen_static_review_v1.json",
+    "a5_summary_ref": "experiments/configs/p26g_family_a5_positive_robustness_screen_summary_v1.json"
+  },
+  "screen_scope": {
+    "lanes": [
+      "positive"
+    ],
+    "seeds": [
+      2701,
+      2702,
+      2703
+    ],
+    "perturbations": [
+      -0.025,
+      0.0,
+      0.05
+    ],
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "detector_or_solver_changed": false,
+    "control_or_holdout_lanes_run": false
+  },
+  "acceptance_rule": "A6 clears only if every seed and perturbation has nonzero Appendix-C event, action, and split fractions.",
+  "candidate_result": {
+    "candidate_id": "a6_balanced_relief",
+    "campaign_manifest_ref": "outputs/p26/p26g-family-a6-balanced-relief-positive-robustness-screen-v1/campaign_manifest.json",
+    "run_count": 9,
+    "technical_status": "pass",
+    "positive_only_triplet_pass_count": 8,
+    "positive_only_triplet_run_count": 9,
+    "clears_positive_only_screen": false,
+    "minimum_fractions": {
+      "event": 0.0,
+      "action": 0.0,
+      "split": 0.0
+    },
+    "failed_runs": [
+      {
+        "run_id": "minus025-positive-seed-2702",
+        "seed": 2702,
+        "perturbation": -0.025,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.0,
+        "appendix_c_action_seedable_action_fraction": 0.0,
+        "appendix_c_split_execution_eligible_fraction": 0.0,
+        "normal_form_authoritative_fit_ok_fraction": 0.5737704918032787,
+        "normal_form_sigma080_mu_positive_fraction": 0.0,
+        "hook_stream": "outputs/p26/p26g-family-a6-balanced-relief-positive-robustness-screen-v1/minus025-positive-seed-2702/telemetry/simulation-v22-cuda-seed-2702-1777991099-199293.jsonl",
+        "pass_positive_only_triplet": false
+      }
+    ],
+    "runs": [
+      {
+        "run_id": "minus025-positive-seed-2701",
+        "seed": 2701,
+        "perturbation": -0.025,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.09166666666666666,
+        "appendix_c_action_seedable_action_fraction": 0.03333333333333333,
+        "appendix_c_split_execution_eligible_fraction": 0.03333333333333333,
+        "normal_form_authoritative_fit_ok_fraction": 0.47540983606557374,
+        "normal_form_sigma080_mu_positive_fraction": 0.03225806451612903,
+        "hook_stream": "outputs/p26/p26g-family-a6-balanced-relief-positive-robustness-screen-v1/minus025-positive-seed-2701/telemetry/simulation-v22-cuda-seed-2701-1777991099-199290.jsonl",
+        "pass_positive_only_triplet": true
+      },
+      {
+        "run_id": "minus025-positive-seed-2702",
+        "seed": 2702,
+        "perturbation": -0.025,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.0,
+        "appendix_c_action_seedable_action_fraction": 0.0,
+        "appendix_c_split_execution_eligible_fraction": 0.0,
+        "normal_form_authoritative_fit_ok_fraction": 0.5737704918032787,
+        "normal_form_sigma080_mu_positive_fraction": 0.0,
+        "hook_stream": "outputs/p26/p26g-family-a6-balanced-relief-positive-robustness-screen-v1/minus025-positive-seed-2702/telemetry/simulation-v22-cuda-seed-2702-1777991099-199293.jsonl",
+        "pass_positive_only_triplet": false
+      },
+      {
+        "run_id": "minus025-positive-seed-2703",
+        "seed": 2703,
+        "perturbation": -0.025,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.09166666666666666,
+        "appendix_c_action_seedable_action_fraction": 0.041666666666666664,
+        "appendix_c_split_execution_eligible_fraction": 0.041666666666666664,
+        "normal_form_authoritative_fit_ok_fraction": 0.5901639344262295,
+        "normal_form_sigma080_mu_positive_fraction": 0.0967741935483871,
+        "hook_stream": "outputs/p26/p26g-family-a6-balanced-relief-positive-robustness-screen-v1/minus025-positive-seed-2703/telemetry/simulation-v22-cuda-seed-2703-1777991099-199292.jsonl",
+        "pass_positive_only_triplet": true
+      },
+      {
+        "run_id": "plus000-positive-seed-2701",
+        "seed": 2701,
+        "perturbation": 0.0,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.06333333333333334,
+        "appendix_c_action_seedable_action_fraction": 0.021666666666666667,
+        "appendix_c_split_execution_eligible_fraction": 0.021666666666666667,
+        "normal_form_authoritative_fit_ok_fraction": 0.29508196721311475,
+        "normal_form_sigma080_mu_positive_fraction": 0.0967741935483871,
+        "hook_stream": "outputs/p26/p26g-family-a6-balanced-relief-positive-robustness-screen-v1/plus000-positive-seed-2701/telemetry/simulation-v22-cuda-seed-2701-1777991099-199291.jsonl",
+        "pass_positive_only_triplet": true
+      },
+      {
+        "run_id": "plus000-positive-seed-2702",
+        "seed": 2702,
+        "perturbation": 0.0,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.06666666666666667,
+        "appendix_c_action_seedable_action_fraction": 0.02,
+        "appendix_c_split_execution_eligible_fraction": 0.02,
+        "normal_form_authoritative_fit_ok_fraction": 0.26229508196721313,
+        "normal_form_sigma080_mu_positive_fraction": 0.0967741935483871,
+        "hook_stream": "outputs/p26/p26g-family-a6-balanced-relief-positive-robustness-screen-v1/plus000-positive-seed-2702/telemetry/simulation-v22-cuda-seed-2702-1777991441-203446.jsonl",
+        "pass_positive_only_triplet": true
+      },
+      {
+        "run_id": "plus000-positive-seed-2703",
+        "seed": 2703,
+        "perturbation": 0.0,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.09833333333333333,
+        "appendix_c_action_seedable_action_fraction": 0.03,
+        "appendix_c_split_execution_eligible_fraction": 0.03,
+        "normal_form_authoritative_fit_ok_fraction": 0.3442622950819672,
+        "normal_form_sigma080_mu_positive_fraction": 0.1935483870967742,
+        "hook_stream": "outputs/p26/p26g-family-a6-balanced-relief-positive-robustness-screen-v1/plus000-positive-seed-2703/telemetry/simulation-v22-cuda-seed-2703-1777991443-203486.jsonl",
+        "pass_positive_only_triplet": true
+      },
+      {
+        "run_id": "plus050-positive-seed-2701",
+        "seed": 2701,
+        "perturbation": 0.05,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.07666666666666666,
+        "appendix_c_action_seedable_action_fraction": 0.018333333333333333,
+        "appendix_c_split_execution_eligible_fraction": 0.018333333333333333,
+        "normal_form_authoritative_fit_ok_fraction": 0.45901639344262296,
+        "normal_form_sigma080_mu_positive_fraction": 0.1935483870967742,
+        "hook_stream": "outputs/p26/p26g-family-a6-balanced-relief-positive-robustness-screen-v1/plus050-positive-seed-2701/telemetry/simulation-v22-cuda-seed-2701-1777991443-203518.jsonl",
+        "pass_positive_only_triplet": true
+      },
+      {
+        "run_id": "plus050-positive-seed-2702",
+        "seed": 2702,
+        "perturbation": 0.05,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.09833333333333333,
+        "appendix_c_action_seedable_action_fraction": 0.015,
+        "appendix_c_split_execution_eligible_fraction": 0.015,
+        "normal_form_authoritative_fit_ok_fraction": 0.4426229508196721,
+        "normal_form_sigma080_mu_positive_fraction": 0.22580645161290322,
+        "hook_stream": "outputs/p26/p26g-family-a6-balanced-relief-positive-robustness-screen-v1/plus050-positive-seed-2702/telemetry/simulation-v22-cuda-seed-2702-1777991451-203787.jsonl",
+        "pass_positive_only_triplet": true
+      },
+      {
+        "run_id": "plus050-positive-seed-2703",
+        "seed": 2703,
+        "perturbation": 0.05,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.09833333333333333,
+        "appendix_c_action_seedable_action_fraction": 0.016666666666666666,
+        "appendix_c_split_execution_eligible_fraction": 0.016666666666666666,
+        "normal_form_authoritative_fit_ok_fraction": 0.4262295081967213,
+        "normal_form_sigma080_mu_positive_fraction": 0.1935483870967742,
+        "hook_stream": "outputs/p26/p26g-family-a6-balanced-relief-positive-robustness-screen-v1/plus050-positive-seed-2703/telemetry/simulation-v22-cuda-seed-2703-1777991776-207947.jsonl",
+        "pass_positive_only_triplet": true
+      }
+    ]
+  },
+  "classification": "near_miss_opposite_edge_failure_no_strict_positive_only_pass",
+  "primary_findings": [
+    "A6 fixed the A5 +5% seed-2703 action/split dropout: all +5% runs now have nonzero event/action/split fractions.",
+    "A6 reintroduced a negative-loading failure at -2.5% seed 2702, where event/action/split all drop to zero.",
+    "The transition from A5 to A6 confirms a narrow relief-band tuning window: stronger relief protects negative loading but can suppress +5% seed-2703 action/split; weaker relief restores +5% but can lose -2.5% seed-2702.",
+    "A6 remains positive-lane-only and does not address Step-30 control leakage."
+  ],
+  "next_design_implication": "The next candidate should interpolate between A5 and A6 rather than change unrelated geometry: relief width/coherence should move slightly back toward A5, e.g. around width 0.01925 and coherence 0.2325, while preserving A6 success at +5% seed 2703.",
+  "claim_boundary": {
+    "claim_upgrade_allowed": false,
+    "full_step30_pass_claimed": false,
+    "reason": "A6 did not clear strict positive-only robustness and retained-control leakage remains outside Step-29-F scope."
+  }
+}

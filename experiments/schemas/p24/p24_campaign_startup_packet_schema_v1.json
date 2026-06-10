@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_campaign_startup_packet_schema_v1",
+  "title": "p24_campaign_startup_packet_schema_v1",
+  "description": "Schema for emitted startup snapshot packet per P24 campaign.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "campaign_id",
+    "generated_at_utc",
+    "mode",
+    "authoritativeness",
+    "campaign_conversion_required",
+    "startup_packet",
+    "startup_packet_hash",
+    "lineage_summary",
+    "preflight_errors",
+    "preflight_warnings"
+  ],
+  "properties": {
+    "schema_id": {"type": "string", "const": "p24_campaign_startup_packet_schema_v1"},
+    "policy_id": {"type": "string"},
+    "campaign_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "mode": {
+      "type": "string",
+      "enum": ["campaign", "probe"]
+    },
+    "authoritativeness": {
+      "type": "string",
+      "enum": [
+        "authoritative_campaign",
+        "non_authoritative_probe"
+      ]
+    },
+    "campaign_conversion_required": {"type": "boolean"},
+    "startup_packet": {"type": "object", "additionalProperties": true},
+    "startup_packet_hash": {"type": "string"},
+    "lineage_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selected_tier",
+        "selected_prior_band",
+        "selected_prior_registry_policy_id",
+        "selected_comparator_package_id",
+        "selected_window_profile",
+        "selected_checkpoint_profile",
+        "selected_search_budget_profile_id",
+        "policy_bundle_hash"
+      ],
+      "properties": {
+        "selected_tier": {"type": "string"},
+        "selected_prior_band": {"type": "string"},
+        "selected_prior_registry_policy_id": {"type": "string"},
+        "selected_comparator_package_id": {"type": "string"},
+        "selected_window_profile": {"type": "string"},
+        "selected_checkpoint_profile": {"type": "string"},
+        "selected_search_budget_profile_id": {"type": "string"},
+        "policy_bundle_hash": {"type": "string"}
+      }
+    },
+    "preflight_errors": {"type": "array", "items": {"type": "string"}},
+    "preflight_warnings": {"type": "array", "items": {"type": "string"}}
+  }
+}

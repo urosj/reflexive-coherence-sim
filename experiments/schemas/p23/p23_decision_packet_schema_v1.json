@@ -1,0 +1,23 @@
+{
+  "schema_id": "p23_decision_packet_schema_v1",
+  "version": 1,
+  "kind": "schema_stub",
+  "description": "P23 integrated decision packet schema stub (P0 imports only, no detector logic).",
+  "required_top_level_fields": [
+    "schema_id",
+    "row_id",
+    "decision_label_policy_id",
+    "decision_label",
+    "explore_only",
+    "claim_lane_allowed",
+    "authoritative_case",
+    "non_authoritative_probe_case",
+    "packet_hash"
+  ],
+  "allowed_decision_labels": [
+    "level_b_only",
+    "level_ij_only",
+    "level_c_not_reached",
+    "level_c_supported_explore_only"
+  ]
+}

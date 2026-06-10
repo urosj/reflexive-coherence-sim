@@ -1,0 +1,244 @@
+{
+  "schema_id": "p26f_p20_p24_attachment_inventory_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "inventory_id": "p26f_p20_p24_attachment_inventory_step19_2_positive_v1",
+  "generated_at_utc": "2026-05-04T00:00:00Z",
+  "lane_id": "p26_spindle_transfer_mediation_lane",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "rich_region_descriptor_ref": "experiments/configs/p26_rich_region_descriptor_canonical_positive_v1.json",
+  "p25_authority_refs": [
+    "experiments/papers/25C-ConservedIdentity-ClaimLanguageReference.md",
+    "experiments/papers/25D-ConservedIdentity-AuthorityOrderAndClaimPrecedence.md",
+    "experiments/papers/25E-ConservedIdentity-EvidenceClassMapping.md",
+    "experiments/papers/25G-ConservedIdentity-FixedSubstrateProjectionBoundary.md",
+    "experiments/papers/25J-ConservedIdentity-CollapseAsCommitment-FormalizationNote.md",
+    "experiments/papers/25K-ConservedIdentity-SparkHierarchyReferenceCard.md",
+    "experiments/papers/25O-ConservedIdentity-CounterexamplePreservationLock.md"
+  ],
+  "p25_attachment_policy": {
+    "authority_order_applied": true,
+    "claim_language_control_applied": true,
+    "evidence_class_control_applied": true,
+    "fixed_substrate_caution_required": true,
+    "same_scope_retained_negative_required_for_candidate_wording": true,
+    "claim_promotion_allowed_by_inventory": false,
+    "p25_generates_evidence_families": false,
+    "p25_role": "classification_authority_and_claim_governance_only"
+  },
+  "step19_2_input_refs": {
+    "campaign_summary": "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+    "seed_review": "experiments/configs/p26_step19_2_positive_stability_seed_review_v1.json",
+    "positive_bridge": "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_positive_after_step19_2_artifact_unblocked_v1.json",
+    "holdout_bridge": "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_2_v1.json",
+    "positive_runtime_geometry_diagnostics": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_positive_v1.json",
+    "positive_event_artifact_package": "experiments/configs/p26_event_artifact_package_canonical_positive_after_step19_2_v1.json"
+  },
+  "output_roots_inspected": [
+    {
+      "path": "outputs/p20/",
+      "exists": false,
+      "finding": "no repo-local P20 output root exists for this scope"
+    },
+    {
+      "path": "outputs/p21/",
+      "exists": false,
+      "finding": "no repo-local P21 output root exists for this scope; older P21-era outputs are under non-matching v21/p21e scopes"
+    },
+    {
+      "path": "outputs/p22/",
+      "exists": true,
+      "finding": "P22 outputs exist but are older/non-P26 scopes; Step-19.2 P26 summary is the matching source data"
+    },
+    {
+      "path": "outputs/p23/",
+      "exists": true,
+      "finding": "P23 outputs exist but do not provide a native Step-19.2 spindle attachment"
+    },
+    {
+      "path": "outputs/p24/",
+      "exists": true,
+      "finding": "P24 governed outputs exist but Step-19.2 campaign summary is the matching comparator source data"
+    }
+  ],
+  "config_patterns_inspected": [
+    "experiments/configs/*p20*",
+    "experiments/configs/*p21*",
+    "experiments/configs/*p22*",
+    "experiments/configs/*p23*",
+    "experiments/configs/*p24*"
+  ],
+  "family_records": [
+    {
+      "family": "p20_perturb_return",
+      "source_paper": "paper_20",
+      "classification": "requires_new_minimal_run",
+      "candidate_artifact_refs": [],
+      "source_data_refs": [
+        "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+        "experiments/configs/p26_step19_2_positive_stability_seed_review_v1.json"
+      ],
+      "scope_checks": {
+        "lane_id_match": true,
+        "runtime_code_surface_match": true,
+        "diagnostic_pack_match": true,
+        "comparator_bundle_match": true,
+        "descriptor_scope_match": true,
+        "retained_negative_scope_match": true,
+        "seed_replicate_scope_match": true
+      },
+      "p25_evidence_classification": "needs_rerun",
+      "p25_evidence_class_basis": "No P20 perturb/return artifact exists in the Step-19.2 spindle scope; P25 classifies this as unavailable until the empirical family run exists.",
+      "p25_claim_ceiling": "not_available",
+      "fixed_substrate_caution": true,
+      "counterexample_ref": "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_2_v1.json",
+      "holdout_evidence_classification": "needs_rerun",
+      "p25_claim_boundary": "No perturb/return evidence is attached yet; Paper-25 authority rules permit only a planned evidence-family run, not claim support.",
+      "reason_codes": [
+        "paper20_artifact_not_attached",
+        "perturb_return_not_present_in_step19_2_summary",
+        "new_minimal_run_required"
+      ],
+      "next_action": "run_minimal_p20_perturb_return_panel"
+    },
+    {
+      "family": "p21_spark_proxy_sensitivity",
+      "source_paper": "paper_21",
+      "classification": "requires_new_minimal_run",
+      "candidate_artifact_refs": [],
+      "source_data_refs": [
+        "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+        "experiments/configs/p26_step19_2_positive_stability_seed_review_v1.json"
+      ],
+      "scope_checks": {
+        "lane_id_match": true,
+        "runtime_code_surface_match": true,
+        "diagnostic_pack_match": true,
+        "comparator_bundle_match": true,
+        "descriptor_scope_match": true,
+        "retained_negative_scope_match": true,
+        "seed_replicate_scope_match": true
+      },
+      "p25_evidence_classification": "needs_rerun",
+      "p25_evidence_class_basis": "No P21 spark-proxy sensitivity artifact exists in the Step-19.2 spindle scope; P25 classifies this as unavailable until the empirical family run exists.",
+      "p25_claim_ceiling": "not_available",
+      "fixed_substrate_caution": true,
+      "counterexample_ref": "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_2_v1.json",
+      "holdout_evidence_classification": "needs_rerun",
+      "p25_claim_boundary": "No spark-proxy sensitivity artifact is attached yet; Paper-25 spark wording remains unavailable beyond non-promoting candidate evidence.",
+      "reason_codes": [
+        "paper21_artifact_not_attached",
+        "spark_proxy_sensitivity_not_present_in_step19_2_summary",
+        "new_minimal_run_required"
+      ],
+      "next_action": "run_minimal_p21_spark_proxy_sensitivity_panel_or_record_threshold_scope_blocker"
+    },
+    {
+      "family": "p22_normal_form_witness",
+      "source_paper": "paper_22",
+      "classification": "requires_adapter_record",
+      "candidate_artifact_refs": [],
+      "source_data_refs": [
+        "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+        "experiments/configs/p26_step19_2_positive_stability_seed_review_v1.json"
+      ],
+      "scope_checks": {
+        "lane_id_match": true,
+        "runtime_code_surface_match": true,
+        "diagnostic_pack_match": true,
+        "comparator_bundle_match": true,
+        "descriptor_scope_match": true,
+        "retained_negative_scope_match": true,
+        "seed_replicate_scope_match": true
+      },
+      "p25_evidence_classification": "candidate",
+      "p25_evidence_class_basis": "Step-19.2 has matching-scope normal-form witness fields, but the native P22 attachment shape is still missing.",
+      "p25_claim_ceiling": "candidate_continuation_support_only",
+      "fixed_substrate_caution": true,
+      "counterexample_ref": "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_2_v1.json",
+      "holdout_evidence_classification": "diagnostic",
+      "p25_claim_boundary": "Step-19.2 has fixed-detector normal-form witness fields, but needs a native P22-style adapter before replacing the bridge placeholder; it does not certify spark, collapse, or commitment.",
+      "reason_codes": [
+        "native_family_shape_missing",
+        "normal_form_witness_enabled_in_step19_2_summary",
+        "p26_summary_requires_p22_adapter"
+      ],
+      "next_action": "build_p22_witness_adapter_record"
+    },
+    {
+      "family": "p23_basin_split_validation",
+      "source_paper": "paper_23",
+      "classification": "requires_adapter_record",
+      "candidate_artifact_refs": [],
+      "source_data_refs": [
+        "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+        "experiments/configs/p26_step19_2_positive_stability_seed_review_v1.json"
+      ],
+      "scope_checks": {
+        "lane_id_match": true,
+        "runtime_code_surface_match": true,
+        "diagnostic_pack_match": true,
+        "comparator_bundle_match": true,
+        "descriptor_scope_match": true,
+        "retained_negative_scope_match": true,
+        "seed_replicate_scope_match": true
+      },
+      "p25_evidence_classification": "candidate",
+      "p25_evidence_class_basis": "Step-19.2 has matching-scope split-eligible fractions and retained-negative discrimination, but the native P23 attachment shape is still missing.",
+      "p25_claim_ceiling": "candidate_continuation_support_only",
+      "fixed_substrate_caution": true,
+      "counterexample_ref": "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_2_v1.json",
+      "holdout_evidence_classification": "diagnostic",
+      "p25_claim_boundary": "Step-19.2 has split-eligible fractions and retained-negative discrimination, but needs a native P23-style adapter; it does not certify a split-capable branch.",
+      "reason_codes": [
+        "native_family_shape_missing",
+        "split_fraction_present_in_step19_2_summary",
+        "p26_summary_requires_p23_adapter"
+      ],
+      "next_action": "build_p23_split_validation_adapter_record"
+    },
+    {
+      "family": "p24_comparator_control",
+      "source_paper": "paper_24",
+      "classification": "requires_adapter_record",
+      "candidate_artifact_refs": [],
+      "source_data_refs": [
+        "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+        "experiments/configs/p26_step19_2_positive_stability_seed_review_v1.json",
+        "outputs/p26/step19-2-positive-stability-campaign-v1/campaign_manifest.json"
+      ],
+      "scope_checks": {
+        "lane_id_match": true,
+        "runtime_code_surface_match": true,
+        "diagnostic_pack_match": true,
+        "comparator_bundle_match": true,
+        "descriptor_scope_match": true,
+        "retained_negative_scope_match": true,
+        "seed_replicate_scope_match": true
+      },
+      "p25_evidence_classification": "strong_candidate",
+      "p25_evidence_class_basis": "Step-19.2 has matching-scope same-seed control/positive/holdout comparator evidence with three replicates per lane, but it still needs a native P24-style governed attachment.",
+      "p25_claim_ceiling": "candidate_continuation_support_only",
+      "fixed_substrate_caution": true,
+      "counterexample_ref": "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_2_v1.json",
+      "holdout_evidence_classification": "diagnostic",
+      "p25_claim_boundary": "Step-19.2 has same-seed control/positive/holdout comparator evidence, but it must be normalized as a P24-style governed attachment; it remains non-promoting until bridge and audit gates consume it.",
+      "reason_codes": [
+        "native_family_shape_missing",
+        "same_seed_control_positive_holdout_panel_present",
+        "p26_summary_requires_p24_adapter"
+      ],
+      "next_action": "build_p24_governed_campaign_adapter_record"
+    }
+  ],
+  "inventory_status": "complete_non_promoting",
+  "claim_support_allowed": false,
+  "non_claims": [
+    "This inventory does not attach evidence to the Step-15 bridge.",
+    "This inventory does not promote candidate event language, spark language, collapse language, commitment language, or PyGRC-equivalent graph-event semantics.",
+    "P25 authority and evidence-class rules remain binding for all downstream adapter records and minimal runs."
+  ]
+}

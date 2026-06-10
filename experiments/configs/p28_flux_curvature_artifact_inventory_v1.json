@@ -1,0 +1,482 @@
+{
+  "schema_name": "p28_flux_curvature_artifact_inventory",
+  "schema_version": "1.0.0",
+  "paper_id": "P28",
+  "step_id": "28A-Step3",
+  "generated_at_local": "2026-05-10",
+  "purpose": "Inventory existing P26G/P26H artifacts before implementing the Paper-28 flux-curvature analyzer.",
+  "inventory_status": "complete_for_initial_retrospective_target_set",
+  "analyzer_coding_allowed": false,
+  "blocking_next_steps": [
+    "Step 3B must lock flux-source and sign-convention policy.",
+    "Step 4 must lock mask extraction and mask-comparability policy.",
+    "Step 6 must lock the report contract."
+  ],
+  "global_findings": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "core_runtime_change_required": false,
+    "stored_flux_components_found": true,
+    "stored_flux_component_keys": [
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_J_postclamp__J_mag_field"
+    ],
+    "stored_gradient_keys_found": true,
+    "stored_gradient_component_keys": [
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "stored_c_field_key_found": true,
+    "stored_c_field_key": "post_core_pre_closure__C_field",
+    "stored_operator_proxy_keys_found": true,
+    "stored_operator_proxy_keys": [
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_rb_trace_field",
+      "post_g_postblend__G_frob_field"
+    ],
+    "runtime_field_resolution": "128x128",
+    "source_field_resolution": "512x512",
+    "resolution_note": "The simulator stores runtime telemetry fields at 128x128 even when source fields were authored at 512x512. This is a readback persistence choice caused by RC_READBACK_FIELD_DOWNSAMPLE=4, not a PDE evolution change. Paper-28 masks must be generated or projected in telemetry coordinates before regional scoring.",
+    "resolution_evidence_boundary": [
+      "Retrospective 28* analysis may support broad-region diagnostics: whole-field, nucleus/membrane/support, corridor/non-corridor, stable/leaky, and transit/non-transit.",
+      "Retrospective 28* analysis must not overclaim fine component-level mechanisms for thin valleys, membrane layers, separatrices, or small reserve shoulders unless those masks remain well resolved after projection to 128x128.",
+      "Lower-downsample or full-resolution telemetry should be considered only after the existing retrospective analysis identifies a specific unresolved fine-geometry question."
+    ],
+    "minimum_supported_layer_after_step3": "L0_candidate",
+    "higher_layer_support_after_step3": {
+      "L1": "candidate_from_C_snapshots_after_hessian_stability_check",
+      "L2": "candidate_from_C_snapshots_after_hessian_stability_and_C_convention_checks",
+      "L3": "candidate_for_step10_cadence_campaigns_only; exploratory for step50 cadence campaigns",
+      "L4": "candidate_only_for_trace-level induced-geometry proxies; full operator alignment requires Step 3B/6 policy"
+    }
+  },
+  "field_key_contract_observed": {
+    "required_for_L0": [
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field",
+      "post_core_pre_closure__C_field"
+    ],
+    "common_auxiliary_fields": [
+      "post_J_postclamp__J_mag_field",
+      "post_core_pre_closure__M_field",
+      "post_core_pre_closure__spark_active_mask_field",
+      "post_core_pre_closure__spark_interface_mask_field",
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_rb_trace_field",
+      "post_g_postblend__G_frob_field"
+    ]
+  },
+  "targets": [
+    {
+      "target_id": "p26g_step30_full_a10_control30ac_panel",
+      "roles": [
+        "stable_positive",
+        "retained_control",
+        "holdout"
+      ],
+      "primary_use": "Main retrospective discrimination target for A10 positive, 30AC retained control, and holdout.",
+      "summary_ref": "experiments/configs/p26g_step30_full_control30ac_robustness_summary_v1.json",
+      "campaign_ref": "outputs/p26/p26g-step30-full-a10-control30ac-p20-robustness-v1",
+      "landscape_refs": [
+        "configs/landscapes/p26g-family-a10-basin-ecology-routeb-positive-v1.json",
+        "configs/landscapes/p26g-family-a10-pressure-lobe-circularized-cell1-control-30ac-v1.json"
+      ],
+      "run_count": 27,
+      "lanes": [
+        "control",
+        "positive",
+        "holdout"
+      ],
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "perturbations": [
+        -0.025,
+        0.0,
+        0.05
+      ],
+      "steps": 600,
+      "telemetry_field_shape": "60x128x128",
+      "telemetry_step_cadence": 10,
+      "flux_source": "stored",
+      "gradient_source": "stored",
+      "c_source": "stored",
+      "mask_source_candidate": "reconstructed_from_landscape_and_initial_field",
+      "max_supported_metric_layer": "L2_candidate; L3_candidate if cadence is accepted by Step 3B/6",
+      "notes": [
+        "Best initial target for stable-vs-control-vs-holdout comparison.",
+        "Contains stored flux and gradient fields, so L0 does not require operator reconstruction.",
+        "Regional masks must account for 512x512 authored sources vs 128x128 telemetry fields."
+      ]
+    },
+    {
+      "target_id": "p26g_step30ac_retained_control_screen",
+      "roles": [
+        "stable_retained_control"
+      ],
+      "primary_use": "Sign-convention calibration candidate and stable-control comparison surface.",
+      "summary_ref": null,
+      "related_summary_refs": [
+        "experiments/configs/p26g_step30_full_control30ac_robustness_summary_v1.json"
+      ],
+      "campaign_ref": "outputs/p26/p26g-step30ac-pressure-lobe-circularized-screen-v1",
+      "landscape_refs": [
+        "configs/landscapes/p26g-family-a10-pressure-lobe-circularized-cell1-control-30ac-v1.json",
+        "configs/landscapes/cell-1-stable.json"
+      ],
+      "run_count": 9,
+      "lanes": [
+        "control"
+      ],
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "perturbations": [
+        -0.025,
+        0.0,
+        0.05
+      ],
+      "steps": 600,
+      "telemetry_field_shape": "60x128x128",
+      "telemetry_step_cadence": 10,
+      "flux_source": "stored",
+      "gradient_source": "stored",
+      "c_source": "stored",
+      "mask_source_candidate": "reconstructed_from_landscape_and_initial_field",
+      "max_supported_metric_layer": "L2_candidate; L3_candidate if cadence is accepted by Step 3B/6",
+      "notes": [
+        "Recommended calibration surface for support-preserving flow sign before interpreting tension.",
+        "No standalone 30AC summary config was found during inventory; the run directory and full Step-30 summary preserve the relevant context."
+      ]
+    },
+    {
+      "target_id": "p26g_a10_positive_incremental_screen",
+      "roles": [
+        "stable_positive",
+        "pre_full_panel_positive"
+      ],
+      "primary_use": "Positive-only A10 mechanism comparison against A9 and earlier failures.",
+      "summary_ref": "experiments/configs/p26g_family_a10_positive_robustness_screen_summary_v1.json",
+      "campaign_ref": "outputs/p26/p26g-family-a10-basin-ecology-positive-seeds2702-2703-screen-v1",
+      "landscape_refs": [
+        "configs/landscapes/p26g-family-a10-basin-ecology-routeb-positive-v1.json"
+      ],
+      "run_count": "incremental; seed2701 probe plus seed2702/2703 screen",
+      "lanes": [
+        "positive"
+      ],
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "perturbations": [
+        -0.025,
+        0.0,
+        0.05
+      ],
+      "steps": 600,
+      "telemetry_field_shape": "128x128 runtime fields when present",
+      "telemetry_step_cadence": 10,
+      "flux_source": "stored_when_fields_present",
+      "gradient_source": "stored_when_fields_present",
+      "c_source": "stored_when_fields_present",
+      "mask_source_candidate": "reconstructed_from_landscape_and_initial_field",
+      "max_supported_metric_layer": "L2_candidate for runs with field telemetry",
+      "notes": [
+        "Useful for A10 design-history explanation, but the full Step-30 panel is cleaner for lane-comparable analysis."
+      ]
+    },
+    {
+      "target_id": "p26g_a9_positive_robustness_screen",
+      "roles": [
+        "pre_A10_positive",
+        "known_brittle_positive"
+      ],
+      "primary_use": "A9 vs A10 comparison for why reserve shoulders and basin ecology mattered.",
+      "summary_ref": "experiments/configs/p26g_family_a9_positive_robustness_screen_summary_v1.json",
+      "campaign_ref": "outputs/p26/p26g-family-a9-counterpart-buffered-relief-positive-robustness-screen-v1",
+      "landscape_refs": [
+        "configs/landscapes/p26g-family-a9-counterpart-buffered-relief-routeb-positive-v1.json"
+      ],
+      "run_count": 9,
+      "lanes": [
+        "positive"
+      ],
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "perturbations": [
+        -0.025,
+        0.0,
+        0.05
+      ],
+      "steps": 600,
+      "telemetry_field_shape": "60x128x128",
+      "telemetry_step_cadence": 10,
+      "flux_source": "stored",
+      "gradient_source": "stored",
+      "c_source": "stored",
+      "mask_source_candidate": "reconstructed_from_landscape_and_initial_field",
+      "max_supported_metric_layer": "L2_candidate; L3_candidate if cadence is accepted by Step 3B/6",
+      "notes": [
+        "Primary pre-A10 comparator for detecting underload/overload instability signatures."
+      ]
+    },
+    {
+      "target_id": "p26g_step30w_membrane_only_leaky_control",
+      "roles": [
+        "rejected_control",
+        "leaky_control_candidate"
+      ],
+      "primary_use": "Boundary case for membrane-only design that did not retain the desired control behavior.",
+      "summary_ref": "experiments/configs/p26g_step30w_membrane_only_cell0_control_v1.json",
+      "campaign_ref": "outputs/p26/p26g-step30w-membrane-only-cell0-screen-v1",
+      "landscape_refs": [
+        "configs/landscapes/p26g-family-a10-membrane-only-cell0-control-30w-v1.json"
+      ],
+      "run_count": 9,
+      "lanes": [
+        "control"
+      ],
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "perturbations": [
+        -0.025,
+        0.0,
+        0.05
+      ],
+      "steps": 600,
+      "telemetry_field_shape": "60x128x128",
+      "telemetry_step_cadence": 10,
+      "flux_source": "stored",
+      "gradient_source": "stored",
+      "c_source": "stored",
+      "mask_source_candidate": "reconstructed_from_landscape_and_initial_field",
+      "max_supported_metric_layer": "L2_candidate; L3_candidate if cadence is accepted by Step 3B/6",
+      "notes": [
+        "Useful for testing whether Paper-28 tension metrics separate leaky controls from stable controls."
+      ]
+    },
+    {
+      "target_id": "p26g_step30p_distributed_identity_gradient_leaky_control",
+      "roles": [
+        "rejected_control",
+        "leaky_control_candidate"
+      ],
+      "primary_use": "Boundary case for distributed identity-gradient control design.",
+      "summary_ref": "experiments/configs/p26g_step30p_distributed_identity_gradient_control_v1.json",
+      "campaign_ref": "outputs/p26/p26g-step30p-distributed-identity-gradient-screen-v1",
+      "landscape_refs": [
+        "configs/landscapes/p26g-family-a10-distributed-identity-gradient-cell1-control-30p-v1.json"
+      ],
+      "run_count": 9,
+      "lanes": [
+        "control"
+      ],
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "perturbations": [
+        -0.025,
+        0.0,
+        0.05
+      ],
+      "steps": 600,
+      "telemetry_field_shape": "60x128x128",
+      "telemetry_step_cadence": 10,
+      "flux_source": "stored",
+      "gradient_source": "stored",
+      "c_source": "stored",
+      "mask_source_candidate": "reconstructed_from_landscape_and_initial_field",
+      "max_supported_metric_layer": "L2_candidate; L3_candidate if cadence is accepted by Step 3B/6",
+      "notes": [
+        "Useful for testing whether alignment/tension identifies control leakage caused by over-distributed interior support."
+      ]
+    },
+    {
+      "target_id": "p26g_b17_cell3_stable_withtransit_probe",
+      "roles": [
+        "cell_3_stable_withtransit",
+        "transport_signal_candidate"
+      ],
+      "primary_use": "Transit-bearing comparator against stable non-transit cell-3.",
+      "summary_ref": "experiments/configs/p26g_step33_b17_transport_probe_summary_v1.json",
+      "campaign_ref": "outputs/p26/p26g-step33b17-serial-east-south-bias-cell3-transport-probe-v1",
+      "landscape_refs": [
+        "configs/landscapes/p26g-step33b17-serial-east-south-bias-cell3-control-v1.json",
+        "configs/landscapes/cell-3-stable-withtransit.json"
+      ],
+      "run_count": 1,
+      "lanes": [
+        "control"
+      ],
+      "seeds": [
+        2701
+      ],
+      "perturbations": [
+        0.0
+      ],
+      "steps": 600,
+      "telemetry_field_shape": "60x128x128",
+      "telemetry_step_cadence": 10,
+      "flux_source": "stored",
+      "gradient_source": "stored",
+      "c_source": "stored",
+      "mask_source_candidate": "reconstructed_from_landscape_and_initial_field",
+      "max_supported_metric_layer": "L2_candidate; L3_candidate if cadence is accepted by Step 3B/6",
+      "notes": [
+        "Summary file name is reserved here but was not found during inventory.",
+        "Numeric telemetry exists and can be used after summary-reference repair or direct campaign manifest inspection."
+      ]
+    },
+    {
+      "target_id": "p26g_b21_cell4_stable_withtransit_probe",
+      "roles": [
+        "cell_4_stable_withtransit",
+        "transport_signal_candidate"
+      ],
+      "primary_use": "Transit-bearing comparator against stable non-transit cell-4.",
+      "summary_ref": "experiments/configs/p26g_step33_b21_transport_probe_summary_v1.json",
+      "campaign_ref": "outputs/p26/p26g-step33b21-hub-pressure-rectifier-cell4-transport-probe-v1",
+      "landscape_refs": [
+        "configs/landscapes/p26g-step33b21-hub-pressure-rectifier-cell4-control-v1.json",
+        "configs/landscapes/cell-4-stable-withtransit.json"
+      ],
+      "run_count": 1,
+      "lanes": [
+        "control"
+      ],
+      "seeds": [
+        2701
+      ],
+      "perturbations": [
+        0.0
+      ],
+      "steps": 600,
+      "telemetry_field_shape": "60x128x128",
+      "telemetry_step_cadence": 10,
+      "flux_source": "stored",
+      "gradient_source": "stored",
+      "c_source": "stored",
+      "mask_source_candidate": "reconstructed_from_landscape_and_initial_field",
+      "max_supported_metric_layer": "L2_candidate; L3_candidate if cadence is accepted by Step 3B/6",
+      "notes": [
+        "Summary file name is reserved here but was not found during inventory.",
+        "Numeric telemetry exists and can be used after summary-reference repair or direct campaign manifest inspection."
+      ]
+    },
+    {
+      "target_id": "p26h_stage_a_envelope_matrix",
+      "roles": [
+        "domain_envelope_comparison",
+        "stable_alias_panel"
+      ],
+      "primary_use": "Envelope comparison for stable aliases under fixed/adaptive/homeostasis/P21E-style settings.",
+      "summary_ref": "experiments/configs/p26h_stage_a_domain_homeostasis_matrix_summary_v1.json",
+      "campaign_ref": "outputs/p26/p26h-stage-a-envelope-matrix-v2",
+      "landscape_refs": [
+        "configs/landscapes/cell-1-stable.json",
+        "configs/landscapes/cell-2-stable.json",
+        "configs/landscapes/cell-3-stable.json",
+        "configs/landscapes/cell-3-stable-withtransit.json",
+        "configs/landscapes/cell-4-stable.json",
+        "configs/landscapes/cell-4-stable-withtransit.json"
+      ],
+      "run_count": 30,
+      "lanes": [
+        "stable_cell_aliases"
+      ],
+      "seeds": [
+        2701
+      ],
+      "perturbations": [
+        0.0
+      ],
+      "steps": 600,
+      "telemetry_field_shape": "12x128x128",
+      "telemetry_step_cadence": 50,
+      "flux_source": "stored",
+      "gradient_source": "stored",
+      "c_source": "stored",
+      "mask_source_candidate": "reconstructed_from_landscape_and_initial_field",
+      "max_supported_metric_layer": "L2_candidate; L3_exploratory_due_to_coarser_cadence",
+      "notes": [
+        "Best target for asking whether flux-curvature alignment changes under runtime envelopes.",
+        "Coarser telemetry cadence makes curvature-update claims weaker than Step-30/33 campaigns."
+      ]
+    },
+    {
+      "target_id": "p26h_stage_b_envelope_replicates",
+      "roles": [
+        "domain_envelope_comparison",
+        "seed_replicate_panel"
+      ],
+      "primary_use": "Replicate stability comparison for selected stable aliases and envelopes.",
+      "summary_ref": "experiments/configs/p26h_stage_b_envelope_replicate_summary_v1.json",
+      "campaign_ref": "outputs/p26/p26h-stage-b-envelope-replicate-v1",
+      "landscape_refs": [
+        "configs/landscapes/cell-1-stable.json",
+        "configs/landscapes/cell-3-stable-withtransit.json",
+        "configs/landscapes/cell-4-stable-withtransit.json"
+      ],
+      "run_count": 36,
+      "lanes": [
+        "stable_cell_aliases"
+      ],
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "perturbations": [
+        0.0
+      ],
+      "steps": 600,
+      "telemetry_field_shape": "12x128x128",
+      "telemetry_step_cadence": 50,
+      "flux_source": "stored",
+      "gradient_source": "stored",
+      "c_source": "stored",
+      "mask_source_candidate": "reconstructed_from_landscape_and_initial_field",
+      "max_supported_metric_layer": "L2_candidate; L3_exploratory_due_to_coarser_cadence",
+      "notes": [
+        "Best target for seed-replicate comparison after L0/L1/L2 are validated on cleaner Step-30/33 cadence artifacts."
+      ]
+    }
+  ],
+  "unavailable_or_deferred_targets": [
+    {
+      "target_id": "B17_B21_summary_records",
+      "status": "summary_refs_not_found",
+      "impact": "Numeric telemetry exists, but Step-7 comparisons should either repair summary refs or cite campaign manifests directly."
+    },
+    {
+      "target_id": "whole_project_P20_P24_evidence_families",
+      "status": "out_of_scope_for_step3",
+      "impact": "Paper 28 uses P26G/P26H runtime fields first; P20-P24 bridge artifacts can be linked later as context, not as flux-curvature inputs."
+    }
+  ],
+  "step3_conclusion": {
+    "retrospective_analysis_feasible": true,
+    "new_simulation_required_before_L0": false,
+    "stored_flux_policy_needed": true,
+    "sign_convention_policy_needed": true,
+    "mask_projection_policy_needed": true,
+    "recommended_next_step": "28A-Step3B",
+    "step3b_policy_ref": "experiments/configs/p28_flux_reconstruction_sign_policy_v1.json"
+  }
+}

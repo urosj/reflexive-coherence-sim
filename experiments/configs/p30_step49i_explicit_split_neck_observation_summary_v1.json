@@ -1,0 +1,67 @@
+{
+  "assigned_classes": [
+    "step49i_explicit_split_neck_observation_boundary",
+    "step49i_no_cuda_dispatched_due_to_control_boundary",
+    "step49i_event_action_targets_are_coordinate_aware",
+    "step49i_prepare_hash_selection_is_available",
+    "step49i_feedback_neck_direct_placement_not_expressible_in_v22",
+    "step49i_selector_only_split_neck_possible_in_v22"
+  ],
+  "claim_boundary": {
+    "classification_only_no_cuda": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_commitment_promotion": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "paper_30_extension_only": true,
+    "post_split_geometry_not_run_in_49i": true,
+    "simulator_v22_unchanged": true
+  },
+  "classification": {
+    "direct_feedback_neck_placement_expressible_in_v22": false,
+    "event_action_coordinates_available": true,
+    "feedback_map_directly_uses_primary_targets": false,
+    "prepare_hash_can_select_targeted_state": true,
+    "result_interpretation": "49I finds an implementation boundary before running a new CUDA condition. v22 action/prepare telemetry is coordinate-aware: action preview derives daughter target coordinates from the normal-form candidate, and the prepare hash includes primary daughter targets. But the split-feedback coefficient map is not directly placed at those coordinates. The map builder creates a centered two-lobe coefficient field from a digest, and the digest used to seed that map is coefficient_map_digest first; that basis does not include primary_targets. Therefore unchanged v22 supports selector-only split-neck work, not direct feedback-neck placement. The next v22-safe experiment can select prepare hashes whose observed event/action target lies near a measured polarity neck, then classify the result. A true placement intervention would require an explicit new simulator/policy branch, not a hidden P30 edit.",
+    "selector_only_split_neck_condition_available_in_v22": true
+  },
+  "code_audit": {
+    "direct_feedback_neck_placement_expressible": false,
+    "facts": {
+      "action_preview_uses_normal_form_candidate_xy": true,
+      "coefficient_map_basis_includes_primary_targets": false,
+      "coefficient_map_digest_has_priority_as_seed": true,
+      "feedback_map_constructed_centered_from_digest": true,
+      "owner_and_daughter_digests_include_primary_targets": true,
+      "prepare_hash_includes_primary_daughter_targets": true
+    },
+    "line_references": {
+      "action_preview": 6140,
+      "coefficient_map_basis": 7169,
+      "feedback_latch_seed_priority": 5954,
+      "feedback_map_builder": 5877,
+      "feedback_resolver": 7044,
+      "prepare_hash_payload": 1962
+    },
+    "selector_only_split_neck_condition_available": true,
+    "sim_v22": "simulations/active/simulation-v22-cuda.py"
+  },
+  "date": "2026-05-25",
+  "intro": "Step 49I uses the corrected step naming: this is 49I, not 49H-B.\n\n49G/49H say the next useful object is an explicit split-neck observation\ncondition: place or select split events relative to a measured polarity neck,\nthen classify the post-split geometry. Before running CUDA, 49I checks whether\nthat condition is actually expressible by v22 as implemented.\n\nThe point is not to ask whether split-neck placement would be desirable. It is\nto separate three implementation surfaces:\n\n  event/action target coordinates,\n  prepare-hash selection over existing field states,\n  split-feedback coefficient geometry.\n\nIf v22 only supports selection over observed prepare states, 49I should say so.\nIf it supports direct feedback-neck placement, then the next run can use that\ncontrol. The audit keeps the P30 rule intact: prove what v22 actually does, not\nwhat we wish the split layer meant.\n",
+  "method": {
+    "cuda_dispatched": false,
+    "mode": "implementation_backed_observation_condition_audit",
+    "simulator_modified": false,
+    "simulator_source": "simulations/active/simulation-v22-cuda.py"
+  },
+  "next_recommended_step": "Within unchanged v22, run a selector-only split-neck cohort: select prepare hashes whose action target/primary daughter relation is nearest a measured polarity neck, then execute the existing feedback layer and classify outcomes. Do not describe it as direct feedback-neck placement unless v22 is explicitly branched.",
+  "schema_name": "P30Step49IExplicitSplitNeckObservationSummary",
+  "schema_version": "1.0.0",
+  "source_step49h_summary": "outputs/p30/step49h-compact-selector-enrichment-v1/p30_step49h_compact_selector_enrichment_summary.json",
+  "source_step49h_verdict": "step49h_late_low_delta_compact_pair_surface_with_early_high_delta_exception_non_promoting",
+  "status": "completed_implementation_boundary_audit_no_cuda",
+  "verdict": "step49i_direct_feedback_neck_placement_not_expressible_selector_only_boundary_non_promoting"
+}

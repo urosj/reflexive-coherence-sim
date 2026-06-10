@@ -1,0 +1,99 @@
+{
+  "schema_name": "P26GStep30LDistributedComplianceCell1Control",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30l",
+  "screen_id": "p26g_step30l_distributed_compliance_cell1_control_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Test a structural retained-control pivot after Steps 30-J and 30-K showed that fine tuning shifted leakage between edge corners rather than eliminating it.",
+  "structural_decision": {
+    "reason": "30-J and 30-K imply that the dual sheath/collar architecture can clean some regimes while moving split-proxy leakage into other seed/perturbation corners.",
+    "decision": "Replace the distinct dual mechanism with distributed compliance: multiple weak low-contrast annular bands from nucleus to membrane.",
+    "expected_effect": "Distributed compliance should reduce sharp separatrix/support formation and lower edge-corner brittleness.",
+    "risk": "If the bands are too permissive, leakage may become broad and low-level rather than concentrated in edge corners."
+  },
+  "inputs": {
+    "step30j_record_ref": "experiments/configs/p26g_step30j_prediction_driven_dual_buffer_tuning_v1.json",
+    "step30k_record_ref": "experiments/configs/p26g_step30k_targeted_inner_collar_tuning_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-distributed-compliance-cell1-control-30l-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30l-distributed-compliance-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30l-distributed-compliance-screen-v1/campaign_manifest.json",
+    "supplemental_corner_manifest_ref": "outputs/p26/p26g-step30l-distributed-compliance-screen-plus050-seed2703-v1/campaign_manifest.json"
+  },
+  "design_review": {
+    "replaces_dual_sheath_collar_mechanism": true,
+    "uses_distributed_low_contrast_bands": true,
+    "angular_modulation_removed": true,
+    "localized_counter_support_present": false,
+    "distinct_strong_collar_present": false,
+    "preserves_cell1_equivalent_role": true,
+    "preserves_cell_like_carrier": true,
+    "preserves_nucleus_like_role_region": true,
+    "preserves_envelope_like_boundary": true,
+    "authored_daughter_basins_present": false,
+    "authored_valley_or_channel_routes_present": false,
+    "authored_initial_flux_present": false
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 8,
+    "new_cuda_runs_supplemental_corner": 1
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.05333333333333334, "action": 0.03333333333333333, "split": 0.03333333333333333, "fit_ok": 0.5737704918032787, "mu080": 0.41935483870967744},
+      "2702": {"event": 0.02, "action": 0.011666666666666667, "split": 0.011666666666666667, "fit_ok": 0.8032786885245902, "mu080": 0.45161290322580644},
+      "2703": {"event": 0.04666666666666667, "action": 0.02666666666666667, "split": 0.02666666666666667, "fit_ok": 0.5737704918032787, "mu080": 0.5161290322580645}
+    },
+    "baseline": {
+      "2701": {"event": 0.03, "action": 0.011666666666666667, "split": 0.011666666666666667, "fit_ok": 0.5737704918032787, "mu080": 0.25806451612903225},
+      "2702": {"event": 0.02, "action": 0.01, "split": 0.01, "fit_ok": 0.6721311475409836, "mu080": 0.3870967741935484},
+      "2703": {"event": 0.023333333333333334, "action": 0.011666666666666667, "split": 0.011666666666666667, "fit_ok": 0.5409836065573771, "mu080": 0.25806451612903225}
+    },
+    "plus050": {
+      "2701": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.7540983606557377, "mu080": 0.0967741935483871},
+      "2702": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.7704918032786885, "mu080": 0.25806451612903225},
+      "2703": {"event": 0.01, "action": 0.005, "split": 0.005, "fit_ok": 0.7377049180327869, "mu080": 0.1935483870967742}
+    }
+  },
+  "comparison_to_prior": {
+    "step30k_max_split": 0.04833333333333333,
+    "step30l_max_split": 0.03333333333333333,
+    "step30k_baseline_clean": true,
+    "step30l_baseline_clean": false,
+    "step30k_edge_failures": ["minus025_seed2701", "plus050_seed2703"],
+    "step30l_edge_failures": ["minus025_all_seeds", "baseline_all_seeds", "plus050_seed2703_low"],
+    "directional_result": "distributed_compliance_reduced_peak_edge_brittleness_but_broadened_low_level_baseline_and_relief_leakage"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "structural_pivot_reduced_peak_split": true,
+    "structural_pivot_broadened_low_level_leakage": true,
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "distributed_compliance_rejected_peak_reduced_but_leakage_broadened"
+  },
+  "interpretation": {
+    "primary_finding": "Distributed compliance reduced the worst split-proxy peak and avoided the sharp seed-corner swap seen in 30-J/30-K.",
+    "blocking_finding": "The candidate still fails because baseline and -2.5 percent leakage became broad and nonzero across all seeds.",
+    "why_it_matters": "The structural pivot was directionally useful but too permissive. It suggests the missing mechanism is not simply distributed compliance, but distributed compliance with stronger central identity or stricter outer containment.",
+    "design_inference": "The next structural candidate should keep the distributed-band idea but raise central cohesion or reduce total permissive mass so baseline and relief do not become broadly detector-legible.",
+    "program_inference": "This is evidence that retained-control design is a structural PDE-geometry problem, not just fine tuning. The control needs a compliance architecture that damps perturbations without creating broad detector-legible support."
+  },
+  "non_claims": [
+    "Step 30-L does not close Step 30.",
+    "Step 30-L does not justify checking Step 31.",
+    "Step 30-L does not permit replacing the retained control.",
+    "Step 30-L is evidence about retained-control structural design, not evidence for claim promotion.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

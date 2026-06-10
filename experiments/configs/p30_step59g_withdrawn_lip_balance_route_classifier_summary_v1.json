@@ -1,0 +1,128 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "source_59c_expected_class": true,
+    "source_59f_expected_class": true,
+    "three_rows_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 59G classifies the 59F CUDA result through the Step 59 balance ladder.\n\n59F reused the interface-lip execution mechanism with a weaker 0.10 shoulder\ntransfer. The older 55J ladder can tell whether oriented-material coupling\nchanged, but Step 59 needs the balance-property question:\n\n  did the candidate co-form material and balance?\n  did it remain balance-without-material?\n  did it recover material but lose balance?\n  did it reach the post90 recovery classifier?\n\nThis is analysis-only over the 59F field dumps.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "balance_rows": [
+      {
+        "ambient85_component": -0.0003309120606126953,
+        "ambient85_dj_mean": -0.00033355021150782704,
+        "balance_margin": 0.0008847910939948633,
+        "balance_margin_nonnegative": true,
+        "band_dj_mean_85_90": -5.873087502550334e-05,
+        "component_class": "balance_without_material",
+        "cuda_device": "0",
+        "mass85": 3.2835781574249268,
+        "mass90": 3.659721612930298,
+        "material85_cell_fraction": 0.007909306617453203,
+        "material85_component": 0.0002721811021314018,
+        "material85_dj_mean": 0.03441276401281357,
+        "material_available": false,
+        "post90_j_delta_90_95": 0.002768427017144859,
+        "post90_j_outward_mean_90": -0.002418175805360079,
+        "post90_j_outward_mean_95": 0.00035025121178478,
+        "post90_material_recovery_pass": false,
+        "route_class": "material_led_against_ambient_drag",
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2752",
+        "seed": 2752,
+        "status": "pass"
+      },
+      {
+        "ambient85_component": -0.0010902789020417328,
+        "ambient85_dj_mean": -0.0010998478392139077,
+        "balance_margin": 9.81228076852858e-05,
+        "balance_margin_nonnegative": true,
+        "band_dj_mean_85_90": -0.0008453991613350809,
+        "component_class": "balance_without_material",
+        "cuda_device": "1",
+        "mass85": 2.185096025466919,
+        "mass90": 2.161210775375366,
+        "material85_cell_fraction": 0.008700237279198523,
+        "material85_component": 0.0002448794763705173,
+        "material85_dj_mean": 0.028146298602223396,
+        "material_available": false,
+        "post90_j_delta_90_95": -0.0003603491059038788,
+        "post90_j_outward_mean_90": -0.0004670889175031334,
+        "post90_j_outward_mean_95": -0.0008274380234070122,
+        "post90_material_recovery_pass": false,
+        "route_class": "material_led_against_ambient_drag",
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2753",
+        "seed": 2753,
+        "status": "pass"
+      },
+      {
+        "ambient85_component": -0.0015647028028808344,
+        "ambient85_dj_mean": -0.0015755024505779147,
+        "balance_margin": 0.00014088954776525497,
+        "balance_margin_nonnegative": true,
+        "band_dj_mean_85_90": -0.0008026324212551117,
+        "component_class": "balance_without_material",
+        "cuda_device": "2",
+        "mass85": 1.3246254920959473,
+        "mass90": 1.0275691747665405,
+        "material85_cell_fraction": 0.006854732401792776,
+        "material85_component": 0.0007620700786021338,
+        "material85_dj_mean": 0.11117430031299591,
+        "material_available": false,
+        "post90_j_delta_90_95": -0.0015649571432732046,
+        "post90_j_outward_mean_90": 0.002224963391199708,
+        "post90_j_outward_mean_95": 0.0006600062479265034,
+        "post90_material_recovery_pass": false,
+        "route_class": "material_led_against_ambient_drag",
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2754",
+        "seed": 2754,
+        "status": "pass"
+      }
+    ],
+    "component_class_counts": {
+      "balance_without_material": 3
+    },
+    "interpretation": "59G evaluates the withdrawn-lip candidate against the Step 59 balance property. This is the relevant classification for the naturalization arc; the older OM lift is secondary.",
+    "material_balance_count": 0,
+    "mean_balance_margin": 0.0003746011498151347,
+    "mean_mass85": 2.264433224995931,
+    "mean_mass90": 2.2828338543574014,
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Decide whether the 0.10 withdrawn-lip candidate is a useful coformation route, a control, or evidence that lip withdrawal still does not naturalize balance.",
+      "step_id": "59H",
+      "title": "Withdrawn Lip Coformation Verdict"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "withdrawn_lip_remains_balance_without_material",
+    "recovery_count": 0,
+    "route_class_counts": {
+      "material_led_against_ambient_drag": 3
+    },
+    "thresholds": {
+      "approach_material_available": 6.056342601776123,
+      "post90_material_floor": 7.333425045013428,
+      "turning_approach_noncollapsing": -0.0009435219690203667
+    }
+  },
+  "schema_name": "P30Step59GWithdrawnLipBalanceRouteClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_56i_summary": "outputs/p30/step56i-post90-recovery-boundary-backtest-v1/p30_step56i_post90_recovery_boundary_backtest_summary.json",
+    "source_58b_summary": "outputs/p30/step58b-emergence-condition-margin-audit-v1/p30_step58b_emergence_condition_margin_audit_summary.json",
+    "source_59c_summary": "outputs/p30/step59c-balance-failure-mode-decomposition-v1/p30_step59c_balance_failure_mode_decomposition_summary.json",
+    "source_59f_summary": "outputs/p30/step59f-withdrawn-interface-lip-coformation-cuda-test-v1/p30_step59f_withdrawn_interface_lip_coformation_cuda_test_summary.json"
+  },
+  "verdict": "step59g_withdrawn_lip_remains_balance_without_material_non_promoting"
+}

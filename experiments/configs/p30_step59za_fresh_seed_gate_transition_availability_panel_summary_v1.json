@@ -1,0 +1,347 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "all_loaded_runs_passed": true,
+    "component_summaries_loaded": true,
+    "expected_rows_loaded": true,
+    "fixed_selector_no_repair": true,
+    "source_59z_expected_class": true,
+    "transition_rows_classified": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 59ZA is the A2 fresh-seed availability test defined by 59Z.\n\nIt does not repair mass, edge margin, or opposition. It reruns two historically\nselected families with fresh seeds and applies the fixed 59X selector:\n\n  mass floor crosses from step80 to step85\n  edge margin is retained from step80 to step85\n  opposition is present at step85\n\nThe output is selector availability evidence only, not a generator,\nnaturalization, or abundance proof.\n",
+  "phase_status": "completed_bounded_cuda_then_classifier",
+  "post_result_classification": {
+    "component_runs": [
+      {
+        "command": null,
+        "component": "53f",
+        "family": "53F_baseline_exact_c0_ring6_cap30",
+        "returncode": 0,
+        "seeds": [
+          2761,
+          2762,
+          2763
+        ],
+        "summary_config": "outputs/p30/step59za-fresh-seed-gate-transition-availability-panel-v1/component_configs/53f_summary.json",
+        "summary_path": "outputs/p30/step59za-fresh-seed-gate-transition-availability-panel-v1/component_runs/53f/p30_step59za_component_53f_fresh_seed_selector_availability_summary.json"
+      },
+      {
+        "command": null,
+        "component": "54f",
+        "family": "54F_baseline_early_route_availability",
+        "returncode": 0,
+        "seeds": [
+          2764,
+          2765,
+          2766
+        ],
+        "summary_config": "outputs/p30/step59za-fresh-seed-gate-transition-availability-panel-v1/component_configs/54f_summary.json",
+        "summary_path": "outputs/p30/step59za-fresh-seed-gate-transition-availability-panel-v1/component_runs/54f/p30_step59za_component_54f_fresh_seed_selector_availability_summary.json"
+      }
+    ],
+    "family_counts": {
+      "53F_baseline_exact_c0_ring6_cap30": {
+        "selected": 0,
+        "total": 3
+      },
+      "54F_baseline_early_route_availability": {
+        "selected": 0,
+        "total": 3
+      }
+    },
+    "fresh_row_count": 6,
+    "interpretation": "59ZA is the first native-availability panel for the 59X selector. It tests whether fresh seeds in historically selected families produce the transition without direct feature repair.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Classify 59ZA as fresh availability, family-limited rarity, or absence before any broader regime design.",
+      "step_id": "59ZB",
+      "title": "Fresh-Seed Availability Result Classifier"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "fresh_seed_gate_transition_selector_not_available_in_small_panel",
+    "selected_count": 0,
+    "selected_families": [],
+    "transition_class_counts": {
+      "margin_opposition_without_mass_crossing": 1,
+      "selector_absent_sparse_or_subthreshold": 5
+    },
+    "transition_rows": [
+      {
+        "component": "53f",
+        "family": "53F_baseline_exact_c0_ring6_cap30",
+        "field_dump": "outputs/p30/step59za-fresh-seed-gate-transition-availability-panel-v1/component_runs/53f/prepare_search/53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2761/telemetry/simulation-v22-cuda-seed-2761-1780231489-145246.fields.npz",
+        "gate_opposition": true,
+        "gate_window": {
+          "ambient_component": -0.00045311956896846624,
+          "band_dj_mean": 0.00034635880729183555,
+          "edge_margin": 0.0012898807763122022,
+          "edge_margin_pass": true,
+          "mass": 4.1788482666015625,
+          "mass_floor_pass": false,
+          "material_cell_fraction": 0.012654890587925125,
+          "material_component": 0.0007994787503822542,
+          "next_step": 90,
+          "opposed_components": true,
+          "relation_pass": false,
+          "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2761",
+          "step": 85
+        },
+        "margin_retained": false,
+        "mass_floor_crossing": false,
+        "pre_window": {
+          "ambient_component": -0.001052230906287528,
+          "band_dj_mean": -0.0015423677396029234,
+          "edge_margin": -0.0005988457705825567,
+          "edge_margin_pass": false,
+          "mass": 2.78238582611084,
+          "mass_floor_pass": false,
+          "material_cell_fraction": 0.009754811494858951,
+          "material_component": -0.000490136917964343,
+          "next_step": 85,
+          "opposed_components": false,
+          "relation_pass": false,
+          "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2761",
+          "step": 80
+        },
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2761",
+        "run_status": "pass",
+        "seed": 2761,
+        "selector_pass": false,
+        "transition_class": "selector_absent_sparse_or_subthreshold"
+      },
+      {
+        "component": "53f",
+        "family": "53F_baseline_exact_c0_ring6_cap30",
+        "field_dump": "outputs/p30/step59za-fresh-seed-gate-transition-availability-panel-v1/component_runs/53f/prepare_search/53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2762/telemetry/simulation-v22-cuda-seed-2762-1780231489-145247.fields.npz",
+        "gate_opposition": false,
+        "gate_window": {
+          "ambient_component": -0.0012042442768946734,
+          "band_dj_mean": -0.0015968356747180223,
+          "edge_margin": -0.0006533137056976557,
+          "edge_margin_pass": false,
+          "mass": 3.716982364654541,
+          "mass_floor_pass": false,
+          "material_cell_fraction": 0.011600316372264698,
+          "material_component": -0.0003925909703430952,
+          "next_step": 90,
+          "opposed_components": false,
+          "relation_pass": false,
+          "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2762",
+          "step": 85
+        },
+        "margin_retained": false,
+        "mass_floor_crossing": false,
+        "pre_window": {
+          "ambient_component": -0.0015933988981720894,
+          "band_dj_mean": -0.001239007688127458,
+          "edge_margin": -0.0002954857191070914,
+          "edge_margin_pass": false,
+          "mass": 3.036719799041748,
+          "mass_floor_pass": false,
+          "material_cell_fraction": 0.011073029264434485,
+          "material_component": 0.0003543904961145493,
+          "next_step": 85,
+          "opposed_components": true,
+          "relation_pass": false,
+          "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2762",
+          "step": 80
+        },
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2762",
+        "run_status": "pass",
+        "seed": 2762,
+        "selector_pass": false,
+        "transition_class": "selector_absent_sparse_or_subthreshold"
+      },
+      {
+        "component": "53f",
+        "family": "53F_baseline_exact_c0_ring6_cap30",
+        "field_dump": "outputs/p30/step59za-fresh-seed-gate-transition-availability-panel-v1/component_runs/53f/prepare_search/53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2763/telemetry/simulation-v22-cuda-seed-2763-1780231489-145245.fields.npz",
+        "gate_opposition": true,
+        "gate_window": {
+          "ambient_component": 0.001327563169594749,
+          "band_dj_mean": 0.00038312230026349425,
+          "edge_margin": 0.001326644269283861,
+          "edge_margin_pass": true,
+          "mass": 3.251142978668213,
+          "mass_floor_pass": false,
+          "material_cell_fraction": 0.011336672818349592,
+          "material_component": -0.0009444396370261193,
+          "next_step": 90,
+          "opposed_components": true,
+          "relation_pass": false,
+          "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2763",
+          "step": 85
+        },
+        "margin_retained": true,
+        "mass_floor_crossing": false,
+        "pre_window": {
+          "ambient_component": 0.0001643671692422555,
+          "band_dj_mean": 0.0002014117781072855,
+          "edge_margin": 0.0011449337471276522,
+          "edge_margin_pass": true,
+          "mass": 3.900888204574585,
+          "mass_floor_pass": false,
+          "material_cell_fraction": 0.014500395465330872,
+          "material_component": 3.7045331979737634e-05,
+          "next_step": 85,
+          "opposed_components": false,
+          "relation_pass": false,
+          "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2763",
+          "step": 80
+        },
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2763",
+        "run_status": "pass",
+        "seed": 2763,
+        "selector_pass": false,
+        "transition_class": "margin_opposition_without_mass_crossing"
+      },
+      {
+        "component": "54f",
+        "family": "54F_baseline_early_route_availability",
+        "field_dump": "outputs/p30/step59za-fresh-seed-gate-transition-availability-panel-v1/component_runs/54f/prepare_search/54f_prepare_54F_baseline_early_route_availability_seed2764/telemetry/simulation-v22-cuda-seed-2764-1780231788-146454.fields.npz",
+        "gate_opposition": false,
+        "gate_window": {
+          "ambient_component": 0.0007306624239922255,
+          "band_dj_mean": 0.0008434388437308371,
+          "edge_margin": 0.0017869608127512038,
+          "edge_margin_pass": true,
+          "mass": 4.373788833618164,
+          "mass_floor_pass": false,
+          "material_cell_fraction": 0.013182177695755339,
+          "material_component": 0.000112776657050309,
+          "next_step": 90,
+          "opposed_components": false,
+          "relation_pass": false,
+          "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2764",
+          "step": 85
+        },
+        "margin_retained": false,
+        "mass_floor_crossing": false,
+        "pre_window": {
+          "ambient_component": -0.0012779189448046426,
+          "band_dj_mean": -0.0026950398460030556,
+          "edge_margin": -0.001751517876982689,
+          "edge_margin_pass": false,
+          "mass": 3.0348007678985596,
+          "mass_floor_pass": false,
+          "material_cell_fraction": 0.010809385710519377,
+          "material_component": -0.0014171212471603184,
+          "next_step": 85,
+          "opposed_components": false,
+          "relation_pass": false,
+          "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2764",
+          "step": 80
+        },
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2764",
+        "run_status": "pass",
+        "seed": 2764,
+        "selector_pass": false,
+        "transition_class": "selector_absent_sparse_or_subthreshold"
+      },
+      {
+        "component": "54f",
+        "family": "54F_baseline_early_route_availability",
+        "field_dump": "outputs/p30/step59za-fresh-seed-gate-transition-availability-panel-v1/component_runs/54f/prepare_search/54f_prepare_54F_baseline_early_route_availability_seed2765/telemetry/simulation-v22-cuda-seed-2765-1780231788-146453.fields.npz",
+        "gate_opposition": true,
+        "gate_window": {
+          "ambient_component": -0.0016257466680588554,
+          "band_dj_mean": -0.0012148012174293399,
+          "edge_margin": -0.0002712792484089732,
+          "edge_margin_pass": false,
+          "mass": 2.4563145637512207,
+          "mass_floor_pass": false,
+          "material_cell_fraction": 0.009754811494858951,
+          "material_component": 0.00041094561510874293,
+          "next_step": 90,
+          "opposed_components": true,
+          "relation_pass": false,
+          "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2765",
+          "step": 85
+        },
+        "margin_retained": false,
+        "mass_floor_crossing": false,
+        "pre_window": {
+          "ambient_component": -0.0003871203170939637,
+          "band_dj_mean": -0.00018238929624203593,
+          "edge_margin": 0.0007611326727783307,
+          "edge_margin_pass": true,
+          "mass": 1.7439169883728027,
+          "mass_floor_pass": false,
+          "material_cell_fraction": 0.00896388083311363,
+          "material_component": 0.00020473098714811144,
+          "next_step": 85,
+          "opposed_components": true,
+          "relation_pass": false,
+          "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2765",
+          "step": 80
+        },
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2765",
+        "run_status": "pass",
+        "seed": 2765,
+        "selector_pass": false,
+        "transition_class": "selector_absent_sparse_or_subthreshold"
+      },
+      {
+        "component": "54f",
+        "family": "54F_baseline_early_route_availability",
+        "field_dump": "outputs/p30/step59za-fresh-seed-gate-transition-availability-panel-v1/component_runs/54f/prepare_search/54f_prepare_54F_baseline_early_route_availability_seed2766/telemetry/simulation-v22-cuda-seed-2766-1780231788-146455.fields.npz",
+        "gate_opposition": false,
+        "gate_window": {
+          "ambient_component": -0.0011130129619698697,
+          "band_dj_mean": -0.0012782871490344405,
+          "edge_margin": -0.00033476518001407385,
+          "edge_margin_pass": false,
+          "mass": 3.575242519378662,
+          "mass_floor_pass": false,
+          "material_cell_fraction": 0.012654890587925125,
+          "material_component": -0.0001652741531190538,
+          "next_step": 90,
+          "opposed_components": false,
+          "relation_pass": false,
+          "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2766",
+          "step": 85
+        },
+        "margin_retained": false,
+        "mass_floor_crossing": false,
+        "pre_window": {
+          "ambient_component": 0.000627386498777159,
+          "band_dj_mean": 0.00039118435233831406,
+          "edge_margin": 0.0013347063213586807,
+          "edge_margin_pass": true,
+          "mass": 2.271250009536743,
+          "mass_floor_pass": false,
+          "material_cell_fraction": 0.009491167940943844,
+          "material_component": -0.00023620241146555306,
+          "next_step": 85,
+          "opposed_components": true,
+          "relation_pass": false,
+          "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2766",
+          "step": 80
+        },
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2766",
+        "run_status": "pass",
+        "seed": 2766,
+        "selector_pass": false,
+        "transition_class": "selector_absent_sparse_or_subthreshold"
+      }
+    ],
+    "turning_threshold": -0.0009435219690203667
+  },
+  "schema_name": "P30Step59ZAFreshSeedGateTransitionAvailabilityPanelSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_58j": "outputs/p30/step58j-subregion-balance-route-classifier-v1/p30_step58j_subregion_balance_route_classifier_summary.json",
+    "source_59z": "outputs/p30/step59z-gate-transition-native-availability-boundary-v1/p30_step59z_gate_transition_native_availability_boundary_summary.json"
+  },
+  "verdict": "step59za_fresh_seed_gate_transition_selector_not_available_in_small_panel_non_promoting"
+}

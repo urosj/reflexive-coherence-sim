@@ -1,0 +1,306 @@
+{
+  "schema_id": "p29_step4_perturbation_exposure_protocol_v1",
+  "schema_version": 1,
+  "paper_id": "P29",
+  "step_id": "4",
+  "generated_at_utc": "2026-05-13T00:00:00Z",
+  "purpose": "Define the first Paper 29 perturbation, exposure, recovery, same-perturbation equivalence, response-window, and state-preservation policy before controls, schema, runner, or CUDA execution.",
+  "depends_on": {
+    "step3_inventory": "experiments/configs/p29_step3_p28_qualified_target_inventory_v1.json",
+    "step3_verdict": "p28_targets_inventory_complete_new_capture_required_for_replay"
+  },
+  "target_stack": {
+    "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+    "alias_id": "cell_4_stable_withtransit",
+    "landscape_ref": "configs/landscapes/cell-4-stable-withtransit.json",
+    "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "primary_target_region": "east_organelle_pressure_baffle",
+    "companion_readback_region": "east_organelle_moderate_membrane",
+    "operator_tensor_stage": "post_K_raw::rb_term",
+    "seeds": [
+      2701,
+      2702,
+      2703
+    ],
+    "selection_reason": "This is the strongest Paper-28 stack, carrying selected-region L1r, L2t, targeted L3a, and L4rb support with active-null methodology."
+  },
+  "perturbation_protocol": {
+    "perturbation_id": "P29_P1_source_anchored_east_organelle_pressure_baffle_support_load_v1",
+    "family": "support_loading_pulse",
+    "target_region": "east_organelle_pressure_baffle",
+    "field_modified": "C",
+    "runtime_envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "boundary_domain_interpretation": "same_as_E1_p21e_dt_drop_adaptive_homeostat_i3_for_P_at_S0_and_P_at_S1",
+    "implementation_level": "init_field_pre_run",
+    "runtime_injection": false,
+    "modifies": [
+      "C"
+    ],
+    "does_not_modify": [
+      "source_geometry",
+      "boundary_condition",
+      "solver_constants",
+      "domain_mode",
+      "homeostasis_policy",
+      "detector_thresholds",
+      "claim_gates",
+      "step_function"
+    ],
+    "primary_region": "east_organelle_pressure_baffle",
+    "readback_regions": [
+      "east_organelle_pressure_baffle",
+      "east_organelle_moderate_membrane"
+    ],
+    "spatial_profile": {
+      "profile_type": "source_defined_region_mask",
+      "mask_source": "P28 named-region extraction over configs/landscapes/cell-4-stable-withtransit.json",
+      "weight_policy": "normalize_nonnegative_region_weights_to_sum_one",
+      "edge_policy": "use the same mask-extraction/softening policy as the P28 selected-region analyzer; do not retune after outcome inspection"
+    },
+    "exact_replay_fields": {
+      "perturbation_id": "P29_P1_source_anchored_east_organelle_pressure_baffle_support_load_v1",
+      "family": "support_loading_pulse",
+      "target_region": "east_organelle_pressure_baffle",
+      "field_modified": "C",
+      "amplitude": "pulse_mass = 0.025 * mass_S0(east_organelle_pressure_baffle)",
+      "duration_steps": 0,
+      "start_step": "step0_pre_run",
+      "spatial_profile": "P28_named_region_mask::east_organelle_pressure_baffle",
+      "runtime_envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "boundary_domain_interpretation": "same_E1_domain_homeostasis_policy_for_P_at_S0_and_P_at_S1"
+    },
+    "amplitude_policy": {
+      "type": "fixed_absolute_pulse_mass",
+      "reference_state": "S0",
+      "reference_region": "east_organelle_pressure_baffle",
+      "pulse_mass_fraction_of_reference_region_C_mass": 0.025,
+      "same_mass_for_S0_and_S1": true,
+      "rationale": "The perturbation must be identical across S0 and S1. A fixed absolute pulse mass calibrated from S0 avoids changing the input because S1 support or mass changed.",
+      "record_required_values": [
+        "S0_region_C_mass",
+        "pulse_mass",
+        "region_mask_sum",
+        "post_pulse_total_C_mass"
+      ]
+    },
+    "duration_policy": {
+      "type": "single_pre_run_initial_condition_pulse",
+      "start_step": "step0_pre_run",
+      "duration_steps": 0,
+      "duration": "step0_pre_run_only",
+      "no_runtime_forcing_after_initialization": true
+    },
+    "safety_policy": {
+      "global_renormalization": "forbidden_for_initial_protocol",
+      "clipping": "forbidden_unless_required_by existing simulator C safety policy and then must be recorded as a downgrade",
+      "mass_balance_note": "This is an input/support-loading pulse, so total C mass may increase by the declared pulse_mass. The same absolute mass must be added in P@S0 and P@S1."
+    }
+  },
+  "same_perturbation_equivalence": {
+    "equivalence_id": "p29_same_P_source_anchored_fixed_mass_v1",
+    "same_amplitude": true,
+    "same_duration": true,
+    "same_spatial_profile": true,
+    "same_target_coordinate_policy": true,
+    "same_boundary_domain_interpretation": true,
+    "same_runtime_envelope": true,
+    "anchor_mode": "source_defined_geometry",
+    "chosen_anchor_mode": "source_defined_geometry",
+    "alternative_anchor_modes_not_used": [
+      "absolute_coordinates",
+      "region_mask_identity",
+      "current_support_centroid"
+    ],
+    "anchor_rule": "The pulse mask is anchored to the authored/source geometry coordinates used by the P28 named-region mask, not to the current S1 support centroid.",
+    "if_target_moves_or_deforms": "Do not move the pulse to follow S1. If a current-centroid or deformed-region pulse is tested later, it must be a separate perturbation id.",
+    "blocked_if_missing": [
+      "region mask extraction provenance",
+      "S0 pulse mass",
+      "source-coordinate anchor declaration",
+      "runtime envelope declaration"
+    ]
+  },
+  "exposure_recovery_schedule": {
+    "S0": {
+      "description": "Native initial scalar state before first perturbation.",
+      "required_artifact": "512x512 init-field compatible C array"
+    },
+    "P_at_S0": {
+      "description": "Apply P29_P1 to S0 and run the declared E1 envelope.",
+      "run_steps": 600,
+      "readback_required": true
+    },
+    "S1": {
+      "description": "Native evolved state after P@S0 exposure and recovery, captured before applying the second perturbation.",
+      "capture_step": 600,
+      "required_artifact": "512x512 init-field compatible C array"
+    },
+    "P_at_S1": {
+      "description": "Apply the same P29_P1 fixed-mass, source-anchored perturbation to S1 and run the same E1 envelope.",
+      "run_steps": 600,
+      "readback_required": true
+    },
+    "S1_replay": {
+      "description": "The actual persisted state used to initialize P@S1.",
+      "minimum_authority_for_first_panel": "C_only_reconstructed_or_diagnostic",
+      "exact_authority_requires": [
+        "native C checkpoint",
+        "declared domain/homeostat replay policy",
+        "random-state or deterministic seed policy"
+      ]
+    }
+  },
+  "response_windows": {
+    "coordinate_system": "relative_to_perturbation_onset",
+    "perturbation_onset": "step0_pre_run",
+    "exposure_window": {
+      "name": "initial_pulse_window",
+      "start": "step0_pre_run",
+      "end": "step0_pre_run",
+      "steps": [
+        "step0_pre_run"
+      ],
+      "meaning": "The support-loading pulse is applied once to create the run initial condition."
+    },
+    "immediate_response_window": {
+      "start_step": 1,
+      "end_step": 120,
+      "relative_to": "perturbation_onset",
+      "meaning": "Early response to the perturbation. This is the first window for return-time, leakage, alignment, and operator-direction comparisons."
+    },
+    "recovery_window": {
+      "start_step": 121,
+      "end_step": 600,
+      "relative_to": "perturbation_onset",
+      "meaning": "Post-immediate recovery and stabilization interval."
+    },
+    "aftereffect_measurement_window": {
+      "start_step": 600,
+      "end_step": 600,
+      "relative_to": "P_at_S0_perturbation_onset",
+      "meaning": "S1 capture point and state-aftereffect comparison checkpoint."
+    },
+    "replay_response_window": {
+      "start_step": 1,
+      "end_step": 120,
+      "relative_to": "P_at_S1_perturbation_onset",
+      "meaning": "Immediate response window for P@S1, compared against P@S0 immediate response."
+    },
+    "replay_recovery_window": {
+      "start_step": 121,
+      "end_step": 600,
+      "relative_to": "P_at_S1_perturbation_onset",
+      "meaning": "Recovery window for P@S1, compared against P@S0 recovery."
+    },
+    "comparison_rule": "G1+ comparisons must use matched windows. If P@S0 and P@S1 windows differ, G1+ claims are blocked."
+  },
+  "state_preservation_policy": {
+    "required_at_S0": [
+      "native-resolution C",
+      "source geometry and mask provenance",
+      "seed",
+      "runtime envelope",
+      "perturbation id",
+      "pulse mass and mask hash"
+    ],
+    "required_at_S1": [
+      "native-resolution C saved before P@S1",
+      "step id",
+      "domain/homeostat replay policy",
+      "seed or random-state policy",
+      "readback metadata sufficient to tie S1 to P@S0 exposure"
+    ],
+    "required_readback_for_analysis": [
+      "C fields",
+      "J fields",
+      "gradC fields",
+      "post_K_raw::rb_term tensor fields",
+      "L1r/L2t/L3a/L4rb-compatible regional masks"
+    ],
+    "recommended_field_cadence": 50,
+    "native_checkpoint_requirement": "Step 7 prerequisite: default-off native C replay checkpoint export must exist before P@S1 execution.",
+    "state_replay_mode_for_initial_design": {
+      "mode": "C_only",
+      "replay_authority": "diagnostic_only_until_native_checkpoint_export_is_implemented",
+      "operator_state_available": false,
+      "operator_readback_available": true,
+      "domain_state_available": false,
+      "domain_config_available": true,
+      "random_state_available": false,
+      "downgraded_claims": [
+        "operator-state replay",
+        "exact domain-sensitive replay",
+        "deterministic stochastic-state replay"
+      ]
+    }
+  },
+  "no_explicit_memory_rule": {
+    "allowed_history_carriers": [
+      "evolved scalar field C",
+      "derived support geometry",
+      "derived curvature readback",
+      "derived operator/readback tensors"
+    ],
+    "forbidden_history_carriers": [
+      "new memory variable",
+      "detector-driven parameter update",
+      "source geometry rewrite between S0 and S1",
+      "post-hoc perturbation retuning based on P@S0 outcome",
+      "runtime solver branch enabled only for P29 learning"
+    ],
+    "summary": "The only valid history carrier for Paper 29 is the evolved PDE substrate or readback derived from it."
+  },
+  "hidden_adaptation_exclusions": {
+    "detector_threshold_changes_after_exposure": "forbidden",
+    "claim_gate_changes_after_exposure": "forbidden",
+    "perturbation_amplitude_changed_based_on_S1": "forbidden",
+    "source_geometry_changed_between_S0_and_S1": "forbidden",
+    "domain_or_homeostasis_policy_changed_between_P_at_S0_and_P_at_S1": "forbidden",
+    "readback_cadence_changed_between_P_at_S0_and_P_at_S1": "forbidden",
+    "post_hoc_mask_or_detector_retuning": "forbidden"
+  },
+  "provisional_g_rung_ceiling": {
+    "G0_state_aftereffect": "not_emitted_by_step4_protocol_only",
+    "G1_response_aftereffect": "blocked_until_native_C_replay_checkpoint_export_and_P_at_S1_execution",
+    "G2_geometry_mediated_response": "blocked_until new readback exists; restored-operator-state claims unavailable under C_only replay",
+    "G3_region_specific_aftereffect": "blocked_until controls and local-null policy are locked",
+    "G4_active_null_replicated_aftereffect": "blocked_until Step5 active-null policy",
+    "G5_persistent_aftereffect": "unavailable",
+    "G6_functional_retuning": "unavailable",
+    "G7_learning_profile_dynamics": "deferred"
+  },
+  "claim_boundary": {
+    "step4_only_can_support": [
+      "protocol_defined",
+      "same_perturbation_equivalence_declared",
+      "response_windows_declared"
+    ],
+    "step4_only_cannot_support": [
+      "G0 state aftereffect",
+      "G1 response aftereffect",
+      "G2 geometry-mediated response",
+      "G4 active-null replicated aftereffect",
+      "candidate geometric learning"
+    ],
+    "max_claim_before_execution": "design_protocol_only",
+    "blocked_language": [
+      "learning observed",
+      "memory formed",
+      "experience learned",
+      "semantic learning",
+      "agency",
+      "choice",
+      "spark",
+      "collapse"
+    ]
+  },
+  "verdict": {
+    "status": "perturbation_exposure_protocol_defined_no_execution",
+    "step4_pass": true,
+    "summary": "Step 4 defines a source-anchored fixed-mass support-loading pulse, matched exposure/replay windows, state preservation requirements, and no-explicit-memory boundary. No simulation was run and no simulator code was changed."
+  },
+  "next_step_decision": {
+    "next_step": "Step 5 - Lock controls",
+    "condition": "Controls must be defined before the report contract, runner, replay harness, or first perturbation panel."
+  }
+}

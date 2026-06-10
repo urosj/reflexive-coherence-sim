@@ -1,0 +1,159 @@
+{
+  "schema_name": "P26GStep30CRetainedControlLeakageAnalysis",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30c",
+  "analysis_id": "p26g_step30c_retained_control_leakage_analysis_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Analyze why A10 Step-30B remains blocked after positive-over-holdout discrimination passed: retained-control leakage under P20 amplitude perturbation.",
+  "input_artifacts": {
+    "a10_positive_robustness_summary_ref": "experiments/configs/p26g_family_a10_positive_robustness_screen_summary_v1.json",
+    "a10_retained_baseline_summary_ref": "experiments/configs/p26g_family_a10_retained_baseline_summary_v1.json",
+    "a10_step30b_summary_ref": "experiments/configs/p26g_claim_upgrade_campaign_summary_a10_v1.json",
+    "a10_retained_baseline_manifest_ref": "outputs/p26/p26g-family-a10-basin-ecology-retained-baseline-v1/campaign_manifest.json",
+    "a10_step30b_manifest_ref": "outputs/p26/p26g-step30-b-a10-basin-ecology-p20-robustness-v1/campaign_manifest.json",
+    "a4_step30a_analysis_ref": "experiments/configs/p26g_step30a_robustness_failure_analysis_v1.json"
+  },
+  "scope": {
+    "analysis_only": true,
+    "new_cuda_runs": false,
+    "solver_or_detector_changed": false,
+    "paper25_gate_changed": false,
+    "positive_geometry_changed": false,
+    "retained_control_geometry_changed": false
+  },
+  "baseline_control_state": {
+    "perturbation": 0.0,
+    "seed_results": {
+      "2701": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "2702": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "2703": {"event": 0.0, "action": 0.0, "split": 0.0}
+    },
+    "interpretation": "The retained control is acceptable at baseline: no Appendix-C event/action/split fraction is observed on any seed."
+  },
+  "step30b_control_leakage": {
+    "minus025": {
+      "perturbation": -0.025,
+      "control_seed_results": {
+        "2701": {"event": 0.006666666666666667, "action": 0.0, "split": 0.0},
+        "2702": {"event": 0.01, "action": 0.008333333333333333, "split": 0.008333333333333333},
+        "2703": {"event": 0.006666666666666667, "action": 0.0016666666666666668, "split": 0.0016666666666666668}
+      },
+      "event_leakage_seed_count": 3,
+      "action_split_leakage_seed_count": 2,
+      "materiality": "material",
+      "materiality_reason": "Seed 2702 retained-control action/split leakage exceeds A10 positive action/split at the same perturbation, even though A10 positive still beats holdout."
+    },
+    "plus050": {
+      "perturbation": 0.05,
+      "control_seed_results": {
+        "2701": {"event": 0.01, "action": 0.005, "split": 0.005},
+        "2702": {"event": 0.0, "action": 0.0, "split": 0.0},
+        "2703": {"event": 0.0033333333333333335, "action": 0.0, "split": 0.0}
+      },
+      "event_leakage_seed_count": 2,
+      "action_split_leakage_seed_count": 1,
+      "materiality": "material",
+      "materiality_reason": "Any retained-control event/action/split leakage violates the strict Step-30 P20 robustness gate; seed 2701 also has nonzero action/split leakage."
+    }
+  },
+  "positive_and_holdout_surfaces": {
+    "positive_vs_holdout_discrimination": {
+      "minus025": {
+        "2701": {"event": 0.10166666666666667, "action": 0.03833333333333333, "split": 0.03833333333333333},
+        "2702": {"event": 0.013333333333333334, "action": 0.0033333333333333335, "split": 0.0033333333333333335},
+        "2703": {"event": 0.10166666666666667, "action": 0.03166666666666667, "split": 0.03166666666666667}
+      },
+      "plus050": {
+        "2701": {"event": 0.09833333333333333, "action": 0.02666666666666667, "split": 0.02666666666666667},
+        "2702": {"event": 0.03333333333333333, "action": 0.011666666666666667, "split": 0.011666666666666667},
+        "2703": {"event": 0.09833333333333333, "action": 0.02666666666666667, "split": 0.02666666666666667}
+      },
+      "all_seed_perturbation_corners_pass": true
+    },
+    "holdout_leakage": {
+      "minus025": {
+        "2701": {"event": 0.0, "action": 0.0, "split": 0.0},
+        "2702": {"event": 0.0, "action": 0.0, "split": 0.0},
+        "2703": {"event": 0.0, "action": 0.0, "split": 0.0}
+      },
+      "plus050": {
+        "2701": {"event": 0.0, "action": 0.0, "split": 0.0},
+        "2702": {"event": 0.0, "action": 0.0, "split": 0.0},
+        "2703": {"event": 0.0, "action": 0.0, "split": 0.0}
+      },
+      "all_zero": true
+    },
+    "interpretation": "A10 repaired the positive-lane robustness failures observed in earlier Family-A variants. The holdout also remains clean. The Step-30B blocker is isolated to retained control."
+  },
+  "control_reason_counts": {
+    "baseline": {
+      "sampled_witness_steps_per_seed": 61,
+      "event_positive_counts": {"2701": 0, "2702": 0, "2703": 0},
+      "action_seedable_counts": {"2701": 0, "2702": 0, "2703": 0},
+      "split_execution_eligible_counts": {"2701": 0, "2702": 0, "2703": 0},
+      "dominant_event_reason": "witness_not_positive",
+      "dominant_action_reason": "fatal_fail_closed",
+      "dominant_split_reason": "failure_code_not_allowed_nonpersistent_candidate"
+    },
+    "minus025": {
+      "sampled_witness_steps_per_seed": 61,
+      "event_positive_counts": {"2701": 4, "2702": 6, "2703": 4},
+      "action_seedable_counts": {"2701": 0, "2702": 5, "2703": 1},
+      "split_execution_eligible_counts": {"2701": 0, "2702": 5, "2703": 1},
+      "leakage_reason": "A small number of sampled windows cross the Appendix-C report/seedable gates after negative amplitude perturbation."
+    },
+    "plus050": {
+      "sampled_witness_steps_per_seed": 61,
+      "event_positive_counts": {"2701": 6, "2702": 0, "2703": 2},
+      "action_seedable_counts": {"2701": 3, "2702": 0, "2703": 0},
+      "split_execution_eligible_counts": {"2701": 3, "2702": 0, "2703": 0},
+      "leakage_reason": "A small number of sampled windows cross the Appendix-C report/seedable gates after positive amplitude perturbation."
+    }
+  },
+  "diagnosis": {
+    "not_positive_lane_geometry_failure": true,
+    "not_holdout_failure": true,
+    "not_generic_all_non_positive_perturbation_noise": true,
+    "primary_failure_surface": "retained_control_under_p20_amplitude_perturbation",
+    "likely_cause": "retained_control_source_policy_mismatch_with_routeb_appendix_c_detector_under_amplitude_perturbation",
+    "cause_explanation": "The canonical retained control is zero at baseline but can enter a small number of route-B Appendix-C event/action/split windows when its C0 amplitude is perturbed. The retained holdout does not leak under the same perturbations, so the problem is not the A10 positive geometry or a universal non-positive-lane perturbation artifact. The control field is insufficiently inert with respect to the route-B detector under the declared P20 perturb-all-lanes envelope.",
+    "confidence": "high"
+  },
+  "decision": {
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "continue_positive_geometry_tuning": false,
+    "reason_not_to_continue_positive_tuning": "A10 already preserves positive-over-holdout discrimination under the Step-30B perturbation panel; positive tuning cannot remove detector-positive windows in the retained control.",
+    "recommended_next_step": "step30d_retained_control_repair_or_envelope_decision"
+  },
+  "recommended_step30d_options": [
+    {
+      "option": "retained_control_redesign",
+      "description": "Author or select a retained control that remains route-B-inert under the same amplitude perturbation panel, then rerun Step 29-K/Step 30B.",
+      "boundary": "This changes the retained-control artifact, not A10 positive geometry or detector thresholds."
+    },
+    {
+      "option": "control_envelope_policy_revision",
+      "description": "Explicitly revise the control-envelope policy if perturbing the canonical cell-1 control is judged to test the wrong retained-control condition.",
+      "boundary": "This is a policy change and must not be silently treated as a Step-30 pass."
+    },
+    {
+      "option": "stop_26g_as_control_blocked",
+      "description": "Record A10 as positive/holdout robust but claim-upgrade blocked by retained-control leakage under the current fixed-substrate envelope.",
+      "boundary": "This preserves the current strict P20/Paper-25 gate."
+    },
+    {
+      "option": "activate_family_b_or_c_for_motif_generalization",
+      "description": "Proceed to another motif only if the question is generalization, not if it is expected to solve retained-control leakage without a control-policy decision.",
+      "boundary": "Family B/C should inherit the retained-control blocker unless they also provide a valid retained-control strategy."
+    }
+  ],
+  "classification": "retained_control_leakage_isolated_after_a10_positive_discrimination_pass",
+  "non_claims": [
+    "Step 30-C does not reinterpret A10 Step-30B as claim-ready.",
+    "Step 30-C does not tune Appendix-C detector thresholds.",
+    "Step 30-C does not change source geometry, solver semantics, runtime mode, P26 schemas, or Paper-25 authority.",
+    "A10 remains non-promoting until retained-control leakage is resolved or the envelope policy is explicitly revised."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_name": "P26Step19_2PositiveStabilitySeedReview",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26_step_19_2",
+  "review_id": "p26_step19_2_positive_stability_seed_review_v1",
+  "seed_family_ref": "experiments/configs/p26_step19_2_positive_stability_seed_family_v1.json",
+  "preflight_manifest_ref": "outputs/p26/step19-2-positive-stability-preflight-2702-v1/campaign_manifest.json",
+  "campaign_manifest_ref": "outputs/p26/step19-2-positive-stability-campaign-v1/campaign_manifest.json",
+  "campaign_summary_ref": "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "grid": {
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1
+  },
+  "run_count": 9,
+  "replicates_per_lane": 3,
+  "fixed_detector_boundary": {
+    "new_p26_detector_used": false,
+    "appendix_c_event_regime_label": "routeb_legible_split_support",
+    "v_guard_claim_gate_enabled": true,
+    "appendix_c_event_action_split_gates_enabled": true,
+    "geometry_only_change": true
+  },
+  "step19_1_to_step19_2_comparison": {
+    "holdout_seed_changed": false,
+    "positive_seed_stabilized": true,
+    "positive_event_positive_fraction_mean_before": 0.06333333333333334,
+    "positive_event_positive_fraction_mean_after": 0.04555555555555555,
+    "positive_action_seedable_fraction_mean_before": 0.015555555555555557,
+    "positive_action_seedable_fraction_mean_after": 0.02388888888888889,
+    "positive_split_eligible_fraction_mean_before": 0.015555555555555557,
+    "positive_split_eligible_fraction_mean_after": 0.02388888888888889,
+    "positive_fit_ok_fraction_mean_after": 0.6120218579234972,
+    "positive_mu_positive_fraction_mean_after": 0.5591397849462366,
+    "seed_2702_issue_resolved": true
+  },
+  "result": {
+    "campaign_status": "pass",
+    "geometry_only_positive_stability_improved": true,
+    "stable_fixed_detector_discrimination_observed": true,
+    "control_event_action_split_positive": false,
+    "positive_lane_candidate_evidence_mean": {
+      "appendix_c_event_positive_fraction": 0.04555555555555555,
+      "appendix_c_action_seedable_action_fraction": 0.02388888888888889,
+      "appendix_c_split_execution_eligible_fraction": 0.02388888888888889
+    },
+    "holdout_lane_candidate_evidence_mean": {
+      "appendix_c_event_positive_fraction": 0.0022222222222222222,
+      "appendix_c_action_seedable_action_fraction": 0.0011111111111111111,
+      "appendix_c_split_execution_eligible_fraction": 0.0011111111111111111
+    },
+    "positive_vs_control": "positive lane is above control on event/action/split for all three seeds",
+    "positive_vs_holdout": "positive lane beats holdout on event/action/split for all three seeds",
+    "claim_readiness_allowed": false,
+    "review_status": "stable_candidate_evidence_observed_claim_audit_pending"
+  },
+  "same_seed_observations": [
+    {
+      "seed": 2701,
+      "positive_minus_control_event_positive_fraction": 0.03333333333333333,
+      "positive_minus_holdout_event_positive_fraction": 0.03,
+      "positive_minus_control_action_seedable_fraction": 0.02,
+      "positive_minus_holdout_action_seedable_fraction": 0.016666666666666666
+    },
+    {
+      "seed": 2702,
+      "positive_minus_control_event_positive_fraction": 0.07333333333333333,
+      "positive_minus_holdout_event_positive_fraction": 0.07,
+      "positive_minus_control_action_seedable_fraction": 0.035,
+      "positive_minus_holdout_action_seedable_fraction": 0.035
+    },
+    {
+      "seed": 2703,
+      "positive_minus_control_event_positive_fraction": 0.03,
+      "positive_minus_holdout_event_positive_fraction": 0.03,
+      "positive_minus_control_action_seedable_fraction": 0.016666666666666666,
+      "positive_minus_holdout_action_seedable_fraction": 0.016666666666666666
+    }
+  ],
+  "remaining_blockers": [
+    "canonical_lane_artifacts_still_review_required",
+    "adequacy_certificate_status_incomplete_artifacts",
+    "step16_e2e_refresh_pending"
+  ],
+  "interpretation": "Step 19.2 supports the geometry-only hypothesis at the stronger replicate-discrimination level: changing only source geometry stabilized positive Route-B detector legibility across all three seeds while reusing the Step-19.1 holdout. This still does not itself promote claim language because canonical artifact and certificate gates remain unresolved.",
+  "next_required_action": "Consume Step-19.2 through Step-10, Step-11, and Step-16 as stable fixed-detector candidate evidence that remains non-promoting until artifact/certificate gates are upgraded."
+}

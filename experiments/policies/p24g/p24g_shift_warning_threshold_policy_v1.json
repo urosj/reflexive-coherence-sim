@@ -1,0 +1,121 @@
+{
+  "schema_id": "p24g_shift_warning_threshold_policy_v1",
+  "policy_id": "p24g_shift_warning_threshold_policy_v1",
+  "version": 1,
+  "status": "active",
+  "rationale": "Define strict, deterministic out-of-support detection thresholds for pre-execute recommendation safety.",
+  "content_hash_scope": "normative_rules",
+  "content_hash_sha256": "b8cb23d46d2998d19abd8accd06a5cfe3fc5071b013acfcf50ed7b6a90b74e34",
+  "normative_rules": {
+    "default_profile": "strict",
+    "supported_profiles": [
+      "strict",
+      "moderate",
+      "lenient"
+    ],
+    "default_aggregation_rule": "warning_if_any_rule_triggers",
+    "required_portable_core_features": [
+      "prepare_first_exec_eligible_step",
+      "prepare_exec_eligible_fraction",
+      "prepare_late_decay_ratio",
+      "prepare_oscillation_sign_changes_norm",
+      "rb_vs_grad",
+      "gradC_rms",
+      "T_rb_rms",
+      "C_mass",
+      "C_max",
+      "Rg_C",
+      "p2r_C"
+    ],
+    "profiles": {
+      "strict": {
+        "missing_required_feature_count_gt": 0,
+        "feature_support_range_method": "q01_q99",
+        "max_out_of_range_feature_fraction": 0.05,
+        "nn_distance_method": "euclidean_on_zscore_portable_core",
+        "nn_distance_threshold_multiplier_over_training_p95": 1.1,
+        "min_support_by_family": 10,
+        "min_support_by_anchor": 10,
+        "min_support_by_family_anchor": 6
+      },
+      "moderate": {
+        "missing_required_feature_count_gt": 0,
+        "feature_support_range_method": "q01_q99",
+        "max_out_of_range_feature_fraction": 0.1,
+        "nn_distance_method": "euclidean_on_zscore_portable_core",
+        "nn_distance_threshold_multiplier_over_training_p95": 1.25,
+        "min_support_by_family": 8,
+        "min_support_by_anchor": 8,
+        "min_support_by_family_anchor": 4
+      },
+      "lenient": {
+        "missing_required_feature_count_gt": 0,
+        "feature_support_range_method": "q01_q99",
+        "max_out_of_range_feature_fraction": 0.2,
+        "nn_distance_method": "euclidean_on_zscore_portable_core",
+        "nn_distance_threshold_multiplier_over_training_p95": 1.5,
+        "min_support_by_family": 5,
+        "min_support_by_anchor": 5,
+        "min_support_by_family_anchor": 3
+      }
+    },
+    "rule_evaluation_order": [
+      {
+        "rule_id": "missing_required_features",
+        "trigger_if": "missing_required_feature_count > profile.missing_required_feature_count_gt",
+        "reason_code": "missing_required_feature"
+      },
+      {
+        "rule_id": "feature_out_of_support",
+        "trigger_if": "out_of_range_feature_fraction > profile.max_out_of_range_feature_fraction",
+        "reason_code": "feature_out_of_support"
+      },
+      {
+        "rule_id": "nearest_neighbor_distance",
+        "trigger_if": "nn_distance > training_p95_nn_distance * profile.nn_distance_threshold_multiplier_over_training_p95",
+        "reason_code": "distance_out_of_support"
+      },
+      {
+        "rule_id": "family_support_underflow",
+        "trigger_if": "n_support_family < profile.min_support_by_family",
+        "reason_code": "under_supported_family"
+      },
+      {
+        "rule_id": "anchor_support_underflow",
+        "trigger_if": "n_support_anchor < profile.min_support_by_anchor",
+        "reason_code": "under_supported_anchor"
+      },
+      {
+        "rule_id": "family_anchor_support_underflow",
+        "trigger_if": "n_support_family_anchor < profile.min_support_by_family_anchor",
+        "reason_code": "under_supported_family_anchor"
+      }
+    ],
+    "required_outputs": [
+      "distribution_shift_warning",
+      "warning_reason_codes",
+      "active_profile",
+      "n_support_family",
+      "n_support_anchor",
+      "n_support_family_anchor",
+      "out_of_range_feature_fraction",
+      "nn_distance"
+    ],
+    "operational_consequence_when_triggered": {
+      "pre_execute_forecast": {
+        "set_advisory_only": true,
+        "forbid_sole_prioritization_authority": true,
+        "default_subset_inclusion_decision": "reject"
+      },
+      "post_execute_assessment": {
+        "annotate_only": true,
+        "forbid_sole_prioritization_authority": true
+      }
+    },
+    "override_policy": {
+      "allow_profile_override": true,
+      "default_cli_profile": "strict",
+      "require_override_logging": true
+    }
+  }
+}

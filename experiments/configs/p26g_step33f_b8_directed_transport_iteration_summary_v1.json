@@ -1,0 +1,142 @@
+{
+  "schema_id": "p26g_step33f_b8_directed_transport_iteration_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "P26G",
+  "step_id": "33-F",
+  "date": "2026-05-10",
+  "purpose": "Record the first B8-derived iteration toward directed or transport-active Cell-3-like PDE seeds.",
+  "base_seed": {
+    "landscape_ref": "configs/landscapes/p26g-step33b8-subthreshold-cell3-loop-channels-control-v1.json",
+    "prior_audit_ref": "outputs/p26/p26g-step33e-stable-cell-transport-structure-audit-v1/cell3_b8_transport_structure_audit.json",
+    "prior_class": "stable_structure_preserved_under_relaxation + mean_transport_aligned_non_directed"
+  },
+  "design_boundary": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "solver_or_detector_changed": false,
+    "explicit_flux_injection_used": false,
+    "init_flux_hints_note": "v22 loads init flux hints as metadata-only; Step 33-F therefore uses geometry/mass changes only.",
+    "probe_scope": "single nominal retained-control run per candidate: perturbation=0.0, seed=2701, steps=600",
+    "claim_lane_allowed": false
+  },
+  "candidate_results": [
+    {
+      "candidate_id": "B11",
+      "landscape_ref": "configs/landscapes/p26g-step33b11-endpoint-pressure-gradient-cell3-control-v1.json",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b11-endpoint-pressure-gradient-cell3-transport-probe-v1/campaign_manifest.json",
+      "audit_ref": "outputs/p26/p26g-step33f-b8-directed-transport-iteration-v1/b11_transport_structure_audit.json",
+      "hypothesis": "mild source-to-sink endpoint pressure gradient",
+      "structure_class": "stable_structure_preserved_under_relaxation",
+      "transport_class": "transport_indeterminate",
+      "max_appendix_c_leakage_sum": 0.0,
+      "max_path_directional_consistency": 0.14401862567318346,
+      "result": "stable_but_not_transport_improvement"
+    },
+    {
+      "candidate_id": "B12",
+      "landscape_ref": "configs/landscapes/p26g-step33b12-forward-channel-bias-cell3-control-v1.json",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b12-forward-channel-bias-cell3-transport-probe-v1/campaign_manifest.json",
+      "audit_ref": "outputs/p26/p26g-step33f-b8-directed-transport-iteration-v1/b12_transport_structure_audit.json",
+      "hypothesis": "slightly stronger forward channel imprints below B7 leakage strength",
+      "structure_class": "stable_structure_preserved_under_relaxation",
+      "transport_class": "partial_transport_aligned_mixed_paths",
+      "max_appendix_c_leakage_sum": 0.0,
+      "max_path_directional_consistency": 0.20231005160237234,
+      "result": "stable_partial_alignment"
+    },
+    {
+      "candidate_id": "B13",
+      "landscape_ref": "configs/landscapes/p26g-step33b13-weak-return-closure-cell3-control-v1.json",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b13-weak-return-closure-cell3-transport-probe-v1/campaign_manifest.json",
+      "audit_ref": "outputs/p26/p26g-step33f-b8-directed-transport-iteration-v1/b13_transport_structure_audit.json",
+      "hypothesis": "weak south-to-nucleus return closure for measurable loop circulation",
+      "structure_class": "appendix_c_leakage_detected",
+      "transport_class": "robust_transport_aligned_non_directed",
+      "max_appendix_c_leakage_sum": 0.04666666666666667,
+      "max_path_directional_consistency": 0.3449639739506324,
+      "result": "return_closure_too_detector_legible"
+    },
+    {
+      "candidate_id": "B14",
+      "landscape_ref": "configs/landscapes/p26g-step33b14-clockwise-geometry-bias-cell3-control-v1.json",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b14-clockwise-geometry-bias-cell3-transport-probe-v1/campaign_manifest.json",
+      "audit_ref": "outputs/p26/p26g-step33f-b8-directed-transport-iteration-v1/b14_transport_structure_audit.json",
+      "hypothesis": "clockwise path geometry bias without stronger channels",
+      "structure_class": "appendix_c_leakage_detected",
+      "transport_class": "robust_transport_aligned_non_directed",
+      "max_appendix_c_leakage_sum": 0.0033333333333333335,
+      "max_path_directional_consistency": 0.1269484292422849,
+      "result": "near_miss_but_not_directional"
+    },
+    {
+      "candidate_id": "B15",
+      "landscape_ref": "configs/landscapes/p26g-step33b15-ultraweak-return-closure-cell3-control-v1.json",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b15-ultraweak-return-closure-cell3-transport-probe-v1/campaign_manifest.json",
+      "audit_ref": "outputs/p26/p26g-step33f-b8-directed-transport-iteration-v1/b15_transport_structure_audit.json",
+      "hypothesis": "ultraweak return closure to reduce B13 leakage",
+      "structure_class": "appendix_c_leakage_detected",
+      "transport_class": "partial_transport_aligned_mixed_paths",
+      "max_appendix_c_leakage_sum": 0.04,
+      "max_path_directional_consistency": 0.18838727170900021,
+      "result": "return_closure_still_too_detector_legible"
+    },
+    {
+      "candidate_id": "B16",
+      "landscape_ref": "configs/landscapes/p26g-step33b16-half-clockwise-geometry-bias-cell3-control-v1.json",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b16-half-clockwise-geometry-bias-cell3-transport-probe-v1/campaign_manifest.json",
+      "audit_ref": "outputs/p26/p26g-step33f-b8-directed-transport-iteration-v1/b16_transport_structure_audit.json",
+      "hypothesis": "half-strength B14 clockwise geometry bias",
+      "structure_class": "appendix_c_leakage_detected",
+      "transport_class": "transport_indeterminate",
+      "max_appendix_c_leakage_sum": 0.008333333333333333,
+      "max_path_directional_consistency": 0.2983215747195484,
+      "result": "weakened_shape_bias_still_leaky"
+    },
+    {
+      "candidate_id": "B17",
+      "landscape_ref": "configs/landscapes/p26g-step33b17-serial-east-south-bias-cell3-control-v1.json",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b17-serial-east-south-bias-cell3-transport-probe-v1/campaign_manifest.json",
+      "audit_ref": "outputs/p26/p26g-step33f-b8-directed-transport-iteration-v1/b17_transport_structure_audit.json",
+      "hypothesis": "de-emphasize west branch and bias the nucleus-to-east-to-south serial chain",
+      "structure_class": "stable_structure_preserved_under_relaxation",
+      "transport_class": "robust_transport_aligned_non_directed",
+      "max_appendix_c_leakage_sum": 0.0,
+      "max_path_directional_consistency": 0.09722309751745474,
+      "signed_tail_flux": {
+        "subthreshold_channel_nucleus_to_west_organelle": 0.00009192712732078696,
+        "subthreshold_channel_nucleus_to_east_organelle": 0.0003761330184234754,
+        "subthreshold_channel_east_to_south_organelle": 0.00042263557868634297
+      },
+      "result": "best_stable_candidate_channel_aligned_with_intended_sign_but_not_directed"
+    },
+    {
+      "candidate_id": "B18",
+      "landscape_ref": "configs/landscapes/p26g-step33b18-sink-balanced-chain-bias-cell3-control-v1.json",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b18-sink-balanced-chain-bias-cell3-transport-probe-v1/campaign_manifest.json",
+      "audit_ref": "outputs/p26/p26g-step33f-b8-directed-transport-iteration-v1/b18_transport_structure_audit.json",
+      "hypothesis": "mild endpoint sink gradient plus preferred east-to-south chain",
+      "structure_class": "stable_structure_preserved_under_relaxation",
+      "transport_class": "transport_indeterminate",
+      "max_appendix_c_leakage_sum": 0.0,
+      "max_path_directional_consistency": 0.21580281803613707,
+      "result": "stable_but_mixed_channel_preference"
+    }
+  ],
+  "current_best": {
+    "candidate_id": "B17",
+    "promotion_status": "not_yet_transport_active",
+    "why_best": "It is the only stable candidate in this iteration with robust channel alignment on all three authored Cell-3 paths and the intended positive signed tail flux on all three paths.",
+    "why_not_solved": "Directional consistency remains low: the signed component is only about 2-10 percent of absolute tangent flux, so the transport remains mostly bidirectional/oscillatory channel relaxation."
+  },
+  "lessons": [
+    "Endpoint pressure gradients alone do not create reliable directed transport.",
+    "Strengthening forward channels improves alignment but not one-way directionality.",
+    "Adding a return closure is the most loop-like intervention but immediately crosses the Appendix-C split/event boundary, even when ultraweak.",
+    "Path-shape bias can improve alignment but also risks detector leakage.",
+    "The best stable direction is a preferred serial chain with one branch de-emphasized, but current basin/ridge/valley primitives still produce mostly non-directed relaxation."
+  ],
+  "next_recommendation": {
+    "step": "33-G",
+    "proposal": "Use B17 as the base and test source-local rectifier geometry: one-way impedance asymmetry at channel endpoints, not stronger valleys or closed return paths.",
+    "reason": "The current primitives can align flux to channels, but they do not encode diode-like directionality. Direction likely needs asymmetric endpoint gates or descriptor-backed transport corridor roles rather than another uniform valley-strength change."
+  }
+}

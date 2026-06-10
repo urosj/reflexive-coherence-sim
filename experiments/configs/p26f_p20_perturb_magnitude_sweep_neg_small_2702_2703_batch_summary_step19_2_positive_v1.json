@@ -1,0 +1,534 @@
+{
+  "schema_name": "P26FStep24P20PerturbReturnCampaignSummary",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26f_step_24_p20",
+  "campaign_manifest_ref": "outputs/p26/p26f-p20-perturb-magnitude-sweep-step19-2-neg-small-2702-2703-batch-v1/campaign_manifest.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "grid": {
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1
+  },
+  "steps": 600,
+  "seeds": [
+    2702,
+    2703
+  ],
+  "lanes": [
+    "control",
+    "positive",
+    "holdout"
+  ],
+  "perturbations": [
+    -0.025,
+    -0.01
+  ],
+  "run_count": 12,
+  "acceptance": {
+    "all_runs_pass": true,
+    "amplitude_only_perturbation": true,
+    "topology_changed": false,
+    "solver_or_detector_semantics_changed": false,
+    "both_perturbation_signs_present": false,
+    "positive_beats_holdout_for_at_least_2_of_3_seeds_under_both_signs": false
+  },
+  "perturbation_summaries": {
+    "minus010": {
+      "perturbation": -0.01,
+      "lane_summaries": {
+        "control": {
+          "run_count": 2,
+          "seeds": [
+            2702,
+            2703
+          ],
+          "metrics": {
+            "appendix_c_event_positive_fraction": {
+              "count": 2,
+              "mean": 0.006666666666666667,
+              "min": 0.006666666666666667,
+              "max": 0.006666666666666667,
+              "stdev": 0.0
+            },
+            "appendix_c_action_seedable_action_fraction": {
+              "count": 2,
+              "mean": 0.0033333333333333335,
+              "min": 0.0033333333333333335,
+              "max": 0.0033333333333333335,
+              "stdev": 0.0
+            },
+            "appendix_c_split_execution_eligible_fraction": {
+              "count": 2,
+              "mean": 0.0033333333333333335,
+              "min": 0.0033333333333333335,
+              "max": 0.0033333333333333335,
+              "stdev": 0.0
+            },
+            "normal_form_authoritative_fit_ok_fraction": {
+              "count": 2,
+              "mean": 0.2786885245901639,
+              "min": 0.22950819672131148,
+              "max": 0.32786885245901637,
+              "stdev": 0.049180327868852444
+            },
+            "normal_form_sigma080_candidate_present_fraction": {
+              "count": 2,
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0
+            },
+            "normal_form_sigma080_mu_positive_fraction": {
+              "count": 2,
+              "mean": 0.3064516129032258,
+              "min": 0.1935483870967742,
+              "max": 0.41935483870967744,
+              "stdev": 0.11290322580645162
+            },
+            "spark_proxy_active_step_fraction": {
+              "count": 2,
+              "mean": 0.9908333333333333,
+              "min": 0.9816666666666667,
+              "max": 1.0,
+              "stdev": 0.009166666666666656
+            },
+            "spark_proxy_pixels_mean": {
+              "count": 2,
+              "mean": 78.91666666666666,
+              "min": 74.83,
+              "max": 83.00333333333333,
+              "stdev": 4.086666666666666
+            },
+            "spark_proxy_pixels_p95": {
+              "count": 2,
+              "mean": 218.8749999999983,
+              "min": 211.69999999999663,
+              "max": 226.04999999999995,
+              "stdev": 7.17500000000166
+            }
+          }
+        },
+        "positive": {
+          "run_count": 2,
+          "seeds": [
+            2702,
+            2703
+          ],
+          "metrics": {
+            "appendix_c_event_positive_fraction": {
+              "count": 2,
+              "mean": 0.10166666666666667,
+              "min": 0.10166666666666667,
+              "max": 0.10166666666666667,
+              "stdev": 0.0
+            },
+            "appendix_c_action_seedable_action_fraction": {
+              "count": 2,
+              "mean": 0.050833333333333335,
+              "min": 0.04666666666666667,
+              "max": 0.055,
+              "stdev": 0.004166666666666666
+            },
+            "appendix_c_split_execution_eligible_fraction": {
+              "count": 2,
+              "mean": 0.050833333333333335,
+              "min": 0.04666666666666667,
+              "max": 0.055,
+              "stdev": 0.004166666666666666
+            },
+            "normal_form_authoritative_fit_ok_fraction": {
+              "count": 2,
+              "mean": 0.6311475409836065,
+              "min": 0.5737704918032787,
+              "max": 0.6885245901639344,
+              "stdev": 0.05737704918032788
+            },
+            "normal_form_sigma080_candidate_present_fraction": {
+              "count": 2,
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0
+            },
+            "normal_form_sigma080_mu_positive_fraction": {
+              "count": 2,
+              "mean": 0.5967741935483871,
+              "min": 0.5806451612903226,
+              "max": 0.6129032258064516,
+              "stdev": 0.016129032258064502
+            },
+            "spark_proxy_active_step_fraction": {
+              "count": 2,
+              "mean": 0.925,
+              "min": 0.85,
+              "max": 1.0,
+              "stdev": 0.07500000000000001
+            },
+            "spark_proxy_pixels_mean": {
+              "count": 2,
+              "mean": 41.7525,
+              "min": 34.846666666666664,
+              "max": 48.65833333333333,
+              "stdev": 6.905833333333334
+            },
+            "spark_proxy_pixels_p95": {
+              "count": 2,
+              "mean": 247.64999999999986,
+              "min": 188.0999999999999,
+              "max": 307.1999999999998,
+              "stdev": 59.549999999999955
+            }
+          }
+        },
+        "holdout": {
+          "run_count": 2,
+          "seeds": [
+            2702,
+            2703
+          ],
+          "metrics": {
+            "appendix_c_event_positive_fraction": {
+              "count": 2,
+              "mean": 0.0033333333333333335,
+              "min": 0.0033333333333333335,
+              "max": 0.0033333333333333335,
+              "stdev": 0.0
+            },
+            "appendix_c_action_seedable_action_fraction": {
+              "count": 2,
+              "mean": 0.0025,
+              "min": 0.0016666666666666668,
+              "max": 0.0033333333333333335,
+              "stdev": 0.0008333333333333334
+            },
+            "appendix_c_split_execution_eligible_fraction": {
+              "count": 2,
+              "mean": 0.0025,
+              "min": 0.0016666666666666668,
+              "max": 0.0033333333333333335,
+              "stdev": 0.0008333333333333334
+            },
+            "normal_form_authoritative_fit_ok_fraction": {
+              "count": 2,
+              "mean": 0.5737704918032787,
+              "min": 0.45901639344262296,
+              "max": 0.6885245901639344,
+              "stdev": 0.11475409836065573
+            },
+            "normal_form_sigma080_candidate_present_fraction": {
+              "count": 2,
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0
+            },
+            "normal_form_sigma080_mu_positive_fraction": {
+              "count": 2,
+              "mean": 0.3225806451612903,
+              "min": 0.25806451612903225,
+              "max": 0.3870967741935484,
+              "stdev": 0.06451612903225806
+            },
+            "spark_proxy_active_step_fraction": {
+              "count": 2,
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0
+            },
+            "spark_proxy_pixels_mean": {
+              "count": 2,
+              "mean": 162.77083333333331,
+              "min": 129.94666666666666,
+              "max": 195.595,
+              "stdev": 32.82416666666667
+            },
+            "spark_proxy_pixels_p95": {
+              "count": 2,
+              "mean": 640.6999999999998,
+              "min": 440.1999999999998,
+              "max": 841.1999999999998,
+              "stdev": 200.5
+            }
+          }
+        }
+      },
+      "seed_comparisons": [
+        {
+          "seed": 2702,
+          "positive_minus_holdout_event": 0.09833333333333334,
+          "positive_minus_holdout_action": 0.043333333333333335,
+          "positive_minus_holdout_split": 0.043333333333333335,
+          "control_event": 0.006666666666666667,
+          "control_action": 0.0033333333333333335,
+          "control_split": 0.0033333333333333335
+        },
+        {
+          "seed": 2703,
+          "positive_minus_holdout_event": 0.09833333333333334,
+          "positive_minus_holdout_action": 0.05333333333333334,
+          "positive_minus_holdout_split": 0.05333333333333334,
+          "control_event": 0.006666666666666667,
+          "control_action": 0.0033333333333333335,
+          "control_split": 0.0033333333333333335
+        }
+      ],
+      "positive_beats_holdout_seed_count": 2,
+      "positive_beats_holdout_required_seed_count": 2,
+      "control_matching_seed_count": 2,
+      "candidate_support_pass": false
+    },
+    "minus025": {
+      "perturbation": -0.025,
+      "lane_summaries": {
+        "control": {
+          "run_count": 2,
+          "seeds": [
+            2702,
+            2703
+          ],
+          "metrics": {
+            "appendix_c_event_positive_fraction": {
+              "count": 2,
+              "mean": 0.011666666666666667,
+              "min": 0.01,
+              "max": 0.013333333333333334,
+              "stdev": 0.001666666666666667
+            },
+            "appendix_c_action_seedable_action_fraction": {
+              "count": 2,
+              "mean": 0.005833333333333334,
+              "min": 0.0033333333333333335,
+              "max": 0.008333333333333333,
+              "stdev": 0.0024999999999999996
+            },
+            "appendix_c_split_execution_eligible_fraction": {
+              "count": 2,
+              "mean": 0.005833333333333334,
+              "min": 0.0033333333333333335,
+              "max": 0.008333333333333333,
+              "stdev": 0.0024999999999999996
+            },
+            "normal_form_authoritative_fit_ok_fraction": {
+              "count": 2,
+              "mean": 0.680327868852459,
+              "min": 0.639344262295082,
+              "max": 0.7213114754098361,
+              "stdev": 0.04098360655737704
+            },
+            "normal_form_sigma080_candidate_present_fraction": {
+              "count": 2,
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0
+            },
+            "normal_form_sigma080_mu_positive_fraction": {
+              "count": 2,
+              "mean": 0.1935483870967742,
+              "min": 0.0967741935483871,
+              "max": 0.2903225806451613,
+              "stdev": 0.09677419354838711
+            },
+            "spark_proxy_active_step_fraction": {
+              "count": 2,
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0
+            },
+            "spark_proxy_pixels_mean": {
+              "count": 2,
+              "mean": 243.51,
+              "min": 73.30166666666666,
+              "max": 413.7183333333333,
+              "stdev": 170.20833333333331
+            },
+            "spark_proxy_pixels_p95": {
+              "count": 2,
+              "mean": 388.9499999999996,
+              "min": 237.89999999999918,
+              "max": 540.0,
+              "stdev": 151.0500000000004
+            }
+          }
+        },
+        "positive": {
+          "run_count": 2,
+          "seeds": [
+            2702,
+            2703
+          ],
+          "metrics": {
+            "appendix_c_event_positive_fraction": {
+              "count": 2,
+              "mean": 0.050833333333333335,
+              "min": 0.006666666666666667,
+              "max": 0.095,
+              "stdev": 0.04416666666666667
+            },
+            "appendix_c_action_seedable_action_fraction": {
+              "count": 2,
+              "mean": 0.03083333333333333,
+              "min": 0.005,
+              "max": 0.056666666666666664,
+              "stdev": 0.025833333333333333
+            },
+            "appendix_c_split_execution_eligible_fraction": {
+              "count": 2,
+              "mean": 0.03083333333333333,
+              "min": 0.005,
+              "max": 0.056666666666666664,
+              "stdev": 0.025833333333333333
+            },
+            "normal_form_authoritative_fit_ok_fraction": {
+              "count": 2,
+              "mean": 0.7049180327868853,
+              "min": 0.7049180327868853,
+              "max": 0.7049180327868853,
+              "stdev": 0.0
+            },
+            "normal_form_sigma080_candidate_present_fraction": {
+              "count": 2,
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0
+            },
+            "normal_form_sigma080_mu_positive_fraction": {
+              "count": 2,
+              "mean": 0.41935483870967744,
+              "min": 0.3548387096774194,
+              "max": 0.4838709677419355,
+              "stdev": 0.06451612903225806
+            },
+            "spark_proxy_active_step_fraction": {
+              "count": 2,
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0
+            },
+            "spark_proxy_pixels_mean": {
+              "count": 2,
+              "mean": 41.288333333333334,
+              "min": 38.03,
+              "max": 44.54666666666667,
+              "stdev": 3.258333333333333
+            },
+            "spark_proxy_pixels_p95": {
+              "count": 2,
+              "mean": 263.5999999999999,
+              "min": 214.0,
+              "max": 313.1999999999998,
+              "stdev": 49.59999999999991
+            }
+          }
+        },
+        "holdout": {
+          "run_count": 2,
+          "seeds": [
+            2702,
+            2703
+          ],
+          "metrics": {
+            "appendix_c_event_positive_fraction": {
+              "count": 2,
+              "mean": 0.0016666666666666668,
+              "min": 0.0,
+              "max": 0.0033333333333333335,
+              "stdev": 0.0016666666666666668
+            },
+            "appendix_c_action_seedable_action_fraction": {
+              "count": 2,
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "stdev": 0.0
+            },
+            "appendix_c_split_execution_eligible_fraction": {
+              "count": 2,
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "stdev": 0.0
+            },
+            "normal_form_authoritative_fit_ok_fraction": {
+              "count": 2,
+              "mean": 0.5983606557377049,
+              "min": 0.4918032786885246,
+              "max": 0.7049180327868853,
+              "stdev": 0.10655737704918034
+            },
+            "normal_form_sigma080_candidate_present_fraction": {
+              "count": 2,
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0
+            },
+            "normal_form_sigma080_mu_positive_fraction": {
+              "count": 2,
+              "mean": 0.1774193548387097,
+              "min": 0.0967741935483871,
+              "max": 0.25806451612903225,
+              "stdev": 0.08064516129032258
+            },
+            "spark_proxy_active_step_fraction": {
+              "count": 2,
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0
+            },
+            "spark_proxy_pixels_mean": {
+              "count": 2,
+              "mean": 255.23250000000002,
+              "min": 98.795,
+              "max": 411.67,
+              "stdev": 156.4375
+            },
+            "spark_proxy_pixels_p95": {
+              "count": 2,
+              "mean": 898.2499999999998,
+              "min": 340.2499999999998,
+              "max": 1456.2499999999998,
+              "stdev": 558.0
+            }
+          }
+        }
+      },
+      "seed_comparisons": [
+        {
+          "seed": 2702,
+          "positive_minus_holdout_event": 0.0033333333333333335,
+          "positive_minus_holdout_action": 0.005,
+          "positive_minus_holdout_split": 0.005,
+          "control_event": 0.01,
+          "control_action": 0.008333333333333333,
+          "control_split": 0.008333333333333333
+        },
+        {
+          "seed": 2703,
+          "positive_minus_holdout_event": 0.095,
+          "positive_minus_holdout_action": 0.056666666666666664,
+          "positive_minus_holdout_split": 0.056666666666666664,
+          "control_event": 0.013333333333333334,
+          "control_action": 0.0033333333333333335,
+          "control_split": 0.0033333333333333335
+        }
+      ],
+      "positive_beats_holdout_seed_count": 2,
+      "positive_beats_holdout_required_seed_count": 2,
+      "control_matching_seed_count": 2,
+      "candidate_support_pass": false
+    }
+  },
+  "candidate_support_status": "partial_support",
+  "claim_support_allowed": false,
+  "non_claims": [
+    "This P20 perturb/return panel perturbs only initial C0 amplitudes and does not change topology, detector semantics, or solver semantics.",
+    "The panel may support bounded P20 perturb/return candidate evidence only; it does not certify spark, collapse, commitment, semantic transfer, or PyGRC-equivalent graph events."
+  ]
+}

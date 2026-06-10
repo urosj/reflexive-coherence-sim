@@ -1,0 +1,81 @@
+{
+  "schema_id": "p28_step37_l4_tensor_telemetry_reopen_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_37",
+  "generated_at_utc": "2026-05-11T10:40:07Z",
+  "purpose": "Redo the Step-36 L4 provenance decision after Paper 28C opt-in tensor telemetry evidence.",
+  "source_refs": {
+    "step36_l4_operator_provenance_inventory": "experiments/configs/p28_step36_l4_operator_provenance_inventory_v1.json",
+    "p28c_operator_tensor_smoke": "experiments/configs/p28c_operator_tensor_dump_smoke_v1.json",
+    "p28c_l4_reopen_criteria": "experiments/configs/p28c_l4_reopen_criteria_v1.json",
+    "p28c_closure_summary": "experiments/configs/p28c_closure_summary_v1.json"
+  },
+  "checks": {
+    "step36_blocked_old_artifacts": true,
+    "p28c_operator_tensor_telemetry_ready": true,
+    "p28c_l4_reopen_criteria_satisfied": true,
+    "required_raw_K_tensor_fields_present": true,
+    "preferred_tensor_fields_present": true,
+    "tensor_form_declared": true,
+    "default_off_regression_preserved": true,
+    "report_l4_still_unavailable_until_analyzer_validation": true
+  },
+  "step36_result_preserved": {
+    "status": "L4_blocked_current_artifacts_operator_tensor_provenance_missing",
+    "interpretation": "Step 36 remains correct for pre-28C/current historical artifacts that store only scalar operator traces."
+  },
+  "new_28c_evidence": {
+    "status": "operator_tensor_telemetry_ready_for_L4_analysis",
+    "operator_tensor_dump_enabled_in_smoke": true,
+    "required_raw_K_fields": [
+      "post_K_raw__K_raw_xx_field",
+      "post_K_raw__K_raw_xy_field",
+      "post_K_raw__K_raw_yy_field"
+    ],
+    "preferred_tensor_fields": [
+      "post_K_raw__grad_term_xx_field",
+      "post_K_raw__grad_term_xy_field",
+      "post_K_raw__grad_term_yy_field",
+      "post_K_raw__id_term_xx_field",
+      "post_K_raw__id_term_xy_field",
+      "post_K_raw__id_term_yy_field",
+      "post_K_raw__rb_term_xx_field",
+      "post_K_raw__rb_term_xy_field",
+      "post_K_raw__rb_term_yy_field",
+      "post_g_postblend__g_xx_field",
+      "post_g_postblend__g_xy_field",
+      "post_g_postblend__g_yy_field"
+    ],
+    "tensor_field_count": 15,
+    "tensor_form": "[[xx, xy], [xy, yy]]",
+    "basis": "grid_xy",
+    "stage_boundary": "post_K_raw and post_g_postblend remain distinct stages"
+  },
+  "updated_l4_decision": {
+    "historical_artifacts_status": "L4_unavailable_trace_only_operator_context",
+    "new_tensor_telemetry_status": "L4_analyzer_prototype_provenance_ready",
+    "report_layer_status": "L4_unavailable_until_analyzer_validation",
+    "allowed_next_work": [
+      "build_non_promoting_l4_analyzer_prototype_from_p28c_step8_tensor_dump",
+      "compute candidate J^T K J or related operator-alignment diagnostics with declared tensor stage",
+      "compare post_K_raw and post_g_postblend only as distinct stages, never as equivalent tensors",
+      "add report-layer fields only after analyzer validation and contract update"
+    ],
+    "not_allowed": [
+      "emit_L4_report_metric_from_telemetry_presence_alone",
+      "treat_28C_tensor_payloads_as_experience_evidence",
+      "retrofit_L4_to_pre_28C_trace_only_artifacts",
+      "collapse_post_K_raw_and_post_g_postblend_stage_semantics"
+    ]
+  },
+  "verdict": {
+    "status": "L4_reopened_for_non_promoting_analyzer_prototype",
+    "step37_pass": true,
+    "summary": "28C tensor telemetry supersedes the Step-36 missing-provenance blocker for new opt-in telemetry dumps, so P28 may proceed to a non-promoting L4 analyzer prototype. L4 remains unavailable in reports until analyzer validation passes."
+  },
+  "next_step_decision": {
+    "recommended_step": "Step 38 - Non-Promoting L4 Analyzer Prototype",
+    "guard": "Use only 28C tensor telemetry; keep L4 report emission unavailable until analyzer validation and report-contract update."
+  }
+}

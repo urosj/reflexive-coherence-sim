@@ -1,0 +1,136 @@
+{
+  "schema_name": "P26GFamilyA1StaticLoadingReview",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26g_step_29a",
+  "review_id": "p26g_family_a1_static_loading_review_v1",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "prior_step29_summary_ref": "experiments/configs/p26g_family_a_baseline_campaign_summary_v1.json",
+  "family_id": "family_a1_stabilized_route_b_spindle_seed2703_recovery",
+  "review_scope": "Positive-only source/loading repair after Family A seed-2703 inert-positive baseline failure.",
+  "runtime_envelope_for_later_steps": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1,
+    "steps": 600,
+    "seeds": [2701, 2702, 2703],
+    "appendix_c_event_action_split_gates_preserved": true,
+    "v_guard_claim_gate_enabled": true
+  },
+  "authored_artifacts": {
+    "positive_landscape_spec": "configs/landscapes/p26g-family-a1-routeb-stabilized-positive-v1.json",
+    "positive_landscape_sha256": "fa2777577affeeaed130283a1339ba97f421e3cdee5177c86c6cea773edf38de",
+    "positive_descriptor_ref": "experiments/configs/p26g_family_a1_rich_region_descriptor_positive_v1.json",
+    "unchanged_holdout_landscape_spec": "configs/landscapes/p26g-family-a-routeb-stabilized-holdout-v1.json",
+    "unchanged_holdout_descriptor_ref": "experiments/configs/p26g_family_a_rich_region_descriptor_holdout_v1.json",
+    "unchanged_control_landscape_spec": "configs/landscapes/cell-1.json"
+  },
+  "validation_results": {
+    "positive_landscape_spec_valid": true,
+    "positive_descriptor_valid": true,
+    "holdout_unchanged": true,
+    "control_unchanged": true,
+    "detector_or_solver_changes": false,
+    "paper25_gate_changes": false
+  },
+  "repair_target": {
+    "step29_failure_mode": "seed_2703_positive_holdout_tie_at_zero",
+    "step29_passing_seeds": [2701, 2702],
+    "step29_blocking_seed": 2703,
+    "repair_strategy": "increase localized parent/daughter/separatrix loading without restoring diffuse carrier background"
+  },
+  "source_design_changes_vs_family_a": [
+    "parent_spindle_shell coherence increased from 0.641 to 0.700",
+    "vertical_confinement_shell interior coherence increased from 0.641 to 0.700",
+    "daughter support radius increased from 0.130 to 0.132 and coherence from 0.920 to 0.930",
+    "central soft separatrix width increased from 0.034 to 0.036 and coherence from 0.340 to 0.360",
+    "daughter anchor radius increased from 0.072 to 0.074",
+    "carrier background remains unchanged at coherence 0.300 and radius 0.480"
+  ],
+  "loading_window_policy": {
+    "reference_positive": "configs/landscapes/p26-step19-2-routeb-spindle-stabilized-positive-v1.json",
+    "observed_step24b_useful_interval_fraction": {
+      "lower": -0.025,
+      "upper": 0.05
+    },
+    "target_fraction_vs_step19_2": {
+      "lower": 0.0,
+      "upper": 0.015
+    },
+    "family_a1_positive_mass_delta_vs_step19_2_fraction": 0.010526127971,
+    "inside_declared_window": true,
+    "inside_recovery_target": true,
+    "avoided_loading_regimes": [-0.1, -0.05, 0.1],
+    "interpretation": "Family A.1 moves the positive seed from the lower edge of the useful window to a slightly positive localized-loading regime while preserving reduced diffuse background support."
+  },
+  "compiled_static_metrics": {
+    "family_a1_positive": {
+      "c0_mass": 97227.64647112787,
+      "c0_mean": 0.37089403713656566,
+      "support_fraction": {
+        "c0_gt_0_3": 0.36077880859375,
+        "c0_gt_0_5": 0.271881103515625,
+        "c0_gt_0_7": 0.0984039306640625,
+        "c0_gt_0_9": 0.0984039306640625
+      },
+      "primitive_pixel_counts": {
+        "left_daughter_support": 14282,
+        "right_daughter_support": 14282,
+        "left_daughter_anchor": 4488,
+        "right_daughter_anchor": 4488,
+        "central_soft_separatrix": 2660
+      }
+    },
+    "family_a_positive_reference": {
+      "c0_mass": 93841.78200541437,
+      "c0_mean": 0.3579779892174315,
+      "support_fraction": {
+        "c0_gt_0_3": 0.35709381103515625,
+        "c0_gt_0_5": 0.260009765625,
+        "c0_gt_0_7": 0.0951995849609375,
+        "c0_gt_0_9": 0.0951995849609375
+      },
+      "primitive_pixel_counts": {
+        "left_daughter_support": 13866,
+        "right_daughter_support": 13866,
+        "left_daughter_anchor": 4254,
+        "right_daughter_anchor": 4254,
+        "central_soft_separatrix": 2628
+      }
+    },
+    "step19_2_positive_reference": {
+      "c0_mass": 96214.87694641948,
+      "c0_mean": 0.36703062799995223,
+      "support_fraction": {
+        "c0_gt_0_3": 0.7480545043945312,
+        "c0_gt_0_5": 0.24462127685546875,
+        "c0_gt_0_7": 0.087554931640625,
+        "c0_gt_0_9": 0.0290069580078125
+      },
+      "primitive_pixel_counts": {
+        "left_daughter_support": 12816,
+        "right_daughter_support": 12816,
+        "left_daughter_anchor": 3802,
+        "right_daughter_anchor": 3802,
+        "central_soft_separatrix": 2300
+      }
+    }
+  },
+  "static_checks": {
+    "positive_landscape_spec_valid": "pass",
+    "positive_descriptor_valid": "pass",
+    "holdout_unchanged": "pass",
+    "control_unchanged": "pass",
+    "localized_loading_inside_recovery_target": "pass",
+    "diffuse_background_not_restored": "pass",
+    "daughter_support_occupancy_increased": "pass",
+    "ready_for_cuda_baseline": "pass"
+  },
+  "review_status": "pass_ready_for_step_29a_baseline",
+  "non_claims": [
+    "Static source/loading repair does not predict runtime event success.",
+    "No claim promotion follows from this artifact.",
+    "The original Step-29 all-seed baseline gate remains unchanged."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "contract_names_missing_anchor_fields": true,
+    "cuda_capture_allowed": true,
+    "cuda_parameter_search_disallowed": true,
+    "next_step_code_audit_before_capture": true,
+    "source_51n_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "class": "minimal_context_capture_contract_defined",
+    "cuda_allowed_for_capture": true,
+    "cuda_allowed_for_parameter_search": false,
+    "current_rung": "C1_sidecar_capture_contract_defined",
+    "next_step": {
+      "cuda_gate": "CUDA capture is allowed only after 51P confirms the sidecar writer and fixed-row contract.",
+      "mode": "analysis_only_code_audit",
+      "purpose": "Check whether a sidecar-emitting wrapper can be implemented around existing runners without changing v22/v23 PDE logic.",
+      "step_id": "51P",
+      "title": "Sidecar Capture Implementation Feasibility"
+    },
+    "preferred_implementation": "sidecar-emitting wrapper around existing runners or offline reconstruction from runner manifests; no v22/v23 PDE logic change required"
+  },
+  "report": "outputs/p30/step51o-minimal-context-capture-contract-v1/p30_step51o_minimal_context_capture_contract_report.md",
+  "schema_name": "P30Step51OMinimalContextCaptureContractConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51o-minimal-context-capture-contract-v1/p30_step51o_minimal_context_capture_contract_summary.json",
+  "verdict": "step51o_minimal_context_capture_contract_defined_non_promoting"
+}

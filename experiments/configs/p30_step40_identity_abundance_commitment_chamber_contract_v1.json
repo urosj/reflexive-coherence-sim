@@ -1,0 +1,149 @@
+{
+  "schema_name": "P30Step40IdentityAbundanceCommitmentChamberContract",
+  "schema_version": "1.0.0",
+  "contract_id": "p30_step40_identity_abundance_commitment_chamber_contract_v1",
+  "status": "complete_contract_only_no_cuda",
+  "paper_artifact": "experiments/papers/30H-Step40IdentityAbundanceCommitmentChamberDesignContract.md",
+  "basis": [
+    "experiments/papers/30E-RCTheoryToV22ProofProgram.md",
+    "experiments/papers/30G-Pre40ClaimObservableTraceMatrix.md"
+  ],
+  "claim_ceiling": [
+    "bounded_v22_identity_lineage_candidate",
+    "bounded_carrier_returnability_candidate",
+    "bounded_reinforcement_like_geometric_aftereffect_candidate",
+    "bounded_v22_abundance_capacity_candidate",
+    "bounded_v22_commitment_proxy_candidate"
+  ],
+  "blocked_claims": [
+    "formal_identity",
+    "formal_collapse",
+    "choice",
+    "agency",
+    "semantic_decision",
+    "subjective_phenomenology",
+    "cognitive_learning",
+    "memory",
+    "exact_replay",
+    "native_runtime_restore",
+    "pygrc_equivalence",
+    "open_ended_abundance"
+  ],
+  "chamber": {
+    "chamber_id": "p30_step40_identity_abundance_commitment_chamber_v1",
+    "source_type": "generated_C0_field",
+    "grid": {
+      "nx": 512,
+      "ny": 512
+    },
+    "base_background": 0.45,
+    "foreground_background_ratio": 0.1,
+    "components": {
+      "shared_body": {
+        "center": [0.52, 0.5],
+        "sigma_x": 0.26,
+        "sigma_y": 0.19
+      },
+      "proposal_sites": [
+        {
+          "site_id": "A",
+          "center": [0.38, 0.42],
+          "peak_sigma": 0.02,
+          "body_sigma_x": 0.06,
+          "body_sigma_y": 0.045,
+          "relative_peak_weight": 1.0
+        },
+        {
+          "site_id": "B",
+          "center": [0.62, 0.42],
+          "peak_sigma": 0.018,
+          "body_sigma_x": 0.058,
+          "body_sigma_y": 0.044,
+          "relative_peak_weight": 0.96
+        },
+        {
+          "site_id": "C",
+          "center": [0.43, 0.61],
+          "peak_sigma": 0.022,
+          "body_sigma_x": 0.064,
+          "body_sigma_y": 0.047,
+          "relative_peak_weight": 0.92
+        },
+        {
+          "site_id": "D",
+          "center": [0.66, 0.6],
+          "peak_sigma": 0.021,
+          "body_sigma_x": 0.061,
+          "body_sigma_y": 0.046,
+          "relative_peak_weight": 0.88
+        },
+        {
+          "site_id": "E",
+          "center": [0.52, 0.52],
+          "peak_sigma": 0.026,
+          "body_sigma_x": 0.07,
+          "body_sigma_y": 0.052,
+          "relative_peak_weight": 0.72
+        }
+      ],
+      "corridors": [
+        {"corridor_id": "A_B", "relative_weight": 0.16},
+        {"corridor_id": "C_D", "relative_weight": 0.14},
+        {"corridor_id": "B_E", "relative_weight": 0.12},
+        {"corridor_id": "E_C", "relative_weight": 0.12}
+      ]
+    }
+  },
+  "base_regime": {
+    "regime_id": "E4_adaptive_slow_design_bg045_ratio010",
+    "envelope_id": "E4_p21e_adaptive_homeostat_i50_counterexample",
+    "background": 0.45,
+    "foreground_background_ratio": 0.1,
+    "pulse_fraction": 0.01,
+    "steps": 600,
+    "seeds": [2701, 2702, 2703],
+    "closure_mode": "soft",
+    "nonlocal_mode": "on",
+    "domain_mode": "adaptive",
+    "domain_adapt_strength": 0.3,
+    "domain_adapt_interval": 50,
+    "homeostat_mode": "domain",
+    "field_interval": 50,
+    "field_downsample": 4
+  },
+  "telemetry_env": {
+    "RC_READBACK_HOOKS": "1",
+    "RC_READBACK_FIELD_DUMP": "1",
+    "RC_READBACK_OPERATOR_TENSOR_DUMP": "1"
+  },
+  "regime_controls": {
+    "scarcity_control": {
+      "background": 0.25,
+      "foreground_background_ratio": 0.1
+    },
+    "takeover_control": {
+      "background": 0.65,
+      "foreground_background_ratio": 0.1
+    },
+    "fixed_envelope_control": {
+      "purpose": "prevent adaptive envelope behavior from being treated as universal"
+    }
+  },
+  "step41_first_executable_scope": [
+    "build_chamber_C0_fields",
+    "run_no_pulse_base_scarcity_takeover_controls",
+    "emit_carrier_lineage_sidecar",
+    "emit_carrier_discovery_report"
+  ],
+  "no_pulse_gate": {
+    "min_active_carriers": 3,
+    "required_seed_pass_count": 2,
+    "seed_count": 3,
+    "max_single_body_structured_mass_share": 0.7,
+    "min_peak_lineage": 0.55,
+    "min_body_lineage": 0.6
+  },
+  "default_comparator_margin": 0.05,
+  "strong_comparator_margin": 0.15,
+  "future_output_root": "outputs/p30/step41-identity-abundance-commitment-chamber-v1/"
+}

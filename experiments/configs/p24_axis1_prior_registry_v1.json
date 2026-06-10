@@ -1,0 +1,177 @@
+{
+  "schema_id": "p24_axis1_prior_registry_schema_v1",
+  "policy_id": "p24_axis1_prior_registry_v1",
+  "purpose": "Operational registry of P24 Axis-I priors inherited from P14/P18/P19, including band ranges and expansion neighborhood rules.",
+  "intent": [
+    "Anchor startup in explicit inherited bands instead of ad hoc coordinates.",
+    "Bind each prior band to source roots, parameter family, and hard-vs-soft status.",
+    "Make band exits and neighborhood expansion auditable and deterministic."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Step-9 only works if priors are operational objects (with ranges and expansion rules), not paper placeholders.",
+    "how_to_use": "Load this registry in campaign preflight, select one `prior_band_id`, and emit prior metadata per stage/verdict row and expansion trace.",
+    "what_not_to_do": "Do not duplicate band ranges in search-budget contracts or runners; reference this registry instead."
+  },
+  "prior_sources": [
+    {
+      "source_paper_id": "p14",
+      "source_doc": "experiments/papers/14-ExperienceReadback-GapAndPlan.md",
+      "source_focus": "read-back efficacy and intervention observability",
+      "source_root_ids": [
+        "experiments/papers/14-ExperienceReadback-GapAndPlan.md"
+      ],
+      "parameter_families": [
+        "axis_I_readback_gain"
+      ]
+    },
+    {
+      "source_paper_id": "p18",
+      "source_doc": "experiments/papers/18-ParameterSweep-GapAndPlan.md",
+      "source_focus": "mechanism-lens sweep coordinates",
+      "source_root_ids": [
+        "experiments/papers/18-ParameterSweep-GapAndPlan.md"
+      ],
+      "parameter_families": [
+        "axis_I_mechanism_coupling"
+      ]
+    },
+    {
+      "source_paper_id": "p19",
+      "source_doc": "experiments/papers/19-ScaleFreeVariables-GapAndPlan.md",
+      "source_focus": "scale-free guards and severity constraints",
+      "source_root_ids": [
+        "experiments/papers/19-ScaleFreeVariables-GapAndPlan.md"
+      ],
+      "parameter_families": [
+        "axis_I_scale_guard"
+      ]
+    }
+  ],
+  "axis1_parameter_families": [
+    {
+      "parameter_family_id": "axis_I_readback_gain",
+      "canonical_parameter": "readback_gain_norm",
+      "units": "normalized",
+      "description": "Strength of read-back efficacy channel inherited from P14."
+    },
+    {
+      "parameter_family_id": "axis_I_mechanism_coupling",
+      "canonical_parameter": "mechanism_coupling_norm",
+      "units": "normalized",
+      "description": "Mechanism-lens coupling coordinate inherited from P18."
+    },
+    {
+      "parameter_family_id": "axis_I_scale_guard",
+      "canonical_parameter": "scale_guard_severity_norm",
+      "units": "normalized",
+      "description": "Scale-free guard/severity coordinate inherited from P19."
+    }
+  ],
+  "axis1_prior_bands": [
+    {
+      "prior_band_id": "p24_axis1_prior_band_a",
+      "prior_source_ids": [
+        "p14",
+        "p18",
+        "p19"
+      ],
+      "parameter_family_id": "axis_I_readback_gain",
+      "prior_kind": "hard_prior",
+      "status": "active_seed_band",
+      "allowed_band": {
+        "parameter": "readback_gain_norm",
+        "min": 0.45,
+        "max": 0.65,
+        "inclusive": true
+      },
+      "expansion_order": {
+        "first_expansion_direction": "upward_neighbor_first",
+        "neighbor_band_ids": [
+          "p24_axis1_prior_band_b",
+          "p24_axis1_prior_band_c"
+        ],
+        "max_single_step_jump": 1
+      },
+      "neighborhood_rule": {
+        "distance_metric": "band_index_distance",
+        "max_neighbor_distance": 1,
+        "allowed_neighbor_band_ids": [
+          "p24_axis1_prior_band_b",
+          "p24_axis1_prior_band_c"
+        ]
+      },
+      "notes": "Primary hard startup band for Stage-A/B seeding."
+    },
+    {
+      "prior_band_id": "p24_axis1_prior_band_b",
+      "prior_source_ids": [
+        "p14",
+        "p18"
+      ],
+      "parameter_family_id": "axis_I_mechanism_coupling",
+      "prior_kind": "soft_hint",
+      "status": "neighbor_expansion_band",
+      "allowed_band": {
+        "parameter": "mechanism_coupling_norm",
+        "min": 0.35,
+        "max": 0.55,
+        "inclusive": true
+      },
+      "expansion_order": {
+        "first_expansion_direction": "from_band_a_only",
+        "neighbor_band_ids": [
+          "p24_axis1_prior_band_a",
+          "p24_axis1_prior_band_c"
+        ],
+        "max_single_step_jump": 1
+      },
+      "neighborhood_rule": {
+        "distance_metric": "band_index_distance",
+        "max_neighbor_distance": 1,
+        "allowed_neighbor_band_ids": [
+          "p24_axis1_prior_band_a",
+          "p24_axis1_prior_band_c"
+        ]
+      },
+      "notes": "Soft expansion neighbor emphasizing mechanism-coupling variation."
+    },
+    {
+      "prior_band_id": "p24_axis1_prior_band_c",
+      "prior_source_ids": [
+        "p19"
+      ],
+      "parameter_family_id": "axis_I_scale_guard",
+      "prior_kind": "soft_hint",
+      "status": "guard_sensitivity_band",
+      "allowed_band": {
+        "parameter": "scale_guard_severity_norm",
+        "min": 0.2,
+        "max": 0.4,
+        "inclusive": true
+      },
+      "expansion_order": {
+        "first_expansion_direction": "from_band_a_or_b",
+        "neighbor_band_ids": [
+          "p24_axis1_prior_band_a",
+          "p24_axis1_prior_band_b"
+        ],
+        "max_single_step_jump": 1
+      },
+      "neighborhood_rule": {
+        "distance_metric": "band_index_distance",
+        "max_neighbor_distance": 1,
+        "allowed_neighbor_band_ids": [
+          "p24_axis1_prior_band_a",
+          "p24_axis1_prior_band_b"
+        ]
+      },
+      "notes": "Soft expansion neighbor for guard-sensitivity probing."
+    }
+  ],
+  "selection_contract": {
+    "selected_prior_band_must_exist": true,
+    "prior_source_ids_must_match_selected_band": true,
+    "hard_prior_requires_stage_ab_start_inside_band": true,
+    "outside_band_requires_expansion_step_index_and_exit_reason": true
+  }
+}

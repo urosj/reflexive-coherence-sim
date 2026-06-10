@@ -1,0 +1,122 @@
+{
+  "confidence": 0.0,
+  "event_audit": {
+    "RM_after_update": [
+      0.5377431968189552,
+      0.5641895835477563
+    ],
+    "RM_before_update": [
+      0.5641895835477563,
+      0.5377431968189552
+    ],
+    "Rg_after_update": [
+      12.059967882104115,
+      12.840105193946098
+    ],
+    "Rg_before_update": [
+      12.493609816817669,
+      12.059967882104115
+    ],
+    "delta_RM_per_update": [
+      -0.026446386728801063,
+      0.026446386728801063
+    ],
+    "delta_Rg_per_update": [
+      -0.4336419347135543,
+      0.7801373118419832
+    ],
+    "mask_update_frame_idxs": [
+      4,
+      5
+    ],
+    "mask_update_prev_frame_idxs": [
+      3,
+      4
+    ],
+    "mask_update_prev_steps": [
+      40,
+      50
+    ],
+    "mask_update_steps": [
+      50,
+      60
+    ]
+  },
+  "features": {
+    "corr_RM_Rg_full": -0.07161728018174958,
+    "corr_RM_Rg_tail": NaN,
+    "corr_RM_lag1_Rg_full": -0.19405992895800095,
+    "corr_RM_lag1_pairs": 7,
+    "corr_RM_lag2_Rg_full": -0.43452711995773147,
+    "corr_RM_lag2_pairs": 6,
+    "corr_RM_lag5_Rg_full": NaN,
+    "corr_RM_lag5_pairs": 3,
+    "corr_lag_max_supported": 5,
+    "delta_Hn_full": -0.003490317593527026,
+    "delta_Hn_tail": NaN,
+    "delta_RM_at_update_mean": 0.0,
+    "delta_RM_full": 0.0,
+    "delta_RM_tail": NaN,
+    "delta_Rg_after_update_mean": 0.17324768856421446,
+    "delta_Rg_full": 2.4016665859171553,
+    "delta_Rg_tail": NaN,
+    "delta_p2r_full": 0.3422377059870465,
+    "delta_p2r_tail": NaN,
+    "mask_churn_fullrun_mean": 0.026157924107142856,
+    "mask_churn_max": 0.091552734375,
+    "mask_churn_tail_median": 0.0,
+    "mask_update_event_count_from_churn": 2,
+    "slope_Hn_full": -0.00012087727212242597,
+    "slope_Hn_tail": -0.00026177330032233214,
+    "slope_RM_full": -3.148379372476317e-05,
+    "slope_RM_tail": 0.0,
+    "slope_Rg_full": 0.07548148390514497,
+    "slope_Rg_tail": 0.04411306961361383,
+    "slope_p2r_full": 0.013629503377987058,
+    "slope_p2r_tail": 0.027515029023992322
+  },
+  "fp_failure_detected": false,
+  "fp_mask_available": true,
+  "fp_mask_evidence_source": "telemetry",
+  "fp_mask_is_synthetic": false,
+  "fp_mode_evidence_missing": [],
+  "fp_tail_samples": 3,
+  "margins": {
+    "domain_corr": NaN,
+    "domain_rg": NaN,
+    "domain_rm": NaN,
+    "internal_hn": NaN,
+    "internal_p2r": NaN,
+    "internal_rg": NaN,
+    "internal_rm_flat": NaN,
+    "mixed_rg": NaN,
+    "mixed_rm": NaN,
+    "mixed_shape": -Infinity
+  },
+  "mode": "undetermined",
+  "mode_scores": {
+    "domain_contractile": 0.0,
+    "internal_implosion": 0.0,
+    "mixed": 0.0
+  },
+  "paths": {
+    "artifact_dir": "outputs/p13b-field-persistence-smoke-iter4-sec6-rerun13-contractile-metric/adaptive-stress",
+    "classifier_json": "outputs/p13b-field-persistence-smoke-iter4-sec6-rerun13-contractile-metric/adaptive-stress/classifier.json",
+    "field_scores_json": "outputs/p13b-field-persistence-smoke-iter4-sec6-rerun13-contractile-metric/adaptive-stress/field_scores.json",
+    "field_series_npz": "outputs/p13b-field-persistence-smoke-iter4-sec6-rerun13-contractile-metric/adaptive-stress/field_series.npz"
+  },
+  "tail_fraction": 0.25,
+  "thresholds": {
+    "corr_min": 0.6,
+    "delta_hn_thr": 0.001,
+    "delta_p2r_thr": 0.1,
+    "delta_rg_thr": 0.01,
+    "delta_rm_thr": 0.001
+  },
+  "undetermined_reason": [
+    "mask_updates_without_net_contraction",
+    "no_strong_Rg_slope",
+    "no_peakiness_rise",
+    "no_entropy_drop"
+  ]
+}

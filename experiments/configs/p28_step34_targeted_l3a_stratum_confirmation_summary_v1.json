@@ -1,0 +1,1082 @@
+{
+  "schema_id": "p28_step34_targeted_l3a_stratum_confirmation_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_34",
+  "generated_at_utc": "2026-05-11T07:59:47Z",
+  "purpose": "Confirm whether the Step-33 L3a signal becomes reportable in the targeted cell-4/E1 stratum.",
+  "step33_l3a_replication_ref": "experiments/configs/p28_step33_l3a_update_correlation_replication_summary_v1.json",
+  "step33_verdict": "L3a_update_correlation_exploratory_partial_replication",
+  "target_policy": {
+    "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+    "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "accepted_scalars": [
+      "direction_stability",
+      "hessian_frobenius",
+      "max_abs_eigenvalue"
+    ],
+    "excluded_scalars": [
+      "hessian_anisotropy"
+    ],
+    "windows": [
+      1,
+      2,
+      3
+    ],
+    "row_gate": ">=7 accepted scalar-window wins, >=2 windows, >=2 scalars, mean corr delta >=0.15",
+    "promotion_gate": ">=75% rows pass and >=42 accepted scalar-window wins"
+  },
+  "row_count": 6,
+  "overall": {
+    "n": 6,
+    "pass_count": 6,
+    "pass_fraction": 1.0,
+    "correlation_count": 54,
+    "correlation_win_count": 54,
+    "row_win_count": {
+      "n": 6,
+      "mean": 9.0,
+      "std": 0.0,
+      "min": 9.0,
+      "max": 9.0
+    },
+    "positive_window_count": {
+      "n": 6,
+      "mean": 3.0,
+      "std": 0.0,
+      "min": 3.0,
+      "max": 3.0
+    },
+    "positive_scalar_count": {
+      "n": 6,
+      "mean": 3.0,
+      "std": 0.0,
+      "min": 3.0,
+      "max": 3.0
+    },
+    "mean_corr_delta_by_row": {
+      "n": 6,
+      "mean": 0.6967335245493769,
+      "std": 0.13877412459631172,
+      "min": 0.5575404878158047,
+      "max": 0.9177917839695097
+    },
+    "corr_delta": {
+      "n": 54,
+      "mean": 0.6967335245493769,
+      "std": 0.29637612159034543,
+      "min": 0.27809626488697425,
+      "max": 1.4344797414524768
+    },
+    "real_corr": {
+      "n": 54,
+      "mean": 0.4381116252217083,
+      "std": 0.36466974476208885,
+      "min": -0.16966577528087265,
+      "max": 0.9758066338515113
+    },
+    "active_null_corr": {
+      "n": 54,
+      "mean": -0.2586218993276685,
+      "std": 0.23334429079878086,
+      "min": -0.548070482788704,
+      "max": 0.49444546496949987
+    }
+  },
+  "by_region_id": {
+    "east_organelle_moderate_membrane": {
+      "n": 3,
+      "pass_count": 3,
+      "pass_fraction": 1.0,
+      "correlation_count": 27,
+      "correlation_win_count": 27,
+      "row_win_count": {
+        "n": 3,
+        "mean": 9.0,
+        "std": 0.0,
+        "min": 9.0,
+        "max": 9.0
+      },
+      "positive_window_count": {
+        "n": 3,
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "positive_scalar_count": {
+        "n": 3,
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "mean_corr_delta_by_row": {
+        "n": 3,
+        "mean": 0.6614597157938419,
+        "std": 0.11972394075473361,
+        "min": 0.5700503022238242,
+        "max": 0.8305904016831445
+      },
+      "corr_delta": {
+        "n": 27,
+        "mean": 0.6614597157938419,
+        "std": 0.2865974603455687,
+        "min": 0.27809626488697425,
+        "max": 1.3889178624726883
+      },
+      "real_corr": {
+        "n": 27,
+        "mean": 0.3837674756704391,
+        "std": 0.3537365028698987,
+        "min": -0.16966577528087265,
+        "max": 0.9456963571822358
+      },
+      "active_null_corr": {
+        "n": 27,
+        "mean": -0.2776922401234028,
+        "std": 0.201642198957584,
+        "min": -0.548070482788704,
+        "max": 0.31633832509574394
+      }
+    },
+    "east_organelle_pressure_baffle": {
+      "n": 3,
+      "pass_count": 3,
+      "pass_fraction": 1.0,
+      "correlation_count": 27,
+      "correlation_win_count": 27,
+      "row_win_count": {
+        "n": 3,
+        "mean": 9.0,
+        "std": 0.0,
+        "min": 9.0,
+        "max": 9.0
+      },
+      "positive_window_count": {
+        "n": 3,
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "positive_scalar_count": {
+        "n": 3,
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "mean_corr_delta_by_row": {
+        "n": 3,
+        "mean": 0.7320073333049119,
+        "std": 0.1472895453073918,
+        "min": 0.5575404878158047,
+        "max": 0.9177917839695097
+      },
+      "corr_delta": {
+        "n": 27,
+        "mean": 0.7320073333049117,
+        "std": 0.30174662127867563,
+        "min": 0.3129012411144539,
+        "max": 1.4344797414524768
+      },
+      "real_corr": {
+        "n": 27,
+        "mean": 0.4924557747729776,
+        "std": 0.3673308574652649,
+        "min": -0.07031596382561271,
+        "max": 0.9758066338515113
+      },
+      "active_null_corr": {
+        "n": 27,
+        "mean": -0.23955155853193416,
+        "std": 0.25983106800417693,
+        "min": -0.548070482788704,
+        "max": 0.49444546496949987
+      }
+    }
+  },
+  "by_region_class": {
+    "membrane_boundary": {
+      "n": 3,
+      "pass_count": 3,
+      "pass_fraction": 1.0,
+      "correlation_count": 27,
+      "correlation_win_count": 27,
+      "row_win_count": {
+        "n": 3,
+        "mean": 9.0,
+        "std": 0.0,
+        "min": 9.0,
+        "max": 9.0
+      },
+      "positive_window_count": {
+        "n": 3,
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "positive_scalar_count": {
+        "n": 3,
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "mean_corr_delta_by_row": {
+        "n": 3,
+        "mean": 0.6614597157938419,
+        "std": 0.11972394075473361,
+        "min": 0.5700503022238242,
+        "max": 0.8305904016831445
+      },
+      "corr_delta": {
+        "n": 27,
+        "mean": 0.6614597157938419,
+        "std": 0.2865974603455687,
+        "min": 0.27809626488697425,
+        "max": 1.3889178624726883
+      },
+      "real_corr": {
+        "n": 27,
+        "mean": 0.3837674756704391,
+        "std": 0.3537365028698987,
+        "min": -0.16966577528087265,
+        "max": 0.9456963571822358
+      },
+      "active_null_corr": {
+        "n": 27,
+        "mean": -0.2776922401234028,
+        "std": 0.201642198957584,
+        "min": -0.548070482788704,
+        "max": 0.31633832509574394
+      }
+    },
+    "organelle_baffle": {
+      "n": 3,
+      "pass_count": 3,
+      "pass_fraction": 1.0,
+      "correlation_count": 27,
+      "correlation_win_count": 27,
+      "row_win_count": {
+        "n": 3,
+        "mean": 9.0,
+        "std": 0.0,
+        "min": 9.0,
+        "max": 9.0
+      },
+      "positive_window_count": {
+        "n": 3,
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "positive_scalar_count": {
+        "n": 3,
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "mean_corr_delta_by_row": {
+        "n": 3,
+        "mean": 0.7320073333049119,
+        "std": 0.1472895453073918,
+        "min": 0.5575404878158047,
+        "max": 0.9177917839695097
+      },
+      "corr_delta": {
+        "n": 27,
+        "mean": 0.7320073333049117,
+        "std": 0.30174662127867563,
+        "min": 0.3129012411144539,
+        "max": 1.4344797414524768
+      },
+      "real_corr": {
+        "n": 27,
+        "mean": 0.4924557747729776,
+        "std": 0.3673308574652649,
+        "min": -0.07031596382561271,
+        "max": 0.9758066338515113
+      },
+      "active_null_corr": {
+        "n": 27,
+        "mean": -0.23955155853193416,
+        "std": 0.25983106800417693,
+        "min": -0.548070482788704,
+        "max": 0.49444546496949987
+      }
+    }
+  },
+  "by_scalar_window": {
+    "direction_stability__dt1": {
+      "n": 6,
+      "win_count": 6,
+      "corr_delta": {
+        "n": 6,
+        "mean": 0.939987998032279,
+        "std": 0.23653928328813298,
+        "min": 0.6915585439159307,
+        "max": 1.3038114364256492
+      },
+      "real_corr": {
+        "n": 6,
+        "mean": 0.8210899289273271,
+        "std": 0.10666720661407765,
+        "min": 0.6500115686033741,
+        "max": 0.9421350109892874
+      },
+      "active_null_corr": {
+        "n": 6,
+        "mean": -0.11889806910495192,
+        "std": 0.18142772756640024,
+        "min": -0.36167642543636186,
+        "max": 0.11090760747462777
+      }
+    },
+    "direction_stability__dt2": {
+      "n": 6,
+      "win_count": 6,
+      "corr_delta": {
+        "n": 6,
+        "mean": 1.030617992373593,
+        "std": 0.341674232237167,
+        "min": 0.44138082457926653,
+        "max": 1.4187399053798637
+      },
+      "real_corr": {
+        "n": 6,
+        "mean": 0.8777388486686023,
+        "std": 0.0911222896943043,
+        "min": 0.7253434051772308,
+        "max": 0.9758066338515113
+      },
+      "active_null_corr": {
+        "n": 6,
+        "mean": -0.15287914370499064,
+        "std": 0.311958347845576,
+        "min": -0.4429332715283524,
+        "max": 0.4663300451895751
+      }
+    },
+    "direction_stability__dt3": {
+      "n": 6,
+      "win_count": 6,
+      "corr_delta": {
+        "n": 6,
+        "mean": 0.8560988383526152,
+        "std": 0.4026312506098651,
+        "min": 0.4589264490200861,
+        "max": 1.4344797414524768
+      },
+      "real_corr": {
+        "n": 6,
+        "mean": 0.8867373956394005,
+        "std": 0.0863309975498049,
+        "min": 0.7098439187072481,
+        "max": 0.9689502961644535
+      },
+      "active_null_corr": {
+        "n": 6,
+        "mean": 0.030638557286785262,
+        "std": 0.3693664892238937,
+        "min": -0.4655294452880233,
+        "max": 0.49444546496949987
+      }
+    },
+    "hessian_frobenius__dt1": {
+      "n": 6,
+      "win_count": 6,
+      "corr_delta": {
+        "n": 6,
+        "mean": 0.6752399286846874,
+        "std": 0.061319673780061104,
+        "min": 0.5965314553785296,
+        "max": 0.7811323168789484
+      },
+      "real_corr": {
+        "n": 6,
+        "mean": 0.41774298585925607,
+        "std": 0.05780090230434135,
+        "min": 0.34882621235541594,
+        "max": 0.4839991982174197
+      },
+      "active_null_corr": {
+        "n": 6,
+        "mean": -0.25749694282543145,
+        "std": 0.038133217656556015,
+        "min": -0.3095292876529236,
+        "max": -0.21088334779874693
+      }
+    },
+    "hessian_frobenius__dt2": {
+      "n": 6,
+      "win_count": 6,
+      "corr_delta": {
+        "n": 6,
+        "mean": 0.6946451170259773,
+        "std": 0.05538380957739961,
+        "min": 0.6357398697042678,
+        "max": 0.7936244934020558
+      },
+      "real_corr": {
+        "n": 6,
+        "mean": 0.37160164533309775,
+        "std": 0.03622529542123168,
+        "min": 0.3324521349881954,
+        "max": 0.41302053607939676
+      },
+      "active_null_corr": {
+        "n": 6,
+        "mean": -0.32304347169287956,
+        "std": 0.04961015927419915,
+        "min": -0.3896479906560109,
+        "max": -0.25666721248128155
+      }
+    },
+    "hessian_frobenius__dt3": {
+      "n": 6,
+      "win_count": 6,
+      "corr_delta": {
+        "n": 6,
+        "mean": 0.35144720904421406,
+        "std": 0.06793144284817118,
+        "min": 0.27809626488697425,
+        "max": 0.476860018602097
+      },
+      "real_corr": {
+        "n": 6,
+        "mean": -0.11359084945236747,
+        "std": 0.04809455563121335,
+        "min": -0.16966577528087265,
+        "max": -0.06073930625568196
+      },
+      "active_null_corr": {
+        "n": 6,
+        "mean": -0.4650380584965815,
+        "std": 0.06273917941355248,
+        "min": -0.5471759824277097,
+        "max": -0.37364054737013586
+      }
+    },
+    "max_abs_eigenvalue__dt1": {
+      "n": 6,
+      "win_count": 6,
+      "corr_delta": {
+        "n": 6,
+        "mean": 0.6732665166552613,
+        "std": 0.06076729284641858,
+        "min": 0.5945441275084569,
+        "max": 0.7778325028762672
+      },
+      "real_corr": {
+        "n": 6,
+        "mean": 0.4189349875726947,
+        "std": 0.05760732769343375,
+        "min": 0.3501889980435613,
+        "max": 0.48499536528668596
+      },
+      "active_null_corr": {
+        "n": 6,
+        "mean": -0.25433152908256657,
+        "std": 0.03729684448401053,
+        "min": -0.3052200164187364,
+        "max": -0.20905629675365936
+      }
+    },
+    "max_abs_eigenvalue__dt2": {
+      "n": 6,
+      "win_count": 6,
+      "corr_delta": {
+        "n": 6,
+        "mean": 0.6940658430132559,
+        "std": 0.05520905915057497,
+        "min": 0.634531498715909,
+        "max": 0.792776823291591
+      },
+      "real_corr": {
+        "n": 6,
+        "mean": 0.37308923575265523,
+        "std": 0.03628502352988624,
+        "min": 0.3339672975655912,
+        "max": 0.414622604249719
+      },
+      "active_null_corr": {
+        "n": 6,
+        "mean": -0.3209766072606006,
+        "std": 0.049200291524653265,
+        "min": -0.38727511024572125,
+        "max": -0.25615897170902624
+      }
+    },
+    "max_abs_eigenvalue__dt3": {
+      "n": 6,
+      "win_count": 6,
+      "corr_delta": {
+        "n": 6,
+        "mean": 0.3552322777625085,
+        "std": 0.06814384411772316,
+        "min": 0.27992477763041157,
+        "max": 0.4808688174166376
+      },
+      "real_corr": {
+        "n": 6,
+        "mean": -0.1103395513052911,
+        "std": 0.04798440918792448,
+        "min": -0.16618330677194806,
+        "max": -0.05764882854164803
+      },
+      "active_null_corr": {
+        "n": 6,
+        "mean": -0.46557182906779954,
+        "std": 0.06202768250441184,
+        "min": -0.548070482788704,
+        "max": -0.3796026904129861
+      }
+    }
+  },
+  "verdict": {
+    "status": "L3a_targeted_update_correlation_cell4_E1_confirmed",
+    "interpretation": "Within the predeclared cell-4/E1 stratum and accepted scalars, the update-correlation advantage is strong enough for a narrow L3a targeted report-layer candidate.",
+    "claim_boundary": "Step 34 tests a targeted L3a update-correlation advantage only. It does not emit L3b reinforcement/erosion/no-change classes, semantic curvature classes, experience, agency, spark, collapse, transfer, leakage proof, transit proof, or PyGRC-equivalent event semantics."
+  },
+  "rows": [
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "accepted_correlation_count": 9,
+      "win_count": 9,
+      "positive_window_count": 3,
+      "positive_scalar_count": 3,
+      "mean_corr_delta": 0.8305904016831445,
+      "targeted_l3a_pass": true,
+      "correlations": [
+        {
+          "scalar": "hessian_frobenius",
+          "window": 1,
+          "real_corr": 0.34882621235541594,
+          "active_null_corr": -0.3095292876529236,
+          "corr_delta": 0.6583555000083395,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "hessian_frobenius",
+          "window": 2,
+          "real_corr": 0.3324521349881954,
+          "active_null_corr": -0.3896479906560109,
+          "corr_delta": 0.7221001256442063,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "hessian_frobenius",
+          "window": 3,
+          "real_corr": -0.16966577528087265,
+          "active_null_corr": -0.5471759824277097,
+          "corr_delta": 0.37751020714683703,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 1,
+          "real_corr": 0.3501889980435613,
+          "active_null_corr": -0.3052200164187364,
+          "corr_delta": 0.6554090144622977,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 2,
+          "real_corr": 0.3339672975655912,
+          "active_null_corr": -0.38727511024572125,
+          "corr_delta": 0.7212424078113124,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 3,
+          "real_corr": -0.16618330677194806,
+          "active_null_corr": -0.548070482788704,
+          "corr_delta": 0.3818871760167559,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 1,
+          "real_corr": 0.8195852674389132,
+          "active_null_corr": -0.36167642543636186,
+          "corr_delta": 1.181261692875275,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 2,
+          "real_corr": 0.9456963571822358,
+          "active_null_corr": -0.4429332715283524,
+          "corr_delta": 1.3886296287105881,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 3,
+          "real_corr": 0.923388417184665,
+          "active_null_corr": -0.4655294452880233,
+          "corr_delta": 1.3889178624726883,
+          "real_beats_active_null": true
+        }
+      ]
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "accepted_correlation_count": 9,
+      "win_count": 9,
+      "positive_window_count": 3,
+      "positive_scalar_count": 3,
+      "mean_corr_delta": 0.9177917839695097,
+      "targeted_l3a_pass": true,
+      "correlations": [
+        {
+          "scalar": "hessian_frobenius",
+          "window": 1,
+          "real_corr": 0.4716030292260247,
+          "active_null_corr": -0.3095292876529236,
+          "corr_delta": 0.7811323168789484,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "hessian_frobenius",
+          "window": 2,
+          "real_corr": 0.4039765027460449,
+          "active_null_corr": -0.3896479906560109,
+          "corr_delta": 0.7936244934020558,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "hessian_frobenius",
+          "window": 3,
+          "real_corr": -0.07031596382561271,
+          "active_null_corr": -0.5471759824277097,
+          "corr_delta": 0.476860018602097,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 1,
+          "real_corr": 0.4726124864575308,
+          "active_null_corr": -0.3052200164187364,
+          "corr_delta": 0.7778325028762672,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 2,
+          "real_corr": 0.4055017130458698,
+          "active_null_corr": -0.38727511024572125,
+          "corr_delta": 0.792776823291591,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 3,
+          "real_corr": -0.06720166537206634,
+          "active_null_corr": -0.548070482788704,
+          "corr_delta": 0.4808688174166376,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 1,
+          "real_corr": 0.9421350109892874,
+          "active_null_corr": -0.36167642543636186,
+          "corr_delta": 1.3038114364256492,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 2,
+          "real_corr": 0.9758066338515113,
+          "active_null_corr": -0.4429332715283524,
+          "corr_delta": 1.4187399053798637,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 3,
+          "real_corr": 0.9689502961644535,
+          "active_null_corr": -0.4655294452880233,
+          "corr_delta": 1.4344797414524768,
+          "real_beats_active_null": true
+        }
+      ]
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "accepted_correlation_count": 9,
+      "win_count": 9,
+      "positive_window_count": 3,
+      "positive_scalar_count": 3,
+      "mean_corr_delta": 0.5700503022238242,
+      "targeted_l3a_pass": true,
+      "correlations": [
+        {
+          "scalar": "hessian_frobenius",
+          "window": 1,
+          "real_corr": 0.3720432575982637,
+          "active_null_corr": -0.24331898518557157,
+          "corr_delta": 0.6153622427838352,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "hessian_frobenius",
+          "window": 2,
+          "real_corr": 0.33919457607595116,
+          "active_null_corr": -0.30072669703059157,
+          "corr_delta": 0.6399212731065427,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "hessian_frobenius",
+          "window": 3,
+          "real_corr": -0.1515589509559377,
+          "active_null_corr": -0.4406078178749095,
+          "corr_delta": 0.2890488669189718,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 1,
+          "real_corr": 0.3735046705670587,
+          "active_null_corr": -0.24144492466848796,
+          "corr_delta": 0.6149495952355467,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 2,
+          "real_corr": 0.34052230447822684,
+          "active_null_corr": -0.2988703494425378,
+          "corr_delta": 0.6393926539207646,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 3,
+          "real_corr": -0.14831627023704375,
+          "active_null_corr": -0.4390770213097407,
+          "corr_delta": 0.29076075107269694,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 1,
+          "real_corr": 0.7156455482118151,
+          "active_null_corr": 0.024087004295884354,
+          "corr_delta": 0.6915585439159307,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 2,
+          "real_corr": 0.7834435622556387,
+          "active_null_corr": -0.020503885741575998,
+          "corr_delta": 0.8039474479972147,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 3,
+          "real_corr": 0.8618496701586583,
+          "active_null_corr": 0.31633832509574394,
+          "corr_delta": 0.5455113450629143,
+          "real_beats_active_null": true
+        }
+      ]
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "accepted_correlation_count": 9,
+      "win_count": 9,
+      "positive_window_count": 3,
+      "positive_scalar_count": 3,
+      "mean_corr_delta": 0.5575404878158047,
+      "targeted_l3a_pass": true,
+      "correlations": [
+        {
+          "scalar": "hessian_frobenius",
+          "window": 1,
+          "real_corr": 0.4839991982174197,
+          "active_null_corr": -0.21088334779874693,
+          "corr_delta": 0.6948825460161666,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "hessian_frobenius",
+          "window": 2,
+          "real_corr": 0.4060117220714216,
+          "active_null_corr": -0.25666721248128155,
+          "corr_delta": 0.6626789345527031,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "hessian_frobenius",
+          "window": 3,
+          "real_corr": -0.06073930625568196,
+          "active_null_corr": -0.37364054737013586,
+          "corr_delta": 0.3129012411144539,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 1,
+          "real_corr": 0.48499536528668596,
+          "active_null_corr": -0.20905629675365936,
+          "corr_delta": 0.6940516620403453,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 2,
+          "real_corr": 0.4075300474209144,
+          "active_null_corr": -0.25615897170902624,
+          "corr_delta": 0.6636890191299407,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 3,
+          "real_corr": -0.05764882854164803,
+          "active_null_corr": -0.3796026904129861,
+          "corr_delta": 0.32195386187133807,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 1,
+          "real_corr": 0.8783074594925697,
+          "active_null_corr": 0.11090760747462777,
+          "corr_delta": 0.7673998520179419,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 2,
+          "real_corr": 0.9077108697688416,
+          "active_null_corr": 0.4663300451895751,
+          "corr_delta": 0.44138082457926653,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 3,
+          "real_corr": 0.953371913989586,
+          "active_null_corr": 0.49444546496949987,
+          "corr_delta": 0.4589264490200861,
+          "real_beats_active_null": true
+        }
+      ]
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "accepted_correlation_count": 9,
+      "win_count": 9,
+      "positive_window_count": 3,
+      "positive_scalar_count": 3,
+      "mean_corr_delta": 0.5837384434745571,
+      "targeted_l3a_pass": true,
+      "correlations": [
+        {
+          "scalar": "hessian_frobenius",
+          "window": 1,
+          "real_corr": 0.36067108104731815,
+          "active_null_corr": -0.23586037433121146,
+          "corr_delta": 0.5965314553785296,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "hessian_frobenius",
+          "window": 2,
+          "real_corr": 0.33495440003757665,
+          "active_null_corr": -0.3007854696666912,
+          "corr_delta": 0.6357398697042678,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "hessian_frobenius",
+          "window": 3,
+          "real_corr": -0.16271774555253796,
+          "active_null_corr": -0.4408140104395122,
+          "corr_delta": 0.27809626488697425,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 1,
+          "real_corr": 0.36202016739056736,
+          "active_null_corr": -0.23252396011788956,
+          "corr_delta": 0.5945441275084569,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 2,
+          "real_corr": 0.33639144775561036,
+          "active_null_corr": -0.2981400509602986,
+          "corr_delta": 0.634531498715909,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 3,
+          "real_corr": -0.1593803709229198,
+          "active_null_corr": -0.43930514855333136,
+          "corr_delta": 0.27992477763041157,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 1,
+          "real_corr": 0.6500115686033741,
+          "active_null_corr": -0.06251508776374994,
+          "corr_delta": 0.712526656367124,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 2,
+          "real_corr": 0.7253434051772308,
+          "active_null_corr": -0.23861723931061912,
+          "corr_delta": 0.9639606444878499,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 3,
+          "real_corr": 0.7098439187072481,
+          "active_null_corr": 0.1520532221157572,
+          "corr_delta": 0.5577906965914908,
+          "real_beats_active_null": true
+        }
+      ]
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "accepted_correlation_count": 9,
+      "win_count": 9,
+      "positive_window_count": 3,
+      "positive_scalar_count": 3,
+      "mean_corr_delta": 0.720689728129421,
+      "targeted_l3a_pass": true,
+      "correlations": [
+        {
+          "scalar": "hessian_frobenius",
+          "window": 1,
+          "real_corr": 0.46931513671109426,
+          "active_null_corr": -0.23586037433121146,
+          "corr_delta": 0.7051755110423057,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "hessian_frobenius",
+          "window": 2,
+          "real_corr": 0.41302053607939676,
+          "active_null_corr": -0.3007854696666912,
+          "corr_delta": 0.713806005746088,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "hessian_frobenius",
+          "window": 3,
+          "real_corr": -0.06654735484356188,
+          "active_null_corr": -0.4408140104395122,
+          "corr_delta": 0.3742666555959503,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 1,
+          "real_corr": 0.47028823769076405,
+          "active_null_corr": -0.23252396011788956,
+          "corr_delta": 0.7028121978086537,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 2,
+          "real_corr": 0.414622604249719,
+          "active_null_corr": -0.2981400509602986,
+          "corr_delta": 0.7127626552100176,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "max_abs_eigenvalue",
+          "window": 3,
+          "real_corr": -0.06330686598612069,
+          "active_null_corr": -0.43930514855333136,
+          "corr_delta": 0.3759982825672107,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 1,
+          "real_corr": 0.9208547188280027,
+          "active_null_corr": -0.06251508776374994,
+          "corr_delta": 0.9833698065917527,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 2,
+          "real_corr": 0.9284322637761557,
+          "active_null_corr": -0.23861723931061912,
+          "corr_delta": 1.167049503086775,
+          "real_beats_active_null": true
+        },
+        {
+          "scalar": "direction_stability",
+          "window": 3,
+          "real_corr": 0.9030201576317922,
+          "active_null_corr": 0.1520532221157572,
+          "corr_delta": 0.750966935516035,
+          "real_beats_active_null": true
+        }
+      ]
+    }
+  ]
+}

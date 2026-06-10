@@ -1,0 +1,301 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "source_54a_expected_design": true,
+    "source_54a_loaded": true,
+    "thresholds_loaded": true,
+    "trajectory_rows_classified": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 54B audits how selector-reservoir co-availability forms.\n\n54A defined the object as co-availability generation, not threshold tuning.\n54B uses existing Step 53 rows and classifies the component state at steps\n110, 120, 130, and 140:\n\n  C0 neither near carrier nor reservoir\n  C1 support reservoir without near carrier\n  C2 near carrier without reservoir\n  C3 near carrier plus reservoir co-available\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "interpretation": "Release rows are the rows where near-carrier and support reservoir become co-available by the early pre-domain window. Rows with only one component branch into near-only or reservoir-only trajectories.",
+    "near_threshold": 0.02452361283940263,
+    "next_step": {
+      "mode": "analysis_only_first",
+      "purpose": "Classify what generates early C3 co-availability by step 120 before deciding whether a CUDA validation gate is justified.",
+      "step_id": "54C",
+      "title": "Early Co-Availability Generator Boundary"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "early_c3_coavailability_by_step120_selects_release_small_n",
+    "reservoir_threshold": 0.45672936737537384,
+    "trajectories": [
+      {
+        "first_c3_step": 120,
+        "seed": 2741,
+        "source_label": "selector_plus_release",
+        "states": [
+          {
+            "near_fraction": 0.05207923427224159,
+            "state": "C2_near_carrier_without_reservoir",
+            "step": 110,
+            "support_fraction": 0.44657573103904724
+          },
+          {
+            "near_fraction": 0.05831557884812355,
+            "state": "C3_near_carrier_plus_reservoir_coavailable",
+            "step": 120,
+            "support_fraction": 0.5177980661392212
+          },
+          {
+            "near_fraction": 0.0626160055398941,
+            "state": "C3_near_carrier_plus_reservoir_coavailable",
+            "step": 130,
+            "support_fraction": 0.5862230062484741
+          },
+          {
+            "near_fraction": 0.0644281804561615,
+            "state": "C3_near_carrier_plus_reservoir_coavailable",
+            "step": 140,
+            "support_fraction": 0.6473093628883362
+          }
+        ],
+        "trajectory_class": "early_c3_coavailability_composes_to_release"
+      },
+      {
+        "first_c3_step": 110,
+        "seed": 2742,
+        "source_label": "selector_plus_release",
+        "states": [
+          {
+            "near_fraction": 0.030791712924838066,
+            "state": "C3_near_carrier_plus_reservoir_coavailable",
+            "step": 110,
+            "support_fraction": 0.48688697814941406
+          },
+          {
+            "near_fraction": 0.035401515662670135,
+            "state": "C3_near_carrier_plus_reservoir_coavailable",
+            "step": 120,
+            "support_fraction": 0.5209908485412598
+          },
+          {
+            "near_fraction": 0.04171966388821602,
+            "state": "C3_near_carrier_plus_reservoir_coavailable",
+            "step": 130,
+            "support_fraction": 0.5523982048034668
+          },
+          {
+            "near_fraction": 0.04825548455119133,
+            "state": "C3_near_carrier_plus_reservoir_coavailable",
+            "step": 140,
+            "support_fraction": 0.5816982388496399
+          }
+        ],
+        "trajectory_class": "early_c3_coavailability_composes_to_release"
+      },
+      {
+        "first_c3_step": null,
+        "seed": 2743,
+        "source_label": "non_release",
+        "states": [
+          {
+            "near_fraction": 0.0,
+            "state": "C0_neither_near_nor_reservoir",
+            "step": 110,
+            "support_fraction": 0.03664135932922363
+          },
+          {
+            "near_fraction": 0.0,
+            "state": "C0_neither_near_nor_reservoir",
+            "step": 120,
+            "support_fraction": 0.024571871384978294
+          },
+          {
+            "near_fraction": 0.0,
+            "state": "C0_neither_near_nor_reservoir",
+            "step": 130,
+            "support_fraction": 0.014535021036863327
+          },
+          {
+            "near_fraction": 0.0,
+            "state": "C0_neither_near_nor_reservoir",
+            "step": 140,
+            "support_fraction": 0.010796834714710712
+          }
+        ],
+        "trajectory_class": "no_component_trajectory"
+      },
+      {
+        "first_c3_step": null,
+        "seed": 2744,
+        "source_label": "non_release",
+        "states": [
+          {
+            "near_fraction": 0.0,
+            "state": "C0_neither_near_nor_reservoir",
+            "step": 110,
+            "support_fraction": 0.17883725464344025
+          },
+          {
+            "near_fraction": 0.0,
+            "state": "C0_neither_near_nor_reservoir",
+            "step": 120,
+            "support_fraction": 0.1850135326385498
+          },
+          {
+            "near_fraction": 0.0,
+            "state": "C0_neither_near_nor_reservoir",
+            "step": 130,
+            "support_fraction": 0.18733268976211548
+          },
+          {
+            "near_fraction": 0.0,
+            "state": "C0_neither_near_nor_reservoir",
+            "step": 140,
+            "support_fraction": 0.19155624508857727
+          }
+        ],
+        "trajectory_class": "no_component_trajectory"
+      },
+      {
+        "first_c3_step": null,
+        "seed": 2745,
+        "source_label": "late_without_release",
+        "states": [
+          {
+            "near_fraction": 0.0,
+            "state": "C1_reservoir_without_near_carrier",
+            "step": 110,
+            "support_fraction": 0.4935820400714874
+          },
+          {
+            "near_fraction": 0.0,
+            "state": "C1_reservoir_without_near_carrier",
+            "step": 120,
+            "support_fraction": 0.566620409488678
+          },
+          {
+            "near_fraction": 0.0,
+            "state": "C1_reservoir_without_near_carrier",
+            "step": 130,
+            "support_fraction": 0.6456236839294434
+          },
+          {
+            "near_fraction": 0.0007917411276139319,
+            "state": "C1_reservoir_without_near_carrier",
+            "step": 140,
+            "support_fraction": 0.7165468335151672
+          }
+        ],
+        "trajectory_class": "reservoir_only_trajectory"
+      },
+      {
+        "first_c3_step": null,
+        "seed": 2746,
+        "source_label": "selector_without_release",
+        "states": [
+          {
+            "near_fraction": 0.016833007335662842,
+            "state": "C0_neither_near_nor_reservoir",
+            "step": 110,
+            "support_fraction": 0.3732554018497467
+          },
+          {
+            "near_fraction": 0.019335923716425896,
+            "state": "C0_neither_near_nor_reservoir",
+            "step": 120,
+            "support_fraction": 0.3956606686115265
+          },
+          {
+            "near_fraction": 0.022989477962255478,
+            "state": "C0_neither_near_nor_reservoir",
+            "step": 130,
+            "support_fraction": 0.41800162196159363
+          },
+          {
+            "near_fraction": 0.027506772428750992,
+            "state": "C2_near_carrier_without_reservoir",
+            "step": 140,
+            "support_fraction": 0.43965017795562744
+          }
+        ],
+        "trajectory_class": "near_only_trajectory"
+      },
+      {
+        "first_c3_step": null,
+        "seed": 2747,
+        "source_label": "late_without_release",
+        "states": [
+          {
+            "near_fraction": 0.012393827550113201,
+            "state": "C0_neither_near_nor_reservoir",
+            "step": 110,
+            "support_fraction": 0.4222446084022522
+          },
+          {
+            "near_fraction": 0.012477832846343517,
+            "state": "C0_neither_near_nor_reservoir",
+            "step": 120,
+            "support_fraction": 0.44580668210983276
+          },
+          {
+            "near_fraction": 0.013379687443375587,
+            "state": "C1_reservoir_without_near_carrier",
+            "step": 130,
+            "support_fraction": 0.46831774711608887
+          },
+          {
+            "near_fraction": 0.014677976258099079,
+            "state": "C1_reservoir_without_near_carrier",
+            "step": 140,
+            "support_fraction": 0.48965921998023987
+          }
+        ],
+        "trajectory_class": "reservoir_only_trajectory"
+      },
+      {
+        "first_c3_step": null,
+        "seed": 2748,
+        "source_label": "selector_without_release",
+        "states": [
+          {
+            "near_fraction": 0.0270710252225399,
+            "state": "C2_near_carrier_without_reservoir",
+            "step": 110,
+            "support_fraction": 0.35720378160476685
+          },
+          {
+            "near_fraction": 0.028362315148115158,
+            "state": "C2_near_carrier_without_reservoir",
+            "step": 120,
+            "support_fraction": 0.3705492317676544
+          },
+          {
+            "near_fraction": 0.03052622266113758,
+            "state": "C2_near_carrier_without_reservoir",
+            "step": 130,
+            "support_fraction": 0.3834877610206604
+          },
+          {
+            "near_fraction": 0.03333497419953346,
+            "state": "C2_near_carrier_without_reservoir",
+            "step": 140,
+            "support_fraction": 0.39597558975219727
+          }
+        ],
+        "trajectory_class": "near_only_trajectory"
+      }
+    ]
+  },
+  "schema_name": "P30Step54BCoAvailabilityFormationTrajectoryAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53s_summary": "outputs/p30/step53s-domain-release-precursor-audit-v1/p30_step53s_domain_release_precursor_audit_summary.json",
+    "source_53t_summary": "outputs/p30/step53t-selector-reservoir-composition-classifier-v1/p30_step53t_selector_reservoir_composition_classifier_summary.json",
+    "source_54a_summary": "outputs/p30/step54a-selector-reservoir-coavailability-generator-design-v1/p30_step54a_selector_reservoir_coavailability_generator_design_summary.json"
+  },
+  "verdict": "step54b_early_c3_coavailability_by_step120_selects_release_small_n_non_promoting"
+}

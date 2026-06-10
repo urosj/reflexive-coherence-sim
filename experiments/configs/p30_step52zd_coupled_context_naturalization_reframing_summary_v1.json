@@ -1,0 +1,80 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "coupled_context_dependency_detected": true,
+    "no_cuda_run_required": true,
+    "nonuniform_context_reset_detected": true,
+    "scalar_snapshot_chain_demoted": true,
+    "source_52zc_completed": true,
+    "source_52zc_loaded": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 52ZD reframes the Step 52 naturalization object after the C-initialized\ncontinuation boundary.\n\n52Z/52ZA tested a tempting bridge: export the native late-band C surface and\nrestart from it. 52ZB/52ZC showed that this does not carry the property. The\nlate-band surface is not a scalar C object that persists under staged C-only\nreplay. It is a coupled runtime expression: C, flux, gradient/operator,\nreadback, and adaptive-domain phase are jointly part of the object.\n\nThis means the naturalization question changes. We should not ask whether a\nC snapshot can be chained into recurrence. We should ask whether the live PDE\nregime can regenerate the coupled context that makes the surface appear.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "method_lesson": "For this property, naturalization means live coupled-context generation, not replaying C. The object to search for is recurrence of a coupled phase signature inside the native run.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Use the existing native field dump to ask whether a coupled C/flux/operator/readback signature recurs across the live trajectory, especially around the CA1 and late selector bands.",
+      "step_id": "52ZE",
+      "title": "Native Coupled-Context Recurrence Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "naturalization_object_is_live_coupled_context_generation",
+    "ratio_evidence": {
+      "mean_global_peak_c_ratio": 0.39115624804273974,
+      "mean_grad_support_mean_ratio": 0.45233681660153024,
+      "mean_jmag_support_mean_ratio": 16.92945368598003,
+      "mean_k_trace_support_mean_ratio": 0.2566291127978172,
+      "mean_rb_trace_support_mean_ratio": 368.5245815576284,
+      "mean_total_mass_c_ratio": 0.3846155509878961
+    },
+    "reframed_ladder": [
+      {
+        "meaning": "C-only export/restart does not carry the observed high-surface property.",
+        "name": "scalar_snapshot_dependent",
+        "rung": "N0",
+        "status": "rejected_for_late_surface"
+      },
+      {
+        "meaning": "The property depends on live C/flux/operator/readback/domain coupling.",
+        "name": "runtime_context_dependent_expression",
+        "rung": "N1",
+        "status": "observed"
+      },
+      {
+        "meaning": "The same run regenerates a similar coupled context without explicit probe support.",
+        "name": "native_coupled_context_recurrence",
+        "rung": "N2",
+        "status": "next_observation_target"
+      },
+      {
+        "meaning": "Many seeds or regions form eligible coupled contexts, not one hand-selected phase.",
+        "name": "abundant_context_pool",
+        "rung": "N3",
+        "status": "future"
+      },
+      {
+        "meaning": "The native coupled context supports a meaningful downstream event or geometry change.",
+        "name": "context_to_consequence_transform",
+        "rung": "N4",
+        "status": "future"
+      }
+    ]
+  },
+  "schema_name": "P30Step52ZDCoupledContextNaturalizationReframingSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_52zc_summary": "outputs/p30/step52zc-runtime-context-dependency-contrast-v1/p30_step52zc_runtime_context_dependency_contrast_summary.json"
+  },
+  "verdict": "step52zd_naturalization_object_is_live_coupled_context_generation_non_promoting"
+}

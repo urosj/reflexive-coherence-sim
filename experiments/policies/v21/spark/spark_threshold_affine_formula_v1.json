@@ -1,0 +1,20 @@
+{
+  "schema_id": "v21_spark_threshold_affine_formula_v1",
+  "policy_id": "v21_spark_threshold_affine_formula_v1",
+  "status": "active_explore_only",
+  "scope": {
+    "paper": "paper21",
+    "lane": "explore_only",
+    "claim_surface_change_allowed": false
+  },
+  "formula_kind": "affine_closure_softness",
+  "formula_expression": "spark_threshold = spark_threshold_base - spark_threshold_closure_slope * closure_softness_local",
+  "resolved_defaults": {
+    "spark_threshold_base": 0.5,
+    "spark_threshold_closure_slope": 0.35
+  },
+  "non_goals": [
+    "Does not certify Level-C by itself.",
+    "Does not change split semantics beyond explicit parameterization and provenance."
+  ]
+}

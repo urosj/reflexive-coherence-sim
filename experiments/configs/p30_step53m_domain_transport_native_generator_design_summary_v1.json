@@ -1,0 +1,70 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "design_defines_function_not_proxy": true,
+    "next_step_analysis_before_cuda": true,
+    "no_cuda_run": true,
+    "source_53l_expected_boundary": true,
+    "source_53l_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 53M turns the 53L boundary into a native-generator design.\n\n53L did not say \"optimize near-delta.\" It identified a function: at the domain\nstep, the full context-role sequence is selected when support mass moves into\nthe near carrier region. The next naturalization question is whether the\nregime forms a pre-domain condition that makes this transport happen, without\nexternally supplying the transport and without treating the metric itself as\nthe target.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "design_contract": {
+      "cuda_allowed_after": "Only if 53N finds a reusable pre-domain selector class. The next CUDA gate must validate that selector availability, not tune the transport metric.",
+      "function_to_naturalize": "domain_step_support_to_near_transport",
+      "minimal_next_step": {
+        "mode": "analysis_only",
+        "purpose": "Use existing 53F/53J rows to find whether a pre-domain coupled-context selector exists before running any further CUDA.",
+        "step_id": "53N",
+        "title": "Pre-Domain Transport Selector Audit"
+      },
+      "not_object": [
+        "maximize split eligibility",
+        "maximize late closure births",
+        "maximize near_delta as a scalar",
+        "deplete support by direct intervention",
+        "continue C snapshots",
+        "tune support mass"
+      ],
+      "object": "domain_transport_native_generator_candidate",
+      "required_observations_before_cuda": [
+        "pre-domain condition separates transport rows from non-transport rows",
+        "selector is measured before the domain step, not at the outcome window",
+        "selector is local/coupled enough to avoid broad state matching",
+        "selector distinguishes full sequence from late-only rows"
+      ],
+      "transport_gate_for_future_cuda": {
+        "domain_reference_step": 150,
+        "full_sequence_reference": "domain role at 150 followed by late role at 260",
+        "split_eligibility_status": "telemetry_marker_only",
+        "transport_shape": "support_delta_negative_and_near_delta_positive"
+      }
+    },
+    "interpretation": "The next native-generator question is whether a pre-domain condition makes support-to-near transport available. This prevents the 53L metric from becoming a new local optimization target.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Use existing 53F/53J rows to find whether a pre-domain coupled-context selector exists before running any further CUDA.",
+      "step_id": "53N",
+      "title": "Pre-Domain Transport Selector Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "domain_transport_native_generator_design_defined"
+  },
+  "schema_name": "P30Step53MDomainTransportNativeGeneratorDesignSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53l_summary": "outputs/p30/step53l-domain-to-late-composition-boundary-audit-v1/p30_step53l_domain_to_late_composition_boundary_audit_summary.json"
+  },
+  "verdict": "step53m_domain_transport_native_generator_design_defined_non_promoting"
+}

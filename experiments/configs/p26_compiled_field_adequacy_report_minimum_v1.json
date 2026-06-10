@@ -1,0 +1,95 @@
+{
+  "schema_id": "p26_compiled_field_adequacy_report_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "representation_adequacy_version": "1.0.0",
+  "compile_timestamp_utc": "2026-04-22T00:00:00Z",
+  "compiler_version": "p26_fixture_v1",
+  "spec_path": "configs/landscapes/cell-3.json",
+  "spec_sha256": "fixture-spec-sha256",
+  "init_field_path": "outputs/p26/minimum/init_field.npz",
+  "init_field_sha256": "fixture-init-field-sha256",
+  "nx": 128,
+  "ny": 128,
+  "dx": 0.1,
+  "compile_seconds": 0.12,
+  "declared_lane_role": "boundary",
+  "matched_comparator_bundle_id": "p26_bundle_minimum_v1",
+  "source_bundle_id": "p26_minimum_source_bundle_v1",
+  "source_adequacy_contract_ref": "experiments/configs/p26_source_adequacy_contract_minimum_v1.json",
+  "source_semantics_mode": "compact_kernel",
+  "translation_mode": "lossless_source_normalization",
+  "lowering_lane": "pde_native",
+  "semantic_authority": "direct_source",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "requested_artifacts": [
+    "basin_assignment_seed_report",
+    "compatibility_hints_report",
+    "effective_measure_proxy_report",
+    "geometry_summary_report"
+  ],
+  "emitted_artifacts": [
+    "basin_assignment_seed_report",
+    "compatibility_hints_report",
+    "effective_measure_proxy_report",
+    "geometry_summary_report"
+  ],
+  "required_diagnostic_channels_emitted": true,
+  "interpretation_cautions": [],
+  "reports": {
+    "basin_assignment_seed_report": {
+      "basin_label_by_name": {
+        "left_reservoir": 1,
+        "center_saddle": 2,
+        "right_reservoir": 3
+      },
+      "basin_pixel_counts": {
+        "left_reservoir": 1200,
+        "center_saddle": 640,
+        "right_reservoir": 1180
+      },
+      "nonzero_label_count": 3020
+    },
+    "compatibility_hints_report": {
+      "declared_corridors": [
+        {
+          "name": "west_to_center",
+          "from": "left_reservoir",
+          "to": "center_saddle",
+          "status": "corridor_linked"
+        },
+        {
+          "name": "center_to_east",
+          "from": "center_saddle",
+          "to": "right_reservoir",
+          "status": "corridor_linked"
+        }
+      ],
+      "isolated_basins": []
+    },
+    "effective_measure_proxy_report": {
+      "threshold": 0.5,
+      "area_pixels": 2949,
+      "area_fraction": 0.18,
+      "c0_max": 0.94,
+      "c0_mean": 0.22
+    },
+    "geometry_summary_report": {
+      "primitive_type_counts": {
+        "basin": 3,
+        "ridge": 2,
+        "valley": 2
+      },
+      "primitive_pixel_counts": {
+        "basin": 6200,
+        "ridge": 730,
+        "valley": 410
+      },
+      "composition_mode": "blend",
+      "distance_mode": "euclidean",
+      "ridge_asymmetry_primitive_names": [
+        "upper_guard"
+      ]
+    }
+  }
+}

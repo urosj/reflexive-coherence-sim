@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_verdict_rederivation_check_report_schema_v1",
+  "title": "p24_verdict_rederivation_check_report_schema_v1",
+  "description": "Deterministic verdict re-derivation audit report from emitted provenance payload.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "generated_at_utc",
+    "campaign_count",
+    "verdict_row_count",
+    "all_pass",
+    "rows"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p24_verdict_rederivation_check_report_schema_v1"
+    },
+    "policy_id": {
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "campaign_count": {
+      "type": "integer"
+    },
+    "verdict_row_count": {
+      "type": "integer"
+    },
+    "all_pass": {
+      "type": "boolean"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "campaign_root",
+          "campaign_id",
+          "verdict_unit_id",
+          "profile",
+          "expected_ladder_class",
+          "actual_ladder_class",
+          "checks",
+          "pass",
+          "errors"
+        ],
+        "properties": {
+          "campaign_root": {
+            "type": "string"
+          },
+          "campaign_id": {
+            "type": "string"
+          },
+          "verdict_unit_id": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "ab",
+              "cd",
+              "e",
+              "f",
+              "unknown"
+            ]
+          },
+          "expected_ladder_class": {
+            "type": "string"
+          },
+          "actual_ladder_class": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "boolean"
+            }
+          },
+          "pass": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

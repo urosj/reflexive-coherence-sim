@@ -1,0 +1,104 @@
+{
+  "schema_id": "p26f_evidence_attachment_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "attachment_id": "p26g_p20_perturb_return_attachment_a10_control30ac_v1",
+  "evidence_family": "p20_perturb_return",
+  "source_paper": "paper_20",
+  "attachment_mode": "direct_family_artifact",
+  "lane_id": "p26_spindle_transfer_mediation_lane",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "descriptor_refs": [
+    "experiments/configs/p26_rich_region_descriptor_canonical_positive_v1.json"
+  ],
+  "source_artifact_refs": [
+    "outputs/p26/p26g-step30-full-a10-control30ac-p20-robustness-v1/campaign_manifest.json",
+    "experiments/configs/p26g_step30_full_control30ac_robustness_summary_v1.json",
+    "experiments/configs/p26g_step30z_to_30ae_retained_control_mechanism_summary_v1.json"
+  ],
+  "retained_negative_refs": [
+    "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_2_v1.json",
+    "experiments/configs/p26g_step30_full_control30ac_robustness_summary_v1.json"
+  ],
+  "evidence_summary": {
+    "status": "candidate_support",
+    "p25_evidence_classification": "candidate",
+    "p25_claim_ceiling": "candidate_continuation_support_only",
+    "fixed_substrate_caution": true,
+    "holdout_evidence_classification": "diagnostic",
+    "summary_metrics": {
+      "run_count": 27,
+      "all_runs_pass": true,
+      "perturbations": [
+        -0.025,
+        0.0,
+        0.05
+      ],
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "lanes": [
+        "control",
+        "positive",
+        "holdout"
+      ],
+      "amplitude_only_perturbation": true,
+      "topology_changed": false,
+      "solver_or_detector_semantics_changed": false,
+      "control_zero_all_sampled_corners": true,
+      "holdout_zero_all_sampled_corners": true,
+      "positive_nonzero_all_sampled_corners": true,
+      "positive_beats_holdout_all_cases": true,
+      "control_max_event_fraction": 0.0,
+      "control_max_action_fraction": 0.0,
+      "control_max_split_fraction": 0.0,
+      "holdout_max_event_fraction": 0.0,
+      "holdout_max_action_fraction": 0.0,
+      "holdout_max_split_fraction": 0.0,
+      "positive_max_event_fraction": 0.10166666666666667,
+      "positive_max_action_fraction": 0.03833333333333333,
+      "positive_max_split_fraction": 0.03833333333333333,
+      "minimum_positive_minus_holdout_event": 0.013333333333333334,
+      "minimum_positive_minus_holdout_action": 0.0033333333333333335,
+      "minimum_positive_minus_holdout_split": 0.0033333333333333335,
+      "minimum_margin_case": "minus025_seed2702",
+      "candidate_support_pass": true
+    }
+  },
+  "claim_boundary": {
+    "claim_support_allowed": false,
+    "non_promoting": true,
+    "allowed_claim_ceiling": "candidate_continuation_support_only",
+    "blocked_stronger_terms": [
+      "semantic_transfer",
+      "collapse",
+      "commitment",
+      "formal_spark",
+      "split_capable_branch",
+      "pygrc_equivalent_graph_event"
+    ],
+    "non_promoting_note": "The P26G A10/30AC P20 perturb-return panel resolves the retained-control leakage blocker for Family A and is review-ready for candidate-continuation support, but it remains fixed-detector diagnostic evidence. Paper-25 authority still blocks semantic transfer, collapse, commitment, formal spark, and graph-equivalent event claims."
+  },
+  "scope_compatibility": {
+    "all_required_scope_checks_pass": true,
+    "scope_checks": {
+      "lane_id_match": true,
+      "runtime_code_surface_match": true,
+      "diagnostic_pack_match": true,
+      "comparator_bundle_match": true,
+      "descriptor_scope_match": true,
+      "retained_negative_scope_match": true,
+      "seed_replicate_scope_match": true
+    },
+    "reason_codes": [
+      "p20_retained_control_leakage_resolved",
+      "full_step30_control_holdout_positive_panel_passed",
+      "non_promoting_under_p25_authority"
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_id": "p26_source_adequacy_contract_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "generated_at_utc": "2026-04-22T00:00:00Z",
+  "source_bundle_id": "p26_minimum_source_bundle_v1",
+  "intended_claim_ceiling": "candidate_continuation_support",
+  "source_adequacy_status": "pass",
+  "scope": {
+    "family": "pde_rc",
+    "anchor": "cell-1",
+    "tuple_id": "control_boundary_holdout_bundle",
+    "policy_readback_condition_id": "baseline_readback_policy_v1"
+  },
+  "claim_requirements": {
+    "requires_multi_basin_context": true,
+    "requires_declared_comparator": true,
+    "requires_declared_holdout": true
+  },
+  "landscapes": [
+    {
+      "landscape_id": "cell_1_control",
+      "path": "configs/landscapes/cell-1.json",
+      "schema_name": "LandscapeSpec",
+      "schema_version": "1.0.0",
+      "role": "control",
+      "declared_scope_attached": true,
+      "source_semantics_mode": "compact_kernel",
+      "pde_extension_field_names": [],
+      "primitive_counts": {
+        "basin": 2,
+        "ridge": 2,
+        "valley": 0
+      }
+    },
+    {
+      "landscape_id": "cell_3_boundary",
+      "path": "configs/landscapes/cell-3.json",
+      "schema_name": "LandscapeSpec",
+      "schema_version": "1.0.0",
+      "role": "boundary",
+      "declared_scope_attached": true,
+      "source_semantics_mode": "compact_kernel",
+      "pde_extension_field_names": [],
+      "primitive_counts": {
+        "basin": 5,
+        "ridge": 5,
+        "valley": 3
+      }
+    },
+    {
+      "landscape_id": "cell_0_holdout",
+      "path": "configs/landscapes/cell-0.json",
+      "schema_name": "LandscapeSpec",
+      "schema_version": "1.0.0",
+      "role": "holdout",
+      "declared_scope_attached": true,
+      "source_semantics_mode": "compact_kernel",
+      "pde_extension_field_names": [],
+      "primitive_counts": {
+        "basin": 1,
+        "ridge": 1,
+        "valley": 0
+      }
+    }
+  ],
+  "comparator_set": {
+    "landscape_ids": [
+      "cell_3_boundary",
+      "cell_0_holdout"
+    ],
+    "matched_policy_readback_conditions": true
+  },
+  "source_semantics_boundary": {
+    "portable_kernel_meaning_explicit": true,
+    "pde_extension_meaning_explicit": false,
+    "runtime_only_diagnostics_excluded_from_source_truth": true,
+    "existing_basin_ridge_valley_sufficient": true,
+    "richer_source_semantics_required": false
+  },
+  "richer_field_proposals": [],
+  "forbidden_source_imports_present": [],
+  "pass_predicates_satisfied": [
+    "declared family, anchor, comparator, and holdout present",
+    "multi-basin structure present for candidate continuation support",
+    "compact kernel remains sufficient for the declared source bundle"
+  ],
+  "fail_predicates_triggered": [],
+  "reason_codes": []
+}

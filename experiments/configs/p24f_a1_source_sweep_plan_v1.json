@@ -1,0 +1,60 @@
+{
+  "schema_id": "p24f_a1_source_sweep_plan_v1",
+  "batch_id": "24f_a1_envelope_split_sensitivity_v1",
+  "execution_constraints": {
+    "outside_sandbox_required": true,
+    "cuda_devices": "0,1,2,3",
+    "headless_steps": 1000,
+    "no_video": true
+  },
+  "interval_runs": [
+    {
+      "domain_adapt_interval": 3,
+      "prepare_config_path": "experiments/configs/p24f_a1_prepare_da03_v1.json",
+      "executehash_template_config_path": "experiments/configs/p24f_a1_executehash_template_da03_v1.json",
+      "executehash_config_path": "experiments/configs/p24f_a1_executehash_da03_v1.json",
+      "recommended_prepare_out_root": "outputs/p22/S24f-a1-da03-prepare-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a1-da03-executehash-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_prepare_hash_map_path": "outputs/p22/S24f-a1-da03-prepare-1000steps-<YYYY-MM-DD>-r1/reports/p24f_a1_prepare_hash_map_da03_v1.json",
+      "prepare_command_template": "./venv/bin/python experiments/scripts/p22_j7_custom_family_runner.py --out-root outputs/p22/S24f-a1-da03-prepare-1000steps-<YYYY-MM-DD>-r1 --case-config-path experiments/configs/p24f_a1_prepare_da03_v1.json --cuda-devices 0,1,2,3 --headless-steps 1000 --domain-adapt-interval 3 --no-video --allow-overwrite",
+      "build_executehash_command_template": "./venv/bin/python experiments/scripts/p24f_a1_build_executehash_pack.py --prepare-root outputs/p22/S24f-a1-da03-prepare-1000steps-<YYYY-MM-DD>-r1 --execute-template-config experiments/configs/p24f_a1_executehash_template_da03_v1.json --out-execute-config experiments/configs/p24f_a1_executehash_da03_v1.json --out-hash-map outputs/p22/S24f-a1-da03-prepare-1000steps-<YYYY-MM-DD>-r1/reports/p24f_a1_prepare_hash_map_da03_v1.json",
+      "executehash_command_template": "./venv/bin/python experiments/scripts/p22_j7_custom_family_runner.py --out-root outputs/p22/S24f-a1-da03-executehash-1000steps-<YYYY-MM-DD>-r1 --case-config-path experiments/configs/p24f_a1_executehash_da03_v1.json --cuda-devices 0,1,2,3 --headless-steps 1000 --domain-adapt-interval 3 --no-video --allow-overwrite"
+    },
+    {
+      "domain_adapt_interval": 10,
+      "prepare_config_path": "experiments/configs/p24f_a1_prepare_da10_v1.json",
+      "executehash_template_config_path": "experiments/configs/p24f_a1_executehash_template_da10_v1.json",
+      "executehash_config_path": "experiments/configs/p24f_a1_executehash_da10_v1.json",
+      "recommended_prepare_out_root": "outputs/p22/S24f-a1-da10-prepare-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a1-da10-executehash-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_prepare_hash_map_path": "outputs/p22/S24f-a1-da10-prepare-1000steps-<YYYY-MM-DD>-r1/reports/p24f_a1_prepare_hash_map_da10_v1.json",
+      "prepare_command_template": "./venv/bin/python experiments/scripts/p22_j7_custom_family_runner.py --out-root outputs/p22/S24f-a1-da10-prepare-1000steps-<YYYY-MM-DD>-r1 --case-config-path experiments/configs/p24f_a1_prepare_da10_v1.json --cuda-devices 0,1,2,3 --headless-steps 1000 --domain-adapt-interval 10 --no-video --allow-overwrite",
+      "build_executehash_command_template": "./venv/bin/python experiments/scripts/p24f_a1_build_executehash_pack.py --prepare-root outputs/p22/S24f-a1-da10-prepare-1000steps-<YYYY-MM-DD>-r1 --execute-template-config experiments/configs/p24f_a1_executehash_template_da10_v1.json --out-execute-config experiments/configs/p24f_a1_executehash_da10_v1.json --out-hash-map outputs/p22/S24f-a1-da10-prepare-1000steps-<YYYY-MM-DD>-r1/reports/p24f_a1_prepare_hash_map_da10_v1.json",
+      "executehash_command_template": "./venv/bin/python experiments/scripts/p22_j7_custom_family_runner.py --out-root outputs/p22/S24f-a1-da10-executehash-1000steps-<YYYY-MM-DD>-r1 --case-config-path experiments/configs/p24f_a1_executehash_da10_v1.json --cuda-devices 0,1,2,3 --headless-steps 1000 --domain-adapt-interval 10 --no-video --allow-overwrite"
+    },
+    {
+      "domain_adapt_interval": 25,
+      "prepare_config_path": "experiments/configs/p24f_a1_prepare_da25_v1.json",
+      "executehash_template_config_path": "experiments/configs/p24f_a1_executehash_template_da25_v1.json",
+      "executehash_config_path": "experiments/configs/p24f_a1_executehash_da25_v1.json",
+      "recommended_prepare_out_root": "outputs/p22/S24f-a1-da25-prepare-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a1-da25-executehash-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_prepare_hash_map_path": "outputs/p22/S24f-a1-da25-prepare-1000steps-<YYYY-MM-DD>-r1/reports/p24f_a1_prepare_hash_map_da25_v1.json",
+      "prepare_command_template": "./venv/bin/python experiments/scripts/p22_j7_custom_family_runner.py --out-root outputs/p22/S24f-a1-da25-prepare-1000steps-<YYYY-MM-DD>-r1 --case-config-path experiments/configs/p24f_a1_prepare_da25_v1.json --cuda-devices 0,1,2,3 --headless-steps 1000 --domain-adapt-interval 25 --no-video --allow-overwrite",
+      "build_executehash_command_template": "./venv/bin/python experiments/scripts/p24f_a1_build_executehash_pack.py --prepare-root outputs/p22/S24f-a1-da25-prepare-1000steps-<YYYY-MM-DD>-r1 --execute-template-config experiments/configs/p24f_a1_executehash_template_da25_v1.json --out-execute-config experiments/configs/p24f_a1_executehash_da25_v1.json --out-hash-map outputs/p22/S24f-a1-da25-prepare-1000steps-<YYYY-MM-DD>-r1/reports/p24f_a1_prepare_hash_map_da25_v1.json",
+      "executehash_command_template": "./venv/bin/python experiments/scripts/p22_j7_custom_family_runner.py --out-root outputs/p22/S24f-a1-da25-executehash-1000steps-<YYYY-MM-DD>-r1 --case-config-path experiments/configs/p24f_a1_executehash_da25_v1.json --cuda-devices 0,1,2,3 --headless-steps 1000 --domain-adapt-interval 25 --no-video --allow-overwrite"
+    },
+    {
+      "domain_adapt_interval": 50,
+      "prepare_config_path": "experiments/configs/p24f_a1_prepare_da50_v1.json",
+      "executehash_template_config_path": "experiments/configs/p24f_a1_executehash_template_da50_v1.json",
+      "executehash_config_path": "experiments/configs/p24f_a1_executehash_da50_v1.json",
+      "recommended_prepare_out_root": "outputs/p22/S24f-a1-da50-prepare-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a1-da50-executehash-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_prepare_hash_map_path": "outputs/p22/S24f-a1-da50-prepare-1000steps-<YYYY-MM-DD>-r1/reports/p24f_a1_prepare_hash_map_da50_v1.json",
+      "prepare_command_template": "./venv/bin/python experiments/scripts/p22_j7_custom_family_runner.py --out-root outputs/p22/S24f-a1-da50-prepare-1000steps-<YYYY-MM-DD>-r1 --case-config-path experiments/configs/p24f_a1_prepare_da50_v1.json --cuda-devices 0,1,2,3 --headless-steps 1000 --domain-adapt-interval 50 --no-video --allow-overwrite",
+      "build_executehash_command_template": "./venv/bin/python experiments/scripts/p24f_a1_build_executehash_pack.py --prepare-root outputs/p22/S24f-a1-da50-prepare-1000steps-<YYYY-MM-DD>-r1 --execute-template-config experiments/configs/p24f_a1_executehash_template_da50_v1.json --out-execute-config experiments/configs/p24f_a1_executehash_da50_v1.json --out-hash-map outputs/p22/S24f-a1-da50-prepare-1000steps-<YYYY-MM-DD>-r1/reports/p24f_a1_prepare_hash_map_da50_v1.json",
+      "executehash_command_template": "./venv/bin/python experiments/scripts/p22_j7_custom_family_runner.py --out-root outputs/p22/S24f-a1-da50-executehash-1000steps-<YYYY-MM-DD>-r1 --case-config-path experiments/configs/p24f_a1_executehash_da50_v1.json --cuda-devices 0,1,2,3 --headless-steps 1000 --domain-adapt-interval 50 --no-video --allow-overwrite"
+    }
+  ]
+}

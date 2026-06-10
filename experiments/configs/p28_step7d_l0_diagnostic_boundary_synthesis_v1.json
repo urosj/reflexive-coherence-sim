@@ -1,0 +1,809 @@
+{
+  "schema_id": "p28_step7d_l0_diagnostic_boundary_synthesis_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_7d",
+  "generated_at_utc": "2026-05-10T19:17:05Z",
+  "source_artifacts": {
+    "step7_summary_ref": "experiments/configs/p28_step7_retrospective_comparison_summary_v1.json",
+    "step7b_summary_ref": "experiments/configs/p28_step7b_envelope_stratified_localized_reanalysis_summary_v1.json",
+    "step7c_summary_ref": "experiments/configs/p28_step7c_envelope_mechanism_decomposition_summary_v1.json"
+  },
+  "claim_ceiling": "diagnostic",
+  "synthesis_sentence": "P28 L0 flux-gradient alignment is a runtime-pressure-sensitive geometry-use diagnostic whose alignment, tension, and persistence channels can separate under domain-envelope changes.",
+  "frozen_findings": [
+    {
+      "finding_id": "whole_field_l0_does_not_detect_leaky_controls",
+      "status": "frozen_boundary",
+      "evidence_refs": [
+        "step7"
+      ],
+      "summary": "Whole-field L0 does not detect known leaky controls.",
+      "details": {
+        "finding_id": "whole_field_l0_does_not_detect_leaky_control_failure",
+        "evidence": {
+          "stable_30ac_mean_alignment": 0.9910982590991494,
+          "leaky_30w30p_mean_alignment": 0.9923508478803493,
+          "stable_30ac_mean_tension": 0.0019986528584969724,
+          "leaky_30w30p_mean_tension": 0.001361376603779521,
+          "stable_30ac_mean_persistence": 0.9722222222222222,
+          "leaky_30w30p_mean_persistence": 0.9768518518518517
+        },
+        "verdict": "non_discriminating_for_stable_vs_leaky_controls_at_whole_field_L0",
+        "interpretation": "Whole-field L0 compatible alignment remains high for both stable and known-leaky controls. Leakage is therefore not captured by this coarse alignment surface; it needs detector/event readback, regional localization, or higher-resolution/higher-layer diagnostics."
+      }
+    },
+    {
+      "finding_id": "localized_l0_does_not_make_leakage_separable",
+      "status": "frozen_boundary",
+      "evidence_refs": [
+        "step7b"
+      ],
+      "summary": "Localized L0 still does not make stable-vs-leaky controls separable.",
+      "details": {
+        "finding_id": "stable_vs_leaky_controls_remains_weak_after_mask_stratification",
+        "verdict": "localized_L0_still_not_a_leakage_detector",
+        "evidence": {
+          "top_tension_deltas": [
+            {
+              "comparison_id": "stable_30ac_vs_leaky_controls_by_mask",
+              "matched_values": {
+                "mask_class": "membrane_boundary",
+                "resolution_label": "well_resolved"
+              },
+              "left_n": 36,
+              "right_n": 81,
+              "delta": 0.002026729360396768,
+              "abs_delta": 0.002026729360396768
+            },
+            {
+              "comparison_id": "stable_30ac_vs_leaky_controls_by_mask",
+              "matched_values": {
+                "mask_class": "whole_field",
+                "resolution_label": "whole_field"
+              },
+              "left_n": 18,
+              "right_n": 18,
+              "delta": 0.0006282792532347748,
+              "abs_delta": 0.0006282792532347748
+            },
+            {
+              "comparison_id": "stable_30ac_vs_leaky_controls_by_mask",
+              "matched_values": {
+                "mask_class": "nucleus_identity_anchor",
+                "resolution_label": "well_resolved"
+              },
+              "left_n": 36,
+              "right_n": 9,
+              "delta": 0.00030753818202733396,
+              "abs_delta": 0.00030753818202733396
+            },
+            {
+              "comparison_id": "stable_30ac_vs_leaky_controls_by_mask",
+              "matched_values": {
+                "mask_class": "cytoplasm_support",
+                "resolution_label": "marginal"
+              },
+              "left_n": 18,
+              "right_n": 9,
+              "delta": -0.0002715321514591611,
+              "abs_delta": 0.0002715321514591611
+            },
+            {
+              "comparison_id": "stable_30ac_vs_leaky_controls_by_mask",
+              "matched_values": {
+                "mask_class": "cytoplasm_support",
+                "resolution_label": "well_resolved"
+              },
+              "left_n": 36,
+              "right_n": 18,
+              "delta": 0.00019174029850688276,
+              "abs_delta": 0.00019174029850688276
+            }
+          ],
+          "top_alignment_deltas": [
+            {
+              "comparison_id": "stable_30ac_vs_leaky_controls_by_mask",
+              "matched_values": {
+                "mask_class": "membrane_boundary",
+                "resolution_label": "well_resolved"
+              },
+              "left_n": 36,
+              "right_n": 81,
+              "delta": -0.010089238051414928,
+              "abs_delta": 0.010089238051414928
+            },
+            {
+              "comparison_id": "stable_30ac_vs_leaky_controls_by_mask",
+              "matched_values": {
+                "mask_class": "whole_field",
+                "resolution_label": "whole_field"
+              },
+              "left_n": 18,
+              "right_n": 18,
+              "delta": -0.0012313115083587567,
+              "abs_delta": 0.0012313115083587567
+            },
+            {
+              "comparison_id": "stable_30ac_vs_leaky_controls_by_mask",
+              "matched_values": {
+                "mask_class": "nucleus_identity_anchor",
+                "resolution_label": "well_resolved"
+              },
+              "left_n": 36,
+              "right_n": 9,
+              "delta": -0.0008384072042425528,
+              "abs_delta": 0.0008384072042425528
+            },
+            {
+              "comparison_id": "stable_30ac_vs_leaky_controls_by_mask",
+              "matched_values": {
+                "mask_class": "cytoplasm_support",
+                "resolution_label": "marginal"
+              },
+              "left_n": 18,
+              "right_n": 9,
+              "delta": 0.0006765514491884339,
+              "abs_delta": 0.0006765514491884339
+            },
+            {
+              "comparison_id": "stable_30ac_vs_leaky_controls_by_mask",
+              "matched_values": {
+                "mask_class": "cytoplasm_support",
+                "resolution_label": "well_resolved"
+              },
+              "left_n": 36,
+              "right_n": 18,
+              "delta": 0.00017676549665701646,
+              "abs_delta": 0.00017676549665701646
+            }
+          ]
+        },
+        "interpretation": "Localized region classes do not turn L0 into a clean retained-control leakage detector. Leakage remains a detector/event-readback or higher-layer question rather than a simple compatible-alignment question."
+      }
+    },
+    {
+      "finding_id": "a10_positive_is_active_tensioned_not_relaxed",
+      "status": "frozen_boundary",
+      "evidence_refs": [
+        "step7"
+      ],
+      "summary": "A10 positive is active/tensioned and region-specific, not cleanly relaxed-compatible geometry.",
+      "details": {
+        "finding_id": "a10_positive_is_engaged_under_tension_relative_to_control_and_holdout",
+        "evidence": {
+          "a10_positive_mean_alignment": 0.42094073515653463,
+          "holdout_mean_alignment": 0.992146988723245,
+          "a10_positive_mean_tension": 0.28465826515368314,
+          "holdout_mean_tension": 0.0013649150351861252,
+          "a10_positive_mean_region_null_delta": 0.41363884835907605,
+          "holdout_mean_region_null_delta": 0.12611307551175918
+        },
+        "verdict": "discriminates_active_positive_lane_as_high_use_high_tension",
+        "interpretation": "The A10 positive lane is not the most relaxed/compatible geometry under L0. It is the active lane: much higher use, tension, and region-vs-null contrast than holdout/control. This matches the idea that event-bearing positive geometry is engaged, not merely stable."
+      }
+    },
+    {
+      "finding_id": "transit_remains_exploratory",
+      "status": "frozen_boundary",
+      "evidence_refs": [
+        "step7",
+        "step7b"
+      ],
+      "summary": "Transit remains exploratory and region/resolution-dependent.",
+      "details": {
+        "step7": {
+          "finding_id": "b17_b21_transport_probe_not_separated_from_b8_b10_by_whole_field_L0",
+          "evidence": {
+            "b17b21_mean_alignment": 0.9869399687698175,
+            "b8b10_mean_alignment": 0.9863905532971025,
+            "b17b21_mean_tension": 0.0034035624456761914,
+            "b8b10_mean_tension": 0.0038225361065784527
+          },
+          "verdict": "non_discriminating_for_transit_at_whole_field_L0",
+          "interpretation": "Transport-bearing B17/B21 probes remain globally stable and compatible by L0. The current 128x128 readback also marks multiple route components under-resolved, so channel-level transit claims remain blocked."
+        },
+        "step7b": {
+          "finding_id": "transit_probe_requires_region_and_resolution_caution",
+          "verdict": "localized_signal_is_exploratory",
+          "evidence": {
+            "top_real_null_deltas": [
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "routing_hub",
+                  "resolution_label": "under_resolved"
+                },
+                "left_n": 1,
+                "right_n": 3,
+                "delta": 0.06593047371787208,
+                "abs_delta": 0.06593047371787208
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "routing_hub",
+                  "resolution_label": "well_resolved"
+                },
+                "left_n": 1,
+                "right_n": 3,
+                "delta": 0.049667410503984266,
+                "abs_delta": 0.049667410503984266
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "valley_corridor",
+                  "resolution_label": "under_resolved"
+                },
+                "left_n": 5,
+                "right_n": 15,
+                "delta": 0.0337432147211284,
+                "abs_delta": 0.0337432147211284
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "organelle_baffle",
+                  "resolution_label": "under_resolved"
+                },
+                "left_n": 4,
+                "right_n": 12,
+                "delta": -0.02151327758442212,
+                "abs_delta": 0.02151327758442212
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "nucleus_identity_anchor",
+                  "resolution_label": "under_resolved"
+                },
+                "left_n": 5,
+                "right_n": 15,
+                "delta": 0.013784767145354294,
+                "abs_delta": 0.013784767145354294
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "organelle_baffle",
+                  "resolution_label": "well_resolved"
+                },
+                "left_n": 8,
+                "right_n": 24,
+                "delta": -0.0062424059087423656,
+                "abs_delta": 0.0062424059087423656
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "cytoplasm_support",
+                  "resolution_label": "well_resolved"
+                },
+                "left_n": 4,
+                "right_n": 12,
+                "delta": 0.00303547109328825,
+                "abs_delta": 0.00303547109328825
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "cytoplasm_support",
+                  "resolution_label": "marginal"
+                },
+                "left_n": 2,
+                "right_n": 6,
+                "delta": 0.0008065828559338795,
+                "abs_delta": 0.0008065828559338795
+              }
+            ],
+            "top_persistence_deltas": [
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "routing_hub",
+                  "resolution_label": "well_resolved"
+                },
+                "left_n": 1,
+                "right_n": 3,
+                "delta": 0.7222222222222222,
+                "abs_delta": 0.7222222222222222
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "valley_corridor",
+                  "resolution_label": "under_resolved"
+                },
+                "left_n": 5,
+                "right_n": 15,
+                "delta": 0.10888888888888881,
+                "abs_delta": 0.10888888888888881
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "nucleus_identity_anchor",
+                  "resolution_label": "under_resolved"
+                },
+                "left_n": 5,
+                "right_n": 15,
+                "delta": 0.07333333333333347,
+                "abs_delta": 0.07333333333333347
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "organelle_baffle",
+                  "resolution_label": "well_resolved"
+                },
+                "left_n": 8,
+                "right_n": 24,
+                "delta": -0.05486111111111114,
+                "abs_delta": 0.05486111111111114
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "whole_field",
+                  "resolution_label": "whole_field"
+                },
+                "left_n": 2,
+                "right_n": 6,
+                "delta": 0.047222222222222276,
+                "abs_delta": 0.047222222222222276
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "membrane_boundary",
+                  "resolution_label": "well_resolved"
+                },
+                "left_n": 4,
+                "right_n": 12,
+                "delta": -0.04166666666666663,
+                "abs_delta": 0.04166666666666663
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "routing_hub",
+                  "resolution_label": "under_resolved"
+                },
+                "left_n": 1,
+                "right_n": 3,
+                "delta": 0.03888888888888897,
+                "abs_delta": 0.03888888888888897
+              },
+              {
+                "comparison_id": "b17b21_vs_b8b10_by_mask_plus000",
+                "matched_values": {
+                  "mask_class": "organelle_baffle",
+                  "resolution_label": "under_resolved"
+                },
+                "left_n": 4,
+                "right_n": 12,
+                "delta": -0.03333333333333344,
+                "abs_delta": 0.03333333333333344
+              }
+            ]
+          },
+          "interpretation": "B17/B21 vs B8/B10 localized rows expose candidate route-related differences, but several route/hub components remain resolution-limited at 128x128. Treat as exploratory localized readback, not transit proof."
+        }
+      }
+    },
+    {
+      "finding_id": "runtime_envelope_is_major_l0_driver",
+      "status": "frozen_boundary",
+      "evidence_refs": [
+        "step7",
+        "step7b"
+      ],
+      "summary": "Runtime/domain envelope is a major L0 alignment/tension/persistence driver.",
+      "details": {
+        "step7": {
+          "finding_id": "p26h_runtime_envelope_strongly_changes_flux_alignment",
+          "evidence": {
+            "cell_1_E0_baseline_mean_alignment": 0.9701966513861792,
+            "cell_1_E0_baseline_mean_tension": 0.006600334640844752,
+            "cell_1_E1_p21e_adaptive_i3_mean_alignment": 0.7721815742337178,
+            "cell_1_E1_p21e_adaptive_i3_mean_tension": 0.09971942754276962,
+            "cell_1_E2_adaptive_i3_homeostat_off_mean_alignment": 0.8312860062904392,
+            "cell_1_E2_adaptive_i3_homeostat_off_mean_tension": 0.07219551475565755
+          },
+          "verdict": "runtime_envelope_is_a_major_flux_curvature_alignment_driver",
+          "interpretation": "P26H envelope changes reshape the L0 alignment/tension surface more strongly than several source-family contrasts. For cell_1_stable, the P21E-style adaptive/homeostatic envelope sharply lowers compatible alignment and increases tension relative to fixed baseline. This is a runtime-pressure finding, not a new event claim: it says the same geometry is used differently by the flux under different envelopes."
+        },
+        "step7b": {
+          "finding_id": "envelope_effect_survives_localized_masks",
+          "verdict": "confirmed_runtime_envelope_effect",
+          "evidence": {
+            "top_alignment_deltas_vs_E0": [
+              {
+                "comparison_id": "p26h_E1_p21e_dt_drop_adaptive_homeostat_i3_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_2_stable",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "central_30ac_outer_cytoplasmic_gradient"
+                },
+                "left_n": 1,
+                "right_n": 1,
+                "delta": -0.8655393577082825,
+                "abs_delta": 0.8655393577082825
+              },
+              {
+                "comparison_id": "p26h_E2_adaptive_i3_homeostat_off_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_2_stable",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "central_30ac_outer_cytoplasmic_gradient"
+                },
+                "left_n": 1,
+                "right_n": 1,
+                "delta": -0.8652046533369838,
+                "abs_delta": 0.8652046533369838
+              },
+              {
+                "comparison_id": "p26h_E1_p21e_dt_drop_adaptive_homeostat_i3_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_3_stable",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "central_30ac_outer_cytoplasmic_gradient"
+                },
+                "left_n": 1,
+                "right_n": 1,
+                "delta": -0.8638962189799017,
+                "abs_delta": 0.8638962189799017
+              },
+              {
+                "comparison_id": "p26h_E1_p21e_dt_drop_adaptive_homeostat_i3_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_1_stable",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "circularized_outer_cytoplasmic_gradient"
+                },
+                "left_n": 4,
+                "right_n": 4,
+                "delta": -0.8633888689977892,
+                "abs_delta": 0.8633888689977892
+              },
+              {
+                "comparison_id": "p26h_E1_p21e_dt_drop_adaptive_homeostat_i3_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_4_stable",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "central_30ac_outer_cytoplasmic_gradient"
+                },
+                "left_n": 1,
+                "right_n": 1,
+                "delta": -0.8630121359804644,
+                "abs_delta": 0.8630121359804644
+              },
+              {
+                "comparison_id": "p26h_E2_adaptive_i3_homeostat_off_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_4_stable",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "central_30ac_outer_cytoplasmic_gradient"
+                },
+                "left_n": 1,
+                "right_n": 1,
+                "delta": -0.8629685150773622,
+                "abs_delta": 0.8629685150773622
+              },
+              {
+                "comparison_id": "p26h_E2_adaptive_i3_homeostat_off_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_3_stable",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "central_30ac_outer_cytoplasmic_gradient"
+                },
+                "left_n": 1,
+                "right_n": 1,
+                "delta": -0.8629305502692081,
+                "abs_delta": 0.8629305502692081
+              },
+              {
+                "comparison_id": "p26h_E2_adaptive_i3_homeostat_off_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_4_stable_withtransit",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "central_30ac_outer_cytoplasmic_gradient"
+                },
+                "left_n": 4,
+                "right_n": 4,
+                "delta": -0.8626631334145737,
+                "abs_delta": 0.8626631334145737
+              }
+            ],
+            "top_persistence_deltas_vs_E0": [
+              {
+                "comparison_id": "p26h_E1_p21e_dt_drop_adaptive_homeostat_i3_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_1_stable",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "circularized_outer_cytoplasmic_gradient"
+                },
+                "left_n": 4,
+                "right_n": 4,
+                "delta": -1.0,
+                "abs_delta": 1.0
+              },
+              {
+                "comparison_id": "p26h_E1_p21e_dt_drop_adaptive_homeostat_i3_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_2_stable",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "central_30ac_outer_cytoplasmic_gradient"
+                },
+                "left_n": 1,
+                "right_n": 1,
+                "delta": -1.0,
+                "abs_delta": 1.0
+              },
+              {
+                "comparison_id": "p26h_E1_p21e_dt_drop_adaptive_homeostat_i3_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_3_stable",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "central_30ac_outer_cytoplasmic_gradient"
+                },
+                "left_n": 1,
+                "right_n": 1,
+                "delta": -1.0,
+                "abs_delta": 1.0
+              },
+              {
+                "comparison_id": "p26h_E1_p21e_dt_drop_adaptive_homeostat_i3_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_3_stable_withtransit",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "central_30ac_outer_cytoplasmic_gradient"
+                },
+                "left_n": 4,
+                "right_n": 4,
+                "delta": -1.0,
+                "abs_delta": 1.0
+              },
+              {
+                "comparison_id": "p26h_E1_p21e_dt_drop_adaptive_homeostat_i3_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_4_stable",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "central_30ac_outer_cytoplasmic_gradient"
+                },
+                "left_n": 1,
+                "right_n": 1,
+                "delta": -1.0,
+                "abs_delta": 1.0
+              },
+              {
+                "comparison_id": "p26h_E1_p21e_dt_drop_adaptive_homeostat_i3_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_4_stable_withtransit",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "central_30ac_outer_cytoplasmic_gradient"
+                },
+                "left_n": 4,
+                "right_n": 4,
+                "delta": -1.0,
+                "abs_delta": 1.0
+              },
+              {
+                "comparison_id": "p26h_E2_adaptive_i3_homeostat_off_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_1_stable",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "circularized_outer_cytoplasmic_gradient"
+                },
+                "left_n": 4,
+                "right_n": 4,
+                "delta": -1.0,
+                "abs_delta": 1.0
+              },
+              {
+                "comparison_id": "p26h_E2_adaptive_i3_homeostat_off_vs_E0_by_source_and_mask",
+                "matched_values": {
+                  "source_family": "cell_2_stable",
+                  "mask_class": "cytoplasm_support",
+                  "region_id": "central_30ac_outer_cytoplasmic_gradient"
+                },
+                "left_n": 1,
+                "right_n": 1,
+                "delta": -1.0,
+                "abs_delta": 1.0
+              }
+            ]
+          },
+          "interpretation": "The P26H E1/E2 adaptive envelopes differ from E0 inside localized masks, not only at whole-field level. This supports Step-7's correction that Paper-28 L0 is geometry-by-envelope, not geometry-only."
+        }
+      }
+    },
+    {
+      "finding_id": "adaptive_i3_cadence_dominates_homeostasis",
+      "status": "frozen_boundary",
+      "evidence_refs": [
+        "step7c"
+      ],
+      "summary": "Adaptive i3/domain cadence is the dominant envelope disruption; homeostasis modulates but does not dominate.",
+      "details": {
+        "hypothesis": "adaptive_i3_cadence_main_pressure_homeostasis_modulates_i50_partial_recovery",
+        "verdict": "supported_by_existing_l0_p26h_readback",
+        "evidence": {
+          "E1_vs_E0_alignment_delta": -0.09796940222768746,
+          "E2_vs_E0_alignment_delta": -0.08787101957172305,
+          "E1_vs_E2_alignment_delta": -0.01009838265596441,
+          "E2_vs_E0_persistence_delta": -0.8222222222222223,
+          "E1_vs_E2_persistence_delta": 0.0,
+          "E4_vs_E1_alignment_delta": 0.11424386880544002,
+          "E4_vs_E1_tension_delta": -0.053986099160048526,
+          "E4_vs_E1_persistence_delta": 0.36111111111111116,
+          "adaptive_alignment_to_homeostasis_alignment_ratio": 8.70149434472299,
+          "adaptive_persistence_to_homeostasis_persistence_ratio": null
+        },
+        "interpretation": "E2 keeps homeostasis off yet remains close to E1 and far from E0, so the dominant L0 disruption is tied to adaptive i3/domain cadence rather than homeostasis alone. E1-E2 is much smaller, so homeostasis modulates the surface. E4/i50 restores alignment/tension but not E0-like persistence, so interval length acts as partial recovery.",
+        "boundary": "Diagnostic L0 decomposition only; no event, leakage, transit, experience, agency, spark, or collapse claim is promoted."
+      }
+    },
+    {
+      "finding_id": "i50_partial_recovery_not_fixed_like",
+      "status": "frozen_boundary",
+      "evidence_refs": [
+        "step7b",
+        "step7c"
+      ],
+      "summary": "E4/i50 partially recovers alignment and tension but not E0-like persistence.",
+      "details": {
+        "step7b": {
+          "finding_id": "e4_i50_behaves_as_partial_recovery_condition",
+          "verdict": "adaptive_interval_matters",
+          "evidence": {
+            "E0_fixed_baseline": {
+              "n": 15,
+              "alignment": 0.9549390591067446,
+              "tension": 0.012376539373341251,
+              "persistence": 0.9888888888888889
+            },
+            "E1_adaptive_homeostat_i3": {
+              "n": 15,
+              "alignment": 0.8569696568790571,
+              "tension": 0.06001385636519433,
+              "persistence": 0.16666666666666666
+            },
+            "E2_adaptive_i3_homeostat_off": {
+              "n": 15,
+              "alignment": 0.8670680395350215,
+              "tension": 0.05554108393825736,
+              "persistence": 0.16666666666666666
+            },
+            "E4_adaptive_homeostat_i50": {
+              "n": 15,
+              "alignment": 0.9712135256844971,
+              "tension": 0.006027757205145806,
+              "persistence": 0.5277777777777778
+            }
+          },
+          "interpretation": "E4/i50 is not equivalent to E1/i3. At whole-field localized rows it recovers high alignment and low tension relative to E1/E2, while persistence remains lower than E0. Treat E4 as a partial-recovery/counterexample runtime condition rather than a generic adaptive-envelope failure."
+        },
+        "step7c_conclusion": {
+          "summary": "The dominant runtime-pressure effect in P26H is adaptive i3/domain cadence, not homeostasis alone. E2 keeps homeostasis off but remains close to E1 and far from fixed-domain E0, including the same persistence collapse. Homeostasis mildly modulates alignment and tension at adaptive i3 but does not explain the main effect.",
+          "details": [
+            "E4/i50 behaves as a partial recovery condition: alignment and tension recover relative to i3 and reach fixed-like values, but persistence remains substantially below E0.",
+            "L0 persistence should be treated as a separate temporal-continuity channel, not merely a byproduct of mean alignment/tension.",
+            "The P28 L0 channels separate under envelope changes: alignment tracks compatible directionality, tension tracks conflicted engagement, and persistence tracks temporal continuity of compatible use.",
+            "Do not describe E4 as fixed-like without qualification; describe it as alignment/tension recovered and persistence not recovered."
+          ]
+        }
+      }
+    },
+    {
+      "finding_id": "l0_channels_separate_under_envelope_change",
+      "status": "frozen_boundary",
+      "evidence_refs": [
+        "step7c"
+      ],
+      "summary": "Alignment, tension, and persistence are separable L0 channels under envelope changes.",
+      "details": {
+        "summary": "The dominant runtime-pressure effect in P26H is adaptive i3/domain cadence, not homeostasis alone. E2 keeps homeostasis off but remains close to E1 and far from fixed-domain E0, including the same persistence collapse. Homeostasis mildly modulates alignment and tension at adaptive i3 but does not explain the main effect.",
+        "details": [
+          "E4/i50 behaves as a partial recovery condition: alignment and tension recover relative to i3 and reach fixed-like values, but persistence remains substantially below E0.",
+          "L0 persistence should be treated as a separate temporal-continuity channel, not merely a byproduct of mean alignment/tension.",
+          "The P28 L0 channels separate under envelope changes: alignment tracks compatible directionality, tension tracks conflicted engagement, and persistence tracks temporal continuity of compatible use.",
+          "Do not describe E4 as fixed-like without qualification; describe it as alignment/tension recovered and persistence not recovered."
+        ]
+      }
+    },
+    {
+      "finding_id": "l1_l2_unavailable_on_real_retrospective_artifacts",
+      "status": "frozen_boundary",
+      "evidence_refs": [
+        "step7"
+      ],
+      "summary": "L1/L2 remain unavailable on real retrospective artifacts because Hessian stability is exploratory.",
+      "details": {
+        "finding_id": "hessian_layers_blocked_on_all_real_retrospective_runs",
+        "evidence": {
+          "run_count": 149,
+          "hessian_status_counts": {
+            "exploratory": 149
+          }
+        },
+        "verdict": "L1_L2_unavailable_for_step7_real_runs",
+        "interpretation": "All 149 retrospective real runs remain L0-only because the Hessian stability gate is exploratory. This prevents overclaiming curvature-direction/class evidence from noisy or downsampled second derivatives."
+      }
+    },
+    {
+      "finding_id": "l0_is_not_general_geometry_quality_score",
+      "status": "frozen_boundary",
+      "evidence_refs": [
+        "step7",
+        "step7b",
+        "step7c"
+      ],
+      "summary": "L0 must be interpreted by channel, region, and envelope, not as a scalar ranking of authored geometries.",
+      "details": {
+        "basis": [
+          "A10 is more tensioned than relaxed controls while still being the event-support lane.",
+          "Stable and leaky controls are weakly separated by L0.",
+          "E4/i50 recovers alignment and tension while persistence remains below E0."
+        ],
+        "interpretation": "A single L0 scalar can invert or obscure the actual diagnostic meaning. Use alignment, tension, persistence, region, and envelope together."
+      }
+    }
+  ],
+  "blocked_claims": [
+    "subjective_experience",
+    "agency",
+    "semantic_transfer",
+    "formal_collapse",
+    "formal_spark",
+    "pygrc_equivalent_event_semantics",
+    "leakage_detection_from_l0",
+    "transit_proof_from_l0",
+    "curvature_class_claim_from_unstable_hessian",
+    "fixed_like_e4_without_persistence_qualification",
+    "general_geometry_quality_ranking_from_l0"
+  ],
+  "paper27c_labeling_plan": [
+    {
+      "label": "measured_outcome",
+      "applies_to": [
+        "reported L0 alignment/tension/persistence values",
+        "shifted-mask null deltas",
+        "effect deltas computed from Step-7B localized rows"
+      ]
+    },
+    {
+      "label": "inferred_mechanism",
+      "applies_to": [
+        "adaptive i3 cadence as main pressure source",
+        "homeostasis as modulator",
+        "i50 as partial recovery"
+      ]
+    },
+    {
+      "label": "recorded_design_intent",
+      "applies_to": [
+        "A10 event-support geometry intent",
+        "B17/B21 transit-bearing design intent",
+        "P26H envelope definitions inherited from 26H/P21E context"
+      ]
+    },
+    {
+      "label": "unsupported_speculation",
+      "applies_to": [
+        "subjective experience",
+        "agency",
+        "formal spark/collapse",
+        "semantic transfer",
+        "leakage or transit proof from L0 alone"
+      ]
+    }
+  ],
+  "step8_ready": true,
+  "implementation_boundary": [
+    "Step 7D is synthesis-only.",
+    "No new analysis, simulation, runtime change, detector change, source change, or claim gate change is performed.",
+    "Step 7D freezes the L0 diagnostic boundary so Step 8 can apply Paper-27C evidence/inference labels."
+  ]
+}

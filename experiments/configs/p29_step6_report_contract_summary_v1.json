@@ -1,0 +1,193 @@
+{
+  "schema_id": "p29_step6_report_contract_summary_v1",
+  "schema_version": 1,
+  "paper_id": "P29",
+  "step_id": "6",
+  "generated_at_utc": "2026-05-13T00:00:00Z",
+  "purpose": "Record the Paper 29 report contract and confirm that unavailable/blocked evidence states are first-class report outcomes.",
+  "schema_ref": "experiments/schemas/p29/p29_geometric_aftereffect_report_schema_v1.json",
+  "contract_role": "Minimum report schema before analyzer, runner, replay, or CUDA execution work.",
+  "required_contract_surfaces": {
+    "step3_replay_downgrades": [
+      "state_replay_mode",
+      "replay_authority",
+      "native_C_replay_checkpoint_available",
+      "operator_state_available",
+      "operator_readback_available",
+      "domain_state_available",
+      "domain_config_available",
+      "random_state_available",
+      "claim_downgrades"
+    ],
+    "step4_perturbation_equivalence": [
+      "perturbation_id",
+      "family",
+      "target_region",
+      "field_modified",
+      "amplitude_policy",
+      "duration_steps",
+      "start_step",
+      "spatial_profile",
+      "anchor_mode",
+      "equivalence_policy",
+      "response_windows"
+    ],
+    "step5_controls": [
+      "no_exposure",
+      "sham_perturbation",
+      "reset_replay",
+      "shifted_local_null",
+      "active_null",
+      "opposite_region",
+      "optional_envelope"
+    ],
+    "g_ladder": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G7"
+    ],
+    "p28_readback_layers": [
+      "L0",
+      "L1d",
+      "L1r",
+      "L2t",
+      "L3a",
+      "L4rb"
+    ]
+  },
+  "unavailable_evidence_policy": {
+    "status": "first_class",
+    "status_semantics": {
+      "emitted": "evidence was computed and passed the rung gate",
+      "unavailable": "required artifact, control, replay, or readback does not exist yet",
+      "blocked": "required artifact or control exists or was attempted, but a rule prevents the claim",
+      "failed": "execution or analysis occurred and did not meet the rung threshold"
+    },
+    "reason_code_policy": "closed_enum_in_schema",
+    "reason_codes": [
+      "native_C_replay_checkpoint_missing",
+      "controls_not_executed",
+      "active_null_execution_missing",
+      "operator_state_unavailable",
+      "domain_state_unavailable",
+      "random_state_unavailable",
+      "perturbation_equivalence_missing",
+      "response_windows_mismatch",
+      "active_null_eligibility_failed",
+      "reset_replay_variance_high",
+      "G4_required_for_selected_region_G5_G6"
+    ],
+    "g_rung_statuses": [
+      "emitted",
+      "unavailable",
+      "blocked",
+      "failed"
+    ],
+    "control_execution_statuses": [
+      "not_executed",
+      "executed",
+      "unavailable",
+      "blocked",
+      "failed"
+    ],
+    "pre_execution_example": {
+      "controls_locked": true,
+      "controls_executed": false,
+      "aftereffect_claims_emitted": false,
+      "P_at_S1_execution_authority": "blocked_until_step7_native_C_checkpoint_replay_prerequisite",
+      "G0_G7": "unavailable_or_blocked_with_reason_codes",
+      "report_status": "contract_defined_not_executed"
+    }
+  },
+  "active_null_contract": {
+    "eligibility_fields": [
+      "activity_pass",
+      "non_overlap_pass",
+      "area_comparability",
+      "failed_geometry_or_target_gate",
+      "failed_gate_id"
+    ],
+    "policy_fields": [
+      "same_run_envelope_seed_required",
+      "target_overlap_fraction_max",
+      "strict_area_ratio_min",
+      "strict_area_ratio_max",
+      "preferred_flux_weight_ratio_min",
+      "finite_readback_fraction_min",
+      "denominators"
+    ],
+    "margin_policy": {
+      "metric_space": "normalized_aftereffect_metric",
+      "aggregation": "target_minus_max_eligible_active_null",
+      "direction": "higher_is_stronger_after_metric_orientation",
+      "candidate_margin": 0.05,
+      "strong_margin": 0.15
+    },
+    "margin_metric_fields": [
+      "metric_id",
+      "raw_target_value",
+      "raw_null_value",
+      "oriented_target_value",
+      "oriented_null_value",
+      "target_minus_null",
+      "eligible_for_G4",
+      "candidate_margin_pass",
+      "strong_margin_pass"
+    ]
+  },
+  "claim_ceiling_policy": {
+    "mechanically_derived_from": [
+      "replay_authority",
+      "controls",
+      "readback_availability"
+    ],
+    "current_pre_execution_ceiling": "design_protocol_only",
+    "current_blockers": [
+      "native_C_replay_checkpoint_missing",
+      "controls_not_executed",
+      "active_null_execution_missing"
+    ]
+  },
+  "dependency_rules_encoded": [
+    "G1 requires executable P@S1 replay and matched windows.",
+    "G2 operator-mediated claims require operator state or explicitly regenerated readback provenance.",
+    "G4 cannot emit without active-null execution and eligibility.",
+    "G5/G6 selected-region claims require G4.",
+    "C_only replay blocks restored-operator-state claims."
+  ],
+  "pre_execution_fixture": {
+    "fixture_ref": "experiments/fixtures/p29/p29_geometric_aftereffect_report_pre_execution_fixture_v1.json",
+    "expected_validation": "valid",
+    "report_status": "contract_defined_not_executed"
+  },
+  "blocked_claims_hard_coded": [
+    "cognitive_learning",
+    "semantic_learning",
+    "memory_module",
+    "understanding",
+    "agency",
+    "choice",
+    "formal_collapse",
+    "formal_spark",
+    "pygrc_equivalent_event_semantics",
+    "subjective_experience",
+    "operator_state_claim_from_C_only_replay",
+    "G4_without_active_nulls",
+    "G5_or_G6_selected_region_claim_without_G4",
+    "cross_envelope_learning_without_matched_controls"
+  ],
+  "verdict": {
+    "status": "report_contract_defined_unavailable_states_first_class",
+    "step6_pass": true,
+    "summary": "Step 6 defines the P29 report schema with explicit replay downgrades, perturbation equivalence, control execution status, G-rung unavailable/blocked states, active-null eligibility and margins, P28 readback availability, hard blocked claims, and mechanically derived claim ceiling."
+  },
+  "next_step_decision": {
+    "next_step": "Step 7 harness contract design may proceed; Step 7 replay execution may not proceed",
+    "condition": "If simulator work is required, create 29B and 29C before modifying simulation-v22-cuda.py. P@S1 execution remains blocked until default-off native C checkpoint/replay support exists."
+  }
+}

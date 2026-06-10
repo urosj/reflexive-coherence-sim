@@ -1,0 +1,1706 @@
+{
+  "schema_id": "p28_step20_targeted_organelle_readback_probe_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_20",
+  "generated_at_utc": "2026-05-10T21:23:38Z",
+  "purpose": "Run a small high-cadence 512 readback probe for Step-19's strongest organelle-baffle target.",
+  "plan_ref": "experiments/configs/p26h_domain_homeostasis_envelope_comparison_plan_v1.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "simulation_code_changes": "none",
+  "readback_override": {
+    "RC_READBACK_FIELD_DOWNSAMPLE": "1",
+    "RC_FIELD_PERSIST_DOWNSAMPLE": "1",
+    "RC_READBACK_FIELD_INTERVAL": "1",
+    "scope": "environment_only_for_step20_runs"
+  },
+  "aliases": [
+    "cell_4_stable_withtransit",
+    "cell_3_stable_withtransit"
+  ],
+  "envelopes": [
+    "E0_p26g_fixed_baseline",
+    "E1_p21e_dt_drop_adaptive_homeostat_i3"
+  ],
+  "seed": 2701,
+  "steps": 120,
+  "runs": [
+    {
+      "run_id": "cell_3_stable_withtransit__E0_p26g_fixed_baseline__seed2701",
+      "alias_id": "cell_3_stable_withtransit",
+      "landscape_ref": "configs/landscapes/cell-3-stable-withtransit.json",
+      "envelope_id": "E0_p26g_fixed_baseline",
+      "seed": 2701,
+      "cuda_device": "2",
+      "init_field": "outputs/p26/p26h-stage-a-fields-512/cell_3_stable_withtransit/init_field.npz",
+      "command": [
+        "venv/bin/python",
+        "simulations/active/simulation-v22-cuda.py",
+        "--headless",
+        "--headless-steps",
+        "120",
+        "--nx",
+        "512",
+        "--ny",
+        "512",
+        "--dx",
+        "0.1",
+        "--seed",
+        "2701",
+        "--storage-mode",
+        "disk",
+        "--snapshot-interval",
+        "200",
+        "--snapshot-dir",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_3_stable_withtransit__E0_p26g_fixed_baseline__seed2701/snapshots",
+        "--operator-diagnostics",
+        "--operator-diagnostics-interval",
+        "10",
+        "--init-mode",
+        "field",
+        "--init-field",
+        "outputs/p26/p26h-stage-a-fields-512/cell_3_stable_withtransit/init_field.npz",
+        "--init-field-key",
+        "C0",
+        "--init-flux-hints",
+        "off",
+        "--closure-mode",
+        "soft",
+        "--nonlocal-mode",
+        "on",
+        "--domain-mode",
+        "fixed",
+        "--homeostat-mode",
+        "off",
+        "--normal-form-witness-enabled",
+        "--normal-form-witness-policy-id",
+        "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1",
+        "--normal-form-witness-every-n-steps",
+        "10",
+        "--v-guard-claim-gate-enabled",
+        "--appendix-c-event-enabled",
+        "--appendix-c-event-regime-label",
+        "routeb_legible_split_support",
+        "--appendix-c-action-enabled",
+        "--appendix-c-action-policy-id",
+        "p26_appendix_c_action_policy_p26h_step20_targeted_organelle_probe_v1",
+        "--appendix-c-action-policy-path",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/policies/p26_appendix_c_action_policy_p26h_step20_targeted_organelle_probe_v1.json",
+        "--appendix-c-action-packet-id",
+        "p26h::cell_3_stable_withtransit::E0_p26g_fixed_baseline::seed2701",
+        "--appendix-c-instrumentation-enabled",
+        "--appendix-c-instrumentation-policy-id",
+        "p26_appendix_c_instrumentation_policy_p26h_step20_targeted_organelle_probe_v1",
+        "--appendix-c-instrumentation-policy-path",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/policies/p26_appendix_c_instrumentation_policy_p26h_step20_targeted_organelle_probe_v1.json",
+        "--appendix-c-split-enabled",
+        "--appendix-c-split-policy-id",
+        "p26_appendix_c_split_execution_policy_p26h_step20_targeted_organelle_probe_v1",
+        "--appendix-c-split-policy-path",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/policies/p26_appendix_c_split_execution_policy_p26h_step20_targeted_organelle_probe_v1.json",
+        "--appendix-c-split-packet-id",
+        "p26h::cell_3_stable_withtransit::E0_p26g_fixed_baseline::seed2701"
+      ],
+      "readback_env": {
+        "RC_READBACK_FIELD_DOWNSAMPLE": "1",
+        "RC_FIELD_PERSIST_DOWNSAMPLE": "1",
+        "RC_READBACK_FIELD_INTERVAL": "1"
+      },
+      "status": "pass",
+      "returncode": 0,
+      "wall_seconds": 138.608,
+      "log_path": "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_3_stable_withtransit__E0_p26g_fixed_baseline__seed2701/simulation.log",
+      "hook_stream": "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_3_stable_withtransit__E0_p26g_fixed_baseline__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778447785-316903.jsonl",
+      "field_dump": "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_3_stable_withtransit__E0_p26g_fixed_baseline__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778447785-316903.fields.npz"
+    },
+    {
+      "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "alias_id": "cell_3_stable_withtransit",
+      "landscape_ref": "configs/landscapes/cell-3-stable-withtransit.json",
+      "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "seed": 2701,
+      "cuda_device": "3",
+      "init_field": "outputs/p26/p26h-stage-a-fields-512/cell_3_stable_withtransit/init_field.npz",
+      "command": [
+        "venv/bin/python",
+        "simulations/active/simulation-v22-cuda.py",
+        "--headless",
+        "--headless-steps",
+        "120",
+        "--nx",
+        "512",
+        "--ny",
+        "512",
+        "--dx",
+        "0.1",
+        "--seed",
+        "2701",
+        "--storage-mode",
+        "disk",
+        "--snapshot-interval",
+        "200",
+        "--snapshot-dir",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/snapshots",
+        "--operator-diagnostics",
+        "--operator-diagnostics-interval",
+        "10",
+        "--init-mode",
+        "field",
+        "--init-field",
+        "outputs/p26/p26h-stage-a-fields-512/cell_3_stable_withtransit/init_field.npz",
+        "--init-field-key",
+        "C0",
+        "--init-flux-hints",
+        "off",
+        "--closure-mode",
+        "soft",
+        "--nonlocal-mode",
+        "on",
+        "--domain-mode",
+        "adaptive",
+        "--domain-adapt-strength",
+        "0.3",
+        "--domain-adapt-interval",
+        "3",
+        "--homeostat-mode",
+        "domain",
+        "--homeostat-target",
+        "A_active",
+        "--homeostat-setpoint",
+        "VALUE",
+        "--homeostat-gain",
+        "0.0005",
+        "--homeostat-cap",
+        "0.02",
+        "--homeostat-ema-gamma",
+        "0.02",
+        "--homeostat-source-balance",
+        "global",
+        "--homeostat-source-shape",
+        "mask_high",
+        "--normal-form-witness-enabled",
+        "--normal-form-witness-policy-id",
+        "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1",
+        "--normal-form-witness-every-n-steps",
+        "10",
+        "--v-guard-claim-gate-enabled",
+        "--appendix-c-event-enabled",
+        "--appendix-c-event-regime-label",
+        "routeb_legible_split_support",
+        "--appendix-c-action-enabled",
+        "--appendix-c-action-policy-id",
+        "p26_appendix_c_action_policy_p26h_step20_targeted_organelle_probe_v1",
+        "--appendix-c-action-policy-path",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/policies/p26_appendix_c_action_policy_p26h_step20_targeted_organelle_probe_v1.json",
+        "--appendix-c-action-packet-id",
+        "p26h::cell_3_stable_withtransit::E1_p21e_dt_drop_adaptive_homeostat_i3::seed2701",
+        "--appendix-c-instrumentation-enabled",
+        "--appendix-c-instrumentation-policy-id",
+        "p26_appendix_c_instrumentation_policy_p26h_step20_targeted_organelle_probe_v1",
+        "--appendix-c-instrumentation-policy-path",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/policies/p26_appendix_c_instrumentation_policy_p26h_step20_targeted_organelle_probe_v1.json",
+        "--appendix-c-split-enabled",
+        "--appendix-c-split-policy-id",
+        "p26_appendix_c_split_execution_policy_p26h_step20_targeted_organelle_probe_v1",
+        "--appendix-c-split-policy-path",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/policies/p26_appendix_c_split_execution_policy_p26h_step20_targeted_organelle_probe_v1.json",
+        "--appendix-c-split-packet-id",
+        "p26h::cell_3_stable_withtransit::E1_p21e_dt_drop_adaptive_homeostat_i3::seed2701"
+      ],
+      "readback_env": {
+        "RC_READBACK_FIELD_DOWNSAMPLE": "1",
+        "RC_FIELD_PERSIST_DOWNSAMPLE": "1",
+        "RC_READBACK_FIELD_INTERVAL": "1"
+      },
+      "status": "pass",
+      "returncode": 0,
+      "wall_seconds": 146.066,
+      "log_path": "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/simulation.log",
+      "hook_stream": "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778447786-316904.jsonl",
+      "field_dump": "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778447786-316904.fields.npz"
+    },
+    {
+      "run_id": "cell_4_stable_withtransit__E0_p26g_fixed_baseline__seed2701",
+      "alias_id": "cell_4_stable_withtransit",
+      "landscape_ref": "configs/landscapes/cell-4-stable-withtransit.json",
+      "envelope_id": "E0_p26g_fixed_baseline",
+      "seed": 2701,
+      "cuda_device": "0",
+      "init_field": "outputs/p26/p26h-stage-a-fields-512/cell_4_stable_withtransit/init_field.npz",
+      "command": [
+        "venv/bin/python",
+        "simulations/active/simulation-v22-cuda.py",
+        "--headless",
+        "--headless-steps",
+        "120",
+        "--nx",
+        "512",
+        "--ny",
+        "512",
+        "--dx",
+        "0.1",
+        "--seed",
+        "2701",
+        "--storage-mode",
+        "disk",
+        "--snapshot-interval",
+        "200",
+        "--snapshot-dir",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_4_stable_withtransit__E0_p26g_fixed_baseline__seed2701/snapshots",
+        "--operator-diagnostics",
+        "--operator-diagnostics-interval",
+        "10",
+        "--init-mode",
+        "field",
+        "--init-field",
+        "outputs/p26/p26h-stage-a-fields-512/cell_4_stable_withtransit/init_field.npz",
+        "--init-field-key",
+        "C0",
+        "--init-flux-hints",
+        "off",
+        "--closure-mode",
+        "soft",
+        "--nonlocal-mode",
+        "on",
+        "--domain-mode",
+        "fixed",
+        "--homeostat-mode",
+        "off",
+        "--normal-form-witness-enabled",
+        "--normal-form-witness-policy-id",
+        "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1",
+        "--normal-form-witness-every-n-steps",
+        "10",
+        "--v-guard-claim-gate-enabled",
+        "--appendix-c-event-enabled",
+        "--appendix-c-event-regime-label",
+        "routeb_legible_split_support",
+        "--appendix-c-action-enabled",
+        "--appendix-c-action-policy-id",
+        "p26_appendix_c_action_policy_p26h_step20_targeted_organelle_probe_v1",
+        "--appendix-c-action-policy-path",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/policies/p26_appendix_c_action_policy_p26h_step20_targeted_organelle_probe_v1.json",
+        "--appendix-c-action-packet-id",
+        "p26h::cell_4_stable_withtransit::E0_p26g_fixed_baseline::seed2701",
+        "--appendix-c-instrumentation-enabled",
+        "--appendix-c-instrumentation-policy-id",
+        "p26_appendix_c_instrumentation_policy_p26h_step20_targeted_organelle_probe_v1",
+        "--appendix-c-instrumentation-policy-path",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/policies/p26_appendix_c_instrumentation_policy_p26h_step20_targeted_organelle_probe_v1.json",
+        "--appendix-c-split-enabled",
+        "--appendix-c-split-policy-id",
+        "p26_appendix_c_split_execution_policy_p26h_step20_targeted_organelle_probe_v1",
+        "--appendix-c-split-policy-path",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/policies/p26_appendix_c_split_execution_policy_p26h_step20_targeted_organelle_probe_v1.json",
+        "--appendix-c-split-packet-id",
+        "p26h::cell_4_stable_withtransit::E0_p26g_fixed_baseline::seed2701"
+      ],
+      "readback_env": {
+        "RC_READBACK_FIELD_DOWNSAMPLE": "1",
+        "RC_FIELD_PERSIST_DOWNSAMPLE": "1",
+        "RC_READBACK_FIELD_INTERVAL": "1"
+      },
+      "status": "pass",
+      "returncode": 0,
+      "wall_seconds": 136.704,
+      "log_path": "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_4_stable_withtransit__E0_p26g_fixed_baseline__seed2701/simulation.log",
+      "hook_stream": "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_4_stable_withtransit__E0_p26g_fixed_baseline__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778447786-316902.jsonl",
+      "field_dump": "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_4_stable_withtransit__E0_p26g_fixed_baseline__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778447786-316902.fields.npz"
+    },
+    {
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "alias_id": "cell_4_stable_withtransit",
+      "landscape_ref": "configs/landscapes/cell-4-stable-withtransit.json",
+      "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "seed": 2701,
+      "cuda_device": "1",
+      "init_field": "outputs/p26/p26h-stage-a-fields-512/cell_4_stable_withtransit/init_field.npz",
+      "command": [
+        "venv/bin/python",
+        "simulations/active/simulation-v22-cuda.py",
+        "--headless",
+        "--headless-steps",
+        "120",
+        "--nx",
+        "512",
+        "--ny",
+        "512",
+        "--dx",
+        "0.1",
+        "--seed",
+        "2701",
+        "--storage-mode",
+        "disk",
+        "--snapshot-interval",
+        "200",
+        "--snapshot-dir",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/snapshots",
+        "--operator-diagnostics",
+        "--operator-diagnostics-interval",
+        "10",
+        "--init-mode",
+        "field",
+        "--init-field",
+        "outputs/p26/p26h-stage-a-fields-512/cell_4_stable_withtransit/init_field.npz",
+        "--init-field-key",
+        "C0",
+        "--init-flux-hints",
+        "off",
+        "--closure-mode",
+        "soft",
+        "--nonlocal-mode",
+        "on",
+        "--domain-mode",
+        "adaptive",
+        "--domain-adapt-strength",
+        "0.3",
+        "--domain-adapt-interval",
+        "3",
+        "--homeostat-mode",
+        "domain",
+        "--homeostat-target",
+        "A_active",
+        "--homeostat-setpoint",
+        "VALUE",
+        "--homeostat-gain",
+        "0.0005",
+        "--homeostat-cap",
+        "0.02",
+        "--homeostat-ema-gamma",
+        "0.02",
+        "--homeostat-source-balance",
+        "global",
+        "--homeostat-source-shape",
+        "mask_high",
+        "--normal-form-witness-enabled",
+        "--normal-form-witness-policy-id",
+        "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1",
+        "--normal-form-witness-every-n-steps",
+        "10",
+        "--v-guard-claim-gate-enabled",
+        "--appendix-c-event-enabled",
+        "--appendix-c-event-regime-label",
+        "routeb_legible_split_support",
+        "--appendix-c-action-enabled",
+        "--appendix-c-action-policy-id",
+        "p26_appendix_c_action_policy_p26h_step20_targeted_organelle_probe_v1",
+        "--appendix-c-action-policy-path",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/policies/p26_appendix_c_action_policy_p26h_step20_targeted_organelle_probe_v1.json",
+        "--appendix-c-action-packet-id",
+        "p26h::cell_4_stable_withtransit::E1_p21e_dt_drop_adaptive_homeostat_i3::seed2701",
+        "--appendix-c-instrumentation-enabled",
+        "--appendix-c-instrumentation-policy-id",
+        "p26_appendix_c_instrumentation_policy_p26h_step20_targeted_organelle_probe_v1",
+        "--appendix-c-instrumentation-policy-path",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/policies/p26_appendix_c_instrumentation_policy_p26h_step20_targeted_organelle_probe_v1.json",
+        "--appendix-c-split-enabled",
+        "--appendix-c-split-policy-id",
+        "p26_appendix_c_split_execution_policy_p26h_step20_targeted_organelle_probe_v1",
+        "--appendix-c-split-policy-path",
+        "outputs/p28/step20-targeted-organelle-readback-probe-v1/policies/p26_appendix_c_split_execution_policy_p26h_step20_targeted_organelle_probe_v1.json",
+        "--appendix-c-split-packet-id",
+        "p26h::cell_4_stable_withtransit::E1_p21e_dt_drop_adaptive_homeostat_i3::seed2701"
+      ],
+      "readback_env": {
+        "RC_READBACK_FIELD_DOWNSAMPLE": "1",
+        "RC_FIELD_PERSIST_DOWNSAMPLE": "1",
+        "RC_READBACK_FIELD_INTERVAL": "1"
+      },
+      "status": "pass",
+      "returncode": 0,
+      "wall_seconds": 144.581,
+      "log_path": "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/simulation.log",
+      "hook_stream": "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778447786-316900.jsonl",
+      "field_dump": "outputs/p28/step20-targeted-organelle-readback-probe-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778447786-316900.fields.npz"
+    }
+  ],
+  "run_failure_count": 0,
+  "analysis": {
+    "row_count": 68,
+    "pair_count": 34,
+    "analysis_failure_count": 0,
+    "analysis_failures": [],
+    "by_region_class": {
+      "organelle_baffle": {
+        "n": 24,
+        "real_pass_count": 8,
+        "local_null_pass_count": 3,
+        "real_beats_local_null_count": 2,
+        "alignment_delta": {
+          "n": 24,
+          "mean": -0.0598610058748228,
+          "std": 0.3217752734916224,
+          "min": -0.4933311054428436,
+          "max": 0.7242352236987419
+        },
+        "flux_hessian_delta": {
+          "n": 24,
+          "mean": 0.3372458317579883,
+          "std": 0.32295709867208183,
+          "min": -0.0647695214852404,
+          "max": 0.7838771414530572
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 24,
+          "mean": 0.7851692317823628,
+          "std": 0.12544533138752062,
+          "min": 0.4778183225580282,
+          "max": 0.9972125424487693
+        },
+        "real_flux_hessian_alignment": {
+          "n": 24,
+          "mean": 0.6438554247387299,
+          "std": 0.10547967891192539,
+          "min": 0.5079168049254258,
+          "max": 0.8347216444916676
+        },
+        "real_region_eligible_fraction": {
+          "n": 24,
+          "mean": 0.43854754670005974,
+          "std": 0.12251842901886335,
+          "min": 0.22859355638166048,
+          "max": 0.5937400318979267
+        },
+        "local_null_target_overlap": {
+          "n": 24,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "local_null_same_class_overlap": {
+          "n": 24,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "local_null_all_region_overlap": {
+          "n": 24,
+          "mean": 0.5,
+          "std": 0.5,
+          "min": 0.0,
+          "max": 1.0
+        }
+      },
+      "valley_corridor": {
+        "n": 10,
+        "real_pass_count": 6,
+        "local_null_pass_count": 0,
+        "real_beats_local_null_count": 0,
+        "alignment_delta": {
+          "n": 10,
+          "mean": -0.16600798804249978,
+          "std": 0.11484587106146366,
+          "min": -0.37267457762150236,
+          "max": -0.03407512660652301
+        },
+        "flux_hessian_delta": {
+          "n": 10,
+          "mean": 0.6586204149511194,
+          "std": 0.10252350741075018,
+          "min": 0.5371884966841246,
+          "max": 0.7811610086805194
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 10,
+          "mean": 0.8339920119575002,
+          "std": 0.11484587106146366,
+          "min": 0.6273254223784976,
+          "max": 0.965924873393477
+        },
+        "real_flux_hessian_alignment": {
+          "n": 10,
+          "mean": 0.6586204149511194,
+          "std": 0.10252350741075018,
+          "min": 0.5371884966841246,
+          "max": 0.7811610086805194
+        },
+        "real_region_eligible_fraction": {
+          "n": 10,
+          "mean": 0.45800180972214477,
+          "std": 0.08280329843688626,
+          "min": 0.3304521276595745,
+          "max": 0.5615810135617416
+        },
+        "local_null_target_overlap": {
+          "n": 10,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "local_null_same_class_overlap": {
+          "n": 10,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "local_null_all_region_overlap": {
+          "n": 10,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "by_source_family": {
+      "organelle_baffle": {
+        "step20_targeted_organelle_probe::cell_4_stable_withtransit": {
+          "n": 12,
+          "real_pass_count": 5,
+          "local_null_pass_count": 2,
+          "real_beats_local_null_count": 2,
+          "alignment_delta": {
+            "n": 12,
+            "mean": 0.003451464806850074,
+            "std": 0.34466802494482407,
+            "min": -0.3493968944421131,
+            "max": 0.7242352236987419
+          },
+          "flux_hessian_delta": {
+            "n": 12,
+            "mean": 0.3362667748379202,
+            "std": 0.32473323102091856,
+            "min": -0.0647695214852404,
+            "max": 0.7838771414530572
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 12,
+            "mean": 0.8197440778055697,
+            "std": 0.1084538702182008,
+            "min": 0.6506031055578869,
+            "max": 0.9949575888332414
+          },
+          "real_flux_hessian_alignment": {
+            "n": 12,
+            "mean": 0.6443611028698368,
+            "std": 0.1091444263284235,
+            "min": 0.5079168049254258,
+            "max": 0.830725586624454
+          },
+          "real_region_eligible_fraction": {
+            "n": 12,
+            "mean": 0.4442024105710077,
+            "std": 0.12128538673312261,
+            "min": 0.22859355638166048,
+            "max": 0.5845295055821371
+          },
+          "local_null_target_overlap": {
+            "n": 12,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 12,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 12,
+            "mean": 0.5,
+            "std": 0.5,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "step20_targeted_organelle_probe::cell_3_stable_withtransit": {
+          "n": 12,
+          "real_pass_count": 3,
+          "local_null_pass_count": 1,
+          "real_beats_local_null_count": 0,
+          "alignment_delta": {
+            "n": 12,
+            "mean": -0.12317347655649569,
+            "std": 0.2833119622504766,
+            "min": -0.4933311054428436,
+            "max": 0.4762213127838142
+          },
+          "flux_hessian_delta": {
+            "n": 12,
+            "mean": 0.33822488867805633,
+            "std": 0.3211681595849546,
+            "min": -0.04041643430300934,
+            "max": 0.7739983112386452
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 12,
+            "mean": 0.7505943857591556,
+            "std": 0.1316053965971245,
+            "min": 0.4778183225580282,
+            "max": 0.9972125424487693
+          },
+          "real_flux_hessian_alignment": {
+            "n": 12,
+            "mean": 0.6433497466076231,
+            "std": 0.1016804214557578,
+            "min": 0.5370635069143187,
+            "max": 0.8347216444916676
+          },
+          "real_region_eligible_fraction": {
+            "n": 12,
+            "mean": 0.4328926828291118,
+            "std": 0.12348048790274313,
+            "min": 0.2919457735247209,
+            "max": 0.5937400318979267
+          },
+          "local_null_target_overlap": {
+            "n": 12,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 12,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 12,
+            "mean": 0.5,
+            "std": 0.5,
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "valley_corridor": {
+        "step20_targeted_organelle_probe::cell_4_stable_withtransit": {
+          "n": 8,
+          "real_pass_count": 5,
+          "local_null_pass_count": 0,
+          "real_beats_local_null_count": 0,
+          "alignment_delta": {
+            "n": 8,
+            "mean": -0.16123515910642666,
+            "std": 0.11292305984437549,
+            "min": -0.37267457762150236,
+            "max": -0.03407512660652301
+          },
+          "flux_hessian_delta": {
+            "n": 8,
+            "mean": 0.65497541434445,
+            "std": 0.10078955550567344,
+            "min": 0.5371884966841246,
+            "max": 0.7784097262382427
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 8,
+            "mean": 0.8387648408935733,
+            "std": 0.11292305984437549,
+            "min": 0.6273254223784976,
+            "max": 0.965924873393477
+          },
+          "real_flux_hessian_alignment": {
+            "n": 8,
+            "mean": 0.65497541434445,
+            "std": 0.10078955550567344,
+            "min": 0.5371884966841246,
+            "max": 0.7784097262382427
+          },
+          "real_region_eligible_fraction": {
+            "n": 8,
+            "mean": 0.45768063905899903,
+            "std": 0.08061457131054596,
+            "min": 0.3304521276595745,
+            "max": 0.5615810135617416
+          },
+          "local_null_target_overlap": {
+            "n": 8,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 8,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 8,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "step20_targeted_organelle_probe::cell_3_stable_withtransit": {
+          "n": 2,
+          "real_pass_count": 1,
+          "local_null_pass_count": 0,
+          "real_beats_local_null_count": 0,
+          "alignment_delta": {
+            "n": 2,
+            "mean": -0.18509930378679218,
+            "std": 0.12035698068581524,
+            "min": -0.3054562844726074,
+            "max": -0.06474232310097694
+          },
+          "flux_hessian_delta": {
+            "n": 2,
+            "mean": 0.6732004173777972,
+            "std": 0.10796059130272218,
+            "min": 0.5652398260750751,
+            "max": 0.7811610086805194
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 2,
+            "mean": 0.8149006962132078,
+            "std": 0.12035698068581524,
+            "min": 0.6945437155273926,
+            "max": 0.9352576768990231
+          },
+          "real_flux_hessian_alignment": {
+            "n": 2,
+            "mean": 0.6732004173777972,
+            "std": 0.10796059130272218,
+            "min": 0.5652398260750751,
+            "max": 0.7811610086805194
+          },
+          "real_region_eligible_fraction": {
+            "n": 2,
+            "mean": 0.45928649237472763,
+            "std": 0.09102214960058094,
+            "min": 0.3682643427741467,
+            "max": 0.5503086419753086
+          },
+          "local_null_target_overlap": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        }
+      }
+    },
+    "by_envelope": {
+      "organelle_baffle": {
+        "E0_p26g_fixed_baseline": {
+          "n": 12,
+          "real_pass_count": 5,
+          "local_null_pass_count": 0,
+          "real_beats_local_null_count": 1,
+          "alignment_delta": {
+            "n": 12,
+            "mean": 0.011150057843022832,
+            "std": 0.3253806130985338,
+            "min": -0.4933311054428436,
+            "max": 0.7242352236987419
+          },
+          "flux_hessian_delta": {
+            "n": 12,
+            "mean": 0.2785702282435587,
+            "std": 0.27627445065974526,
+            "min": -0.0647695214852404,
+            "max": 0.5739938071465859
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 12,
+            "mean": 0.8166698771848057,
+            "std": 0.1412875957350555,
+            "min": 0.4778183225580282,
+            "max": 0.9972125424487693
+          },
+          "real_flux_hessian_alignment": {
+            "n": 12,
+            "mean": 0.5482737525749742,
+            "std": 0.022722163514968658,
+            "min": 0.5079168049254258,
+            "max": 0.5899311017554272
+          },
+          "real_region_eligible_fraction": {
+            "n": 12,
+            "mean": 0.32850673791691914,
+            "std": 0.06593348660789035,
+            "min": 0.22859355638166048,
+            "max": 0.4768740031897927
+          },
+          "local_null_target_overlap": {
+            "n": 12,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 12,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 12,
+            "mean": 0.5,
+            "std": 0.5,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "E1_p21e_dt_drop_adaptive_homeostat_i3": {
+          "n": 12,
+          "real_pass_count": 3,
+          "local_null_pass_count": 3,
+          "real_beats_local_null_count": 1,
+          "alignment_delta": {
+            "n": 12,
+            "mean": -0.13087206959266842,
+            "std": 0.30186249773722995,
+            "min": -0.3493968944421131,
+            "max": 0.5551765112699086
+          },
+          "flux_hessian_delta": {
+            "n": 12,
+            "mean": 0.39592143527241785,
+            "std": 0.3541035867969548,
+            "min": -0.03129403009268672,
+            "max": 0.7838771414530572
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 12,
+            "mean": 0.7536685863799198,
+            "std": 0.09760274741889369,
+            "min": 0.6506031055578869,
+            "max": 0.9232247267318006
+          },
+          "real_flux_hessian_alignment": {
+            "n": 12,
+            "mean": 0.7394370969024858,
+            "std": 0.058855046552401924,
+            "min": 0.6325816152627423,
+            "max": 0.8347216444916676
+          },
+          "real_region_eligible_fraction": {
+            "n": 12,
+            "mean": 0.5485883554832004,
+            "std": 0.0381621153361844,
+            "min": 0.4711895910780669,
+            "max": 0.5937400318979267
+          },
+          "local_null_target_overlap": {
+            "n": 12,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 12,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 12,
+            "mean": 0.5,
+            "std": 0.5,
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      },
+      "valley_corridor": {
+        "E1_p21e_dt_drop_adaptive_homeostat_i3": {
+          "n": 5,
+          "real_pass_count": 5,
+          "local_null_pass_count": 0,
+          "real_beats_local_null_count": 0,
+          "alignment_delta": {
+            "n": 5,
+            "mean": -0.09502070782492085,
+            "std": 0.06985352509261726,
+            "min": -0.22686182657869258,
+            "max": -0.03407512660652301
+          },
+          "flux_hessian_delta": {
+            "n": 5,
+            "mean": 0.7596199915569484,
+            "std": 0.021783164980717133,
+            "min": 0.7302885761747496,
+            "max": 0.7811610086805194
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 5,
+            "mean": 0.9049792921750791,
+            "std": 0.06985352509261726,
+            "min": 0.7731381734213074,
+            "max": 0.965924873393477
+          },
+          "real_flux_hessian_alignment": {
+            "n": 5,
+            "mean": 0.7596199915569484,
+            "std": 0.021783164980717133,
+            "min": 0.7302885761747496,
+            "max": 0.7811610086805194
+          },
+          "real_region_eligible_fraction": {
+            "n": 5,
+            "mean": 0.5319212177722188,
+            "std": 0.025171536665953044,
+            "min": 0.487953216374269,
+            "max": 0.5615810135617416
+          },
+          "local_null_target_overlap": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "E0_p26g_fixed_baseline": {
+          "n": 5,
+          "real_pass_count": 1,
+          "local_null_pass_count": 0,
+          "real_beats_local_null_count": 0,
+          "alignment_delta": {
+            "n": 5,
+            "mean": -0.23699526826007872,
+            "std": 0.10687022656703606,
+            "min": -0.37267457762150236,
+            "max": -0.10644431531299481
+          },
+          "flux_hessian_delta": {
+            "n": 5,
+            "mean": 0.5576208383452903,
+            "std": 0.012074929312990057,
+            "min": 0.5371884966841246,
+            "max": 0.5732296829685853
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 5,
+            "mean": 0.7630047317399213,
+            "std": 0.10687022656703606,
+            "min": 0.6273254223784976,
+            "max": 0.8935556846870052
+          },
+          "real_flux_hessian_alignment": {
+            "n": 5,
+            "mean": 0.5576208383452903,
+            "std": 0.012074929312990057,
+            "min": 0.5371884966841246,
+            "max": 0.5732296829685853
+          },
+          "real_region_eligible_fraction": {
+            "n": 5,
+            "mean": 0.3840824016720707,
+            "std": 0.046378965415196344,
+            "min": 0.3304521276595745,
+            "max": 0.44591363311920057
+          },
+          "local_null_target_overlap": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        }
+      }
+    },
+    "by_region_id": {
+      "organelle_baffle": {
+        "east_organelle_internal_damping_pocket": {
+          "n": 4,
+          "real_pass_count": 1,
+          "local_null_pass_count": 0,
+          "real_beats_local_null_count": 1,
+          "alignment_delta": {
+            "n": 4,
+            "mean": 0.21799234484981223,
+            "std": 0.4182677414772443,
+            "min": -0.4933311054428436,
+            "max": 0.5551765112699086
+          },
+          "flux_hessian_delta": {
+            "n": 4,
+            "mean": 0.011605378096269103,
+            "std": 0.055889928561040914,
+            "min": -0.0647695214852404,
+            "max": 0.0931284035349661
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 4,
+            "mean": 0.7742148554581728,
+            "std": 0.1727612785537745,
+            "min": 0.4778183225580282,
+            "max": 0.9110714779671171
+          },
+          "real_flux_hessian_alignment": {
+            "n": 4,
+            "mean": 0.597308253882445,
+            "std": 0.06602021193756179,
+            "min": 0.5079168049254258,
+            "max": 0.6823985335095378
+          },
+          "real_region_eligible_fraction": {
+            "n": 4,
+            "mean": 0.3706164807930607,
+            "std": 0.10620888184175259,
+            "min": 0.22859355638166048,
+            "max": 0.47493804213135066
+          },
+          "local_null_target_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 4,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "south_organelle_internal_damping_pocket": {
+          "n": 4,
+          "real_pass_count": 1,
+          "local_null_pass_count": 2,
+          "real_beats_local_null_count": 1,
+          "alignment_delta": {
+            "n": 4,
+            "mean": 0.15334779668182216,
+            "std": 0.4280650206177057,
+            "min": -0.2641742870660503,
+            "max": 0.7242352236987419
+          },
+          "flux_hessian_delta": {
+            "n": 4,
+            "mean": 0.07018870620116915,
+            "std": 0.018622189819080683,
+            "min": 0.053395793918380285,
+            "max": 0.10089601392186959
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 4,
+            "mean": 0.7914729192191735,
+            "std": 0.07361819935380262,
+            "min": 0.7157893056085628,
+            "max": 0.8937526928832036
+          },
+          "real_flux_hessian_alignment": {
+            "n": 4,
+            "mean": 0.69919316838464,
+            "std": 0.1346360038372453,
+            "min": 0.5413943406670112,
+            "max": 0.8347216444916676
+          },
+          "real_region_eligible_fraction": {
+            "n": 4,
+            "mean": 0.48677232854864433,
+            "std": 0.12150506019172337,
+            "min": 0.2919457735247209,
+            "max": 0.5937400318979267
+          },
+          "local_null_target_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 4,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "east_organelle_pressure_baffle": {
+          "n": 4,
+          "real_pass_count": 2,
+          "local_null_pass_count": 0,
+          "real_beats_local_null_count": 0,
+          "alignment_delta": {
+            "n": 4,
+            "mean": -0.1136633079976685,
+            "std": 0.10524074492274194,
+            "min": -0.2868709606712082,
+            "max": -0.0027874575512306654
+          },
+          "flux_hessian_delta": {
+            "n": 4,
+            "mean": 0.6573435703782459,
+            "std": 0.12201347677905046,
+            "min": 0.5223366712581816,
+            "max": 0.7838771414530572
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 4,
+            "mean": 0.8863366920023314,
+            "std": 0.10524074492274194,
+            "min": 0.7131290393287918,
+            "max": 0.9972125424487693
+          },
+          "real_flux_hessian_alignment": {
+            "n": 4,
+            "mean": 0.6573435703782459,
+            "std": 0.12201347677905046,
+            "min": 0.5223366712581816,
+            "max": 0.7838771414530572
+          },
+          "real_region_eligible_fraction": {
+            "n": 4,
+            "mean": 0.41993652199586656,
+            "std": 0.12072907764211292,
+            "min": 0.26891054030115147,
+            "max": 0.5392751697667553
+          },
+          "local_null_target_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "west_organelle_pressure_baffle": {
+          "n": 4,
+          "real_pass_count": 2,
+          "local_null_pass_count": 0,
+          "real_beats_local_null_count": 0,
+          "alignment_delta": {
+            "n": 4,
+            "mean": -0.2598588893706753,
+            "std": 0.09913913636538067,
+            "min": -0.3493968944421131,
+            "max": -0.10705552676980035
+          },
+          "flux_hessian_delta": {
+            "n": 4,
+            "mean": 0.6254487478951953,
+            "std": 0.07840944471663133,
+            "min": 0.5416698161097775,
+            "max": 0.7064483374880539
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 4,
+            "mean": 0.7401411106293247,
+            "std": 0.09913913636538067,
+            "min": 0.6506031055578869,
+            "max": 0.8929444732301997
+          },
+          "real_flux_hessian_alignment": {
+            "n": 4,
+            "mean": 0.6254487478951953,
+            "std": 0.07840944471663133,
+            "min": 0.5416698161097775,
+            "max": 0.7064483374880539
+          },
+          "real_region_eligible_fraction": {
+            "n": 4,
+            "mean": 0.43238448844884486,
+            "std": 0.13224387463188458,
+            "min": 0.2993729372937294,
+            "max": 0.5703960396039603
+          },
+          "local_null_target_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "south_organelle_pressure_baffle": {
+          "n": 4,
+          "real_pass_count": 1,
+          "local_null_pass_count": 0,
+          "real_beats_local_null_count": 0,
+          "alignment_delta": {
+            "n": 4,
+            "mean": -0.2141316987137075,
+            "std": 0.124951000229521,
+            "min": -0.31745616101099183,
+            "max": -0.005042411166758631
+          },
+          "flux_hessian_delta": {
+            "n": 4,
+            "mean": 0.6667462449720603,
+            "std": 0.09476065082733694,
+            "min": 0.5700320492417613,
+            "max": 0.7640163694955187
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 4,
+            "mean": 0.7858683012862925,
+            "std": 0.124951000229521,
+            "min": 0.6825438389890082,
+            "max": 0.9949575888332414
+          },
+          "real_flux_hessian_alignment": {
+            "n": 4,
+            "mean": 0.6667462449720603,
+            "std": 0.09476065082733694,
+            "min": 0.5700320492417613,
+            "max": 0.7640163694955187
+          },
+          "real_region_eligible_fraction": {
+            "n": 4,
+            "mean": 0.46438403781979976,
+            "std": 0.11064004787541758,
+            "min": 0.3542269187986652,
+            "max": 0.5914720059325176
+          },
+          "local_null_target_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "west_organelle_internal_damping_pocket": {
+          "n": 4,
+          "real_pass_count": 1,
+          "local_null_pass_count": 1,
+          "real_beats_local_null_count": 0,
+          "alignment_delta": {
+            "n": 4,
+            "mean": -0.1428522806985199,
+            "std": 0.1740406322048896,
+            "min": -0.3065938385449002,
+            "max": 0.11791335066551434
+          },
+          "flux_hessian_delta": {
+            "n": 4,
+            "mean": -0.007857656995010065,
+            "std": 0.04207978347146116,
+            "min": -0.04041643430300934,
+            "max": 0.06433135804507295
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 4,
+            "mean": 0.7329815120988812,
+            "std": 0.08654469843136305,
+            "min": 0.6713139308386827,
+            "max": 0.8816122065489989
+          },
+          "real_flux_hessian_alignment": {
+            "n": 4,
+            "mean": 0.6170925629197934,
+            "std": 0.08523768151162525,
+            "min": 0.5268007884484709,
+            "max": 0.7022876800928322
+          },
+          "real_region_eligible_fraction": {
+            "n": 4,
+            "mean": 0.45719142259414225,
+            "std": 0.1066577821469268,
+            "min": 0.29323570432357043,
+            "max": 0.5540794979079497
+          },
+          "local_null_target_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 4,
+            "mean": 1.0,
+            "std": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        }
+      },
+      "valley_corridor": {
+        "subthreshold_branch_hub_to_west_organelle": {
+          "n": 2,
+          "real_pass_count": 2,
+          "local_null_pass_count": 0,
+          "real_beats_local_null_count": 0,
+          "alignment_delta": {
+            "n": 2,
+            "mean": -0.1045401055918489,
+            "std": 0.0019042097211459108,
+            "min": -0.10644431531299481,
+            "max": -0.10263589587070299
+          },
+          "flux_hessian_delta": {
+            "n": 2,
+            "mean": 0.6441179986669054,
+            "std": 0.08617057750784424,
+            "min": 0.5579474211590612,
+            "max": 0.7302885761747496
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 2,
+            "mean": 0.8954598944081511,
+            "std": 0.0019042097211459108,
+            "min": 0.8935556846870052,
+            "max": 0.897364104129297
+          },
+          "real_flux_hessian_alignment": {
+            "n": 2,
+            "mean": 0.6441179986669054,
+            "std": 0.08617057750784424,
+            "min": 0.5579474211590612,
+            "max": 0.7302885761747496
+          },
+          "real_region_eligible_fraction": {
+            "n": 2,
+            "mean": 0.5037473233404711,
+            "std": 0.05783369022127052,
+            "min": 0.44591363311920057,
+            "max": 0.5615810135617416
+          },
+          "local_null_target_overlap": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "subthreshold_channel_east_to_south_organelle": {
+          "n": 4,
+          "real_pass_count": 2,
+          "local_null_pass_count": 0,
+          "real_beats_local_null_count": 0,
+          "alignment_delta": {
+            "n": 4,
+            "mean": -0.17540612266562833,
+            "std": 0.12003493816086094,
+            "min": -0.3054562844726074,
+            "max": -0.04678836696770872
+          },
+          "flux_hessian_delta": {
+            "n": 4,
+            "mean": 0.6654997644194904,
+            "std": 0.11471924377213724,
+            "min": 0.5371884966841246,
+            "max": 0.7811610086805194
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 4,
+            "mean": 0.8245938773343717,
+            "std": 0.12003493816086094,
+            "min": 0.6945437155273926,
+            "max": 0.9532116330322913
+          },
+          "real_flux_hessian_alignment": {
+            "n": 4,
+            "mean": 0.6654997644194904,
+            "std": 0.11471924377213724,
+            "min": 0.5371884966841246,
+            "max": 0.7811610086805194
+          },
+          "real_region_eligible_fraction": {
+            "n": 4,
+            "mean": 0.4452488534568674,
+            "std": 0.09703488011912015,
+            "min": 0.3304521276595745,
+            "max": 0.5503086419753086
+          },
+          "local_null_target_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "subthreshold_branch_hub_to_east_organelle": {
+          "n": 2,
+          "real_pass_count": 1,
+          "local_null_pass_count": 0,
+          "real_beats_local_null_count": 0,
+          "alignment_delta": {
+            "n": 2,
+            "mean": -0.20337485211401268,
+            "std": 0.16929972550748967,
+            "min": -0.37267457762150236,
+            "max": -0.03407512660652301
+          },
+          "flux_hessian_delta": {
+            "n": 2,
+            "mean": 0.645402824679846,
+            "std": 0.09090405984024036,
+            "min": 0.5544987648396057,
+            "max": 0.7363068845200864
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 2,
+            "mean": 0.7966251478859874,
+            "std": 0.16929972550748967,
+            "min": 0.6273254223784976,
+            "max": 0.965924873393477
+          },
+          "real_flux_hessian_alignment": {
+            "n": 2,
+            "mean": 0.645402824679846,
+            "std": 0.09090405984024036,
+            "min": 0.5544987648396057,
+            "max": 0.7363068845200864
+          },
+          "real_region_eligible_fraction": {
+            "n": 2,
+            "mean": 0.43611489554950045,
+            "std": 0.09167801998183467,
+            "min": 0.3444368755676658,
+            "max": 0.5277929155313351
+          },
+          "local_null_target_overlap": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "subthreshold_branch_hub_to_south_organelle": {
+          "n": 2,
+          "real_pass_count": 1,
+          "local_null_pass_count": 0,
+          "real_beats_local_null_count": 0,
+          "alignment_delta": {
+            "n": 2,
+            "mean": -0.1713127371753806,
+            "std": 0.05554908940331199,
+            "min": -0.22686182657869258,
+            "max": -0.1157636477720686
+          },
+          "flux_hessian_delta": {
+            "n": 2,
+            "mean": 0.6725817225698646,
+            "std": 0.09935203960127925,
+            "min": 0.5732296829685853,
+            "max": 0.7719337621711438
+          },
+          "real_tensor_hessian_alignment": {
+            "n": 2,
+            "mean": 0.8286872628246194,
+            "std": 0.05554908940331199,
+            "min": 0.7731381734213074,
+            "max": 0.8842363522279314
+          },
+          "real_flux_hessian_alignment": {
+            "n": 2,
+            "mean": 0.6725817225698646,
+            "std": 0.09935203960127925,
+            "min": 0.5732296829685853,
+            "max": 0.7719337621711438
+          },
+          "real_region_eligible_fraction": {
+            "n": 2,
+            "mean": 0.45964912280701753,
+            "std": 0.02830409356725147,
+            "min": 0.4313450292397661,
+            "max": 0.487953216374269
+          },
+          "local_null_target_overlap": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_same_class_overlap": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "local_null_all_region_overlap": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        }
+      }
+    },
+    "strict_win_counts_by_class": {
+      "organelle_baffle": {
+        "real_pass_and_both_local_deltas_ge_0.05": 2,
+        "real_pass_and_both_local_deltas_ge_0.10": 1,
+        "real_pass_and_both_local_deltas_ge_0.15": 0,
+        "real_pass_and_both_local_deltas_ge_0.20": 0
+      },
+      "valley_corridor": {
+        "real_pass_and_both_local_deltas_ge_0.05": 0,
+        "real_pass_and_both_local_deltas_ge_0.10": 0,
+        "real_pass_and_both_local_deltas_ge_0.15": 0,
+        "real_pass_and_both_local_deltas_ge_0.20": 0
+      }
+    },
+    "local_null_status_counts": {
+      "selected_nearby_no_wrap_offset": 34
+    }
+  },
+  "verdict": {
+    "status": "targeted_readback_mixed_no_l1_promotion",
+    "interpretation": "The targeted readback retains some organelle-baffle bridge wins but does not satisfy the tensor-Hessian/local-null promotion gate. True Hessian L1 remains unpromoted.",
+    "claim_boundary": "Step 20 is a targeted readback probe. It does not emit signed curvature, Hessian curvature classes, basin/ridge/saddle classes, leakage proof, transit proof, subjective experience, agency, spark, collapse, transfer, or PyGRC-equivalent semantics."
+  }
+}

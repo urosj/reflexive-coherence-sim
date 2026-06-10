@@ -1,0 +1,72 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "boundary_class_named": true,
+    "source_52e_loaded": true,
+    "source_52f_loaded": true,
+    "source_52i_loaded": true,
+    "source_52j_loaded": true,
+    "telemetry_summarized": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 52K classifies the Step 52J selector-resolution contrast.\n\n52J deliberately tested only one new CUDA row against the locked 52E baseline.\nThe contrast preserved the static support surface but shifted mass from core\ninto the already-existing shoulder. The result did not preserve CA1: no bridge\nrows and no classified prepare candidates appeared.\n\n52K records the methodological consequence: static support-surface preservation\nis not the same thing as preserving the dynamic CA1 component surface.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "interpretation": "52E showed that adding broad support can eject the surface into an early field-rich state. 52J shows that even static support-surface preservation is insufficient: internal mass reweighting can erase the dynamic CA1 prepare surface. CA1 is therefore a coupled support-surface, mass-distribution, and temporal-field relation, not merely a mask geometry.",
+    "locked_baseline_ca1_cells": 1,
+    "method_decision": "Do not run another support-reweighting CUDA variant. The next useful step is an analysis-only CA1 invariant decomposition over the locked baseline and the two rejected generator classes.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Define what must remain invariant for CA1 before any further generator contrast.",
+      "step_id": "52L",
+      "title": "CA1 Dynamic Surface Invariant Decomposition"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning"
+    ],
+    "overall_class": "static_surface_preservation_without_dynamic_ca1_preservation",
+    "step52e_retention_class": "retention_support_ejects_surface_to_early_field_rich_selector_weak_state",
+    "step52j_bridge_ca1_rows": 0,
+    "step52j_bridge_ca2_rows": 0,
+    "step52j_candidate_count": 0,
+    "telemetry_summary": {
+      "action_reason_counts": {
+        "fatal_fail_closed": 358,
+        "preview_admissibility_required": 2
+      },
+      "action_status_counts": {
+        "none": 360
+      },
+      "available": true,
+      "event_status_counts": {
+        "none": 358,
+        "semantic_event_report_only": 2
+      },
+      "sampled_rows": 360,
+      "semantic_event_rows": 2,
+      "split_reason_counts": {
+        "failure_code_not_allowed_nonpersistent_candidate": 35,
+        "seedable_not_positive": 2,
+        "unsampled_step": 323
+      },
+      "split_status_counts": {
+        "none": 360
+      },
+      "witness_positive_rows": 2
+    }
+  },
+  "schema_name": "P30Step52KSelectorResolutionContrastClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_52e_summary": "outputs/p30/step52e-fixed-phase-retention-contrast-v1/p30_step52e_fixed_phase_retention_contrast_summary.json",
+    "source_52f_summary": "outputs/p30/step52f-fixed-contrast-outcome-classifier-v1/p30_step52f_fixed_contrast_outcome_classifier_summary.json",
+    "source_52i_summary": "outputs/p30/step52i-surface-preserving-selector-resolution-design-v1/p30_step52i_surface_preserving_selector_resolution_design_summary.json",
+    "source_52j_summary": "outputs/p30/step52j-surface-preserving-selector-resolution-contrast-v1/p30_step52j_surface_preserving_selector_resolution_contrast_summary.json"
+  },
+  "verdict": "step52k_static_surface_preservation_without_dynamic_ca1_preservation_non_promoting"
+}

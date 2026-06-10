@@ -1,0 +1,117 @@
+{
+  "schema_id": "p26_landscape_adequacy_certificate_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "generated_at_utc": "2026-04-22T00:00:00Z",
+  "lane_id": "p26_minimum_control_lane",
+  "scope": {
+    "family": "pde_rc",
+    "anchor": "cell-1",
+    "tuple_id": "control_only",
+    "policy_readback_condition_id": "baseline_readback_policy_v1",
+    "lane_role": "control"
+  },
+  "intended_claim_ceiling": "descriptive",
+  "certificate_status": "pass",
+  "authorability_status": "not_tested",
+  "certificate_reason_codes": [],
+  "provenance": {
+    "adequacy_schema_version": "p26_landscape_adequacy_certificate_v1",
+    "diagnostic_pack_version": "p26_diag_pack_v1",
+    "declared_lane_role": "control",
+    "matched_comparator_bundle_id": "p26_bundle_minimum_v1",
+    "source_semantics_mode": "compact_kernel",
+    "translation_mode": "lossless_source_normalization",
+    "lowering_lane": "pde_native",
+    "semantic_authority": "direct_source"
+  },
+  "surfaces": {
+    "source_adequacy": {
+      "surface_status": "pass",
+      "declared_family_present": true,
+      "declared_anchor_present": true,
+      "declared_comparator_set_present": true,
+      "declared_policy_conditions_present": true,
+      "declared_landscape_roles_present": true,
+      "source_structure_sufficient_for_claim": true,
+      "source_semantics_authority_tagged": true,
+      "source_adequacy_contract_ref": "experiments/configs/p26_source_adequacy_contract_minimum_v1.json",
+      "source_adequacy_contract_schema_id": "p26_source_adequacy_contract_v1",
+      "source_adequacy_contract_schema_version": "1.0.0",
+      "source_adequacy_contract_bundle_id": "p26_minimum_source_bundle_v1",
+      "source_adequacy_contract_status": "pass",
+      "authorability_check_required": false,
+      "authorability_check_completed": false,
+      "pass_predicates_satisfied": [
+        "declared source scope present",
+        "control lane role declared",
+        "source adequacy imported from step-4 contract"
+      ],
+      "fail_predicates_triggered": [],
+      "reason_codes": []
+    },
+    "compiled_field_adequacy": {
+      "surface_status": "pass",
+      "c0_generated_reproducibly": true,
+      "compiler_provenance_recorded": true,
+      "translation_mode_recorded": true,
+      "lowering_lane_recorded": true,
+      "semantic_authority_recorded": true,
+      "required_diagnostic_channels_emitted": true,
+      "pass_predicates_satisfied": [
+        "compiled field emitted",
+        "provenance present"
+      ],
+      "fail_predicates_triggered": [],
+      "reason_codes": []
+    },
+    "geometry_bearing_diagnostics": {
+      "surface_status": "pass",
+      "effective_measure_present": true,
+      "basin_assignment_or_compatibility_present": true,
+      "curvature_or_soft_mode_present": true,
+      "readback_or_flux_present": true,
+      "counterexample_lane_linkage_present": true,
+      "matched_comparator_linkage_present": true,
+      "pass_predicates_satisfied": [
+        "minimum diagnostic proxy floor present"
+      ],
+      "fail_predicates_triggered": [],
+      "reason_codes": []
+    },
+    "dynamic_observability": {
+      "surface_status": "pass",
+      "time_resolved_field_dumps_present": true,
+      "transition_windows_present": true,
+      "selected_nonselected_trajectories_present": true,
+      "matched_diagnostic_envelope_present": true,
+      "pass_predicates_satisfied": [
+        "time windows retained"
+      ],
+      "fail_predicates_triggered": [],
+      "reason_codes": []
+    },
+    "representation_boundary_annotation": {
+      "surface_status": "pass",
+      "fixed_substrate_caution_attached": true,
+      "amplitude_not_silently_overread": true,
+      "explicit_enrichment_not_silently_treated_as_direct_source": true,
+      "pass_predicates_satisfied": [
+        "boundary cautions attached"
+      ],
+      "fail_predicates_triggered": [],
+      "reason_codes": []
+    },
+    "claim_control_compatibility": {
+      "surface_status": "pass",
+      "paper25_language_ladder_applied": true,
+      "counterexamples_retained": true,
+      "claim_downgraded_if_observability_failed": true,
+      "pass_predicates_satisfied": [
+        "claim controls applied"
+      ],
+      "fail_predicates_triggered": [],
+      "reason_codes": []
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "schema_id": "p28_step46_final_flux_curvature_ladder_closeout_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_46",
+  "generated_at_utc": "2026-05-11T12:05:13Z",
+  "purpose": "Freeze the final Paper-28 flux-curvature diagnostic ladder after L2t formalization.",
+  "source_refs": {
+    "step43_ladder_closeout": "experiments/configs/p28_step43_current_ladder_closeout_with_l4rb_v1.json",
+    "step45_l2t_report_layer": "experiments/configs/p28_step45_l2t_report_layer_decision_v1.json"
+  },
+  "central_result": "PDE-RC artifacts contain measurable flux-curvature phenomena, but they only become visible under geometry qualification, regional scoping, active-null controls, and stage-specific tensor provenance.",
+  "safe_paper_claim": "Paper 28 establishes a diagnostic ladder showing observable flux-curvature relations in PDE-RC, from L0 flux-gradient use through selected-region Hessian-direction alignment to readback-term tensor-shape and operator-direction signals. It does not prove subjective experience, agency, semantic events, semantic L2 curvature classes, or broad induced-geometry L4.",
+  "working_diagnostic_layers": [
+    {
+      "layer": "L0",
+      "status": "reportable",
+      "diagnostic": "flux-gradient alignment, tension, and persistence under runtime envelope",
+      "claim_scope": "diagnostic geometry-use only"
+    },
+    {
+      "layer": "L1d",
+      "status": "reportable",
+      "diagnostic": "structure-tensor direction-channel proxy",
+      "claim_scope": "direction-channel proxy, not Hessian curvature"
+    },
+    {
+      "layer": "L1r",
+      "status": "optional_reportable_selected_region",
+      "diagnostic": "geometry-qualified, active-null-replicated true Hessian-direction flux alignment",
+      "claim_scope": "selected-region direction only"
+    },
+    {
+      "layer": "L2t",
+      "status": "optional_reportable_selected_region",
+      "diagnostic": "readback-term tensor-shape refinement over post_K_raw::rb_term",
+      "claim_scope": "selected_region_tensor_shape_only"
+    },
+    {
+      "layer": "L3a",
+      "status": "optional_reportable_targeted_region",
+      "diagnostic": "targeted update-correlation advantage in cell4/E1 stratum",
+      "claim_scope": "targeted_update_correlation_cell4_E1_only"
+    },
+    {
+      "layer": "L4rb",
+      "status": "optional_reportable_selected_region",
+      "diagnostic": "selected-region readback-term operator-direction contrast",
+      "claim_scope": "selected_region_readback_term_direction_only"
+    }
+  ],
+  "blocked_or_deferred": [
+    {
+      "item": "semantic_L2",
+      "status": "blocked",
+      "reason": "basin/ridge/saddle semantic classes remain unavailable; L2t is tensor-shape only"
+    },
+    {
+      "item": "L3b",
+      "status": "blocked",
+      "reason": "reinforcement/erosion/no-change classes remain mixed and unpromoted"
+    },
+    {
+      "item": "broad_L4_induced_geometry",
+      "status": "blocked",
+      "reason": "full induced-geometry alignment is not emitted; L4rb is selected-region rb_term only"
+    },
+    {
+      "item": "post_g_postblend_alignment",
+      "status": "blocked",
+      "reason": "post_g_postblend remains null-competitive and is not equivalent to post_K_raw::rb_term"
+    },
+    {
+      "item": "subjective_experience_or_agency",
+      "status": "blocked",
+      "reason": "P28 measures flux-curvature diagnostics only"
+    },
+    {
+      "item": "formal_events",
+      "status": "blocked",
+      "reason": "spark, collapse, transfer, and PyGRC-equivalent event semantics are outside this diagnostic ladder"
+    }
+  ],
+  "blocked_claims": [
+    "subjective_experience",
+    "agency",
+    "semantic_transfer",
+    "formal_spark",
+    "formal_collapse",
+    "global_true_L1",
+    "semantic_L2_basin_ridge_saddle_classes",
+    "general_L3b_reinforcement_erosion_no_change",
+    "broad_L4_induced_geometry_alignment",
+    "post_g_postblend_alignment",
+    "global_geometry_quality_ranking",
+    "pygrc_equivalent_event_semantics"
+  ],
+  "checks": {
+    "step43_prior_closeout_passed": true,
+    "step45_l2t_formalized": true,
+    "semantic_L2_still_blocked": true,
+    "broad_L4_still_blocked": true
+  },
+  "verdict": {
+    "status": "P28_flux_curvature_diagnostic_ladder_final_closeout",
+    "step46_pass": true,
+    "summary": "P28 now closes as a bounded flux-curvature diagnostic ladder: L0, L1d, L1r, L2t, targeted L3a, and L4rb are working diagnostic layers; semantic L2, L3b, broad L4, experience/agency, and event claims remain blocked."
+  },
+  "next_step_decision": {
+    "recommended_step": "Update Paper 28 narrative and retrospective with the final ladder closeout",
+    "guard": "Do not add new P28 layers before the paper text reflects this bounded final state."
+  }
+}

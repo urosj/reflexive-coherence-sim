@@ -1,0 +1,28 @@
+{
+  "schema_id": "v19_lineage_freeze_v1",
+  "sim_family": "v19",
+  "sim_version": "v19",
+  "freeze_status": "active",
+  "freeze_date": "2026-03-02",
+  "parent": {
+    "sim_family": "v18",
+    "sim_script": "simulations/active/simulation-v18-cuda.py",
+    "sim_script_sha256": "ec4400da24f10111f2903508073d7681faf4c07aa451c00783fa3d6edc33d42f"
+  },
+  "child_scaffold": {
+    "sim_script": "simulations/active/simulation-v19-cuda.py",
+    "sim_script_sha256": "ec8e313c2635848f68456488855546a5c0b50d603cfabedda4a454ab65968879",
+    "guard_schema_version": "v19_guard_v1",
+    "j_guard_mode_baseline": "hard_radial",
+    "semantic_state": "lineage_scaffold_only"
+  },
+  "semantic_deltas": [
+    "v19-family introduction only",
+    "v18-compat delegated execution until Paper-19 Section 1 operator deltas land",
+    "cross-family comparison remains default-deny unless explicit opt-in policy enables it"
+  ],
+  "notes": [
+    "This freeze artifact anchors parent/child script identities for lineage auditability.",
+    "Any parent-link update requires a new lineage freeze artifact version."
+  ]
+}

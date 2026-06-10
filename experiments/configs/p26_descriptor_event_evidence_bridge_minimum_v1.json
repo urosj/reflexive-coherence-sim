@@ -1,0 +1,166 @@
+{
+  "schema_id": "p26_descriptor_event_evidence_bridge_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "bridge_id": "p26_descriptor_event_evidence_bridge_minimum_v1",
+  "generated_at_utc": "2026-05-04T13:20:00Z",
+  "lane_id": "p26_minimum_boundary_lane",
+  "source_bundle_id": "p26_minimum_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_bundle_minimum_v1",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "rich_region_descriptor_ref": "experiments/configs/p26_rich_region_descriptor_minimum_v1.json",
+  "compiled_field_adequacy_report_ref": "experiments/configs/p26_compiled_field_adequacy_report_minimum_v1.json",
+  "runtime_geometry_diagnostics_package_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_minimum_v1.json",
+  "event_artifact_package_ref": "experiments/configs/p26_event_artifact_package_minimum_v1.json",
+  "paper20_24_evidence_links": [
+    {
+      "link_id": "p20_dt_collapse_placeholder",
+      "source_paper": "paper_20",
+      "artifact_ref": null,
+      "artifact_schema_or_contract": "Paper-20 dt-collapse sidecar",
+      "evidence_family": "p20_dt_collapse",
+      "availability_status": "placeholder_not_yet_available",
+      "availability_reason_code": "not_required_for_current_bridge_status",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": false,
+      "descriptor_localization_available": false,
+      "comparator_scope_match": false,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "Minimum bridge fixture does not attach Paper-20 dt-collapse evidence."
+      ]
+    },
+    {
+      "link_id": "p21_spark_proxy_placeholder",
+      "source_paper": "paper_21",
+      "artifact_ref": null,
+      "artifact_schema_or_contract": "Paper-21 spark-proxy sensitivity packet",
+      "evidence_family": "p21_spark_proxy_sensitivity",
+      "availability_status": "placeholder_not_yet_available",
+      "availability_reason_code": "not_required_for_current_bridge_status",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": false,
+      "descriptor_localization_available": false,
+      "comparator_scope_match": false,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "Minimum bridge fixture does not attach Paper-21 spark-proxy evidence."
+      ]
+    },
+    {
+      "link_id": "p22_witness_placeholder",
+      "source_paper": "paper_22",
+      "artifact_ref": null,
+      "artifact_schema_or_contract": "Paper-22 normal-form witness packet",
+      "evidence_family": "p22_normal_form_witness",
+      "availability_status": "placeholder_not_yet_available",
+      "availability_reason_code": "not_required_for_current_bridge_status",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": false,
+      "descriptor_localization_available": false,
+      "comparator_scope_match": false,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "Minimum bridge fixture does not attach Paper-22 witness evidence."
+      ]
+    },
+    {
+      "link_id": "p23_split_placeholder",
+      "source_paper": "paper_23",
+      "artifact_ref": null,
+      "artifact_schema_or_contract": "Paper-23 basin-split validation packet",
+      "evidence_family": "p23_basin_split_validation",
+      "availability_status": "placeholder_not_yet_available",
+      "availability_reason_code": "not_required_for_current_bridge_status",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": false,
+      "descriptor_localization_available": false,
+      "comparator_scope_match": false,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "Minimum bridge fixture does not attach Paper-23 split-validation evidence."
+      ]
+    },
+    {
+      "link_id": "p24_campaign_placeholder",
+      "source_paper": "paper_24",
+      "artifact_ref": null,
+      "artifact_schema_or_contract": "Paper-24 governed campaign verdict packet",
+      "evidence_family": "p24_governed_campaign_verdict",
+      "availability_status": "placeholder_not_yet_available",
+      "availability_reason_code": "not_required_for_current_bridge_status",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": false,
+      "descriptor_localization_available": false,
+      "comparator_scope_match": false,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "Minimum bridge fixture does not attach Paper-24 governed-campaign evidence."
+      ]
+    }
+  ],
+  "descriptor_event_evidence_records": [
+    {
+      "record_id": "minimum_descriptor_localization_record",
+      "candidate_event_type": "candidate_transfer_window",
+      "descriptor_ids": [
+        "cell1_cytoplasm_control_region",
+        "cell1_plasma_membrane_control_boundary"
+      ],
+      "descriptor_roles": [
+        "control_reference",
+        "control_boundary"
+      ],
+      "event_window_ref": "experiments/configs/p26_event_window_bundle_minimum_v1.json#/transition_window",
+      "field_dump_refs": [
+        "experiments/configs/p26_time_resolved_field_dump_manifest_minimum_v1.json"
+      ],
+      "telemetry_refs": [
+        "experiments/configs/p26_runtime_geometry_diagnostics_package_minimum_v1.json"
+      ],
+      "supporting_evidence_links": [],
+      "required_predicates": {
+        "pre_event_ambiguity_or_instability": "not_required",
+        "descriptor_region_activation": "pass",
+        "transition_window_detected": "not_required",
+        "post_event_persistence_or_relaxation": "not_required",
+        "matched_holdout_contrast": "not_required",
+        "same_seed_or_replicate_scope": "not_required",
+        "paper25_boundary_pass": "not_required"
+      },
+      "failed_or_missing_predicates": [],
+      "descriptor_expectation_reason_codes": [],
+      "retained_negative_ref": null,
+      "claim_ceiling": "localized_observation_only",
+      "record_status": "localized_observation",
+      "interpretation_boundary": "Minimum bridge fixture demonstrates descriptor localization only. It does not attach P20-P24 event evidence or support event-language claims."
+    }
+  ],
+  "retained_negative_scope": {
+    "retained_negative_ref": null,
+    "same_claim_scope": false,
+    "matched_comparator_bundle": false,
+    "required_for_claim_support": false,
+    "status": "not_required_for_descriptor_localization_only",
+    "interpretation_boundary": "Retained-negative scope is not required for this minimum descriptor-localization-only fixture."
+  },
+  "paper25_claim_boundary": {
+    "paper25_envelope_status": "not_required_for_descriptive_record",
+    "paper25_envelope_ref": null,
+    "paper25_requirement_ref": "experiments/configs/p26_descriptor_supported_paper25_envelope_requirement_v1.json",
+    "claim_support_allowed": false,
+    "stronger_event_language_allowed": false,
+    "allowed_current_uses": [
+      "descriptor localization demonstration"
+    ],
+    "blocked_current_uses": [
+      "candidate event evidence",
+      "collapse language",
+      "commitment language",
+      "semantic transfer language"
+    ],
+    "upgrade_policy": "Create a new bridge artifact with descriptor-localized runtime evidence, retained-negative scope, and Paper-25 envelope review before any claim audit."
+  },
+  "bridge_status": "descriptor_localization_only"
+}

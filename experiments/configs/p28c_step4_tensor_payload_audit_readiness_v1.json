@@ -1,0 +1,88 @@
+{
+  "schema_id": "p28c_step4_tensor_payload_audit_readiness_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28c",
+  "generated_at_utc": "2026-05-11T10:27:20Z",
+  "purpose": "Audit Step 4 read-only tensor payloads before Step 5 default-off regression.",
+  "source_refs": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "step4_summary": "experiments/configs/p28c_step4_read_only_tensor_payload_summary_v1.json"
+  },
+  "expected_tensor_keys": [
+    "post_K_raw__K_raw_xx_field",
+    "post_K_raw__K_raw_xy_field",
+    "post_K_raw__K_raw_yy_field",
+    "post_K_raw__grad_term_xx_field",
+    "post_K_raw__grad_term_xy_field",
+    "post_K_raw__grad_term_yy_field",
+    "post_K_raw__rb_term_xx_field",
+    "post_K_raw__rb_term_xy_field",
+    "post_K_raw__rb_term_yy_field",
+    "post_K_raw__id_term_xx_field",
+    "post_K_raw__id_term_xy_field",
+    "post_K_raw__id_term_yy_field",
+    "post_g_postblend__g_xx_field",
+    "post_g_postblend__g_xy_field",
+    "post_g_postblend__g_yy_field"
+  ],
+  "default_off_operator_tensor_keys": [],
+  "default_on_operator_tensor_keys": [
+    "post_K_raw__K_raw_xx_field",
+    "post_K_raw__K_raw_xy_field",
+    "post_K_raw__K_raw_yy_field",
+    "post_K_raw__grad_term_xx_field",
+    "post_K_raw__grad_term_xy_field",
+    "post_K_raw__grad_term_yy_field",
+    "post_K_raw__id_term_xx_field",
+    "post_K_raw__id_term_xy_field",
+    "post_K_raw__id_term_yy_field",
+    "post_K_raw__rb_term_xx_field",
+    "post_K_raw__rb_term_xy_field",
+    "post_K_raw__rb_term_yy_field",
+    "post_g_postblend__g_xx_field",
+    "post_g_postblend__g_xy_field",
+    "post_g_postblend__g_yy_field"
+  ],
+  "audit_checks": {
+    "default_off_no_expected_tensor_keys": true,
+    "default_off_field_inventory_matches_freeze": true,
+    "default_on_required_fields_present": true,
+    "default_on_preferred_fields_present": true,
+    "default_on_no_missing_preferred_fields": true,
+    "default_on_only_expected_tensor_fields": true,
+    "stage_key_names_are_canonical": true,
+    "k_fields_attached_to_post_K_raw": true,
+    "g_fields_attached_to_post_g_postblend": true,
+    "xy_components_shape_match_xx_yy": true,
+    "tensor_spatial_shapes_match_existing_downsampled_grid": true,
+    "tensor_step_ids_match_stage_refs": true,
+    "finite_values_dominate": true,
+    "no_unexpected_all_zero_tensor_fields": true,
+    "metadata_field_lists_match_payload": true,
+    "field_dump_controls_not_bypassed": true,
+    "operator_helper_is_gate_only": true,
+    "payloads_use_existing_in_scope_values": true,
+    "no_dump_specific_recompute_path": true,
+    "step_core_does_not_reference_operator_tensor_flag": true,
+    "return_signatures_unchanged_from_step3": true
+  },
+  "function_signatures": {
+    "update_metric_from_K": "def update_metric_from_K(C, Jx, Jy, g_xx, g_xy, g_yy, I_sum):",
+    "step_core": "def step_core(     C,     g_xx,     g_xy,     g_yy,     target_mass,     spark_mask,     I_sum,     *,     split_feedback_core_state: dict[str, Any] | None = None, ):"
+  },
+  "gate_answers": {
+    "default_off_field_keys_match_freeze_exactly": true,
+    "default_on_adds_only_expected_tensor_fields": true,
+    "payloads_are_read_only_existing_values": true,
+    "existing_dump_controls_are_preserved": true
+  },
+  "verdict": {
+    "status": "step4_read_only_tensor_payloads_step5_allowed",
+    "all_required_checks_pass": true,
+    "summary": "Step 4 emits read-only tensor payloads only under the explicit flag and preserves default-off behavior."
+  },
+  "next_step": {
+    "recommended_step": "28C Step 5 - Preserve Existing Field-Dump Behavior",
+    "allowed_scope": "default-off/default-on regression only; no new tensor payload surfaces"
+  }
+}

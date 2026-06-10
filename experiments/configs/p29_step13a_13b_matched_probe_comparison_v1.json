@@ -1,0 +1,109 @@
+{
+  "claim_boundary": {
+    "G3_G4_required_for_candidate_language": true,
+    "no_candidate_geometric_learning_claim": true,
+    "single_probe_only": true
+  },
+  "comparison_scope": "matched target/pulse/seed only",
+  "matched_keys": {
+    "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "pulse_fraction": 0.05,
+    "seed": 2701,
+    "target_region": "east_organelle_pressure_baffle"
+  },
+  "schema_name": "P29Step13A13BMatchedProbeComparison",
+  "schema_version": "1.0.0",
+  "shaped": {
+    "G0_global_C_mass_delta": -40049.86095546279,
+    "G0_global_C_mean_abs_delta": 1.3555372745262517,
+    "G0_support_fraction_S1": 0.00875091552734375,
+    "G1_C_response_normalized_mean_abs_delta": 1.2192662275318509,
+    "G1_J_response_normalized_mean_abs_delta": 0.999997714442459,
+    "G2_C_delta_rb_delta_corr": 0.6096502606843706,
+    "G2_mean_C_response_delta": 0.09929284612936533,
+    "G2_mean_rb_term_frob_delta": 0.006102163164866154,
+    "G3_gate_status": "failed_margin",
+    "G4_gate_status": "failed_margin",
+    "G5_status": "unavailable",
+    "G6_status": "unavailable",
+    "delta_max": 0.39675530791282654,
+    "delta_nonzero_cells": 846,
+    "eligible_active_null_count": 4,
+    "functional_retuning_classes": {
+      "active_null_specificity": "mixed_or_neutral",
+      "flux_response": "strong_positive_retuning",
+      "operator_retuning": "strong_positive_retuning",
+      "shifted_null_specificity": "weak_negative_retuning",
+      "support_depth": "mixed_or_neutral"
+    },
+    "max_active_null_C_response_delta": null,
+    "profile_metadata": {
+      "fallback_to_uniform": false,
+      "profile_description": "Fixed positive delta_C weighted by smoothed Hessian-strength proxy inside the target mask.",
+      "profile_max_weight": 0.010267979182612491,
+      "profile_mean_nonzero_weight": 0.001182033096926714,
+      "profile_nonzero_cells": 846,
+      "profile_source": "S0_native_C_hessian_strength",
+      "profile_weight_sum": 1.0,
+      "pulse_profile": "curvature_strength_weighted_load",
+      "smoothing": "3x3_box_blur_iterations_2"
+    },
+    "pulse_mass": 38.64005737304688,
+    "pulse_profile": "curvature_strength_weighted_load",
+    "row_dir": "outputs/p29/step13b-shape-compatible-reinforcement-v1/curvature_strength_weighted__east_organelle_pressure_baffle__pulse0p050__seed2701",
+    "target_C_response_delta": null,
+    "target_minus_max_active_null_C_response_delta": -0.014418116183460672,
+    "target_minus_shifted_C_response_delta": -0.14270050141576074
+  },
+  "shaped_minus_uniform": {
+    "G0_global_C_mass_delta": 122.01000268105417,
+    "G0_global_C_mean_abs_delta": 0.0017976418238094816,
+    "G0_support_fraction_S1": 2.288818359375e-05,
+    "G1_C_response_normalized_mean_abs_delta": 0.00541079383136478,
+    "G1_J_response_normalized_mean_abs_delta": 2.849016911277147e-09,
+    "G2_C_delta_rb_delta_corr": 0.0030317427018897725,
+    "G2_mean_C_response_delta": 0.0006945921904712299,
+    "G2_mean_rb_term_frob_delta": 1.0864860227694818e-05,
+    "max_active_null_C_response_delta": null,
+    "target_C_response_delta": null,
+    "target_minus_max_active_null_C_response_delta": -0.00373965466576065,
+    "target_minus_shifted_C_response_delta": -0.004406922817456804
+  },
+  "step": "29A_step13B_matched_probe_comparison",
+  "uniform": {
+    "G0_global_C_mass_delta": -40171.870958143845,
+    "G0_global_C_mean_abs_delta": 1.3537396327024422,
+    "G0_support_fraction_S1": 0.00872802734375,
+    "G1_C_response_normalized_mean_abs_delta": 1.213855433700486,
+    "G1_J_response_normalized_mean_abs_delta": 0.9999977115934421,
+    "G2_C_delta_rb_delta_corr": 0.6066185179824808,
+    "G2_mean_C_response_delta": 0.0985982539388941,
+    "G2_mean_rb_term_frob_delta": 0.006091298304638459,
+    "G3_gate_status": "failed_margin",
+    "G4_gate_status": "failed_margin",
+    "G5_status": "unavailable",
+    "G6_status": "unavailable",
+    "delta_max": null,
+    "delta_nonzero_cells": null,
+    "eligible_active_null_count": 4,
+    "functional_retuning_classes": {
+      "active_null_specificity": "mixed_or_neutral",
+      "flux_response": "strong_positive_retuning",
+      "operator_retuning": "strong_positive_retuning",
+      "shifted_null_specificity": "weak_negative_retuning",
+      "support_depth": "mixed_or_neutral"
+    },
+    "max_active_null_C_response_delta": null,
+    "profile_metadata": {},
+    "pulse_mass": 38.64005737304688,
+    "pulse_profile": "uniform_region_load",
+    "row_dir": "outputs/p29/step13-g3-g4-search-matrix-v1/east_organelle_pressure_baffle__pulse0p050__seed2701",
+    "target_C_response_delta": null,
+    "target_minus_max_active_null_C_response_delta": -0.010678461517700022,
+    "target_minus_shifted_C_response_delta": -0.13829357859830393
+  },
+  "verdict": {
+    "interpretation": "The curvature-strength weighted probe changes response magnitudes relative to the uniform baseline, but it does not emit G3/G4 under the declared shifted/local and active-null gates.",
+    "status": "shape_weighted_probe_no_g3_g4_improvement"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "route_rows_loaded": true,
+    "source_54h_expected_class": true,
+    "source_54h_loaded": true,
+    "specificity_and_abundance_separated": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 54I classifies what 54H gives us.\n\n54H did not promote a generator. It found a specific route-window class:\n\n  near route by step100\n  plus support reservoir catch-up by step120\n  plus C3/release\n\nThe important question is whether this is already a reusable naturalization\nobject. 54I therefore separates specificity from abundance. A class can be\nhighly specific to release and still fail naturalization if the system only\nrarely generates the preconditions.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "absent_seeds": [
+      2743,
+      2744,
+      2746,
+      2747,
+      2748,
+      2750,
+      2751
+    ],
+    "class_counts": {
+      "flex_route_absent": 7,
+      "flex_route_c3_release": 3,
+      "reservoir_by120_without_near_by100": 1
+    },
+    "false_positive_seeds": [],
+    "flex_route_count": 3,
+    "interpretation": "The flexible route class is specific in the current evidence set: every flexible-route row is a strict-release row, and every strict-release row has the flexible route. That is progress toward a reusable support object. It is not naturalization because availability is low: the system often forms only one component or neither. The next object is the upstream formation of the flexible route itself, not another release gate.",
+    "missed_release_seeds": [],
+    "near_only_seeds": [],
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Use existing rows to classify what precedes near-by100 plus reservoir-by120 co-formation, separating near-only, reservoir-only, route, and absent trajectories.",
+      "step_id": "54J",
+      "title": "Flexible Route Origin Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "flexible_route_specific_but_low_abundance_boundary",
+    "reservoir_only_seeds": [
+      2745
+    ],
+    "route_fraction": 0.2727272727272727,
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "strict_release_count": 3,
+    "total_rows": 11
+  },
+  "schema_name": "P30Step54IFlexibleRouteAvailabilityBoundarySummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_54h_summary": "outputs/p30/step54h-flexible-route-window-classifier-v1/p30_step54h_flexible_route_window_classifier_summary.json"
+  },
+  "verdict": "step54i_flexible_route_specific_but_low_abundance_boundary_non_promoting"
+}

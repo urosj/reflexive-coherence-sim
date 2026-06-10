@@ -1,0 +1,82 @@
+{
+  "checks": {
+    "all_helpers_available": true,
+    "future_cells_bounded_to_six": true,
+    "future_rows_bounded_to_two": true,
+    "probe_feedback_blocked": true,
+    "simulator_change_not_required": true,
+    "source_52c_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "class": "fixed_phase_retention_contrast_feasible_without_pde_change",
+    "helper_availability": {
+      "dilate_mask": true,
+      "load_step43_source": true,
+      "north_cap_morph": true,
+      "north_crescent_shoulder": true,
+      "run_prepare_rows": true
+    },
+    "implementation_contract": {
+      "blocked": [
+        "local_c_polarity_probe_v1",
+        "split feedback",
+        "post-split explicit C delta",
+        "v22 PDE logic changes",
+        "adding more geometries after seeing results",
+        "moving phase windows after seeing results"
+      ],
+      "claim_boundary": "non_promoting_generator_contrast_validation_only",
+      "class": "fixed_phase_retention_contrast_feasible_without_pde_change",
+      "classification_outputs": [
+        "CA1_bridge_reproduced_without_CA2",
+        "CA2_phase_retention_component_coavailability_candidate",
+        "field_retained_selector_lost",
+        "selector_retained_field_not_lifted",
+        "component_availability_collapsed"
+      ],
+      "fixed_phase_windows": [
+        160,
+        190,
+        280
+      ],
+      "future_runner": "experiments/scripts/p30_run_step52e_fixed_phase_retention_contrast.py",
+      "maximum_prepare_rows": 2,
+      "maximum_validation_cells": 6,
+      "mechanism": "authored C0 geometry only; ordinary v22 PDE evolution",
+      "rows": [
+        {
+          "definition": "Copy the 50AP exact-C0 ring6/cap30 baseline geometry.",
+          "load_id": "52E_baseline_exact_c0_ring6_cap30",
+          "role": "baseline"
+        },
+        {
+          "definition": "Same core and north crescent shoulder as baseline, plus one weak outer retention/body support mask. The support is fixed before the run and exists only as authored initial geometry, not feedback or probe coupling.",
+          "load_id": "52E_phase_retention_body_reflux_support",
+          "role": "fixed_retention_contrast"
+        }
+      ],
+      "simulator": "simulations/active/simulation-v22-cuda.py",
+      "simulator_change_required": false
+    },
+    "next_step": {
+      "approval_required": true,
+      "mode": "fixed_cuda_validation",
+      "purpose": "Run the two-row baseline/retention contrast and classify the six fixed phase cells.",
+      "step_id": "52E",
+      "title": "Fixed Phase-Retention Contrast Validation"
+    },
+    "not_claimed": [
+      "runner implemented",
+      "CUDA dispatched",
+      "CA2 found",
+      "generator validated",
+      "naturalization"
+    ]
+  },
+  "report": "outputs/p30/step52d-fixed-phase-retention-contrast-feasibility-v1/p30_step52d_fixed_phase_retention_contrast_feasibility_report.md",
+  "schema_name": "P30Step52DFixedPhaseRetentionContrastFeasibilityConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step52d-fixed-phase-retention-contrast-feasibility-v1/p30_step52d_fixed_phase_retention_contrast_feasibility_summary.json",
+  "verdict": "step52d_fixed_phase_retention_contrast_feasible_without_pde_change_non_promoting"
+}

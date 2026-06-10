@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_envelope_cell_summary_schema_v1",
+  "title": "p24_envelope_cell_summary_schema_v1",
+  "description": "Per-campaign envelope/cell bucket summary to prevent silent omission in P24 comparisons.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "generated_at_utc",
+    "campaign_id",
+    "campaign_root",
+    "startup_envelopes_declared",
+    "bucket_contract",
+    "stage_status_counts_by_envelope",
+    "stage_status_counts_by_cell",
+    "verdict_ladder_counts_by_envelope",
+    "verdict_ladder_counts_by_cell",
+    "omitted_bucket_ids",
+    "all_required_buckets_emitted"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p24_envelope_cell_summary_schema_v1"
+    },
+    "policy_id": {
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "campaign_id": {
+      "type": "string"
+    },
+    "campaign_root": {
+      "type": "string"
+    },
+    "startup_envelopes_declared": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bucket_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "envelope_buckets_required",
+        "cell_buckets_required",
+        "stage_status_enum",
+        "ladder_class_enum"
+      ],
+      "properties": {
+        "envelope_buckets_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cell_buckets_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stage_status_enum": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ladder_class_enum": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "stage_status_counts_by_envelope": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      }
+    },
+    "stage_status_counts_by_cell": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      }
+    },
+    "verdict_ladder_counts_by_envelope": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      }
+    },
+    "verdict_ladder_counts_by_cell": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "integer"
+        }
+      }
+    },
+    "omitted_bucket_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "all_required_buckets_emitted": {
+      "type": "boolean"
+    }
+  }
+}

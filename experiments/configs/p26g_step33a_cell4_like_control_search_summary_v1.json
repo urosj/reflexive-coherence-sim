@@ -1,0 +1,187 @@
+{
+  "schema_id": "p26g_step33a_cell4_like_control_search_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "P26G",
+  "step_id": "33-A",
+  "summary_status": "no_passing_cell4_like_control_found",
+  "runtime_surface": {
+    "runtime": "simulations/active/simulation-v22-cuda.py",
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1,
+    "steps": 600,
+    "domain_mode": "fixed",
+    "closure_mode": "soft",
+    "nonlocal_mode": "on",
+    "v_guard_claim_gate_enabled": true,
+    "appendix_c_event_action_split_enabled": true,
+    "perturbations": [-0.025, 0.0, 0.05],
+    "seeds": [2701, 2702, 2703],
+    "lanes": ["control"]
+  },
+  "candidate_outcomes": [
+    {
+      "candidate_id": "A1",
+      "landscape_ref": "configs/landscapes/p26g-step33a1-cell4-buffered-no-route-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a1-cell4-buffered-no-route-control-screen-v1",
+      "verdict": "failed",
+      "observed_pattern": "Relief was clean, but nominal leaked all seeds and +5 leaked seeds 2702/2703.",
+      "lesson": "No-route buffered component identity still over-authors component mass/pressure."
+    },
+    {
+      "candidate_id": "A2",
+      "landscape_ref": "configs/landscapes/p26g-step33a2-cell4-dephased-component-buffers-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a2-cell4-dephased-component-buffers-control-screen-v1",
+      "verdict": "failed_stopped_early",
+      "observed_pattern": "Dephased component buffers produced sustained relief-window splits from about steps 20-140.",
+      "lesson": "Component phasing alone does not solve leakage and can worsen sustained early-window detector legibility."
+    },
+    {
+      "candidate_id": "A3",
+      "landscape_ref": "configs/landscapes/p26g-step33a3-cell4-soft-component-loading-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a3-cell4-soft-component-loading-control-screen-v1",
+      "verdict": "near_miss",
+      "observed_pattern": "Relief and nominal mass were clean, but +5 leaked all seeds.",
+      "lesson": "Softened component loading is a useful baseline, but high-pressure coupling remains."
+    },
+    {
+      "candidate_id": "A4",
+      "landscape_ref": "configs/landscapes/p26g-step33a4-cell4-component-outer-compliance-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a4-cell4-component-outer-compliance-control-screen-v1",
+      "verdict": "failed",
+      "observed_pattern": "Relief and +5 were clean, but nominal leaked all seeds.",
+      "lesson": "Broad low outer component compliance absorbs high pressure but becomes a nominal moat/separatrix."
+    },
+    {
+      "candidate_id": "A5",
+      "landscape_ref": "configs/landscapes/p26g-step33a5-cell4-tight-component-compliance-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a5-cell4-tight-component-compliance-control-screen-v1",
+      "verdict": "failed_stopped_early",
+      "observed_pattern": "Tight component compliance immediately reopened relief and nominal leakage.",
+      "lesson": "Adding another local ring is the wrong mechanism."
+    },
+    {
+      "candidate_id": "A6",
+      "landscape_ref": "configs/landscapes/p26g-step33a6-cell4-spaced-compact-components-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a6-cell4-spaced-compact-components-control-screen-v1",
+      "verdict": "failed_stopped_early",
+      "observed_pattern": "Initial step-1 blips expanded into repeated early splits in nominal and +5 runs.",
+      "lesson": "Spacing and compaction reduce some coupling but do not remove detector-legible support formation."
+    },
+    {
+      "candidate_id": "A7",
+      "landscape_ref": "configs/landscapes/p26g-step33a7-cell4-subcritical-component-inclusions-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a7-cell4-subcritical-component-inclusions-control-screen-v1",
+      "verdict": "failed_stopped_early",
+      "observed_pattern": "Relief was clean, but nominal seed 2701 leaked early.",
+      "lesson": "Making whole components subcritical creates concavity leakage at nominal mass."
+    },
+    {
+      "candidate_id": "A8",
+      "landscape_ref": "configs/landscapes/p26g-step33a8-cell4-low-contrast-component-inclusions-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a8-cell4-low-contrast-component-inclusions-control-screen-v1",
+      "verdict": "failed_stopped_early",
+      "observed_pattern": "Lowering component membrane contrast reproduced A7's nominal seed-2701 leakage.",
+      "lesson": "The failure is not simply membrane contrast; whole-component subcriticality is the problem."
+    },
+    {
+      "candidate_id": "A9",
+      "landscape_ref": "configs/landscapes/p26g-step33a9-cell4-internal-component-absorbers-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a9-cell4-internal-component-absorbers-control-screen-v1",
+      "verdict": "best_near_miss",
+      "observed_pattern": "All relief and nominal runs were clean. +5 leaked seeds 2701/2702 around steps 120-180.",
+      "metrics": {
+        "relief_and_nominal_max_event_action_split": [0.0, 0.0, 0.0],
+        "plus050_seed2701_event_action_split": [0.013333, 0.011667, 0.011667],
+        "plus050_seed2702_event_action_split": [0.013333, 0.011667, 0.011667],
+        "first_plus050_hotspot_centroids": [[296.0, 155.0], [298.0, 155.0]]
+      },
+      "lesson": "Neutral component envelopes with small internal absorbers are the best mechanism found so far."
+    },
+    {
+      "candidate_id": "A10",
+      "landscape_ref": "configs/landscapes/p26g-step33a10-cell4-strong-internal-component-absorbers-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a10-cell4-strong-internal-component-absorbers-control-screen-v1",
+      "verdict": "failed_stopped_early",
+      "observed_pattern": "Stronger internal absorbers introduced nominal seed-2701 leakage.",
+      "lesson": "Per-component absorber capacity is narrow; making absorbers stronger is not monotonic."
+    },
+    {
+      "candidate_id": "A11",
+      "landscape_ref": "configs/landscapes/p26g-step33a11-cell4-bounded-internal-component-absorbers-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a11-cell4-bounded-internal-component-absorbers-control-screen-v1",
+      "verdict": "failed_stopped_early",
+      "observed_pattern": "Bounded intermediate absorbers still produced sustained nominal seed-2701 leakage.",
+      "lesson": "The absorber-capacity bracket is asymmetric; A9 is near the upper safe limit for nominal stability."
+    },
+    {
+      "candidate_id": "A12",
+      "landscape_ref": "configs/landscapes/p26g-step33a12-cell4-shared-pressure-diffuser-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a12-cell4-shared-pressure-diffuser-control-screen-v1",
+      "verdict": "failed_stopped_early",
+      "observed_pattern": "Shared-shell softening caused relief-window leakage.",
+      "lesson": "Global cytoplasmic softening is not a safe way to absorb +5 pressure."
+    },
+    {
+      "candidate_id": "A13",
+      "landscape_ref": "configs/landscapes/p26g-step33a13-cell4-asymmetric-internal-absorbers-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a13-cell4-asymmetric-internal-absorbers-control-screen-v1",
+      "verdict": "failed_stopped_early",
+      "observed_pattern": "Asymmetry reduced one +5 seed but worsened another and moved the leak earlier.",
+      "lesson": "The +5 leak is not only identical-component synchronization."
+    },
+    {
+      "candidate_id": "A14",
+      "landscape_ref": "configs/landscapes/p26g-step33a14-cell4-hotspot-relief-absorber-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a14-cell4-hotspot-relief-absorber-control-screen-v1",
+      "verdict": "failed_stopped_early",
+      "observed_pattern": "A local absorber at the measured +5 hotspot introduced nominal leakage.",
+      "lesson": "The measured hotspot coordinate was correct, but the absorber was too large/deep."
+    },
+    {
+      "candidate_id": "A15",
+      "landscape_ref": "configs/landscapes/p26g-step33a15-cell4-subtle-hotspot-diffuser-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a15-cell4-subtle-hotspot-diffuser-control-screen-v1",
+      "verdict": "near_miss",
+      "observed_pattern": "Relief and nominal were clean. The original +5 hotspot was reduced, but leakage redistributed to sparse later hotspots.",
+      "metrics": {
+        "plus050_seed2701_split_steps": [120],
+        "plus050_seed2702_split_steps": [210, 220, 230],
+        "redistributed_hotspot_centroids": [
+          [[90.0, 165.0], [92.0, 165.0]],
+          [[283.0, 175.0], [285.0, 175.0]],
+          [[226.0, 259.0], [228.0, 259.0]]
+        ]
+      },
+      "lesson": "Sparse local shock relief can reduce a hotspot but tends to relocate pressure unless the topology provides a distributed relief path."
+    },
+    {
+      "candidate_id": "A16",
+      "landscape_ref": "configs/landscapes/p26g-step33a16-cell4-multipoint-shock-diffuser-control-v1.json",
+      "screen_ref": "outputs/p26/p26g-step33a16-cell4-multipoint-shock-diffuser-control-screen-v1",
+      "verdict": "failed_stopped_early",
+      "observed_pattern": "A multipoint shock-diffuser network introduced nominal leakage.",
+      "lesson": "Local patching does not scale cleanly; the next branch should redesign pressure topology rather than add more diffusers."
+    }
+  ],
+  "current_best_candidate": {
+    "candidate_id": "A9",
+    "landscape_ref": "configs/landscapes/p26g-step33a9-cell4-internal-component-absorbers-control-v1.json",
+    "reason": "Only candidate that fully preserves relief and nominal stability while keeping a cell-4-like multi-component structure. It fails only under +5 pressure."
+  },
+  "core_findings": [
+    "Cell-4-like retained controls cannot be built by simply adding organelle-like basins to the stable 30AC cell-1 architecture.",
+    "Whole-component subcritical inclusions create nominal concavity leakage.",
+    "Broad outer component compliance absorbs high pressure but becomes a nominal moat.",
+    "Small component-internal absorbers preserve relief and nominal stability better than outer moats or global shell softening.",
+    "The remaining +5 leakage in the best candidate is sparse and hotspot-like, not global cell breakup.",
+    "Local hotspot diffusers reduce specific pressure leaks but tend to relocate leakage or create nominal artifacts.",
+    "The next serious branch should redesign the pressure topology, for example by adding a distributed internal relief path or a compartment-level pressure manifold rather than more local patches."
+  ],
+  "recommended_next_branch": {
+    "branch_id": "A17",
+    "design_hypothesis": "Introduce a compartment-level pressure manifold that gives internal components a shared relief topology without making them separate support basins or adding local shock patches.",
+    "implementation_hint": "Start from A9. Preserve neutral component envelopes and small internal absorbers. Add a single distributed subcellular pressure-manifold structure that connects relief capacity across components without valleys or explicit route semantics.",
+    "acceptance_target": "All nine control runs must have event/action/split fractions equal to 0.0."
+  }
+}

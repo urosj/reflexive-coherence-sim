@@ -1,0 +1,1735 @@
+{
+  "schema_id": "p24f_c_condition_manifest_v1",
+  "batch_id": "24f_c_domain_scale_policy_sensitivity_v1",
+  "policy_cells": [
+    {
+      "policy_cell_id": "pc1_adapt015",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.15,
+      "notes": "low adaptive strength"
+    },
+    {
+      "policy_cell_id": "pc2_adapt030",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.3,
+      "notes": "A1-equivalent baseline"
+    },
+    {
+      "policy_cell_id": "pc3_adapt045",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.45,
+      "notes": "high adaptive strength"
+    },
+    {
+      "policy_cell_id": "pc4_fixed000",
+      "domain_mode": "fixed",
+      "domain_adapt_strength": 0.0,
+      "notes": "fixed domain mode"
+    }
+  ],
+  "anchors": [
+    {
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35
+    },
+    {
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5
+    },
+    {
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35
+    }
+  ],
+  "families": [
+    {
+      "landscape_id": "l1_cell1_baseline",
+      "family_label": "cell1",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "role": "baseline_control"
+    },
+    {
+      "landscape_id": "l2_s6_canonical",
+      "family_label": "s6",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "role": "canonical_periodic"
+    },
+    {
+      "landscape_id": "l3_iii1_bridge",
+      "family_label": "iii1",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "role": "bridge_enhanced_periodic"
+    },
+    {
+      "landscape_id": "l4_z2c_negative",
+      "family_label": "z2c",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "role": "negative_conversion_control"
+    }
+  ],
+  "reruns_per_condition": 2,
+  "condition_count": 48,
+  "prepare_cell_count": 48,
+  "prepare_run_count": 96,
+  "execute_cell_count_pre_hash": 48,
+  "execute_run_count_pre_hash": 96,
+  "conditions": [
+    {
+      "condition_id": "pc1_adapt015__anchora__l1_cell1_baseline",
+      "policy_cell_id": "pc1_adapt015",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.15,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l1_cell1_baseline",
+      "family_label": "cell1",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc1_adapt015_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc1_adapt015_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc1_adapt015_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc1_adapt015_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc1_adapt015__anchora__l2_s6_canonical",
+      "policy_cell_id": "pc1_adapt015",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.15,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l2_s6_canonical",
+      "family_label": "s6",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc1_adapt015_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc1_adapt015_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc1_adapt015_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc1_adapt015_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc1_adapt015__anchora__l3_iii1_bridge",
+      "policy_cell_id": "pc1_adapt015",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.15,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l3_iii1_bridge",
+      "family_label": "iii1",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc1_adapt015_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc1_adapt015_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc1_adapt015_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc1_adapt015_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc1_adapt015__anchora__l4_z2c_negative",
+      "policy_cell_id": "pc1_adapt015",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.15,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l4_z2c_negative",
+      "family_label": "z2c",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc1_adapt015_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc1_adapt015_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc1_adapt015_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc1_adapt015_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc1_adapt015__anchorb__l1_cell1_baseline",
+      "policy_cell_id": "pc1_adapt015",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.15,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l1_cell1_baseline",
+      "family_label": "cell1",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc1_adapt015_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc1_adapt015_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc1_adapt015_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc1_adapt015_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc1_adapt015__anchorb__l2_s6_canonical",
+      "policy_cell_id": "pc1_adapt015",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.15,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l2_s6_canonical",
+      "family_label": "s6",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc1_adapt015_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc1_adapt015_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc1_adapt015_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc1_adapt015_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc1_adapt015__anchorb__l3_iii1_bridge",
+      "policy_cell_id": "pc1_adapt015",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.15,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l3_iii1_bridge",
+      "family_label": "iii1",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc1_adapt015_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc1_adapt015_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc1_adapt015_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc1_adapt015_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc1_adapt015__anchorb__l4_z2c_negative",
+      "policy_cell_id": "pc1_adapt015",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.15,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l4_z2c_negative",
+      "family_label": "z2c",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc1_adapt015_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc1_adapt015_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc1_adapt015_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc1_adapt015_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc1_adapt015__anchorc__l1_cell1_baseline",
+      "policy_cell_id": "pc1_adapt015",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.15,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l1_cell1_baseline",
+      "family_label": "cell1",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc1_adapt015_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc1_adapt015_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc1_adapt015_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc1_adapt015_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc1_adapt015__anchorc__l2_s6_canonical",
+      "policy_cell_id": "pc1_adapt015",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.15,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l2_s6_canonical",
+      "family_label": "s6",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc1_adapt015_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc1_adapt015_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc1_adapt015_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc1_adapt015_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc1_adapt015__anchorc__l3_iii1_bridge",
+      "policy_cell_id": "pc1_adapt015",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.15,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l3_iii1_bridge",
+      "family_label": "iii1",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc1_adapt015_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc1_adapt015_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc1_adapt015_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc1_adapt015_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc1_adapt015__anchorc__l4_z2c_negative",
+      "policy_cell_id": "pc1_adapt015",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.15,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l4_z2c_negative",
+      "family_label": "z2c",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc1_adapt015_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc1_adapt015_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc1_adapt015_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc1_adapt015_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc2_adapt030__anchora__l1_cell1_baseline",
+      "policy_cell_id": "pc2_adapt030",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.3,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l1_cell1_baseline",
+      "family_label": "cell1",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc2_adapt030_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc2_adapt030_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc2_adapt030_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc2_adapt030_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc2_adapt030__anchora__l2_s6_canonical",
+      "policy_cell_id": "pc2_adapt030",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.3,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l2_s6_canonical",
+      "family_label": "s6",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc2_adapt030_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc2_adapt030_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc2_adapt030_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc2_adapt030_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc2_adapt030__anchora__l3_iii1_bridge",
+      "policy_cell_id": "pc2_adapt030",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.3,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l3_iii1_bridge",
+      "family_label": "iii1",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc2_adapt030_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc2_adapt030_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc2_adapt030_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc2_adapt030_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc2_adapt030__anchora__l4_z2c_negative",
+      "policy_cell_id": "pc2_adapt030",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.3,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l4_z2c_negative",
+      "family_label": "z2c",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc2_adapt030_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc2_adapt030_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc2_adapt030_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc2_adapt030_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc2_adapt030__anchorb__l1_cell1_baseline",
+      "policy_cell_id": "pc2_adapt030",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.3,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l1_cell1_baseline",
+      "family_label": "cell1",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc2_adapt030_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc2_adapt030_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc2_adapt030_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc2_adapt030_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc2_adapt030__anchorb__l2_s6_canonical",
+      "policy_cell_id": "pc2_adapt030",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.3,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l2_s6_canonical",
+      "family_label": "s6",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc2_adapt030_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc2_adapt030_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc2_adapt030_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc2_adapt030_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc2_adapt030__anchorb__l3_iii1_bridge",
+      "policy_cell_id": "pc2_adapt030",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.3,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l3_iii1_bridge",
+      "family_label": "iii1",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc2_adapt030_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc2_adapt030_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc2_adapt030_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc2_adapt030_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc2_adapt030__anchorb__l4_z2c_negative",
+      "policy_cell_id": "pc2_adapt030",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.3,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l4_z2c_negative",
+      "family_label": "z2c",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc2_adapt030_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc2_adapt030_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc2_adapt030_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc2_adapt030_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc2_adapt030__anchorc__l1_cell1_baseline",
+      "policy_cell_id": "pc2_adapt030",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.3,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l1_cell1_baseline",
+      "family_label": "cell1",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc2_adapt030_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc2_adapt030_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc2_adapt030_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc2_adapt030_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc2_adapt030__anchorc__l2_s6_canonical",
+      "policy_cell_id": "pc2_adapt030",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.3,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l2_s6_canonical",
+      "family_label": "s6",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc2_adapt030_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc2_adapt030_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc2_adapt030_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc2_adapt030_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc2_adapt030__anchorc__l3_iii1_bridge",
+      "policy_cell_id": "pc2_adapt030",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.3,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l3_iii1_bridge",
+      "family_label": "iii1",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc2_adapt030_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc2_adapt030_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc2_adapt030_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc2_adapt030_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc2_adapt030__anchorc__l4_z2c_negative",
+      "policy_cell_id": "pc2_adapt030",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.3,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l4_z2c_negative",
+      "family_label": "z2c",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc2_adapt030_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc2_adapt030_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc2_adapt030_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc2_adapt030_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc3_adapt045__anchora__l1_cell1_baseline",
+      "policy_cell_id": "pc3_adapt045",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.45,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l1_cell1_baseline",
+      "family_label": "cell1",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc3_adapt045_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc3_adapt045_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc3_adapt045_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc3_adapt045_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc3_adapt045__anchora__l2_s6_canonical",
+      "policy_cell_id": "pc3_adapt045",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.45,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l2_s6_canonical",
+      "family_label": "s6",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc3_adapt045_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc3_adapt045_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc3_adapt045_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc3_adapt045_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc3_adapt045__anchora__l3_iii1_bridge",
+      "policy_cell_id": "pc3_adapt045",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.45,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l3_iii1_bridge",
+      "family_label": "iii1",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc3_adapt045_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc3_adapt045_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc3_adapt045_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc3_adapt045_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc3_adapt045__anchora__l4_z2c_negative",
+      "policy_cell_id": "pc3_adapt045",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.45,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l4_z2c_negative",
+      "family_label": "z2c",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc3_adapt045_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc3_adapt045_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc3_adapt045_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc3_adapt045_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc3_adapt045__anchorb__l1_cell1_baseline",
+      "policy_cell_id": "pc3_adapt045",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.45,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l1_cell1_baseline",
+      "family_label": "cell1",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc3_adapt045_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc3_adapt045_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc3_adapt045_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc3_adapt045_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc3_adapt045__anchorb__l2_s6_canonical",
+      "policy_cell_id": "pc3_adapt045",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.45,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l2_s6_canonical",
+      "family_label": "s6",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc3_adapt045_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc3_adapt045_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc3_adapt045_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc3_adapt045_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc3_adapt045__anchorb__l3_iii1_bridge",
+      "policy_cell_id": "pc3_adapt045",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.45,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l3_iii1_bridge",
+      "family_label": "iii1",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc3_adapt045_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc3_adapt045_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc3_adapt045_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc3_adapt045_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc3_adapt045__anchorb__l4_z2c_negative",
+      "policy_cell_id": "pc3_adapt045",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.45,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l4_z2c_negative",
+      "family_label": "z2c",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc3_adapt045_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc3_adapt045_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc3_adapt045_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc3_adapt045_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc3_adapt045__anchorc__l1_cell1_baseline",
+      "policy_cell_id": "pc3_adapt045",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.45,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l1_cell1_baseline",
+      "family_label": "cell1",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc3_adapt045_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc3_adapt045_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc3_adapt045_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc3_adapt045_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc3_adapt045__anchorc__l2_s6_canonical",
+      "policy_cell_id": "pc3_adapt045",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.45,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l2_s6_canonical",
+      "family_label": "s6",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc3_adapt045_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc3_adapt045_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc3_adapt045_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc3_adapt045_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc3_adapt045__anchorc__l3_iii1_bridge",
+      "policy_cell_id": "pc3_adapt045",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.45,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l3_iii1_bridge",
+      "family_label": "iii1",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc3_adapt045_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc3_adapt045_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc3_adapt045_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc3_adapt045_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc3_adapt045__anchorc__l4_z2c_negative",
+      "policy_cell_id": "pc3_adapt045",
+      "domain_mode": "adaptive",
+      "domain_adapt_strength": 0.45,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l4_z2c_negative",
+      "family_label": "z2c",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc3_adapt045_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc3_adapt045_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc3_adapt045_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc3_adapt045_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc4_fixed000__anchora__l1_cell1_baseline",
+      "policy_cell_id": "pc4_fixed000",
+      "domain_mode": "fixed",
+      "domain_adapt_strength": 0.0,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l1_cell1_baseline",
+      "family_label": "cell1",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc4_fixed000_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc4_fixed000_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc4_fixed000_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc4_fixed000_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc4_fixed000__anchora__l2_s6_canonical",
+      "policy_cell_id": "pc4_fixed000",
+      "domain_mode": "fixed",
+      "domain_adapt_strength": 0.0,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l2_s6_canonical",
+      "family_label": "s6",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc4_fixed000_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc4_fixed000_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc4_fixed000_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc4_fixed000_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc4_fixed000__anchora__l3_iii1_bridge",
+      "policy_cell_id": "pc4_fixed000",
+      "domain_mode": "fixed",
+      "domain_adapt_strength": 0.0,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l3_iii1_bridge",
+      "family_label": "iii1",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc4_fixed000_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc4_fixed000_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc4_fixed000_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc4_fixed000_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc4_fixed000__anchora__l4_z2c_negative",
+      "policy_cell_id": "pc4_fixed000",
+      "domain_mode": "fixed",
+      "domain_adapt_strength": 0.0,
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l4_z2c_negative",
+      "family_label": "z2c",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc4_fixed000_anchora_da25_s035_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc4_fixed000_anchora_da25_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc4_fixed000_anchora_da25_s035_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc4_fixed000_anchora_da25_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc4_fixed000__anchorb__l1_cell1_baseline",
+      "policy_cell_id": "pc4_fixed000",
+      "domain_mode": "fixed",
+      "domain_adapt_strength": 0.0,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l1_cell1_baseline",
+      "family_label": "cell1",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc4_fixed000_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc4_fixed000_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc4_fixed000_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc4_fixed000_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc4_fixed000__anchorb__l2_s6_canonical",
+      "policy_cell_id": "pc4_fixed000",
+      "domain_mode": "fixed",
+      "domain_adapt_strength": 0.0,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l2_s6_canonical",
+      "family_label": "s6",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc4_fixed000_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc4_fixed000_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc4_fixed000_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc4_fixed000_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc4_fixed000__anchorb__l3_iii1_bridge",
+      "policy_cell_id": "pc4_fixed000",
+      "domain_mode": "fixed",
+      "domain_adapt_strength": 0.0,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l3_iii1_bridge",
+      "family_label": "iii1",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc4_fixed000_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc4_fixed000_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc4_fixed000_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc4_fixed000_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc4_fixed000__anchorb__l4_z2c_negative",
+      "policy_cell_id": "pc4_fixed000",
+      "domain_mode": "fixed",
+      "domain_adapt_strength": 0.0,
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "landscape_id": "l4_z2c_negative",
+      "family_label": "z2c",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc4_fixed000_anchorb_da10_s050_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc4_fixed000_anchorb_da10_s050_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc4_fixed000_anchorb_da10_s050_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc4_fixed000_anchorb_da10_s050_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc4_fixed000__anchorc__l1_cell1_baseline",
+      "policy_cell_id": "pc4_fixed000",
+      "domain_mode": "fixed",
+      "domain_adapt_strength": 0.0,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l1_cell1_baseline",
+      "family_label": "cell1",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc4_fixed000_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc4_fixed000_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_pc4_fixed000_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_pc4_fixed000_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc4_fixed000__anchorc__l2_s6_canonical",
+      "policy_cell_id": "pc4_fixed000",
+      "domain_mode": "fixed",
+      "domain_adapt_strength": 0.0,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l2_s6_canonical",
+      "family_label": "s6",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc4_fixed000_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc4_fixed000_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_pc4_fixed000_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_pc4_fixed000_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc4_fixed000__anchorc__l3_iii1_bridge",
+      "policy_cell_id": "pc4_fixed000",
+      "domain_mode": "fixed",
+      "domain_adapt_strength": 0.0,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l3_iii1_bridge",
+      "family_label": "iii1",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc4_fixed000_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc4_fixed000_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_pc4_fixed000_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_pc4_fixed000_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    },
+    {
+      "condition_id": "pc4_fixed000__anchorc__l4_z2c_negative",
+      "policy_cell_id": "pc4_fixed000",
+      "domain_mode": "fixed",
+      "domain_adapt_strength": 0.0,
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "landscape_id": "l4_z2c_negative",
+      "family_label": "z2c",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc4_fixed000_anchorc_da50_s035_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc4_fixed000_anchorc_da50_s035_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_pc4_fixed000_anchorc_da50_s035_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_pc4_fixed000_anchorc_da50_s035_r2_700"
+        }
+      ],
+      "gate_status": {
+        "C-G0": "pending",
+        "C-G1": "pending",
+        "C-G2": "pending",
+        "C-G3": "pending"
+      }
+    }
+  ],
+  "cell_outputs": {
+    "pc1_adapt015_anchora": {
+      "prepare_config": "experiments/configs/p24f_c_prepare_pc1_adapt015_anchora_v1.json",
+      "executehash_template_config": "experiments/configs/p24f_c_executehash_template_pc1_adapt015_anchora_v1.json",
+      "case_count": 8
+    },
+    "pc1_adapt015_anchorb": {
+      "prepare_config": "experiments/configs/p24f_c_prepare_pc1_adapt015_anchorb_v1.json",
+      "executehash_template_config": "experiments/configs/p24f_c_executehash_template_pc1_adapt015_anchorb_v1.json",
+      "case_count": 8
+    },
+    "pc1_adapt015_anchorc": {
+      "prepare_config": "experiments/configs/p24f_c_prepare_pc1_adapt015_anchorc_v1.json",
+      "executehash_template_config": "experiments/configs/p24f_c_executehash_template_pc1_adapt015_anchorc_v1.json",
+      "case_count": 8
+    },
+    "pc2_adapt030_anchora": {
+      "prepare_config": "experiments/configs/p24f_c_prepare_pc2_adapt030_anchora_v1.json",
+      "executehash_template_config": "experiments/configs/p24f_c_executehash_template_pc2_adapt030_anchora_v1.json",
+      "case_count": 8
+    },
+    "pc2_adapt030_anchorb": {
+      "prepare_config": "experiments/configs/p24f_c_prepare_pc2_adapt030_anchorb_v1.json",
+      "executehash_template_config": "experiments/configs/p24f_c_executehash_template_pc2_adapt030_anchorb_v1.json",
+      "case_count": 8
+    },
+    "pc2_adapt030_anchorc": {
+      "prepare_config": "experiments/configs/p24f_c_prepare_pc2_adapt030_anchorc_v1.json",
+      "executehash_template_config": "experiments/configs/p24f_c_executehash_template_pc2_adapt030_anchorc_v1.json",
+      "case_count": 8
+    },
+    "pc3_adapt045_anchora": {
+      "prepare_config": "experiments/configs/p24f_c_prepare_pc3_adapt045_anchora_v1.json",
+      "executehash_template_config": "experiments/configs/p24f_c_executehash_template_pc3_adapt045_anchora_v1.json",
+      "case_count": 8
+    },
+    "pc3_adapt045_anchorb": {
+      "prepare_config": "experiments/configs/p24f_c_prepare_pc3_adapt045_anchorb_v1.json",
+      "executehash_template_config": "experiments/configs/p24f_c_executehash_template_pc3_adapt045_anchorb_v1.json",
+      "case_count": 8
+    },
+    "pc3_adapt045_anchorc": {
+      "prepare_config": "experiments/configs/p24f_c_prepare_pc3_adapt045_anchorc_v1.json",
+      "executehash_template_config": "experiments/configs/p24f_c_executehash_template_pc3_adapt045_anchorc_v1.json",
+      "case_count": 8
+    },
+    "pc4_fixed000_anchora": {
+      "prepare_config": "experiments/configs/p24f_c_prepare_pc4_fixed000_anchora_v1.json",
+      "executehash_template_config": "experiments/configs/p24f_c_executehash_template_pc4_fixed000_anchora_v1.json",
+      "case_count": 8
+    },
+    "pc4_fixed000_anchorb": {
+      "prepare_config": "experiments/configs/p24f_c_prepare_pc4_fixed000_anchorb_v1.json",
+      "executehash_template_config": "experiments/configs/p24f_c_executehash_template_pc4_fixed000_anchorb_v1.json",
+      "case_count": 8
+    },
+    "pc4_fixed000_anchorc": {
+      "prepare_config": "experiments/configs/p24f_c_prepare_pc4_fixed000_anchorc_v1.json",
+      "executehash_template_config": "experiments/configs/p24f_c_executehash_template_pc4_fixed000_anchorc_v1.json",
+      "case_count": 8
+    }
+  }
+}

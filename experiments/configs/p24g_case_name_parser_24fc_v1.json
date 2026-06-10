@@ -1,0 +1,16 @@
+{
+  "schema_id": "p24g_case_name_parser_config_v1",
+  "parser_id": "p24g_case_name_parser_24fc_v1",
+  "version": 1,
+  "status": "active",
+  "rationale": "Enable governed parsing for non-canonical 24F-C prepare case names with policy-cell qualifiers.",
+  "regex": "^prepare_(?P<family_id>l[0-9]+_[a-z0-9_]+)_(?P<policy_cell>pc[0-9]+_[a-z0-9]+)_(?P<anchor>anchor[abc])_da(?P<da>\\d+)_s(?P<s>\\d{3})_r(?P<rerun>\\d+)_\\d+$",
+  "group_map": {
+    "family_id": "family_id",
+    "anchor": "anchor",
+    "xi": "s",
+    "z": "da",
+    "rerun": "rerun",
+    "policy_cell": "policy_cell"
+  }
+}

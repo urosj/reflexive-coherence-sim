@@ -1,0 +1,86 @@
+{
+  "checks": {
+    "existing_inputs_declared": true,
+    "fixed_hierarchy_condition_present": true,
+    "next_step_uses_existing_rows": true,
+    "phase_conditions_defined": true,
+    "source_51zg_loaded": true,
+    "topology_conditions_defined": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "class": "minimal_phase_topology_conditioned_hierarchy_discriminant_defined",
+    "current_rung": "CH2_design_condition_separated_support_outcomes",
+    "discriminant_contract": {
+      "classification_outputs": [
+        "topology_condition_to_function_level",
+        "phase_condition_to_function_level",
+        "whether topology or phase is the smaller discriminant",
+        "whether existing rows are sufficient or fixed capture is required"
+      ],
+      "fixed_existing_inputs": [
+        "outputs/p30/step50ai-mature-focus-selector-lift-micro-panel-v1/p30_step50ai_mature_focus_selector_lift_micro_panel_classified_rows.jsonl",
+        "outputs/p30/step50ao-lower-anchor-placement-phase-microline-v1/p30_step50ao_lower_anchor_placement_phase_microline_classified_rows.jsonl",
+        "outputs/p30/step50ap-exact-c0-repeatability-audit-v1/p30_step50ap_exact_c0_repeatability_audit_classified_rows.jsonl"
+      ],
+      "fixed_hierarchy_condition": {
+        "meaning": "Only compare rows/families where the recurring hierarchy is present.",
+        "required_class": "proposal_peak_corridor_hierarchy_with_secondary_local_null",
+        "source": "51ZD/51ZG"
+      },
+      "phase_conditions": [
+        {
+          "condition_id": "Ph_field_rich",
+          "definition": "high or near-high field focus with weak selector competence"
+        },
+        {
+          "condition_id": "Ph_near_overlap",
+          "definition": "selector score near or above threshold with field focus near but below high-focus threshold"
+        },
+        {
+          "condition_id": "Ph_selector_rich",
+          "definition": "selector competence or strict selector rows with weakened field focus"
+        }
+      ],
+      "topology_conditions": [
+        {
+          "condition_id": "Tg_A",
+          "expected_function_class": "components_available_but_decoupled",
+          "label": "ring6_bridge_scaffold_microfamily",
+          "source_family": "50AI"
+        },
+        {
+          "condition_id": "Tg_B",
+          "expected_function_class": "catalog_without_components",
+          "label": "lower_anchor_placement_phase_microline",
+          "source_family": "50AO"
+        },
+        {
+          "condition_id": "Tg_C",
+          "expected_function_class": "near_alignment_preserved_without_strict_class",
+          "label": "exact_c0_repeatability_anchor",
+          "source_family": "50AP"
+        }
+      ]
+    },
+    "input_class": "multi_axis_conditioned_support_hierarchy_required",
+    "next_step": {
+      "cuda_gate": "No CUDA; existing classified rows are the declared input.",
+      "mode": "analysis_only_existing_rows",
+      "purpose": "Apply the fixed 51ZH discriminant to existing 50AI/50AO/50AP classified rows.",
+      "step_id": "51ZI",
+      "title": "Existing Phase-Topology Discriminant Classifier"
+    },
+    "not_claimed": [
+      "condition-separated outcome proven",
+      "condition-predictive hierarchy",
+      "endogenous generator",
+      "naturalization"
+    ]
+  },
+  "report": "outputs/p30/step51zh-minimal-conditioned-hierarchy-discriminant-design-v1/p30_step51zh_minimal_conditioned_hierarchy_discriminant_design_report.md",
+  "schema_name": "P30Step51ZHMinimalConditionedHierarchyDiscriminantDesignConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51zh-minimal-conditioned-hierarchy-discriminant-design-v1/p30_step51zh_minimal_conditioned_hierarchy_discriminant_design_summary.json",
+  "verdict": "step51zh_minimal_phase_topology_conditioned_hierarchy_discriminant_defined_non_promoting"
+}

@@ -1,0 +1,79 @@
+{
+  "schema_name": "P26Step19_1GeometryOnlySeedFamily",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "step_19_1",
+  "seed_family_id": "p26_step19_1_geometry_only_retained_negative_sharpening_v1",
+  "purpose": "Test whether source geometry alone can improve fixed-detector discrimination by reducing retained-negative leakage while preserving the Step-19 positive seed.",
+  "non_negotiables": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "new_runtime_detector_allowed": false,
+    "new_p26_event_detector_allowed": false,
+    "appendix_c_gate_semantics_changed": false,
+    "paper25_gate_semantics_changed": false,
+    "positive_seed_changed": false,
+    "geometry_only_change": true,
+    "grid": {
+      "nx": 512,
+      "ny": 512,
+      "dx": 0.1
+    }
+  },
+  "step19_learning_target": {
+    "source_review": "experiments/configs/p26_step19_fixed_detector_seed_review_v1.json",
+    "source_summary": "experiments/configs/p26_step19_routeb_seed_redesign_campaign_summary_v1.json",
+    "primary_blocker": "retained_negative_discrimination_review_pending",
+    "observed_holdout_leakage": {
+      "appendix_c_event_positive_fraction_mean": 0.013333333333333334,
+      "appendix_c_action_seedable_action_fraction_mean": 0.007222222222222223,
+      "appendix_c_split_execution_eligible_fraction_mean": 0.007222222222222223
+    },
+    "seed_2702_issue": "positive-vs-holdout did not discriminate on event/action/split fractions"
+  },
+  "lanes": [
+    {
+      "lane_name": "control",
+      "lane_id": "p26_cell_1_control_lane",
+      "landscape_spec": "configs/landscapes/cell-1.json",
+      "compiled_field_target": "outputs/p26/step19-1-fields-512/control/init_field.npz",
+      "packet_id": "p26_step19_1::control::cell1",
+      "role": "same-runtime control"
+    },
+    {
+      "lane_name": "positive",
+      "lane_id": "p26_spindle_transfer_mediation_lane",
+      "landscape_spec": "configs/landscapes/p26-step19-routeb-spindle-bifurcation-v1.json",
+      "compiled_field_target": "outputs/p26/step19-1-fields-512/positive/init_field.npz",
+      "packet_id": "p26_step19_1::positive::routeb_spindle_bifurcation_v1",
+      "role": "unchanged Step-19 fixed-detector positive candidate"
+    },
+    {
+      "lane_name": "holdout",
+      "lane_id": "p26_spindle_center_coupling_blocked_lane",
+      "landscape_spec": "configs/landscapes/p26-step19-1-routeb-spindle-sharpened-holdout-v1.json",
+      "compiled_field_target": "outputs/p26/step19-1-fields-512/holdout/init_field.npz",
+      "packet_id": "p26_step19_1::holdout::routeb_spindle_sharpened_holdout_v1",
+      "role": "geometry-only sharpened retained negative"
+    }
+  ],
+  "appendix_c_policies": {
+    "event_regime_label": "routeb_legible_split_support",
+    "action_policy_id": "p26_appendix_c_action_policy_step19_1_geometry_only_v1",
+    "action_policy_path": "experiments/policies/p26/appendix_c/p26_appendix_c_action_policy_step19_1_geometry_only_v1.json",
+    "instrumentation_policy_id": "p26_appendix_c_instrumentation_policy_step19_1_geometry_only_v1",
+    "instrumentation_policy_path": "experiments/policies/p26/appendix_c/p26_appendix_c_instrumentation_policy_step19_1_geometry_only_v1.json",
+    "split_policy_id": "p26_appendix_c_split_execution_policy_step19_1_geometry_only_v1",
+    "split_policy_path": "experiments/policies/p26/appendix_c/p26_appendix_c_split_execution_policy_step19_1_geometry_only_v1.json"
+  },
+  "campaign_command_template": "./venv/bin/python experiments/scripts/p26_run_step18_envelope_campaign.py --out-root outputs/p26/step19-1-geometry-only-campaign-v1 --field-root outputs/p26/step19-1-fields-512 --packet-prefix p26_step19_1 --positive-packet-slug routeb_spindle_bifurcation_v1 --holdout-packet-slug routeb_spindle_sharpened_holdout_v1 --appendix-c-event-regime-label routeb_legible_split_support --appendix-c-action-policy-id p26_appendix_c_action_policy_step19_1_geometry_only_v1 --appendix-c-action-policy-path experiments/policies/p26/appendix_c/p26_appendix_c_action_policy_step19_1_geometry_only_v1.json --appendix-c-instrumentation-policy-id p26_appendix_c_instrumentation_policy_step19_1_geometry_only_v1 --appendix-c-instrumentation-policy-path experiments/policies/p26/appendix_c/p26_appendix_c_instrumentation_policy_step19_1_geometry_only_v1.json --appendix-c-split-policy-id p26_appendix_c_split_execution_policy_step19_1_geometry_only_v1 --appendix-c-split-policy-path experiments/policies/p26/appendix_c/p26_appendix_c_split_execution_policy_step19_1_geometry_only_v1.json --seeds 2701 2702 2703 --nx 512 --ny 512 --dx 0.1 --steps 600 --max-workers 4 --cuda-devices 0 1 2 3 --allow-overwrite",
+  "compiled_field_artifacts": {
+    "control": "outputs/p26/step19-1-fields-512/control/init_field.npz",
+    "positive": "outputs/p26/step19-1-fields-512/positive/init_field.npz",
+    "holdout": "outputs/p26/step19-1-fields-512/holdout/init_field.npz"
+  },
+  "dry_run_manifest": "outputs/p26/step19-1-geometry-only-dryrun-v1/campaign_manifest.json",
+  "campaign_manifest": "outputs/p26/step19-1-geometry-only-campaign-v1/campaign_manifest.json",
+  "campaign_summary": "experiments/configs/p26_step19_1_geometry_only_campaign_summary_v1.json",
+  "campaign_review": "experiments/configs/p26_step19_1_geometry_only_seed_review_v1.json",
+  "current_status": "discrimination_improved_but_replicate_instability_blocks_promotion"
+}

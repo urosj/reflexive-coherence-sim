@@ -1,0 +1,209 @@
+{
+  "schema_id": "p30_coherence_ecology_report_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_30",
+  "report_id": "p30_coherence_ecology_report_fixture_v1",
+  "generated_at_utc": "2026-05-19T00:00:00Z",
+  "artifact_inventory_ref": "experiments/configs/p30_existing_artifact_inventory_v1.json",
+  "taxonomy_ref": "experiments/configs/p30_support_regime_taxonomy_v1.json",
+  "source_family": "cell_4_stable_withtransit",
+  "seed": 2701,
+  "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+  "resolution": 512,
+  "cadence": {
+    "field_interval": 50,
+    "field_downsample": 4,
+    "window_length": 600
+  },
+  "operating_regime_inputs": {
+    "per_cell_background": 0.25,
+    "foreground_delta": 0.025,
+    "local_foreground_background_ratio": 0.1,
+    "total_background_mass": 65536.0,
+    "foreground_added_mass": 28.225,
+    "mask_support_size": 1129,
+    "runtime_envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "window_length": 600
+  },
+  "lane_class": "viable_target_lane",
+  "stability_search_class": "stable_candidate_core",
+  "support_regime_status": {
+    "support_regime": "matched_background_support",
+    "target_null_relation": "support_regime_unresolved",
+    "reason_codes": []
+  },
+  "diagnostic_ladder_status": {
+    "D0": {
+      "status": "emitted",
+      "evidence_refs": [
+        "outputs/p30/step1h-seed-envelope-robustness-v1/p30_step1h_seed_envelope_robustness_summary.json"
+      ],
+      "reason_codes": [],
+      "missing_requirements": []
+    },
+    "D1": {
+      "status": "emitted",
+      "evidence_refs": [
+        "outputs/p30/step1h-seed-envelope-robustness-v1/p30_step1h_seed_envelope_robustness_summary.json"
+      ],
+      "reason_codes": [],
+      "missing_requirements": []
+    },
+    "D2": {
+      "status": "unavailable",
+      "evidence_refs": [],
+      "reason_codes": [
+        "migration_analyzer_not_run"
+      ],
+      "missing_requirements": [
+        "support_migration_metrics"
+      ]
+    },
+    "D3": {
+      "status": "unavailable",
+      "evidence_refs": [],
+      "reason_codes": [
+        "pocket_analyzer_not_run"
+      ],
+      "missing_requirements": [
+        "top_k_pocket_metrics"
+      ]
+    },
+    "D4": {
+      "status": "unavailable",
+      "evidence_refs": [],
+      "reason_codes": [
+        "null_comparability_not_run"
+      ],
+      "missing_requirements": [
+        "target_null_support_regime_comparison"
+      ]
+    },
+    "D5": {
+      "status": "unavailable",
+      "evidence_refs": [],
+      "reason_codes": [
+        "survivability_scorecard_not_run"
+      ],
+      "missing_requirements": [
+        "D2_D3_D4_inputs"
+      ]
+    },
+    "D6": {
+      "status": "unavailable",
+      "evidence_refs": [],
+      "reason_codes": [
+        "envelope_comparison_not_run"
+      ],
+      "missing_requirements": [
+        "matched_envelope_controls"
+      ]
+    },
+    "D7": {
+      "status": "unavailable",
+      "evidence_refs": [],
+      "reason_codes": [
+        "design_rule_synthesis_not_run"
+      ],
+      "missing_requirements": [
+        "scorecard_and_handoff"
+      ]
+    }
+  },
+  "D0_whole_field_C_accounting": {
+    "status": "emitted",
+    "metrics": {
+      "whole_field_C_mass": null,
+      "finite_C_fraction": null
+    },
+    "evidence_refs": [
+      "outputs/p30/step1h-seed-envelope-robustness-v1/p30_step1h_seed_envelope_robustness_summary.json"
+    ],
+    "reason_codes": []
+  },
+  "D1_regional_retention": {
+    "status": "emitted",
+    "metrics": {
+      "region_retention_ratio": 3.420,
+      "foreground_contrast_over_background": 0.19455
+    },
+    "evidence_refs": [
+      "outputs/p30/step1h-seed-envelope-robustness-v1/p30_step1h_seed_envelope_robustness_summary.json"
+    ],
+    "reason_codes": []
+  },
+  "D2_support_migration": {
+    "status": "unavailable",
+    "metrics": {},
+    "evidence_refs": [],
+    "reason_codes": [
+      "migration_analyzer_not_run"
+    ]
+  },
+  "D3_basin_bottom_concentration": {
+    "status": "unavailable",
+    "metrics": {},
+    "evidence_refs": [],
+    "reason_codes": [
+      "pocket_analyzer_not_run"
+    ]
+  },
+  "D4_null_comparability": {
+    "status": "unavailable",
+    "metrics": {},
+    "evidence_refs": [],
+    "reason_codes": [
+      "null_comparability_not_run"
+    ]
+  },
+  "D5_landscape_survivability": {
+    "status": "unavailable",
+    "metrics": {},
+    "evidence_refs": [],
+    "reason_codes": [
+      "survivability_scorecard_not_run"
+    ]
+  },
+  "D6_envelope_sensitivity": {
+    "status": "unavailable",
+    "metrics": {},
+    "evidence_refs": [],
+    "reason_codes": [
+      "envelope_comparison_not_run"
+    ]
+  },
+  "D7_design_rule_inputs": {
+    "status": "unavailable",
+    "metrics": {},
+    "evidence_refs": [],
+    "reason_codes": [
+      "design_rule_synthesis_not_run"
+    ]
+  },
+  "claim_ceiling": "diagnostic_coherence_ecology_only",
+  "blocked_claims": [
+    "learning",
+    "memory",
+    "candidate_geometric_learning",
+    "agency",
+    "spark_or_collapse",
+    "subjective_experience",
+    "global_landscape_quality_ranking"
+  ],
+  "analysis_provenance": {
+    "analyzer": "p30_coherence_ecology_report_contract_fixture",
+    "analyzer_version": "1.0.0",
+    "input_artifact_refs": [
+      "experiments/configs/p30_existing_artifact_inventory_v1.json",
+      "experiments/configs/p30_support_regime_taxonomy_v1.json"
+    ],
+    "field_dump_refs": [],
+    "mask_refs": [],
+    "limitations": [
+      "fixture only",
+      "D0/D1 partial example",
+      "no D2-D7 evidence emitted"
+    ]
+  },
+  "report_status": "diagnostic_partial"
+}

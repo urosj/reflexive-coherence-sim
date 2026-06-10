@@ -1,0 +1,48 @@
+{
+  "schema_id": "p24_runtime_enum_mapping_schema_v1",
+  "policy_id": "p24_runtime_enum_mapping_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Provide one explicit runtime-to-manuscript mapping table for P24 overlays and hash it for summary/manifest lineage.",
+  "intent": [
+    "Avoid silent synonym drift between runtime enums and manuscript labels.",
+    "Keep one mapping version for all campaigns until explicitly bumped.",
+    "Make mapping-table hashes mandatory in verdict and campaign outputs."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Overlay language is useful but dangerous unless tied to one explicit mapping table.",
+    "how_to_use": "Use this mapping for every verdict derivation and emit its hash in verdict rows and campaign outputs.",
+    "what_not_to_do": "Do not map runtime enums ad hoc in runner code or notebooks."
+  },
+  "contract": {
+    "mapping_version": "p24_runtime_enum_mapping_v1",
+    "identity_mapping_default": true,
+    "p1d_topology_class_to_manuscript": {
+      "single_basin_compact": "single_basin_compact",
+      "single_basin_rough": "single_basin_rough",
+      "connected_multi_center_basin": "connected_multi_center_basin",
+      "subbasin_cluster_within_single_support": "subbasin_cluster_within_single_support",
+      "connected_two_lobe": "connected_two_lobe",
+      "necked_preseparation": "necked_preseparation",
+      "two_basin_separated_transient": "two_basin_separated_transient",
+      "two_basin_separated_persistent": "two_basin_separated_persistent",
+      "persistent_with_remerge_late": "persistent_with_remerge_late"
+    },
+    "p1f_panel_status_to_manuscript": {
+      "all_agree": "all_agree",
+      "mixed": "mixed",
+      "mixed_with_disruption": "mixed_with_disruption",
+      "disruption_dominant": "disruption_dominant",
+      "competitive_mixed": "competitive_mixed"
+    },
+    "p1d_division_like_audit_to_manuscript": {
+      "division_like_separation_supported": "division_like_separation_supported",
+      "internal_dualization_only": "internal_dualization_only",
+      "connected_body_with_dual_centers": "connected_body_with_dual_centers",
+      "topology_insufficient_for_division_like_claim": "topology_insufficient_for_division_like_claim"
+    }
+  }
+}

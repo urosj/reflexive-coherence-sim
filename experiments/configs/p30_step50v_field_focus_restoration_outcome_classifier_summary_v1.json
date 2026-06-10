@@ -1,0 +1,201 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "classification_emitted": true,
+    "no_aligned_candidate_claim": true,
+    "rows_loaded": true,
+    "source_50t_loaded": true,
+    "source_50u_loaded": true
+  },
+  "claim_boundary": {
+    "analysis_only": true,
+    "native_rc_evidence": false,
+    "no_abundance_claim": true,
+    "no_agency_claim": true,
+    "no_basin_object_claim": true,
+    "no_collapse_claim": true,
+    "no_cuda_run": true,
+    "no_identity_claim": true,
+    "no_learning_claim": true,
+    "no_probe_support_added": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "no_reproduction_claim": true
+  },
+  "date": "2026-05-29",
+  "interpretation": "50U confirms a dose/phase tradeoff rather than closing the native-precondition gate. The low-dose late rows can be selector-rich and pass the strict selector gate, but their field-focus scores are below threshold. Slightly higher dose restores mature source high-field focus, including a near-score row at dose055, but those rows remain neck-distant, amplitude-high, or slightly below the selector-score threshold. The naturalization gap is therefore no longer simple availability of selector or field focus. It is local composition across phase: keeping the field-rich mature row neck-proximal and amplitude-bounded long enough to become strict.",
+  "intro": "Step 50V classifies the Step 50U no-probe field-focus restoration bracket.\n\n50T showed that load-dose attenuation recovered a strict joint selector but\nseparated it from high-field focus. 50U then stayed inside the native\nprecondition search: no local C/polarity probe, no split feedback, no post-split\ndelta, and only small dose/cap changes around the strict selector window. The\nobserved result is not a failure to find \"the prediction.\" It is a new boundary:\nthe system can generate strict selector rows and field-focus rows in the same\nlocal family, but their phase/dose conditions diverge.\n\n50V therefore names the tradeoff before any further CUDA. The useful object is\nnot \"dose050 works\" or \"dose055 fails.\" The useful object is the relation:\nlate low-dose rows are selector-rich but field-weakened, while slightly higher\ndose rows are field-rich but selector-weak, neck-distant, or amplitude-high.\n",
+  "next_step_recommendation": "Step 50W should remain no-probe if run. It should bridge the observed phase/dose gap around the dose055 source high-focus near-score row and the dose050 late strict selector row, rather than broadening the search. A useful panel would test intermediate dose/cap points near y318405/northcap505 with seed 2741 and classify whether field-rich rows can become neck-proximal before the field drains.",
+  "phase_status": "completed_field_focus_restoration_outcome_classifier",
+  "post_result_classification": {
+    "aligned_rows": 0,
+    "best_joint_selector_row": {
+      "alignment_class": "selector_rich_field_weakened_late_phase",
+      "candidate_id": "50u_prepare_50U_y318405_northcap505_dose045_seed2741::step300::18ff1c9fb2c1",
+      "failed_components": [],
+      "field_focus_score": 1.379433272860178,
+      "gate_pass_count": 5,
+      "gate_values": {
+        "lobe_separation_px": 3.3556211617220484,
+        "neck_distance_px": 0.9609388830694534,
+        "pre_polarity_max": 0.0037182183455645355,
+        "selector_score": 0.23589239817032753,
+        "signed_balance": 0.875410518581146
+      },
+      "high_field_focus": false,
+      "load_id": "50U_y318405_northcap505_dose045",
+      "prepare_pool_role": "non_resolved_neck_selector_pool",
+      "prepare_step": 300,
+      "role": "source",
+      "seed": 2741,
+      "selector_class": "selector_neck_proximal_compact_or_unresolved",
+      "selector_competent": true,
+      "selector_score": 0.23589239817032753
+    },
+    "best_near_score_source_high_row": {
+      "alignment_class": "field_rich_selector_weak_phase",
+      "candidate_id": "50u_prepare_50U_y318405_northcap505_dose055_seed2741::step210::ddaffc6f9151",
+      "failed_components": [
+        "bounded_amplitude",
+        "neck_distance",
+        "selector_score"
+      ],
+      "field_focus_score": 3.695381330580853,
+      "gate_pass_count": 2,
+      "gate_values": {
+        "lobe_separation_px": 6.34349810900334,
+        "neck_distance_px": 6.4283659006401095,
+        "pre_polarity_max": 0.014610205915464304,
+        "selector_score": 0.18050341142351173,
+        "signed_balance": 0.8804888869744497
+      },
+      "high_field_focus": true,
+      "load_id": "50U_y318405_northcap505_dose055",
+      "prepare_pool_role": "non_resolved_neck_selector_pool",
+      "prepare_step": 210,
+      "role": "source",
+      "seed": 2741,
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_competent": false,
+      "selector_score": 0.18050341142351173
+    },
+    "best_source_high_focus_row_by_focus": {
+      "alignment_class": "field_rich_selector_weak_phase",
+      "candidate_id": "50u_prepare_50U_y318405_northcap505_dose055_seed2741::step190::e9003386c367",
+      "failed_components": [
+        "bounded_amplitude",
+        "neck_distance",
+        "selector_score"
+      ],
+      "field_focus_score": 3.98195635357577,
+      "gate_pass_count": 2,
+      "gate_values": {
+        "lobe_separation_px": 3.3224301511335748,
+        "neck_distance_px": 6.260710374221559,
+        "pre_polarity_max": 0.014228594515203733,
+        "selector_score": 0.0951179583182619,
+        "signed_balance": 0.9784813947101173
+      },
+      "high_field_focus": true,
+      "load_id": "50U_y318405_northcap505_dose055",
+      "prepare_pool_role": "non_resolved_neck_selector_pool",
+      "prepare_step": 190,
+      "role": "source",
+      "seed": 2741,
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_competent": false,
+      "selector_score": 0.0951179583182619
+    },
+    "best_source_high_focus_row_by_selector": {
+      "alignment_class": "field_rich_selector_weak_phase",
+      "candidate_id": "50u_prepare_50U_y318405_northcap505_dose055_seed2741::step210::ddaffc6f9151",
+      "failed_components": [
+        "bounded_amplitude",
+        "neck_distance",
+        "selector_score"
+      ],
+      "field_focus_score": 3.695381330580853,
+      "gate_pass_count": 2,
+      "gate_values": {
+        "lobe_separation_px": 6.34349810900334,
+        "neck_distance_px": 6.4283659006401095,
+        "pre_polarity_max": 0.014610205915464304,
+        "selector_score": 0.18050341142351173,
+        "signed_balance": 0.8804888869744497
+      },
+      "high_field_focus": true,
+      "load_id": "50U_y318405_northcap505_dose055",
+      "prepare_pool_role": "non_resolved_neck_selector_pool",
+      "prepare_step": 210,
+      "role": "source",
+      "seed": 2741,
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_competent": false,
+      "selector_score": 0.18050341142351173
+    },
+    "best_source_high_gate3_row": null,
+    "failure_counts_all": {
+      "bounded_amplitude": 50,
+      "lobe_separation": 26,
+      "neck_distance": 48,
+      "selector_score": 55,
+      "signed_balance": 14
+    },
+    "failure_counts_joint": {},
+    "failure_counts_source_high": {
+      "bounded_amplitude": 10,
+      "lobe_separation": 2,
+      "neck_distance": 9,
+      "selector_score": 10,
+      "signed_balance": 1
+    },
+    "high_field_focus_rows": 19,
+    "high_focus_load_counts": {
+      "50U_y318405_northcap505_dose045": 1,
+      "50U_y318405_northcap505_dose050_anchor": 1,
+      "50U_y318405_northcap505_dose055": 7,
+      "50U_y318405_northcap505_dose060": 2,
+      "50U_y318405_northcap5075_dose050": 3,
+      "50U_y318405_northcap5075_dose060": 5
+    },
+    "high_focus_threshold": 2.779744525090411,
+    "joint_load_counts": {
+      "50U_y318405_northcap505_dose045": 2,
+      "50U_y318405_northcap505_dose050_anchor": 1
+    },
+    "joint_selector_rows": 3,
+    "joint_step_range": [
+      240.0,
+      300.0
+    ],
+    "near_score_source_high_rows": 1,
+    "next_axis": "phase_bridge_between_late_selector_rows_and_mature_field_rows",
+    "overall_class": "dose_phase_tradeoff_decouples_selector_and_field_focus",
+    "selector_score_threshold": 0.18713400950898618,
+    "source_high_field_focus_rows": 10,
+    "source_high_focus_load_counts": {
+      "50U_y318405_northcap505_dose055": 6,
+      "50U_y318405_northcap505_dose060": 2,
+      "50U_y318405_northcap5075_dose050": 2
+    },
+    "source_high_gate3_rows": 0,
+    "source_high_step_range": [
+      190.0,
+      240.0
+    ],
+    "verdict": "step50v_dose_phase_tradeoff_decouples_selector_and_field_focus_non_promoting",
+    "weak_source_high_field_focus_rows": 10
+  },
+  "promotion_status": "non_promoting_analysis_only",
+  "schema_name": "P30Step50VFieldFocusRestorationOutcomeClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_50d_summary": "outputs/p30/step50d-pre-event-focusing-surface-proxy-inventory-v1/p30_step50d_pre_event_focusing_surface_proxy_inventory_summary.json",
+    "source_50t_summary": "outputs/p30/step50t-load-dose-attenuation-outcome-classifier-v1/p30_step50t_load_dose_attenuation_outcome_classifier_summary.json",
+    "source_50u_manifest": "outputs/p30/step50u-dose050-field-focus-restoration-prepare-panel-v1/p30_step50u_field_focus_restoration_prepare_panel_manifest.json",
+    "source_50u_rows": "outputs/p30/step50u-dose050-field-focus-restoration-prepare-panel-v1/p30_step50u_field_focus_restoration_prepare_panel_alignment_records.jsonl",
+    "source_50u_summary": "outputs/p30/step50u-dose050-field-focus-restoration-prepare-panel-v1/p30_step50u_field_focus_restoration_prepare_panel_summary.json"
+  },
+  "step_id": "50V",
+  "verdict": "step50v_dose_phase_tradeoff_decouples_selector_and_field_focus_non_promoting"
+}

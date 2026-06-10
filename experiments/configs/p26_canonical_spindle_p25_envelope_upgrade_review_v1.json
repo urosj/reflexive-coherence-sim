@@ -1,0 +1,116 @@
+{
+  "schema_name": "P26CanonicalSpindlePaper25EnvelopeUpgradeReview",
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-05-04T15:20:00Z",
+  "paper_id": "paper_26",
+  "step_id": "p26_step_18",
+  "review_scope": "Step-18 Paper-25 envelope upgrade preflight for descriptor-supported canonical P26 spindle lanes",
+  "prior_envelope_review_ref": "experiments/configs/p26_canonical_spindle_p25_envelope_review_v1.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "declared_scope": "canonical descriptor-supported spindle positive/holdout/control envelope under simulation-v22-cuda.py",
+  "claim_ceiling": "descriptor_localized_topological_phenomenology_support_until_paper25_envelope_passes",
+  "envelope_status": "blocked_runtime_gate_unavailable",
+  "claim_readiness_allowed": false,
+  "simulation_campaign_launched": false,
+  "preflight_verdict": {
+    "status": "blocked_runtime_gate_unavailable",
+    "blocking_reason": "The required Paper-25 v_guard claim gate cannot be enabled through the current simulation-v22-cuda.py command surface without modifying runtime code.",
+    "why_campaign_not_launched": "A same-seed and replicate CUDA panel would still fail Step-18 acceptance because v_guard_claim_gate_enabled is hard-coded false. Running the panel before resolving that gate would generate useful exploratory data but not a passable Paper-25 envelope.",
+    "runtime_extension_required": true,
+    "runtime_extension_allowed_by_step_18": false
+  },
+  "upgraded_envelope_requirements": [
+    {
+      "requirement_id": "same_seed_control_positive_holdout_panel",
+      "required": true,
+      "status": "not_run_preflight_blocked",
+      "finding": "The panel remains required, but it was not launched because the v_guard claim gate is unavailable."
+    },
+    {
+      "requirement_id": "seed_replicate_stability_minimum_3_per_lane",
+      "required": true,
+      "status": "not_run_preflight_blocked",
+      "minimum_replicates_per_lane": 3,
+      "finding": "The replicate panel remains required, but it was not launched because the v_guard claim gate is unavailable."
+    },
+    {
+      "requirement_id": "retained_negative_same_claim_scope",
+      "required": true,
+      "status": "present_existing",
+      "artifact_ref": "experiments/configs/p26_canonical_spindle_retained_negative_comparison_v1.json",
+      "finding": "The canonical retained negative remains attached, but it is not sufficient for Paper-25 promotion without the same-seed/replicate envelope."
+    },
+    {
+      "requirement_id": "closure_functional_or_ambiguity_to_selection_proxy",
+      "required": true,
+      "status": "not_run_preflight_blocked",
+      "paper25_ref": "25M-ConservedIdentity-ClosureFunctional-PreSpec",
+      "finding": "No closure-functional or ambiguity-to-selection proxy was generated because the runtime claim gate preflight failed first."
+    },
+    {
+      "requirement_id": "v_guard_claim_gate_enabled",
+      "required": true,
+      "status": "fail_unavailable",
+      "evidence_refs": [
+        "simulations/active/simulation-v22-cuda.py:202",
+        "simulations/active/simulation-v22-cuda.py:203"
+      ],
+      "finding": "The runtime declares V_GUARD_CLAIM_GATE_ENABLED = False and V_GUARD_CLAIM_GATE_POLICY_ID = v21_v_guard_claim_gate_disabled_explore_v1. No CLI or environment override is exposed."
+    },
+    {
+      "requirement_id": "appendix_c_event_action_split_gates_enabled",
+      "required": true,
+      "status": "available_not_run",
+      "evidence_refs": [
+        "simulations/active/simulation-v22-cuda.py:506",
+        "simulations/active/simulation-v22-cuda.py:544",
+        "simulations/active/simulation-v22-cuda.py:590"
+      ],
+      "finding": "Appendix-C event/action/split flags exist, but they were not run because the v_guard claim gate is a prior blocking requirement."
+    }
+  ],
+  "paper25_controls_checked": [
+    {
+      "paper25_ref": "25D-ConservedIdentity-AuthorityOrderAndClaimPrecedence",
+      "control": "authority order",
+      "status": "pass",
+      "finding": "The preflight keeps runtime source authority and claim-language authority separate; no claim promotion is made."
+    },
+    {
+      "paper25_ref": "25J-ConservedIdentity-CollapseAsCommitment-FormalizationNote",
+      "control": "commitment gates CL-G1..CL-G6",
+      "status": "blocked_runtime_gate_unavailable",
+      "finding": "Commitment-language gates cannot pass because the required v_guard claim gate is unavailable."
+    },
+    {
+      "paper25_ref": "25M-ConservedIdentity-ClosureFunctional-PreSpec",
+      "control": "closure-functional candidate discipline",
+      "status": "not_evaluated_preflight_blocked",
+      "finding": "Closure-functional or ambiguity-to-selection evidence remains required but was not evaluated after the v_guard preflight failed."
+    },
+    {
+      "paper25_ref": "25O-ConservedIdentity-CounterexamplePreservationLock",
+      "control": "claim-relevant retained counterexample",
+      "status": "present_but_not_sufficient",
+      "finding": "The retained negative is attached, but same-seed and replicate evidence were not generated."
+    }
+  ],
+  "blocked_downstream_updates": {
+    "step_10_representation_failure_audit_rerun": "not_run_preflight_blocked",
+    "step_11_claim_readiness_audit_rerun": "not_run_preflight_blocked",
+    "step_16_e2e_verification_update": "not_run_preflight_blocked",
+    "policy_bundle_claim_ready_promotion": "blocked"
+  },
+  "recommended_next_action": {
+    "option_a": "Create a separate Paper-25/runtime-gate step that adds an explicit, default-off v_guard claim-gate opt-in to simulation-v22-cuda.py, then rerun Step 18.",
+    "option_b": "Revise Step-18 acceptance to use existing v_guard telemetry as a diagnostic-only guard rather than a claim gate; this would keep Step 18 non-promoting.",
+    "preferred_option": "option_a"
+  },
+  "non_claims": [
+    "This artifact does not upgrade the Paper-25 envelope.",
+    "This artifact does not change Step-10, Step-11, or Step-16 outcomes.",
+    "This artifact does not weaken Step-17's positive PDE-native topological/phenomenological classification.",
+    "This artifact does not permit semantic transfer, collapse, commitment, formal spark, basin birth, or PyGRC-equivalent event wording."
+  ]
+}

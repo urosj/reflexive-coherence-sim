@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "c_field_detected": true,
+    "existing_artifact_dirs_present": true,
+    "field_npz_present": true,
+    "next_step_no_cuda": true,
+    "source_51g_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "class": "existing_dump_object_extractor_dry_run_feasible",
+    "feasible_without_cuda": true,
+    "next_step": {
+      "cuda_gate": "No CUDA; use existing dumps first. A later CUDA run is allowed only if 51I shows the extractor works and identifies a missing regime sample.",
+      "mode": "analysis_only_existing_dump",
+      "purpose": "Run the locked object-level extractor on a small existing-dump subset and classify only A0/A1/A2 feasibility, not promotion.",
+      "step_id": "51I",
+      "title": "Locked Support Object Extractor Dry Run"
+    }
+  },
+  "report": "outputs/p30/step51h-support-object-extractor-dry-run-feasibility-v1/p30_step51h_support_object_extractor_dry_run_feasibility_report.md",
+  "schema_name": "P30Step51HSupportObjectExtractorDryRunFeasibilityConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51h-support-object-extractor-dry-run-feasibility-v1/p30_step51h_support_object_extractor_dry_run_feasibility_summary.json",
+  "verdict": "step51h_existing_dump_object_extractor_dry_run_feasible_non_promoting"
+}

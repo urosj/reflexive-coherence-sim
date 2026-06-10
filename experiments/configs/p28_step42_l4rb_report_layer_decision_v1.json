@@ -1,0 +1,94 @@
+{
+  "schema_id": "p28_step42_l4rb_report_layer_decision_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_42",
+  "generated_at_utc": "2026-05-11T11:31:44Z",
+  "purpose": "Decide whether the Step-40/41 targeted rb_term L4 prototype should become a narrow optional report layer.",
+  "source_refs": {
+    "step40_l4_l3a_target_rerun": "experiments/configs/p28_step40_l4_l3a_target_rerun_summary_v1.json",
+    "step41_l4_comparator_policy": "experiments/configs/p28_step41_l4_comparator_policy_summary_v1.json",
+    "l4rb_example_report": "experiments/configs/p28_flux_curvature_experience_report_l4rb_example_v1.json"
+  },
+  "formalized_layer": {
+    "layer_key": "L4rb_readback_term_direction_selected_region",
+    "layer_status": "optional_reportable_selected_region",
+    "tensor_stage": "post_K_raw::rb_term",
+    "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+    "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "claim_scope": "selected_region_readback_term_direction_only",
+    "comparators": [
+      "rotated_flux",
+      "spatial_roll_flux",
+      "step_roll_flux"
+    ],
+    "required_seed_count": 3,
+    "pass_rule": "real alignment must beat max(rotated_flux, spatial_roll_flux, step_roll_flux) by > 0.02 for every selected seed-region corner"
+  },
+  "not_formalized": {
+    "L4r_post_K_raw_operator_direction_selected_region": "kept_as_supporting_context_because_rb_term_is_stronger_and_narrower",
+    "L4_induced_geometry": "kept_unavailable_broad_layer",
+    "post_g_postblend": "blocked_null_competitive_in_step40"
+  },
+  "emitted_regions": [
+    {
+      "region_id": "east_organelle_pressure_baffle",
+      "seed_count": 3,
+      "seed_pass_count": 3,
+      "real_alignment_mean": 0.9925670496745767,
+      "max_null_alignment_mean": 0.29179830464239476,
+      "real_minus_max_null_delta_mean": 0.7007687450321819,
+      "real_minus_max_null_delta_floor": 0.6937797291990104,
+      "supporting_post_K_raw_delta_mean": 0.16658941989722695,
+      "blocked_post_g_postblend_delta_mean": -0.05834692541321825
+    },
+    {
+      "region_id": "east_organelle_moderate_membrane",
+      "seed_count": 3,
+      "seed_pass_count": 3,
+      "real_alignment_mean": 0.9911977050671615,
+      "max_null_alignment_mean": 0.33214166849631377,
+      "real_minus_max_null_delta_mean": 0.6590560365708478,
+      "real_minus_max_null_delta_floor": 0.6496585569360372,
+      "supporting_post_K_raw_delta_mean": 0.20673327907299474,
+      "blocked_post_g_postblend_delta_mean": -0.05708153262708312
+    }
+  ],
+  "checks": {
+    "step41_ready_for_optional_layer_decision": true,
+    "rb_term_passes_all_seed_region_corners": true,
+    "rb_term_delta_floor_above_strong_minimum": true,
+    "post_g_postblend_remains_blocked": true,
+    "broad_L4_induced_geometry_kept_unavailable": true,
+    "example_report_validates": true
+  },
+  "blocked_claims": [
+    "global_L4_from_selected_region_L4rb",
+    "final_induced_metric_alignment_from_raw_rb_term",
+    "post_g_postblend_alignment_from_L4rb",
+    "experience_or_agency_from_L4rb",
+    "semantic_transfer",
+    "pygrc_equivalent_event_semantics"
+  ],
+  "allowed_language": [
+    "selected-region readback-term operator-direction contrast",
+    "stage-specific L4rb diagnostic layer",
+    "non-semantic rb_term alignment under Step-41 max-null policy"
+  ],
+  "blocked_language": [
+    "global L4",
+    "final induced metric aligns with flux",
+    "post_g_postblend alignment",
+    "experience or agency claim",
+    "semantic event claim"
+  ],
+  "verdict": {
+    "status": "L4rb_readback_term_direction_selected_region_formalized",
+    "step42_pass": true,
+    "summary": "Step 42 formalizes a narrow optional L4rb selected-region layer for post_K_raw::rb_term. Broad L4 induced-geometry emission, post_g_postblend alignment, and semantic/experience claims remain blocked."
+  },
+  "next_step_decision": {
+    "recommended_step": "Step 43 - P28 Current Ladder Closeout With L4rb",
+    "guard": "Close the current P28 diagnostic ladder before reopening deferred L2 or higher-cadence L3 telemetry."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "checks": {
+    "ladder_starts_at_ca0": true,
+    "next_step_existing_rows_before_cuda": true,
+    "preferred_generator_declared": true,
+    "source_51zp_loaded": true,
+    "step51_closed_before_generator_design": true,
+    "target_next_rung_is_two_component": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "candidate_generator_classes": [
+      {
+        "class_id": "phase_retention_component_availability_generator",
+        "function": "retain field/neighborhood focus into the later selector-rich phase",
+        "risk": "can become focus-retention proxy tuning if not checked against co-availability.",
+        "why_from_step51": "Step51 topology A shows near-high field first, near-overlap next, selector-rich later."
+      },
+      {
+        "class_id": "selector_acceleration_component_availability_generator",
+        "function": "bring selector competence earlier while field focus is still available",
+        "risk": "can overfit selector score and lose field/body support.",
+        "why_from_step51": "The field-rich window appears before strict selector competence."
+      },
+      {
+        "class_id": "carrier_reflux_component_availability_generator",
+        "function": "use carrier/body reflux to return field support toward the split neighborhood during selector maturation",
+        "risk": "must not become a split-feedback or local C/polarity probe in disguise.",
+        "why_from_step51": "Earlier P30 carrier ecology showed peak/body and body/reflux distinctions that may supply persistence without explicit probes."
+      },
+      {
+        "class_id": "dual_reservoir_exchange_topology_generator",
+        "function": "create a topology with one support region maintaining field focus while another matures selector polarity, with exchange between them",
+        "risk": "too many geometry degrees of freedom unless reduced to one fixed contrast against Step51 anchors.",
+        "why_from_step51": "Topology, not phase alone, gates whether components exist."
+      }
+    ],
+    "class": "component_availability_generator_design_defined",
+    "current_starting_rung": "CA0_separated_components",
+    "generator_ladder": [
+      {
+        "definition": "Field-rich, near-overlap, and selector-rich components exist only in separated phases or topologies.",
+        "rung": "CA0_separated_components"
+      },
+      {
+        "definition": "Two required components become co-available in the same topology and phase neighborhood.",
+        "rung": "CA1_two_component_coavailability"
+      },
+      {
+        "definition": "Field-rich, near-overlap, and selector-rich functions are all available in one topology/phase neighborhood.",
+        "rung": "CA2_three_component_coavailability"
+      },
+      {
+        "definition": "The co-available components express an aligned selector-field candidate before coupling.",
+        "rung": "CA3_aligned_component_candidate"
+      },
+      {
+        "definition": "The component-availability pattern recurs across seeds or equivalent topology instances.",
+        "rung": "CA4_recurrent_component_availability"
+      },
+      {
+        "definition": "The regime naturally produces multiple eligible component-availability candidates without hand-picking one surface.",
+        "rung": "CA5_native_component_availability_pool"
+      }
+    ],
+    "next_step": {
+      "mode": "analysis_only_existing_rows",
+      "purpose": "Audit existing Step50 rows for co-availability precursors before designing any new geometry or CUDA run.",
+      "step_id": "52B",
+      "title": "Existing Component-Retention / Acceleration Evidence Audit"
+    },
+    "not_claimed": [
+      "component co-availability found",
+      "support generator validated",
+      "native expression",
+      "naturalization",
+      "abundance"
+    ],
+    "preferred_generator_class": {
+      "class_id": "phase_retention_component_availability_generator",
+      "first_existing_evidence_question": "Across existing Step50 rows, are there selector-rich rows with above-baseline retained field fraction, or field-rich rows with rising selector fraction?",
+      "not_a_metric_target": "Do not optimize field_focus_score or selector_score separately. The object is co-availability of functions in one topology/phase neighborhood.",
+      "reason": "It is the smallest generator function implied by Step51: the components already appear in one exact-C0 topology, but at different times. The first reusable design question is whether the regime can retain the field/near component into the selector-rich window without probe support."
+    },
+    "target_next_rung": "CA1_two_component_coavailability",
+    "validation_rule": "Future CUDA is allowed only after existing rows are audited for retention/acceleration signatures and one fixed generator contrast is declared."
+  },
+  "report": "outputs/p30/step52a-component-availability-generator-design-v1/p30_step52a_component_availability_generator_design_report.md",
+  "schema_name": "P30Step52AComponentAvailabilityGeneratorDesignConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step52a-component-availability-generator-design-v1/p30_step52a_component_availability_generator_design_summary.json",
+  "verdict": "step52a_component_availability_generator_design_defined_non_promoting"
+}

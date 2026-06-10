@@ -1,0 +1,84 @@
+{
+  "schema_id": "p28c_steps1_2_audit_readiness_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28c",
+  "generated_at_utc": "2026-05-11T09:27:34Z",
+  "purpose": "Audit 28C Steps 1-2 before any runtime telemetry edit.",
+  "source_refs": {
+    "step1_freeze": "experiments/configs/p28c_step1_v22_freeze_record_v1.json",
+    "step2_contract": "experiments/configs/p28c_operator_tensor_telemetry_contract_v1.json",
+    "step2_summary": "experiments/configs/p28c_step2_tensor_telemetry_contract_summary_v1.json"
+  },
+  "audit_checks": {
+    "step1_has_code_hashes": true,
+    "step1_runtime_hashes_still_match": true,
+    "step1_records_exact_test_command": true,
+    "step1_records_exact_smoke_command": true,
+    "step1_default_off_environment_explicit": true,
+    "step1_field_inventory_machine_readable": true,
+    "step1_no_tensor_keys_leaked": true,
+    "step1_smoke_metadata_present": true,
+    "step2_contract_stable_path": true,
+    "step2_contract_has_schema_version": true,
+    "step2_required_fields_exact": true,
+    "step2_preferred_optional_separated": true,
+    "step2_trace_only_blocks_l4": true,
+    "step2_missing_required_unavailable_not_failed": true,
+    "step2_provenance_metadata_complete": true,
+    "step2_coordinate_convention_explicit": true,
+    "step2_stage_semantics_explicit": true
+  },
+  "runtime_hash_status": {
+    "simulations/active/simulation-v22-cuda.py": {
+      "recorded": "22a8060a86a052e212abb66bf510ecf777959db53e2c2008cfe5821cf5350460",
+      "current": "22a8060a86a052e212abb66bf510ecf777959db53e2c2008cfe5821cf5350460",
+      "matches": true
+    },
+    "simulations/helpers/readback_hooks.py": {
+      "recorded": "901e90e939af59782dfb5d1552fa41c0a9cc4fbd6ba1c2ded7a195b076dabaf5",
+      "current": "901e90e939af59782dfb5d1552fa41c0a9cc4fbd6ba1c2ded7a195b076dabaf5",
+      "matches": true
+    },
+    "experiments/scripts/p28_compute_flux_curvature_experience.py": {
+      "recorded": "bbe121e6c237da2641f5f4c795385e949cd5d55c025fa7120b2ba95a35c042bd",
+      "current": "bbe121e6c237da2641f5f4c795385e949cd5d55c025fa7120b2ba95a35c042bd",
+      "matches": true
+    },
+    "experiments/scripts/p28_flux_curvature_experience_report_contract.py": {
+      "recorded": "993d78d51ab85de36109244c3f4f1df3c9f84a1db6aa983e02bed43cb520b883",
+      "current": "993d78d51ab85de36109244c3f4f1df3c9f84a1db6aa983e02bed43cb520b883",
+      "matches": true
+    },
+    "experiments/schemas/p28/p28_flux_curvature_experience_report_schema_v1.json": {
+      "recorded": "8b42e9f48d5724f3075a084435d04c8b6e4b253c8f7f5bb2c74075a748a28994",
+      "current": "8b42e9f48d5724f3075a084435d04c8b6e4b253c8f7f5bb2c74075a748a28994",
+      "matches": true
+    }
+  },
+  "doc_hash_status": {
+    "experiments/papers/28B-OperatorTensorTelemetryGapAndPlanForP28L4.md": {
+      "recorded": "de57f50283c6032522ac688890df35698bb2d91e8636c9ec8c891e51aacab4b6",
+      "current": "17246b739166baf77f9f43c6930c5bc856ac337e77c4f96b055217617970fceb",
+      "matches": false
+    },
+    "experiments/papers/28C-OperatorTensorTelemetryImplementationChecklistForP28L4.md": {
+      "recorded": "cc5347ba68e47b95af450178fe356413cd5ce356028c982cec0cb88a38ccb200",
+      "current": "a3ce54117251aa33f082d3f20826194dd557e92241064b3acaa2e814dc27db65",
+      "matches": false
+    }
+  },
+  "doc_hash_note": "28B/28C documentation hashes may differ from the Step-1 freeze because checklist/status text was updated after the freeze. Runtime/readback/analyzer hashes are the Step-3 gate.",
+  "gate_answers": {
+    "future_reviewer_can_compare_pre_post_default_off_field_dumps": true,
+    "future_l4_analyzer_knows_required_optional_trace_invalidity": true
+  },
+  "verdict": {
+    "status": "steps1_2_audit_complete_step3_allowed",
+    "all_required_checks_pass": true,
+    "summary": "Steps 1-2 are audit-complete for runtime telemetry implementation. Step 3 may proceed with default-off flag plumbing only."
+  },
+  "next_step": {
+    "recommended_step": "28C Step 3 - Add Default-Off Flag Plumbing",
+    "allowed_scope": "flag plumbing and metadata only; no tensor payloads yet"
+  }
+}

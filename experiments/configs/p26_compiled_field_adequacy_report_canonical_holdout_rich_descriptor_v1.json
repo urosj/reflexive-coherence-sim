@@ -1,0 +1,265 @@
+{
+  "compile_seconds": 0.002877750999687123,
+  "compile_timestamp_utc": "2026-05-04T10:40:56+00:00",
+  "compiler_version": "0.3.0",
+  "declared_lane_role": "holdout",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "dx": 0.1,
+  "emitted_artifacts": [
+    "basin_assignment_seed_report",
+    "compatibility_hints_report",
+    "effective_measure_proxy_report",
+    "geometry_summary_report",
+    "rich_region_descriptor_report"
+  ],
+  "init_field_path": "outputs/p26/rich-descriptor-holdout/init_field.npz",
+  "init_field_sha256": "94c31ca402f4c97f176e4185944ab26196362e0934039c58a8af7eab1e98c816",
+  "interpretation_cautions": [
+    "explicit_enrichment_not_direct_source"
+  ],
+  "lowering_lane": "pde_native",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "nx": 128,
+  "ny": 128,
+  "paper_id": "paper_26",
+  "reports": {
+    "basin_assignment_seed_report": {
+      "basin_label_by_name": {
+        "carrier_support": 1,
+        "left_reservoir": 2,
+        "lower_shell": 5,
+        "right_reservoir": 3,
+        "spindle_core": 6,
+        "upper_shell": 4
+      },
+      "basin_pixel_counts": {
+        "carrier_support": 9224,
+        "left_reservoir": 364,
+        "lower_shell": 254,
+        "right_reservoir": 364,
+        "spindle_core": 732,
+        "upper_shell": 254
+      },
+      "nonzero_label_count": 11192
+    },
+    "compatibility_hints_report": {
+      "declared_corridors": [
+        {
+          "from": "left_reservoir",
+          "name": "left_inlet",
+          "status": "corridor_linked",
+          "to": "spindle_core"
+        },
+        {
+          "from": "spindle_core",
+          "name": "right_outlet",
+          "status": "corridor_linked",
+          "to": "right_reservoir"
+        }
+      ],
+      "isolated_basins": [
+        "carrier_support",
+        "lower_shell",
+        "upper_shell"
+      ]
+    },
+    "effective_measure_proxy_report": {
+      "area_fraction": 0.05322265625,
+      "area_pixels": 872,
+      "c0_max": 0.6454833745956421,
+      "c0_mean": 0.22796882920374628,
+      "threshold": 0.5
+    },
+    "geometry_summary_report": {
+      "composition_mode": "blend",
+      "distance_mode": "euclidean",
+      "primitive_pixel_counts": {
+        "carrier_boundary": 968,
+        "carrier_support": 11192,
+        "left_inlet": 86,
+        "left_reservoir": 364,
+        "lower_clamp": 1422,
+        "lower_shell": 254,
+        "right_outlet": 86,
+        "right_reservoir": 364,
+        "spindle_core": 732,
+        "spindle_guard": 672,
+        "upper_clamp": 1422,
+        "upper_shell": 254
+      },
+      "primitive_type_counts": {
+        "basin": 6,
+        "ridge": 4,
+        "valley": 2
+      },
+      "ridge_asymmetry_primitive_names": [
+        "lower_clamp",
+        "spindle_guard",
+        "upper_clamp"
+      ]
+    },
+    "rich_region_descriptor_report": {
+      "authorability_outcome": "existing_structure_sufficient",
+      "basin_descriptor_count": 3,
+      "compatibility_descriptor_count": 1,
+      "descriptor_bundle_id": "p26_rich_region_descriptor_canonical_holdout_v1",
+      "descriptor_ids": [
+        "holdout_guarded_center_corridor",
+        "holdout_left_inlet_role",
+        "holdout_left_reservoir",
+        "holdout_retained_negative_compatibility",
+        "holdout_right_outlet_role",
+        "holdout_right_reservoir",
+        "holdout_spindle_core",
+        "holdout_spindle_guard_role"
+      ],
+      "descriptor_ref": "experiments/configs/p26_rich_region_descriptor_canonical_holdout_v1.json",
+      "descriptor_region_proxies": [
+        {
+          "descriptor_id": "holdout_left_inlet_role",
+          "descriptor_kind": "region_role",
+          "expected_diagnostics": [
+            "left_inlet_flux"
+          ],
+          "landscape_primitive_ref": "left_inlet",
+          "landscape_primitive_type": "valley",
+          "non_claims": [
+            "inlet role does not assert measured inflow"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "inlet",
+          "support_fraction": 0.0052490234375,
+          "support_pixels": 86
+        },
+        {
+          "descriptor_id": "holdout_left_reservoir",
+          "descriptor_kind": "basin_descriptor",
+          "expected_diagnostics": [
+            "effective_support_by_region",
+            "left_inlet_flux"
+          ],
+          "landscape_primitive_ref": "left_reservoir",
+          "landscape_primitive_type": "basin",
+          "non_claims": [
+            "reservoir role does not assert blocked transfer"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "reservoir",
+          "support_fraction": 0.022216796875,
+          "support_pixels": 364
+        },
+        {
+          "descriptor_id": "holdout_right_outlet_role",
+          "descriptor_kind": "region_role",
+          "expected_diagnostics": [
+            "right_outlet_flux"
+          ],
+          "landscape_primitive_ref": "right_outlet",
+          "landscape_primitive_type": "valley",
+          "non_claims": [
+            "outlet role does not assert measured outflow"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "outlet",
+          "support_fraction": 0.0052490234375,
+          "support_pixels": 86
+        },
+        {
+          "descriptor_id": "holdout_right_reservoir",
+          "descriptor_kind": "basin_descriptor",
+          "expected_diagnostics": [
+            "effective_support_by_region",
+            "right_outlet_flux"
+          ],
+          "landscape_primitive_ref": "right_reservoir",
+          "landscape_primitive_type": "basin",
+          "non_claims": [
+            "target role does not assert blocked transfer"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "reservoir",
+          "support_fraction": 0.022216796875,
+          "support_pixels": 364
+        },
+        {
+          "descriptor_id": "holdout_spindle_core",
+          "descriptor_kind": "basin_descriptor",
+          "expected_diagnostics": [
+            "core_curvature_proxy",
+            "guarded_readback_flux_by_corridor"
+          ],
+          "landscape_primitive_ref": "spindle_core",
+          "landscape_primitive_type": "basin",
+          "non_claims": [
+            "guarded sink role is not evidence of failed continuation"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "guarded_sink",
+          "support_fraction": 0.044677734375,
+          "support_pixels": 732
+        },
+        {
+          "descriptor_id": "holdout_spindle_guard_role",
+          "descriptor_kind": "region_role",
+          "expected_diagnostics": [
+            "spindle_guard_overlap"
+          ],
+          "landscape_primitive_ref": "spindle_guard",
+          "landscape_primitive_type": "ridge",
+          "non_claims": [
+            "retained-negative boundary does not prove blocked transfer"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "retained_negative_boundary",
+          "support_fraction": 0.041015625,
+          "support_pixels": 672
+        }
+      ],
+      "descriptor_status": "defined_not_authoritative",
+      "expected_diagnostics": [
+        "basin_compatibility_proxy",
+        "core_curvature_proxy",
+        "effective_support_by_region",
+        "guarded_core_readback_flux",
+        "guarded_readback_flux_by_corridor",
+        "left_inlet_flux",
+        "right_outlet_flux",
+        "spindle_guard_overlap"
+      ],
+      "lowering_status": "descriptor_attached_precondition_only",
+      "non_claims": [
+        "descriptor roles must remain paired with telemetry and audit evidence before claim use",
+        "guarded corridor role blocks overread but does not assert measured suppression",
+        "guarded sink role is not evidence of failed continuation",
+        "holdout descriptors preserve a retained-negative role and do not prove transfer blocking by themselves",
+        "inlet role does not assert measured inflow",
+        "outlet role does not assert measured outflow",
+        "positive spindle geometry cannot be treated as generic transfer support unless this guarded comparator remains distinct under matched evidence",
+        "reservoir role does not assert blocked transfer",
+        "retained-negative boundary does not prove blocked transfer",
+        "target role does not assert blocked transfer"
+      ],
+      "region_role_count": 3,
+      "source_authority": false,
+      "transport_corridor_descriptor_count": 1
+    }
+  },
+  "representation_adequacy_version": "1.0.0",
+  "requested_artifacts": [
+    "basin_assignment_seed_report",
+    "compatibility_hints_report",
+    "effective_measure_proxy_report",
+    "geometry_summary_report",
+    "rich_region_descriptor_report"
+  ],
+  "required_diagnostic_channels_emitted": true,
+  "schema_id": "p26_compiled_field_adequacy_report_v1",
+  "schema_version": "1.0.0",
+  "semantic_authority": "explicit_enrichment",
+  "source_adequacy_contract_ref": "experiments/configs/p26_source_adequacy_contract_canonical_bundle_v1.json",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "source_semantics_mode": "kernel_plus_pde_extension",
+  "spec_path": "configs/landscapes/p26-spindle-center-coupling-blocked.json",
+  "spec_sha256": "41d3e8708bb7c82d7ca770ddb2a60f4a6aa28e4cd81bf092bedd6e1052ebbae2",
+  "translation_mode": "explicit_enrichment"
+}

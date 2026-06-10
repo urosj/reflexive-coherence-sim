@@ -1,0 +1,100 @@
+{
+  "schema_name": "P26GStep30PDistributedIdentityGradientControl",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30p",
+  "screen_id": "p26g_step30p_distributed_identity_gradient_control_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Test the nonlinear hypothesis that Step-30O failed because a hard nucleus inside a compliant carrier became a relief-sensitive separatrix generator.",
+  "hypothesis": {
+    "basis": "30-O showed that restoring 30-M central identity inside 30-N outer compliance worsened relief leakage, implying central identity and outer compliance are not independent scalar controls.",
+    "prediction": "A wider, smoother distributed identity gradient should reduce relief-sensitive hard-center separatrix formation while preserving bounded +5 percent pressure behavior.",
+    "risk": "Over-smoothing identity may make the resting control too permissive and allow baseline detector-legible two-support organization."
+  },
+  "inputs": {
+    "step30o_record_ref": "experiments/configs/p26g_step30o_decoupled_identity_outer_compliance_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-distributed-identity-gradient-cell1-control-30p-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30p-distributed-identity-gradient-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30p-distributed-identity-gradient-screen-v1/campaign_manifest.json"
+  },
+  "design_changes_from_30o": {
+    "preserves_distributed_compliance": true,
+    "new_primitives_added": false,
+    "angular_modulation_present": false,
+    "localized_counter_support_present": false,
+    "daughter_channel_flux_primitives_present": false,
+    "nucleus_recentered": {"from": [0.498, 0.51], "to": [0.5, 0.505]},
+    "nucleus_radius": {"from": 0.1, "to": 0.114},
+    "nucleus_coherence": {"from": 0.855, "to": 0.842},
+    "identity_envelope_gradient": {"from": [0.855, 0.805], "to": [0.842, 0.82]},
+    "inner_gradient": {"from": [0.805, 0.775], "to": [0.82, 0.792]},
+    "middle_gradient": {"from": [0.775, 0.742], "to": [0.792, 0.76]},
+    "outer_gradient": {"from": [0.742, 0.72], "to": [0.76, 0.73]},
+    "anisotropy_reduced_across_bands": true,
+    "outer_pressure_compliance_preserved": true
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 9,
+    "new_cuda_runs_supplemental_corner": 0
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.05333333333333334, "action": 0.02666666666666667, "split": 0.02666666666666667, "fit_ok": 0.6885245901639344, "mu080": 0.41935483870967744},
+      "2702": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.639344262295082, "mu080": 0.41935483870967744},
+      "2703": {"event": 0.05, "action": 0.025, "split": 0.025, "fit_ok": 0.4426229508196721, "mu080": 0.25806451612903225}
+    },
+    "baseline": {
+      "2701": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.6065573770491803, "mu080": 0.2903225806451613},
+      "2702": {"event": 0.08833333333333333, "action": 0.04833333333333333, "split": 0.04833333333333333, "fit_ok": 0.6229508196721312, "mu080": 0.4838709677419355},
+      "2703": {"event": 0.056666666666666664, "action": 0.035, "split": 0.035, "fit_ok": 0.7049180327868853, "mu080": 0.41935483870967744}
+    },
+    "plus050": {
+      "2701": {"event": 0.01, "action": 0.005, "split": 0.005, "fit_ok": 0.5901639344262295, "mu080": 0.45161290322580644},
+      "2702": {"event": 0.01, "action": 0.005, "split": 0.005, "fit_ok": 0.47540983606557374, "mu080": 0.3225806451612903},
+      "2703": {"event": 0.01, "action": 0.005, "split": 0.005, "fit_ok": 0.5737704918032787, "mu080": 0.4838709677419355}
+    }
+  },
+  "comparison_to_prior": {
+    "step30o_minus025_max_split": 0.03833333333333333,
+    "step30p_minus025_max_split": 0.02666666666666667,
+    "step30o_baseline_max_split": 0.013333333333333334,
+    "step30p_baseline_max_split": 0.04833333333333333,
+    "step30o_plus050_max_split": 0.008333333333333333,
+    "step30p_plus050_max_split": 0.005,
+    "directional_result": "distributed_identity_gradient_reduced_relief_peak_and_preserved_pressure_control_but_created_strong_baseline_leakage"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "relief_improved_vs_30o": true,
+    "plus050_improved_vs_30o": true,
+    "baseline_regressed_vs_30o": true,
+    "hard_center_separatrix_hypothesis_supported": "partially",
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "distributed_identity_gradient_rejected_baseline_two_support_legibility"
+  },
+  "interpretation": {
+    "primary_finding": "The distributed identity gradient reduced the worst -2.5 percent split leakage from 0.038333 to 0.026667 and kept +5 percent leakage low at 0.005.",
+    "blocking_finding": "The same smoothing made the baseline state strongly detector-legible for seeds 2702 and 2703, with baseline max split 0.048333.",
+    "why_it_matters": "This supports the nonlinear hypothesis in a refined form: a hard center contributes to relief leakage, but removing the hard center too much destroys baseline inertness.",
+    "design_inference": "A retained control needs two distinct functions: a soft enough identity gradient to avoid relief separatrix generation, and a separate baseline anchoring mechanism that prevents the resting field from organizing into two supports. The next design should restore baseline anchoring without reintroducing a hard central obstacle.",
+    "program_inference": "The Step-30 loop is now mapping a field-mechanics tradeoff: hard identity stabilizes baseline but can fail under relief, while distributed identity improves relief/pressure behavior but can become intrinsically event-legible at rest."
+  },
+  "non_claims": [
+    "Step 30-P does not close Step 30.",
+    "Step 30-P does not justify checking Step 31.",
+    "Step 30-P does not permit replacing the retained control.",
+    "Step 30-P is evidence about retained-control field mechanics, not evidence for claim promotion.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

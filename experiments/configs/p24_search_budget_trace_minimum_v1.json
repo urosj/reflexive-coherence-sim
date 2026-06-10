@@ -1,0 +1,61 @@
+{
+  "schema_id": "p24_search_budget_trace_minimum_schema_v1",
+  "policy_id": "p24_search_budget_trace_minimum_v1",
+  "purpose": "Minimum expansion trace fixture for search-budget anti-drift validation before runner implementation.",
+  "intent": [
+    "Show one branch lifecycle from in-band deepening to controlled widening and freeze/rollback decisions.",
+    "Pin required expansion trace field names and action enums.",
+    "Provide a fixture for schema and preflight tests."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Search drift is often introduced in branch control logic; explicit trace fixtures make branch actions auditable.",
+    "how_to_use": "Validate this against `p24_expansion_trace_rows_schema_v1.json` and use it as runner test seed.",
+    "what_not_to_do": "Do not widen indefinitely without stop-trigger reason codes and explicit follow-up action."
+  },
+  "rows": [
+    {
+      "campaign_id": "p24_example_campaign",
+      "expansion_wave_id": "wave_001",
+      "expansion_step_index": 1,
+      "search_budget_profile_id": "p24_search_budget_profile_v1",
+      "axis_radius_by_family": {
+        "axis_I": 0,
+        "axis_II": 0,
+        "axis_III": 0
+      },
+      "free_axis_count": 0,
+      "inside_prior_band_flag": true,
+      "prior_band_exit_reason_code": "none",
+      "expansion_action": "deepen_current_band",
+      "stop_trigger_reason_codes": [],
+      "rollback_target_band_id": "",
+      "frozen_band_id": "",
+      "branch_status": "active",
+      "branch_exhausted_flag": false,
+      "row_digest": "trace_digest_wave_001"
+    },
+    {
+      "campaign_id": "p24_example_campaign",
+      "expansion_wave_id": "wave_002",
+      "expansion_step_index": 2,
+      "search_budget_profile_id": "p24_search_budget_profile_v1",
+      "axis_radius_by_family": {
+        "axis_I": 1,
+        "axis_II": 0,
+        "axis_III": 0
+      },
+      "free_axis_count": 1,
+      "inside_prior_band_flag": false,
+      "prior_band_exit_reason_code": "axis_I_radius_increase",
+      "expansion_action": "freeze_band_for_deep_study",
+      "stop_trigger_reason_codes": [
+        "interesting_candidate_detected"
+      ],
+      "rollback_target_band_id": "",
+      "frozen_band_id": "p24_axis1_prior_band_a",
+      "branch_status": "band_frozen_for_deepening",
+      "branch_exhausted_flag": false,
+      "row_digest": "trace_digest_wave_002"
+    }
+  ]
+}

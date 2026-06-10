@@ -1,0 +1,229 @@
+{
+  "aggregate_by_role_mode": {
+    "premature_control_no_scalar_checkpoint_pair_proxy::no_feedback": {
+      "delta_geometry_class_counts": {
+        "not_applicable": 1
+      },
+      "endpoint_scalar_pair_proxy_rows": 1,
+      "field_delta_rows": 0,
+      "max_abs_delta_post_activation_all_keys": 0.0,
+      "row_count": 1,
+      "runtime_class_counts": {
+        "no_feedback_execute_baseline": 1
+      }
+    },
+    "premature_control_no_scalar_checkpoint_pair_proxy::old_masked_flux_feedback": {
+      "delta_geometry_class_counts": {
+        "resolved_single_bipolar_transform_without_pair_multiplication": 1
+      },
+      "endpoint_scalar_pair_proxy_rows": 1,
+      "field_delta_rows": 1,
+      "max_abs_delta_post_activation_all_keys": 0.009306306019425392,
+      "row_count": 1,
+      "runtime_class_counts": {
+        "old_masked_flux_feedback_core_coupled": 1
+      }
+    },
+    "premature_control_no_scalar_checkpoint_pair_proxy::scalar_pair_feedback": {
+      "delta_geometry_class_counts": {
+        "polarity_bearing_scar": 1
+      },
+      "endpoint_scalar_pair_proxy_rows": 1,
+      "field_delta_rows": 1,
+      "max_abs_delta_post_activation_all_keys": 0.009301147423684597,
+      "row_count": 1,
+      "runtime_class_counts": {
+        "step49ze_scalar_pair_feedback_target_detected_and_coupled": 1
+      }
+    },
+    "source_scalar_checkpoint_pair_proxy::no_feedback": {
+      "delta_geometry_class_counts": {
+        "not_applicable": 1
+      },
+      "endpoint_scalar_pair_proxy_rows": 1,
+      "field_delta_rows": 0,
+      "max_abs_delta_post_activation_all_keys": 0.0,
+      "row_count": 1,
+      "runtime_class_counts": {
+        "no_feedback_execute_baseline": 1
+      }
+    },
+    "source_scalar_checkpoint_pair_proxy::old_masked_flux_feedback": {
+      "delta_geometry_class_counts": {
+        "resolved_single_bipolar_transform_without_pair_multiplication": 1
+      },
+      "endpoint_scalar_pair_proxy_rows": 1,
+      "field_delta_rows": 1,
+      "max_abs_delta_post_activation_all_keys": 0.002862483263015747,
+      "row_count": 1,
+      "runtime_class_counts": {
+        "old_masked_flux_feedback_core_coupled": 1
+      }
+    },
+    "source_scalar_checkpoint_pair_proxy::scalar_pair_feedback": {
+      "delta_geometry_class_counts": {
+        "resolved_single_bipolar_transform_without_pair_multiplication": 1
+      },
+      "endpoint_scalar_pair_proxy_rows": 1,
+      "field_delta_rows": 1,
+      "max_abs_delta_post_activation_all_keys": 0.0025470182299613953,
+      "row_count": 1,
+      "runtime_class_counts": {
+        "step49ze_scalar_pair_feedback_target_detected_and_coupled": 1
+      }
+    }
+  },
+  "check_pass_count": 10,
+  "check_total_count": 10,
+  "checks": {
+    "all_runs_passed": true,
+    "automatic_classification_emitted": true,
+    "base_scalar_policy_exists": true,
+    "old_mode_rows_have_no_scalar_telemetry": true,
+    "planned_six_matched_rows": true,
+    "scalar_mode_rows_emit_scalar_telemetry": true,
+    "scalar_wrapper_policy_written": true,
+    "selected_source_and_control_rows": true,
+    "v22_sha_unchanged": true,
+    "v23_exists": true
+  },
+  "claim_boundary": {
+    "no_abundance_claim": true,
+    "no_basin_object_claim": true,
+    "no_collapse_claim": true,
+    "no_identity_claim": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "no_reproduction_claim": true,
+    "paper_30_extension_only": true,
+    "scalar_pair_feedback_opt_in_only": true,
+    "simulator_v22_unchanged": true,
+    "simulator_v23_only": true
+  },
+  "classification_ladder": [
+    {
+      "class_id": "step49ze_v23_scalar_pair_feedback_probe",
+      "definition": "Runs the first matched v23 scalar_pair_feedback_v1 source/control probe.",
+      "introduced_by": "P30 Step 49ZE / 30H H6",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "step49ze_matched_no_feedback_old_feedback_scalar_feedback_panel",
+      "definition": "Each selected source/control row is rerun as no-feedback, old masked-flux feedback, and new scalar-pair feedback.",
+      "introduced_by": "P30 Step 49ZE / 30H H6",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "step49ze_scalar_pair_feedback_target_detected_and_coupled",
+      "definition": "scalar_pair_feedback_v1 detected an eligible scalar C pair at split commit and applied core coupling after the split.",
+      "introduced_by": "P30 Step 49ZE / 30H H6",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "step49ze_scalar_pair_feedback_no_target_detected_fail_closed",
+      "definition": "scalar_pair_feedback_v1 emitted scalar-pair telemetry but failed closed because no eligible scalar pair was detected.",
+      "introduced_by": "P30 Step 49ZE / 30H H6",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "step49ze_scalar_pair_feedback_control_competitive_detection",
+      "definition": "A control row also reached scalar-pair target detection, so target specificity is not established.",
+      "introduced_by": "P30 Step 49ZE / 30H H6",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "step49ze_endpoint_scalar_pair_proxy_present",
+      "definition": "The final C endpoint contains a high-C scalar component-pair proxy under the H6 endpoint classifier.",
+      "introduced_by": "P30 Step 49ZE / 30H H6",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "step49ze_endpoint_scalar_pair_proxy_absent",
+      "definition": "The final C endpoint does not contain a high-C scalar component-pair proxy under the H6 endpoint classifier.",
+      "introduced_by": "P30 Step 49ZE / 30H H6",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "step49ze_delta_polarity_classified",
+      "definition": "The feedback-induced delta-J endpoint was classified with the Step 49A/49C polarity components.",
+      "introduced_by": "P30 Step 49ZE / 30H H6",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "step49ze_no_recurrent_polarity_generation_claim",
+      "definition": "49ZE/H6 is a first intervention probe only and does not claim recurrent polarity generation.",
+      "introduced_by": "P30 Step 49ZE / 30H H6",
+      "promotion_allowed": false
+    }
+  ],
+  "date": "2026-05-27",
+  "files": {
+    "base_scalar_policy": "experiments/policies/v23/appendix_c_split/p23_appendix_c_split_feedback_scalar_pair_policy_v1.json",
+    "manifest": "outputs/p30/step49ze-v23-scalar-pair-feedback-probe-v1/p30_step49ze_scalar_pair_feedback_probe_manifest.json",
+    "sim_v22": "simulations/active/simulation-v22-cuda.py",
+    "sim_v23": "simulations/active/simulation-v23-cuda.py"
+  },
+  "intro": "Step 49ZE is also 30H H6: the first bounded CUDA probe of the new v23\nscalar_pair_feedback_v1 mode.\n\nH5 established that the v23 fork still runs old masked_flux_coefficients_v1\nfeedback without requiring scalar-pair policy fields or leaking scalar-pair\ntelemetry. H6 now changes exactly one experimental axis: the feedback mode is\nswitched from the old hashed flux-coefficient map to the new scalar-pair\ntargeted coefficient map.\n\nThe probe is deliberately small and matched:\n\n  one 49Y/49ZC source row with checkpoint-local scalar C pair proxy;\n  one 49Y/49ZC premature-lineage control without checkpoint-local scalar C\n    pair proxy;\n  each row rerun in v23 as no-feedback, old masked-flux feedback, and new\n    scalar-pair feedback.\n\nThis is not a recurrence, identity, reproduction, abundance, or basin claim.\nThe first question is observational:\n\n  What does the new v23 scalar-pair layer actually detect and couple to, and\n  what endpoint class does that produce relative to matched no-feedback and\n  old-feedback rows?\n\nThe result remains P30 diagnostic only.\n",
+  "phase_status": "h6_complete_scalar_pair_probe_non_promoting",
+  "post_result_interpretation": {
+    "baseline_execution_class": "no_feedback_control_baseline_did_not_execute_split_boundary",
+    "claim_ceiling": "49ZE/H6 is a bounded v23 intervention probe. It can report detection, coupling, field deltas, and endpoint classes, but not recurrence, identity, reproduction, abundance, basin objecthood, learning, or collapse.",
+    "control_scalar_detected": true,
+    "endpoint_class": "scalar_pair_feedback_endpoint_scalar_pair_proxy_present_non_promoting",
+    "no_feedback_control_execute_reached": false,
+    "no_feedback_source_execute_reached": true,
+    "source_endpoint_scalar_pair_proxy": true,
+    "source_local_pair_delta": false,
+    "source_scalar_detected": true,
+    "specificity_class": "step49ze_scalar_pair_feedback_control_competitive_detection"
+  },
+  "promotion_status": "non_promoting_p30_diagnostic",
+  "run_pass_count": 6,
+  "run_total_count": 6,
+  "scalar_pair_policy": {
+    "feedback_policy_id": "p23_appendix_c_split_feedback_scalar_pair_policy_p30_step49ze_v1",
+    "feedback_policy_path": "outputs/p30/step49ze-v23-scalar-pair-feedback-probe-v1/policies/p23_appendix_c_split_feedback_scalar_pair_policy_p30_step49ze_v1.json",
+    "feedback_policy_sha256": "e5eb35a7fe62535a7c25651b48ffcf158bea7b0b76ed1618cfe711baa38c1206"
+  },
+  "schema_name": "P30Step49ZEV23ScalarPairFeedbackProbeSummary",
+  "schema_version": "1.0.0",
+  "selected_rows": [
+    {
+      "candidate_id": "49v_g2_prepare_49v_src02_49R_y3180_northcap46_seed2731_cand280_ba5ca695_g2fromstep280::step1::a4854183f1ae",
+      "checkpoint_scalar_component_count": 3,
+      "checkpoint_scalar_component_spread_px": 145.47222459212125,
+      "checkpoint_scalar_pair_proxy": true,
+      "h6_role": "source_scalar_checkpoint_pair_proxy",
+      "load_id": "49V_g2_candidate_time_from_49R_y3180_northcap46",
+      "seed": 2731,
+      "selection_role": "lineage_aware_inherited_selector_like_candidate",
+      "source_pair_relation_observed": true,
+      "split_feedback_observed_post_split_class": "resolved_single_bipolar_scar",
+      "split_feedback_transform_class": "source_no_feedback_pair_proxy_to_resolved_single_bipolar_scar"
+    },
+    {
+      "candidate_id": "49v_g2_prepare_49v_src05_49R_y3185_northcap50_seed2731_cand90_97fd7e8c_g2fromstep90::step10::8c3c7c10e375",
+      "checkpoint_scalar_component_count": 0,
+      "checkpoint_scalar_component_spread_px": 0.0,
+      "checkpoint_scalar_pair_proxy": false,
+      "h6_role": "premature_control_no_scalar_checkpoint_pair_proxy",
+      "load_id": "49V_g2_candidate_time_from_49R_y3185_northcap50",
+      "seed": 2731,
+      "selection_role": "premature_lineage_early_polarity_control",
+      "source_pair_relation_observed": false,
+      "split_feedback_observed_post_split_class": "unresolved_polarity_scar",
+      "split_feedback_transform_class": "control_endpoint_vector_pair_proxy_to_unresolved_scar"
+    }
+  ],
+  "sha256": {
+    "scalar_wrapper_policy": "e5eb35a7fe62535a7c25651b48ffcf158bea7b0b76ed1618cfe711baa38c1206",
+    "sim_v22": "eeb660415aed429e69a318e406b61fb3bacda0977cc149f617d5f512d132adb1",
+    "sim_v23": "fa88a2b4e1b7b1d5776953c264fbc0dc59027fe9b684356700ffc4a5695ae603"
+  },
+  "source_artifacts": {
+    "source_49y_feedback_manifest": "outputs/p30/step49y-lineage-aware-second-generation-execute-validation-v1/feedback_execute/p30_step49y_feedback_execute_manifest.json",
+    "source_49y_no_feedback_manifest": "outputs/p30/step49y-lineage-aware-second-generation-execute-validation-v1/no_feedback_execute/p30_step49y_no_feedback_execute_manifest.json",
+    "source_49zc_rows": "outputs/p30/step49zc-dual-boundary-complementarity-classifier-v1/p30_step49zc_dual_boundary_complementarity_classifier_classified_rows.jsonl"
+  },
+  "step_id": "49ZE / 30H-H6"
+}

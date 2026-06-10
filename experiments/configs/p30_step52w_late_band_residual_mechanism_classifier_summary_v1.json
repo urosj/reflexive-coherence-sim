@@ -1,0 +1,106 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "containment_ladder_defined": true,
+    "near_fraction_rises": true,
+    "next_step_analysis_only": true,
+    "source_52v_expanding_residual_confirmed": true,
+    "source_52v_loaded": true,
+    "support_fraction_declines": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 52W classifies what 52V means mechanistically.\n\n52V showed that the late-band residual is localized, but not re-concentrating.\nThe support peak grows while support mass fraction falls and near-ring mass\nfraction rises. That is not a scalar near-pass. It is a local expanding carrier\nresidual. The next reusable pattern is containment/re-folding of an expanding\ncarrier, not amplitude lift.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "aggregate": {
+      "late_band_steps": [
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320
+      ],
+      "local_fraction_min_late_band": 0.9973876838381006,
+      "near_fraction_delta_260_to_320": 0.10605024831395299,
+      "near_fraction_range_late_band": [
+        0.2878531808665939,
+        0.3939034291805469
+      ],
+      "near_grad_inward_weighted_mean_late_band": -0.01777467224930814,
+      "near_j_inward_weighted_mean_late_band": 0.0004668702262927794,
+      "support_fraction_delta_260_to_320": -0.10866256447582756,
+      "support_fraction_range_late_band": [
+        0.6034842546575538,
+        0.7121468191333814
+      ],
+      "support_j_inward_weighted_mean_late_band": -0.00030353096861724906,
+      "support_peak_delta_260_to_320": 0.09625834226608276
+    },
+    "interpretation": "The late-band residual is an expanding local carrier. The field peak is not the limiting factor; the missing function is a containment or re-folding boundary that would keep the carrier from spreading into the near ring while selector competence is present.",
+    "mechanism_ladder": [
+      {
+        "definition": "Late residual remains local but spreads from support into near ring while peak grows.",
+        "name": "localized_expanding_residual_carrier",
+        "rung": "M0",
+        "status": "observed"
+      },
+      {
+        "definition": "A boundary/edge function limits near-ring spread without adding support mass.",
+        "name": "containment_boundary_candidate",
+        "rung": "M1",
+        "status": "next_analysis_target"
+      },
+      {
+        "definition": "Expanding carrier residual folds back into a field/near bridge in the late selector band.",
+        "name": "carrier_refolding_candidate",
+        "rung": "M2",
+        "status": "future"
+      },
+      {
+        "definition": "Late selector band expresses a CA1-like bridge through native containment/re-folding.",
+        "name": "late_band_ca1_reformation_candidate",
+        "rung": "M3",
+        "status": "future"
+      }
+    ],
+    "method_decision": "Before proposing any run, audit existing operator/spark/boundary fields for a late-band containment precursor. A valid next generator must target boundary formation, not scalar field lift.",
+    "next_step": {
+      "mode": "analysis_only_existing_fields",
+      "purpose": "Inspect K/g/spark/gradient fields for a native boundary or edge-sharpening precursor around the expanding carrier.",
+      "step_id": "52X",
+      "title": "Late-Band Containment Boundary Precursor Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning"
+    ],
+    "overall_class": "late_band_carrier_expansion_requires_containment_boundary",
+    "rejected_readings": [
+      {
+        "reading": "almost_ca1_by_peak_growth",
+        "reason": "Support peak grows, but support mass fraction falls while near-ring mass rises."
+      },
+      {
+        "reading": "diffuse_background_decay",
+        "reason": "Local fraction remains high; the residual is local to the support neighborhood."
+      },
+      {
+        "reading": "selector_lift_problem",
+        "reason": "Selector competence is already native from 280 onward."
+      }
+    ],
+    "source_52v_class": "localized_expanding_residual_carrier_not_reconcentrating"
+  },
+  "schema_name": "P30Step52WLateBandResidualMechanismClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_52v_summary": "outputs/p30/step52v-late-band-residual-localization-transport-audit-v1/p30_step52v_late_band_residual_localization_transport_audit_summary.json"
+  },
+  "verdict": "step52w_late_band_carrier_expansion_requires_containment_boundary_non_promoting"
+}

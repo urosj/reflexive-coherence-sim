@@ -1,0 +1,103 @@
+{
+  "schema_name": "P26GStep30UFullAreaNestedCellSymmetryCleanup",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30u",
+  "screen_id": "p26g_step30u_full_area_nested_cell_symmetry_cleanup_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Test whether the remaining Step-30T baseline seed-2701 leakage is a low-order resting-mode asymmetry while preserving the full-area nested-cell architecture.",
+  "hypothesis": {
+    "basis": "30-T was the best balanced late-loop candidate, but retained a baseline seed-2701 split peak. Before shrinking nucleus area, Step 30-U tests whether exact centering and reduced elliptic bias can stabilize the full-area nested cell.",
+    "prediction": "Removing nuclear offset and reducing anisotropy should reduce baseline seed-2701 leakage without sacrificing 30-T relief and pressure gains.",
+    "risk": "Small asymmetry may have been stabilizing rather than destabilizing; exact centering may allow a broader symmetric resting split mode."
+  },
+  "inputs": {
+    "step30t_record_ref": "experiments/configs/p26g_step30t_residual_tuned_nuclear_membrane_control_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-full-area-nested-cell-symmetry-cleanup-30u-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30u-full-area-nested-cell-symmetry-cleanup-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30u-full-area-nested-cell-symmetry-cleanup-screen-v1/campaign_manifest.json"
+  },
+  "design_changes_from_30t": {
+    "preserves_full_nucleus_area": true,
+    "radii_changed": false,
+    "coherence_levels_changed": false,
+    "new_primitives_added": false,
+    "angular_modulation_present": false,
+    "localized_counter_support_present": false,
+    "daughter_channel_flux_primitives_present": false,
+    "nuclear_center": {"from": [0.5, 0.503], "to": [0.5, 0.5]},
+    "outer_cell_membrane_anisotropy": {"from": 1.03, "to": 1.012},
+    "nuclear_membrane_anisotropy": {"from": 1.002, "to": 1.001},
+    "perinuclear_buffer_anisotropy": {"from": 1.004, "to": 1.002},
+    "cytoplasmic_damping_anisotropy": {"from": 1.008, "to": 1.004},
+    "outer_cytoplasmic_gradient_anisotropy": {"from": 1.014, "to": 1.008},
+    "outer_pressure_sheath_anisotropy": {"from": 1.02, "to": 1.012},
+    "orientations_neutralized_to_zero": true
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 9,
+    "new_cuda_runs_supplemental_corner": 0
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.006666666666666667, "action": 0.005, "split": 0.005, "fit_ok": 0.14754098360655737, "mu080": 0.5483870967741935},
+      "2702": {"event": 0.023333333333333334, "action": 0.011666666666666667, "split": 0.011666666666666667, "fit_ok": 0.13114754098360656, "mu080": 0.5483870967741935},
+      "2703": {"event": 0.006666666666666667, "action": 0.006666666666666667, "split": 0.006666666666666667, "fit_ok": 0.11475409836065574, "mu080": 0.41935483870967744}
+    },
+    "baseline": {
+      "2701": {"event": 0.04666666666666667, "action": 0.02666666666666667, "split": 0.02666666666666667, "fit_ok": 0.6885245901639344, "mu080": 0.41935483870967744},
+      "2702": {"event": 0.03666666666666667, "action": 0.018333333333333333, "split": 0.018333333333333333, "fit_ok": 0.4426229508196721, "mu080": 0.3548387096774194},
+      "2703": {"event": 0.056666666666666664, "action": 0.03, "split": 0.03, "fit_ok": 0.5245901639344263, "mu080": 0.3870967741935484}
+    },
+    "plus050": {
+      "2701": {"event": 0.013333333333333334, "action": 0.006666666666666667, "split": 0.006666666666666667, "fit_ok": 0.7704918032786885, "mu080": 0.3225806451612903},
+      "2702": {"event": 0.013333333333333334, "action": 0.006666666666666667, "split": 0.006666666666666667, "fit_ok": 0.7213114754098361, "mu080": 0.12903225806451613},
+      "2703": {"event": 0.013333333333333334, "action": 0.006666666666666667, "split": 0.006666666666666667, "fit_ok": 0.6557377049180327, "mu080": 0.25806451612903225}
+    }
+  },
+  "comparison_to_prior": {
+    "step30t_baseline_max_split": 0.011666666666666667,
+    "step30u_baseline_max_split": 0.03,
+    "step30t_minus025_max_split": 0.01,
+    "step30u_minus025_max_split": 0.011666666666666667,
+    "step30t_plus050_max_split": 0.0016666666666666668,
+    "step30u_plus050_max_split": 0.006666666666666667,
+    "step30t_max_split": 0.011666666666666667,
+    "step30u_max_split": 0.03,
+    "directional_result": "symmetry_cleanup_worsened_baseline_and_pressure_while_only_partially_helping_one_relief_corner"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "baseline_improved_vs_30t": false,
+    "relief_improved_vs_30t": false,
+    "plus050_improved_vs_30t": false,
+    "full_area_nested_cell_symmetry_hypothesis_confirmed": false,
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "full_area_symmetry_cleanup_rejected_centering_circularization_worsened_baseline"
+  },
+  "interpretation": {
+    "primary_finding": "Exact centering and circularization did not solve the residual baseline leak. They worsened baseline max split from 0.011667 to 0.030000 and made all three baseline seeds detector-legible.",
+    "secondary_finding": "The relief seed-2701 corner improved, but this was outweighed by broad baseline and +5 percent regression.",
+    "why_it_matters": "The slight offset and elliptic bias in 30-T were likely stabilizing imperfections, not the source of the baseline blocker. Perfect symmetry appears to permit a broader resting split mode.",
+    "design_inference": "The remaining baseline mode is not resolved by symmetry cleanup. The smaller nucleus-area hypothesis is now more justified, but another option is to preserve 30-T's small asymmetry and tune baseline seed 2701 through a local low-amplitude damping/area adjustment rather than full circularization.",
+    "program_inference": "Full-area nested-cell stability remains possible in principle, but 30-U shows it is not achieved by removing asymmetry. Stable composable PDE cells may need controlled asymmetry, not perfect radial symmetry."
+  },
+  "non_claims": [
+    "Step 30-U does not close Step 30.",
+    "Step 30-U does not justify checking Step 31.",
+    "Step 30-U does not permit replacing the retained control.",
+    "Step 30-U is evidence about retained-control field mechanics, not evidence for claim promotion.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

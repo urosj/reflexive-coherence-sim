@@ -1,0 +1,273 @@
+{
+  "schema_name": "P30Step36PropertyDrivenGeometrySearchContract",
+  "schema_version": "1.0.0",
+  "contract_id": "p30_step36_property_driven_geometry_search_contract_v1",
+  "status": "complete_contract_only_no_cuda",
+  "purpose": "Lock the property, regime, geometry search space, profiles, gates, and claim ceiling before Step 37 geometry sweeps.",
+  "source_steps": {
+    "method_lock": "P30 Section 25 - RC-Sim Regime-Scoped Structure Method",
+    "empirical_anchor": "P30 Step 35 - Regime-Scoped Peak-Body Preservation Test",
+    "step35_summary": "outputs/p30/step35-peak-body-preservation-test-v1/p30_step35_peak_body_preservation_test_summary.json"
+  },
+  "declared_property": {
+    "property_id": "peak_body_preservation",
+    "description": "Preserve a target-associated peak-body carrier relation under bounded perturbation.",
+    "measured_as": [
+      "peak_body_coupled",
+      "peak_lineage_score",
+      "body_lineage_score",
+      "endpoint_body_transition_class",
+      "active_null_margin"
+    ],
+    "not_measured_as": [
+      "learning",
+      "P29 G-rung aftereffect",
+      "landscape readiness",
+      "global reinforcement"
+    ]
+  },
+  "locked_regime": {
+    "envelope_id": "E4_p21e_adaptive_homeostat_i50_counterexample",
+    "envelope_class": "adaptive_slow_design",
+    "background": 0.45,
+    "foreground_background_ratio": 0.1,
+    "pulse_fraction": 0.01,
+    "headless_steps": 600,
+    "field_interval": 50,
+    "field_downsample": 4,
+    "execution_authority": "C_initialized_replay_only"
+  },
+  "locked_targets": {
+    "alias": "cell_4_stable_withtransit",
+    "landscape": "configs/landscapes/cell-4-stable-withtransit.json",
+    "target_region": "east_organelle_pressure_baffle",
+    "active_null_regions": [
+      "west_organelle_pressure_baffle",
+      "south_organelle_pressure_baffle"
+    ],
+    "observed_carrier": {
+      "peak_definition": "top_1pct_C_component",
+      "body_definition": "top_5pct_C_component_containing_peak",
+      "carrier_description": "target-associated top-1% peak embedded in broader top-5% body"
+    }
+  },
+  "seed_policy": {
+    "screen_seed": 2701,
+    "stability_audit_seeds": [
+      2701,
+      2702,
+      2703
+    ],
+    "interpretation": "Seeds are controlled runtime-condition variations, not strict independent statistical replicates."
+  },
+  "allowed_profiles": [
+    {
+      "profile_id": "authored_mask_load",
+      "role": "baseline_control",
+      "question": "Does the source-defined designed region still couple to the PDE-formed carrier?"
+    },
+    {
+      "profile_id": "density_preserving_peak_body_load",
+      "role": "carrier_density_candidate",
+      "question": "Does respecting the evolved carrier density partition preserve the peak-body relation?"
+    },
+    {
+      "profile_id": "active_null_body_load",
+      "role": "active_support_comparator",
+      "question": "Does active non-target support behave similarly under the same regime?"
+    }
+  ],
+  "optional_diagnostic_profiles": [
+    {
+      "profile_id": "peak_body_union_load",
+      "role": "uniform_carrier_object_probe"
+    },
+    {
+      "profile_id": "peak_only_load",
+      "role": "peak_only_ablation"
+    }
+  ],
+  "geometry_parameter_space": [
+    {
+      "geometry_id": "baseline_selected_baffle",
+      "role": "step35_comparability_anchor",
+      "description": "Unchanged Step-35 selected baffle geometry."
+    },
+    {
+      "geometry_id": "soft_shoulder_added",
+      "role": "pilot_variant",
+      "description": "Add graded support around the carrier body to absorb perturbation without active-null-like takeover."
+    },
+    {
+      "geometry_id": "body_footprint_matched_expansion",
+      "role": "pilot_variant",
+      "description": "Expand authored support to better match the observed top-5% carrier body."
+    },
+    {
+      "geometry_id": "wider_basin_lip",
+      "role": "expanded_variant",
+      "description": "Widen basin lip/body support to test improved carrier retention."
+    },
+    {
+      "geometry_id": "narrower_basin_lip",
+      "role": "expanded_variant",
+      "description": "Narrow basin lip/body support to test whether tighter structure improves lineage or causes spill."
+    },
+    {
+      "geometry_id": "outer_saddle_drain",
+      "role": "expanded_variant",
+      "description": "Shift or add nearby saddles to drain excess perturbation away from the core without draining the relation."
+    },
+    {
+      "geometry_id": "soft_shoulder_plus_saddle_drain",
+      "role": "expanded_variant",
+      "description": "Combine elastic support with an outer drain path."
+    },
+    {
+      "geometry_id": "body_footprint_matched_expansion_plus_soft_shoulder",
+      "role": "expanded_variant",
+      "description": "Match the observed carrier body and add graded shoulder support."
+    }
+  ],
+  "step37_plan": {
+    "step37A_pilot": {
+      "status": "next_executable_cuda_panel",
+      "geometries": [
+        "baseline_selected_baffle",
+        "soft_shoulder_added",
+        "body_footprint_matched_expansion"
+      ],
+      "baseline_no_pulse_rows": {
+        "enabled": true,
+        "profile_id": "baseline_no_pulse",
+        "row_count": 3,
+        "purpose": "Separate geometry-driven replay/evolution depletion from pulse-driven disruption."
+      },
+      "profiles": [
+        "authored_mask_load",
+        "density_preserving_peak_body_load",
+        "active_null_body_load"
+      ],
+      "seeds": [
+        2701
+      ],
+      "perturbation_row_count": 9,
+      "row_count": 12,
+      "purpose": "Check whether geometry variation produces meaningful separation before a full multi-seed panel."
+    },
+    "step37A_local_null_audit": {
+      "status": "conditional",
+      "condition": "Run before Step 37B if any non-baseline geometry passes the Step 37A-pilot gate.",
+      "purpose": "Catch local-null comparability failures before spending a multi-seed stability panel.",
+      "required_for_37B_promotion": true,
+      "especially_required_for": [
+        "body_footprint_matched_expansion",
+        "body_footprint_matched_expansion_plus_soft_shoulder"
+      ]
+    },
+    "step37A_expanded": {
+      "status": "conditional",
+      "condition": "Run only if Step 37A-pilot shows meaningful geometry separation.",
+      "geometry_count": "5_to_8",
+      "profiles": [
+        "authored_mask_load",
+        "density_preserving_peak_body_load",
+        "active_null_body_load"
+      ],
+      "seeds": [
+        2701
+      ],
+      "row_count": "15_to_24"
+    },
+    "step37B_stability_audit": {
+      "status": "conditional",
+      "condition": "Run only on 2-3 Step 37A finalists.",
+      "prerequisite": "Step 37A local-null audit passes for any non-baseline finalist.",
+      "profiles": [
+        "authored_mask_load",
+        "density_preserving_peak_body_load",
+        "active_null_body_load"
+      ],
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "row_count": {
+        "two_finalists": 18,
+        "three_finalists": 27
+      }
+    }
+  },
+  "success_gates": {
+    "minimum_preservation_candidate": {
+      "peak_lineage_score_min": 0.55,
+      "body_lineage_score_min": 0.6,
+      "peak_body_coupled": true,
+      "endpoint_body_transition_class": "background_body_split_preserved",
+      "active_null_margin_min": 0.05
+    },
+    "screen_candidate": {
+      "required_seed": 2701,
+      "minimum_preservation_candidate": true
+    },
+    "stability_candidate": {
+      "minimum_preservation_candidate_seed_pass_count_min": 2,
+      "minimum_preservation_candidate_seed_count": 3
+    },
+    "strong_stability_candidate": {
+      "stability_candidate": true,
+      "active_null_margin_seed_pass_count_min": 3,
+      "no_endpoint_artifact_in_passing_seeds": true,
+      "no_local_null_takeover_if_audited": true
+    },
+    "baseline_no_pulse_interpretation": {
+      "purpose": "Determine whether carrier depletion is geometry-driven even without perturbation.",
+      "does_not_emit_preservation_candidate": true,
+      "blocks_pulse_interpretation_if_geometry_depletes_without_pulse": false,
+      "requires_explicit_downgrade_if_no_pulse_depletion_matches_or_exceeds_pulse_depletion": true
+    }
+  },
+  "step38_flow_path_prerequisite": {
+    "required_before_step38_execution": true,
+    "intended_flow_path_fields": [
+      "source_support",
+      "route_or_corridor",
+      "sink_carrier",
+      "path_mask_or_geometry_reference",
+      "active_flow_null",
+      "success_metric"
+    ],
+    "example": {
+      "source_support": "outer shoulder or near-ring support",
+      "route_or_corridor": "saddle/lip corridor",
+      "sink_carrier": "detected peak-body carrier"
+    },
+    "reason": "Prevent post-hoc path selection when evaluating channel_retention or directed-flow claims."
+  },
+  "selection_policy": {
+    "do_not_rank_by_single_scalar_only": true,
+    "rank_dimensions": [
+      "preservation_gate_pass",
+      "active_null_margin",
+      "endpoint_transition_quality",
+      "absence_of_local_or_active_takeover",
+      "carrier_relation_interpretability"
+    ],
+    "authored_mask_interpretation": "baseline/control, not an automatically inferior comparator",
+    "density_preserving_interpretation": "carrier-aware redesign candidate, not a generic stronger pulse"
+  },
+  "claim_boundary": {
+    "paper_30_ecology_only": true,
+    "contract_only_no_new_evidence": true,
+    "no_p29_G_rung_evidence": true,
+    "no_candidate_learning_claim": true,
+    "no_landscape_readiness_claim": true,
+    "no_universal_geometry_rule": true,
+    "no_cross_envelope_transfer_claim": true
+  },
+  "next_valid_action": {
+    "step": "37A-Pilot",
+    "description": "Generate three geometry variants and run the 12-row single-seed CUDA panel: 9 perturbation rows plus 3 no-pulse geometry baselines."
+  }
+}

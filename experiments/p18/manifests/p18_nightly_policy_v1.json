@@ -1,0 +1,20 @@
+{
+  "schema_id": "p18_nightly_policy_v1",
+  "nightly_policy_id": "p18_nightly_policy_v1",
+  "normalization_policy_id": "p18_report_normalization_v1",
+  "comparison_mode_default": "auto",
+  "default_profile": "core",
+  "retention_keep_last": 20,
+  "allow_cross_sim_family_compare": false,
+  "golden_digest_by_sim_family": {
+    "default": "experiments/p18/manifests/p18_golden_nightly_digest_v1.json",
+    "v19": "experiments/p18/manifests/p18_golden_nightly_digest_v2_v19.json"
+  },
+  "crosspaper_compare_mode_by_profile": {
+    "core": "off",
+    "full": "mapping_only"
+  },
+  "simulator_promotion_policy": {
+    "require_top1_match": true
+  }
+}

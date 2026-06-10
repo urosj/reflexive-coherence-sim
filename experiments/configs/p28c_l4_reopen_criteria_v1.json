@@ -1,0 +1,47 @@
+{
+  "schema_id": "p28c_l4_reopen_criteria_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28c",
+  "step_id": "step_9",
+  "generated_at_utc": "2026-05-11T10:29:46Z",
+  "purpose": "Define criteria for returning from 28C infrastructure to 28A/P28 L4 analyzer work.",
+  "source_refs": {
+    "operator_tensor_contract": "experiments/configs/p28c_operator_tensor_telemetry_contract_v1.json",
+    "step7_default_off_regression": "experiments/configs/p28c_default_off_regression_v1.json",
+    "step8_default_on_tensor_smoke": "experiments/configs/p28c_operator_tensor_dump_smoke_v1.json",
+    "p28_report_example": "experiments/configs/p28_flux_curvature_experience_report_l1r_example_v1.json",
+    "handoff": "experiments/papers/28-Handoff.md"
+  },
+  "criteria": {
+    "valid_tensor_telemetry_field_dump_exists": true,
+    "required_tensor_fields_present": true,
+    "runtime_provenance_metadata_complete": true,
+    "default_off_regression_passed": true,
+    "report_contract_keeps_l4_unavailable_until_analyzer_support": true
+  },
+  "reopen_decision": {
+    "status": "p28_l4_reopen_ready_for_analyzer_prototype",
+    "ready_for_28a_l4_analyzer_work": true,
+    "allowed_next_work": "Build a P28 L4 analyzer prototype from tensor telemetry, keeping L4 report status unavailable until analyzer validation passes.",
+    "not_allowed": [
+      "emit_L4_metric_without_analyzer_validation",
+      "treat_tensor_telemetry_as_experience_claim",
+      "treat_post_K_raw_as_equivalent_to_post_g_postblend",
+      "derive_L4_from_trace_only_fields"
+    ]
+  },
+  "step37_options": [
+    "build_l4_analyzer_prototype_from_step8_tensor_dump",
+    "close_l4_as_blocked_if_operator_alignment_validation_fails",
+    "defer_l4_and_return_to_l2_or_l3_higher_cadence_notes"
+  ],
+  "verdict": {
+    "status": "l4_reopen_criteria_defined",
+    "step9_pass": true,
+    "summary": "L4 reopen criteria are defined and currently satisfied for analyzer-prototype work. L4 remains unavailable in reports until analyzer validation passes."
+  },
+  "next_step": {
+    "recommended_step": "28C Step 10 - Documentation Closure",
+    "guard": "Close 28C as infrastructure-ready, not as L4 metric/report promotion."
+  }
+}

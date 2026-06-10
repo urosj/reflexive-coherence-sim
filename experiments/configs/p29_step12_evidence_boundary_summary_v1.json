@@ -1,0 +1,218 @@
+{
+  "artifact_hashes": {
+    "experiments/configs/p29_step11_initial_aftereffect_panel_summary_v1.json": "56ede91f2dd8699806d43fd346f6de19811be0ff053bc8706576d68680708437",
+    "outputs/p29/step11-initial-aftereffect-panel-v1/step10-g5-g6/p29_step10_g5_g6_summary_v1.json": "93316097d30232638f60417df01268989e903014eeacd58e8ee93de59e10d8c0",
+    "outputs/p29/step11-initial-aftereffect-panel-v1/step8-g0-g2/p29_step8_g0_g2_summary_v1.json": "9a2e6a2562878f576e6c93245dba27bfcee25cb171d1ce29e14f17cbb1287ea1",
+    "outputs/p29/step11-initial-aftereffect-panel-v1/step9-g3-g4/p29_step9_g3_g4_summary_v1.json": "f0d0973f7f6e5591276f8290bf8a60e19bdef98467e2d267e58b3f5d46b716a7"
+  },
+  "current_state": {
+    "acceptance_passed": true,
+    "authority": {
+      "domain_homeostat_dynamic_state_restored": false,
+      "identity_tensor_restored": false,
+      "native_snapshot_restore": false,
+      "operator_runtime_state_restored": false,
+      "random_state_restored": false,
+      "replay_authority": "C_initialized_replay_only",
+      "state_replay_mode": "C_only"
+    },
+    "claim_ceiling": "diagnostic_response_only",
+    "g_ladder_status": {
+      "G0": {
+        "count": 1,
+        "source": "step8",
+        "status": "emitted"
+      },
+      "G1": {
+        "count": 1,
+        "source": "step8",
+        "status": "emitted"
+      },
+      "G2": {
+        "count": 1,
+        "source": "step8",
+        "status": "emitted"
+      },
+      "G3": {
+        "count": 0,
+        "source": "step9",
+        "status": "failed"
+      },
+      "G4": {
+        "count": 0,
+        "source": "step9",
+        "status": "failed"
+      },
+      "G5": {
+        "count": 0,
+        "source": "step10",
+        "status": "unavailable"
+      },
+      "G6": {
+        "count": 0,
+        "source": "step10",
+        "status": "unavailable"
+      },
+      "G7": {
+        "count": 0,
+        "reason_codes": [
+          "not_applicable_for_first_panel"
+        ],
+        "source": "step11_audit",
+        "status": "unavailable"
+      }
+    }
+  },
+  "date": "2026-05-13",
+  "next_valid_action": {
+    "recommendation": "Do not expand G5-G7 from this panel. First decide whether to refine G3/G4 target/null geometry, rerun a stage-parallel multi-seed panel, or adjust perturbation strength/targeting while preserving Step 12 boundaries.",
+    "step": "P29 continuation planning"
+  },
+  "paper_27c_evidence_labels": {
+    "inferred_mechanism": [
+      "The first panel supports history-dependent diagnostic response behavior at G0-G2 only.",
+      "Because G3/G4 failed, the observed response/readback association is not yet region-specific or active-null-replicated candidate geometric learning.",
+      "C-initialized replay is sufficient for this diagnostic response panel but insufficient for exact native replay or restored operator/domain/random-state claims."
+    ],
+    "measured_outcome": [
+      "Step 11 runner executed P@S0, no-exposure, sham, reset_P@S0, and P@S1 with return code 0 and required artifacts.",
+      "G0 emitted a measured C-state aftereffect under C-initialized replay authority.",
+      "G1 emitted measured P@S0 versus P@S1 response differences with matched response windows.",
+      "G2 emitted measured diagnostic association between response delta and rb-term readback delta.",
+      "G3 failed the shifted/local-null margin gate.",
+      "G4 failed the target-minus-max-eligible-active-null margin gate.",
+      "G5/G6 did not emit because selected-region persistence and retuning require G4."
+    ],
+    "recorded_design_intent": [
+      "Paper 29 tests same perturbation on changed substrate: P@S0 followed by C-initialized P@S1.",
+      "Initial target stack is cell_4_stable_withtransit, E1 adaptive/homeostatic envelope, east organelle pressure-baffle and moderate-membrane regions.",
+      "Controls are no-exposure, sham perturbation, reset/replay, shifted/local null, and active-null regions."
+    ],
+    "unsupported_speculation": [
+      "Cognitive learning.",
+      "Semantic learning or memory module.",
+      "Agency, choice, formal spark, formal collapse, subjective experience, or PyGRC-equivalent event semantics.",
+      "Active-null-replicated candidate geometric learning from this Step 11 panel.",
+      "Operator-state, domain/homeostat-state, random-state, identity-tensor, or exact native-snapshot replay."
+    ]
+  },
+  "schema_name": "P29Step12EvidenceBoundarySummary",
+  "schema_version": "1.0.0",
+  "source_summaries": {
+    "step10": "outputs/p29/step11-initial-aftereffect-panel-v1/step10-g5-g6/p29_step10_g5_g6_summary_v1.json",
+    "step11": "experiments/configs/p29_step11_initial_aftereffect_panel_summary_v1.json",
+    "step8": "outputs/p29/step11-initial-aftereffect-panel-v1/step8-g0-g2/p29_step8_g0_g2_summary_v1.json",
+    "step9": "outputs/p29/step11-initial-aftereffect-panel-v1/step9-g3-g4/p29_step9_g3_g4_summary_v1.json"
+  },
+  "step": "29A_step12",
+  "step10_gate_state": {
+    "aggregate": {
+      "G4_available_count": 0,
+      "G5_emitted_count": 0,
+      "G6_emitted_count": 0,
+      "full_recovery_window_count": 2,
+      "row_count": 2
+    },
+    "verdict": {
+      "interpretation": "The analyzer defines persistence and functional-retuning metrics, including positive and negative retuning classes, but emits no G5/G6 evidence until full recovery windows and G4 active-null replication are available.",
+      "status": "G5_G6_persistence_retuning_gates_validated_unavailable_until_full_window_G4"
+    }
+  },
+  "step8_metric_snapshot": [
+    {
+      "diagnostic_group": "G0",
+      "status": "computed",
+      "values": {
+        "checkpoint_step": 600,
+        "global_C_mass_S0": 65518.9361063987,
+        "global_C_mass_S1": 25371.527533813845,
+        "global_C_mass_delta": -40147.408572584856,
+        "global_C_mean_abs_delta": 1.3537995152350097,
+        "status": "computed",
+        "support_fraction_S0": 0.47534942626953125,
+        "support_fraction_S1": 0.008945465087890625,
+        "window_satisfied": true
+      }
+    },
+    {
+      "diagnostic_group": "G1",
+      "status": "computed",
+      "values": {
+        "C_response_normalized_mean_abs_delta": 1.2418497300469502,
+        "J_response_normalized_mean_abs_delta": 0.9999977279665568,
+        "common_C_steps": [
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          350,
+          400,
+          450,
+          500,
+          550,
+          600
+        ],
+        "common_J_steps": [
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          350,
+          400,
+          450,
+          500,
+          550,
+          600
+        ],
+        "max_common_step": 600,
+        "status": "computed",
+        "window_satisfied": true
+      }
+    },
+    {
+      "diagnostic_group": "G2",
+      "status": "computed",
+      "values": {
+        "C_delta_rb_delta_corr": 0.6058588089857863,
+        "common_step_count": 12,
+        "mean_C_response_delta": 0.10095139355322598,
+        "mean_rb_term_frob_delta": 0.006146663980703481,
+        "status": "computed"
+      }
+    }
+  ],
+  "step9_failed_gate_details": [
+    {
+      "gate": "G3",
+      "reason": "target did not beat shifted/local null by declared margin",
+      "target_minus_shifted_C_response_delta": -0.13794702118515634,
+      "target_region": "east_organelle_pressure_baffle"
+    },
+    {
+      "gate": "G4",
+      "reason": "target did not beat max eligible active null by declared margin",
+      "target_minus_max_active_null_C_response_delta": -0.009253439886088621,
+      "target_region": "east_organelle_pressure_baffle"
+    },
+    {
+      "gate": "G3",
+      "reason": "target did not beat shifted/local null by declared margin",
+      "target_minus_shifted_C_response_delta": -19.608736899097504,
+      "target_region": "east_organelle_moderate_membrane"
+    },
+    {
+      "gate": "G4",
+      "reason": "target did not beat max eligible active null by declared margin",
+      "target_minus_max_active_null_C_response_delta": -0.014572342472271238,
+      "target_region": "east_organelle_moderate_membrane"
+    }
+  ],
+  "verdict": {
+    "interpretation": "Step 12 labels the Step 11 panel using Paper-27C evidence discipline. The current result is diagnostic-response evidence only: G0-G2 emitted, G3/G4 failed the declared null gates, G5/G6 remain unavailable, and no candidate geometric learning claim is emitted.",
+    "status": "step12_boundary_summary_complete_diagnostic_response_only"
+  }
+}

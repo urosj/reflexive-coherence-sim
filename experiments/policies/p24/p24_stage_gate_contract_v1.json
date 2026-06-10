@@ -1,0 +1,557 @@
+{
+  "schema_id": "p24_stage_gate_contract_schema_v1",
+  "policy_id": "p24_stage_gate_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Pin stage entry/exit predicates so promotion is machine-auditable and not informal.",
+  "intent": [
+    "Define pass, downgrade, and insufficient-evidence predicates per stage.",
+    "Require explicit horizons/windows for each stage decision.",
+    "Require rerun stability before promotion."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Stage drift is the main risk in long search campaigns; explicit gates teach consistent evaluation.",
+    "how_to_use": "Evaluate each stage with the listed rule ids and emit triggered predicate ids.",
+    "what_not_to_do": "Do not advance stage based on narrative confidence alone."
+  },
+  "contract": {
+    "evaluation_mode": {
+      "fail_closed": true,
+      "missing_required_field_blocks_stage": true,
+      "all_pass_rules_required": true,
+      "any_downgrade_rule_blocks_promotion": true,
+      "any_insufficient_evidence_rule_blocks_promotion": true
+    },
+    "reason_code_enums": {
+      "pass_reason_codes": [
+        "A_GROWTH_PRESENCE_CONFIRMED",
+        "B_MATURATION_CONFIRMED",
+        "C_DIFFERENTIATION_CONFIRMED",
+        "D_BIFURCATION_ACTIVATION_CONFIRMED",
+        "E_REDISTRIBUTION_SUCCESS_CONFIRMED",
+        "E_DAUGHTER_SUPPORTED_REDISTRIBUTION_CONFIRMED",
+        "F_PERSISTENCE_AUTONOMY_CANDIDATE_CONFIRMED"
+      ],
+      "downgrade_reason_codes": [
+        "A_DIFFUSE_OR_FLAT_PARENT",
+        "B_FRAGILE_PARENT_REGIME",
+        "C_SINGLE_BLOB_ONLY",
+        "D_SEMANTIC_ONLY_NO_TOPOLOGY_TRANSITION",
+        "E_COLLAPSE_OR_FRAGMENTATION",
+        "F_SINGLE_REMNANT_OR_REMERGE_RISK"
+      ],
+      "insufficient_evidence_reason_codes": [
+        "A_WINDOW_TOO_SHORT",
+        "B_TAIL_TOO_SHORT",
+        "C_TOPOLOGY_AMBIGUOUS",
+        "D_ACTIVATION_WINDOW_MISSING",
+        "E_POST_SPLIT_WINDOW_TOO_SHORT",
+        "F_PERSISTENCE_TAIL_TOO_SHORT"
+      ]
+    },
+    "window_requirements": {
+      "growth_window": {
+        "minimum_observed_steps": 20,
+        "required_checkpoint_ids": ["pre_growth"]
+      },
+      "maturation_window": {
+        "minimum_observed_steps": 80,
+        "required_checkpoint_ids": ["mature_parent"]
+      },
+      "differentiation_window": {
+        "minimum_observed_steps": 40,
+        "required_checkpoint_ids": ["pre_bifurcation"]
+      },
+      "bifurcation_onset_window": {
+        "minimum_observed_steps": 30,
+        "required_checkpoint_ids": ["immediate_post_bifurcation"]
+      },
+      "redistribution_window": {
+        "minimum_observed_steps": 80,
+        "required_checkpoint_ids": ["late_redistribution"]
+      },
+      "persistence_window": {
+        "minimum_observed_steps": 200,
+        "required_checkpoint_ids": ["persistence_tail"]
+      }
+    },
+    "rerun_stability_requirements": {
+      "canonicalization_policy_id": "p24_canonicalization_contract_v1",
+      "default_required_reruns": 2,
+      "stage_required_reruns_override": {
+        "F_strong_persistence_autonomy": 3
+      },
+      "rerun_rule_id": "p24_stage_rerun_stability_v1",
+      "requirements": {
+        "comparison_scope": "canonical_stage_rows_only",
+        "row_count_identical": true,
+        "row_key_set_identical": true,
+        "policy_ids_identical": true,
+        "stable_fields_identical": [
+          "stage_id",
+          "stage_status",
+          "triggered_pass_rule_ids",
+          "triggered_downgrade_rule_ids",
+          "triggered_insufficient_evidence_rule_ids",
+          "triggered_reason_codes"
+        ],
+        "numeric_canonicalization": {
+          "float_round_decimals": 9
+        },
+        "numeric_tolerance": {
+          "default_abs_max_delta": 1e-07
+        },
+        "digest_match_required_on_canonicalized_rows": true
+      }
+    },
+    "field_derivation_requirements": {
+      "purpose": "Bind every canonical stage field to exact source artifacts or explicit derivation rules to prevent naming drift.",
+      "canonical_field_bindings": [
+        {"field": "support_presence_flag", "source_type": "derived", "source_artifacts": ["p23_taxonomy_readout_rows_v1"], "source_fields": ["support_component_count"], "derivation_rule_id": "p24_stage_support_presence_from_support_component_count_v1"},
+        {"field": "coherence_concentration_index", "source_type": "derived", "source_artifacts": ["p23_p1f_reinforcement_observer_rows_v1"], "source_fields": ["reinforce_neighbor_contrast_obs", "reinforce_support_area_obs"], "derivation_rule_id": "p24_stage_coherence_concentration_index_v1"},
+        {"field": "growth_window_net_mass_change", "source_type": "derived", "source_artifacts": ["p23_p1f_reinforcement_observer_rows_v1"], "source_fields": ["reinforce_support_area_obs"], "derivation_rule_id": "p24_stage_growth_window_net_mass_change_v1"},
+        {"field": "growth_window_observed_steps", "source_type": "derived", "source_artifacts": ["p23_p1f_reinforcement_observer_rows_v1"], "source_fields": ["step"], "derivation_rule_id": "p24_stage_growth_window_observed_steps_v1"},
+        {"field": "parent_persistence_fraction", "source_type": "derived", "source_artifacts": ["p23_p1f_reinforcement_observer_rows_v1"], "source_fields": ["window_early_flag", "window_post_activation_flag"], "derivation_rule_id": "p24_stage_parent_persistence_fraction_v1"},
+        {"field": "parent_internal_structure_score", "source_type": "derived", "source_artifacts": ["p23_primitive_composition_observer_v3_rows_v1"], "source_fields": ["primitive_ridge_wall_count", "primitive_valley_channel_count", "primitive_junction_node_count"], "derivation_rule_id": "p24_stage_parent_internal_structure_score_v1"},
+        {"field": "p1d_topology_class", "source_type": "mapped", "source_artifacts": ["p23_taxonomy_readout_rows_v1"], "source_fields": ["taxonomy_shape_class"], "derivation_rule_id": "p24_stage_map_p1d_topology_class_v1"},
+        {"field": "maturation_window_observed_steps", "source_type": "derived", "source_artifacts": ["p23_taxonomy_readout_rows_v1"], "source_fields": ["step"], "derivation_rule_id": "p24_stage_maturation_window_observed_steps_v1"},
+        {"field": "internal_differentiation_flag", "source_type": "derived", "source_artifacts": ["p23_primitive_composition_observer_v3_rows_v1"], "source_fields": ["primitive_ridge_wall_count", "primitive_valley_channel_count", "primitive_subbasin_core_count"], "derivation_rule_id": "p24_stage_internal_differentiation_flag_v1"},
+        {"field": "primitive_ridge_count", "source_type": "mapped", "source_artifacts": ["p23_primitive_composition_observer_v3_rows_v1"], "source_fields": ["primitive_ridge_wall_count"], "derivation_rule_id": "p24_stage_map_primitive_ridge_count_v1"},
+        {"field": "primitive_valley_channel_count", "source_type": "direct", "source_artifacts": ["p23_primitive_composition_observer_v3_rows_v1"], "source_fields": ["primitive_valley_channel_count"], "derivation_rule_id": "identity"},
+        {"field": "differentiation_persistence_steps", "source_type": "derived", "source_artifacts": ["p23_taxonomy_readout_rows_v1"], "source_fields": ["taxonomy_shape_class"], "derivation_rule_id": "p24_stage_differentiation_persistence_steps_v1"},
+        {"field": "differentiation_window_observed_steps", "source_type": "derived", "source_artifacts": ["p23_taxonomy_readout_rows_v1"], "source_fields": ["step"], "derivation_rule_id": "p24_stage_differentiation_window_observed_steps_v1"},
+        {"field": "split_semantic_executed_count", "source_type": "mapped", "source_artifacts": ["p22_j7_conservation_observer_closure_rows_v1"], "source_fields": ["split_executed_count"], "derivation_rule_id": "p24_stage_split_semantic_executed_count_v1"},
+        {"field": "split_epoch_present_flag", "source_type": "derived", "source_artifacts": ["p22_j7_conservation_observer_closure_rows_v1"], "source_fields": ["split_executed_count"], "derivation_rule_id": "p24_stage_split_epoch_present_flag_v1"},
+        {"field": "probe_split_executed_count", "source_type": "derived", "source_artifacts": ["p22_j7_conservation_observer_closure_rows_v1"], "source_fields": ["name", "split_executed_count"], "derivation_rule_id": "p24_stage_probe_split_executed_count_v1"},
+        {"field": "probe_split_clean_or_exempt_flag", "source_type": "derived", "source_artifacts": ["p22_j7_conservation_observer_closure_rows_v1", "p24_campaign_contract_v1"], "source_fields": ["probe_split_executed_count", "allow_probe_split_diagnostics"], "derivation_rule_id": "p24_stage_probe_split_clean_or_exempt_v1"},
+        {"field": "topology_transition_detected_flag", "source_type": "derived", "source_artifacts": ["p23_taxonomy_readout_rows_v1"], "source_fields": ["taxonomy_shape_class", "step"], "derivation_rule_id": "p24_stage_topology_transition_detected_flag_v1"},
+        {"field": "bifurcation_onset_window_observed_steps", "source_type": "derived", "source_artifacts": ["p23_taxonomy_readout_rows_v1"], "source_fields": ["step"], "derivation_rule_id": "p24_stage_bifurcation_onset_window_observed_steps_v1"},
+        {"field": "p1f_panel_status", "source_type": "mapped", "source_artifacts": ["p23_p1f_reinforcement_regime_summary_v1"], "source_fields": ["reinforcement_panel_agreement_status"], "derivation_rule_id": "p24_stage_map_p1f_panel_status_v1"},
+        {"field": "redistribution_class", "source_type": "derived", "source_artifacts": ["p23_taxonomy_readout_rows_v1", "p23_p1f_reinforcement_regime_summary_v1", "p23_persistence_remerge_summary_v1"], "source_fields": ["taxonomy_shape_class", "division_like_separation_audit_status", "reinforcement_panel_agreement_status"], "derivation_rule_id": "p24_stage_redistribution_class_v1"},
+        {"field": "collapse_flag", "source_type": "derived", "source_artifacts": ["p23_taxonomy_readout_rows_v1", "p23_persistence_remerge_summary_v1"], "source_fields": ["taxonomy_shape_class"], "derivation_rule_id": "p24_stage_collapse_flag_v1"},
+        {"field": "fragmentation_flag", "source_type": "derived", "source_artifacts": ["p23_taxonomy_readout_rows_v1", "p23_persistence_remerge_summary_v1"], "source_fields": ["support_component_count"], "derivation_rule_id": "p24_stage_fragmentation_flag_v1"},
+        {"field": "post_split_support_retained_fraction", "source_type": "derived", "source_artifacts": ["p23_p1f_reinforcement_observer_rows_v1"], "source_fields": ["reinforce_support_area_obs"], "derivation_rule_id": "p24_stage_post_split_support_retained_fraction_v1"},
+        {"field": "redistribution_window_observed_steps", "source_type": "derived", "source_artifacts": ["p23_taxonomy_readout_rows_v1"], "source_fields": ["step"], "derivation_rule_id": "p24_stage_redistribution_window_observed_steps_v1"},
+        {"field": "redistribution_insufficient_evidence_flag", "source_type": "direct", "source_artifacts": ["p24_redistribution_decision_rows_v1"], "source_fields": ["insufficient_evidence_flag"], "derivation_rule_id": "identity"},
+        {"field": "redistribution_reason_codes", "source_type": "direct", "source_artifacts": ["p24_redistribution_decision_rows_v1"], "source_fields": ["reason_codes"], "derivation_rule_id": "identity"},
+        {"field": "redistribution_decision_row_digest", "source_type": "direct", "source_artifacts": ["p24_redistribution_decision_rows_v1"], "source_fields": ["row_digest"], "derivation_rule_id": "identity"},
+        {"field": "long_horizon_observed_steps", "source_type": "derived", "source_artifacts": ["p23_taxonomy_readout_rows_v1"], "source_fields": ["step"], "derivation_rule_id": "p24_stage_long_horizon_observed_steps_v1"},
+        {"field": "daughter_body_count_supported", "source_type": "derived", "source_artifacts": ["p23_taxonomy_readout_rows_v1"], "source_fields": ["basin_region_count", "division_like_separation_audit_status"], "derivation_rule_id": "p24_stage_daughter_body_count_supported_v1"},
+        {"field": "daughter_independence_score", "source_type": "derived", "source_artifacts": ["p23_persistence_remerge_summary_v1", "p23_daughter_localization_summary_v1"], "source_fields": ["persistence_metrics", "daughter_localization_metrics"], "derivation_rule_id": "p24_stage_daughter_independence_score_v1"},
+        {"field": "daughter_localization_source_present_flag", "source_type": "derived", "source_artifacts": ["p23_daughter_localization_summary_v1"], "source_fields": ["localization_error_norm_mean_mean", "soft_axis_alignment_cosine_abs_mean"], "derivation_rule_id": "p24_stage_daughter_localization_source_present_flag_v1"},
+        {"field": "daughter_localization_ambiguous_flag", "source_type": "derived", "source_artifacts": ["p23_daughter_localization_summary_v1"], "source_fields": ["localization_error_norm_mean_mean", "soft_axis_alignment_cosine_abs_mean"], "derivation_rule_id": "p24_stage_daughter_localization_ambiguous_flag_v1"},
+        {"field": "persistence_fraction", "source_type": "derived", "source_artifacts": ["p23_persistence_remerge_summary_v1"], "source_fields": ["persistent_fraction"], "derivation_rule_id": "p24_stage_persistence_fraction_v1"},
+        {"field": "remerge_risk_flag", "source_type": "derived", "source_artifacts": ["p23_persistence_remerge_summary_v1"], "source_fields": ["remerge_detected_flag"], "derivation_rule_id": "p24_stage_remerge_risk_flag_v1"},
+        {"field": "persistence_window_observed_steps", "source_type": "derived", "source_artifacts": ["p23_taxonomy_readout_rows_v1"], "source_fields": ["step"], "derivation_rule_id": "p24_stage_persistence_window_observed_steps_v1"}
+      ],
+      "enum_normalization": {
+        "p1d_topology_class_allowed_values": [
+          "single_basin_compact",
+          "single_basin_rough",
+          "connected_multi_center_basin",
+          "subbasin_cluster_within_single_support",
+          "connected_two_lobe",
+          "necked_preseparation",
+          "two_basin_separated_transient",
+          "two_basin_separated_persistent",
+          "persistent_with_remerge_late",
+          "unknown",
+          "unavailable"
+        ],
+        "p1f_panel_status_allowed_values": [
+          "all_agree",
+          "mixed",
+          "mixed_with_disruption",
+          "disruption_dominant",
+          "competitive_mixed",
+          "unknown",
+          "unavailable"
+        ],
+        "redistribution_class_allowed_values": [
+          "collapse_dominant",
+          "fragmentation_dominant",
+          "mixed_with_disruption",
+          "redistribution_success",
+          "daughter_supported_redistribution",
+          "insufficient_evidence"
+        ]
+      }
+    },
+    "preflight_cross_contract_checks": {
+      "required": true,
+      "checks": [
+        "all_stage_required_fields_have_binding",
+        "window_ids_exist_in_p24_window_checkpoint_contract_v1",
+        "required_checkpoint_ids_exist_in_p24_window_checkpoint_contract_v1",
+        "redistribution_class_values_synced_with_p24_redistribution_contract_v1",
+        "campaign_horizon_satisfies_stage_window_minimums"
+      ]
+    },
+    "threshold_profile": {
+      "profile_id": "p24_stage_gate_thresholds_v1",
+      "notes": "Stage-F thresholds are intentionally strict/aspirational for first candidate labeling and may be tuned only via versioned contract update."
+    },
+    "predicate_definitions": {
+      "p24_a_growth_presence_v1": {
+        "stage_id": "A_growth",
+        "predicate_kind": "pass",
+        "reason_code": "A_GROWTH_PRESENCE_CONFIRMED",
+        "all_of": [
+          {"field": "support_presence_flag", "op": "eq", "value": true},
+          {"field": "coherence_concentration_index", "op": "ge", "value": 0.55},
+          {"field": "growth_window_net_mass_change", "op": "ge", "value": 0.05},
+          {"field": "growth_window_observed_steps", "op": "ge", "value": 20}
+        ]
+      },
+      "p24_a_diffuse_or_flat_v1": {
+        "stage_id": "A_growth",
+        "predicate_kind": "downgrade",
+        "reason_code": "A_DIFFUSE_OR_FLAT_PARENT",
+        "any_of": [
+          {"field": "support_presence_flag", "op": "eq", "value": false},
+          {"field": "coherence_concentration_index", "op": "lt", "value": 0.4},
+          {"field": "growth_window_net_mass_change", "op": "lt", "value": 0.0}
+        ]
+      },
+      "p24_a_window_too_short_v1": {
+        "stage_id": "A_growth",
+        "predicate_kind": "insufficient_evidence",
+        "reason_code": "A_WINDOW_TOO_SHORT",
+        "any_of": [
+          {"field": "growth_window_observed_steps", "op": "lt", "value": 20}
+        ]
+      },
+      "p24_b_persistence_and_structure_v1": {
+        "stage_id": "B_maturation",
+        "predicate_kind": "pass",
+        "reason_code": "B_MATURATION_CONFIRMED",
+        "all_of": [
+          {"field": "parent_persistence_fraction", "op": "ge", "value": 0.75},
+          {"field": "parent_internal_structure_score", "op": "ge", "value": 0.55},
+          {
+            "field": "p1d_topology_class",
+            "op": "enum_in",
+            "value": [
+              "single_basin_rough",
+              "connected_multi_center_basin",
+              "subbasin_cluster_within_single_support",
+              "connected_two_lobe",
+              "necked_preseparation"
+            ]
+          },
+          {"field": "maturation_window_observed_steps", "op": "ge", "value": 80}
+        ]
+      },
+      "p24_b_fragile_parent_v1": {
+        "stage_id": "B_maturation",
+        "predicate_kind": "downgrade",
+        "reason_code": "B_FRAGILE_PARENT_REGIME",
+        "any_of": [
+          {"field": "parent_persistence_fraction", "op": "lt", "value": 0.55},
+          {"field": "parent_internal_structure_score", "op": "lt", "value": 0.35}
+        ]
+      },
+      "p24_b_not_enough_tail_v1": {
+        "stage_id": "B_maturation",
+        "predicate_kind": "insufficient_evidence",
+        "reason_code": "B_TAIL_TOO_SHORT",
+        "any_of": [
+          {"field": "maturation_window_observed_steps", "op": "lt", "value": 80}
+        ]
+      },
+      "p24_c_differentiation_present_v1": {
+        "stage_id": "C_differentiation",
+        "predicate_kind": "pass",
+        "reason_code": "C_DIFFERENTIATION_CONFIRMED",
+        "all_of": [
+          {
+            "field": "p1d_topology_class",
+            "op": "enum_in",
+            "value": [
+              "connected_multi_center_basin",
+              "subbasin_cluster_within_single_support",
+              "connected_two_lobe",
+              "necked_preseparation",
+              "two_basin_separated_transient",
+              "two_basin_separated_persistent"
+            ]
+          },
+          {"field": "internal_differentiation_flag", "op": "eq", "value": true},
+          {"field": "differentiation_persistence_steps", "op": "ge", "value": 6},
+          {"field": "differentiation_window_observed_steps", "op": "ge", "value": 40}
+        ],
+        "any_of": [
+          {"field": "primitive_ridge_count", "op": "ge", "value": 1},
+          {"field": "primitive_valley_channel_count", "op": "ge", "value": 1}
+        ]
+      },
+      "p24_c_single_blob_only_v1": {
+        "stage_id": "C_differentiation",
+        "predicate_kind": "downgrade",
+        "reason_code": "C_SINGLE_BLOB_ONLY",
+        "all_of": [
+          {"field": "internal_differentiation_flag", "op": "eq", "value": false},
+          {
+            "field": "p1d_topology_class",
+            "op": "enum_in",
+            "value": ["single_basin_compact", "single_basin_rough"]
+          }
+        ]
+      },
+      "p24_c_topology_ambiguous_v1": {
+        "stage_id": "C_differentiation",
+        "predicate_kind": "insufficient_evidence",
+        "reason_code": "C_TOPOLOGY_AMBIGUOUS",
+        "any_of": [
+          {"field": "p1d_topology_class", "op": "eq", "value": "unknown"},
+          {"field": "p1d_topology_class", "op": "eq", "value": "unavailable"},
+          {"field": "differentiation_window_observed_steps", "op": "lt", "value": 40}
+        ]
+      },
+      "p24_d_semantic_bifurcation_active_v1": {
+        "stage_id": "D_bifurcation_activation",
+        "predicate_kind": "pass",
+        "reason_code": "D_BIFURCATION_ACTIVATION_CONFIRMED",
+        "all_of": [
+          {"field": "split_semantic_executed_count", "op": "ge", "value": 1},
+          {"field": "split_epoch_present_flag", "op": "eq", "value": true},
+          {"field": "probe_split_clean_or_exempt_flag", "op": "eq", "value": true},
+          {"field": "bifurcation_onset_window_observed_steps", "op": "ge", "value": 30}
+        ],
+        "any_of": [
+          {"field": "topology_transition_detected_flag", "op": "eq", "value": true},
+          {
+            "field": "p1d_topology_class",
+            "op": "enum_in",
+            "value": [
+              "necked_preseparation",
+              "two_basin_separated_transient",
+              "two_basin_separated_persistent"
+            ]
+          }
+        ]
+      },
+      "p24_d_semantic_only_no_transition_v1": {
+        "stage_id": "D_bifurcation_activation",
+        "predicate_kind": "downgrade",
+        "reason_code": "D_SEMANTIC_ONLY_NO_TOPOLOGY_TRANSITION",
+        "all_of": [
+          {"field": "split_semantic_executed_count", "op": "ge", "value": 1},
+          {"field": "topology_transition_detected_flag", "op": "eq", "value": false},
+          {
+            "field": "p1d_topology_class",
+            "op": "enum_in",
+            "value": [
+              "single_basin_compact",
+              "single_basin_rough",
+              "connected_multi_center_basin",
+              "subbasin_cluster_within_single_support",
+              "connected_two_lobe"
+            ]
+          }
+        ]
+      },
+      "p24_d_activation_window_missing_v1": {
+        "stage_id": "D_bifurcation_activation",
+        "predicate_kind": "insufficient_evidence",
+        "reason_code": "D_ACTIVATION_WINDOW_MISSING",
+        "any_of": [
+          {"field": "split_epoch_present_flag", "op": "eq", "value": false},
+          {"field": "bifurcation_onset_window_observed_steps", "op": "lt", "value": 30}
+        ]
+      },
+      "p24_e_redistribution_success_v1": {
+        "stage_id": "E_redistribution_outcome",
+        "predicate_kind": "pass",
+        "reason_code": "E_REDISTRIBUTION_SUCCESS_CONFIRMED",
+        "all_of": [
+          {"field": "redistribution_class", "op": "enum_in", "value": ["redistribution_success", "daughter_supported_redistribution"]},
+          {"field": "collapse_flag", "op": "eq", "value": false},
+          {"field": "fragmentation_flag", "op": "eq", "value": false},
+          {"field": "post_split_support_retained_fraction", "op": "ge", "value": 0.4},
+          {"field": "redistribution_window_observed_steps", "op": "ge", "value": 80}
+        ],
+        "any_of": [
+          {"field": "p1f_panel_status", "op": "enum_in", "value": ["all_agree", "mixed", "mixed_with_disruption"]},
+          {"field": "p1f_panel_status", "op": "eq", "value": "competitive_mixed"}
+        ]
+      },
+      "p24_e_collapse_or_fragmentation_v1": {
+        "stage_id": "E_redistribution_outcome",
+        "predicate_kind": "downgrade",
+        "reason_code": "E_COLLAPSE_OR_FRAGMENTATION",
+        "any_of": [
+          {"field": "redistribution_class", "op": "enum_in", "value": ["collapse_dominant", "fragmentation_dominant"]},
+          {"field": "collapse_flag", "op": "eq", "value": true},
+          {"field": "fragmentation_flag", "op": "eq", "value": true},
+          {"field": "post_split_support_retained_fraction", "op": "lt", "value": 0.25}
+        ]
+      },
+      "p24_e_insufficient_post_window_v1": {
+        "stage_id": "E_redistribution_outcome",
+        "predicate_kind": "insufficient_evidence",
+        "reason_code": "E_POST_SPLIT_WINDOW_TOO_SHORT",
+        "any_of": [
+          {"field": "redistribution_window_observed_steps", "op": "lt", "value": 80},
+          {"field": "redistribution_class", "op": "eq", "value": "mixed_with_disruption"},
+          {"field": "redistribution_class", "op": "eq", "value": "insufficient_evidence"}
+        ]
+      },
+      "p24_f_strong_persistence_candidate_v1": {
+        "stage_id": "F_strong_persistence_autonomy",
+        "predicate_kind": "pass",
+        "reason_code": "F_PERSISTENCE_AUTONOMY_CANDIDATE_CONFIRMED",
+        "all_of": [
+          {"field": "long_horizon_observed_steps", "op": "ge", "value": 200},
+          {"field": "daughter_body_count_supported", "op": "ge", "value": 2},
+          {"field": "daughter_independence_score", "op": "ge", "value": 0.6},
+          {"field": "persistence_fraction", "op": "ge", "value": 0.8},
+          {"field": "remerge_risk_flag", "op": "eq", "value": false},
+          {"field": "persistence_window_observed_steps", "op": "ge", "value": 200}
+        ]
+      },
+      "p24_f_single_remnant_or_remerge_v1": {
+        "stage_id": "F_strong_persistence_autonomy",
+        "predicate_kind": "downgrade",
+        "reason_code": "F_SINGLE_REMNANT_OR_REMERGE_RISK",
+        "any_of": [
+          {"field": "daughter_body_count_supported", "op": "lt", "value": 2},
+          {"field": "daughter_independence_score", "op": "lt", "value": 0.4},
+          {"field": "persistence_fraction", "op": "lt", "value": 0.6},
+          {"field": "remerge_risk_flag", "op": "eq", "value": true}
+        ]
+      },
+      "p24_f_tail_insufficient_v1": {
+        "stage_id": "F_strong_persistence_autonomy",
+        "predicate_kind": "insufficient_evidence",
+        "reason_code": "F_PERSISTENCE_TAIL_TOO_SHORT",
+        "any_of": [
+          {"field": "long_horizon_observed_steps", "op": "lt", "value": 200},
+          {"field": "persistence_window_observed_steps", "op": "lt", "value": 200}
+        ]
+      },
+      "p24_f_daughter_localization_missing_v1": {
+        "stage_id": "F_strong_persistence_autonomy",
+        "predicate_kind": "insufficient_evidence",
+        "reason_code": "F_DAUGHTER_LOCALIZATION_INPUT_MISSING_OR_AMBIGUOUS",
+        "any_of": [
+          {"field": "daughter_localization_source_present_flag", "op": "eq", "value": false},
+          {"field": "daughter_localization_ambiguous_flag", "op": "eq", "value": true}
+        ]
+      }
+    },
+    "stages": {
+      "A_growth": {
+        "required_upstream_fields": [
+          "support_presence_flag",
+          "coherence_concentration_index",
+          "growth_window_net_mass_change",
+          "growth_window_observed_steps"
+        ],
+        "pass_rule_ids": ["p24_a_growth_presence_v1"],
+        "downgrade_rule_ids": ["p24_a_diffuse_or_flat_v1"],
+        "insufficient_evidence_rule_ids": ["p24_a_window_too_short_v1"],
+        "required_window_id": "growth_window",
+        "required_reruns": 2
+      },
+      "B_maturation": {
+        "required_upstream_fields": [
+          "parent_persistence_fraction",
+          "parent_internal_structure_score",
+          "p1d_topology_class",
+          "maturation_window_observed_steps"
+        ],
+        "pass_rule_ids": ["p24_b_persistence_and_structure_v1"],
+        "downgrade_rule_ids": ["p24_b_fragile_parent_v1"],
+        "insufficient_evidence_rule_ids": ["p24_b_not_enough_tail_v1"],
+        "required_window_id": "maturation_window",
+        "required_reruns": 2
+      },
+      "C_differentiation": {
+        "required_upstream_fields": [
+          "p1d_topology_class",
+          "internal_differentiation_flag",
+          "primitive_ridge_count",
+          "primitive_valley_channel_count",
+          "differentiation_persistence_steps",
+          "differentiation_window_observed_steps"
+        ],
+        "pass_rule_ids": ["p24_c_differentiation_present_v1"],
+        "downgrade_rule_ids": ["p24_c_single_blob_only_v1"],
+        "insufficient_evidence_rule_ids": ["p24_c_topology_ambiguous_v1"],
+        "required_window_id": "differentiation_window",
+        "required_reruns": 2
+      },
+      "D_bifurcation_activation": {
+        "required_upstream_fields": [
+          "split_semantic_executed_count",
+          "split_epoch_present_flag",
+          "topology_transition_detected_flag",
+          "probe_split_clean_or_exempt_flag",
+          "p1d_topology_class",
+          "bifurcation_onset_window_observed_steps"
+        ],
+        "pass_rule_ids": ["p24_d_semantic_bifurcation_active_v1"],
+        "downgrade_rule_ids": ["p24_d_semantic_only_no_transition_v1"],
+        "insufficient_evidence_rule_ids": ["p24_d_activation_window_missing_v1"],
+        "required_window_id": "bifurcation_onset_window",
+        "required_reruns": 2
+      },
+      "E_redistribution_outcome": {
+        "required_upstream_fields": [
+          "redistribution_class",
+          "p1f_panel_status",
+          "collapse_flag",
+          "fragmentation_flag",
+          "post_split_support_retained_fraction",
+          "redistribution_window_observed_steps"
+        ],
+        "pass_rule_ids": ["p24_e_redistribution_success_v1"],
+        "downgrade_rule_ids": ["p24_e_collapse_or_fragmentation_v1"],
+        "insufficient_evidence_rule_ids": ["p24_e_insufficient_post_window_v1"],
+        "required_window_id": "redistribution_window",
+        "required_reruns": 2
+      },
+      "F_strong_persistence_autonomy": {
+        "required_upstream_fields": [
+          "redistribution_class",
+          "redistribution_insufficient_evidence_flag",
+          "redistribution_reason_codes",
+          "redistribution_decision_row_digest",
+          "long_horizon_observed_steps",
+          "daughter_body_count_supported",
+          "daughter_independence_score",
+          "daughter_localization_source_present_flag",
+          "daughter_localization_ambiguous_flag",
+          "persistence_fraction",
+          "remerge_risk_flag",
+          "persistence_window_observed_steps"
+        ],
+        "pass_rule_ids": ["p24_f_strong_persistence_candidate_v1"],
+        "downgrade_rule_ids": ["p24_f_single_remnant_or_remerge_v1"],
+        "insufficient_evidence_rule_ids": ["p24_f_tail_insufficient_v1", "p24_f_daughter_localization_missing_v1"],
+        "required_window_id": "persistence_window",
+        "required_reruns": 3
+      }
+    },
+    "skip_stage_forbidden": true,
+    "stage_promotion_requires_all_pass_predicates": true,
+    "stage_promotion_blocks_on_any_downgrade_predicate": true,
+    "stage_promotion_blocks_on_any_insufficient_evidence_predicate": true,
+    "required_stage_row_fields": [
+      "campaign_id",
+      "stage_id",
+      "window_id",
+      "triggered_pass_rule_ids",
+      "triggered_downgrade_rule_ids",
+      "triggered_insufficient_evidence_rule_ids",
+      "triggered_reason_codes",
+      "required_upstream_fields_present_flag",
+      "rerun_stability_check_passed_flag",
+      "stage_status"
+    ]
+  }
+}

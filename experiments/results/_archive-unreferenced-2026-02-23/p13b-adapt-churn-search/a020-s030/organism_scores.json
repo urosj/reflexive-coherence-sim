@@ -1,0 +1,165 @@
+{
+  "classifier_block": {
+    "confidence": 0.124999999875,
+    "details": {
+      "confidence": 0.124999999875,
+      "features": {
+        "corr_RM_Rg_full": NaN,
+        "corr_RM_Rg_tail": NaN,
+        "delta_Hn_full": 0.0014422744379923857,
+        "delta_Hn_tail": -0.0005325372106886883,
+        "delta_RM_full": 0.0,
+        "delta_RM_tail": 0.0,
+        "delta_Rg_full": 23.671980062605588,
+        "delta_Rg_tail": 0.5338452566101353,
+        "delta_p2r_full": -0.5032307589128584,
+        "delta_p2r_tail": -0.06312699883130612,
+        "mask_churn_fullrun_mean": 0.0,
+        "mask_churn_max": 0.0,
+        "mask_churn_tail_median": 0.0,
+        "slope_Hn_full": 3.381936695399647e-05,
+        "slope_Hn_tail": -3.1236338365218335e-05,
+        "slope_RM_full": 0.0,
+        "slope_RM_tail": 0.0,
+        "slope_Rg_full": 0.3434534969130218,
+        "slope_Rg_tail": 0.07169142218033826,
+        "slope_p2r_full": -0.006552536619489928,
+        "slope_p2r_tail": -0.0039029321803914574
+      },
+      "fp_mask_available": true,
+      "fp_mask_evidence_source": "telemetry",
+      "fp_mask_is_synthetic": false,
+      "fp_mode_evidence_missing": [],
+      "margins": {
+        "domain_corr": NaN,
+        "domain_rg": -0.5438452566101353,
+        "domain_rm": -0.001,
+        "internal_hn": -0.0004674627893113117,
+        "internal_p2r": -0.16312699883130613,
+        "internal_rg": -0.5438452566101353,
+        "internal_rm_flat": 0.001,
+        "mixed_rg": -0.5438452566101353,
+        "mixed_rm": -0.001,
+        "mixed_shape": -0.0004674627893113117
+      },
+      "mode": "undetermined",
+      "mode_scores": {
+        "domain_contractile": 0.0,
+        "internal_implosion": 0.24999999975,
+        "mixed": 0.0
+      },
+      "paths": {
+        "artifact_dir": "outputs/p13b-adapt-churn-search/a020-s030",
+        "classifier_json": "outputs/p13b-adapt-churn-search/a020-s030/classifier.json",
+        "field_scores_json": "outputs/p13b-adapt-churn-search/a020-s030/field_scores.json",
+        "field_series_npz": "outputs/p13b-adapt-churn-search/a020-s030/field_series.npz"
+      },
+      "tail_fraction": 0.25,
+      "thresholds": {
+        "corr_min": 0.6,
+        "delta_hn_thr": 0.001,
+        "delta_p2r_thr": 0.1,
+        "delta_rg_thr": 0.01,
+        "delta_rm_thr": 0.001
+      },
+      "undetermined_reason": [
+        "mask_static",
+        "no_strong_Rg_slope",
+        "no_peakiness_rise",
+        "no_entropy_drop"
+      ]
+    },
+    "mode": "undetermined"
+  },
+  "components": {
+    "Aq_tail_cv": 0.0012164035717487666,
+    "Aq_tail_median": 0.050048828125,
+    "Hn_shortfall": 0.0,
+    "Hn_tail_median": 0.9984805877243796,
+    "Rg_tail_cv": 0.03192094539143907,
+    "Rg_tail_median": 38.11143981432883,
+    "S_edge": 0.621194256809599,
+    "S_field": 0.7747362789221326,
+    "S_morph": 0.9662296379892055,
+    "cortexJ_tail_median": 0.9105244278907776,
+    "edge_metric_value": 1.123655080795288,
+    "edge_source": "ring_tail_median",
+    "ring_tail_median": 1.123655080795288
+  },
+  "decision_org": "Pass",
+  "field_block": {
+    "metrics_full": {
+      "Aq_median": 0.050048828125,
+      "Hn_median": 0.9986389863797063,
+      "R_M_median": 0.5289277345760215,
+      "Rg_median": 30.71601973857159,
+      "cortexJ_median": 0.938376396894455,
+      "mask_churn_median": 0.0,
+      "p2r_median": 1.4833062630886498,
+      "perimeter_median": 0.078857421875,
+      "ring_median": 1.1179504990577698
+    },
+    "metrics_tail": {
+      "Aq_median": 0.050048828125,
+      "Hn_median": 0.9984805877243796,
+      "R_M_median": 0.5289277345760215,
+      "Rg_median": 38.11143981432883,
+      "cortexJ_median": 0.9105244278907776,
+      "mask_churn_median": 0.0,
+      "p2r_median": 1.4058925141969059,
+      "perimeter_median": 0.0889892578125,
+      "ring_median": 1.123655080795288
+    },
+    "n_frames": 120,
+    "primary_field_key": "post_core_pre_closure__C_field",
+    "source_field": "C_direct"
+  },
+  "hard_gate_pass": true,
+  "identity_block": {
+    "input_mode": "telemetry",
+    "metrics": {
+      "I_mass_cv": 0.22907444279501749,
+      "I_mass_mean": 1.8083333333333333,
+      "alive_frac": 0.9916666666666667,
+      "birth_events_frac": 0.016666666666666666,
+      "score": 0.64315629238934,
+      "stable_frac": 0.8166666666666667,
+      "turnover_mean_abs": 0.01680672268907563,
+      "turnover_norm": 0.0009337068160597572
+    },
+    "n_snapshots": 120,
+    "steps_first": 1,
+    "steps_last": 120
+  },
+  "margins": {
+    "margin_Aq_gate": 0.020048828125,
+    "margin_Rg_gate": 30.111439814328833,
+    "margin_score_org": 0.4982765127310724
+  },
+  "paths": {
+    "artifact_dir": "outputs/p13b-adapt-churn-search/a020-s030",
+    "classifier_json": "outputs/p13b-adapt-churn-search/a020-s030/classifier.json",
+    "field_scores_json": "outputs/p13b-adapt-churn-search/a020-s030/field_scores.json",
+    "field_series_npz": "outputs/p13b-adapt-churn-search/a020-s030/field_series.npz",
+    "organism_report_md": "outputs/p13b-adapt-churn-search/a020-s030/organism_report.md",
+    "organism_scores_json": "outputs/p13b-adapt-churn-search/a020-s030/organism_scores.json",
+    "persistence_json": "outputs/p13b-adapt-churn-search/a020-s030/persistence_score.json"
+  },
+  "schema_name": "OrganismPersistenceScore",
+  "schema_version": "13B.1.0",
+  "score_field": 0.7747362789221326,
+  "score_id": 0.64315629238934,
+  "score_org": 0.4982765127310724,
+  "thresholds": {
+    "Aq_min": 0.03,
+    "Rg_min": 8.0,
+    "edge_center": 1.0,
+    "edge_scale": 0.25,
+    "h_target": 0.8,
+    "k_aq": 2.0,
+    "k_h": 4.0,
+    "k_rg": 1.0,
+    "score_org_min": 0.0,
+    "tail_fraction": 0.25
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema_name": "P26GFamilyA9Seed2703ProbeSummary",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_29i",
+  "summary_id": "p26g_family_a9_seed2703_probe_summary_v1",
+  "purpose": "Evaluate the A9 counterpart-buffered relief candidate on seed 2703 before all-seed screening.",
+  "inputs": {
+    "prediction_record_ref": "experiments/configs/p26g_family_a9_prediction_record_v1.json",
+    "a8_summary_ref": "experiments/configs/p26g_family_a8_seed2703_probe_summary_v1.json"
+  },
+  "candidate": {
+    "candidate_id": "a9_counterpart_buffered_relief",
+    "source_ref": "configs/landscapes/p26g-family-a9-counterpart-buffered-relief-routeb-positive-v1.json",
+    "field_ref": "outputs/p26/p26g-family-a9-counterpart-buffered-relief-fields-512/positive/init_field.npz"
+  },
+  "probe_scope": {
+    "seed": 2703,
+    "perturbations": [
+      -0.025,
+      0.0,
+      0.05
+    ],
+    "steps": 600,
+    "lane": "positive",
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "detector_or_solver_changed": false
+  },
+  "probe_result": {
+    "manifest_ref": "outputs/p26/p26g-family-a9-counterpart-buffered-relief-positive-seed2703-probe-v1/campaign_manifest.json",
+    "technical_status": "pass",
+    "triplet_pass_count": 3,
+    "triplet_run_count": 3,
+    "clears_seed2703_probe": true,
+    "minimum_fractions": {
+      "event": 0.013333333333333334,
+      "action": 0.0016666666666666668,
+      "split": 0.0016666666666666668
+    },
+    "failed_runs": [],
+    "runs": [
+      {
+        "run_id": "minus025-positive-seed-2703",
+        "seed": 2703,
+        "perturbation": -0.025,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.065,
+        "appendix_c_action_seedable_action_fraction": 0.03,
+        "appendix_c_split_execution_eligible_fraction": 0.03,
+        "normal_form_authoritative_fit_ok_fraction": 0.45901639344262296,
+        "normal_form_sigma080_mu_positive_fraction": 0.03225806451612903,
+        "hook_stream": "outputs/p26/p26g-family-a9-counterpart-buffered-relief-positive-seed2703-probe-v1/minus025-positive-seed-2703/telemetry/simulation-v22-cuda-seed-2703-1777995786-248572.jsonl",
+        "pass_seed_probe_triplet": true
+      },
+      {
+        "run_id": "plus000-positive-seed-2703",
+        "seed": 2703,
+        "perturbation": 0.0,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.013333333333333334,
+        "appendix_c_action_seedable_action_fraction": 0.0016666666666666668,
+        "appendix_c_split_execution_eligible_fraction": 0.0016666666666666668,
+        "normal_form_authoritative_fit_ok_fraction": 0.4262295081967213,
+        "normal_form_sigma080_mu_positive_fraction": 0.03225806451612903,
+        "hook_stream": "outputs/p26/p26g-family-a9-counterpart-buffered-relief-positive-seed2703-probe-v1/plus000-positive-seed-2703/telemetry/simulation-v22-cuda-seed-2703-1777995786-248573.jsonl",
+        "pass_seed_probe_triplet": true
+      },
+      {
+        "run_id": "plus050-positive-seed-2703",
+        "seed": 2703,
+        "perturbation": 0.05,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.09833333333333333,
+        "appendix_c_action_seedable_action_fraction": 0.03333333333333333,
+        "appendix_c_split_execution_eligible_fraction": 0.03333333333333333,
+        "normal_form_authoritative_fit_ok_fraction": 0.4918032786885246,
+        "normal_form_sigma080_mu_positive_fraction": 0.1935483870967742,
+        "hook_stream": "outputs/p26/p26g-family-a9-counterpart-buffered-relief-positive-seed2703-probe-v1/plus050-positive-seed-2703/telemetry/simulation-v22-cuda-seed-2703-1777995786-248571.jsonl",
+        "pass_seed_probe_triplet": true
+      }
+    ]
+  },
+  "classification": "seed2703_probe_pass_promote_to_full_positive_screen",
+  "primary_findings": [
+    "A9 repaired the A8 -2.5% seed-2703 event-only failure: -2.5% seed 2703 now has nonzero event/action/split fractions.",
+    "A9 preserved +5% seed-2703 action/split eligibility.",
+    "Baseline seed 2703 is thin but nonzero, so the candidate passes the one-seed starter gate but should be watched for margin fragility in the full all-seed screen.",
+    "The counterpart-buffer hypothesis is supported for seed 2703 and should be promoted to the full 9-run positive-only robustness screen."
+  ],
+  "next_action": "Run full positive-only robustness screen across seeds 2701/2702/2703 and perturbations -2.5%, baseline, +5%.",
+  "step30_assessment": {
+    "eligible_for_step30_validation": false,
+    "reason": "A9 passed the one-seed probe, but Step-30-style validation still requires a full positive-only screen first and retained-control validation after that."
+  },
+  "claim_boundary": {
+    "claim_upgrade_allowed": false,
+    "full_step30_pass_claimed": false
+  }
+}

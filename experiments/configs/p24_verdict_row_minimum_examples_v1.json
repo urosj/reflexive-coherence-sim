@@ -1,0 +1,93 @@
+{
+  "schema_id": "p24_verdict_row_minimum_examples_schema_v1",
+  "policy_id": "p24_verdict_row_minimum_examples_v1",
+  "purpose": "Provide minimum verdict-row examples to validate provenance and re-derivation contracts before runner implementation.",
+  "intent": [
+    "Lock verdict row field names and required provenance payload.",
+    "Support schema-conformance and round-trip derivation smoke checks.",
+    "Keep campaign-level ladder overlays traceable to stage evidence."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Verdict drift is often introduced as shorthand labels without complete provenance; this fixture prevents that.",
+    "how_to_use": "Validate these rows against `p24_verdict_rows_schema_v1.json` in pre-run audits.",
+    "what_not_to_do": "Do not emit ladder classes without downgrade chain and re-derivation metadata."
+  },
+  "rows": [
+    {
+      "campaign_id": "p24_example_campaign",
+      "verdict_unit_id": "cell1_execute_candidate",
+      "startup_context": {
+        "startup_packet_hash": "startup_packet_hash_example",
+        "selected_tier": "extended",
+        "selected_prior_registry_policy_id": "p24_axis1_prior_registry_v1",
+        "selected_prior_band": "p24_axis1_prior_band_a",
+        "selected_comparator_package_id": "p24_cmp_pkg_example_v1",
+        "selected_window_profile": "p24_window_checkpoint_contract_v1",
+        "selected_checkpoint_profile": "p24_window_checkpoint_contract_v1",
+        "policy_bundle_hash": "policy_bundle_hash_example"
+      },
+      "ladder_class": "L6_redistribution_success_regime",
+      "window_id": "redistribution_window",
+      "checkpoint_id": "late_redistribution",
+      "authoritative_source_fields": [
+        "taxonomy_shape_class",
+        "division_like_separation_audit_status",
+        "reinforcement_panel_agreement_status"
+      ],
+      "runtime_enum_values": {
+        "p1d_topology_class": "two_basin_separated_persistent",
+        "division_like_separation_audit_status": "division_like_separation_supported",
+        "p1f_panel_status": "mixed_with_disruption"
+      },
+      "mapping_table_hash_or_none": "runtime_enum_mapping_hash_example",
+      "verdict_derivation_rule_id": "p24_l6_from_stage_e_pass_with_truth_gate_v1",
+      "truth_gate_helper_rule_id": "p24_truth_gate_decisive_or_promoted_rows_v1",
+      "truth_gate_evaluation": {
+        "evaluation_row_scope": "decisive_or_promoted_rows",
+        "p1d_separated_class_on_decisive_or_promoted_rows": true,
+        "division_like_audit_status_supported": true,
+        "truth_gate_passed_flag": true
+      },
+      "downgrade_precedence_rule_id": "p24_downgrade_precedence_v1",
+      "downgrade_reason_codes": [],
+      "downgrade_chain": [],
+      "rederivation_metadata": {
+        "canonicalization_profile_id": "p24_stage_canonicalization_v1",
+        "input_row_digests": [
+          "example_digest_a",
+          "example_digest_b",
+          "example_digest_c",
+          "example_digest_d",
+          "example_digest_e"
+        ],
+        "rederivation_check_passed_flag": true
+      },
+      "policy_ids": [
+        "p24_search_verdict_contract_v1",
+        "p24_stage_gate_contract_v1",
+        "p24_canonicalization_contract_v1"
+      ],
+      "comparator_package_id": "p24_cmp_pkg_example_v1",
+      "comparator_family_ids_present": [
+        "baseline_neutral",
+        "neighbor_failure",
+        "adapt_pair",
+        "candidate_vs_near_miss"
+      ],
+      "comparator_minimum_set_satisfied_flag": true,
+      "comparator_interpretation_delta_note": "candidate survives baseline/neighbor/adapt contrast; near-miss lacks redistribution retention.",
+      "expansion_wave_id": "wave_002",
+      "expansion_step_index": 2,
+      "branch_status": "band_frozen_for_deepening",
+      "search_budget_profile_id": "p24_search_budget_profile_v1",
+      "inside_prior_band_flag": false,
+      "prior_band_exit_reason_code": "axis_I_radius_increase",
+      "prior_source_ids": [
+        "p14",
+        "p18",
+        "p19"
+      ],
+      "verdict_row_digest": "example_verdict_digest_l6"
+    }
+  ]
+}

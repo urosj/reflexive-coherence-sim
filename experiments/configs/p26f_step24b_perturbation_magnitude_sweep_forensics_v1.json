@@ -1,0 +1,499 @@
+{
+  "schema_name": "P26FStep24BPerturbationMagnitudeSweepForensics",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26f_step_24b",
+  "baseline_summary_ref": "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+  "step24_summary_ref": "experiments/configs/p26f_p20_perturb_return_campaign_summary_step19_2_positive_v1.json",
+  "step24b_summary_refs": [
+    "experiments/configs/p26f_p20_perturb_magnitude_sweep_neg2701_batch_summary_step19_2_positive_v1.json",
+    "experiments/configs/p26f_p20_perturb_magnitude_sweep_neg_small_2702_2703_batch_summary_step19_2_positive_v1.json",
+    "experiments/configs/p26f_p20_perturb_magnitude_sweep_plus100_batch_summary_step19_2_positive_v1.json"
+  ],
+  "forensic_scope": {
+    "new_cuda_runs_for_magnitudes": [
+      -0.1,
+      -0.025,
+      -0.01,
+      0.1
+    ],
+    "reused_magnitudes": [
+      -0.05,
+      0.0,
+      0.05
+    ],
+    "omitted_magnitudes_by_design": [
+      0.01,
+      0.025
+    ],
+    "omission_reason": "+5% already established positive-side useful support; +10% was run as upper-bound stress point.",
+    "detector_or_solver_changes": false,
+    "p21_spark_sensitivity_reopened": false
+  },
+  "magnitude_records": [
+    {
+      "perturbation": -0.1,
+      "source": "step24b_new_run",
+      "candidate_support_pass": false,
+      "positive_beats_holdout_seed_count": 1,
+      "control_matching_seed_count": 0,
+      "lane_metrics": {
+        "control": {
+          "event": 0.0,
+          "action": 0.0,
+          "split": 0.0,
+          "fit_ok": 0.2540983606557377,
+          "mu_positive": 0.3870967741935484,
+          "spark_pixels": 258.14166666666665
+        },
+        "positive": {
+          "event": 0.0033333333333333335,
+          "action": 0.0033333333333333335,
+          "split": 0.0033333333333333335,
+          "fit_ok": 0.6639344262295082,
+          "mu_positive": 0.3064516129032258,
+          "spark_pixels": 56.685833333333335
+        },
+        "holdout": {
+          "event": 0.0033333333333333335,
+          "action": 0.0008333333333333334,
+          "split": 0.0008333333333333334,
+          "fit_ok": 0.860655737704918,
+          "mu_positive": 0.22580645161290325,
+          "spark_pixels": 3540.889166666667
+        }
+      },
+      "seed_rows": [
+        {
+          "seed": 2701,
+          "positive_minus_holdout_event": -0.0033333333333333335,
+          "positive_minus_holdout_action": 0.0016666666666666668,
+          "positive_minus_holdout_split": 0.0016666666666666668,
+          "control_leakage_present": false,
+          "positive_beats_holdout_all_three_surfaces": false
+        },
+        {
+          "seed": 2702,
+          "positive_minus_holdout_event": 0.0033333333333333335,
+          "positive_minus_holdout_action": 0.0033333333333333335,
+          "positive_minus_holdout_split": 0.0033333333333333335,
+          "control_leakage_present": false,
+          "positive_beats_holdout_all_three_surfaces": true
+        }
+      ],
+      "label": "minus100"
+    },
+    {
+      "perturbation": -0.05,
+      "source": "step24_reused",
+      "candidate_support_pass": false,
+      "positive_beats_holdout_seed_count": 1,
+      "control_matching_seed_count": 2,
+      "lane_metrics": {
+        "control": {
+          "event": 0.005555555555555556,
+          "action": 0.0016666666666666668,
+          "split": 0.0016666666666666668,
+          "fit_ok": 0.6065573770491803,
+          "mu_positive": 0.4838709677419355,
+          "spark_pixels": 488.83833333333337
+        },
+        "positive": {
+          "event": 0.015555555555555557,
+          "action": 0.01,
+          "split": 0.01,
+          "fit_ok": 0.6229508196721311,
+          "mu_positive": 0.38709677419354843,
+          "spark_pixels": 47.666111111111114
+        },
+        "holdout": {
+          "event": 0.02888888888888889,
+          "action": 0.014444444444444446,
+          "split": 0.014444444444444446,
+          "fit_ok": 0.5191256830601093,
+          "mu_positive": 0.21505376344086022,
+          "spark_pixels": 206.8061111111111
+        }
+      },
+      "seed_rows": [
+        {
+          "seed": 2701,
+          "positive_minus_holdout_event": -0.043333333333333335,
+          "positive_minus_holdout_action": -0.02333333333333333,
+          "positive_minus_holdout_split": -0.02333333333333333,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": false
+        },
+        {
+          "seed": 2702,
+          "positive_minus_holdout_event": -0.006666666666666668,
+          "positive_minus_holdout_action": 0.003333333333333334,
+          "positive_minus_holdout_split": 0.003333333333333334,
+          "control_leakage_present": false,
+          "positive_beats_holdout_all_three_surfaces": false
+        },
+        {
+          "seed": 2703,
+          "positive_minus_holdout_event": 0.01,
+          "positive_minus_holdout_action": 0.006666666666666666,
+          "positive_minus_holdout_split": 0.006666666666666666,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": true
+        }
+      ],
+      "label": "minus050"
+    },
+    {
+      "perturbation": -0.025,
+      "source": "step24b_new_run",
+      "candidate_support_pass": false,
+      "positive_beats_holdout_seed_count": 3,
+      "control_matching_seed_count": 3,
+      "lane_metrics": {
+        "control": {
+          "event": 0.01,
+          "action": 0.0044444444444444444,
+          "split": 0.0044444444444444444,
+          "fit_ok": 0.6174863387978142,
+          "mu_positive": 0.27956989247311825,
+          "spark_pixels": 182.545
+        },
+        "positive": {
+          "event": 0.04833333333333334,
+          "action": 0.02611111111111111,
+          "split": 0.02611111111111111,
+          "fit_ok": 0.6775956284153005,
+          "mu_positive": 0.39784946236559143,
+          "spark_pixels": 40.965
+        },
+        "holdout": {
+          "event": 0.0033333333333333335,
+          "action": 0.0,
+          "split": 0.0,
+          "fit_ok": 0.5683060109289618,
+          "mu_positive": 0.21505376344086025,
+          "spark_pixels": 225.3422222222222
+        }
+      },
+      "seed_rows": [
+        {
+          "seed": 2701,
+          "positive_minus_holdout_event": 0.03666666666666667,
+          "positive_minus_holdout_action": 0.016666666666666666,
+          "positive_minus_holdout_split": 0.016666666666666666,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": true
+        },
+        {
+          "seed": 2702,
+          "positive_minus_holdout_event": 0.0033333333333333335,
+          "positive_minus_holdout_action": 0.005,
+          "positive_minus_holdout_split": 0.005,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": true
+        },
+        {
+          "seed": 2703,
+          "positive_minus_holdout_event": 0.095,
+          "positive_minus_holdout_action": 0.056666666666666664,
+          "positive_minus_holdout_split": 0.056666666666666664,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": true
+        }
+      ],
+      "label": "minus025"
+    },
+    {
+      "perturbation": -0.01,
+      "source": "step24b_new_run",
+      "candidate_support_pass": false,
+      "positive_beats_holdout_seed_count": 3,
+      "control_matching_seed_count": 3,
+      "lane_metrics": {
+        "control": {
+          "event": 0.006666666666666667,
+          "action": 0.0033333333333333335,
+          "split": 0.0033333333333333335,
+          "fit_ok": 0.273224043715847,
+          "mu_positive": 0.3333333333333333,
+          "spark_pixels": 74.50833333333333
+        },
+        "positive": {
+          "event": 0.10111111111111111,
+          "action": 0.04888888888888889,
+          "split": 0.04888888888888889,
+          "fit_ok": 0.6229508196721311,
+          "mu_positive": 0.5698924731182796,
+          "spark_pixels": 37.62555555555556
+        },
+        "holdout": {
+          "event": 0.0033333333333333335,
+          "action": 0.0022222222222222222,
+          "split": 0.0022222222222222222,
+          "fit_ok": 0.6010928961748633,
+          "mu_positive": 0.3010752688172043,
+          "spark_pixels": 176.89777777777775
+        }
+      },
+      "seed_rows": [
+        {
+          "seed": 2701,
+          "positive_minus_holdout_event": 0.09666666666666668,
+          "positive_minus_holdout_action": 0.043333333333333335,
+          "positive_minus_holdout_split": 0.043333333333333335,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": true
+        },
+        {
+          "seed": 2702,
+          "positive_minus_holdout_event": 0.09833333333333334,
+          "positive_minus_holdout_action": 0.043333333333333335,
+          "positive_minus_holdout_split": 0.043333333333333335,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": true
+        },
+        {
+          "seed": 2703,
+          "positive_minus_holdout_event": 0.09833333333333334,
+          "positive_minus_holdout_action": 0.05333333333333334,
+          "positive_minus_holdout_split": 0.05333333333333334,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": true
+        }
+      ],
+      "label": "minus010"
+    },
+    {
+      "perturbation": 0.0,
+      "source": "step19_2_baseline_reused",
+      "candidate_support_pass": true,
+      "positive_beats_holdout_seed_count": 3,
+      "control_matching_seed_count": 0,
+      "lane_metrics": {
+        "control": {
+          "event": 0.0,
+          "action": 0.0,
+          "split": 0.0,
+          "fit_ok": 0.48087431693989074,
+          "mu_positive": 0.21505376344086022,
+          "spark_pixels": 81.28722222222223
+        },
+        "positive": {
+          "event": 0.04555555555555555,
+          "action": 0.02388888888888889,
+          "split": 0.02388888888888889,
+          "fit_ok": 0.6120218579234972,
+          "mu_positive": 0.5591397849462366,
+          "spark_pixels": 41.620000000000005
+        },
+        "holdout": {
+          "event": 0.0022222222222222222,
+          "action": 0.0011111111111111111,
+          "split": 0.0011111111111111111,
+          "fit_ok": 0.5245901639344263,
+          "mu_positive": 0.2903225806451613,
+          "spark_pixels": 104.52111111111111
+        }
+      },
+      "seed_rows": [
+        {
+          "seed": 2701,
+          "positive_minus_holdout_event": 0.03,
+          "positive_minus_holdout_action": 0.016666666666666666,
+          "positive_minus_holdout_split": 0.016666666666666666,
+          "control_leakage_present": false,
+          "positive_beats_holdout_all_three_surfaces": true
+        },
+        {
+          "seed": 2702,
+          "positive_minus_holdout_event": 0.07,
+          "positive_minus_holdout_action": 0.035,
+          "positive_minus_holdout_split": 0.035,
+          "control_leakage_present": false,
+          "positive_beats_holdout_all_three_surfaces": true
+        },
+        {
+          "seed": 2703,
+          "positive_minus_holdout_event": 0.03,
+          "positive_minus_holdout_action": 0.016666666666666666,
+          "positive_minus_holdout_split": 0.016666666666666666,
+          "control_leakage_present": false,
+          "positive_beats_holdout_all_three_surfaces": true
+        }
+      ]
+    },
+    {
+      "perturbation": 0.05,
+      "source": "step24_reused",
+      "candidate_support_pass": false,
+      "positive_beats_holdout_seed_count": 3,
+      "control_matching_seed_count": 2,
+      "lane_metrics": {
+        "control": {
+          "event": 0.0044444444444444444,
+          "action": 0.0016666666666666668,
+          "split": 0.0016666666666666668,
+          "fit_ok": 0.6666666666666666,
+          "mu_positive": 0.3010752688172043,
+          "spark_pixels": 91.06388888888888
+        },
+        "positive": {
+          "event": 0.027777777777777776,
+          "action": 0.01611111111111111,
+          "split": 0.01611111111111111,
+          "fit_ok": 0.6120218579234973,
+          "mu_positive": 0.4731182795698925,
+          "spark_pixels": 35.42333333333333
+        },
+        "holdout": {
+          "event": 0.01,
+          "action": 0.0022222222222222222,
+          "split": 0.0022222222222222222,
+          "fit_ok": 0.5901639344262295,
+          "mu_positive": 0.6236559139784946,
+          "spark_pixels": 206.04777777777778
+        }
+      },
+      "seed_rows": [
+        {
+          "seed": 2701,
+          "positive_minus_holdout_event": 0.02333333333333333,
+          "positive_minus_holdout_action": 0.018333333333333333,
+          "positive_minus_holdout_split": 0.018333333333333333,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": true
+        },
+        {
+          "seed": 2702,
+          "positive_minus_holdout_event": 0.02333333333333333,
+          "positive_minus_holdout_action": 0.018333333333333333,
+          "positive_minus_holdout_split": 0.018333333333333333,
+          "control_leakage_present": false,
+          "positive_beats_holdout_all_three_surfaces": true
+        },
+        {
+          "seed": 2703,
+          "positive_minus_holdout_event": 0.006666666666666666,
+          "positive_minus_holdout_action": 0.005,
+          "positive_minus_holdout_split": 0.005,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": true
+        }
+      ],
+      "label": "plus050"
+    },
+    {
+      "perturbation": 0.1,
+      "source": "step24b_new_run",
+      "candidate_support_pass": false,
+      "positive_beats_holdout_seed_count": 1,
+      "control_matching_seed_count": 2,
+      "lane_metrics": {
+        "control": {
+          "event": 0.007777777777777778,
+          "action": 0.0033333333333333335,
+          "split": 0.0033333333333333335,
+          "fit_ok": 0.6502732240437158,
+          "mu_positive": 0.23655913978494625,
+          "spark_pixels": 192.66722222222222
+        },
+        "positive": {
+          "event": 0.017777777777777778,
+          "action": 0.011111111111111112,
+          "split": 0.011111111111111112,
+          "fit_ok": 0.6448087431693988,
+          "mu_positive": 0.26881720430107525,
+          "spark_pixels": 33.449444444444445
+        },
+        "holdout": {
+          "event": 0.012222222222222223,
+          "action": 0.002777777777777778,
+          "split": 0.002777777777777778,
+          "fit_ok": 0.5846994535519126,
+          "mu_positive": 0.2795698924731183,
+          "spark_pixels": 125.39277777777778
+        }
+      },
+      "seed_rows": [
+        {
+          "seed": 2701,
+          "positive_minus_holdout_event": 0.026666666666666665,
+          "positive_minus_holdout_action": 0.023333333333333334,
+          "positive_minus_holdout_split": 0.023333333333333334,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": true
+        },
+        {
+          "seed": 2702,
+          "positive_minus_holdout_event": -0.009999999999999998,
+          "positive_minus_holdout_action": -0.0016666666666666666,
+          "positive_minus_holdout_split": -0.0016666666666666666,
+          "control_leakage_present": false,
+          "positive_beats_holdout_all_three_surfaces": false
+        },
+        {
+          "seed": 2703,
+          "positive_minus_holdout_event": 0.0,
+          "positive_minus_holdout_action": 0.003333333333333333,
+          "positive_minus_holdout_split": 0.003333333333333333,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": false
+        }
+      ],
+      "label": "plus100"
+    }
+  ],
+  "classification": {
+    "classification": "bounded_amplitude_window_with_control_leakage",
+    "candidate_support_interval_among_sampled_points": {
+      "min_perturbation": 0.0,
+      "max_perturbation": 0.0
+    },
+    "discrimination_interval_among_sampled_points": {
+      "min_perturbation": -0.025,
+      "max_perturbation": 0.05
+    },
+    "failing_negative_magnitudes": [
+      -0.1,
+      -0.05
+    ],
+    "failing_positive_magnitudes": [
+      0.1
+    ],
+    "magnitudes_with_control_leakage": [
+      -0.05,
+      -0.025,
+      -0.01,
+      0.05,
+      0.1
+    ],
+    "claim_support_allowed": false
+  },
+  "geometry_loading_interpretation": {
+    "finding": "geometry_support_is_necessary_but_not_sufficient",
+    "field_loading_requirement": "c0_mass_must_match_the_authored_geometry_support_window",
+    "sampled_discrimination_window": {
+      "min_perturbation": -0.025,
+      "max_perturbation": 0.05
+    },
+    "underloaded_failure_points": [
+      -0.1,
+      -0.05
+    ],
+    "overloaded_failure_points": [
+      0.1
+    ],
+    "interpretation": "The same basin/ridge/valley scaffold does not determine detector-legible topology by itself. The initialized C0 field mass must be compatible with that scaffold: underloading weakens or reverses positive support, while overloading smears the intended support/separatrix contrast.",
+    "p26_implication": "PDE-RC representation adequacy should treat source geometry and initialized field loading as a coupled geometry-plus-mass condition for descriptor-localized phenomenology.",
+    "claim_support_allowed": false
+  },
+  "step25_implication": {
+    "p20_bridge_status_should_be": "available_partial_support_diagnostic",
+    "remaining_blocker_should_include": "p20_geometry_loading_window_brittleness",
+    "claim_support_allowed": false
+  },
+  "non_claims": [
+    "This sweep is amplitude-only P20 sensitivity; it does not promote spark, collapse, commitment, semantic transfer, or PyGRC-equivalent graph-event language.",
+    "This sweep does not change detector thresholds or solver semantics."
+  ]
+}

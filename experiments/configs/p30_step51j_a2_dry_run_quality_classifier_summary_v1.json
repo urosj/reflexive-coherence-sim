@@ -1,0 +1,56 @@
+{
+  "checks": {
+    "a2_rows_present": true,
+    "detector_demoted": true,
+    "next_step_no_cuda": true,
+    "objects_loaded": true,
+    "source_51i_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "a2_candidate_row_count": 4,
+    "a2_rows_by_role": {
+      "control": 1,
+      "source": 1,
+      "unresolved": 2
+    },
+    "class": "top_c_a2_detector_operational_but_semantically_generic",
+    "detector_promotable": false,
+    "generic_control_or_unresolved_a2_present": true,
+    "kept_object_count_range": [
+      2,
+      8
+    ],
+    "next_step": {
+      "cuda_gate": "No CUDA until the contextual detector is defined and can be dry-run on existing dumps without threshold search.",
+      "mode": "analysis_only",
+      "purpose": "Replace generic top-C islands with a contextual object family tied to the P30 object ladder: peak, body, peak/body union, local-null body, active-null body, and carrier-background relation.",
+      "step_id": "51K",
+      "title": "Contextual Carrier Support Object Extractor Design"
+    },
+    "object_rows_by_role": {
+      "control": 8,
+      "source": 2,
+      "unresolved": 7
+    },
+    "raw_label_count_range": [
+      2,
+      507
+    ],
+    "role_balanced_enough_for_quality_warning": true,
+    "sampled_rows_by_role": {
+      "control": 1,
+      "source": 1,
+      "unresolved": 2
+    },
+    "threshold_range": [
+      0.033180687576532364,
+      0.4501604437828064
+    ]
+  },
+  "report": "outputs/p30/step51j-a2-dry-run-quality-classifier-v1/p30_step51j_a2_dry_run_quality_classifier_report.md",
+  "schema_name": "P30Step51JA2DryRunQualityClassifierConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51j-a2-dry-run-quality-classifier-v1/p30_step51j_a2_dry_run_quality_classifier_summary.json",
+  "verdict": "step51j_top_c_a2_detector_operational_but_semantically_generic_non_promoting"
+}

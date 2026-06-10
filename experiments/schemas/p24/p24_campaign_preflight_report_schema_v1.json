@@ -1,0 +1,188 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_campaign_preflight_report_schema_v1",
+  "title": "p24_campaign_preflight_report_schema_v1",
+  "description": "Schema for orchestrator preflight + routing boundary report output.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "campaign_id",
+    "generated_at_utc",
+    "mode",
+    "requested_stage_depth",
+    "preflight_status",
+    "campaign_completion_status",
+    "completion_reason_code",
+    "authoritativeness",
+    "campaign_conversion_required",
+    "stage_routing_executed",
+    "skeleton_scope_only",
+    "reached_stage_sequence",
+    "highest_reached_stage_id",
+    "runner_byproduct_stage_ids",
+    "runner_byproduct_non_authoritative_for_campaign_scope",
+    "default_resolution_source",
+    "resolved_paths",
+    "check_rows",
+    "reason_codes",
+    "errors",
+    "warnings",
+    "all_pass",
+    "blocked_state_minimal_pack_required",
+    "blocked_state_minimal_pack_emitted"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p24_campaign_preflight_report_v1"
+    },
+    "policy_id": {"type": "string"},
+    "campaign_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "mode": {
+      "type": "string",
+      "enum": ["campaign", "probe"]
+    },
+    "requested_stage_depth": {
+      "type": "string",
+      "enum": ["AB", "CD", "E", "F"]
+    },
+    "preflight_status": {
+      "type": "string",
+      "enum": ["pass", "blocked"]
+    },
+    "campaign_completion_status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "blocked",
+        "partial",
+        "failed_preflight"
+      ]
+    },
+    "completion_reason_code": {
+      "type": "string",
+      "enum": [
+        "SKELETON_SCOPE_ONLY",
+        "FAILED_PREFLIGHT",
+        "ROUTED_TO_TARGET_DEPTH",
+        "ROUTED_PARTIAL",
+        "ROUTED_BLOCKED",
+        "CANONICAL_OUTPUT_PACK_INCOMPLETE",
+        "SCHEMA_VALIDATION_FAILED"
+      ]
+    },
+    "authoritativeness": {
+      "type": "string",
+      "enum": [
+        "authoritative_campaign",
+        "non_authoritative_probe"
+      ]
+    },
+    "campaign_conversion_required": {"type": "boolean"},
+    "stage_routing_executed": {"type": "boolean"},
+    "skeleton_scope_only": {"type": "boolean"},
+    "reached_stage_sequence": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["A", "B", "C", "D", "E", "F"]}
+    },
+    "highest_reached_stage_id": {
+      "type": "string",
+      "enum": ["", "A", "B", "C", "D", "E", "F"]
+    },
+    "runner_byproduct_stage_ids": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["A", "B", "C", "D", "E", "F"]}
+    },
+    "runner_byproduct_non_authoritative_for_campaign_scope": {"type": "boolean"},
+    "default_resolution_source": {
+      "type": "string",
+      "enum": ["pinned_repository_canonical_only"]
+    },
+    "resolved_paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startup_packet_path",
+        "policy_bundle_path",
+        "policy_ids_path",
+        "campaign_contract_path",
+        "prior_registry_path",
+        "search_budget_contract_path",
+        "stage_gate_contract_path",
+        "control_comparator_contract_path",
+        "window_checkpoint_contract_path",
+        "canonicalization_contract_path",
+        "search_budget_governor_path"
+      ],
+      "properties": {
+        "startup_packet_path": {"type": "string"},
+        "policy_bundle_path": {"type": "string"},
+        "policy_ids_path": {"type": "string"},
+        "campaign_contract_path": {"type": "string"},
+        "prior_registry_path": {"type": "string"},
+        "search_budget_contract_path": {"type": "string"},
+        "stage_gate_contract_path": {"type": "string"},
+        "control_comparator_contract_path": {"type": "string"},
+        "window_checkpoint_contract_path": {"type": "string"},
+        "canonicalization_contract_path": {"type": "string"},
+        "search_budget_governor_path": {"type": "string"}
+      }
+    },
+    "check_rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check_id",
+          "category",
+          "passed",
+          "severity",
+          "detail"
+        ],
+        "properties": {
+          "check_id": {"type": "string"},
+          "category": {
+            "type": "string",
+            "enum": [
+              "startup",
+              "lineage",
+              "policy_bundle",
+              "prior_band",
+              "search_budget",
+              "comparator",
+              "window_checkpoint",
+              "resume"
+            ]
+          },
+          "passed": {"type": "boolean"},
+          "severity": {
+            "type": "string",
+            "enum": ["info", "warning", "error"]
+          },
+          "detail": {"type": "string"},
+          "evidence_ref": {"type": "string"}
+        }
+      }
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "errors": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "all_pass": {"type": "boolean"},
+    "blocked_state_minimal_pack_required": {"type": "boolean"},
+    "blocked_state_minimal_pack_emitted": {"type": "boolean"},
+    "notes": {"type": "string"}
+  }
+}

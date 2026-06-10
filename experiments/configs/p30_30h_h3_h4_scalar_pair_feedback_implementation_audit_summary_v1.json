@@ -1,0 +1,388 @@
+{
+  "checks": {
+    "v22_has_no_scalar_pair_feedback_mode": true,
+    "v23_checkpoint_c0_capture_present": true,
+    "v23_coupling_still_flux_modulates_j": true,
+    "v23_detector_function_present": true,
+    "v23_detector_has_policy_thresholds": true,
+    "v23_detector_uses_scalar_surface": true,
+    "v23_legacy_latch_branch_retained": true,
+    "v23_legacy_map_builder_retained": true,
+    "v23_no_pair_fail_closed_gate_present": true,
+    "v23_policy_coupling_beta_self_contained": true,
+    "v23_policy_has_required_scalar_pair_fields": true,
+    "v23_policy_mode_is_scalar_pair": true,
+    "v23_scalar_detection_enters_map_digest": true,
+    "v23_scalar_detection_payload_fields_present": true,
+    "v23_scalar_latch_branch_present": true,
+    "v23_scalar_map_builder_present": true,
+    "v23_scalar_map_metadata_present": true,
+    "v23_scalar_map_positive_bounded_coeff_present": true,
+    "v23_scalar_map_uses_pair_centroids": true,
+    "v23_semantic_layer_passes_live_c": true
+  },
+  "classification_ladder": [
+    {
+      "class_id": "p30_30h_h3_scalar_pair_detection_surface_present",
+      "definition": "v23 detects scalar-pair candidates from scalar C under scalar_pair_feedback_v1 only.",
+      "introduced_by": "P30 30H H3",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "p30_30h_h3_no_pair_fail_closed_gate_present",
+      "definition": "Scalar-pair feedback can fail closed before coupling when no eligible pair is detected.",
+      "introduced_by": "P30 30H H3",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "p30_30h_h4_scalar_pair_local_flux_map_present",
+      "definition": "v23 builds a bounded coefficient map anchored to detected scalar-pair components.",
+      "introduced_by": "P30 30H H4",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "p30_30h_h4_legacy_branch_retained",
+      "definition": "The old masked_flux_coefficients_v1 builder and flux-multiplication coupling remain present.",
+      "introduced_by": "P30 30H H4",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "p30_30h_h4_no_geometry_claim_yet",
+      "definition": "H3-H4 is an implementation audit only; no post-split geometry result is promoted.",
+      "introduced_by": "P30 30H H4",
+      "promotion_allowed": false
+    }
+  ],
+  "files": {
+    "scalar_pair_policy": "experiments/policies/v23/appendix_c_split/p23_appendix_c_split_feedback_scalar_pair_policy_v1.json",
+    "sim_v22": "simulations/active/simulation-v22-cuda.py",
+    "sim_v23": "simulations/active/simulation-v23-cuda.py"
+  },
+  "interpretation": {
+    "claim_ceiling": "This is implementation readiness for H5/H6. It does not claim pair preservation, polarity multiplication, recurrent polarity generation, or identity persistence.",
+    "h3": "Scalar-pair detection is now an isolated v23 scalar-mode gate. It reads scalar C, not J, and fails closed when no eligible pair is found.",
+    "h4": "Scalar-pair feedback now builds a bounded local coefficient map from detected component centroids and continues to couple through Jx/Jy flux modulation."
+  },
+  "intro": "30H H3-H4 implements the first runnable scalar-pair feedback surface in v23.\n\nH3 adds isolated scalar-pair detection behind scalar_pair_feedback_v1. Detection\nuses scalar C only, extracts high-C connected components, applies\npolicy-configurable thresholds, and fails closed when no eligible pair is\ndetected.\n\nH4 adds a scalar-pair-local coefficient-map builder. The map is anchored to the\ndetected scalar pair, remains bounded and positive, and continues to affect the\nPDE only through flux modulation of Jx/Jy. It does not rewrite C directly and it\ndoes not change the legacy masked_flux_coefficients_v1 branch.\n\nThis audit is static/implementation-level. It compiles code and checks policy\nsurface/source invariants, but does not dispatch a CUDA simulation. Runtime\nbehavior still needs H5 old-mode compatibility verification and H6 matched\nold/new probe rows.\n",
+  "phase_status": "h3_h4_complete",
+  "policy": {
+    "feedback_coefficient_map_contract": {
+      "coupling_beta": 0.15,
+      "deterministic_map_required": true,
+      "map_digest_emission_required": true,
+      "mode": "scalar_pair_feedback_v1",
+      "policy_id": "p23_appendix_c_scalar_pair_feedback_coefficient_map_policy_v1"
+    },
+    "scalar_pair_contract": {
+      "anchor_surface": "live_C",
+      "component_connectivity": "8",
+      "detector_mode": "high_C_component_pair_v1",
+      "detector_policy_id": "p23_scalar_pair_high_c_component_pair_policy_v1",
+      "enabled": true,
+      "fail_closed_if_pair_not_detected": true,
+      "map_neck_weight": 0.75,
+      "map_sigma_min_px": 2.0,
+      "map_sigma_multiplier": 1.5,
+      "map_union_weight": 0.25,
+      "max_centroid_separation_px": 180.0,
+      "max_components_considered": 16,
+      "min_centroid_separation_px": 4.0,
+      "min_component_pixels": 12,
+      "source_surface": "live_C",
+      "target_action": "pair_local_flux_coefficient_map",
+      "threshold_quantile": 0.985
+    },
+    "selected_mode": "scalar_pair_feedback_v1"
+  },
+  "promotion_status": "non_promoting_implementation_surface_audit",
+  "sha256": {
+    "scalar_pair_policy": "5bff602dd439c01ec847b28073946bb1ffb0ba684dd140b36089f35271cadab3",
+    "sim_v22": "eeb660415aed429e69a318e406b61fb3bacda0977cc149f617d5f512d132adb1",
+    "sim_v23": "fa88a2b4e1b7b1d5776953c264fbc0dc59027fe9b684356700ffc4a5695ae603"
+  },
+  "source_evidence": {
+    "checkpoint_c0_capture": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 4946,
+          "text": "APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_CHECKPOINT_C0_TENSOR = C.detach().clone()"
+        }
+      ],
+      "pattern": "APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_CHECKPOINT_C0_TENSOR = C.detach().clone()",
+      "present": true
+    },
+    "connected_component_policy": {
+      "hit_count": 5,
+      "hits": [
+        {
+          "line": 1499,
+          "text": "APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_COMPONENT_CONNECTIVITY = \"8\""
+        },
+        {
+          "line": 1708,
+          "text": "APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_COMPONENT_CONNECTIVITY = str("
+        },
+        {
+          "line": 1711,
+          "text": "APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_COMPONENT_CONNECTIVITY,"
+        },
+        {
+          "line": 2066,
+          "text": "if APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_COMPONENT_CONNECTIVITY not in {\"4\", \"8\"}:"
+        },
+        {
+          "line": 6146,
+          "text": "if APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_COMPONENT_CONNECTIVITY == \"4\":"
+        }
+      ],
+      "pattern": "APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_COMPONENT_CONNECTIVITY",
+      "present": true
+    },
+    "detector_function": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 6175,
+          "text": "def _detect_scalar_pair_components("
+        }
+      ],
+      "pattern": "def _detect_scalar_pair_components(",
+      "present": true
+    },
+    "detector_uses_scalar_surface": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 6177,
+          "text": "scalar_surface: torch.Tensor | None,"
+        }
+      ],
+      "pattern": "scalar_surface: torch.Tensor | None",
+      "present": true
+    },
+    "flux_modulation_only_jx": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 4325,
+          "text": "Jx = Jx * coeff_map_t"
+        }
+      ],
+      "pattern": "Jx = Jx * coeff_map_t",
+      "present": true
+    },
+    "flux_modulation_only_jy": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 4326,
+          "text": "Jy = Jy * coeff_map_t"
+        }
+      ],
+      "pattern": "Jy = Jy * coeff_map_t",
+      "present": true
+    },
+    "high_c_component_threshold": {
+      "hit_count": 7,
+      "hits": [
+        {
+          "line": 1497,
+          "text": "APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_THRESHOLD_QUANTILE = 0.985"
+        },
+        {
+          "line": 1696,
+          "text": "APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_THRESHOLD_QUANTILE = float("
+        },
+        {
+          "line": 1699,
+          "text": "APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_THRESHOLD_QUANTILE,"
+        },
+        {
+          "line": 2061,
+          "text": "APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_THRESHOLD_QUANTILE = float("
+        },
+        {
+          "line": 2062,
+          "text": "min(0.999999, max(0.0, APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_THRESHOLD_QUANTILE))"
+        },
+        {
+          "line": 6167,
+          "text": "\"threshold_quantile\": float(APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_THRESHOLD_QUANTILE),"
+        },
+        {
+          "line": 6197,
+          "text": "threshold_q = float(APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_THRESHOLD_QUANTILE)"
+        }
+      ],
+      "pattern": "APPENDIX_C_SPLIT_FEEDBACK_SCALAR_PAIR_THRESHOLD_QUANTILE",
+      "present": true
+    },
+    "legacy_latch_branch_retained": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 6426,
+          "text": "if APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_LEGACY:"
+        }
+      ],
+      "pattern": "APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_LEGACY",
+      "present": true
+    },
+    "legacy_map_builder_retained": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 6089,
+          "text": "def _build_split_feedback_maps("
+        }
+      ],
+      "pattern": "def _build_split_feedback_maps(",
+      "present": true
+    },
+    "no_pair_fail_closed_reason": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 7680,
+          "text": "\"scalar_pair_feedback:\""
+        }
+      ],
+      "pattern": "scalar_pair_feedback:",
+      "present": true
+    },
+    "scalar_detection_in_digest": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 7728,
+          "text": "coefficient_map_basis[\"scalar_pair_detection\"] = scalar_pair_detection"
+        }
+      ],
+      "pattern": "coefficient_map_basis[\"scalar_pair_detection\"]",
+      "present": true
+    },
+    "scalar_detection_payload_fields": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 7647,
+          "text": "\"appendix_c_split_feedback_scalar_pair_detected\": bool("
+        }
+      ],
+      "pattern": "appendix_c_split_feedback_scalar_pair_detected",
+      "present": true
+    },
+    "scalar_latch_branch": {
+      "hit_count": 4,
+      "hits": [
+        {
+          "line": 2007,
+          "text": "if APPENDIX_C_SPLIT_FEEDBACK_ENABLED and APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_SCALAR_PAIR:"
+        },
+        {
+          "line": 4940,
+          "text": "and APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_SCALAR_PAIR"
+        },
+        {
+          "line": 6432,
+          "text": "elif APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_SCALAR_PAIR:"
+        },
+        {
+          "line": 7626,
+          "text": "if APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_SCALAR_PAIR:"
+        }
+      ],
+      "pattern": "APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_SCALAR_PAIR",
+      "present": true
+    },
+    "scalar_map_builder": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 6322,
+          "text": "def _build_scalar_pair_feedback_maps("
+        }
+      ],
+      "pattern": "def _build_scalar_pair_feedback_maps(",
+      "present": true
+    },
+    "scalar_map_metadata": {
+      "hit_count": 4,
+      "hits": [
+        {
+          "line": 6075,
+          "text": "\"scalar_pair_map_metadata\": {},"
+        },
+        {
+          "line": 6386,
+          "text": "\"scalar_pair_map_metadata\": metadata,"
+        },
+        {
+          "line": 6409,
+          "text": "\"scalar_pair_map_metadata\": dict(state.get(\"scalar_pair_map_metadata\") or {}),"
+        },
+        {
+          "line": 6455,
+          "text": "state[\"scalar_pair_map_metadata\"] = dict(maps.get(\"scalar_pair_map_metadata\") or {})"
+        }
+      ],
+      "pattern": "scalar_pair_map_metadata",
+      "present": true
+    },
+    "scalar_map_positive_bounded_coeff": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 6371,
+          "text": "coeff = torch.clamp(1.0 - beta * target, min=max(1e-6, 1.0 - beta), max=1.0)"
+        }
+      ],
+      "pattern": "coeff = torch.clamp(1.0 - beta * target",
+      "present": true
+    },
+    "scalar_map_uses_pair_centroids": {
+      "hit_count": 4,
+      "hits": [
+        {
+          "line": 6252,
+          "text": "\"centroid_x\": cx,"
+        },
+        {
+          "line": 6284,
+          "text": "dx_c = float(comp_a[\"centroid_x\"]) - float(comp_b[\"centroid_x\"])"
+        },
+        {
+          "line": 6339,
+          "text": "ax = float(comp_a.get(\"centroid_x\") or 0.0)"
+        },
+        {
+          "line": 6341,
+          "text": "bx = float(comp_b.get(\"centroid_x\") or 0.0)"
+        }
+      ],
+      "pattern": "centroid_x",
+      "present": true
+    },
+    "semantic_layer_passes_c": {
+      "hit_count": 3,
+      "hits": [
+        {
+          "line": 7855,
+          "text": "return _apply_appendix_c_semantic_layers(payload, C=C)"
+        },
+        {
+          "line": 7857,
+          "text": "return _apply_appendix_c_semantic_layers(payload, C=C)"
+        },
+        {
+          "line": 7991,
+          "text": "return _apply_appendix_c_semantic_layers(payload, C=C)"
+        }
+      ],
+      "pattern": "_apply_appendix_c_semantic_layers(payload, C=C)",
+      "present": true
+    }
+  },
+  "step_id": "30H-H3-H4"
+}

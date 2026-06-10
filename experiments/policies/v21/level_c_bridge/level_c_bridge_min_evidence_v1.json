@@ -1,0 +1,35 @@
+{
+  "schema_id": "v21_level_c_bridge_min_evidence_v1",
+  "policy_id": "v21_level_c_bridge_min_evidence_v1",
+  "status": "scoping_only_not_claim_capable",
+  "scope": {
+    "paper": "paper21",
+    "source_level": "level_b_effective_split_phenomenology",
+    "target_level": "level_c_formal_spark_split",
+    "non_promotion": true
+  },
+  "required_evidence_families": [
+    "formal_split_certification_logic_specified",
+    "multi_packet_reproducibility_with_locked_thresholds",
+    "topology_or_basin_count_transition_witness",
+    "critical_point_or_equivalent_structural_witness",
+    "independent_falsification_and_negative_controls"
+  ],
+  "minimum_packet_count": 3,
+  "minimum_seed_count": 3,
+  "required_output_root_pattern": "outputs/S*/v21-levelc-bridge-*",
+  "forbidden_output_root_patterns": [
+    "outputs/v21-*",
+    "outputs/S*/v21-section6-*",
+    "outputs/S*/v21-gic-*"
+  ],
+  "non_goals": [
+    "Does not certify Level-C by itself.",
+    "Does not backfill Level-C semantics into existing Section-6 Level-B outputs."
+  ],
+  "next_steps": [
+    "evaluate split-certification feasibility",
+    "specify candidate basin/topology witness surfaces",
+    "design negative-control matrix before any claim-lane activation"
+  ]
+}

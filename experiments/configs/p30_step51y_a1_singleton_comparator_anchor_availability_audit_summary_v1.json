@@ -1,0 +1,53 @@
+{
+  "candidate_comparators": "outputs/p30/step51y-a1-singleton-comparator-anchor-availability-audit-v1/p30_step51y_a1_singleton_comparator_anchor_availability_audit_candidate_comparators.jsonl",
+  "checks": {
+    "all_rows_have_enough_comparator_roles": true,
+    "comparator_roles_found": true,
+    "manifest_runs_loaded": true,
+    "next_step_is_offline_extraction_if_available": true,
+    "primary_masks_available": true,
+    "source_51x_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "authority_class": "declared_source_mask_key_role_inferred_from_key",
+    "available_comparator_role_counts": {
+      "active_null_body": 18,
+      "corridor_support": 36,
+      "local_null_base_body": 9,
+      "proposal_body": 45,
+      "proposal_peak": 45,
+      "same_family_shifted_local_null_body": 9,
+      "shared_body": 9
+    },
+    "available_comparator_roles": [
+      "active_null_body",
+      "corridor_support",
+      "local_null_base_body",
+      "proposal_body",
+      "proposal_peak",
+      "same_family_shifted_local_null_body",
+      "shared_body"
+    ],
+    "class": "source_mask_comparator_anchors_available_for_offline_a1_quality_audit",
+    "next_step": {
+      "cuda_gate": "No CUDA needed unless later fixed-row context capture is required.",
+      "mode": "analysis_only_existing_dumps",
+      "purpose": "Use existing 50AI field dumps and source-mask comparator anchors to classify primary-vs-comparator singleton quality.",
+      "step_id": "51Z",
+      "title": "A1 Singleton Quality Comparator Offline Extraction"
+    },
+    "not_claimed": [
+      "quality-separated singleton support",
+      "native abundance",
+      "naturalization"
+    ],
+    "rows_with_enough_comparator_roles": 9,
+    "runs_audited": 9
+  },
+  "report": "outputs/p30/step51y-a1-singleton-comparator-anchor-availability-audit-v1/p30_step51y_a1_singleton_comparator_anchor_availability_audit_report.md",
+  "schema_name": "P30Step51YA1SingletonComparatorAnchorAvailabilityAuditConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51y-a1-singleton-comparator-anchor-availability-audit-v1/p30_step51y_a1_singleton_comparator_anchor_availability_audit_summary.json",
+  "verdict": "step51y_source_mask_comparator_anchors_available_for_offline_a1_quality_audit_non_promoting"
+}

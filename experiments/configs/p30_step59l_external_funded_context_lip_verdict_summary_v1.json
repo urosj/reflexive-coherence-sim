@@ -1,0 +1,94 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "analysis_only": true,
+    "balance_improved": true,
+    "material_not_preserved": true,
+    "source_59c_expected_class": true,
+    "source_59k_expected_class": true,
+    "three_rows_compared": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 59L closes the external-funded context-lip CUDA gate.\n\n59K preserved the material anchor in the initial C0 and moved the lip funding\noutside the material-support shoulder. If the Step 59 problem were only\n\"do not drain the shoulder directly\", 59K should have restored material while\nretaining balance.\n\nThe CUDA result did not do that. It remained balance-without-material in all\nthree rows. 59L therefore asks where the boundary is:\n\n  did external funding preserve material dynamically?\n  did it restore balance at the cost of material?\n  did it change route class?\n  what function is still missing?\n",
+  "phase_status": "completed_analysis_only_verdict",
+  "post_result_classification": {
+    "balance_improved_count": 3,
+    "interpretation": "External funding preserved the material anchor only at the initial-field design level. During PDE evolution, the local material floor still collapsed while balance improved and the route moved to ambient-led compensation. The missing object is therefore dynamic material retention coupled to balance context, not merely a different funding source for the lip.",
+    "material_preserved_count": 0,
+    "next_step": {
+      "mode": "analysis_first",
+      "purpose": "Identify observed rows or existing trajectories where material remains available while balance context improves, without adding another lip/funding sweep.",
+      "step_id": "59M",
+      "title": "Dynamic Material-Retention Boundary"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "external_funded_lip_converts_material_anchor_to_ambient_led_balance_only",
+    "route_changed_count": 3,
+    "seed_comparisons": [
+      {
+        "balance_margin_delta_vs_53p": 0.00123228294251021,
+        "baseline_53p_row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2747",
+        "baseline_balance_margin": -0.00038406066596508026,
+        "baseline_component_class": "neither_material_nor_balance",
+        "baseline_mass85": 5.958134174346924,
+        "baseline_route_class": "material_led_against_ambient_drag",
+        "mass85_delta_vs_53p": -4.219289183616638,
+        "route_changed": true,
+        "row_id_59k": "59k_prepare_59K_external_funded_context_lip_on_material_anchor_seed2747",
+        "seed": 2747,
+        "step59k_balance_margin": 0.0008482222765451297,
+        "step59k_component_class": "balance_without_material",
+        "step59k_mass85": 1.7388449907302856,
+        "step59k_route_class": "ambient_led_against_material_drag"
+      },
+      {
+        "balance_margin_delta_vs_53p": 0.003289416490588337,
+        "baseline_53p_row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+        "baseline_balance_margin": -0.0013745578471571207,
+        "baseline_component_class": "material_without_balance",
+        "baseline_mass85": 7.540139198303223,
+        "baseline_route_class": "material_led_against_ambient_drag",
+        "mass85_delta_vs_53p": -4.759027004241943,
+        "route_changed": true,
+        "row_id_59k": "59k_prepare_59K_external_funded_context_lip_on_material_anchor_seed2746",
+        "seed": 2746,
+        "step59k_balance_margin": 0.0019148586434312165,
+        "step59k_component_class": "balance_without_material",
+        "step59k_mass85": 2.7811121940612793,
+        "step59k_route_class": "ambient_led_against_material_drag"
+      },
+      {
+        "balance_margin_delta_vs_53p": 0.0012151762639405206,
+        "baseline_53p_row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+        "baseline_balance_margin": -9.955791756510735e-05,
+        "baseline_component_class": "material_without_balance",
+        "baseline_mass85": 6.721659183502197,
+        "baseline_route_class": "material_led_against_ambient_drag",
+        "mass85_delta_vs_53p": -4.088889837265015,
+        "route_changed": true,
+        "row_id_59k": "59k_prepare_59K_external_funded_context_lip_on_material_anchor_seed2748",
+        "seed": 2748,
+        "step59k_balance_margin": 0.0011156183463754132,
+        "step59k_component_class": "balance_without_material",
+        "step59k_mass85": 2.6327693462371826,
+        "step59k_route_class": "ambient_led_against_material_drag"
+      }
+    ]
+  },
+  "schema_name": "P30Step59LExternalFundedContextLipVerdictSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_59c_summary": "outputs/p30/step59c-balance-failure-mode-decomposition-v1/p30_step59c_balance_failure_mode_decomposition_summary.json",
+    "source_59k_summary": "outputs/p30/step59k-external-funded-context-lip-cuda-gate-v1/p30_step59k_external_funded_context_lip_cuda_gate_summary.json"
+  },
+  "verdict": "step59l_external_funded_lip_converts_material_anchor_to_ambient_led_balance_only_non_promoting"
+}

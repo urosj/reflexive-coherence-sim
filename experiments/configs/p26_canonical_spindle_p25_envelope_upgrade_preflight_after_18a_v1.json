@@ -1,0 +1,98 @@
+{
+  "schema_name": "P26CanonicalSpindlePaper25EnvelopeUpgradePreflight",
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-05-04T15:45:00Z",
+  "paper_id": "paper_26",
+  "step_id": "p26_step_18_after_18a",
+  "review_scope": "Step-18 Paper-25 envelope upgrade preflight after Step-18A v-guard claim-gate opt-in",
+  "prior_blocked_review_ref": "experiments/configs/p26_canonical_spindle_p25_envelope_upgrade_review_v1.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "declared_scope": "canonical descriptor-supported spindle positive/holdout/control envelope under simulation-v22-cuda.py",
+  "claim_ceiling": "descriptor_supported_candidate_continuation_or_bounded_claim_only_if_paper25_envelope_passes",
+  "envelope_status": "runtime_gate_available_campaign_pending",
+  "claim_readiness_allowed": false,
+  "simulation_campaign_launched": false,
+  "preflight_verdict": {
+    "status": "runtime_gate_available_campaign_pending",
+    "resolved_blocker": "simulation-v22-cuda.py now exposes an explicit default-off --v-guard-claim-gate-enabled opt-in.",
+    "remaining_blocker": "The same-seed control/positive/holdout panel, minimum 3 replicates per lane, closure-functional or ambiguity-to-selection proxy, and Appendix-C gated runs have not yet been executed.",
+    "runtime_extension_required": false
+  },
+  "runtime_gate_surface": {
+    "default_behavior": {
+      "v_guard_claim_gate_enabled": false,
+      "legacy_compatible": true,
+      "notes": "Existing commands remain diagnostic/exploratory unless the explicit claim-gate flag is supplied."
+    },
+    "claim_gate_optin": {
+      "flag": "--v-guard-claim-gate-enabled",
+      "policy_id_flag": "--v-guard-claim-gate-policy-id",
+      "default_policy_id": "p25_v_guard_claim_gate_explicit_optin_v1",
+      "mechanics_changed": false,
+      "claim_metadata_only": true
+    }
+  },
+  "upgraded_envelope_requirements": [
+    {
+      "requirement_id": "same_seed_control_positive_holdout_panel",
+      "required": true,
+      "status": "pending_campaign"
+    },
+    {
+      "requirement_id": "seed_replicate_stability_minimum_3_per_lane",
+      "required": true,
+      "status": "pending_campaign",
+      "minimum_replicates_per_lane": 3
+    },
+    {
+      "requirement_id": "retained_negative_same_claim_scope",
+      "required": true,
+      "status": "present_existing",
+      "artifact_ref": "experiments/configs/p26_canonical_spindle_retained_negative_comparison_v1.json"
+    },
+    {
+      "requirement_id": "closure_functional_or_ambiguity_to_selection_proxy",
+      "required": true,
+      "status": "pending_campaign",
+      "paper25_ref": "25M-ConservedIdentity-ClosureFunctional-PreSpec"
+    },
+    {
+      "requirement_id": "v_guard_claim_gate_enabled",
+      "required": true,
+      "status": "available_pending_claim_gate_run",
+      "required_command_flag": "--v-guard-claim-gate-enabled"
+    },
+    {
+      "requirement_id": "appendix_c_event_action_split_gates_enabled",
+      "required": true,
+      "status": "available_pending_campaign",
+      "required_command_flags": [
+        "--appendix-c-event-enabled",
+        "--appendix-c-action-enabled",
+        "--appendix-c-split-enabled"
+      ]
+    }
+  ],
+  "blocked_downstream_updates": {
+    "step_10_representation_failure_audit_rerun": "pending_campaign",
+    "step_11_claim_readiness_audit_rerun": "pending_campaign",
+    "step_16_e2e_verification_update": "pending_campaign",
+    "policy_bundle_claim_ready_promotion": "blocked_until_campaign_passes"
+  },
+  "recommended_next_action": {
+    "action": "Launch the Step-18 same-seed and replicate simulation campaign using --v-guard-claim-gate-enabled plus Appendix-C event/action/split flags.",
+    "minimum_lanes": [
+      "control",
+      "positive spindle",
+      "guarded holdout"
+    ],
+    "minimum_replicates_per_lane": 3
+  },
+  "non_claims": [
+    "This artifact does not upgrade the Paper-25 envelope.",
+    "This artifact does not change Step-10, Step-11, or Step-16 outcomes.",
+    "This artifact does not make any P26 lane claim-ready.",
+    "This artifact records only that the prior runtime-gate blocker has been resolved and the empirical campaign remains pending."
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "schema_id": "p29c_native_c_checkpoint_contract_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_29c",
+  "step_id": "step_2",
+  "generated_at_utc": "2026-05-13T08:05:21Z",
+  "purpose": "Define the default-off native C replay checkpoint export contract for Paper 29 without implementing runtime changes.",
+  "source_refs": {
+    "step1_freeze_record": "experiments/configs/p29c_step1_v22_freeze_record_v1.json",
+    "gap_note": "experiments/papers/29B-NativeReplayCheckpointGapForP29.md",
+    "implementation_checklist": "experiments/papers/29C-NativeReplayCheckpointImplementationChecklist.md",
+    "runtime_script": "simulations/active/simulation-v22-cuda.py",
+    "init_field_loader": "simulations/helpers/init_field_loader.py"
+  },
+  "flag_contract": {
+    "enable_env": "RC_P29_NATIVE_C_CHECKPOINT_DUMP",
+    "enabled_value": "1",
+    "disabled_values": [
+      "absent",
+      "0",
+      ""
+    ],
+    "invalid_non_empty_values": [
+      "true",
+      "yes",
+      "on",
+      "True",
+      "false",
+      "no",
+      "random"
+    ],
+    "parse_policy": "strict_fail_closed",
+    "parse_policy_detail": "Only the exact string '1' enables checkpoint export. Absent, '0', or empty disables it. Any other non-empty value is an invalid configuration and must fail before simulation steps execute.",
+    "default_behavior": "disabled_no_checkpoint_export",
+    "no_step_requested_behavior": "enabled_but_no_valid_checkpoint_steps_requested_no_export_record_no_requested_steps_metadata",
+    "step_selection_env": "RC_P29_NATIVE_C_CHECKPOINT_STEPS",
+    "step_selection_syntax": "comma-separated nonnegative integer simulator steps, for example 0,600",
+    "step_selection_parse_policy": {
+      "empty_when_enabled": "valid_no_requested_steps_no_export",
+      "spaces": "allowed_around_tokens_then_stripped",
+      "negative_steps": "invalid_fail_before_run",
+      "non_integer_tokens": "invalid_fail_before_run",
+      "duplicate_steps": "invalid_fail_before_run",
+      "unsorted_steps": "valid_normalize_to_sorted_unique_order_if_no_duplicates",
+      "steps_beyond_run_length": "valid_parse_but_no_export_if_never_reached_record_unreached_requested_steps",
+      "step_0": "valid_initial_state_checkpoint_before_first_step_when implemented"
+    },
+    "role_map_env": "RC_P29_NATIVE_C_CHECKPOINT_ROLES",
+    "role_map_syntax": "comma-separated step:role pairs, for example 0:S0,600:S1",
+    "allowed_roles": [
+      "S0",
+      "S1",
+      "declared_checkpoint"
+    ],
+    "missing_role_for_requested_step": "use_declared_checkpoint",
+    "role_map_step_not_requested": "invalid_fail_before_run",
+    "role_collision_for_step": "invalid_fail_before_run",
+    "default_role": "declared_checkpoint",
+    "output_dir_env": "RC_P29_NATIVE_C_CHECKPOINT_DIR",
+    "default_output_dir": "outputs/p29/native-c-checkpoints"
+  },
+  "non_breaking_runtime_contract": {
+    "solver_semantics_must_not_change": true,
+    "step_core_return_values_must_not_change": true,
+    "detector_thresholds_must_not_change": true,
+    "claim_gates_must_not_change": true,
+    "source_geometry_must_not_change": true,
+    "domain_homeostasis_policy_must_not_change": true,
+    "checkpoint_export_is_read_only": true,
+    "checkpoint_export_must_not_feed_back_into_solver": true
+  },
+  "checkpoint_artifact_contract": {
+    "artifact_set": "npz_plus_json_sidecar",
+    "npz_extension": ".npz",
+    "sidecar_extension": ".json",
+    "path_convention": "<output_dir>/<run_id>/p29c-native-C-<source_short>-<envelope_short>-seed<seed>-step<step>-<role>-<runtime_hash8>.npz",
+    "sidecar_path_convention": "<output_dir>/<run_id>/p29c-native-C-<source_short>-<envelope_short>-seed<seed>-step<step>-<role>-<runtime_hash8>.json",
+    "collision_policy": "fail_if_target_path_exists_unless_future_explicit_overwrite_flag_is_defined",
+    "npz_required_keys": [
+      "C0"
+    ],
+    "npz_optional_keys": [],
+    "npz_forbidden_keys_v1": [
+      "J0_hint_x",
+      "J0_hint_y",
+      "operator_state",
+      "domain_state",
+      "random_state"
+    ],
+    "native_C_field": {
+      "key": "C0",
+      "rank": 2,
+      "layout": "native_simulator_C_array_order_nx_ny",
+      "dtype": "float32",
+      "finite_values_required": true,
+      "downsample_policy": "forbidden_native_resolution_only",
+      "coordinate_basis": "simulation_grid_xy",
+      "axis_semantics": {
+        "axis0": "x_index_Nx",
+        "axis1": "y_index_Ny",
+        "stored_shape": [
+          "runtime_nx",
+          "runtime_ny"
+        ]
+      },
+      "init_field_compatibility": {
+        "compatible_with": "--init-mode field --init-field <checkpoint.npz> --init-field-key C0 --init-flux-hints off",
+        "loader": "simulations/helpers/init_field_loader.py",
+        "accepted_loader_layouts": [
+          "nx_ny",
+        "ny_nx_transposed"
+        ],
+        "checkpoint_must_emit_layout": "native_simulator_C_array_order_nx_ny",
+        "compatibility_basis": "verified_from_step1_freeze_current_init_field_contract_observed"
+      }
+    }
+  },
+  "required_sidecar_metadata": {
+    "schema_id": "p29c_native_C_checkpoint_sidecar_v1",
+    "contract_id": "p29c_native_c_checkpoint_contract_v1",
+    "contract_version": "1.0.0",
+    "created_at_utc": "export timestamp",
+    "checkpoint_id": "non-empty stable id",
+    "checkpoint_role": "S0|S1|declared_checkpoint",
+    "step_id": "integer simulator step at export",
+    "seed": "integer or null if unset",
+    "runtime_shape": [
+      "nx",
+      "ny"
+    ],
+    "C_key": "C0",
+    "C_dtype": "float32",
+    "C_shape": [
+      "nx",
+      "ny"
+    ],
+    "C_layout": "native_simulator_C_array_order_nx_ny",
+    "dx": "runtime dx",
+    "export_command": "argv/environment summary sufficient for audit",
+    "runtime_script": "simulations/active/simulation-v22-cuda.py",
+    "runtime_script_sha256": "sha256 at export time",
+    "source_landscape_ref": "init-field path, source config, or blob path summary",
+    "source_landscape_sha256": "sha256 if available",
+    "envelope_id": "declared runtime envelope id or explicit unknown",
+    "init_field_compatibility_marker": "p29c_C0_native_init_field_v1",
+    "npz_ref": "relative path to checkpoint npz",
+    "npz_sha256": "sha256 of checkpoint npz",
+    "replay_authority": "C_initialized_replay_only",
+    "unsupported_state": "copy of unsupported_state_contract"
+  },
+  "optional_sidecar_metadata": {
+    "domain_homeostat_config_refs": [],
+    "readback_field_dump_refs": [],
+    "perturbation_id": null,
+    "run_id": null,
+    "telemetry_jsonl_ref": null,
+    "field_dump_ref": null,
+    "artifact_hashes": {},
+    "notes": []
+  },
+  "unsupported_state_contract": {
+    "operator_runtime_state_restored": false,
+    "operator_runtime_state_note": "K/g/readback/operator tensors are not restored by v1 native C checkpoints.",
+    "domain_dynamic_state_restored": false,
+    "domain_dynamic_state_note": "Adaptive-domain/homeostat dynamic state is not restored unless a later contract adds it.",
+    "random_state_restored": false,
+    "random_state_note": "NumPy/Torch/random generator states are not restored by v1 checkpoints.",
+    "identity_tensor_state_restored": false,
+    "identity_tensor_state_note": "Identity fields and related closure state are not restored by v1 checkpoints unless separately captured by a later contract.",
+    "claim_downgrades": [
+      "operator_state_claims_downgraded",
+      "exact_domain_state_claims_downgraded",
+      "deterministic_native_snapshot_restore_claims_blocked",
+      "native_snapshot_restore_authority_blocked",
+      "C_initialized_replay_authority_only"
+    ]
+  },
+  "claim_authority": {
+    "maximum_replay_authority_v1": "C_initialized_replay_only",
+    "allows_P_at_S1_execution_after_export_reload_validation": true,
+    "allows_exact_native_snapshot_restore": false,
+    "allows_operator_mediated_replay_claims_without_new_readback": false,
+    "allows_domain_state_replay_claims": false,
+    "allows_random_state_replay_claims": false,
+    "claim_ceiling_before_step7_validation": "design_protocol_only",
+    "claim_ceiling_after_step7_export_reload_validation": "diagnostic_C_only_replay_ready"
+  },
+  "validation_requirements_before_p29_step7_execution": [
+    "default-off no checkpoint artifact emitted",
+    "default-off field/readback inventory matches Step 1 freeze or records only non-semantic metadata additions",
+    "default-on declared checkpoint step emits .npz and .json sidecar",
+    "checkpoint C0 shape matches runtime nx,ny",
+    "checkpoint C0 dtype is float32",
+    "checkpoint C0 is finite",
+    "checkpoint is accepted by existing --init-field loader with --init-field-key C0",
+    "reload run records checkpoint provenance",
+    "replay authority remains C_initialized_replay_only"
+  ],
+  "step2_verdict": {
+    "status": "native_C_checkpoint_contract_defined_no_runtime_changes",
+    "runtime_code_modified": false,
+    "replay_execution_unblocked": false,
+    "summary": "The native C checkpoint export contract is defined as an opt-in .npz plus JSON sidecar path compatible with the existing init-field loader. Runtime implementation and P@S1 execution remain blocked until later 29C gates validate export and reload."
+  },
+  "next_step": {
+    "recommended_step": "29C Step 3 - Add Default-Off Flag Plumbing",
+    "guard": "Flag plumbing must implement this contract without changing default behavior or solver semantics."
+  }
+}

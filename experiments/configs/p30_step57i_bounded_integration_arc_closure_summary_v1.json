@@ -1,0 +1,79 @@
+{
+  "check_pass_count": 9,
+  "check_total_count": 9,
+  "checks": {
+    "57A_expected_class": true,
+    "57B_expected_class": true,
+    "57C_expected_class": true,
+    "57D_expected_class": true,
+    "57E_expected_class": true,
+    "57F_expected_class": true,
+    "57G_expected_class": true,
+    "57H_expected_class": true,
+    "analysis_only": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 57I closes the bounded integration arc.\n\nThe arc tested the revised method after Step 56:\n\n  do not keep moving forward into new probes,\n  and do not endlessly re-check history.\n\nInstead, when a classifier reaches reuse grade, apply a bounded integration\ngate: choose a fixed historical slice, backcast the classifier, integrate what\nthe old evidence adds, and then guard any newly exposed handle against local\nproxy fixation.\n\nStep 57 found real historical structure, but it also blocked the tempting\nshortcut. Step 52 already contained post90 recovery positives, but the pre90\nmaterial-growth handle was local and non-specific. A perfect at90 composite\nexisted on the 55M surface, but it failed the robustness guard. That is the\nmethod working: recover old evidence without turning the recovered proxy into\nthe next optimization target.\n",
+  "phase_status": "completed_analysis_only_arc_closure",
+  "post_result_classification": {
+    "arc_findings": [
+      "A fixed historical slice was available: 3 rows.",
+      "Two Step 52E rows were post90 material-recovery positives under the reuse-grade classifier.",
+      "Step 52 history is now reclassified as a recovery-axis object plus selector-shift loss, not only CA1/CA2 failure.",
+      "The recovery axis is material floor plus post90 turning, not source area or raw J_outward at step90.",
+      "Pre90 material growth is a local Step 52 handle but leaks on the broader 55M surface.",
+      "A bounded material-plus-turning composite can select the existing 55M positives only in the at90 approach window.",
+      "The perfect composite fails robustness: leave-one-positive-out pass count is 1/3 and 2 positives sit on zero margin."
+    ],
+    "composite_loo_pass_count": 1,
+    "composite_loo_total": 3,
+    "historical_positive_count": 2,
+    "method_lesson": "Bounded integration made the knowledge less brittle without becoming circular. It recovered an older positive axis from Step 52, then reconciled it against broader evidence and rejected the overfit composite. This is the intended correction to both forward-only experimentation and unbounded reclassification: integrate only reuse-grade classifiers, then guard exposed handles against proxy fixation.",
+    "next_step": {
+      "mode": "analysis_first",
+      "purpose": "Start from the retained missing generator, not from the brittle 57G composite: what context couples pre90 material growth to post90 turning without requiring a positive-envelope threshold?",
+      "step_id": "58A",
+      "title": "Robust Context-Coupling Question"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "bounded_integration_recovers_historical_axis_and_blocks_proxy_design",
+    "retained_objects": {
+      "blocked_proxy": "at90_positive_envelope_material_turning_composite",
+      "historical_axis": "step52_recovery_axis",
+      "missing_generator": "robust_context_coupling_that_turns_material_growth_into_post90_recovery",
+      "permissive_context": "pre90_material_growth",
+      "reusable_classifier": "post90_material_recovery"
+    },
+    "step_classes": {
+      "57A": "bounded_historical_backcast_slice_available",
+      "57B": "historical_slice_contains_post90_material_recovery_candidates",
+      "57C": "step52_history_reclassified_as_recovery_axis_with_selector_shift_loss",
+      "57D": "material_floor_plus_post90_turning_separates_recovery_axis_not_area",
+      "57E": "small_slice_pre90_material_growth_handle_for_historical_recovery_axis",
+      "57F": "pre90_material_growth_is_local_handle_but_general_non_specific",
+      "57G": "at90_approach_material_turning_composite_selects_post90_recovery_existing_surface",
+      "57H": "composite_handle_is_positive_envelope_boundary_not_robust"
+    }
+  },
+  "schema_name": "P30Step57IBoundedIntegrationArcClosureSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "57A": "outputs/p30/step57a-post90-recovery-evidence-integration-plan-v1/p30_step57a_post90_recovery_evidence_integration_plan_summary.json",
+    "57B": "outputs/p30/step57b-targeted-historical-backcast-v1/p30_step57b_targeted_historical_backcast_summary.json",
+    "57C": "outputs/p30/step57c-historical-candidate-integration-classifier-v1/p30_step57c_historical_candidate_integration_classifier_summary.json",
+    "57D": "outputs/p30/step57d-recovery-axis-decomposition-v1/p30_step57d_recovery_axis_decomposition_summary.json",
+    "57E": "outputs/p30/step57e-pre-step90-recovery-handle-backcast-v1/p30_step57e_pre_step90_recovery_handle_backcast_summary.json",
+    "57F": "outputs/p30/step57f-local-handle-general-precursor-reconciliation-v1/p30_step57f_local_handle_general_precursor_reconciliation_summary.json",
+    "57G": "outputs/p30/step57g-bounded-composite-handle-audit-v1/p30_step57g_bounded_composite_handle_audit_summary.json",
+    "57H": "outputs/p30/step57h-composite-robustness-guard-v1/p30_step57h_composite_robustness_guard_summary.json"
+  },
+  "verdict": "step57i_bounded_integration_recovers_historical_axis_and_blocks_proxy_design_non_promoting"
+}

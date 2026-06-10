@@ -1,0 +1,54 @@
+{
+  "schema_id": "p24_phase_taxonomy_contract_schema_v1",
+  "policy_id": "p24_phase_taxonomy_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Define phase taxonomy for organized-loop search so stage language is stable across campaigns.",
+  "intent": [
+    "Separate parent quality, bifurcation quality, and redistribution quality.",
+    "Prevent semantic split from being read as daughter separation by default.",
+    "Keep campaign phase labels aligned with authoritative P1d/P1f evidence."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Without explicit phase classes, teams collapse interpretation to success/failure headlines.",
+    "how_to_use": "Assign phase labels only after stage-gate and truth-gate checks pass.",
+    "what_not_to_do": "Do not invent new phase labels in runner code without versioning this contract."
+  },
+  "contract": {
+    "growth_parent_classes": [
+      "no_object",
+      "diffuse_growth",
+      "transient_object",
+      "unstable_object",
+      "stable_simple_object",
+      "stable_structured_object",
+      "cell_like_structured_object"
+    ],
+    "topology_runtime_classes": [
+      "single_basin_compact",
+      "single_basin_rough",
+      "connected_multi_center_basin",
+      "subbasin_cluster_within_single_support",
+      "connected_two_lobe",
+      "necked_preseparation",
+      "two_basin_separated_transient",
+      "two_basin_separated_persistent",
+      "persistent_with_remerge_late"
+    ],
+    "panel_status_classes": [
+      "all_agree",
+      "mixed",
+      "mixed_with_disruption",
+      "disruption_dominant",
+      "competitive_mixed"
+    ],
+    "transition_rules": {
+      "skip_stage_forbidden": true,
+      "downgrade_path_required": true,
+      "insufficient_evidence_class_allowed": true
+    }
+  }
+}

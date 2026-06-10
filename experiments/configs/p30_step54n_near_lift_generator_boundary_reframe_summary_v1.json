@@ -1,0 +1,45 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "generator_boundary_reframed": true,
+    "source_54m_expected_boundary": true,
+    "source_54m_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 54N reframes the generator boundary after 54M.\n\nThe route-window class is specific, but low-abundance. The near lift from step\n70 to step100 selects the route, but no non-near scalar feature selects that\nlift. Support fraction is the strongest companion, yet support also appears\nwithout near lift.\n\nSo the retained missing generator is not \"more support.\" It is the local\ncarrier-routing/capture process that turns support-biased conditions into near\nstructured mass at the correct window.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "demoted_objects": [
+      "support_amount_as_selector",
+      "reservoir_presence_as_generator",
+      "route_window_as_naturalization_proof"
+    ],
+    "interpretation": "Step 54 has now separated support substrate, route-window classifier, near-lift formation, and driver. The generator remains unresolved because no non-near scalar feature selects the lift. This is progress because the missing object is now a local transport/capture process rather than a broad parameter target.",
+    "method_guard": "Do not tune support fraction or route thresholds. Support is a bias/substrate, not a selective driver. The next observation must resolve where near structured mass comes from during the 70-to-100 lift.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Measure support/inner-near/outer-near/background band changes from step70 to step100 to classify whether near lift looks like local spillover, carrier capture, global rise, or an unresolved threshold effect.",
+      "step_id": "54O",
+      "title": "Banded Near-Lift Transport Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "near_lift_generator_reframed_to_local_carrier_routing",
+    "retained_object": "local_carrier_routing_or_capture_process"
+  },
+  "schema_name": "P30Step54NNearLiftGeneratorBoundaryReframeSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_54m_summary": "outputs/p30/step54m-near-lift-driver-candidate-audit-v1/p30_step54m_near_lift_driver_candidate_audit_summary.json"
+  },
+  "verdict": "step54n_near_lift_generator_reframed_to_local_carrier_routing_non_promoting"
+}

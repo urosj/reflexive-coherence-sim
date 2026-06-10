@@ -1,0 +1,70 @@
+{
+  "schema_id": "p28c_step6_contract_test_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28c",
+  "step_id": "step_6",
+  "generated_at_utc": "2026-05-11T10:28:31Z",
+  "purpose": "Confirm P28C Step 6 contract tests lock default-off absence, default-on presence, metadata, dump controls, and default-off scalar behavior.",
+  "source_refs": {
+    "test_file": "tests/test_p28_l1r_example_report.py",
+    "step3_summary": "experiments/configs/p28c_step3_default_off_flag_plumbing_summary_v1.json",
+    "step4_summary": "experiments/configs/p28c_step4_read_only_tensor_payload_summary_v1.json",
+    "step4_audit": "experiments/configs/p28c_step4_tensor_payload_audit_readiness_v1.json",
+    "step5_summary": "experiments/configs/p28c_step5_field_dump_behavior_regression_v1.json"
+  },
+  "p28c_contract_tests": [
+    "test_p28c_step1_freezes_v22_default_off_before_tensor_telemetry",
+    "test_p28c_step2_tensor_telemetry_contract_locks_l4_provenance",
+    "test_p28c_steps1_2_audit_allows_step3_only_after_reconstructable_freeze_and_contract",
+    "test_p28c_step3_plumbs_flag_as_metadata_only_without_tensor_payloads",
+    "test_p28c_step4_emits_read_only_tensor_payloads_only_under_flag",
+    "test_p28c_step4_audit_allows_step5_after_no_payload_leakage",
+    "test_p28c_step5_preserves_existing_field_dump_behavior",
+    "test_p28c_step6_locks_contract_tests_and_default_off_scalar_behavior",
+    "test_p28c_step7_default_off_regression_passes_after_contract_tests",
+    "test_p28c_step8_default_on_tensor_smoke_is_l4_provenance_ready"
+  ],
+  "required_test_names": [
+    "test_p28c_step3_plumbs_flag_as_metadata_only_without_tensor_payloads",
+    "test_p28c_step4_emits_read_only_tensor_payloads_only_under_flag",
+    "test_p28c_step4_audit_allows_step5_after_no_payload_leakage",
+    "test_p28c_step5_preserves_existing_field_dump_behavior"
+  ],
+  "default_off_scalar_before_step4": {
+    "[HEADLESS DONE]": "[HEADLESS DONE] steps=2  dt=4.744e-04  mass=91.5156  I_mass=7.6499  ids=2",
+    "[HOOKS]": "[HOOKS] records=39  steps=2  missing_steps=0",
+    "[EVENT]": "[EVENT] spark_score_mean=6.816135e-02  spark_score_max=8.618168e-01  collapse_score_mean=0.000000e+00  collapse_score_max=0.000000e+00  closure_birth_score=4.951725e-01  closure_sparks_factor=1.000000e+00  closure_mass_factor=8.940233e-01  closure_interval_factor=5.538698e-01  closure_births=1.000000e+00",
+    "[NONLOCAL]": "[NONLOCAL] mode=off  strength=0.050  term_mean=0.000000e+00  term_rms=0.000000e+00",
+    "[OPERATOR]": "[OPERATOR] detK_mean=1.763068e+00  detK_min=3.362065e-01  condK_mean=1.275706e+00  condK_max=3.014099e+00  detg_mean=9.855439e-01  detg_min=9.563404e-01  g_drift_rms=9.342922e-03  deg_detK_frac=0.000000e+00  deg_condK_frac=0.000000e+00  deg_detg_frac=0.000000e+00"
+  },
+  "default_off_scalar_after_step4": {
+    "[HEADLESS DONE]": "[HEADLESS DONE] steps=2  dt=4.744e-04  mass=91.5156  I_mass=7.6499  ids=2",
+    "[HOOKS]": "[HOOKS] records=39  steps=2  missing_steps=0",
+    "[EVENT]": "[EVENT] spark_score_mean=6.816135e-02  spark_score_max=8.618168e-01  collapse_score_mean=0.000000e+00  collapse_score_max=0.000000e+00  closure_birth_score=4.951725e-01  closure_sparks_factor=1.000000e+00  closure_mass_factor=8.940233e-01  closure_interval_factor=5.538698e-01  closure_births=1.000000e+00",
+    "[NONLOCAL]": "[NONLOCAL] mode=off  strength=0.050  term_mean=0.000000e+00  term_rms=0.000000e+00",
+    "[OPERATOR]": "[OPERATOR] detK_mean=1.763068e+00  detK_min=3.362065e-01  condK_mean=1.275706e+00  condK_max=3.014099e+00  detg_mean=9.855439e-01  detg_min=9.563404e-01  g_drift_rms=9.342922e-03  deg_detK_frac=0.000000e+00  deg_condK_frac=0.000000e+00  deg_detg_frac=0.000000e+00"
+  },
+  "checks": {
+    "default_off_fixture_test_present": true,
+    "default_on_fixture_test_present": true,
+    "metadata_contract_test_present": true,
+    "step4_audit_fixture_test_present": true,
+    "step5_dump_behavior_test_present": true,
+    "default_off_no_tensor_fields_locked": true,
+    "default_on_required_fields_locked": true,
+    "default_on_preferred_fields_locked": true,
+    "metadata_flag_and_contract_locked": true,
+    "no_semantic_change_scalar_default_off_smoke": true,
+    "read_only_no_payload_leakage_audit_locked": true,
+    "field_dump_controls_locked": true
+  },
+  "verdict": {
+    "status": "contract_tests_locked",
+    "step6_pass": true,
+    "summary": "Step 6 contract tests lock default-off absence, default-on tensor presence, metadata, field-dump controls, and default-off scalar behavior."
+  },
+  "next_step": {
+    "recommended_step": "28C Step 7 - Run Default-Off Regression",
+    "guard": "Run focused suite and default-off smoke after contract tests are locked."
+  }
+}

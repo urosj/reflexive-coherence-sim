@@ -1,0 +1,286 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_canonical_lane_bundle_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_canonical_lane_bundle_v1",
+  "description": "Step-9 canonical Paper-26 lane bundle contract. This v1 schema intentionally locks the canonical bundle to one control, one boundary-positive analogue, and one holdout lane; wider bundles require a later schema/version decision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "canonical_bundle_version",
+    "generated_at_utc",
+    "bundle_id",
+    "bundle_status",
+    "intended_claim_ceiling",
+    "source_bundle_id",
+    "matched_comparator_bundle_id",
+    "policy_readback_condition_id",
+    "diagnostic_pack_version",
+    "translation_mode",
+    "lowering_lane",
+    "semantic_authority",
+    "discriminant_question",
+    "control_lane_id",
+    "positive_lane_id",
+    "retained_negative_lane_id",
+    "blocked_stronger_inference",
+    "source_adequacy_contract_ref",
+    "source_adequacy_contract_schema_id",
+    "source_adequacy_contract_schema_version",
+    "authorability_check_ref",
+    "authorability_check_schema_id",
+    "authorability_check_schema_version",
+    "lanes"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p26_canonical_lane_bundle_v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "paper_id": {
+      "type": "string",
+      "const": "paper_26"
+    },
+    "canonical_bundle_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "bundle_id": {
+      "type": "string"
+    },
+    "bundle_status": {
+      "type": "string",
+      "enum": [
+        "representation_development",
+        "artifact_incomplete",
+        "representation_ready_for_claim_audit"
+      ]
+    },
+    "intended_claim_ceiling": {
+      "type": "string",
+      "enum": [
+        "descriptive",
+        "precursor",
+        "candidate_continuation_support",
+        "bounded_collapse_probe"
+      ]
+    },
+    "source_bundle_id": {
+      "type": "string"
+    },
+    "matched_comparator_bundle_id": {
+      "type": "string"
+    },
+    "policy_readback_condition_id": {
+      "type": "string"
+    },
+    "diagnostic_pack_version": {
+      "type": "string",
+      "pattern": "^p26_diag_pack_v[0-9]+$"
+    },
+    "translation_mode": {
+      "type": "string",
+      "enum": [
+        "lossless_source_normalization",
+        "direct_translation",
+        "explicit_enrichment"
+      ]
+    },
+    "lowering_lane": {
+      "type": "string",
+      "enum": [
+        "pde_native",
+        "compatibility",
+        "mixed"
+      ]
+    },
+    "semantic_authority": {
+      "type": "string",
+      "enum": [
+        "direct_source",
+        "explicit_enrichment",
+        "runtime_only"
+      ]
+    },
+    "discriminant_question": {
+      "type": "string"
+    },
+    "control_lane_id": {
+      "type": "string"
+    },
+    "positive_lane_id": {
+      "type": "string"
+    },
+    "retained_negative_lane_id": {
+      "type": "string"
+    },
+    "blocked_stronger_inference": {
+      "type": "string"
+    },
+    "source_adequacy_contract_ref": {
+      "type": "string"
+    },
+    "source_adequacy_contract_schema_id": {
+      "type": "string",
+      "const": "p26_source_adequacy_contract_v1"
+    },
+    "source_adequacy_contract_schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "authorability_check_ref": {
+      "type": "string"
+    },
+    "authorability_check_schema_id": {
+      "type": "string",
+      "const": "p26_authorability_check_v1"
+    },
+    "authorability_check_schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "lanes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Step-9 v1 cardinality lock: exactly one control, one boundary, and one holdout lane.",
+      "items": {
+        "$ref": "#/definitions/lane_entry"
+      }
+    }
+  },
+  "definitions": {
+    "artifact_refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "representation_optin_ref": {
+          "type": "string"
+        },
+        "adequacy_certificate_ref": {
+          "type": "string"
+        },
+        "compiled_field_adequacy_report_ref": {
+          "type": "string"
+        },
+        "runtime_geometry_diagnostics_package_ref": {
+          "type": "string"
+        },
+        "event_lifecycle_summary_ref": {
+          "type": "string"
+        },
+        "event_artifact_package_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "lane_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lane_id",
+        "role",
+        "landscape_id",
+        "landscape_path",
+        "landscape_schema_version",
+        "lane_status",
+        "policy_readback_condition_id",
+        "diagnostic_pack_version",
+        "translation_mode",
+        "lowering_lane",
+        "semantic_authority",
+        "comparator_lane_ids",
+        "artifact_refs",
+        "notes"
+      ],
+      "properties": {
+        "lane_id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "control",
+            "boundary",
+            "holdout"
+          ]
+        },
+        "landscape_id": {
+          "type": "string"
+        },
+        "landscape_path": {
+          "type": "string",
+          "pattern": "^configs/landscapes/.+\\.json$"
+        },
+        "landscape_schema_version": {
+          "type": "string"
+        },
+        "lane_status": {
+          "type": "string",
+          "enum": [
+            "representation_development",
+            "artifact_incomplete",
+            "representation_ready_for_claim_audit"
+          ]
+        },
+        "policy_readback_condition_id": {
+          "type": "string"
+        },
+        "diagnostic_pack_version": {
+          "type": "string",
+          "pattern": "^p26_diag_pack_v[0-9]+$"
+        },
+        "translation_mode": {
+          "type": "string",
+          "enum": [
+            "lossless_source_normalization",
+            "direct_translation",
+            "explicit_enrichment"
+          ]
+        },
+        "lowering_lane": {
+          "type": "string",
+          "enum": [
+            "pde_native",
+            "compatibility",
+            "mixed"
+          ]
+        },
+        "semantic_authority": {
+          "type": "string",
+          "enum": [
+            "direct_source",
+            "explicit_enrichment",
+            "runtime_only"
+          ]
+        },
+        "comparator_lane_ids": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string"
+          }
+        },
+        "artifact_refs": {
+          "$ref": "#/definitions/artifact_refs"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

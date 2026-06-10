@@ -1,0 +1,488 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_compiled_field_adequacy_report_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_compiled_field_adequacy_report_v1",
+  "description": "Compiler-emitted compiled-field adequacy sidecar for Paper-26.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "representation_adequacy_version",
+    "compile_timestamp_utc",
+    "compiler_version",
+    "spec_path",
+    "spec_sha256",
+    "init_field_path",
+    "init_field_sha256",
+    "nx",
+    "ny",
+    "dx",
+    "compile_seconds",
+    "declared_lane_role",
+    "matched_comparator_bundle_id",
+    "source_bundle_id",
+    "source_adequacy_contract_ref",
+    "source_semantics_mode",
+    "translation_mode",
+    "lowering_lane",
+    "semantic_authority",
+    "diagnostic_pack_version",
+    "requested_artifacts",
+    "emitted_artifacts",
+    "required_diagnostic_channels_emitted",
+    "interpretation_cautions",
+    "reports"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p26_compiled_field_adequacy_report_v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "paper_id": {
+      "type": "string",
+      "const": "paper_26"
+    },
+    "representation_adequacy_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "compile_timestamp_utc": {
+      "type": "string"
+    },
+    "compiler_version": {
+      "type": "string"
+    },
+    "spec_path": {
+      "type": "string"
+    },
+    "spec_sha256": {
+      "type": "string"
+    },
+    "init_field_path": {
+      "type": "string"
+    },
+    "init_field_sha256": {
+      "type": "string"
+    },
+    "nx": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "ny": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "dx": {
+      "type": "number",
+      "exclusiveMinimum": 0.0
+    },
+    "compile_seconds": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "declared_lane_role": {
+      "type": "string",
+      "enum": [
+        "control",
+        "boundary",
+        "holdout"
+      ]
+    },
+    "matched_comparator_bundle_id": {
+      "type": "string"
+    },
+    "source_bundle_id": {
+      "type": "string"
+    },
+    "source_adequacy_contract_ref": {
+      "type": "string"
+    },
+    "source_semantics_mode": {
+      "type": "string",
+      "enum": [
+        "compact_kernel",
+        "kernel_plus_pde_extension"
+      ]
+    },
+    "translation_mode": {
+      "type": "string",
+      "enum": [
+        "lossless_source_normalization",
+        "direct_translation",
+        "explicit_enrichment"
+      ]
+    },
+    "lowering_lane": {
+      "type": "string",
+      "enum": [
+        "pde_native",
+        "compatibility",
+        "mixed"
+      ]
+    },
+    "semantic_authority": {
+      "type": "string",
+      "enum": [
+        "direct_source",
+        "explicit_enrichment",
+        "runtime_only"
+      ]
+    },
+    "diagnostic_pack_version": {
+      "type": "string",
+      "pattern": "^p26_diag_pack_v[0-9]+$"
+    },
+    "requested_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "basin_assignment_seed_report",
+          "compatibility_hints_report",
+          "effective_measure_proxy_report",
+          "geometry_summary_report",
+          "rich_region_descriptor_report"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "emitted_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "basin_assignment_seed_report",
+          "compatibility_hints_report",
+          "effective_measure_proxy_report",
+          "geometry_summary_report",
+          "rich_region_descriptor_report"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "required_diagnostic_channels_emitted": {
+      "type": "boolean"
+    },
+    "interpretation_cautions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "explicit_enrichment_not_direct_source",
+          "runtime_only_not_direct_source"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "reports": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "basin_assignment_seed_report": {
+          "$ref": "#/definitions/basin_assignment_seed_report"
+        },
+        "compatibility_hints_report": {
+          "$ref": "#/definitions/compatibility_hints_report"
+        },
+        "effective_measure_proxy_report": {
+          "$ref": "#/definitions/effective_measure_proxy_report"
+        },
+        "geometry_summary_report": {
+          "$ref": "#/definitions/geometry_summary_report"
+        },
+        "rich_region_descriptor_report": {
+          "$ref": "#/definitions/rich_region_descriptor_report"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "string_int_map": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "corridor_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "from",
+        "to",
+        "status"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "corridor_linked"
+          ]
+        }
+      }
+    },
+    "basin_assignment_seed_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basin_label_by_name",
+        "basin_pixel_counts",
+        "nonzero_label_count"
+      ],
+      "properties": {
+        "basin_label_by_name": {
+          "$ref": "#/definitions/string_int_map"
+        },
+        "basin_pixel_counts": {
+          "$ref": "#/definitions/string_int_map"
+        },
+        "nonzero_label_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "compatibility_hints_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "declared_corridors",
+        "isolated_basins"
+      ],
+      "properties": {
+        "declared_corridors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/corridor_entry"
+          }
+        },
+        "isolated_basins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "effective_measure_proxy_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "threshold",
+        "area_pixels",
+        "area_fraction",
+        "c0_max",
+        "c0_mean"
+      ],
+      "properties": {
+        "threshold": {
+          "type": "number",
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0
+        },
+        "area_pixels": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "area_fraction": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "c0_max": {
+          "type": "number"
+        },
+        "c0_mean": {
+          "type": "number"
+        }
+      }
+    },
+    "geometry_summary_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primitive_type_counts",
+        "primitive_pixel_counts",
+        "composition_mode",
+        "distance_mode",
+        "ridge_asymmetry_primitive_names"
+      ],
+      "properties": {
+        "primitive_type_counts": {
+          "$ref": "#/definitions/string_int_map"
+        },
+        "primitive_pixel_counts": {
+          "$ref": "#/definitions/string_int_map"
+        },
+        "composition_mode": {
+          "type": "string"
+        },
+        "distance_mode": {
+          "type": "string"
+        },
+        "ridge_asymmetry_primitive_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rich_region_descriptor_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "descriptor_ref",
+        "descriptor_bundle_id",
+        "descriptor_status",
+        "authorability_outcome",
+        "source_authority",
+        "lowering_status",
+        "basin_descriptor_count",
+        "region_role_count",
+        "transport_corridor_descriptor_count",
+        "compatibility_descriptor_count",
+        "descriptor_ids",
+        "expected_diagnostics",
+        "non_claims",
+        "descriptor_region_proxies"
+      ],
+      "properties": {
+        "descriptor_ref": {
+          "type": "string"
+        },
+        "descriptor_bundle_id": {
+          "type": "string"
+        },
+        "descriptor_status": {
+          "type": "string"
+        },
+        "authorability_outcome": {
+          "type": "string"
+        },
+        "source_authority": {
+          "type": "boolean"
+        },
+        "lowering_status": {
+          "type": "string"
+        },
+        "basin_descriptor_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "region_role_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "transport_corridor_descriptor_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "compatibility_descriptor_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "descriptor_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "expected_diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "non_claims": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "descriptor_region_proxies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "descriptor_id",
+              "descriptor_kind",
+              "landscape_primitive_ref",
+              "landscape_primitive_type",
+              "role",
+              "support_pixels",
+              "support_fraction",
+              "expected_diagnostics",
+              "non_claims",
+              "proxy_status"
+            ],
+            "properties": {
+              "descriptor_id": {
+                "type": "string"
+              },
+              "descriptor_kind": {
+                "type": "string"
+              },
+              "landscape_primitive_ref": {
+                "type": "string"
+              },
+              "landscape_primitive_type": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "support_pixels": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "support_fraction": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0
+              },
+              "expected_diagnostics": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "non_claims": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "proxy_status": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

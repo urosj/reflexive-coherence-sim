@@ -1,0 +1,81 @@
+{
+  "check_pass_count": 3,
+  "check_total_count": 3,
+  "checks": {
+    "analysis_only": true,
+    "clean_backtest": true,
+    "source_56i_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 56J classifies the post90 recovery backtest.\n\n56I is the first strong result in this subarc: across the full 17-row 55M\nsurface, the boundary\n\n  step90 material floor\n  + positive local J recovery from step90 to step95\n\nselects exactly the TM4 coformed-capture rows. It rejects the material-only\ncontrol, the turn-only controls, the lip probes, and all weak/absent rows.\n\nThis is not a promoted generator. It is a reusable local field-phase\nclassifier that tells the next arc what a generator would have to produce.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "classifier_definition": {
+      "classification_surface": "local inner-near field phase, not global event telemetry",
+      "material_condition": "inner_near step90 high-mass >= TM4 material floor",
+      "turn_condition": "local J_outward unweighted mean increases from step90 to step95"
+    },
+    "interpretation": "56J marks a real methodological advance. The result is a reusable local phase classifier, not another tuned endpoint. It tells us what naturalization would need to generate: material must remain available at step90 and the field must recover outward locally immediately afterward.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Ask whether the post90 recovery boundary has a detectable precursor before step90.",
+      "step_id": "56K",
+      "title": "Pre-Recovery Precursor Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "post90_material_recovery_reusable_local_phase_classifier",
+    "reusable_classifier": "post90_material_recovery",
+    "selected_rows": [
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "inner_capture": true,
+        "j_delta_90_95": 0.0016095368191599846,
+        "j_outward_mean_90": -0.0036845204886049032,
+        "j_outward_mean_95": -0.0020749836694449186,
+        "ladder_rung": "N4_domain_release_composition",
+        "mass_at_90": 7.333425045013428,
+        "post90_material_recovery_pass": true,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741",
+        "seed": 2741
+      },
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "inner_capture": true,
+        "j_delta_90_95": 0.0008668801747262478,
+        "j_outward_mean_90": 0.0034309038892388344,
+        "j_outward_mean_95": 0.004297784063965082,
+        "ladder_rung": "N4_domain_release_composition",
+        "mass_at_90": 7.495505332946777,
+        "post90_material_recovery_pass": true,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742",
+        "seed": 2742
+      },
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "inner_capture": true,
+        "j_delta_90_95": 0.0005896398797631264,
+        "j_outward_mean_90": 0.011039135046303272,
+        "j_outward_mean_95": 0.011628774926066399,
+        "ladder_rung": "N4_domain_release_composition",
+        "mass_at_90": 8.994074821472168,
+        "post90_material_recovery_pass": true,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749",
+        "seed": 2749
+      }
+    ]
+  },
+  "schema_name": "P30Step56JPost90RecoveryEvidenceClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_56i_summary": "outputs/p30/step56i-post90-recovery-boundary-backtest-v1/p30_step56i_post90_recovery_boundary_backtest_summary.json"
+  },
+  "verdict": "step56j_post90_material_recovery_reusable_local_phase_classifier_non_promoting"
+}

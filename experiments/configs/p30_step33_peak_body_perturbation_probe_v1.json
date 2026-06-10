@@ -1,0 +1,935 @@
+{
+  "best_profile_by_body_then_peak_score": "authored_mask_load",
+  "by_profile": {
+    "active_null_body_load": {
+      "body_stable_count": 1,
+      "coupled_count": 1,
+      "mean_body_lineage_score": 0.5058898854783896,
+      "mean_peak_lineage_score": 0.615575464247841,
+      "peak_stable_count": 1,
+      "persistent_split_count": 1,
+      "relation_class_counts": {
+        "persistent_target_peak_on_background_body": 1
+      },
+      "row_count": 1,
+      "rows": [
+        "33_seed2701_e4_bg0p45_pulse0p01_active_null_body_load"
+      ]
+    },
+    "authored_mask_load": {
+      "body_stable_count": 1,
+      "coupled_count": 1,
+      "mean_body_lineage_score": 0.624079512714698,
+      "mean_peak_lineage_score": 0.6867936775922552,
+      "peak_stable_count": 1,
+      "persistent_split_count": 1,
+      "relation_class_counts": {
+        "persistent_target_peak_on_background_body": 1
+      },
+      "row_count": 1,
+      "rows": [
+        "33_seed2701_e4_bg0p45_pulse0p01_authored_mask_load"
+      ]
+    },
+    "body_only_load": {
+      "body_stable_count": 1,
+      "coupled_count": 1,
+      "mean_body_lineage_score": 0.5691603703603183,
+      "mean_peak_lineage_score": 0.4318655097744525,
+      "peak_stable_count": 1,
+      "persistent_split_count": 1,
+      "relation_class_counts": {
+        "persistent_target_peak_on_background_body": 1
+      },
+      "row_count": 1,
+      "rows": [
+        "33_seed2701_e4_bg0p45_pulse0p01_body_only_load"
+      ]
+    },
+    "peak_body_union_load": {
+      "body_stable_count": 1,
+      "coupled_count": 1,
+      "mean_body_lineage_score": 0.6146436359494812,
+      "mean_peak_lineage_score": 0.6049287977770117,
+      "peak_stable_count": 1,
+      "persistent_split_count": 0,
+      "relation_class_counts": {
+        "target_peak_on_target_body": 1
+      },
+      "row_count": 1,
+      "rows": [
+        "33_seed2701_e4_bg0p45_pulse0p01_peak_body_union_load"
+      ]
+    },
+    "peak_only_load": {
+      "body_stable_count": 1,
+      "coupled_count": 1,
+      "mean_body_lineage_score": 0.6166713510420383,
+      "mean_peak_lineage_score": 0.5648986572911644,
+      "peak_stable_count": 1,
+      "persistent_split_count": 0,
+      "relation_class_counts": {
+        "target_peak_on_target_body": 1
+      },
+      "row_count": 1,
+      "rows": [
+        "33_seed2701_e4_bg0p45_pulse0p01_peak_only_load"
+      ]
+    }
+  },
+  "claim_boundary": {
+    "C_initialized_replay_only": true,
+    "no_candidate_learning_claim": true,
+    "no_landscape_readiness_claim": true,
+    "no_p29_G_rung_evidence": true,
+    "paper_30_ecology_only": true,
+    "peak_body_intervention_probe_only": true,
+    "single_seed_probe": true
+  },
+  "rows": [
+    {
+      "alias": "cell_4_stable_withtransit",
+      "analysis_status": "emitted",
+      "background": 0.45,
+      "body_lineage": {
+        "available": true,
+        "centroid_shift_px": 5.938927237259813,
+        "jaccard": 0.6425619834710744,
+        "lineage_score": 0.5058898854783896,
+        "mass_ratio_p1_over_p0": 0.11216118146519674,
+        "stable": true
+      },
+      "command": [
+        "venv/bin/python",
+        "experiments/scripts/p29_run_step7_replay_harness.py",
+        "--out-root",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_active_null_body_load/p29_harness",
+        "--alias",
+        "cell_4_stable_withtransit",
+        "--envelope",
+        "E4_p21e_adaptive_homeostat_i50_counterexample",
+        "--initial-field-override",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_active_null_body_load/init/init_field.npz",
+        "--initial-state-role",
+        "E4_design_substrate_peak_body_probe",
+        "--target-region",
+        "east_organelle_pressure_baffle",
+        "--perturb-mask-npz",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_active_null_body_load/init/masks.npz",
+        "--perturb-mask-key",
+        "perturb_mask",
+        "--pulse-profile",
+        "uniform_region_load",
+        "--pulse-fraction",
+        "0.01",
+        "--fixed-pulse-mass",
+        "5.588549194335938",
+        "--seeds",
+        "2701",
+        "--headless-steps",
+        "600",
+        "--cuda-devices",
+        "0",
+        "--max-workers",
+        "1",
+        "--field-interval",
+        "50",
+        "--field-downsample",
+        "4",
+        "--allow-overwrite",
+        "--execute"
+      ],
+      "cuda_device": "0",
+      "envelope": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "envelope_regime": "adaptive_slow_design",
+      "fixed_pulse_mass": 5.588549194335938,
+      "harness_manifest": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_active_null_body_load/p29_harness/p29_step7_replay_harness_manifest_v1.json",
+      "harness_out_root": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_active_null_body_load/p29_harness",
+      "harness_pulse_profile": "uniform_region_load",
+      "init_field": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_active_null_body_load/init/init_field.npz",
+      "init_sidecar": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_active_null_body_load/init/init_field.json",
+      "initial_state_role": "E4_design_substrate_peak_body_probe",
+      "log_path": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_active_null_body_load/p29_harness.log",
+      "p0_relation": {
+        "body": {
+          "area": 789,
+          "centroid_xy": [
+            73.80895372693737,
+            57.484821561285116
+          ],
+          "component_id": "p0_body_c001",
+          "label": "background_or_unmapped_carrier",
+          "mass": 164.2579738497734,
+          "mean_C": 0.20818501121644284,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.09505703422053231,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0063371356147021544
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            81.74733023908497,
+            54.522650456508835
+          ],
+          "component_id": "p0_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 56.546308517456055,
+          "mean_C": 0.3447945641308296,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.4024390243902439,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20785804816223066,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 8.473032473830619,
+        "peak_mass_fraction_of_body": 0.3442530501999983,
+        "relation_available": true,
+        "stage": "p0"
+      },
+      "p1_relation": {
+        "body": {
+          "area": 801,
+          "centroid_xy": [
+            79.55225377215979,
+            55.97308040618788
+          ],
+          "component_id": "p1_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 18.423368412069976,
+          "mean_C": 0.02300045994016227,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.09363295880149813,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.009987515605493134
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            81.18626167329583,
+            55.3169114807231
+          ],
+          "component_id": "p1_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 8.845168560743332,
+          "mean_C": 0.05393395463867885,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.4573170731707317,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20474406991260924,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 1.7608348814470451,
+        "peak_mass_fraction_of_body": 0.48010593735662715,
+        "relation_available": true,
+        "stage": "p1"
+      },
+      "peak_body_coupled": true,
+      "peak_lineage": {
+        "available": true,
+        "centroid_shift_px": 0.9724446051588637,
+        "jaccard": 0.7354497354497355,
+        "lineage_score": 0.615575464247841,
+        "mass_ratio_p1_over_p0": 0.1564234481904826,
+        "stable": true
+      },
+      "perturb_mask_key": "perturb_mask",
+      "perturb_mask_npz": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_active_null_body_load/init/masks.npz",
+      "profile_control": "external_peak_body_mask_uniform_load",
+      "profile_under_test": "active_null_body_load",
+      "pulse_fraction": 0.01,
+      "pulse_fraction_under_test": 0.01,
+      "pulse_profile": "uniform_region_load",
+      "ratio": 0.1,
+      "relation_class": "persistent_target_peak_on_background_body",
+      "returncode": 0,
+      "row_id": "33_seed2701_e4_bg0p45_pulse0p01_active_null_body_load",
+      "seed": 2701,
+      "status": "pass",
+      "target_region": "east_organelle_pressure_baffle",
+      "wall_seconds": 725.967
+    },
+    {
+      "alias": "cell_4_stable_withtransit",
+      "analysis_status": "emitted",
+      "background": 0.45,
+      "body_lineage": {
+        "available": true,
+        "centroid_shift_px": 1.2861044838106859,
+        "jaccard": 0.7746478873239436,
+        "lineage_score": 0.624079512714698,
+        "mass_ratio_p1_over_p0": 0.10429991246081631,
+        "stable": true
+      },
+      "command": [
+        "venv/bin/python",
+        "experiments/scripts/p29_run_step7_replay_harness.py",
+        "--out-root",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_authored_mask_load/p29_harness",
+        "--alias",
+        "cell_4_stable_withtransit",
+        "--envelope",
+        "E4_p21e_adaptive_homeostat_i50_counterexample",
+        "--initial-field-override",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_authored_mask_load/init/init_field.npz",
+        "--initial-state-role",
+        "E4_design_substrate_peak_body_probe",
+        "--target-region",
+        "east_organelle_pressure_baffle",
+        "--perturb-mask-npz",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_authored_mask_load/init/masks.npz",
+        "--perturb-mask-key",
+        "perturb_mask",
+        "--pulse-profile",
+        "uniform_region_load",
+        "--pulse-fraction",
+        "0.01",
+        "--fixed-pulse-mass",
+        "5.588549194335938",
+        "--seeds",
+        "2701",
+        "--headless-steps",
+        "600",
+        "--cuda-devices",
+        "0",
+        "--max-workers",
+        "1",
+        "--field-interval",
+        "50",
+        "--field-downsample",
+        "4",
+        "--allow-overwrite",
+        "--execute"
+      ],
+      "cuda_device": "0",
+      "envelope": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "envelope_regime": "adaptive_slow_design",
+      "fixed_pulse_mass": 5.588549194335938,
+      "harness_manifest": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_authored_mask_load/p29_harness/p29_step7_replay_harness_manifest_v1.json",
+      "harness_out_root": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_authored_mask_load/p29_harness",
+      "harness_pulse_profile": "uniform_region_load",
+      "init_field": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_authored_mask_load/init/init_field.npz",
+      "init_sidecar": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_authored_mask_load/init/init_field.json",
+      "initial_state_role": "E4_design_substrate_peak_body_probe",
+      "log_path": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_authored_mask_load/p29_harness.log",
+      "p0_relation": {
+        "body": {
+          "area": 819,
+          "centroid_xy": [
+            81.81025225283405,
+            55.044415878393515
+          ],
+          "component_id": "p0_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 195.76028142869473,
+          "mean_C": 0.2390235426479789,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.09157509157509157,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            79.88889834397035,
+            53.3710165598582
+          ],
+          "component_id": "p0_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 78.87049514055252,
+          "mean_C": 0.48091765329605196,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.4573170731707317,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20024420024420025,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 2.547914072801565,
+        "peak_mass_fraction_of_body": 0.4028932455804674,
+        "relation_available": true,
+        "stage": "p0"
+      },
+      "p1_relation": {
+        "body": {
+          "area": 819,
+          "centroid_xy": [
+            80.60115841843127,
+            54.606058897284356
+          ],
+          "component_id": "p1_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 20.417780216317624,
+          "mean_C": 0.024930134574258394,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.09157509157509157,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            80.05167049861527,
+            53.94004548731656
+          ],
+          "component_id": "p1_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 10.029597237706184,
+          "mean_C": 0.061156080717720634,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.4573170731707317,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20024420024420025,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 0.8634296938840179,
+        "peak_mass_fraction_of_body": 0.4912187873239355,
+        "relation_available": true,
+        "stage": "p1"
+      },
+      "peak_body_coupled": true,
+      "peak_lineage": {
+        "available": true,
+        "centroid_shift_px": 0.5918519194968966,
+        "jaccard": 0.8636363636363636,
+        "lineage_score": 0.6867936775922552,
+        "mass_ratio_p1_over_p0": 0.1271653895393045,
+        "stable": true
+      },
+      "perturb_mask_key": "perturb_mask",
+      "perturb_mask_npz": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_authored_mask_load/init/masks.npz",
+      "profile_control": "external_peak_body_mask_uniform_load",
+      "profile_under_test": "authored_mask_load",
+      "pulse_fraction": 0.01,
+      "pulse_fraction_under_test": 0.01,
+      "pulse_profile": "uniform_region_load",
+      "ratio": 0.1,
+      "relation_class": "persistent_target_peak_on_background_body",
+      "returncode": 0,
+      "row_id": "33_seed2701_e4_bg0p45_pulse0p01_authored_mask_load",
+      "seed": 2701,
+      "status": "pass",
+      "target_region": "east_organelle_pressure_baffle",
+      "wall_seconds": 741.443
+    },
+    {
+      "alias": "cell_4_stable_withtransit",
+      "analysis_status": "emitted",
+      "background": 0.45,
+      "body_lineage": {
+        "available": true,
+        "centroid_shift_px": 4.349125663329404,
+        "jaccard": 0.7370095440084835,
+        "lineage_score": 0.5691603703603183,
+        "mass_ratio_p1_over_p0": 0.10204968111329442,
+        "stable": true
+      },
+      "command": [
+        "venv/bin/python",
+        "experiments/scripts/p29_run_step7_replay_harness.py",
+        "--out-root",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_body_only_load/p29_harness",
+        "--alias",
+        "cell_4_stable_withtransit",
+        "--envelope",
+        "E4_p21e_adaptive_homeostat_i50_counterexample",
+        "--initial-field-override",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_body_only_load/init/init_field.npz",
+        "--initial-state-role",
+        "E4_design_substrate_peak_body_probe",
+        "--target-region",
+        "east_organelle_pressure_baffle",
+        "--perturb-mask-npz",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_body_only_load/init/masks.npz",
+        "--perturb-mask-key",
+        "perturb_mask",
+        "--pulse-profile",
+        "uniform_region_load",
+        "--pulse-fraction",
+        "0.01",
+        "--fixed-pulse-mass",
+        "5.588549194335938",
+        "--seeds",
+        "2701",
+        "--headless-steps",
+        "600",
+        "--cuda-devices",
+        "2",
+        "--max-workers",
+        "1",
+        "--field-interval",
+        "50",
+        "--field-downsample",
+        "4",
+        "--allow-overwrite",
+        "--execute"
+      ],
+      "cuda_device": "2",
+      "envelope": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "envelope_regime": "adaptive_slow_design",
+      "fixed_pulse_mass": 5.588549194335938,
+      "harness_manifest": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_body_only_load/p29_harness/p29_step7_replay_harness_manifest_v1.json",
+      "harness_out_root": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_body_only_load/p29_harness",
+      "harness_pulse_profile": "uniform_region_load",
+      "init_field": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_body_only_load/init/init_field.npz",
+      "init_sidecar": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_body_only_load/init/init_field.json",
+      "initial_state_role": "E4_design_substrate_peak_body_probe",
+      "log_path": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_body_only_load/p29_harness.log",
+      "p0_relation": {
+        "body": {
+          "area": 819,
+          "centroid_xy": [
+            76.95725885633348,
+            54.32393513221707
+          ],
+          "component_id": "p0_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 188.36452747881413,
+          "mean_C": 0.2299933180449501,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.09157509157509157,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            79.67766762203198,
+            56.89801156970619
+          ],
+          "component_id": "p0_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 59.89415353536606,
+          "mean_C": 0.3652082532644272,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.40853658536585363,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20024420024420025,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 3.74519603739589,
+        "peak_mass_fraction_of_body": 0.31796938806380365,
+        "relation_available": true,
+        "stage": "p0"
+      },
+      "p1_relation": {
+        "body": {
+          "area": 819,
+          "centroid_xy": [
+            78.19328186210896,
+            58.49372423535217
+          ],
+          "component_id": "p1_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 19.222539962269366,
+          "mean_C": 0.02347074476467566,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.09157509157509157,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            77.69360243865167,
+            60.13482093263131
+          ],
+          "component_id": "p1_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 7.5339263789355755,
+          "mean_C": 0.045938575481314484,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.24390243902439024,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20024420024420025,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 1.715481826207177,
+        "peak_mass_fraction_of_body": 0.3919318879671164,
+        "relation_available": true,
+        "stage": "p1"
+      },
+      "peak_body_coupled": true,
+      "peak_lineage": {
+        "available": true,
+        "centroid_shift_px": 3.7965049063344605,
+        "jaccard": 0.47085201793721976,
+        "lineage_score": 0.4318655097744525,
+        "mass_ratio_p1_over_p0": 0.125787342073162,
+        "stable": true
+      },
+      "perturb_mask_key": "perturb_mask",
+      "perturb_mask_npz": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_body_only_load/init/masks.npz",
+      "profile_control": "external_peak_body_mask_uniform_load",
+      "profile_under_test": "body_only_load",
+      "pulse_fraction": 0.01,
+      "pulse_fraction_under_test": 0.01,
+      "pulse_profile": "uniform_region_load",
+      "ratio": 0.1,
+      "relation_class": "persistent_target_peak_on_background_body",
+      "returncode": 0,
+      "row_id": "33_seed2701_e4_bg0p45_pulse0p01_body_only_load",
+      "seed": 2701,
+      "status": "pass",
+      "target_region": "east_organelle_pressure_baffle",
+      "wall_seconds": 768.791
+    },
+    {
+      "alias": "cell_4_stable_withtransit",
+      "analysis_status": "emitted",
+      "background": 0.45,
+      "body_lineage": {
+        "available": true,
+        "centroid_shift_px": 2.2448269463098116,
+        "jaccard": 0.7790563866513234,
+        "lineage_score": 0.6146436359494812,
+        "mass_ratio_p1_over_p0": 0.10608244814945039,
+        "stable": true
+      },
+      "command": [
+        "venv/bin/python",
+        "experiments/scripts/p29_run_step7_replay_harness.py",
+        "--out-root",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_body_union_load/p29_harness",
+        "--alias",
+        "cell_4_stable_withtransit",
+        "--envelope",
+        "E4_p21e_adaptive_homeostat_i50_counterexample",
+        "--initial-field-override",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_body_union_load/init/init_field.npz",
+        "--initial-state-role",
+        "E4_design_substrate_peak_body_probe",
+        "--target-region",
+        "east_organelle_pressure_baffle",
+        "--perturb-mask-npz",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_body_union_load/init/masks.npz",
+        "--perturb-mask-key",
+        "perturb_mask",
+        "--pulse-profile",
+        "uniform_region_load",
+        "--pulse-fraction",
+        "0.01",
+        "--fixed-pulse-mass",
+        "5.588549194335938",
+        "--seeds",
+        "2701",
+        "--headless-steps",
+        "600",
+        "--cuda-devices",
+        "3",
+        "--max-workers",
+        "1",
+        "--field-interval",
+        "50",
+        "--field-downsample",
+        "4",
+        "--allow-overwrite",
+        "--execute"
+      ],
+      "cuda_device": "3",
+      "envelope": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "envelope_regime": "adaptive_slow_design",
+      "fixed_pulse_mass": 5.588549194335938,
+      "harness_manifest": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_body_union_load/p29_harness/p29_step7_replay_harness_manifest_v1.json",
+      "harness_out_root": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_body_union_load/p29_harness",
+      "harness_pulse_profile": "uniform_region_load",
+      "init_field": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_body_union_load/init/init_field.npz",
+      "init_sidecar": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_body_union_load/init/init_field.json",
+      "initial_state_role": "E4_design_substrate_peak_body_probe",
+      "log_path": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_body_union_load/p29_harness.log",
+      "p0_relation": {
+        "body": {
+          "area": 749,
+          "centroid_xy": [
+            80.71287441758398,
+            57.06906745676109
+          ],
+          "component_id": "p0_body_c000",
+          "label": "authored_target_carrier",
+          "mass": 187.23402346670628,
+          "mean_C": 0.24997866951496164,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.10013351134846461,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            79.45427012742071,
+            58.734513011227065
+          ],
+          "component_id": "p0_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 80.0947635769844,
+          "mean_C": 0.4883827047377098,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.3597560975609756,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.21895861148197596,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 2.087532910904125,
+        "peak_mass_fraction_of_body": 0.4277788945299611,
+        "relation_available": true,
+        "stage": "p0"
+      },
+      "p1_relation": {
+        "body": {
+          "area": 797,
+          "centroid_xy": [
+            79.12067719483348,
+            58.65151999088154
+          ],
+          "component_id": "p1_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 19.862243586219847,
+          "mean_C": 0.02492125920479278,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.09410288582183186,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            78.8055381986645,
+            59.417012340430375
+          ],
+          "component_id": "p1_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 9.614736441522837,
+          "mean_C": 0.05862644171660266,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.25609756097560976,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.205771643663739,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 0.827823123695027,
+        "peak_mass_fraction_of_body": 0.48407101643811323,
+        "relation_available": true,
+        "stage": "p1"
+      },
+      "peak_body_coupled": true,
+      "peak_lineage": {
+        "available": true,
+        "centroid_shift_px": 0.9416254296431961,
+        "jaccard": 0.7263157894736842,
+        "lineage_score": 0.6049287977770117,
+        "mass_ratio_p1_over_p0": 0.12004201039037307,
+        "stable": true
+      },
+      "perturb_mask_key": "perturb_mask",
+      "perturb_mask_npz": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_body_union_load/init/masks.npz",
+      "profile_control": "external_peak_body_mask_uniform_load",
+      "profile_under_test": "peak_body_union_load",
+      "pulse_fraction": 0.01,
+      "pulse_fraction_under_test": 0.01,
+      "pulse_profile": "uniform_region_load",
+      "ratio": 0.1,
+      "relation_class": "target_peak_on_target_body",
+      "returncode": 0,
+      "row_id": "33_seed2701_e4_bg0p45_pulse0p01_peak_body_union_load",
+      "seed": 2701,
+      "status": "pass",
+      "target_region": "east_organelle_pressure_baffle",
+      "wall_seconds": 765.685
+    },
+    {
+      "alias": "cell_4_stable_withtransit",
+      "analysis_status": "emitted",
+      "background": 0.45,
+      "body_lineage": {
+        "available": true,
+        "centroid_shift_px": 2.854979104541298,
+        "jaccard": 0.7943595769682726,
+        "lineage_score": 0.6166713510420383,
+        "mass_ratio_p1_over_p0": 0.1092695564157004,
+        "stable": true
+      },
+      "command": [
+        "venv/bin/python",
+        "experiments/scripts/p29_run_step7_replay_harness.py",
+        "--out-root",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_only_load/p29_harness",
+        "--alias",
+        "cell_4_stable_withtransit",
+        "--envelope",
+        "E4_p21e_adaptive_homeostat_i50_counterexample",
+        "--initial-field-override",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_only_load/init/init_field.npz",
+        "--initial-state-role",
+        "E4_design_substrate_peak_body_probe",
+        "--target-region",
+        "east_organelle_pressure_baffle",
+        "--perturb-mask-npz",
+        "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_only_load/init/masks.npz",
+        "--perturb-mask-key",
+        "perturb_mask",
+        "--pulse-profile",
+        "uniform_region_load",
+        "--pulse-fraction",
+        "0.01",
+        "--fixed-pulse-mass",
+        "5.588549194335938",
+        "--seeds",
+        "2701",
+        "--headless-steps",
+        "600",
+        "--cuda-devices",
+        "1",
+        "--max-workers",
+        "1",
+        "--field-interval",
+        "50",
+        "--field-downsample",
+        "4",
+        "--allow-overwrite",
+        "--execute"
+      ],
+      "cuda_device": "1",
+      "envelope": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "envelope_regime": "adaptive_slow_design",
+      "fixed_pulse_mass": 5.588549194335938,
+      "harness_manifest": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_only_load/p29_harness/p29_step7_replay_harness_manifest_v1.json",
+      "harness_out_root": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_only_load/p29_harness",
+      "harness_pulse_profile": "uniform_region_load",
+      "init_field": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_only_load/init/init_field.npz",
+      "init_sidecar": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_only_load/init/init_field.json",
+      "initial_state_role": "E4_design_substrate_peak_body_probe",
+      "log_path": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_only_load/p29_harness.log",
+      "p0_relation": {
+        "body": {
+          "area": 737,
+          "centroid_xy": [
+            83.08931592860536,
+            52.2173669383084
+          ],
+          "component_id": "p0_body_c001",
+          "label": "authored_target_carrier",
+          "mass": 189.9502253830433,
+          "mean_C": 0.2577343627992446,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.10176390773405698,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            81.02835954249264,
+            54.35007258622423
+          ],
+          "component_id": "p0_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 81.92544266581535,
+          "mean_C": 0.4995453821086302,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.4451219512195122,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.2225237449118046,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 2.965800837229445,
+        "peak_mass_fraction_of_body": 0.43129952860339577,
+        "relation_available": true,
+        "stage": "p0"
+      },
+      "p1_relation": {
+        "body": {
+          "area": 790,
+          "centroid_xy": [
+            82.13932984731629,
+            54.909658180489394
+          ],
+          "component_id": "p1_body_c001",
+          "label": "background_or_unmapped_carrier",
+          "mass": 20.755776868667454,
+          "mean_C": 0.026273135276794243,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.0949367088607595,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            81.43321698842173,
+            56.11816463856902
+          ],
+          "component_id": "p1_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 10.20062393322587,
+          "mean_C": 0.06219892642210897,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.4024390243902439,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20759493670886076,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 1.3996725433887762,
+        "peak_mass_fraction_of_body": 0.4914595101773592,
+        "relation_available": true,
+        "stage": "p1"
+      },
+      "peak_body_coupled": true,
+      "peak_lineage": {
+        "available": true,
+        "centroid_shift_px": 1.8138519942622235,
+        "jaccard": 0.673469387755102,
+        "lineage_score": 0.5648986572911644,
+        "mass_ratio_p1_over_p0": 0.12451106275782428,
+        "stable": true
+      },
+      "perturb_mask_key": "perturb_mask",
+      "perturb_mask_npz": "outputs/p30/step33-peak-body-perturbation-probe-v1/33_seed2701_e4_bg0p45_pulse0p01_peak_only_load/init/masks.npz",
+      "profile_control": "external_peak_body_mask_uniform_load",
+      "profile_under_test": "peak_only_load",
+      "pulse_fraction": 0.01,
+      "pulse_fraction_under_test": 0.01,
+      "pulse_profile": "uniform_region_load",
+      "ratio": 0.1,
+      "relation_class": "target_peak_on_target_body",
+      "returncode": 0,
+      "row_id": "33_seed2701_e4_bg0p45_pulse0p01_peak_only_load",
+      "seed": 2701,
+      "status": "pass",
+      "target_region": "east_organelle_pressure_baffle",
+      "wall_seconds": 750.376
+    }
+  ],
+  "schema_name": "P30Step33PeakBodyPerturbationProbe",
+  "schema_version": "1.0.0",
+  "source_manifest": "outputs/p30/step33-peak-body-perturbation-probe-v1/p30_step33_peak_body_perturbation_probe_manifest.json",
+  "verdict": "peak_body_perturbation_probe_mixed_non_promoting"
+}

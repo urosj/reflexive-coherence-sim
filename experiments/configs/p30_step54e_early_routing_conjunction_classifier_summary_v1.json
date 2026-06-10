@@ -1,0 +1,131 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "route_rows_classified": true,
+    "source_54d_candidate": true,
+    "source_54d_loaded": true,
+    "thresholds_defined": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 54E classifies the upstream route into early C3 co-availability.\n\n54D's strongest single feature was early support fraction, but support alone is\nnot enough: reservoir-only rows exist. Near signal alone is not enough either:\nnear-only rows exist. 54E therefore tests the conjunction:\n\n  early support reservoir around step 90\n  plus near-carrier routing around step 100\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "interpretation": "The upstream precursor is a conjunction: support route by step 90 plus near route by step 100. This gives a more generative object than the later C3 state because it points to co-formation before co-availability is fully present.",
+    "near_threshold": 0.04199417121708393,
+    "next_step": {
+      "mode": "bounded_cuda_gated",
+      "purpose": "Run a small fixed CUDA gate to test whether the early support-near route conjunction appears in fresh rows and whether it still selects C3/release.",
+      "step_id": "54F",
+      "title": "Early Route Availability Gate"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "early_support_near_route_conjunction_selects_release_small_n",
+    "route_rows": [
+      {
+        "has_near_route": true,
+        "has_support_route": true,
+        "label": "selector_plus_release",
+        "near_threshold": 0.04199417121708393,
+        "route_class": "support_near_route_release_row",
+        "seed": 2741,
+        "step100_near_fraction": 0.045035332441329956,
+        "step90_support_fraction": 0.29001113772392273,
+        "support_threshold": 0.28418728709220886
+      },
+      {
+        "has_near_route": true,
+        "has_support_route": true,
+        "label": "selector_plus_release",
+        "near_threshold": 0.04199417121708393,
+        "route_class": "support_near_route_release_row",
+        "seed": 2742,
+        "step100_near_fraction": 0.045869920402765274,
+        "step90_support_fraction": 0.2904486656188965,
+        "support_threshold": 0.28418728709220886
+      },
+      {
+        "has_near_route": false,
+        "has_support_route": false,
+        "label": "non_release",
+        "near_threshold": 0.04199417121708393,
+        "route_class": "route_absent",
+        "seed": 2743,
+        "step100_near_fraction": 0.0,
+        "step90_support_fraction": 0.24711203575134277,
+        "support_threshold": 0.28418728709220886
+      },
+      {
+        "has_near_route": false,
+        "has_support_route": false,
+        "label": "non_release",
+        "near_threshold": 0.04199417121708393,
+        "route_class": "route_absent",
+        "seed": 2744,
+        "step100_near_fraction": 0.0,
+        "step90_support_fraction": 0.21029947698116302,
+        "support_threshold": 0.28418728709220886
+      },
+      {
+        "has_near_route": false,
+        "has_support_route": false,
+        "label": "late_without_release",
+        "near_threshold": 0.04199417121708393,
+        "route_class": "route_absent",
+        "seed": 2745,
+        "step100_near_fraction": 0.0,
+        "step90_support_fraction": 0.278363436460495,
+        "support_threshold": 0.28418728709220886
+      },
+      {
+        "has_near_route": false,
+        "has_support_route": false,
+        "label": "selector_without_release",
+        "near_threshold": 0.04199417121708393,
+        "route_class": "route_absent",
+        "seed": 2746,
+        "step100_near_fraction": 0.03755074739456177,
+        "step90_support_fraction": 0.2490968108177185,
+        "support_threshold": 0.28418728709220886
+      },
+      {
+        "has_near_route": false,
+        "has_support_route": false,
+        "label": "late_without_release",
+        "near_threshold": 0.04199417121708393,
+        "route_class": "route_absent",
+        "seed": 2747,
+        "step100_near_fraction": 0.03171272203326225,
+        "step90_support_fraction": 0.25956159830093384,
+        "support_threshold": 0.28418728709220886
+      },
+      {
+        "has_near_route": false,
+        "has_support_route": false,
+        "label": "selector_without_release",
+        "near_threshold": 0.04199417121708393,
+        "route_class": "route_absent",
+        "seed": 2748,
+        "step100_near_fraction": 0.038953009992837906,
+        "step90_support_fraction": 0.24290311336517334,
+        "support_threshold": 0.28418728709220886
+      }
+    ],
+    "support_threshold": 0.28418728709220886
+  },
+  "schema_name": "P30Step54EEarlyRoutingConjunctionClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_54d_summary": "outputs/p30/step54d-upstream-coformation-precursor-audit-v1/p30_step54d_upstream_coformation_precursor_audit_summary.json"
+  },
+  "verdict": "step54e_early_support_near_route_conjunction_selects_release_small_n_non_promoting"
+}

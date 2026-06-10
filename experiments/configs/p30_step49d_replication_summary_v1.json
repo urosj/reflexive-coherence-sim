@@ -1,0 +1,72 @@
+{
+  "assigned_classes": [
+    "step49d_fresh_seed_replication_probe",
+    "step49d_no_recurrent_polarity_generation",
+    "step49d_prepare_reproduced_without_late_recurrence",
+    "step49d_bipolar_transform_reproduced",
+    "step49d_pair_multiplicity_not_reproduced",
+    "step49d_reproducible_single_bipolar_scar_candidate"
+  ],
+  "claim_boundary": {
+    "fresh_seed_replication_test": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_commitment_promotion": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "paper_30_extension_only": true,
+    "post_split_geometry_class_only": true
+  },
+  "classification": {
+    "bipolar_transform_reproduced": true,
+    "execute_path_reproduced": true,
+    "feedback_path_reproduced": true,
+    "local_pair_multiplicity_reproduced": false,
+    "prepare_path_reproduced": true,
+    "recurrent_polarity_generation_observed": false,
+    "resolved_pair_multiplicity_reproduced": false,
+    "result_interpretation": "Fresh northcap30 seeds reproduced the prepare and execute/feedback path and reproduced native-resolution bipolar transform candidates in 2 / 3 rows, but did not reproduce local polarity-pair multiplicity. The 49C pair-family candidate is therefore not yet a reproducible family. The more robust fresh-seed object is a native-resolution single-bipolar / long-axis scar response. The absence of late prepare in the fresh seeds is a plausible axis for the difference, but this is an inference, not a proven cause."
+  },
+  "date": "2026-05-25",
+  "intro": "Step 49D is a class-validity test, not a geometry search and not a request for\na better score.\n\nStep 49C tells us:\n  in the existing 49B native-resolution rows, northcap30 expresses local\n  polarity-pair multiplicity.\n\nIt does not yet tell us:\n  northcap30 reliably produces that class.\n\nSo 49D asks whether the observed class reproduces under fresh seeds while\npreserving the same no-feedback baseline. The expected value is classification\nauthority:\n\n  reproducibility:\n    fresh northcap30 seeds either reproduce local polarity-pair multiplicity\n    or reveal that 49C was a seed-local event.\n\n  specificity:\n    matched no-feedback controls test whether the pair structure is caused by\n    split feedback rather than native PDE drift visible at high resolution.\n\n  failure taxonomy:\n    failures can be classified as no prepare, no execute_split eligibility,\n    split feedback without pair geometry, component pair texture without\n    resolved transform, controls also showing pairs, or collapse to a single\n    scar.\n\n  next ladder decision:\n    if 49D passes, the ladder can move from local polarity-pair family\n    candidate to reproducible polarity-pair family candidate. If it fails, the\n    object remains localized and the next move is geometry redesign.\n\n49D therefore uses fresh northcap30 seeds only, matched no-feedback controls,\nand the same native-resolution readback. Altered split placements are deferred\nto a later step if reproduction is weak.\n",
+  "key_evidence": {
+    "bipolar_transform_candidate_rows": 2,
+    "feedback_core_seed_count": 3,
+    "field_delta_seed_count": 3,
+    "late_prepare_count": 0,
+    "local_pair_multiplicity_rows": 0,
+    "no_feedback_execute_seed_count": 3,
+    "peak_delta_magnitude_max": 0.040793072741641984,
+    "polarity_multiplication_candidate_rows": 0,
+    "prepare_seed_count": 3,
+    "prepare_step_count": 14,
+    "resolved_local_pair_multiplicity_rows": 0,
+    "resolved_single_bipolar_rows": 2,
+    "unresolved_scar_rows": 1
+  },
+  "method": {
+    "altered_split_placements": false,
+    "field_downsample": 1,
+    "field_interval": 50,
+    "fresh_seeds": [
+      2711,
+      2712,
+      2713
+    ],
+    "load_id": "48B_y3180_northcap30",
+    "matched_no_feedback_controls": true,
+    "mode": "fresh_seed_class_validity_test"
+  },
+  "next_recommended_step": "Do not promote northcap30 pair multiplicity. Next, test the suspected late-prepare/split-placement axis or design explicit split-at-neck geometry.",
+  "schema_name": "P30Step49DReplicationSummary",
+  "schema_version": "1.0.0",
+  "source_feedback_summary": "outputs/p30/step49d-polarity-pair-family-replication-v1/feedback_execute/p30_step49d_feedback_execute_summary.json",
+  "source_no_feedback_summary": "outputs/p30/step49d-polarity-pair-family-replication-v1/no_feedback_execute/p30_step49d_no_feedback_execute_summary.json",
+  "source_pair_summary": "outputs/p30/step49d-polarity-pair-family-replication-v1/component_pair_classifier/p30_step49d_component_pair_classifier_summary.json",
+  "source_polarity_summary": "outputs/p30/step49d-polarity-pair-family-replication-v1/resolvable_polarity_probe/p30_step49d_resolvable_polarity_probe_summary.json",
+  "source_prepare_summary": "outputs/p30/step49d-polarity-pair-family-replication-v1/prepare/p30_step49d_prepare_summary.json",
+  "status": "completed_fresh_seed_replication",
+  "verdict": "step49d_pair_multiplicity_not_reproduced_bipolar_scar_reproduced_non_promoting"
+}

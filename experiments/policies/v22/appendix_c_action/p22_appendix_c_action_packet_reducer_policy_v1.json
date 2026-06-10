@@ -1,0 +1,70 @@
+{
+  "schema_id": "p22_appendix_c_action_packet_reducer_policy_v1",
+  "policy_id": "p22_appendix_c_action_packet_reducer_policy_v1",
+  "version": 1,
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "phase": "appendix_fa_w3_precondition_packet_reducer_lock"
+  },
+  "lineage": {
+    "action_policy_id": "p22_appendix_c_action_policy_bifurcation_preview_v1",
+    "authoritative_w2_root": "outputs/p22/S056-e025-i13-appendixfa-w2-preview-runner-2026-03-20-r2",
+    "authoritative_w2_summary": "reports/p22_appendix_f_preview_summary_v1.json",
+    "authoritative_w2_rows": "reports/p22_appendix_f_preview_rows_v1.json"
+  },
+  "reducer_contract": {
+    "stage": "post_core_pre_closure",
+    "status_field": "appendix_c_action_status",
+    "positive_status": "bifurcation_preview_only",
+    "packet_classification_rule": "any_positive_step_implies_packet_positive",
+    "packet_positive_step_min": 1,
+    "packet_positive_fraction_min": 0.0,
+    "denominator_definition": "sum(appendix_c_action_status_counts.values()) over sampled steps",
+    "sparse_step_positivity_admissible": true,
+    "dense_step_requirement": "none",
+    "packet_fraction_field": "appendix_c_action_packet_admissible_fraction",
+    "packet_reducer_rationale": "W2 observed stable-anchor packet positivity with heterogeneous step-level positive density (0.05 and 0.30); reducer remains packet-level and does not require dense per-step positivity in this wave."
+  },
+  "observed_anchor_evidence": {
+    "stable_anchor_step_density": [
+      {
+        "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+        "positive_steps": 1,
+        "sampled_steps": 20,
+        "positive_fraction": 0.05,
+        "packet_classification": "bifurcation_preview_only"
+      },
+      {
+        "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell4",
+        "positive_steps": 6,
+        "sampled_steps": 20,
+        "positive_fraction": 0.3,
+        "packet_classification": "bifurcation_preview_only"
+      },
+      {
+        "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell1",
+        "positive_steps": 1,
+        "sampled_steps": 20,
+        "positive_fraction": 0.05,
+        "packet_classification": "bifurcation_preview_only"
+      },
+      {
+        "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+        "positive_steps": 6,
+        "sampled_steps": 20,
+        "positive_fraction": 0.3,
+        "packet_classification": "bifurcation_preview_only"
+      }
+    ]
+  },
+  "freeze_rules": {
+    "reducer_semantics_change_requires_new_policy_id": true,
+    "future_wave_must_declare_packet_positivity_mode": [
+      "any_positive_step",
+      "minimum_positive_fraction_threshold",
+      "other_explicitly_versioned_reducer"
+    ],
+    "implicit_reducer_changes_forbidden": true
+  }
+}

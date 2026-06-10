@@ -1,0 +1,88 @@
+{
+  "schema_id": "p28c_step2_tensor_telemetry_contract_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28c",
+  "step_id": "step_2",
+  "generated_at_utc": "2026-05-11T10:24:53Z",
+  "purpose": "Record the tensor telemetry contract before any runtime implementation.",
+  "source_refs": {
+    "paper_28b": "experiments/papers/28B-OperatorTensorTelemetryGapAndPlanForP28L4.md",
+    "paper_28c": "experiments/papers/28C-OperatorTensorTelemetryImplementationChecklistForP28L4.md",
+    "step1_freeze": "experiments/configs/p28c_step1_v22_freeze_record_v1.json",
+    "contract": "experiments/configs/p28c_operator_tensor_telemetry_contract_v1.json"
+  },
+  "contract_status": "defined_no_runtime_changes",
+  "contract_ref": "experiments/configs/p28c_operator_tensor_telemetry_contract_v1.json",
+  "opt_in_flag": {
+    "name": "RC_READBACK_OPERATOR_TENSOR_DUMP",
+    "enabled_value": "1",
+    "default": "0",
+    "default_behavior": "no_new_tensor_fields_emitted",
+    "field_dump_dependency": "requires_existing_RC_READBACK_FIELD_DUMP_1_for_npz_persistence"
+  },
+  "tensor_coordinate_convention": {
+    "basis": "grid_xy",
+    "component_order": [
+      "xx",
+      "xy",
+      "yy"
+    ],
+    "symmetry_assumed": true,
+    "tensor_form": "[[xx, xy], [xy, yy]]",
+    "units_or_scaling": "runtime_native",
+    "downsample_policy": "same_as_field_dump",
+    "vector_alignment_basis": "same_grid_xy_as_Jx_Jy_and_gradC_dx_gradC_dy"
+  },
+  "tensor_stage_semantics": {
+    "post_K_raw": {
+      "meaning": "raw operator tensor before regularization/effective inversion",
+      "allowed_l4_use": "raw_operator_direction_alignment",
+      "not_equivalent_to": [
+        "post_K_regularized",
+        "post_g_postblend"
+      ]
+    },
+    "post_K_regularized": {
+      "meaning": "regularized/effective operator tensor if emitted by a later contract version",
+      "allowed_l4_use": "regularized_operator_direction_alignment_only_if_components_are_present",
+      "not_equivalent_to": [
+        "post_K_raw",
+        "post_g_postblend"
+      ],
+      "status": "optional_not_required_v1"
+    },
+    "post_g_postblend": {
+      "meaning": "metric tensor after blend and regularization",
+      "allowed_l4_use": "postblend_metric_direction_alignment",
+      "not_equivalent_to": [
+        "post_K_raw",
+        "post_K_regularized"
+      ]
+    }
+  },
+  "required_field_count": 3,
+  "preferred_field_count": 12,
+  "availability_rules": {
+    "default_off": "L4_unavailable_no_tensor_fields_expected",
+    "trace_only": "L4_unavailable_trace_only_operator_context",
+    "required_fields_present": "L4_candidate_provenance_available_not_yet_reportable_until_analyzer_validates",
+    "missing_coordinate_convention": "L4_unavailable_missing_tensor_coordinate_convention",
+    "missing_stage_semantics": "L4_unavailable_missing_tensor_stage_semantics"
+  },
+  "blocked_claims": [
+    "L4_from_trace_only_fields",
+    "operator_direction_from_scalar_G_frob",
+    "stage_equivalence_without_mapping",
+    "basis_equivalence_without_coordinate_convention",
+    "experience_claim_from_tensor_telemetry",
+    "semantic_event_claim_from_tensor_telemetry"
+  ],
+  "verdict": {
+    "status": "operator_tensor_telemetry_contract_defined",
+    "summary": "The v1 tensor telemetry contract defines default-off opt-in behavior, required raw K tensor fields, coordinate convention, stage semantics, provenance metadata, and L4 availability rules. No runtime code has been changed."
+  },
+  "next_step": {
+    "recommended_step": "28C Step 3 - Add Default-Off Flag Plumbing",
+    "guard": "Runtime edits may now begin, but only to add default-off flag plumbing and metadata."
+  }
+}

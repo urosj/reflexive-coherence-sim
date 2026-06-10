@@ -1,0 +1,38 @@
+{
+  "schema_id": "p24_determinism_rerun_contract_schema_v1",
+  "policy_id": "p24_determinism_rerun_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Define rerun and determinism requirements for stage promotion and verdict stability.",
+  "intent": [
+    "Reject fragile regimes before promotion.",
+    "Make rerun requirements explicit and stage-specific.",
+    "Keep deterministic ordering/hash contracts intact."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Search workflows overfit quickly if rerun discipline is optional.",
+    "how_to_use": "Apply required rerun counts before stage transition and verify row/hash stability.",
+    "what_not_to_do": "Do not promote one-off positive rows without rerun confirmation."
+  },
+  "contract": {
+    "minimum_reruns_per_stage": {
+      "A_growth": 2,
+      "B_maturation": 2,
+      "C_differentiation": 2,
+      "D_bifurcation_activation": 2,
+      "E_redistribution_outcome": 2,
+      "F_strong_persistence_autonomy": 3
+    },
+    "required_determinism_checks": [
+      "row_order_stable",
+      "schema_id_stable",
+      "policy_lineage_stable",
+      "summary_hash_stable_or_explained"
+    ],
+    "fragility_downgrade_required": true,
+    "rerun_absence_blocks_promotion": true
+  }
+}

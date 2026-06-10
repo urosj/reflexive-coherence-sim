@@ -1,0 +1,213 @@
+{
+  "schema_id": "p28_step38_l4_analyzer_prototype_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_38",
+  "generated_at_utc": "2026-05-11T10:44:46Z",
+  "purpose": "Build a non-promoting prototype analyzer for L4 operator/induced-geometry alignment from 28C tensor telemetry.",
+  "source_refs": {
+    "step37_l4_tensor_telemetry_reopen": "experiments/configs/p28_step37_l4_tensor_telemetry_reopen_summary_v1.json",
+    "p28c_operator_tensor_smoke": "experiments/configs/p28c_operator_tensor_dump_smoke_v1.json",
+    "field_dump": "outputs/p28c/step8-default-on-tensor-telemetry-smoke-v1/default-on-telemetry/simulation-v22-cuda-seed-2803-1778495304-440125.fields.npz"
+  },
+  "input_hashes": {
+    "field_dump": "sha256:c934076ae637e50ed0c5071079b5355f6b452c0dc36a90d2c5d7a32ef675a3cd",
+    "step37_l4_tensor_telemetry_reopen": "sha256:9d64a3a1d029ee37a435c5b2e966913ed2638793b8982118ee3c43235bc5c986"
+  },
+  "checks": {
+    "step37_reopen_allows_prototype": true,
+    "field_dump_exists": true,
+    "post_K_raw_computed": true,
+    "post_g_postblend_computed": true,
+    "all_stage_metrics_finite": true,
+    "term_decomposition_computed": true,
+    "report_layer_not_promoted": true
+  },
+  "tensor_coordinate_convention": {
+    "basis": "grid_xy",
+    "component_order": [
+      "xx",
+      "xy",
+      "yy"
+    ],
+    "symmetry_assumed": true,
+    "tensor_form": "[[xx, xy], [xy, yy]]"
+  },
+  "stage_metrics": {
+    "post_K_raw": {
+      "stage": "post_K_raw",
+      "tensor_semantics": "raw operator tensor before regularization/postblend",
+      "tensor_field_keys": [
+        "post_K_raw__K_raw_xx_field",
+        "post_K_raw__K_raw_xy_field",
+        "post_K_raw__K_raw_yy_field"
+      ],
+      "common_steps": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "field_shape": [
+        4,
+        16,
+        16
+      ],
+      "finite_fraction": 1.0,
+      "weight_integral_mean": 3597.823634521991,
+      "quadratic_alignment_mean": 0.7622642022334964,
+      "quadratic_alignment_std": 0.0534757942971845,
+      "rotated_flux_null_alignment_mean": 0.6370212125450071,
+      "real_minus_rotated_null_delta": 0.12524298968848932,
+      "dominant_axis_alignment_mean": 0.855465853769252,
+      "tensor_anisotropy_mean": 0.12493940300354738,
+      "prototype_metric_formula": "A_T = (J^T T J) / (|J|^2 ||T||_F + eps); rotated null uses J_rot=(-Jy,Jx)",
+      "claim_scope": "whole_field_stage_level_non_promoting_prototype"
+    },
+    "post_g_postblend": {
+      "stage": "post_g_postblend",
+      "tensor_semantics": "metric tensor after postblend stage",
+      "tensor_field_keys": [
+        "post_g_postblend__g_xx_field",
+        "post_g_postblend__g_xy_field",
+        "post_g_postblend__g_yy_field"
+      ],
+      "common_steps": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "field_shape": [
+        4,
+        16,
+        16
+      ],
+      "finite_fraction": 1.0,
+      "weight_integral_mean": 3597.823634521991,
+      "quadratic_alignment_mean": 0.7040941419485055,
+      "quadratic_alignment_std": 0.003778446288536636,
+      "rotated_flux_null_alignment_mean": 0.7100763899965906,
+      "real_minus_rotated_null_delta": -0.005982248048085146,
+      "dominant_axis_alignment_mean": 0.14313162725549775,
+      "tensor_anisotropy_mean": 0.005646457345594953,
+      "prototype_metric_formula": "A_T = (J^T T J) / (|J|^2 ||T||_F + eps); rotated null uses J_rot=(-Jy,Jx)",
+      "claim_scope": "whole_field_stage_level_non_promoting_prototype"
+    }
+  },
+  "raw_K_term_metrics": {
+    "grad_term": {
+      "stage": "post_K_raw::grad_term",
+      "tensor_semantics": "raw-K contribution tensor: grad_term",
+      "tensor_field_keys": [
+        "post_K_raw__grad_term_xx_field",
+        "post_K_raw__grad_term_xy_field",
+        "post_K_raw__grad_term_yy_field"
+      ],
+      "common_steps": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "field_shape": [
+        4,
+        16,
+        16
+      ],
+      "finite_fraction": 1.0,
+      "weight_integral_mean": 3597.823634521991,
+      "quadratic_alignment_mean": 0.5805977623101551,
+      "quadratic_alignment_std": 0.34815816079685635,
+      "rotated_flux_null_alignment_mean": 0.419402237983804,
+      "real_minus_rotated_null_delta": 0.161195524326351,
+      "dominant_axis_alignment_mean": 0.5805977622402815,
+      "tensor_anisotropy_mean": 0.9999999931045415,
+      "prototype_metric_formula": "A_T = (J^T T J) / (|J|^2 ||T||_F + eps); rotated null uses J_rot=(-Jy,Jx)",
+      "claim_scope": "whole_field_stage_level_non_promoting_prototype"
+    },
+    "rb_term": {
+      "stage": "post_K_raw::rb_term",
+      "tensor_semantics": "raw-K contribution tensor: rb_term",
+      "tensor_field_keys": [
+        "post_K_raw__rb_term_xx_field",
+        "post_K_raw__rb_term_xy_field",
+        "post_K_raw__rb_term_yy_field"
+      ],
+      "common_steps": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "field_shape": [
+        4,
+        16,
+        16
+      ],
+      "finite_fraction": 1.0,
+      "weight_integral_mean": 3597.823634521991,
+      "quadratic_alignment_mean": 0.8528724446580795,
+      "quadratic_alignment_std": 0.23558730562736743,
+      "rotated_flux_null_alignment_mean": 0.14712755542371572,
+      "real_minus_rotated_null_delta": 0.7057448892343636,
+      "dominant_axis_alignment_mean": 0.8528724445091607,
+      "tensor_anisotropy_mean": 0.9999999928527131,
+      "prototype_metric_formula": "A_T = (J^T T J) / (|J|^2 ||T||_F + eps); rotated null uses J_rot=(-Jy,Jx)",
+      "claim_scope": "whole_field_stage_level_non_promoting_prototype"
+    },
+    "id_term": {
+      "stage": "post_K_raw::id_term",
+      "tensor_semantics": "raw-K contribution tensor: id_term",
+      "tensor_field_keys": [
+        "post_K_raw__id_term_xx_field",
+        "post_K_raw__id_term_xy_field",
+        "post_K_raw__id_term_yy_field"
+      ],
+      "common_steps": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "field_shape": [
+        4,
+        16,
+        16
+      ],
+      "finite_fraction": 1.0,
+      "weight_integral_mean": 3597.823634521991,
+      "quadratic_alignment_mean": 0.4336314004977858,
+      "quadratic_alignment_std": 0.3918420737766282,
+      "rotated_flux_null_alignment_mean": 0.31890367460896046,
+      "real_minus_rotated_null_delta": 0.11472772588882539,
+      "dominant_axis_alignment_mean": 0.5449029483226977,
+      "tensor_anisotropy_mean": 0.7525350389560324,
+      "prototype_metric_formula": "A_T = (J^T T J) / (|J|^2 ||T||_F + eps); rotated null uses J_rot=(-Jy,Jx)",
+      "claim_scope": "whole_field_stage_level_non_promoting_prototype"
+    }
+  },
+  "prototype_interpretation": {
+    "allowed": [
+      "whole-field stage-level operator-alignment readback from 28C tensor telemetry",
+      "post_K_raw and post_g_postblend comparison as distinct tensor stages",
+      "rotated-flux null comparison as a first directional control"
+    ],
+    "not_allowed": [
+      "L4 report-layer emission",
+      "experience or agency claim",
+      "semantic event claim",
+      "retrofitting L4 to pre-28C trace-only artifacts",
+      "equating post_K_raw with post_g_postblend"
+    ]
+  },
+  "verdict": {
+    "status": "L4_operator_alignment_prototype_computed_non_promoting",
+    "step38_pass": true,
+    "summary": "A non-promoting L4 prototype analyzer computed whole-field operator-alignment metrics from 28C tensor telemetry. The result remains outside the formal report layer until validation, regionalization, and contract gates are added."
+  },
+  "next_step_decision": {
+    "recommended_step": "Step 39 - L4 Prototype Validation and Regionalization Decision",
+    "guard": "Do not update the formal P28 report layer until prototype metrics are validated against nulls, stages, and regions."
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema_id": "p26_canonical_lane_bundle_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "canonical_bundle_version": "1.0.0",
+  "generated_at_utc": "2026-05-04T16:34:00Z",
+  "bundle_id": "p26_canonical_bundle_v1",
+  "bundle_status": "artifact_incomplete",
+  "intended_claim_ceiling": "candidate_continuation_support",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "policy_readback_condition_id": "baseline_readback_policy_v1",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "translation_mode": "lossless_source_normalization",
+  "lowering_lane": "pde_native",
+  "semantic_authority": "direct_source",
+  "discriminant_question": "Can the current PDE basin/ridge/valley surface author a spindle-like mediation analogue with a matched guarded suppressor without promoting a new source field?",
+  "control_lane_id": "p26_cell_1_control_lane",
+  "positive_lane_id": "p26_spindle_transfer_mediation_lane",
+  "retained_negative_lane_id": "p26_spindle_center_coupling_blocked_lane",
+  "blocked_stronger_inference": "Without the retained negative, visually plausible spindle mediation could be overread as source-authoritative transfer support rather than a geometry-sensitive authorability probe.",
+  "source_adequacy_contract_ref": "experiments/configs/p26_source_adequacy_contract_canonical_bundle_v1.json",
+  "source_adequacy_contract_schema_id": "p26_source_adequacy_contract_v1",
+  "source_adequacy_contract_schema_version": "1.0.0",
+  "authorability_check_ref": "experiments/configs/p26_authorability_check_canonical_bundle_v1.json",
+  "authorability_check_schema_id": "p26_authorability_check_v1",
+  "authorability_check_schema_version": "1.0.0",
+  "lanes": [
+    {
+      "lane_id": "p26_cell_1_control_lane",
+      "role": "control",
+      "landscape_id": "cell_1_control",
+      "landscape_path": "configs/landscapes/cell-1.json",
+      "landscape_schema_version": "1.0.0",
+      "lane_status": "artifact_incomplete",
+      "policy_readback_condition_id": "baseline_readback_policy_v1",
+      "diagnostic_pack_version": "p26_diag_pack_v1",
+      "translation_mode": "lossless_source_normalization",
+      "lowering_lane": "pde_native",
+      "semantic_authority": "direct_source",
+      "comparator_lane_ids": [
+        "p26_spindle_transfer_mediation_lane",
+        "p26_spindle_center_coupling_blocked_lane"
+      ],
+      "artifact_refs": {
+        "representation_optin_ref": "experiments/configs/p26_representation_adequacy_optin_canonical_control_v1.json",
+        "adequacy_certificate_ref": "experiments/configs/p26_landscape_adequacy_certificate_canonical_control_v1.json",
+        "compiled_field_adequacy_report_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_control_v1.json",
+        "runtime_geometry_diagnostics_package_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_control_v1.json",
+        "event_lifecycle_summary_ref": "experiments/configs/p26_event_lifecycle_summary_canonical_control_v1.json",
+        "event_artifact_package_ref": "experiments/configs/p26_event_artifact_package_canonical_control_v1.json"
+      },
+      "notes": [
+        "Control lane remains artifact-incomplete; Step-19.2 unblocks only the positive spindle lane artifact gate."
+      ]
+    },
+    {
+      "lane_id": "p26_spindle_transfer_mediation_lane",
+      "role": "boundary",
+      "landscape_id": "p26_spindle_transfer_mediation",
+      "landscape_path": "configs/landscapes/p26-spindle-transfer-mediation.json",
+      "landscape_schema_version": "2.0.0",
+      "lane_status": "representation_ready_for_claim_audit",
+      "policy_readback_condition_id": "baseline_readback_policy_v1",
+      "diagnostic_pack_version": "p26_diag_pack_v1",
+      "translation_mode": "lossless_source_normalization",
+      "lowering_lane": "pde_native",
+      "semantic_authority": "direct_source",
+      "comparator_lane_ids": [
+        "p26_cell_1_control_lane",
+        "p26_spindle_center_coupling_blocked_lane"
+      ],
+      "artifact_refs": {
+        "representation_optin_ref": "experiments/configs/p26_representation_adequacy_optin_canonical_positive_v1.json",
+        "adequacy_certificate_ref": "experiments/configs/p26_landscape_adequacy_certificate_canonical_positive_after_step19_2_v1.json",
+        "compiled_field_adequacy_report_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_positive_v1.json",
+        "runtime_geometry_diagnostics_package_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_positive_v1.json",
+        "event_lifecycle_summary_ref": "experiments/configs/p26_event_lifecycle_summary_canonical_positive_after_step19_2_v1.json",
+        "event_artifact_package_ref": "experiments/configs/p26_event_artifact_package_canonical_positive_after_step19_2_v1.json"
+      },
+      "notes": [
+        "Positive spindle analogue has a pass adequacy certificate and ready Step-8 artifact package after Step-19.2 review.",
+        "Readiness is lane-local and does not promote the whole three-lane bundle while control and holdout remain artifact-incomplete."
+      ]
+    },
+    {
+      "lane_id": "p26_spindle_center_coupling_blocked_lane",
+      "role": "holdout",
+      "landscape_id": "p26_spindle_center_coupling_blocked",
+      "landscape_path": "configs/landscapes/p26-spindle-center-coupling-blocked.json",
+      "landscape_schema_version": "2.0.0",
+      "lane_status": "artifact_incomplete",
+      "policy_readback_condition_id": "baseline_readback_policy_v1",
+      "diagnostic_pack_version": "p26_diag_pack_v1",
+      "translation_mode": "lossless_source_normalization",
+      "lowering_lane": "pde_native",
+      "semantic_authority": "direct_source",
+      "comparator_lane_ids": [
+        "p26_cell_1_control_lane",
+        "p26_spindle_transfer_mediation_lane"
+      ],
+      "artifact_refs": {
+        "representation_optin_ref": "experiments/configs/p26_representation_adequacy_optin_canonical_holdout_v1.json",
+        "adequacy_certificate_ref": "experiments/configs/p26_landscape_adequacy_certificate_canonical_holdout_v1.json",
+        "compiled_field_adequacy_report_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_holdout_v1.json",
+        "runtime_geometry_diagnostics_package_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_v1.json",
+        "event_lifecycle_summary_ref": "experiments/configs/p26_event_lifecycle_summary_canonical_holdout_v1.json",
+        "event_artifact_package_ref": "experiments/configs/p26_event_artifact_package_canonical_holdout_v1.json"
+      },
+      "notes": [
+        "Holdout remains an artifact-incomplete comparator lane; Step-19.2 uses it as retained-negative context but does not make it claim-supporting event evidence."
+      ]
+    }
+  ]
+}

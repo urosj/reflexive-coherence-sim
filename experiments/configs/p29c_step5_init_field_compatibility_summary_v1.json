@@ -1,0 +1,145 @@
+{
+  "authority_boundary": {
+    "G_rung_emission": "not_executed",
+    "P_at_S1_execution": "blocked_until_29c_step7_export_reload_validation_and_29A_step7_protocol",
+    "claim_ceiling": "checkpoint_reload_compatibility_only",
+    "maximum_replay_authority_after_step5": "C_initialized_replay_only",
+    "native_C_replay_checkpoint_available_for_init_field": true,
+    "native_snapshot_restore_available": false
+  },
+  "checkpoint_under_test": {
+    "npz_ref": "outputs/p29/step4-29c-read-only-native-c-export-v2/checkpoints/v22-v22-seed2901-nx64-ny64-steps2/p29c-native-C-blob-init-fixed-homeostat-off-nonlocal-off-closure-soft-seed2901-step2-S1-4139b00b.npz",
+    "npz_sha256": "ac9a1fa42f4563c7afcdd854315bc3d1cf949c2b4827abc9604a0a0d1c484fd0",
+    "sidecar_ref": "outputs/p29/step4-29c-read-only-native-c-export-v2/checkpoints/v22-v22-seed2901-nx64-ny64-steps2/p29c-native-C-blob-init-fixed-homeostat-off-nonlocal-off-closure-soft-seed2901-step2-S1-4139b00b.json",
+    "sidecar_sha256": "2b2b556adf2ef2b9e830ba83265f85bb3f3ff55eac462225f04d56be96cc5198",
+    "source_replay_authority": "C_initialized_replay_only",
+    "source_role": "S1",
+    "source_step": 2
+  },
+  "checks": {
+    "domain_dynamic_state_still_unsupported": true,
+    "domain_homeostasis_policy_explicit": true,
+    "dtype_compatible": true,
+    "finite_values": true,
+    "grid_shape_matches_checkpoint": true,
+    "identity_tensor_state_still_unsupported": true,
+    "loaded_C_exact_equal_checkpoint_C0": true,
+    "max_abs_diff_zero": true,
+    "no_aftereffect_protocol_executed": true,
+    "no_g_rungs_emitted": true,
+    "no_native_snapshot_restore_claimed": true,
+    "operator_state_still_unsupported": true,
+    "random_state_still_unsupported": true,
+    "reload_authority_c_initialized_only": true,
+    "reload_command_exited_zero": true,
+    "reload_command_uses_contracted_args": true,
+    "reload_records_checkpoint_path": true,
+    "reload_records_checkpoint_sha256": true,
+    "reload_records_checkpoint_step_role": true,
+    "runtime_envelope_matches_checkpoint_smoke": true,
+    "shape_compatible": true,
+    "source_geometry_not_reloaded_as_blob": true
+  },
+  "generated_at_utc": "2026-05-13T09:37:32Z",
+  "loader_equality_probe": {
+    "checkpoint_dtype": "float32",
+    "checkpoint_shape": [
+      64,
+      64
+    ],
+    "exact_equal": true,
+    "finite_checkpoint": true,
+    "finite_loaded": true,
+    "hints_loaded": [],
+    "init_provenance": {
+      "init_field_key": "C0",
+      "init_field_layout": "nx_ny",
+      "init_field_manifest_summary": {},
+      "init_field_meta_path": null,
+      "init_field_path": "outputs/p29/step4-29c-read-only-native-c-export-v2/checkpoints/v22-v22-seed2901-nx64-ny64-steps2/p29c-native-C-blob-init-fixed-homeostat-off-nonlocal-off-closure-soft-seed2901-step2-S1-4139b00b.npz",
+      "init_field_sha256": "ac9a1fa42f4563c7afcdd854315bc3d1cf949c2b4827abc9604a0a0d1c484fd0",
+      "init_flux_hints_loaded": false,
+      "init_flux_hints_mode": "off",
+      "init_source": "compiled_field"
+    },
+    "loaded_dtype": "float32",
+    "loaded_shape": [
+      64,
+      64
+    ],
+    "max_abs_diff": 0.0
+  },
+  "next_step": {
+    "guard": "Reload compatibility is validated, but Paper-29 aftereffect execution remains blocked until the later 29C/29A gates.",
+    "recommended_step": "29C Step 6 - Default-Off Equivalence Audit"
+  },
+  "paper_id": "paper_29c",
+  "purpose": "Verify that a Step-4 native C checkpoint can initialize a subsequent v22 run under C-only replay authority.",
+  "reload_command": "./venv/bin/python simulations/active/simulation-v22-cuda.py --headless --headless-steps 0 --nx 64 --ny 64 --snapshot-interval 100 --storage-mode memory --closure-mode soft --nonlocal-mode off --domain-mode fixed --homeostat-mode off --seed 2901 --init-mode field --init-field outputs/p29/step4-29c-read-only-native-c-export-v2/checkpoints/v22-v22-seed2901-nx64-ny64-steps2/p29c-native-C-blob-init-fixed-homeostat-off-nonlocal-off-closure-soft-seed2901-step2-S1-4139b00b.npz --init-field-key C0 --init-flux-hints off",
+  "reload_provenance_probe": {
+    "checkpoint_replay_authority": "C_initialized_replay_only",
+    "checkpoint_role": "S1",
+    "checkpoint_runtime_envelope_id": "domain=fixed;homeostat=off;nonlocal=off;closure=soft;domain_adapt_interval=50",
+    "checkpoint_runtime_script_hash": "4139b00b343b80ff48e874496f3be0cb52136c925a2795537e0f7ee265f1b72d",
+    "checkpoint_runtime_shape": [
+      64,
+      64
+    ],
+    "checkpoint_sidecar_ref": "outputs/p29/step4-29c-read-only-native-c-export-v2/checkpoints/v22-v22-seed2901-nx64-ny64-steps2/p29c-native-C-blob-init-fixed-homeostat-off-nonlocal-off-closure-soft-seed2901-step2-S1-4139b00b.json",
+    "checkpoint_sidecar_sha256": "2b2b556adf2ef2b9e830ba83265f85bb3f3ff55eac462225f04d56be96cc5198",
+    "checkpoint_step_id": 2,
+    "checkpoint_unsupported_state": {
+      "claim_downgrades": [
+        "operator_state_claims_downgraded",
+        "exact_domain_state_claims_downgraded",
+        "deterministic_native_snapshot_restore_claims_blocked",
+        "native_snapshot_restore_authority_blocked",
+        "C_initialized_replay_authority_only"
+      ],
+      "domain_dynamic_state_restored": false,
+      "identity_tensor_state_restored": false,
+      "operator_runtime_state_restored": false,
+      "random_state_restored": false
+    },
+    "is_p29_native_c_checkpoint_reload": true
+  },
+  "reload_smoke": {
+    "log_ref": "outputs/p29/step5-29c-init-field-compatibility-v2/reload_smoke.log",
+    "log_sha256": "0ec320490c8b8cbc38f5a4e2d223e370958e65585efe886d4f0fb1c1fc9eec4c",
+    "runtime_script_hash": "7de0077432213a5787449ea293045d48eb487ab07128d189b5337440437e7442",
+    "status": "passed",
+    "telemetry_jsonl_ref": "outputs/p29/step5-29c-init-field-compatibility-v2/reload-telemetry/simulation-v22-cuda-seed-2901-1778664951-3.jsonl",
+    "telemetry_jsonl_sha256": "7a147426c39469f97c9ecdd8c627c98a39bc9daaea23fc98e8a019708d9fe1ac"
+  },
+  "runtime_guard_probe": {
+    "appendix_c_action_enabled": false,
+    "appendix_c_event_enabled": false,
+    "appendix_c_split_enabled": false,
+    "closure_mode": "soft",
+    "domain_mode": "fixed",
+    "homeostat_mode": "off",
+    "init_field_key": "C0",
+    "init_field_layout": "nx_ny",
+    "init_field_path": "outputs/p29/step4-29c-read-only-native-c-export-v2/checkpoints/v22-v22-seed2901-nx64-ny64-steps2/p29c-native-C-blob-init-fixed-homeostat-off-nonlocal-off-closure-soft-seed2901-step2-S1-4139b00b.npz",
+    "init_field_sha256": "ac9a1fa42f4563c7afcdd854315bc3d1cf949c2b4827abc9604a0a0d1c484fd0",
+    "init_flux_hints_loaded": false,
+    "init_flux_hints_mode": "off",
+    "init_source": "compiled_field",
+    "nonlocal_mode": "off",
+    "operator_tensor_dump_enabled": false,
+    "v_guard_claim_gate_enabled": false
+  },
+  "schema_id": "p29c_step5_init_field_compatibility_summary_v1",
+  "schema_version": "1.0.0",
+  "source_refs": {
+    "init_field_loader": "simulations/helpers/init_field_loader.py",
+    "runtime_script": "simulations/active/simulation-v22-cuda.py",
+    "step4_summary": "experiments/configs/p29c_step4_read_only_native_c_export_summary_v1.json"
+  },
+  "step_id": "step_5",
+  "verdict": {
+    "status": "init_field_compatibility_validated_C_initialized_replay_only",
+    "step5_pass": true,
+    "summary": "A native C checkpoint can initialize a subsequent v22 run through the contracted init-field path. The result grants C_initialized_replay_only authority and does not execute P@S1 or any Paper-29 aftereffect rung."
+  }
+}

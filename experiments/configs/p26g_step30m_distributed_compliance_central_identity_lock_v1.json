@@ -1,0 +1,100 @@
+{
+  "schema_name": "P26GStep30MDistributedComplianceCentralIdentityLock",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30m",
+  "screen_id": "p26g_step30m_distributed_compliance_central_identity_lock_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Test whether adding a stronger central identity lock to the Step-30L distributed-compliance retained control suppresses broad low-level baseline and relief leakage without reintroducing sharp edge-corner brittleness.",
+  "hypothesis": {
+    "basis": "30-L reduced peak edge brittleness but broadened low-level baseline and -2.5 percent leakage.",
+    "prediction": "Stronger nucleus/envelope/inner-band identity plus slightly reduced outer permissiveness should reduce broad leakage while preserving distributed-compliance benefits.",
+    "risk": "A too-strong central identity lock could recreate a collar/separatrix and reintroduce sharp seed-corner failures."
+  },
+  "inputs": {
+    "step30l_record_ref": "experiments/configs/p26g_step30l_distributed_compliance_cell1_control_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-distributed-compliance-cell1-control-30m-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30m-central-identity-lock-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30m-central-identity-lock-screen-v1/campaign_manifest.json",
+    "supplemental_corner_manifest_ref": "outputs/p26/p26g-step30m-central-identity-lock-screen-plus050-seed2703-v1/campaign_manifest.json"
+  },
+  "design_changes_from_30l": {
+    "preserves_distributed_compliance": true,
+    "new_primitives_added": false,
+    "angular_modulation_present": false,
+    "localized_counter_support_present": false,
+    "nucleus_coherence": {"from": 0.835, "to": 0.855},
+    "nuclear_envelope_coherence": {"from": [0.835, 0.790], "to": [0.855, 0.805]},
+    "inner_band_coherence": {"from": [0.790, 0.765], "to": [0.805, 0.775]},
+    "carrier_coherence": {"from": 0.758, "to": 0.745},
+    "pre_membrane_sheath_coherence": {"from": [0.720, 0.690], "to": [0.705, 0.675]},
+    "outer_membrane_exterior": {"from": 0.20, "to": 0.16}
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 8,
+    "new_cuda_runs_supplemental_corner": 1
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.016666666666666666, "action": 0.013333333333333334, "split": 0.013333333333333334, "fit_ok": 0.5245901639344263, "mu080": 0.7096774193548387},
+      "2702": {"event": 0.04666666666666667, "action": 0.013333333333333334, "split": 0.013333333333333334, "fit_ok": 0.47540983606557374, "mu080": 0.7096774193548387},
+      "2703": {"event": 0.02, "action": 0.011666666666666667, "split": 0.011666666666666667, "fit_ok": 0.639344262295082, "mu080": 0.45161290322580644}
+    },
+    "baseline": {
+      "2701": {"event": 0.0033333333333333335, "action": 0.0, "split": 0.0, "fit_ok": 0.8360655737704918, "mu080": 0.3225806451612903},
+      "2702": {"event": 0.03333333333333333, "action": 0.015, "split": 0.015, "fit_ok": 0.7704918032786885, "mu080": 0.3225806451612903},
+      "2703": {"event": 0.023333333333333334, "action": 0.011666666666666667, "split": 0.011666666666666667, "fit_ok": 0.6885245901639344, "mu080": 0.12903225806451613}
+    },
+    "plus050": {
+      "2701": {"event": 0.023333333333333334, "action": 0.021666666666666667, "split": 0.021666666666666667, "fit_ok": 0.9016393442622951, "mu080": 0.16129032258064516},
+      "2702": {"event": 0.03, "action": 0.018333333333333333, "split": 0.018333333333333333, "fit_ok": 0.7377049180327869, "mu080": 0.3225806451612903},
+      "2703": {"event": 0.02, "action": 0.008333333333333333, "split": 0.008333333333333333, "fit_ok": 0.6065573770491803, "mu080": 0.1935483870967742}
+    }
+  },
+  "comparison_to_step30l": {
+    "step30l_max_event": 0.05333333333333334,
+    "step30m_max_event": 0.04666666666666667,
+    "step30l_max_split": 0.03333333333333333,
+    "step30m_max_split": 0.021666666666666667,
+    "step30l_minus025_max_split": 0.03333333333333333,
+    "step30m_minus025_max_split": 0.013333333333333334,
+    "step30l_baseline_max_split": 0.011666666666666667,
+    "step30m_baseline_max_split": 0.015,
+    "step30l_plus050_max_split": 0.005,
+    "step30m_plus050_max_split": 0.021666666666666667,
+    "directional_result": "central_identity_lock_reduced_peak_and_relief_leakage_but_worsened_positive_loading_and_slightly_worsened_baseline_peak"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "structural_refinement_reduced_peak_split": true,
+    "relief_leakage_improved_vs_30l": true,
+    "plus050_regressed_vs_30l": true,
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "central_identity_lock_rejected_peak_reduced_but_positive_loading_reopened"
+  },
+  "interpretation": {
+    "primary_finding": "Central identity lock improved the distributed-compliance architecture by reducing max split from 0.033333 to 0.021667 and substantially reducing -2.5 percent split leakage.",
+    "blocking_finding": "The candidate still fails because baseline remains nonzero and +5 percent leakage worsened relative to 30-L.",
+    "why_it_matters": "The result confirms central identity is a useful missing structure, but strengthening it and tightening outer permissiveness shifted leakage toward positive loading.",
+    "design_inference": "The next compromise should preserve the stronger central identity but restore some outer compliance or reduce central lock strength slightly to recover +5 percent control without losing relief gains.",
+    "program_inference": "The retained-control design is converging toward a structural balance: distributed compliance reduces edge brittleness, central identity reduces relief leakage, and outer compliance controls pressure loading."
+  },
+  "non_claims": [
+    "Step 30-M does not close Step 30.",
+    "Step 30-M does not justify checking Step 31.",
+    "Step 30-M does not permit replacing the retained control.",
+    "Step 30-M is evidence about retained-control structural balance, not evidence for claim promotion.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

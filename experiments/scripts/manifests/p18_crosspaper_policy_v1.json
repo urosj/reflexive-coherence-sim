@@ -1,0 +1,75 @@
+{
+  "schema_id": "p18_crosspaper_policy_v1",
+  "crosspaper_policy_id": "p18_crosspaper_policy_v1",
+  "required_mapping_keys": [
+    "paper_id",
+    "evaluator_id",
+    "enabled",
+    "comparability_status",
+    "reason_codes",
+    "reason_rule_ids",
+    "allow_rescaling",
+    "operator_anchor_required",
+    "operator_anchor_available",
+    "campaign_envelope_hash",
+    "paper_envelope_hash",
+    "analysis_bundle_lineage_id",
+    "campaign_envelope",
+    "paper_envelope",
+    "status_source"
+  ],
+  "comparability_rules": {
+    "require_same_cell": true,
+    "require_same_init_field_family": true,
+    "require_same_resolution": true,
+    "allow_rescaling_papers": [],
+    "require_same_analysis_bundle_lineage": true,
+    "require_same_modes": [
+      "closure_mode",
+      "nonlocal_mode",
+      "domain_mode"
+    ],
+    "require_operator_anchors_for_papers": [
+      16
+    ]
+  },
+  "execution_policy": {
+    "execution_mode_id": "p18_crosspaper_execution_contract_only_v1",
+    "provisional_allows_mapping_only": false,
+    "require_evaluator_artifacts": true
+  },
+  "cross_family_rules": {
+    "reference_sim_family": "v18",
+    "allow_cross_sim_family_default": false
+  },
+  "paper_rules": {
+    "13": {
+      "enabled": true,
+      "allow_rescaling": false,
+      "requires_operator_anchors": false,
+      "evaluator_id": "p13_boundary_probe_width_gate_v1",
+      "paper_envelope_overrides": {}
+    },
+    "14": {
+      "enabled": true,
+      "allow_rescaling": false,
+      "requires_operator_anchors": false,
+      "evaluator_id": "p14_readback_guard_gate_v1",
+      "paper_envelope_overrides": {}
+    },
+    "15": {
+      "enabled": true,
+      "allow_rescaling": false,
+      "requires_operator_anchors": false,
+      "evaluator_id": "p15_seed_robustness_gate_v1",
+      "paper_envelope_overrides": {}
+    },
+    "16": {
+      "enabled": true,
+      "allow_rescaling": false,
+      "requires_operator_anchors": true,
+      "evaluator_id": "p16_operator_regime_stability_gate_v1",
+      "paper_envelope_overrides": {}
+    }
+  }
+}

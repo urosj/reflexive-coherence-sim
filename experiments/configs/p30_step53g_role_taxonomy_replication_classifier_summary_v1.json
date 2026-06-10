@@ -1,0 +1,87 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "classification_completed": true,
+    "source_53f_completed": true,
+    "source_53f_loaded": true,
+    "three_rows_available": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 53G classifies the 53F gated CUDA replication result.\n\n53F was not a parameter search. It reran the fixed baseline geometry/regime and\nasked whether the Step 53 role taxonomy recurs across fixed seeds. The result\nmust therefore be read as an availability/replication boundary:\n\n  exact-seed recurrence is not the same as seed-available recurrence,\n  split-onset presence is not the same as the full role sequence,\n  and a missing role sequence should be classified before any new CUDA branch.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "complete_seed_count": 1,
+    "complete_seeds": [
+      2741
+    ],
+    "interpretation": "53F reproduces the role taxonomy only in the exact seed that generated the source observation. The fixed baseline is therefore not yet seed-available as a role-resolved event-local generator.",
+    "method_lesson": "This is not a failed prediction to tune around. It is a new boundary class: the role sequence can exist, but baseline availability is seed-stratum-specific. The next step should locate where the role sequence is lost using existing 53F rows before any new CUDA is launched.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Compare the complete, absent, and partial 53F rows to identify whether role loss occurs at split-onset availability, domain-aligned CA1 entry, late recoupling, or their composition.",
+      "step_id": "53H",
+      "title": "Cross-Seed Role-Loss Boundary Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "exact_seed_singleton_taxonomy_with_cross_seed_role_loss",
+    "partial_or_unresolved_seed_count": 1,
+    "partial_or_unresolved_seeds": [
+      2743
+    ],
+    "row_classes": [
+      {
+        "role_counts": {
+          "domain_aligned_ca1_band_entry_candidate": 1,
+          "isolated_early_split_onset_context_discriminant_not_generator": 1,
+          "late_postgap_split_onset_to_closure_recoupling_candidate": 1
+        },
+        "row_class": "role_taxonomy_reproduced",
+        "seed": 2741,
+        "split_onset_steps": [
+          70,
+          150,
+          260
+        ]
+      },
+      {
+        "role_counts": {},
+        "row_class": "split_onset_surface_absent",
+        "seed": 2742,
+        "split_onset_steps": []
+      },
+      {
+        "role_counts": {
+          "isolated_early_split_onset_context_discriminant_not_generator": 1,
+          "split_onset_role_unresolved": 1
+        },
+        "row_class": "split_onset_surface_present_roles_unresolved",
+        "seed": 2743,
+        "split_onset_steps": [
+          80,
+          110
+        ]
+      }
+    ],
+    "split_absent_seed_count": 1,
+    "split_absent_seeds": [
+      2742
+    ],
+    "verdict": "step53g_exact_seed_singleton_taxonomy_with_cross_seed_role_loss_non_promoting"
+  },
+  "schema_name": "P30Step53GRoleTaxonomyReplicationClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53f_summary": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/p30_step53f_fixed_role_taxonomy_replication_summary.json"
+  },
+  "verdict": "step53g_exact_seed_singleton_taxonomy_with_cross_seed_role_loss_non_promoting"
+}

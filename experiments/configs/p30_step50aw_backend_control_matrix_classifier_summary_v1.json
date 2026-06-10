@@ -1,0 +1,140 @@
+{
+  "checks": {
+    "branch_map_stable": true,
+    "matrix_classified": true,
+    "source_50ar_loaded": true,
+    "source_50at_loaded": true,
+    "source_50au_loaded": true,
+    "source_50av_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "all_controls_gpu_model_stratified": true,
+    "branch_maps": {
+      "default_backend": {
+        "NVIDIA GeForce RTX 3060": "near_selector_branch_absent",
+        "NVIDIA GeForce RTX 5060 Ti": "near_selector_branch_reproduced"
+      },
+      "deterministic_jit_off": {
+        "NVIDIA GeForce RTX 3060": "near_selector_branch_absent",
+        "NVIDIA GeForce RTX 5060 Ti": "near_selector_branch_reproduced"
+      },
+      "tf32_off": {
+        "NVIDIA GeForce RTX 3060": "near_selector_branch_absent",
+        "NVIDIA GeForce RTX 5060 Ti": "near_selector_branch_reproduced"
+      }
+    },
+    "controls": {
+      "default_backend": {
+        "check_pass_count": 12,
+        "check_total_count": 12,
+        "models": {
+          "NVIDIA GeForce RTX 3060": {
+            "best_focus_score": 2.1351441990270943,
+            "best_selector_score": 0.01626240055919729,
+            "branch_class": "near_selector_branch_absent",
+            "numeric_near_rows": 0,
+            "row_count": 4,
+            "selector_pool_rows": 0,
+            "strict_selector_rows": 0
+          },
+          "NVIDIA GeForce RTX 5060 Ti": {
+            "best_focus_score": 2.5814243429381336,
+            "best_selector_score": 0.4314568936567406,
+            "branch_class": "near_selector_branch_reproduced",
+            "numeric_near_rows": 4,
+            "row_count": 4,
+            "selector_pool_rows": 40,
+            "strict_selector_rows": 20
+          }
+        },
+        "overall_class": "gpu_model_stratified_fixed_c0_near_surface",
+        "runtime_control": {},
+        "step_id": "50AR",
+        "verdict": "step50ar_gpu_model_stratified_fixed_c0_near_surface_non_promoting"
+      },
+      "deterministic_jit_off": {
+        "check_pass_count": 13,
+        "check_total_count": 13,
+        "models": {
+          "NVIDIA GeForce RTX 3060": {
+            "best_focus_score": 2.1351441990270943,
+            "best_selector_score": 0.01626240055919729,
+            "branch_class": "near_selector_branch_absent",
+            "numeric_near_rows": 0,
+            "row_count": 2,
+            "selector_pool_rows": 0,
+            "strict_selector_rows": 0
+          },
+          "NVIDIA GeForce RTX 5060 Ti": {
+            "best_focus_score": 2.5814243429381336,
+            "best_selector_score": 0.4314568936567406,
+            "branch_class": "near_selector_branch_reproduced",
+            "numeric_near_rows": 2,
+            "row_count": 2,
+            "selector_pool_rows": 20,
+            "strict_selector_rows": 10
+          }
+        },
+        "overall_class": "gpu_model_stratified_fixed_c0_near_surface",
+        "runtime_control": {
+          "runtime_control_label": "torch_deterministic_jit_off_v1",
+          "sim_script_override": "experiments/scripts/p30_torch_deterministic_jit_off_simulation_v22_wrapper.py",
+          "torch_tf32_disabled_by_wrapper": true
+        },
+        "step_id": "50AV",
+        "verdict": "step50av_gpu_model_stratified_fixed_c0_near_surface_non_promoting"
+      },
+      "tf32_off": {
+        "check_pass_count": 13,
+        "check_total_count": 13,
+        "models": {
+          "NVIDIA GeForce RTX 3060": {
+            "best_focus_score": 2.1351441990270943,
+            "best_selector_score": 0.01626240055919729,
+            "branch_class": "near_selector_branch_absent",
+            "numeric_near_rows": 0,
+            "row_count": 2,
+            "selector_pool_rows": 0,
+            "strict_selector_rows": 0
+          },
+          "NVIDIA GeForce RTX 5060 Ti": {
+            "best_focus_score": 2.5814243429381336,
+            "best_selector_score": 0.4314568936567406,
+            "branch_class": "near_selector_branch_reproduced",
+            "numeric_near_rows": 2,
+            "row_count": 2,
+            "selector_pool_rows": 20,
+            "strict_selector_rows": 10
+          }
+        },
+        "overall_class": "gpu_model_stratified_fixed_c0_near_surface",
+        "runtime_control": {
+          "runtime_control_label": "torch_tf32_off_v1",
+          "sim_script_override": "experiments/scripts/p30_torch_tf32_off_simulation_v22_wrapper.py",
+          "torch_tf32_disabled_by_wrapper": true
+        },
+        "step_id": "50AT",
+        "verdict": "step50at_gpu_model_stratified_fixed_c0_near_surface_non_promoting"
+      }
+    },
+    "next_action": "stop_backend_chasing_unless_a_specific_kernel_axis_is_declared",
+    "next_step": "step50ax_robust_margin_precondition_design_defined_not_run",
+    "overall_class": "backend_controls_do_not_resolve_gpu_model_stratum",
+    "policy_boundary": {
+      "deterministic_jit_not_sufficient": true,
+      "device_pinned_probe_surface_only": true,
+      "naturalization_claim_blocked": true,
+      "robust_margin_design_recommended": true,
+      "runtime_stratum_remains_declared_regime_parameter": true,
+      "tf32_not_sufficient": true
+    },
+    "same_branch_map_across_controls": true,
+    "verdict": "step50aw_backend_controls_do_not_resolve_gpu_model_stratum_non_promoting"
+  },
+  "report": "outputs/p30/step50aw-backend-control-matrix-classifier-v1/p30_step50aw_backend_control_matrix_classifier_report.md",
+  "schema_name": "P30Step50AWBackendControlMatrixClassifierConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step50aw-backend-control-matrix-classifier-v1/p30_step50aw_backend_control_matrix_classifier_summary.json",
+  "verdict": "step50aw_backend_controls_do_not_resolve_gpu_model_stratum_non_promoting"
+}

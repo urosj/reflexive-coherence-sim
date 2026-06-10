@@ -1,0 +1,93 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "S5 Asymmetric Annulus",
+    "author": "RC Landscape Iteration 2",
+    "date": "2026-04-02",
+    "description": "Canonical strict S5 substrate family: asymmetric annular parent support with controlled anisotropy and angular modulation.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "parent_basin",
+      "parent": null,
+      "center": [
+        0.5,
+        0.5
+      ],
+      "radius": 0.3,
+      "coherence": 0.84
+    },
+    {
+      "type": "ridge",
+      "name": "asymmetric_annulus",
+      "parent": "parent_basin",
+      "ridge_type": "boundary",
+      "inner_radius": 0.3,
+      "outer_radius": 0.34,
+      "interior_coherence": 0.84,
+      "exterior_coherence": 0.18,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.35,
+      "orientation_deg": 32.0,
+      "angular_modulation_amplitude": 0.2,
+      "angular_modulation_phase_deg": 210.0
+    },
+    {
+      "type": "basin",
+      "name": "inner_core",
+      "parent": "parent_basin",
+      "center": [
+        0.48,
+        0.53
+      ],
+      "radius": 0.1,
+      "coherence": 0.92
+    },
+    {
+      "type": "ridge",
+      "name": "inner_core_boundary",
+      "parent": "inner_core",
+      "ridge_type": "boundary",
+      "inner_radius": 0.1,
+      "outer_radius": 0.12,
+      "interior_coherence": 0.92,
+      "exterior_coherence": 0.84
+    }
+  ]
+}

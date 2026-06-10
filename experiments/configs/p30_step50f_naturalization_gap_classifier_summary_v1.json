@@ -1,0 +1,117 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "50a_loaded": true,
+    "50b_loaded": true,
+    "50c_loaded": true,
+    "50d_loaded": true,
+    "50e_loaded": true,
+    "analysis_only_no_cuda": true
+  },
+  "claim_boundary": {
+    "analysis_only": true,
+    "native_rc_evidence": false,
+    "no_abundance_claim": true,
+    "no_agency_claim": true,
+    "no_basin_object_claim": true,
+    "no_collapse_claim": true,
+    "no_cuda": true,
+    "no_identity_claim": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "no_reproduction_claim": true
+  },
+  "classes": [
+    {
+      "class_id": "step50f_naturalization_gap_classifier",
+      "definition": "Classifies the current naturalization gap after 50D/50E.",
+      "introduced_by": "P30 Step 50F",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "selector_field_decoupled_naturalization_gap",
+      "definition": "A source-specific selector/precondition proxy exists, but measured field focusing remains generic or control-overlapping.",
+      "introduced_by": "P30 Step 50F",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "partial_naturalization_of_selector_not_consequence",
+      "definition": "The system has partially naturalized eligibility/selector structure, not the focusing boundary needed for local consequence.",
+      "introduced_by": "P30 Step 50F",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "cultivation_object_is_selector_field_alignment",
+      "definition": "The next object is to cultivate alignment between source selector maturity and field-level concentration, not to amplify feedback.",
+      "introduced_by": "P30 Step 50F",
+      "promotion_allowed": false
+    }
+  ],
+  "date": "2026-05-29",
+  "interpretation": "50F classifies the current Step 50 result as a selector-field decoupling gap. The natural branch has partially naturalized a source-specific selector/precondition proxy, but it has not naturalized the field-level focusing boundary that the Step 49 probe supplied. Measured pre-event field concentration exists, but it remains generic or control-overlapping. Therefore the next object is not stronger feedback and not another endpoint prediction. It is cultivation of selector-field alignment before coupling.",
+  "intro": "Step 50F is a classification step over 50A-50E.\n\n50A decomposed what the probe supplied. 50B showed fixed non-probe split\nfeedback can create broad C consequence, but not source-specific local\nconsequence. 50C named the missing boundary as local source-specific focusing.\n50D found a source-specific pre-event selector proxy. 50E then showed that the\nmeasured C/M/gradC/J/readback field concentrations remain generic or\ncontrol-overlapping.\n\n50F therefore classifies the naturalization gap itself. It asks what function\nhas become partially native, what function remains external or absent, and\nwhat the next cultivation object must be.\n",
+  "naturalization_ladder": [
+    {
+      "definition": "The property appears only when explicit probe support supplies the missing function.",
+      "rung": "N0_probe_dependent_capacity"
+    },
+    {
+      "definition": "A fixed non-probe coupling layer can create C consequence, but the result is broad or generic.",
+      "rung": "N1_reduced_support_event_to_C_consequence"
+    },
+    {
+      "definition": "The natural regime forms a source-specific precondition proxy before coupling.",
+      "rung": "N2_source_specific_precondition_proxy"
+    },
+    {
+      "definition": "The natural regime forms source-specific field concentration near the event/split neighborhood.",
+      "rung": "N3_field_level_focusing_precondition"
+    },
+    {
+      "definition": "The precondition yields local source-specific post-event C consequence under reduced support.",
+      "rung": "N4_local_source_specific_consequence"
+    },
+    {
+      "definition": "The precondition recurs or becomes available across seeds, placements, or histories.",
+      "rung": "N5_recurrent_precondition_availability"
+    },
+    {
+      "definition": "The system repeatedly regenerates local source-specific consequence without the original probe.",
+      "rung": "N6_native_recurrent_consequence"
+    }
+  ],
+  "next_step_recommendation": "Step 50G should classify the selector-field alignment axes in the existing 50E records: which load/time/role families carry selector maturity, which carry field concentration, and whether any observed row already approximates their overlap. Only after that should a new CUDA step alter natural geometry or envelope conditions.",
+  "phase_status": "completed_naturalization_gap_classifier",
+  "post_result_classification": {
+    "cultivation_object": "selector_field_alignment_before_coupling",
+    "highest_naturalization_rung": "N2_source_specific_precondition_proxy",
+    "missing_native_functions": [
+      "selector_to_field_concentration_alignment",
+      "source_specific_field_level_focusing",
+      "split_local_post_event_consequence",
+      "recurrence_or_availability_of_focused_precondition"
+    ],
+    "naturalization_state": "partial_naturalization_of_selector_not_focusing_boundary",
+    "overall_class": "selector_field_decoupled_naturalization_gap",
+    "step50d_control_joint_proxy_rows": 0,
+    "step50d_source_joint_proxy_rows": 4,
+    "step50e_control_specific_field_metrics": [],
+    "step50e_field_split_concentration_present": true,
+    "step50e_highest_field_focusing_rung": "EF1_generic_or_control_overlapping_field_concentration",
+    "step50e_source_specific_field_metrics": [],
+    "verdict": "step50f_selector_field_decoupled_gap_classified_non_promoting"
+  },
+  "promotion_status": "non_promoting_analysis_only_gap_classifier",
+  "schema_name": "P30Step50FNaturalizationGapClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "50a": "outputs/p30/step50a-probe-function-decomposition-v1/p30_step50a_probe_function_decomposition_summary.json",
+    "50b": "outputs/p30/step50b-endogenous-coupling-surface-candidate-search-v1/p30_step50b_endogenous_coupling_surface_candidate_search_summary.json",
+    "50c": "outputs/p30/step50c-local-source-specific-focusing-boundary-classifier-v1/p30_step50c_local_source_specific_focusing_boundary_classifier_summary.json",
+    "50d": "outputs/p30/step50d-pre-event-focusing-surface-proxy-inventory-v1/p30_step50d_pre_event_focusing_surface_proxy_inventory_summary.json",
+    "50e": "outputs/p30/step50e-field-level-pre-event-focusing-analyzer-v1/p30_step50e_field_level_pre_event_focusing_analyzer_summary.json"
+  },
+  "step_id": "50F",
+  "verdict": "step50f_selector_field_decoupled_gap_classified_non_promoting"
+}

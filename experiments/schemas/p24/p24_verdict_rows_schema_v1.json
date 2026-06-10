@@ -1,0 +1,326 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_verdict_rows_schema_v1",
+  "title": "p24_verdict_rows_schema_v1",
+  "description": "Schema for P24 campaign-level verdict rows with full provenance and re-derivation metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "generated_at_utc",
+    "rows"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p24_verdict_rows_schema_v1"
+    },
+    "policy_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "campaign_id",
+          "verdict_unit_id",
+          "startup_context",
+          "ladder_class",
+          "window_id",
+          "checkpoint_id",
+          "authoritative_source_fields",
+          "runtime_enum_values",
+          "mapping_table_hash_or_none",
+          "verdict_derivation_rule_id",
+          "truth_gate_helper_rule_id",
+          "truth_gate_evaluation",
+          "downgrade_precedence_rule_id",
+          "downgrade_reason_codes",
+          "downgrade_chain",
+          "rederivation_metadata",
+          "policy_ids",
+          "comparator_package_id",
+          "comparator_family_ids_present",
+          "comparator_minimum_set_satisfied_flag",
+          "comparator_interpretation_delta_note",
+          "expansion_wave_id",
+          "expansion_step_index",
+          "branch_status",
+          "search_budget_profile_id",
+          "inside_prior_band_flag",
+          "prior_band_exit_reason_code",
+          "prior_source_ids",
+          "verdict_row_digest"
+        ],
+        "properties": {
+          "campaign_id": {"type": "string"},
+          "verdict_unit_id": {"type": "string"},
+          "startup_context": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "startup_packet_hash",
+              "selected_tier",
+              "selected_prior_registry_policy_id",
+              "selected_prior_band",
+              "selected_comparator_package_id",
+              "selected_window_profile",
+              "selected_checkpoint_profile",
+              "policy_bundle_hash"
+            ],
+            "properties": {
+              "startup_packet_hash": {"type": "string"},
+              "selected_tier": {"type": "string"},
+              "selected_prior_registry_policy_id": {"type": "string"},
+              "selected_prior_band": {"type": "string"},
+              "selected_comparator_package_id": {"type": "string"},
+              "selected_window_profile": {"type": "string"},
+              "selected_checkpoint_profile": {"type": "string"},
+              "policy_bundle_hash": {"type": "string"}
+            }
+          },
+          "ladder_class": {
+            "type": "string",
+            "enum": [
+              "L0_no_organized_object",
+              "L1_growing_object",
+              "L2_structured_mature_parent",
+              "L3_differentiated_parent",
+              "L4_semantic_bifurcation_activation",
+              "L5_topology_supported_separation_candidate",
+              "L6_redistribution_success_regime",
+              "L7_autonomous_daughter_candidate"
+            ]
+          },
+          "window_id": {
+            "type": "string",
+            "enum": [
+              "growth_window",
+              "maturation_window",
+              "differentiation_window",
+              "bifurcation_onset_window",
+              "redistribution_window",
+              "persistence_window"
+            ]
+          },
+          "checkpoint_id": {
+            "type": "string",
+            "enum": [
+              "pre_growth",
+              "mature_parent",
+              "pre_bifurcation",
+              "immediate_post_bifurcation",
+              "late_redistribution",
+              "persistence_tail"
+            ]
+          },
+          "authoritative_source_fields": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "runtime_enum_values": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "p1d_topology_class",
+              "p1f_panel_status"
+            ],
+            "properties": {
+              "p1d_topology_class": {
+                "type": "string",
+                "enum": [
+                  "single_basin_compact",
+                  "single_basin_rough",
+                  "connected_multi_center_basin",
+                  "subbasin_cluster_within_single_support",
+                  "connected_two_lobe",
+                  "necked_preseparation",
+                  "two_basin_separated_transient",
+                  "two_basin_separated_persistent",
+                  "persistent_with_remerge_late"
+                ]
+              },
+              "p1f_panel_status": {
+                "type": "string",
+                "enum": [
+                  "all_agree",
+                  "mixed",
+                  "mixed_with_disruption",
+                  "disruption_dominant",
+                  "competitive_mixed"
+                ]
+              },
+              "division_like_separation_audit_status": {
+                "type": "string",
+                "enum": [
+                  "division_like_separation_supported",
+                  "internal_dualization_only",
+                  "connected_body_with_dual_centers",
+                  "topology_insufficient_for_division_like_claim"
+                ]
+              }
+            }
+          },
+          "mapping_table_hash_or_none": {"type": "string"},
+          "verdict_derivation_rule_id": {"type": "string"},
+          "truth_gate_helper_rule_id": {"type": "string"},
+          "truth_gate_evaluation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "evaluation_row_scope",
+              "p1d_separated_class_on_decisive_or_promoted_rows",
+              "division_like_audit_status_supported",
+              "truth_gate_passed_flag"
+            ],
+            "properties": {
+              "evaluation_row_scope": {
+                "type": "string",
+                "enum": [
+                  "decisive_or_promoted_rows"
+                ]
+              },
+              "p1d_separated_class_on_decisive_or_promoted_rows": {"type": "boolean"},
+              "division_like_audit_status_supported": {"type": "boolean"},
+              "truth_gate_passed_flag": {"type": "boolean"}
+            }
+          },
+          "downgrade_precedence_rule_id": {"type": "string"},
+          "downgrade_reason_codes": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "A_DIFFUSE_OR_FLAT_PARENT",
+                "B_FRAGILE_PARENT_REGIME",
+                "C_SINGLE_BLOB_ONLY",
+                "D_SEMANTIC_ONLY_NO_TOPOLOGY_TRANSITION",
+                "E_COLLAPSE_OR_FRAGMENTATION",
+                "F_SINGLE_REMNANT_OR_REMERGE_RISK",
+                "A_WINDOW_TOO_SHORT",
+                "B_TAIL_TOO_SHORT",
+                "C_TOPOLOGY_AMBIGUOUS",
+                "D_ACTIVATION_WINDOW_MISSING",
+                "E_POST_SPLIT_WINDOW_TOO_SHORT",
+                "F_PERSISTENCE_TAIL_TOO_SHORT"
+              ]
+            }
+          },
+          "downgrade_chain": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "rederivation_metadata": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "canonicalization_profile_id",
+              "input_row_digests",
+              "rederivation_check_passed_flag"
+            ],
+            "properties": {
+              "canonicalization_profile_id": {"type": "string"},
+              "input_row_digests": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "rederivation_check_passed_flag": {"type": "boolean"}
+            }
+          },
+          "policy_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "comparator_package_id": {"type": "string"},
+          "comparator_family_ids_present": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "baseline_neutral",
+                "neighbor_failure",
+                "adapt_pair",
+                "candidate_vs_near_miss"
+              ]
+            }
+          },
+          "comparator_minimum_set_satisfied_flag": {"type": "boolean"},
+          "comparator_interpretation_delta_note": {"type": "string"},
+          "expansion_wave_id": {"type": "string"},
+          "expansion_step_index": {"type": "integer"},
+          "branch_status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "rollback_pending",
+              "band_frozen_for_deepening",
+              "branch_exhausted"
+            ]
+          },
+          "search_budget_profile_id": {"type": "string"},
+          "inside_prior_band_flag": {"type": "boolean"},
+          "prior_band_exit_reason_code": {"type": "string"},
+          "prior_source_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "verdict_row_digest": {"type": "string"}
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "ladder_class": {
+                  "enum": [
+                    "L5_topology_supported_separation_candidate",
+                    "L6_redistribution_success_regime",
+                    "L7_autonomous_daughter_candidate"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "truth_gate_helper_rule_id": {
+                  "const": "p24_truth_gate_decisive_or_promoted_rows_v1"
+                },
+                "truth_gate_evaluation": {
+                  "properties": {
+                    "evaluation_row_scope": {
+                      "const": "decisive_or_promoted_rows"
+                    },
+                    "p1d_separated_class_on_decisive_or_promoted_rows": {
+                      "const": true
+                    },
+                    "division_like_audit_status_supported": {
+                      "const": true
+                    },
+                    "truth_gate_passed_flag": {
+                      "const": true
+                    }
+                  }
+                },
+                "runtime_enum_values": {
+                  "properties": {
+                    "p1d_topology_class": {
+                      "enum": [
+                        "two_basin_separated_transient",
+                        "two_basin_separated_persistent"
+                      ]
+                    },
+                    "division_like_separation_audit_status": {
+                      "const": "division_like_separation_supported"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

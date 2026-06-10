@@ -1,0 +1,73 @@
+{
+  "schema_name": "P26GFamilyA6PredictionRecord",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_29f",
+  "record_id": "p26g_family_a6_prediction_record_v1",
+  "purpose": "Define the A6 balanced-relief candidate from the Step-29-E near miss and state the expected runtime effect before screening.",
+  "derivation_inputs": {
+    "a4_source_ref": "configs/landscapes/p26g-family-a4-anchor-persistence-routeb-positive-v1.json",
+    "a5_relief_source_ref": "configs/landscapes/p26g-family-a5-anchor-relief-window-routeb-positive-v1.json",
+    "a5_screen_summary_ref": "experiments/configs/p26g_family_a5_positive_robustness_screen_summary_v1.json",
+    "step30a_failure_analysis_ref": "experiments/configs/p26g_step30a_robustness_failure_analysis_v1.json"
+  },
+  "observed_pressure": {
+    "a4_failure": "A4 retained +5 positive action/split but did not robustly survive negative loading.",
+    "a5_relief_success": "A5 relief repaired the -2.5% positive underload failure for all three seeds.",
+    "a5_relief_failure": "A5 relief failed strict positive-only robustness at +5% seed 2703: event remained nonzero, but action/split dropped to zero.",
+    "inference": "The useful direction is lateral relief persistence, but A5 relief was likely too strong or too wide for the +5% seed-2703 action/split gate."
+  },
+  "candidate": {
+    "candidate_id": "a6_balanced_relief",
+    "source_ref": "configs/landscapes/p26g-family-a6-balanced-relief-routeb-positive-v1.json",
+    "baseline": "a5_anchor_relief_window",
+    "changes_vs_a5_relief": [
+      {
+        "primitive": "upper_relief_band",
+        "field": "width",
+        "from": 0.0195,
+        "to": 0.019
+      },
+      {
+        "primitive": "lower_relief_band",
+        "field": "width",
+        "from": 0.0195,
+        "to": 0.019
+      },
+      {
+        "primitive": "upper_relief_band",
+        "field": "coherence",
+        "from": 0.235,
+        "to": 0.23
+      },
+      {
+        "primitive": "lower_relief_band",
+        "field": "coherence",
+        "from": 0.235,
+        "to": 0.23
+      }
+    ],
+    "unchanged_surfaces": [
+      "parent_spindle_shell",
+      "left_daughter_support",
+      "right_daughter_support",
+      "central_soft_separatrix",
+      "left_daughter_anchor",
+      "right_daughter_anchor",
+      "runtime solver",
+      "Appendix-C detector thresholds",
+      "Paper-25 gates"
+    ]
+  },
+  "prediction": {
+    "primary_expected_effect": "Recover +5% seed-2703 action/split eligibility by reducing the relief-band overcorrection while preserving enough lateral persistence for -2.5% seeds.",
+    "screen_acceptance": "A6 clears only if every seed and perturbation has nonzero Appendix-C event, action, and split fractions.",
+    "risk": "The candidate may fall between A4 and A5 without satisfying both ends: reduced relief can reintroduce -2.5% underload, while remaining relief may still fail +5% seed 2703."
+  },
+  "scope_boundary": {
+    "positive_lane_only": true,
+    "full_step30_pass_claimed": false,
+    "control_leakage_addressed": false,
+    "claim_upgrade_allowed": false
+  }
+}

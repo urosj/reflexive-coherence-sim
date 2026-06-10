@@ -1,0 +1,135 @@
+{
+  "candidate_disposition": {
+    "current_p29_pressure_branch": {
+      "allowed_use": "diagnostic_warning_case",
+      "blocked_use": "p29_ready_substrate",
+      "metrics": {
+        "active_null_comparable_count": 12,
+        "comparison_rows": 41,
+        "different_support_regime_count": 26,
+        "local_null_stronger_than_target_count": 8,
+        "same_support_regime_count": 12,
+        "support_regime_unresolved_count": 3
+      },
+      "status": "unsuitable"
+    },
+    "high_background_bg0p45_ratio0p10": {
+      "allowed_use": "envelope_conditioned_comparator_only",
+      "blocked_use": "universal_suppression_or_global_background_rule",
+      "metrics": {
+        "depleted_count_step10": 6,
+        "mean_final_contrast_step8": 0.27673308480819464,
+        "mean_target_retention_step8": 2.176895770116463,
+        "migrating_count_step10": 3,
+        "rows_step10_matched": 15,
+        "rows_step8": 16,
+        "survivable_count_step10": 6
+      },
+      "status": "suitable"
+    },
+    "reservoir_buffered_basin": {
+      "allowed_use": "leading_next_design_prior",
+      "blocked_use": "pde_evidence_until_constructed_and_calibrated",
+      "metrics": {
+        "priority": 1,
+        "source_artifacts_available": true
+      },
+      "status": "requires_new_landscape_design"
+    },
+    "selected_baffle_bg0p25_ratio0p10": {
+      "allowed_use": "calibration_anchor_only",
+      "blocked_use": "same_mask_positive_reinforcement_or_p29_readiness",
+      "metrics": {
+        "mean_final_contrast_step10": 0.18513176304971327,
+        "mean_target_retention_step8": 3.355222297001627,
+        "migrating_count_step10": 7,
+        "positive_final_contrast_count_step10": 15,
+        "rows_step10_matched": 15,
+        "rows_step8": 17,
+        "survivable_count_step10": 8
+      },
+      "same_mask_interpretation": "The same authored mask retains elevated coherence often enough to calibrate, but does not consistently remain the uniquely relevant coherence carrier.",
+      "status": "suitable"
+    }
+  },
+  "claim_boundary": {
+    "no_aftereffect_claim": true,
+    "no_global_landscape_quality_scalar": true,
+    "no_learning_claim": true,
+    "no_p29_readiness_claim": true,
+    "no_p30_closeout": true,
+    "pygrc_motifs_are_design_priors_only": true
+  },
+  "current_boundary": {
+    "existing_artifacts_sufficient_for_interim_design_rules": true,
+    "existing_artifacts_sufficient_for_p29_readiness": false,
+    "p30_complete": false,
+    "reason": "No tested configuration has shown same-mask retained scaffold support, local/null specificity, and positive reinforcement/aftereffect readiness together.",
+    "same_mask_positive_reinforcement_found": false
+  },
+  "design_rules": {
+    "basin_and_pocket_rules": [
+      "Separate authored-mask support from evolved pocket support.",
+      "A pocket can be behaviorally meaningful without proving same-mask survivability.",
+      "If coherence concentrates into a smaller pocket, same-mask P29 claims remain blocked unless the pocket is redefined and null-tested as the target."
+    ],
+    "cadence_resolution_rules": [
+      "Use 120-step runs only as screens; 600-step windows are needed for survivability interpretation.",
+      "Do not transfer operating ranges across resolution by local ratio or total mass alone.",
+      "Record resolution, total mass, mask support size, foreground delta, and background level for every candidate."
+    ],
+    "envelope_selection_rules": [
+      "Declare the runtime envelope before using a target/null pair.",
+      "Do not collapse E1/E2 adaptive-i3 behavior with E0/E3/E4 fixed or slow-adaptive behavior.",
+      "Use high_background_bg0p45_ratio0p10 only as an envelope-conditioned comparator."
+    ],
+    "mask_definition_rules": [
+      "Record whether a mask is source-defined, evolved-pocket, same-area authored subregion, shifted/local null, or active null.",
+      "Same-mask claims require the authored mask to remain the relevant coherence carrier, not only a source label.",
+      "Fingerprint-compatible or evolved subregions must not be silently treated as the original authored mask."
+    ],
+    "null_selection_rules": [
+      "Active-null-positive evidence is necessary context but cannot override shifted/local-null blockers.",
+      "Local nulls must be audited for support-regime comparability before G3/G4-style promotion.",
+      "A null that is stronger than the target is not a nuisance; it is evidence that the support ecology is not yet target-specific."
+    ],
+    "operating_regime_calibration_rules": [
+      "Never choose by local foreground/background ratio alone.",
+      "Never choose by total mass alone.",
+      "Never choose by target retention or contrast alone.",
+      "Require lane audit and envelope check before promotion."
+    ],
+    "p29_readiness_rules": [
+      "A P29 substrate must show same-mask retained scaffold support or explicitly redefine the target to a pocket and re-run null controls.",
+      "A P29 substrate must pass local/null support-regime specificity before aftereffect/reinforcement interpretation.",
+      "No current tested configuration is P29-ready."
+    ],
+    "retention_rules": [
+      "Do not start future P29-style tests from empty-grid assumptions by default.",
+      "Treat selected_baffle_bg0p25_ratio0p10 as a calibration anchor because it retains positive contrast across tested envelopes.",
+      "Do not equate positive target retention with retained scaffold support; migration/spill lanes remain blockers."
+    ]
+  },
+  "generated_at_utc": "2026-05-19T10:39:48Z",
+  "next_design_loop": {
+    "next_primary_target": "reservoir_buffered_basin_pde_translation",
+    "optional_parallel_track": [
+      "use selected_baffle_bg0p25_ratio0p10 as a calibration control in new runs",
+      "use high_background_bg0p45_ratio0p10 as an envelope-conditioned comparator"
+    ],
+    "outcome": "continue_P30_design_loop",
+    "required_next_checks": [
+      "construct PDE reservoir/buffered-basin landscape or mask family",
+      "run operating-regime calibration around the selected-baffle prior, adjusted for mask support size",
+      "audit target, reservoir, spill, pocket, shifted/local null, and active-null lanes",
+      "run E0/E1/E2/E3/E4 envelope screen before P29 use",
+      "only then decide whether a P29 aftereffect branch is allowed"
+    ]
+  },
+  "schema_name": "P30Step12DesignRulesAndHandoff",
+  "schema_version": "1.0.0",
+  "source_refs": [
+    "outputs/p30/step11-landscape-survivability-scorecard-v1/p30_step11_landscape_survivability_scorecard.json"
+  ],
+  "verdict": "current_boundary_handoff_continue_P30_design_loop"
+}

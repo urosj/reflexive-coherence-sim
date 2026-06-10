@@ -1,0 +1,497 @@
+{
+  "aggregate_by_role": {
+    "external_shape_mature_control": {
+      "low_delta_rows": 1,
+      "mature_low_delta_rows": 1,
+      "median_peak_delta": 0.010280969985865385,
+      "median_prepare_step": 170.0,
+      "observed_post_split_class_counts": {
+        "local_pair_multiplicity_like": 1
+      },
+      "pair_like_rows": 1,
+      "row_count": 1
+    },
+    "mature_phase_candidate": {
+      "low_delta_rows": 5,
+      "mature_low_delta_rows": 5,
+      "median_peak_delta": 0.011280087411245822,
+      "median_prepare_step": 200.0,
+      "observed_post_split_class_counts": {
+        "resolved_local_pair_multiplicity_like": 4,
+        "resolved_single_bipolar_scar": 1
+      },
+      "pair_like_rows": 4,
+      "row_count": 5
+    },
+    "neck_proximal_pre_mature_control": {
+      "low_delta_rows": 1,
+      "mature_low_delta_rows": 0,
+      "median_peak_delta": 4.198773764163547,
+      "median_prepare_step": 125.0,
+      "observed_post_split_class_counts": {
+        "local_pair_multiplicity_like": 1,
+        "resolved_single_bipolar_scar": 1
+      },
+      "pair_like_rows": 1,
+      "row_count": 2
+    },
+    "pre_mature_control": {
+      "low_delta_rows": 1,
+      "mature_low_delta_rows": 0,
+      "median_peak_delta": 0.12009933966870698,
+      "median_prepare_step": 100.0,
+      "observed_post_split_class_counts": {
+        "resolved_single_bipolar_scar": 2
+      },
+      "pair_like_rows": 0,
+      "row_count": 2
+    }
+  },
+  "assigned_classes": [
+    "step49l_mature_low_delta_selector_validation",
+    "step49l_external_shape_member_audited",
+    "step49l_no_recurrent_polarity_generation_yet",
+    "step49l_fresh_mature_phase_low_delta_candidate",
+    "step49l_pre_mature_control_not_pair_like",
+    "step49l_neck_proximity_not_sufficient_control"
+  ],
+  "claim_boundary": {
+    "fresh_cuda_validation_not_final_replication": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_commitment_promotion": true,
+    "no_direct_feedback_neck_placement": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "paper_30_extension_only": true,
+    "selector_validation_only": true,
+    "simulator_v22_unchanged": true
+  },
+  "classification": {
+    "external_shape_mature_pair_like_rows": 1,
+    "external_shape_mature_rows": 1,
+    "fresh_mature_low_delta_pair_like_rows": 4,
+    "fresh_mature_low_delta_rows": 5,
+    "fresh_mature_phase_pair_like_rows": 4,
+    "fresh_mature_phase_rows": 5,
+    "neck_proximal_pre_mature_pair_like_rows": 1,
+    "neck_proximal_pre_mature_rows": 2,
+    "pre_mature_control_pair_like_rows": 0,
+    "pre_mature_control_rows": 2,
+    "recurrent_polarity_generation_observed": false,
+    "result_interpretation": "49L validates the 49K selector candidate with fresh matched CUDA rows. Mature-phase candidates produced pair-like geometry in 4 / 5 rows and low-delta feedback in 5 / 5 rows. Pre-mature controls produced pair-like geometry in 0 / 2 rows, and neck-proximal pre-mature controls produced pair-like geometry in 1 / 2 rows. The external northcap50 mature member produced pair-like geometry in 1 / 1 rows. This remains a selector validation, not recurrent polarity generation or basin objecthood."
+  },
+  "date": "2026-05-25",
+  "execute_summary": {
+    "executed_row_count": 10,
+    "row_count": 10,
+    "verdict": "step49l_selected_prepare_hashes_execute_reached_non_promoting"
+  },
+  "feedback_summary": {
+    "feedback_core_rows": 10,
+    "field_delta_rows": 10,
+    "verdict": "step49l_split_feedback_couples_into_geometry_non_promoting"
+  },
+  "intro": "Step 49L validates the 49K selector candidate with fresh CUDA rows.\n\n49K did not promote a property. It classified existing Step 49 observation rows\nand found a cleaner selector than target-to-neck distance:\n\n  mature phase + low feedback delta\n\nThe important negative control was also clear:\n\n  low delta before the mature phase does not select pair-like geometry.\n\nSo 49L should not continue target-to-neck-distance selection. It should run a\nfresh matched no-feedback/feedback panel over prepare hashes not used by the\n49G/49J observation rows, then classify the actual post-split geometry.\n\nThe declared validation question is:\n\n  Do fresh mature-phase selected rows fall into the low-delta/pair-like class\n  more reliably than pre-mature or neck-proximal-without-mature controls?\n\nThe controls are part of the validation object:\n\n  low-delta-but-pre-mature challenge rows,\n  direct neck-proximal rows without mature phase,\n  a northcap50 external shape member.\n\nThis remains P30 diagnostic work. A pass would validate a selector candidate\nfor the next rung, not recurrent polarity generation, identity, abundance, or\nbasin objecthood.\n",
+  "method": {
+    "cuda_dispatched": true,
+    "field_downsample": 1,
+    "low_delta_threshold": 0.05,
+    "matched_no_feedback_feedback_pairs": 10,
+    "mature_step_threshold": 170,
+    "mode": "fresh_cuda_matched_no_feedback_feedback_selector_validation",
+    "selected_prepare_hash_count": 10,
+    "simulator_v22_modified": false
+  },
+  "next_recommended_step": "Classify whether the fresh 49L validation supports a promoted selector-validation class. Only if mature low-delta remains clean should the next rung test recurrent polarity-generation behavior.",
+  "outcome_rows": [
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_local_polarity_pair_multiplicity_candidate",
+        "step49c_resolved_local_polarity_pair_multiplicity_candidate",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3170_northcap40_seed2705::step200::e016a6084dd3",
+      "feedback_row_id": "49l_feedback_y3170_northcap40_seed2705_step200_mature_phase_candidate_e016a608",
+      "load_id": "48B_y3170_northcap40",
+      "low_delta_observed": true,
+      "mature_low_delta_observed": true,
+      "mature_phase": true,
+      "neck_distance_px": 4.464936814217116,
+      "observed_post_split_class": "resolved_local_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "pair_metrics": {
+        "component_count_max": 11,
+        "local_pair_center_spread_max": 95.02454702615144,
+        "local_pair_count_max": 4,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.8300648467212173,
+        "multiplicity_surfaces": [
+          "principal_projection",
+          "split_axis_projection",
+          "divergence_source_sink"
+        ],
+        "peak_delta_magnitude_max": 0.011280087411245822,
+        "step49b_bipolar_transform_candidate": true,
+        "step49b_polarity_multiplication_candidate": true
+      },
+      "peak_delta_magnitude_max": 0.011280087411245822,
+      "prepare_step": 200,
+      "seed": 2705,
+      "selection_reason": "fresh northcap40 mature mid-phase polarity-present row",
+      "selection_role": "mature_phase_candidate",
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_score": 0.05619166920362712
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_local_polarity_pair_multiplicity_candidate",
+        "step49c_resolved_local_polarity_pair_multiplicity_candidate",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3170_northcap40_seed2705::step250::76b3fe9de5ec",
+      "feedback_row_id": "49l_feedback_y3170_northcap40_seed2705_step250_mature_phase_candidate_76b3fe9d",
+      "load_id": "48B_y3170_northcap40",
+      "low_delta_observed": true,
+      "mature_low_delta_observed": true,
+      "mature_phase": true,
+      "neck_distance_px": 1.4143873004326672,
+      "observed_post_split_class": "resolved_local_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "pair_metrics": {
+        "component_count_max": 14,
+        "local_pair_center_spread_max": 28.92287531974639,
+        "local_pair_count_max": 5,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.8503163451295858,
+        "multiplicity_surfaces": [
+          "principal_projection",
+          "split_axis_projection",
+          "divergence_source_sink"
+        ],
+        "peak_delta_magnitude_max": 0.011184847332473687,
+        "step49b_bipolar_transform_candidate": true,
+        "step49b_polarity_multiplication_candidate": true
+      },
+      "peak_delta_magnitude_max": 0.011184847332473687,
+      "prepare_step": 250,
+      "seed": 2705,
+      "selection_reason": "fresh northcap40 mature mid-phase neck-compact row",
+      "selection_role": "mature_phase_candidate",
+      "selector_class": "selector_neck_proximal_compact_or_unresolved",
+      "selector_score": 0.0885038427634985
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_resolved_single_bipolar_transform_without_pair_multiplication",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3170_northcap40_seed2706::step100::076e6b283c69",
+      "feedback_row_id": "49l_feedback_y3170_northcap40_seed2706_step100_pre_mature_control_076e6b28",
+      "load_id": "48B_y3170_northcap40",
+      "low_delta_observed": true,
+      "mature_low_delta_observed": false,
+      "mature_phase": false,
+      "neck_distance_px": 9.566196187973262,
+      "observed_post_split_class": "resolved_single_bipolar_scar",
+      "pair_like_observed": false,
+      "pair_metrics": {
+        "component_count_max": 0,
+        "local_pair_center_spread_max": 0.0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "multiplicity_surfaces": [],
+        "peak_delta_magnitude_max": 0.046091527786687944,
+        "step49b_bipolar_transform_candidate": true,
+        "step49b_polarity_multiplication_candidate": false
+      },
+      "peak_delta_magnitude_max": 0.046091527786687944,
+      "prepare_step": 100,
+      "seed": 2706,
+      "selection_reason": "fresh pre-mature northcap40 control",
+      "selection_role": "pre_mature_control",
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_score": 0.09030891085629303
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_resolved_single_bipolar_transform_without_pair_multiplication",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap30_seed2704::step100::83ecd50125ca",
+      "feedback_row_id": "49l_feedback_y3180_northcap30_seed2704_step100_pre_mature_control_83ecd501",
+      "load_id": "48B_y3180_northcap30",
+      "low_delta_observed": false,
+      "mature_low_delta_observed": false,
+      "mature_phase": false,
+      "neck_distance_px": 6.714551142218318,
+      "observed_post_split_class": "resolved_single_bipolar_scar",
+      "pair_like_observed": false,
+      "pair_metrics": {
+        "component_count_max": 0,
+        "local_pair_center_spread_max": 0.0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "multiplicity_surfaces": [],
+        "peak_delta_magnitude_max": 0.194107151550726,
+        "step49b_bipolar_transform_candidate": true,
+        "step49b_polarity_multiplication_candidate": false
+      },
+      "peak_delta_magnitude_max": 0.194107151550726,
+      "prepare_step": 100,
+      "seed": 2704,
+      "selection_reason": "fresh pre-mature northcap30 control",
+      "selection_role": "pre_mature_control",
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_score": 0.13155393061843856
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_local_polarity_pair_multiplicity_candidate",
+        "step49c_resolved_local_polarity_pair_multiplicity_candidate",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap30_seed2704::step330::aa43862ebc7b",
+      "feedback_row_id": "49l_feedback_y3180_northcap30_seed2704_step330_mature_phase_candidate_aa43862e",
+      "load_id": "48B_y3180_northcap30",
+      "low_delta_observed": true,
+      "mature_low_delta_observed": true,
+      "mature_phase": true,
+      "neck_distance_px": 0.7357804003887306,
+      "observed_post_split_class": "resolved_local_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "pair_metrics": {
+        "component_count_max": 26,
+        "local_pair_center_spread_max": 146.55492811741703,
+        "local_pair_count_max": 9,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.8549784100637983,
+        "multiplicity_surfaces": [
+          "principal_projection",
+          "split_axis_projection",
+          "divergence_source_sink"
+        ],
+        "peak_delta_magnitude_max": 0.011876235864756076,
+        "step49b_bipolar_transform_candidate": true,
+        "step49b_polarity_multiplication_candidate": true
+      },
+      "peak_delta_magnitude_max": 0.011876235864756076,
+      "prepare_step": 330,
+      "seed": 2704,
+      "selection_reason": "fresh northcap30 mature late-phase compact row",
+      "selection_role": "mature_phase_candidate",
+      "selector_class": "selector_neck_proximal_compact_or_unresolved",
+      "selector_score": 0.17209625990804087
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_resolved_single_bipolar_transform_without_pair_multiplication",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap30_seed2705::step160::2731c943ee64",
+      "feedback_row_id": "49l_feedback_y3180_northcap30_seed2705_step160_neck_proximal_pre_mature_control_2731c943",
+      "load_id": "48B_y3180_northcap30",
+      "low_delta_observed": true,
+      "mature_low_delta_observed": false,
+      "mature_phase": false,
+      "neck_distance_px": 1.2157024838724582,
+      "observed_post_split_class": "resolved_single_bipolar_scar",
+      "pair_like_observed": false,
+      "pair_metrics": {
+        "component_count_max": 0,
+        "local_pair_center_spread_max": 0.0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "multiplicity_surfaces": [],
+        "peak_delta_magnitude_max": 0.02172400347233082,
+        "step49b_bipolar_transform_candidate": true,
+        "step49b_polarity_multiplication_candidate": false
+      },
+      "peak_delta_magnitude_max": 0.02172400347233082,
+      "prepare_step": 160,
+      "seed": 2705,
+      "selection_reason": "fresh neck-proximal row below mature threshold",
+      "selection_role": "neck_proximal_pre_mature_control",
+      "selector_class": "selector_neck_proximal_resolved_polarity",
+      "selector_score": 0.5714568778607354
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_resolved_single_bipolar_transform_without_pair_multiplication",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap30_seed2705::step180::36e806cf9095",
+      "feedback_row_id": "49l_feedback_y3180_northcap30_seed2705_step180_mature_phase_candidate_36e806cf",
+      "load_id": "48B_y3180_northcap30",
+      "low_delta_observed": true,
+      "mature_low_delta_observed": true,
+      "mature_phase": true,
+      "neck_distance_px": 1.2157024838724582,
+      "observed_post_split_class": "resolved_single_bipolar_scar",
+      "pair_like_observed": false,
+      "pair_metrics": {
+        "component_count_max": 0,
+        "local_pair_center_spread_max": 0.0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "multiplicity_surfaces": [],
+        "peak_delta_magnitude_max": 0.03465827116990589,
+        "step49b_bipolar_transform_candidate": true,
+        "step49b_polarity_multiplication_candidate": false
+      },
+      "peak_delta_magnitude_max": 0.03465827116990589,
+      "prepare_step": 180,
+      "seed": 2705,
+      "selection_reason": "fresh northcap30 mature neck-proximal row",
+      "selection_role": "mature_phase_candidate",
+      "selector_class": "selector_neck_proximal_resolved_polarity",
+      "selector_score": 0.5714568778607354
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_local_polarity_pair_multiplicity_candidate",
+        "step49c_resolved_local_polarity_pair_multiplicity_candidate",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap30_seed2706::step180::fd0e3e0a0da3",
+      "feedback_row_id": "49l_feedback_y3180_northcap30_seed2706_step180_mature_phase_candidate_fd0e3e0a",
+      "load_id": "48B_y3180_northcap30",
+      "low_delta_observed": true,
+      "mature_low_delta_observed": true,
+      "mature_phase": true,
+      "neck_distance_px": 11.496953517296298,
+      "observed_post_split_class": "resolved_local_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "pair_metrics": {
+        "component_count_max": 49,
+        "local_pair_center_spread_max": 150.02059565320258,
+        "local_pair_count_max": 18,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.6099664583181664,
+        "multiplicity_surfaces": [
+          "principal_projection",
+          "split_axis_projection",
+          "divergence_source_sink"
+        ],
+        "peak_delta_magnitude_max": 0.010336258411546471,
+        "step49b_bipolar_transform_candidate": true,
+        "step49b_polarity_multiplication_candidate": true
+      },
+      "peak_delta_magnitude_max": 0.010336258411546471,
+      "prepare_step": 180,
+      "seed": 2706,
+      "selection_reason": "fresh northcap30 mature neck-distant row",
+      "selection_role": "mature_phase_candidate",
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_score": 0.13399262829833125
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_local_polarity_pair_multiplicity_candidate",
+        "step49c_component_pair_texture_without_resolved_transform",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap30_seed2706::step90::86759a0b6f4d",
+      "feedback_row_id": "49l_feedback_y3180_northcap30_seed2706_step90_neck_proximal_pre_mature_control_86759a0b",
+      "load_id": "48B_y3180_northcap30",
+      "low_delta_observed": false,
+      "mature_low_delta_observed": false,
+      "mature_phase": false,
+      "neck_distance_px": 3.370958047958682,
+      "observed_post_split_class": "local_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "pair_metrics": {
+        "component_count_max": 76,
+        "local_pair_center_spread_max": 145.83321512980217,
+        "local_pair_count_max": 27,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.7974962918567604,
+        "multiplicity_surfaces": [
+          "principal_projection",
+          "divergence_source_sink"
+        ],
+        "peak_delta_magnitude_max": 8.375823524854763,
+        "step49b_bipolar_transform_candidate": false,
+        "step49b_polarity_multiplication_candidate": false
+      },
+      "peak_delta_magnitude_max": 8.375823524854763,
+      "prepare_step": 90,
+      "seed": 2706,
+      "selection_reason": "fresh neck-proximal compact row below mature threshold",
+      "selection_role": "neck_proximal_pre_mature_control",
+      "selector_class": "selector_neck_proximal_compact_or_unresolved",
+      "selector_score": 0.20776919140990593
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_local_polarity_pair_multiplicity_candidate",
+        "step49c_component_pair_texture_without_resolved_transform",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap50_seed2706::step170::10db62201ea0",
+      "feedback_row_id": "49l_feedback_y3180_northcap50_seed2706_step170_external_shape_mature_control_10db6220",
+      "load_id": "48B_y3180_northcap50",
+      "low_delta_observed": true,
+      "mature_low_delta_observed": true,
+      "mature_phase": true,
+      "neck_distance_px": 11.090783864529161,
+      "observed_post_split_class": "local_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "pair_metrics": {
+        "component_count_max": 22,
+        "local_pair_center_spread_max": 107.75807135684713,
+        "local_pair_count_max": 9,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.8504947866491052,
+        "multiplicity_surfaces": [
+          "principal_projection",
+          "split_axis_projection",
+          "divergence_source_sink"
+        ],
+        "peak_delta_magnitude_max": 0.010280969985865385,
+        "step49b_bipolar_transform_candidate": false,
+        "step49b_polarity_multiplication_candidate": false
+      },
+      "peak_delta_magnitude_max": 0.010280969985865385,
+      "prepare_step": 170,
+      "seed": 2706,
+      "selection_reason": "fresh northcap50 mature external shape member",
+      "selection_role": "external_shape_mature_control",
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_score": 0.08004017752744189
+    }
+  ],
+  "pair_summary": {
+    "local_pair_multiplicity_row_count": 6,
+    "row_count": 10,
+    "verdict": "step49c_northcap30_component_pair_family_with_resolved_multiplication_subclass_non_promoting"
+  },
+  "polarity_summary": {
+    "bipolar_transform_candidate_row_count": 8,
+    "polarity_multiplication_candidate_row_count": 4,
+    "row_count": 10,
+    "verdict": "step49b_native_resolution_polarity_multiplication_candidate_requires_replication_non_promoting"
+  },
+  "schema_name": "P30Step49LMatureLowDeltaSelectorValidationSummary",
+  "schema_version": "1.0.0",
+  "source_step48b_manifest": "outputs/p30/step48b-stable-prepare-search-v1/p30_step48b_stable_prepare_search_manifest.json",
+  "source_step49k_summary": "outputs/p30/step49k-phase-load-low-delta-selector-classifier-v1/p30_step49k_phase_load_low_delta_selector_classifier_summary.json",
+  "status": "completed_cuda_mature_low_delta_selector_validation",
+  "verdict": "step49l_fresh_mature_phase_selector_partial_non_promoting"
+}

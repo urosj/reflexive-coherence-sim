@@ -1,0 +1,127 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26G Family A10 GRCV3 Dual-Buffer Cell-1 Control 30J v1",
+    "author": "Paper-26G Step-30J retained-control prediction-driven tuning",
+    "date": "2026-05-08",
+    "description": "Prediction-driven tuning of the Step-30I dual-buffer cell-1-equivalent retained control. It preserves the 30-I architecture, smooths the outer sheath and membrane to reduce +5 percent detector salience, keeps a softened continuous inner tightening collar to preserve negative-relief resistance, and slightly recenters the nucleus to reduce baseline separatrix sensitivity.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "intact_asymmetric_cytoplasm_carrier",
+      "parent": null,
+      "center": [0.5, 0.5],
+      "radius": 0.335,
+      "coherence": 0.765
+    },
+    {
+      "type": "ridge",
+      "name": "smoothed_elastic_plasma_membrane",
+      "parent": "intact_asymmetric_cytoplasm_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.335,
+      "outer_radius": 0.374,
+      "interior_coherence": 0.765,
+      "exterior_coherence": 0.18,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.07,
+      "orientation_deg": 29.0,
+      "angular_modulation_amplitude": 0.02,
+      "angular_modulation_phase_deg": 210.0
+    },
+    {
+      "type": "ridge",
+      "name": "smoothed_outer_pressure_absorbing_sheath",
+      "parent": "intact_asymmetric_cytoplasm_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.374,
+      "outer_radius": 0.424,
+      "interior_coherence": 0.675,
+      "exterior_coherence": 0.32,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.02,
+      "orientation_deg": -58.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 35.0
+    },
+    {
+      "type": "basin",
+      "name": "recentred_nucleus_role_region",
+      "parent": "intact_asymmetric_cytoplasm_carrier",
+      "center": [0.496, 0.514],
+      "radius": 0.101,
+      "coherence": 0.84
+    },
+    {
+      "type": "ridge",
+      "name": "smoothed_cohesive_nuclear_envelope",
+      "parent": "recentred_nucleus_role_region",
+      "ridge_type": "boundary",
+      "inner_radius": 0.101,
+      "outer_radius": 0.15,
+      "interior_coherence": 0.84,
+      "exterior_coherence": 0.765,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.04,
+      "orientation_deg": -18.0,
+      "angular_modulation_amplitude": 0.006,
+      "angular_modulation_phase_deg": 35.0
+    },
+    {
+      "type": "ridge",
+      "name": "smoothed_continuous_inner_tightening_collar",
+      "parent": "recentred_nucleus_role_region",
+      "ridge_type": "internal",
+      "inner_radius": 0.15,
+      "outer_radius": 0.235,
+      "interior_coherence": 0.765,
+      "exterior_coherence": 0.725,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.01,
+      "orientation_deg": 8.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 140.0
+    }
+  ]
+}

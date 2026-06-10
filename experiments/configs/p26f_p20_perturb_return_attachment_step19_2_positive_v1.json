@@ -1,0 +1,92 @@
+{
+  "schema_id": "p26f_evidence_attachment_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "attachment_id": "p26f_p20_perturb_return_attachment_step19_2_positive_v1",
+  "evidence_family": "p20_perturb_return",
+  "source_paper": "paper_20",
+  "attachment_mode": "direct_family_artifact",
+  "lane_id": "p26_spindle_transfer_mediation_lane",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "descriptor_refs": [
+    "experiments/configs/p26_rich_region_descriptor_canonical_positive_v1.json"
+  ],
+  "source_artifact_refs": [
+    "outputs/p26/p26f-p20-perturb-return-step19-2-v1/campaign_manifest.json",
+    "experiments/configs/p26f_p20_perturb_return_campaign_summary_step19_2_positive_v1.json"
+  ],
+  "retained_negative_refs": [
+    "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_2_v1.json"
+  ],
+  "evidence_summary": {
+    "status": "partial_support",
+    "p25_evidence_classification": "diagnostic",
+    "p25_claim_ceiling": "diagnostic_only",
+    "fixed_substrate_caution": true,
+    "holdout_evidence_classification": "diagnostic",
+    "summary_metrics": {
+      "run_count": 18,
+      "all_runs_pass": true,
+      "perturbations": [
+        -0.05,
+        0.05
+      ],
+      "amplitude_only_perturbation": true,
+      "topology_changed": false,
+      "solver_or_detector_semantics_changed": false,
+      "minus050_positive_beats_holdout_seed_count": 1,
+      "minus050_required_seed_count": 2,
+      "minus050_control_matching_seed_count": 2,
+      "minus050_positive_event_fraction_mean": 0.015555555555555557,
+      "minus050_holdout_event_fraction_mean": 0.02888888888888889,
+      "minus050_positive_action_fraction_mean": 0.01,
+      "minus050_holdout_action_fraction_mean": 0.014444444444444446,
+      "minus050_positive_split_fraction_mean": 0.01,
+      "minus050_holdout_split_fraction_mean": 0.014444444444444446,
+      "plus050_positive_beats_holdout_seed_count": 3,
+      "plus050_required_seed_count": 2,
+      "plus050_control_matching_seed_count": 2,
+      "plus050_positive_event_fraction_mean": 0.027777777777777776,
+      "plus050_holdout_event_fraction_mean": 0.01,
+      "plus050_positive_action_fraction_mean": 0.01611111111111111,
+      "plus050_holdout_action_fraction_mean": 0.0022222222222222222,
+      "plus050_positive_split_fraction_mean": 0.01611111111111111,
+      "plus050_holdout_split_fraction_mean": 0.0022222222222222222,
+      "candidate_support_pass": false
+    }
+  },
+  "claim_boundary": {
+    "claim_support_allowed": false,
+    "non_promoting": true,
+    "allowed_claim_ceiling": "diagnostic_only",
+    "blocked_stronger_terms": [
+      "semantic_transfer",
+      "collapse",
+      "commitment",
+      "formal_spark",
+      "split_capable_branch",
+      "pygrc_equivalent_graph_event"
+    ],
+    "non_promoting_note": "The P20 perturb/return panel is mixed: +5% preserves positive-over-holdout discrimination, but -5% fails the 2-of-3 seed criterion and control shows nonzero detector activity. This is diagnostic partial support only."
+  },
+  "scope_compatibility": {
+    "all_required_scope_checks_pass": true,
+    "scope_checks": {
+      "lane_id_match": true,
+      "runtime_code_surface_match": true,
+      "diagnostic_pack_match": true,
+      "comparator_bundle_match": true,
+      "descriptor_scope_match": true,
+      "retained_negative_scope_match": true,
+      "seed_replicate_scope_match": true
+    },
+    "reason_codes": [
+      "minus050_positive_holdout_discrimination_failed",
+      "control_detector_activity_present_under_perturbation",
+      "partial_support_only"
+    ]
+  }
+}

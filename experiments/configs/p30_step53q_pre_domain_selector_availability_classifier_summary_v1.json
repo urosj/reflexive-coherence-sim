@@ -1,0 +1,102 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "source_53l_loaded": true,
+    "source_53p_completed": true,
+    "source_53p_loaded": true,
+    "three_rows_classified": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 53Q classifies the 53P selector-availability result.\n\n53P showed that the pre-domain near-carrier selector can appear in extension\nseeds, but it is not sufficient. The stricter question is whether selector\navailability produces the 53L transport function: near-region lift together\nwith support release at the domain step. 53Q therefore reclassifies 53P with\nthe 53L transport boundary, not the looser context-role label.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "counts": {
+      "late_context_without_selector_transport_rows": 1,
+      "selector_available_rows": 2,
+      "selector_near_lift_without_release_rows": 2,
+      "strict_transport_release_rows": 0
+    },
+    "interpretation": "Pre-domain near-carrier presence is available, but the missing function is now stricter: domain-step support release. Selector availability can lift near context without releasing the support body, so it is not yet a native generator for the 53L transport/composition function.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Reframe the native-generator object from near-carrier selector availability to selector-plus-domain-release composition, without launching another CUDA search.",
+      "step_id": "53R",
+      "title": "Domain Release Boundary Reframing"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "pre_domain_selector_available_but_release_bottlenecked",
+    "strict_rows": [
+      {
+        "domain_near_delta": 0.0028402358293533325,
+        "domain_support_delta": 0.00779348611831665,
+        "late_context_role": "split_unmarked_late_context_role",
+        "original_row_class": "selector_not_available_no_full_sequence",
+        "pre_domain_near": {
+          "step110_near_fraction": 0.012393827550113201,
+          "step120_near_fraction": 0.012477832846343517,
+          "step130_near_fraction": 0.013379687443375587,
+          "step140_near_fraction": 0.014677976258099079,
+          "step140_support_fraction": 0.48965921998023987
+        },
+        "seed": 2747,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "selector_available": false,
+        "strict_class": "late_context_without_selector_or_domain_transport",
+        "strict_transport_release": false
+      },
+      {
+        "domain_near_delta": 0.02874432224780321,
+        "domain_support_delta": 0.056597769260406494,
+        "late_context_role": "split_unmarked_late_context_role",
+        "original_row_class": "selector_available_and_full_context_sequence",
+        "pre_domain_near": {
+          "step110_near_fraction": 0.016833007335662842,
+          "step120_near_fraction": 0.019335923716425896,
+          "step130_near_fraction": 0.022989477962255478,
+          "step140_near_fraction": 0.027506772428750992,
+          "step140_support_fraction": 0.43965017795562744
+        },
+        "seed": 2746,
+        "seed_context_class": "split_unmarked_domain_late_context_sequence",
+        "selector_available": true,
+        "strict_class": "selector_available_near_lift_without_support_release",
+        "strict_transport_release": false
+      },
+      {
+        "domain_near_delta": 0.019008325412869453,
+        "domain_support_delta": 0.21368610858917236,
+        "late_context_role": "split_unmarked_late_context_role",
+        "original_row_class": "selector_available_without_full_context_sequence",
+        "pre_domain_near": {
+          "step110_near_fraction": 0.0270710252225399,
+          "step120_near_fraction": 0.028362315148115158,
+          "step130_near_fraction": 0.03052622266113758,
+          "step140_near_fraction": 0.03333497419953346,
+          "step140_support_fraction": 0.39597558975219727
+        },
+        "seed": 2748,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "selector_available": true,
+        "strict_class": "selector_available_near_lift_without_support_release",
+        "strict_transport_release": false
+      }
+    ]
+  },
+  "schema_name": "P30Step53QPreDomainSelectorAvailabilityClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53l_summary": "outputs/p30/step53l-domain-to-late-composition-boundary-audit-v1/p30_step53l_domain_to_late_composition_boundary_audit_summary.json",
+    "source_53p_summary": "outputs/p30/step53p-pre-domain-near-carrier-availability-gate-v1/p30_step53p_pre_domain_near_carrier_availability_gate_summary.json"
+  },
+  "verdict": "step53q_pre_domain_selector_available_but_release_bottlenecked_non_promoting"
+}

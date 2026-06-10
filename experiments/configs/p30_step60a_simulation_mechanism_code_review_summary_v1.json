@@ -1,0 +1,146 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "analysis_only": true,
+    "mechanism_review_complete": true,
+    "v22_core_anchors_found": true,
+    "v22_present": true,
+    "v23_core_anchors_found": true,
+    "v23_present": true
+  },
+  "date": "2026-06-01",
+  "intro": "Step 60A pauses the Step 59 route search and reviews the simulator mechanism\nitself.\n\nThe working hypothesis is that many P30 outcomes are not failures to find a\nbetter geometry, but symptoms of the v22/v23 RC implementation: coherence can\nconcentrate into small moving pockets while broader support, metric, gradient,\nor readback structure remains as a body/ghost. Step 60A asks what the code says\nwe should expect before launching another search.\n",
+  "phase_status": "completed_analysis_only_simulation_mechanism_code_review",
+  "post_result_classification": {
+    "anti_concentration_implication": "A counter-design should not merely add mass or widen a region. It should ask what geometry lets distributed support retain transport authority while endpoint mass and relation co-form in the same phase.",
+    "code_anchor_lines": {
+      "v22": {
+        "chemical_potential": 3942,
+        "closure": 7591,
+        "divergence": 4195,
+        "domain": 7480,
+        "flux": 3983,
+        "gaussian_blob_init": 4665,
+        "metric_update": 4209,
+        "potential": 3611,
+        "projection": 4542,
+        "rhs": 4511,
+        "rk2": 4563,
+        "simulation_update": 7612,
+        "spark_detector": 3622,
+        "spark_identity_potential_tilt": 3614
+      },
+      "v23": {
+        "chemical_potential": 4400,
+        "closure": 9045,
+        "divergence": 4657,
+        "domain": 8934,
+        "flux": 4441,
+        "gaussian_blob_init": 5133,
+        "metric_update": 4671,
+        "potential": 4069,
+        "projection": 5004,
+        "rhs": 4973,
+        "rk2": 5025,
+        "simulation_update": 9066,
+        "spark_detector": 4080,
+        "spark_identity_potential_tilt": 4072
+      }
+    },
+    "hypothesis_assessment": {
+      "concentration_plus_ghost_is_code_plausible": true,
+      "hypothesis_status": "code_supported_needs_field_fingerprint_audit",
+      "important_correction": "The likely object is not only concentration. It is concentration under a mass-projected, C-weighted transport system while metric/readback/gradient support has slower or separate body dynamics.",
+      "smooth_gaussian_blob_collapse_status": "unvalidated_pending_blob_init_early_relaxation_audit"
+    },
+    "mechanisms": [
+      {
+        "code_basis": [
+          "rk2_step clamps C_tilde and C_new to C_min before projection",
+          "project_to_invariant restores target mass after core update and after metric update",
+          "projection weight is proportional to existing C with only a tiny floor"
+        ],
+        "expectation": "If transport or clipping drains a broad low-amplitude body, the mass restoration is not neutral. It preferentially reinforces places where C is already present, which can amplify concentration instead of rebuilding empty support.",
+        "id": "M1_mass_projected_nonnegative_transport"
+      },
+      {
+        "code_basis": [
+          "compute_flux sets Jx = C * metric-weighted velocity",
+          "rhs_C evolves C through covariant_divergence(J)"
+        ],
+        "expectation": "Transport authority scales with C. High-C pockets move material with more authority than low-C support regions, while near-empty regions are weak participants. This is compatible with peak formation and body depletion.",
+        "id": "M2_degenerate_C_weighted_flux"
+      },
+      {
+        "code_basis": [
+          "phi = -kappa_grad * metric_laplacian(C) + lam_pot * (C - C*C)",
+          "velocity is -mobility * grad(phi)",
+          "spark and identity terms lower the potential locally"
+        ],
+        "expectation": "The core is not simple diffusion. It is a potential-gradient transport system. Curvature, interfaces, sparks, and identity fields can create local attractive/repulsive routing surfaces.",
+        "id": "M3_curvature_and_potential_drive"
+      },
+      {
+        "code_basis": [
+          "metric update K includes lam*C*g, xi*gradC outer products, identity-weighted gradC, and zeta*J outer products",
+          "g is blended toward the K-derived metric with metric_blend, then regularized",
+          "readback and gradient tensor fields are emitted separately from C"
+        ],
+        "expectation": "Metric/readback structure can remain broader than the current peak. The simulator can therefore produce a sharp C carrier peak plus a wider geometry/readback body or ghost footprint.",
+        "id": "M4_geometry_memory_and_readback_body"
+      },
+      {
+        "code_basis": [
+          "adaptive domain pressure depends on structured_density and grad_rms",
+          "domain remaps C, metric, and identity fields and then reprojects mass",
+          "cadence is controlled by domain_adapt_interval"
+        ],
+        "expectation": "Changing domain adaptation cadence is not just numerical convenience. It changes the event ecology for sparks, splits, and identity-related surfaces.",
+        "id": "M5_adaptive_domain_remap_changes_event_ecology"
+      },
+      {
+        "code_basis": [
+          "Appendix-C split prepare/execution telemetry is policy-gated",
+          "PDE consequence only occurs through explicit feedback/coupling layers that modify flux coefficients"
+        ],
+        "expectation": "A split event is not a native substrate change unless a coupling layer reaches the core. This matches the Step 48 result and keeps split telemetry separate from geometry consequence.",
+        "id": "M6_split_telemetry_vs_core_consequence"
+      },
+      {
+        "code_basis": [
+          "legacy blob initialization creates smooth Gaussian C support with gaussian_blob",
+          "compiled-field initialization and blob initialization both enter the same rk2_step / clamp / projection loop",
+          "there is no special preservation rule for smooth Gaussian support after initialization"
+        ],
+        "expectation": "The code does not justify assuming that a smooth Gaussian blob remains a broad coherent object. However, rapid collapse into peak/body/ghost behavior is an empirical hypothesis, not established by the initializer alone, and must be validated against blob-init runs.",
+        "id": "M7_smooth_blob_preservation_not_guaranteed_validation_required",
+        "validation_boundary": "This mechanism applies only when the simulator actually takes the legacy blob path. When an init-field, checkpoint, or compiled landscape is supplied, gaussian_blob is bypassed and cannot be used as evidence for the loaded landscape's early behavior."
+      }
+    ],
+    "next_step": {
+      "mode": "analysis_only_existing_field_dumps",
+      "purpose": "Measure whether accessible P30 field dumps show the predicted peak concentration plus broader body/ghost footprint pattern.",
+      "step_id": "60B",
+      "title": "Concentration Body Ghost Fingerprint Audit"
+    },
+    "not_claimed": [
+      "proof of RC theory",
+      "naturalization",
+      "abundance",
+      "identity persistence",
+      "new generator",
+      "endpoint selector promotion"
+    ],
+    "overall_class": "code_expects_concentration_body_ghost_ecology_unless_distributed_support_is_coformed"
+  },
+  "schema_name": "P30Step60ASimulationMechanismCodeReviewSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "v22": "simulations/active/simulation-v22-cuda.py",
+    "v22_sha256": "eeb660415aed429e69a318e406b61fb3bacda0977cc149f617d5f512d132adb1",
+    "v23": "simulations/active/simulation-v23-cuda.py",
+    "v23_sha256": "24e1b8a73b83006ce92650aee8940349f2665d09545b00e31e4faf3bc5a77b8f"
+  },
+  "verdict": "step60a_simulation_mechanism_supports_concentration_body_ghost_hypothesis_non_promoting"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_id": "p18_scalars_v1",
+  "delta_convention": "candidate_minus_baseline",
+  "metrics": {
+    "t_cross_p2r": {
+      "unfavorable_condition": "Delta(p2r) > 0",
+      "window_stat": "mean",
+      "persistence": {
+        "consecutive_windows": 2
+      },
+      "returns": "first_window_start_step_or_null"
+    },
+    "slope_tail_div_over_J": {
+      "input_series": "Delta(div_over_J)_window_means",
+      "tail_windows": 3,
+      "method": "ols",
+      "returns": "slope_per_window"
+    }
+  }
+}

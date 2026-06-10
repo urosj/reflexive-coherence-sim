@@ -1,0 +1,73 @@
+{
+  "schema_name": "P26Step19FixedDetectorSeedReview",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26_step_19",
+  "review_id": "p26_step19_routeb_seed_redesign_review_v1",
+  "seed_family_ref": "experiments/configs/p26_step19_fixed_detector_seed_family_v1.json",
+  "campaign_manifest_ref": "outputs/p26/step19-routeb-seed-redesign-campaign-v1/campaign_manifest.json",
+  "campaign_summary_ref": "experiments/configs/p26_step19_routeb_seed_redesign_campaign_summary_v1.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "grid": {
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1
+  },
+  "run_count": 9,
+  "replicates_per_lane": 3,
+  "fixed_detector_boundary": {
+    "new_p26_detector_used": false,
+    "appendix_c_event_regime_label": "routeb_legible_split_support",
+    "v_guard_claim_gate_enabled": true,
+    "appendix_c_event_action_split_gates_enabled": true
+  },
+  "result": {
+    "campaign_status": "pass",
+    "fixed_detector_candidate_evidence_observed": true,
+    "control_event_action_split_positive": false,
+    "positive_lane_candidate_evidence_mean": {
+      "appendix_c_event_positive_fraction": 0.06333333333333334,
+      "appendix_c_action_seedable_action_fraction": 0.015555555555555557,
+      "appendix_c_split_execution_eligible_fraction": 0.015555555555555557
+    },
+    "holdout_lane_candidate_evidence_mean": {
+      "appendix_c_event_positive_fraction": 0.013333333333333334,
+      "appendix_c_action_seedable_action_fraction": 0.007222222222222223,
+      "appendix_c_split_execution_eligible_fraction": 0.007222222222222223
+    },
+    "positive_vs_control": "positive lane produced fixed-detector candidate evidence while control remained zero",
+    "positive_vs_holdout": "positive lane is stronger on mean event/action/split fractions, but holdout leakage and one non-discriminating replicate require audit",
+    "claim_readiness_allowed": false,
+    "review_status": "candidate_evidence_observed_audit_required"
+  },
+  "same_seed_observations": [
+    {
+      "seed": 2701,
+      "positive_minus_control_event_positive_fraction": 0.095,
+      "positive_minus_holdout_event_positive_fraction": 0.075,
+      "positive_minus_control_action_seedable_fraction": 0.02666666666666667,
+      "positive_minus_holdout_action_seedable_fraction": 0.013333333333333334
+    },
+    {
+      "seed": 2702,
+      "positive_minus_control_event_positive_fraction": 0.0,
+      "positive_minus_holdout_event_positive_fraction": -0.01,
+      "positive_minus_control_action_seedable_fraction": 0.0,
+      "positive_minus_holdout_action_seedable_fraction": -0.0033333333333333335
+    },
+    {
+      "seed": 2703,
+      "positive_minus_control_event_positive_fraction": 0.095,
+      "positive_minus_holdout_event_positive_fraction": 0.085,
+      "positive_minus_control_action_seedable_fraction": 0.02,
+      "positive_minus_holdout_action_seedable_fraction": 0.015
+    }
+  ],
+  "blockers": [
+    "retained_negative_discrimination_review_pending",
+    "seed_2702_not_discriminating_positive_against_holdout",
+    "step10_step11_claim_readiness_not_rerun"
+  ],
+  "interpretation": "Step 19 validates the seed-redesign hypothesis at the weak level: richer PDE geometry can make the existing fixed Route-B detector observe candidate event/action/split evidence without adding a P26-specific detector. It does not yet establish claim readiness because the retained holdout is not clean and the downstream audits have not consumed the evidence.",
+  "next_required_action": "Run Step-10 and Step-11 audit updates against the Step-19 campaign summary before considering any bridge or e2e promotion."
+}

@@ -1,0 +1,53 @@
+{
+  "schema_id": "p24_canonicalization_contract_schema_v1",
+  "policy_id": "p24_canonicalization_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Define one canonicalization profile used across stage rows, verdict rows, summaries, and manifest digests.",
+  "intent": [
+    "Prevent canonicalization drift between runner code paths.",
+    "Pin float rounding, enum normalization, field ordering, and digest generation.",
+    "Keep rerun stability checks reproducible and auditable."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Determinism failures often come from tiny canonicalization differences, not core logic differences.",
+    "how_to_use": "Apply this profile before row digest generation and rerun comparisons.",
+    "what_not_to_do": "Do not introduce alternative canonicalization behavior in one runner without versioning this contract."
+  },
+  "contract": {
+    "canonicalization_profile_id": "p24_stage_canonicalization_v1",
+    "json_encoding": {
+      "sort_keys": true,
+      "separators": [
+        ",",
+        ":"
+      ],
+      "ensure_ascii": true
+    },
+    "numeric_canonicalization": {
+      "float_round_decimals": 9,
+      "nan_or_inf_forbidden": true
+    },
+    "enum_normalization": {
+      "unknown_value": "unknown",
+      "unavailable_value": "unavailable",
+      "case_sensitive": true
+    },
+    "reason_code_normalization": {
+      "unique_required": true,
+      "lexicographic_sort_required": true
+    },
+    "digest": {
+      "algorithm": "sha256",
+      "applies_to": [
+        "stage_rows",
+        "verdict_rows",
+        "campaign_summary",
+        "manifest"
+      ]
+    }
+  }
+}

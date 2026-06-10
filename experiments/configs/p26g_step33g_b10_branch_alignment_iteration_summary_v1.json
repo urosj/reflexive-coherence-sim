@@ -1,0 +1,93 @@
+{
+  "schema_id": "p26g_step33g_b10_branch_alignment_iteration_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "P26G",
+  "step_id": "33-G",
+  "date": "2026-05-10",
+  "purpose": "Record the B10-derived hub/branch alignment iteration, analogous to B17's improvement over B8.",
+  "base_seed": {
+    "landscape_ref": "configs/landscapes/p26g-step33b10-subthreshold-cell4-hub-branches-control-v1.json",
+    "prior_audit_ref": "outputs/p26/p26g-step33e-stable-cell-transport-structure-audit-v1/cell4_b10_transport_structure_audit.json",
+    "prior_class": "stable_structure_preserved_under_relaxation + partial_transport_aligned_mixed_paths"
+  },
+  "design_boundary": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "solver_or_detector_changed": false,
+    "explicit_flux_injection_used": false,
+    "probe_scope": "single nominal retained-control run per candidate: perturbation=0.0, seed=2701, steps=600",
+    "claim_lane_allowed": false
+  },
+  "candidate_results": [
+    {
+      "candidate_id": "B19",
+      "landscape_ref": "configs/landscapes/p26g-step33b19-hub-serial-south-bias-cell4-control-v1.json",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b19-hub-serial-south-bias-cell4-transport-probe-v1/campaign_manifest.json",
+      "audit_ref": "outputs/p26/p26g-step33g-b10-branch-alignment-iteration-v1/b19_transport_structure_audit.json",
+      "hypothesis": "de-emphasize west/east hub exits and bias nucleus-to-hub-to-south serial chain",
+      "structure_class": "appendix_c_leakage_detected",
+      "transport_class": "robust_transport_aligned_non_directed",
+      "max_appendix_c_leakage_sum": 0.028333333333333335,
+      "max_path_directional_consistency": 0.3727520827516433,
+      "result": "alignment_improved_but_too_detector_legible"
+    },
+    {
+      "candidate_id": "B20",
+      "landscape_ref": "configs/landscapes/p26g-step33b20-hub-east-south-route-cell4-control-v1.json",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b20-hub-east-south-route-cell4-transport-probe-v1/campaign_manifest.json",
+      "audit_ref": "outputs/p26/p26g-step33g-b10-branch-alignment-iteration-v1/b20_transport_structure_audit.json",
+      "hypothesis": "make hub feed the inherited east-to-south route family",
+      "structure_class": "appendix_c_leakage_detected",
+      "transport_class": "partial_transport_aligned_mixed_paths",
+      "max_appendix_c_leakage_sum": 0.025,
+      "max_path_directional_consistency": 0.5191809995429024,
+      "result": "stronger_directional_signal_but_leaky"
+    },
+    {
+      "candidate_id": "B21",
+      "landscape_ref": "configs/landscapes/p26g-step33b21-hub-pressure-rectifier-cell4-control-v1.json",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b21-hub-pressure-rectifier-cell4-transport-probe-v1/campaign_manifest.json",
+      "audit_ref": "outputs/p26/p26g-step33g-b10-branch-alignment-iteration-v1/b21_transport_structure_audit.json",
+      "hypothesis": "source-local hub pressure rectifier with mild asymmetric hub ridge",
+      "structure_class": "stable_structure_preserved_under_relaxation",
+      "transport_class": "partial_transport_aligned_mixed_paths",
+      "max_appendix_c_leakage_sum": 0.0,
+      "max_path_directional_consistency": 0.42708699801010297,
+      "branch_signed_tail_flux": {
+        "subthreshold_branch_nucleus_to_hub": -0.00016876412506669491,
+        "subthreshold_branch_hub_to_west_organelle": 0.0002803235774794197,
+        "subthreshold_branch_hub_to_east_organelle": 0.0006073745692166561,
+        "subthreshold_branch_hub_to_south_organelle": -0.00197683391172102
+      },
+      "result": "best_stable_candidate_with_localized_hub_to_south_directional_bias"
+    },
+    {
+      "candidate_id": "B22",
+      "landscape_ref": "configs/landscapes/p26g-step33b22-hub-west-suppressed-three-branch-cell4-control-v1.json",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b22-hub-west-suppressed-three-branch-cell4-transport-probe-v1/campaign_manifest.json",
+      "audit_ref": "outputs/p26/p26g-step33g-b10-branch-alignment-iteration-v1/b22_transport_structure_audit.json",
+      "hypothesis": "suppress west outlet while retaining east/south preferred route family",
+      "structure_class": "appendix_c_leakage_detected",
+      "transport_class": "partial_transport_aligned_mixed_paths",
+      "max_appendix_c_leakage_sum": 0.034999999999999996,
+      "max_path_directional_consistency": 0.5798763581080255,
+      "result": "stronger_south_directional_signal_but_leaky"
+    }
+  ],
+  "current_best": {
+    "candidate_id": "B21",
+    "promotion_status": "not_yet_transport_active",
+    "why_best": "It is the only B10-derived candidate in this batch with zero Appendix-C leakage and a substantial localized hub-to-south directional signal.",
+    "why_not_solved": "The full branch set remains partial/mixed, and the strongest signed branch points opposite the authored hub-to-south tangent convention. It is a localized rectifier signal, not semantic routing."
+  },
+  "lessons": [
+    "B10 can be improved analogously to B17, but aggressive hub branch bias becomes detector-legible quickly.",
+    "B21 supports the source-local rectifier hypothesis better than uniform branch strengthening.",
+    "The hub-to-south branch can reach much stronger directional consistency than B17's paths while preserving zero leakage, but only locally.",
+    "B19/B20/B22 show that broad hub-route preference is too close to split/event affordance under current Appendix-C gates."
+  ],
+  "next_recommendation": {
+    "step": "33-H",
+    "proposal": "Use B21 as the base and test milder/rotated hub rectifier variants, focusing on preserving zero leakage while improving nucleus-to-hub and hub-to-south consistency together.",
+    "reason": "B21 is the first stable P26G seed with a strong localized branch-direction signal; the next task is to make the entry branch and exit branch agree without triggering detector leakage."
+  }
+}

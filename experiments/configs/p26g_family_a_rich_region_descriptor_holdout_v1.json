@@ -1,0 +1,153 @@
+{
+  "schema_id": "p26_rich_region_descriptor_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "descriptor_bundle_id": "p26g_family_a_rich_region_descriptor_holdout_v1",
+  "landscape_ref": {
+    "landscape_id": "p26g_family_a_routeb_stabilized_holdout",
+    "landscape_path": "configs/landscapes/p26g-family-a-routeb-stabilized-holdout-v1.json",
+    "landscape_sha256": "35916936822b242b2d0f11ebce4957f9db39f280794001ecb4e1c1f92e8679e8"
+  },
+  "source_bundle_id": "p26g_claim_upgrade_family_a_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26g_family_a_same_seed_comparator_bundle_v1",
+  "authorability_gate": {
+    "authorability_check_ref": "experiments/configs/p26_authorability_check_canonical_bundle_v1.json",
+    "authorability_check_schema_id": "p26_authorability_check_v1",
+    "authorability_check_schema_version": "1.0.0",
+    "authorability_outcome": "existing_structure_sufficient",
+    "promotion_allowed": false,
+    "source_authority": false
+  },
+  "descriptor_status": "defined_not_authoritative",
+  "translation_contract": {
+    "source_semantics_mode": "kernel_plus_pde_extension",
+    "translation_mode": "explicit_enrichment",
+    "lowering_lane": "pde_native",
+    "semantic_authority": "explicit_enrichment",
+    "descriptor_lowering_required": true,
+    "fail_closed": true
+  },
+  "forbidden_source_payloads": {
+    "solved_gradients": false,
+    "solved_hessians": false,
+    "solved_fluxes": false,
+    "runtime_event_counts": false,
+    "evolved_basin_assignments": false,
+    "event_success_labels": false
+  },
+  "bundle_non_claims": [
+    "Family A holdout descriptors preserve retained-negative contrast only.",
+    "The single guarded core does not prove failed continuation or blocked transfer by itself."
+  ],
+  "basin_descriptors": [
+    {
+      "descriptor_id": "family_a_holdout_shell",
+      "landscape_primitive_ref": "single_spindle_shell",
+      "basin_role": "support_shell",
+      "claim_relevance": "descriptive",
+      "compatibility_class": "routeb_holdout_shell",
+      "confinement_intent": {
+        "axis_roles": ["east_west", "north_south"],
+        "open_axes": ["east_west"],
+        "constrained_axes": ["north_south"],
+        "support_bias": "single_shell_support",
+        "barrier_bias": "smooth_confinement_shell",
+        "qualitative_strength": "moderate"
+      },
+      "curvature_intent": {
+        "class": "stable_interior",
+        "weak_axis_role": "east_west",
+        "stable_axis_roles": ["north_south"],
+        "ordering": "single shell remains comparable in scale but lacks daughter branch supports"
+      },
+      "transport_affordances": ["retained_negative_context"],
+      "expected_diagnostics": ["effective_support_by_region"],
+      "non_claims": ["single shell is not evidence of suppression"]
+    },
+    {
+      "descriptor_id": "family_a_holdout_guarded_core",
+      "landscape_primitive_ref": "single_guarded_core",
+      "basin_role": "guarded_sink",
+      "claim_relevance": "candidate_continuation_support",
+      "compatibility_class": "routeb_retained_negative_core",
+      "confinement_intent": {
+        "axis_roles": ["east_west", "north_south"],
+        "open_axes": ["east_west"],
+        "constrained_axes": ["north_south"],
+        "support_bias": "guarded_center",
+        "barrier_bias": "wide_core_guard",
+        "qualitative_strength": "strong"
+      },
+      "curvature_intent": {
+        "class": "boundary_barrier",
+        "weak_axis_role": "east_west",
+        "stable_axis_roles": ["north_south"],
+        "ordering": "guarded center replaces two-daughter branch affordance"
+      },
+      "transport_affordances": ["guarded", "readback_anchor"],
+      "expected_diagnostics": ["guarded_core_occupancy", "retained_negative_contrast"],
+      "non_claims": ["guarded core does not assert measured blocking"]
+    },
+    {
+      "descriptor_id": "family_a_holdout_soft_anchor",
+      "landscape_primitive_ref": "central_soft_anchor",
+      "basin_role": "retained_negative_target",
+      "claim_relevance": "candidate_continuation_support",
+      "compatibility_class": "routeb_retained_negative_anchor",
+      "confinement_intent": {
+        "axis_roles": ["east_west", "north_south"],
+        "open_axes": ["east_west"],
+        "constrained_axes": ["north_south"],
+        "support_bias": "central_anchor_only",
+        "barrier_bias": "wide_core_guard",
+        "qualitative_strength": "moderate"
+      },
+      "curvature_intent": {
+        "class": "stable_interior",
+        "weak_axis_role": "east_west",
+        "stable_axis_roles": ["north_south"],
+        "ordering": "central anchor is retained-negative loading support"
+      },
+      "transport_affordances": ["readback_anchor"],
+      "expected_diagnostics": ["central_anchor_occupancy"],
+      "non_claims": ["central anchor is not commitment"]
+    }
+  ],
+  "region_roles": [
+    {
+      "role_id": "family_a_holdout_confinement_role",
+      "landscape_primitive_ref": "smooth_confinement_shell",
+      "region_kind": "ridge_sector",
+      "region_role": "pressure_boundary",
+      "attachment_refs": ["family_a_holdout_shell"],
+      "transport_role": "guard",
+      "interface_role": "single_shell_confinement",
+      "expected_diagnostics": ["smooth_confinement_overlap"],
+      "non_claims": ["confinement is not a Paper-25 closure gate"]
+    },
+    {
+      "role_id": "family_a_holdout_core_guard_role",
+      "landscape_primitive_ref": "wide_core_guard",
+      "region_kind": "ridge_sector",
+      "region_role": "retained_negative_boundary",
+      "attachment_refs": ["family_a_holdout_guarded_core"],
+      "transport_role": "guard",
+      "interface_role": "center_guard",
+      "expected_diagnostics": ["wide_core_guard_overlap"],
+      "non_claims": ["guard role does not assert failed continuation"]
+    }
+  ],
+  "transport_corridor_descriptors": [],
+  "compatibility_descriptors": [
+    {
+      "compatibility_id": "family_a_holdout_retained_negative_compatibility",
+      "source_basin_ref": "family_a_holdout_shell",
+      "target_basin_ref": "family_a_holdout_guarded_core",
+      "compatibility_relation": "retained_negative_block",
+      "separating_region_refs": ["family_a_holdout_core_guard_role"],
+      "expected_diagnostic_refs": ["retained_negative_contrast", "basin_compatibility_proxy"],
+      "blocked_inference": "positive Route-B support cannot be generalized unless this matched single-core retained negative remains discriminated"
+    }
+  ]
+}

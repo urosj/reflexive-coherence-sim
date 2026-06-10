@@ -1,0 +1,102 @@
+{
+  "enforce_unique_true_label": true,
+  "label_precedence_order": [
+    "strict_mismatch",
+    "non_claim_invalid",
+    "execution_failed",
+    "mechanism_moved",
+    "strict_clean_non_winner",
+    "claim_candidate"
+  ],
+  "labels": {
+    "claim_candidate": {
+      "all_of": [
+        "signal_claim_candidate"
+      ],
+      "none_of": [
+        "signal_strict_mismatch",
+        "signal_non_claim_invalid",
+        "signal_execution_failed",
+        "signal_mechanism_moved",
+        "signal_strict_clean_non_winner"
+      ],
+      "primary_evidence_key": "promotion_report_path",
+      "required_evidence_keys": [
+        "promotion_report_path"
+      ]
+    },
+    "execution_failed": {
+      "all_of": [
+        "signal_execution_failed"
+      ],
+      "none_of": [
+        "signal_strict_mismatch",
+        "signal_non_claim_invalid"
+      ],
+      "primary_evidence_key": "stage1_rows_path",
+      "required_evidence_keys": [
+        "stage1_rows_path"
+      ]
+    },
+    "mechanism_moved": {
+      "all_of": [
+        "signal_mechanism_moved"
+      ],
+      "none_of": [
+        "signal_strict_mismatch",
+        "signal_non_claim_invalid",
+        "signal_execution_failed"
+      ],
+      "primary_evidence_key": "seed_matrix_path",
+      "required_evidence_keys": [
+        "seed_matrix_path"
+      ]
+    },
+    "non_claim_invalid": {
+      "all_of": [
+        "signal_non_claim_invalid"
+      ],
+      "none_of": [
+        "signal_strict_mismatch"
+      ],
+      "primary_evidence_key": "seed_matrix_path",
+      "required_evidence_keys": [
+        "seed_matrix_path"
+      ]
+    },
+    "strict_clean_non_winner": {
+      "all_of": [
+        "signal_strict_clean_non_winner"
+      ],
+      "none_of": [
+        "signal_strict_mismatch",
+        "signal_non_claim_invalid",
+        "signal_execution_failed",
+        "signal_mechanism_moved",
+        "signal_claim_candidate"
+      ],
+      "primary_evidence_key": "promotion_report_path",
+      "required_evidence_keys": [
+        "promotion_report_path"
+      ]
+    },
+    "strict_mismatch": {
+      "all_of": [
+        "signal_strict_mismatch"
+      ],
+      "primary_evidence_key": "scalar_series_path",
+      "required_evidence_keys": [
+        "scalar_series_path"
+      ]
+    }
+  },
+  "required_evidence_keys": [
+    "row_result_path",
+    "seed_matrix_path",
+    "scalar_series_path",
+    "promotion_report_path",
+    "campaign_verdict_path"
+  ],
+  "schema_id": "p18_taxonomy_v1",
+  "taxonomy_policy_id": "p18_taxonomy_v1"
+}

@@ -1,0 +1,45 @@
+{
+  "axis_note": "Identity persistence is a separate axis from field persistence (Paper-13B).",
+  "ids_first": 1,
+  "ids_last": 7,
+  "input_mode": "telemetry",
+  "meta": {
+    "beta_rb": 1.0,
+    "detk_floor": 1e-06,
+    "detk_reg_mode": "abs_clamp",
+    "eig_min": 1e-06,
+    "eig_shift_max": null,
+    "field_metric_downsample": 4,
+    "field_support_q": 0.05,
+    "headless": true,
+    "k_iso_eps": 0.0,
+    "negctrl_lam_scale": 1.0,
+    "record_type": "hook_stream_metadata",
+    "seed": 1,
+    "sim_version": "simulation-v16-cuda",
+    "storage_mode": "memory",
+    "zeta_flux_eff": 0.001
+  },
+  "metrics": {
+    "I_mass_cv": 0.18299753318899734,
+    "I_mass_mean": 6.4625,
+    "alive_frac": 1.0,
+    "birth_events_frac": 0.075,
+    "score": 0.8171722048192777,
+    "stable_frac": 0.9875,
+    "turnover_mean_abs": 0.0759493670886076,
+    "turnover_norm": 0.0042194092827004225
+  },
+  "n_snapshots": 80,
+  "score_axis": "identity_persistence",
+  "snapshot_dir": null,
+  "sources": {
+    "I_mass": "proxy:n_active",
+    "closure_births": "proxy:positive_delta_ids",
+    "ids": "telemetry:n_active",
+    "mass": "missing:filled_zero"
+  },
+  "steps_first": 1,
+  "steps_last": 80,
+  "telemetry_jsonl": "outputs/p13b-field-persistence-smoke-iter4-sec6-rerun8/adaptive-stress/telemetry.jsonl"
+}

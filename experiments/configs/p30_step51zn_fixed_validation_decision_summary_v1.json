@@ -1,0 +1,48 @@
+{
+  "checks": {
+    "decision_is_fixed_validation_not_search": true,
+    "future_cuda_bounded_to_six_rows": true,
+    "non_promoting_claim_boundary_preserved": true,
+    "source_51zk_loaded": true,
+    "source_51zm_loaded": true,
+    "stop_rules_block_metric_tuning": true,
+    "stop_rules_block_panel_expansion": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "allowed_future_cuda": {
+      "maximum_rows": 6,
+      "policy": "fixed_validation_only",
+      "shape": "2 fixed topology anchors x 3 fixed phase windows",
+      "step_id": "51ZO",
+      "title": "Fixed Two-Stage Conditioned Hierarchy Validation"
+    },
+    "class": "fixed_two_stage_conditioned_validation_approved_as_bounded_method_test",
+    "current_object": "two_stage_conditioned_support_hierarchy_boundary",
+    "decision": "run_fixed_validation_next_but_do_not_expand_panel",
+    "mandatory_stop_rules": [
+      "Do not add topology variants inside 51ZO.",
+      "Do not move phase windows after seeing results.",
+      "If all six rows are non-aligned, classify the boundary and stop.",
+      "If one aligned row appears, classify it as candidate only and replicate before promotion.",
+      "Do not tune selector, focus, shoulder, or support metrics inside 51ZO."
+    ],
+    "what_validation_does_not_test": [
+      "support abundance",
+      "naturalization",
+      "identity persistence",
+      "learning",
+      "basin objecthood"
+    ],
+    "what_validation_tests": [
+      "whether topology gates component strength and availability",
+      "whether phase/timing gates alignment of available components",
+      "whether the conditioned hierarchy class survives fixed validation without tuning"
+    ]
+  },
+  "report": "outputs/p30/step51zn-fixed-validation-decision-v1/p30_step51zn_fixed_validation_decision_report.md",
+  "schema_name": "P30Step51ZNFixedValidationDecisionConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51zn-fixed-validation-decision-v1/p30_step51zn_fixed_validation_decision_summary.json",
+  "verdict": "step51zn_fixed_two_stage_validation_approved_as_bounded_method_test_non_promoting"
+}

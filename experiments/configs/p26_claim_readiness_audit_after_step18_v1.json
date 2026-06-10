@@ -1,0 +1,239 @@
+{
+  "schema_id": "p26_claim_readiness_audit_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "audit_version": "1.0.0",
+  "generated_at_utc": "2026-05-04T13:47:27Z",
+  "audit_id": "p26_claim_readiness_audit_after_step18_v1",
+  "audit_status": "downgrade_required",
+  "canonical_lane_bundle_ref": "experiments/configs/p26_canonical_lane_bundle_minimum_v1.json",
+  "canonical_lane_bundle_schema_id": "p26_canonical_lane_bundle_v1",
+  "canonical_lane_bundle_schema_version": "1.0.0",
+  "representation_failure_audit_ref": "experiments/configs/p26_representation_failure_audit_after_step18_v1.json",
+  "representation_failure_audit_schema_id": "p26_representation_failure_audit_v1",
+  "representation_failure_audit_schema_version": "1.0.0",
+  "bundle_id": "p26_canonical_bundle_v1",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "requested_claim_tier": "candidate_continuation_support",
+  "declared_scope_wording": "Canonical P26 spindle bundle under simulation-v22-cuda.py, diagnostic pack p26_diag_pack_v1, and baseline readback policy v1.",
+  "evidence_authority_wording": {
+    "source_declarations_role": "precondition",
+    "lowering_manifests_role": "provenance",
+    "expected_surfaces_role": "expectation",
+    "runtime_artifacts_role": "runtime_evidence",
+    "visuals_role": "supporting_review",
+    "reviewed_catalogs_role": "review_summary"
+  },
+  "lane_claim_audits": [
+    {
+      "lane_id": "p26_cell_1_control_lane",
+      "requested_claim_tier": "candidate_continuation_support",
+      "audit_outcome": "representation_ready_but_claim_unresolved",
+      "declared_scope_wording": "Control lane cell-1 within the canonical P26 spindle comparator bundle.",
+      "final_allowed_claim_wording": "The control lane may be used as a representation-development baseline with attached diagnostics, not as candidate continuation support.",
+      "downgrade_reason": "Step-10 reports missing artifact remediation and the Step-8 artifact package remains review_required.",
+      "adequacy_certificate_ref": "experiments/configs/p26_landscape_adequacy_certificate_canonical_control_v1.json",
+      "adequacy_certificate_status": "pass",
+      "representation_failure_audit_status": "missing_artifact_remediation_required",
+      "event_artifact_package_ref": "experiments/configs/p26_event_artifact_package_canonical_control_v1.json",
+      "artifact_review_status": "review_required",
+      "counterexample_retention_status": "blocked_missing_retained_negative_artifact",
+      "fixed_substrate_caution_status": "pass",
+      "paper25_claim_language_tier_check": "downgrade_required",
+      "authorability_result_if_required": "not_required",
+      "runtime_evidence_refs": {
+        "telemetry_refs": [
+          "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_control_v1.json"
+        ],
+        "checkpoint_or_field_dump_refs": [
+          "experiments/configs/p26_time_resolved_field_dump_manifest_minimum_v1.json"
+        ],
+        "selector_or_diagnostic_report_refs": [
+          "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_control_v1.json"
+        ]
+      },
+      "paper25_controls": {
+        "fixed_substrate_caution_attached": true,
+        "counterexample_retention_checked": true,
+        "claim_language_tier_checked": true,
+        "stronger_claim_prohibited_when_audit_fails": true
+      },
+      "descriptor_authority_audit": {
+        "descriptor_refs": [
+          "experiments/configs/p26_rich_region_descriptor_canonical_control_v1.json"
+        ],
+        "source_authority": false,
+        "claim_support_allowed": false,
+        "paper25_stronger_envelope_required": false,
+        "paper25_stronger_envelope_status": "not_required",
+        "interpretation_boundary": "The conservative control descriptor is an optional authoring-side precondition and does not support claim language."
+      },
+      "catalog_status_reviews": [
+        {
+          "evidence_id": "grcl9v3_reviewed_lowered_catalog_s0072",
+          "catalog_status": "accepted",
+          "claim_support_allowed": false,
+          "scope_match": false,
+          "runtime_code_surface_match": false,
+          "diagnostic_pack_match": false,
+          "notes": "Accepted PyGRC catalog evidence remains cross-project methodology and does not support a PDE claim."
+        }
+      ]
+    },
+    {
+      "lane_id": "p26_spindle_transfer_mediation_lane",
+      "requested_claim_tier": "candidate_continuation_support",
+      "audit_outcome": "downgrade_required",
+      "declared_scope_wording": "Positive spindle-transfer analogue within the canonical P26 spindle comparator bundle.",
+      "final_allowed_claim_wording": "The lane may support non-promoting descriptor-localized PDE-native topological/phenomenological wording only; candidate continuation, collapse, commitment, formal spark, and semantic-transfer wording remain blocked.",
+      "downgrade_reason": "Step-18 resolves the missing Paper-25 envelope precondition, but the same-seed/replicate Appendix-C event/action/split surfaces are negative for promotion: witness_not_positive, fatal_fail_closed, and nonpersistent split candidate blockers remain.",
+      "adequacy_certificate_ref": "experiments/configs/p26_landscape_adequacy_certificate_canonical_positive_v1.json",
+      "adequacy_certificate_status": "incomplete_artifacts",
+      "representation_failure_audit_status": "missing_artifact_remediation_required",
+      "event_artifact_package_ref": "experiments/configs/p26_event_artifact_package_canonical_positive_v1.json",
+      "artifact_review_status": "review_required",
+      "counterexample_retention_status": "pass",
+      "fixed_substrate_caution_status": "pass",
+      "paper25_claim_language_tier_check": "downgrade_required",
+      "authorability_result_if_required": "existing_structure_sufficient",
+      "runtime_evidence_refs": {
+        "telemetry_refs": [
+          "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_positive_v1.json"
+        ],
+        "checkpoint_or_field_dump_refs": [
+          "experiments/configs/p26_canonical_positive_time_resolved_field_dump_manifest_v1.json"
+        ],
+        "selector_or_diagnostic_report_refs": [
+          "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_positive_v1.json",
+          "experiments/configs/p26_canonical_spindle_retained_negative_comparison_v1.json",
+          "experiments/configs/p26_canonical_spindle_p25_envelope_review_after_step18_v1.json",
+          "experiments/configs/p26_canonical_spindle_p25_envelope_campaign_summary_v1.json"
+        ]
+      },
+      "paper25_controls": {
+        "fixed_substrate_caution_attached": true,
+        "counterexample_retention_checked": true,
+        "claim_language_tier_checked": true,
+        "stronger_claim_prohibited_when_audit_fails": true
+      },
+      "descriptor_authority_audit": {
+        "descriptor_refs": [
+          "experiments/configs/p26_rich_region_descriptor_canonical_positive_v1.json",
+          "experiments/configs/p26_compiled_field_adequacy_report_canonical_positive_rich_descriptor_v1.json#/reports/rich_region_descriptor_report",
+          "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_positive_rich_descriptor_v1.json#/diagnostics/rich_region_descriptor_proxies"
+        ],
+        "source_authority": false,
+        "claim_support_allowed": false,
+        "paper25_stronger_envelope_required": true,
+        "paper25_stronger_envelope_status": "present_and_aligned_runtime_evidence_negative",
+        "interpretation_boundary": "Descriptor-backed wording remains non-promoting because the Step-18 Paper-25 envelope is present but runtime evidence is negative."
+      },
+      "descriptor_event_bridge_claim_audit": {
+        "bridge_ref": "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_positive_after_step18_v1.json",
+        "bridge_status": "downgrade_required",
+        "paper25_envelope_status": "present_and_aligned_runtime_evidence_negative",
+        "claim_support_allowed": false,
+        "claim_ceiling": "candidate_event_only",
+        "interpretation_boundary": "The Step-15 bridge consumes the Step-18 same-seed envelope as retained negative runtime evidence; claim support remains blocked."
+      },
+      "topological_phenomenology_claim_tier_audit": {
+        "claim_tier_ref": "experiments/configs/p26_topological_phenomenology_claim_tier_canonical_spindle_v1.json",
+        "claim_tier": "descriptor_localized_topological_phenomenology_support",
+        "claim_status": "supported_non_promoting",
+        "non_promoting_allowed": true,
+        "claim_support_allowed": false,
+        "interpretation_boundary": "Step 17 permits non-promoting descriptor-localized topological phenomenology wording for the canonical spindle bundle but does not make the positive lane claim-ready."
+      },
+      "catalog_status_reviews": [
+        {
+          "evidence_id": "grcv3_rich_v4_transfer_mediation_probe",
+          "catalog_status": "strong_candidate",
+          "claim_support_allowed": false,
+          "scope_match": false,
+          "runtime_code_surface_match": false,
+          "diagnostic_pack_match": false,
+          "notes": "The PyGRC analogue motivates the PDE sketch but cannot support a PDE candidate-continuation claim."
+        }
+      ]
+    },
+    {
+      "lane_id": "p26_spindle_center_coupling_blocked_lane",
+      "requested_claim_tier": "candidate_continuation_support",
+      "audit_outcome": "downgrade_required",
+      "declared_scope_wording": "Retained negative spindle comparator within the canonical P26 spindle comparator bundle.",
+      "final_allowed_claim_wording": "The lane may support non-promoting descriptor-localized PDE-native topological/phenomenological wording only; candidate continuation, collapse, commitment, formal spark, and semantic-transfer wording remain blocked.",
+      "downgrade_reason": "Step-18 resolves the missing Paper-25 envelope precondition, but the same-seed/replicate Appendix-C event/action/split surfaces are negative for promotion: witness_not_positive, fatal_fail_closed, and nonpersistent split candidate blockers remain.",
+      "adequacy_certificate_ref": "experiments/configs/p26_landscape_adequacy_certificate_canonical_holdout_v1.json",
+      "adequacy_certificate_status": "incomplete_artifacts",
+      "representation_failure_audit_status": "missing_artifact_remediation_required",
+      "event_artifact_package_ref": "experiments/configs/p26_event_artifact_package_canonical_holdout_v1.json",
+      "artifact_review_status": "review_required",
+      "counterexample_retention_status": "pass",
+      "fixed_substrate_caution_status": "pass",
+      "paper25_claim_language_tier_check": "downgrade_required",
+      "authorability_result_if_required": "existing_structure_sufficient",
+      "runtime_evidence_refs": {
+        "telemetry_refs": [
+          "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_v1.json"
+        ],
+        "checkpoint_or_field_dump_refs": [
+          "experiments/configs/p26_canonical_holdout_time_resolved_field_dump_manifest_v1.json"
+        ],
+        "selector_or_diagnostic_report_refs": [
+          "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_v1.json",
+          "experiments/configs/p26_canonical_spindle_retained_negative_comparison_v1.json",
+          "experiments/configs/p26_canonical_spindle_p25_envelope_review_after_step18_v1.json",
+          "experiments/configs/p26_canonical_spindle_p25_envelope_campaign_summary_v1.json"
+        ]
+      },
+      "paper25_controls": {
+        "fixed_substrate_caution_attached": true,
+        "counterexample_retention_checked": true,
+        "claim_language_tier_checked": true,
+        "stronger_claim_prohibited_when_audit_fails": true
+      },
+      "descriptor_authority_audit": {
+        "descriptor_refs": [
+          "experiments/configs/p26_rich_region_descriptor_canonical_holdout_v1.json",
+          "experiments/configs/p26_compiled_field_adequacy_report_canonical_holdout_rich_descriptor_v1.json#/reports/rich_region_descriptor_report",
+          "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_rich_descriptor_v1.json#/diagnostics/rich_region_descriptor_proxies"
+        ],
+        "source_authority": false,
+        "claim_support_allowed": false,
+        "paper25_stronger_envelope_required": true,
+        "paper25_stronger_envelope_status": "present_and_aligned_runtime_evidence_negative",
+        "interpretation_boundary": "Descriptor-backed wording remains non-promoting because the Step-18 Paper-25 envelope is present but runtime evidence is negative."
+      },
+      "descriptor_event_bridge_claim_audit": {
+        "bridge_ref": "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step18_v1.json",
+        "bridge_status": "downgrade_required",
+        "paper25_envelope_status": "present_and_aligned_runtime_evidence_negative",
+        "claim_support_allowed": false,
+        "claim_ceiling": "candidate_event_only",
+        "interpretation_boundary": "The Step-15 bridge consumes the Step-18 same-seed envelope as retained negative runtime evidence; claim support remains blocked."
+      },
+      "topological_phenomenology_claim_tier_audit": {
+        "claim_tier_ref": "experiments/configs/p26_topological_phenomenology_claim_tier_canonical_spindle_v1.json",
+        "claim_tier": "descriptor_localized_topological_phenomenology_support",
+        "claim_status": "supported_non_promoting",
+        "non_promoting_allowed": true,
+        "claim_support_allowed": false,
+        "interpretation_boundary": "Step 17 permits non-promoting descriptor-localized topological phenomenology wording for the canonical spindle bundle but does not make the retained negative lane claim-ready."
+      },
+      "catalog_status_reviews": [
+        {
+          "evidence_id": "grcv3_rich_v4_center_coupling_probe",
+          "catalog_status": "diagnostic_comparator",
+          "claim_support_allowed": false,
+          "scope_match": false,
+          "runtime_code_surface_match": false,
+          "diagnostic_pack_match": false,
+          "notes": "The PyGRC suppressor analogue is a comparator target, not PDE evidence."
+        }
+      ]
+    }
+  ]
+}

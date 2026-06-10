@@ -1,0 +1,177 @@
+{
+  "schema_id": "p26_rich_region_descriptor_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "generated_at_utc": "2026-05-04T00:00:00Z",
+  "descriptor_bundle_id": "p26_rich_region_descriptor_canonical_holdout_v1",
+  "landscape_ref": {
+    "landscape_id": "p26_spindle_center_coupling_blocked",
+    "landscape_path": "configs/landscapes/p26-spindle-center-coupling-blocked.json",
+    "landscape_sha256": "41d3e8708bb7c82d7ca770ddb2a60f4a6aa28e4cd81bf092bedd6e1052ebbae2"
+  },
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "authorability_gate": {
+    "authorability_check_ref": "experiments/configs/p26_authorability_check_canonical_bundle_v1.json",
+    "authorability_check_schema_id": "p26_authorability_check_v1",
+    "authorability_check_schema_version": "1.0.0",
+    "authorability_outcome": "existing_structure_sufficient",
+    "promotion_allowed": false,
+    "source_authority": false
+  },
+  "descriptor_status": "defined_not_authoritative",
+  "translation_contract": {
+    "source_semantics_mode": "kernel_plus_pde_extension",
+    "translation_mode": "explicit_enrichment",
+    "lowering_lane": "pde_native",
+    "semantic_authority": "explicit_enrichment",
+    "descriptor_lowering_required": true,
+    "fail_closed": true
+  },
+  "forbidden_source_payloads": {
+    "solved_gradients": false,
+    "solved_hessians": false,
+    "solved_fluxes": false,
+    "runtime_event_counts": false,
+    "evolved_basin_assignments": false,
+    "event_success_labels": false
+  },
+  "bundle_non_claims": [
+    "holdout descriptors preserve a retained-negative role and do not prove transfer blocking by themselves",
+    "descriptor roles must remain paired with telemetry and audit evidence before claim use"
+  ],
+  "basin_descriptors": [
+    {
+      "descriptor_id": "holdout_left_reservoir",
+      "landscape_primitive_ref": "left_reservoir",
+      "basin_role": "reservoir",
+      "claim_relevance": "candidate_continuation_support",
+      "compatibility_class": "spindle_reservoir_pair",
+      "confinement_intent": {
+        "axis_roles": ["east_west", "north_south"],
+        "open_axes": ["east_west"],
+        "constrained_axes": ["north_south"],
+        "support_bias": "reduced_east_west_permissiveness",
+        "barrier_bias": "north_south_shells",
+        "qualitative_strength": "moderate"
+      },
+      "curvature_intent": {
+        "class": "stable_interior",
+        "weak_axis_role": "east_west",
+        "stable_axis_roles": ["north_south"],
+        "ordering": "east_west remains weaker but guarded by center coupling"
+      },
+      "transport_affordances": ["source", "guarded"],
+      "expected_diagnostics": ["effective_support_by_region", "left_inlet_flux"],
+      "non_claims": ["reservoir role does not assert blocked transfer"]
+    },
+    {
+      "descriptor_id": "holdout_right_reservoir",
+      "landscape_primitive_ref": "right_reservoir",
+      "basin_role": "reservoir",
+      "claim_relevance": "candidate_continuation_support",
+      "compatibility_class": "spindle_reservoir_pair",
+      "confinement_intent": {
+        "axis_roles": ["east_west", "north_south"],
+        "open_axes": ["east_west"],
+        "constrained_axes": ["north_south"],
+        "support_bias": "reduced_east_west_permissiveness",
+        "barrier_bias": "north_south_shells",
+        "qualitative_strength": "moderate"
+      },
+      "curvature_intent": {
+        "class": "stable_interior",
+        "weak_axis_role": "east_west",
+        "stable_axis_roles": ["north_south"],
+        "ordering": "east_west remains weaker but guarded by center coupling"
+      },
+      "transport_affordances": ["target", "guarded"],
+      "expected_diagnostics": ["effective_support_by_region", "right_outlet_flux"],
+      "non_claims": ["target role does not assert blocked transfer"]
+    },
+    {
+      "descriptor_id": "holdout_spindle_core",
+      "landscape_primitive_ref": "spindle_core",
+      "basin_role": "guarded_sink",
+      "claim_relevance": "candidate_continuation_support",
+      "compatibility_class": "spindle_core_retained_negative",
+      "confinement_intent": {
+        "axis_roles": ["east_west", "north_south"],
+        "open_axes": ["east_west"],
+        "constrained_axes": ["north_south"],
+        "support_bias": "guarded_center",
+        "barrier_bias": "spindle_guard",
+        "qualitative_strength": "strong"
+      },
+      "curvature_intent": {
+        "class": "boundary_barrier",
+        "weak_axis_role": "east_west",
+        "stable_axis_roles": ["north_south"],
+        "ordering": "guarded center increases barrier role relative to positive lane"
+      },
+      "transport_affordances": ["guarded", "readback_anchor"],
+      "expected_diagnostics": ["core_curvature_proxy", "guarded_readback_flux_by_corridor"],
+      "non_claims": ["guarded sink role is not evidence of failed continuation"]
+    }
+  ],
+  "region_roles": [
+    {
+      "role_id": "holdout_left_inlet_role",
+      "landscape_primitive_ref": "left_inlet",
+      "region_kind": "valley_corridor",
+      "region_role": "inlet",
+      "attachment_refs": ["holdout_left_reservoir", "holdout_spindle_core"],
+      "transport_role": "inlet",
+      "interface_role": "west_guarded_entry",
+      "expected_diagnostics": ["left_inlet_flux"],
+      "non_claims": ["inlet role does not assert measured inflow"]
+    },
+    {
+      "role_id": "holdout_right_outlet_role",
+      "landscape_primitive_ref": "right_outlet",
+      "region_kind": "valley_corridor",
+      "region_role": "outlet",
+      "attachment_refs": ["holdout_spindle_core", "holdout_right_reservoir"],
+      "transport_role": "outlet",
+      "interface_role": "east_guarded_exit",
+      "expected_diagnostics": ["right_outlet_flux"],
+      "non_claims": ["outlet role does not assert measured outflow"]
+    },
+    {
+      "role_id": "holdout_spindle_guard_role",
+      "landscape_primitive_ref": "spindle_guard",
+      "region_kind": "ridge_sector",
+      "region_role": "retained_negative_boundary",
+      "attachment_refs": ["holdout_spindle_core"],
+      "transport_role": "guard",
+      "interface_role": "center_coupling_guard",
+      "expected_diagnostics": ["spindle_guard_overlap"],
+      "non_claims": ["retained-negative boundary does not prove blocked transfer"]
+    }
+  ],
+  "transport_corridor_descriptors": [
+    {
+      "corridor_id": "holdout_guarded_center_corridor",
+      "source_region_ref": "holdout_left_inlet_role",
+      "target_region_ref": "holdout_right_outlet_role",
+      "corridor_role": "guarded_corridor",
+      "allowed_directionality": "west_to_east",
+      "permissive_axes": ["east_west"],
+      "constrained_axes": ["north_south", "center_guard"],
+      "attachment_mode": "guarded_inlet_core_outlet",
+      "expected_flux_diagnostics": ["left_inlet_flux", "right_outlet_flux", "guarded_core_readback_flux"],
+      "non_claims": ["guarded corridor role blocks overread but does not assert measured suppression"]
+    }
+  ],
+  "compatibility_descriptors": [
+    {
+      "compatibility_id": "holdout_retained_negative_compatibility",
+      "source_basin_ref": "holdout_left_reservoir",
+      "target_basin_ref": "holdout_right_reservoir",
+      "compatibility_relation": "retained_negative_block",
+      "separating_region_refs": ["holdout_spindle_core", "holdout_spindle_guard_role"],
+      "expected_diagnostic_refs": ["guarded_readback_flux_by_corridor", "basin_compatibility_proxy"],
+      "blocked_inference": "positive spindle geometry cannot be treated as generic transfer support unless this guarded comparator remains distinct under matched evidence"
+    }
+  ]
+}

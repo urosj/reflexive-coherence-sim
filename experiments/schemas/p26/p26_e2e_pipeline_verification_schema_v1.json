@@ -1,0 +1,278 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_e2e_pipeline_verification_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_e2e_pipeline_verification_v1",
+  "description": "Step-16 Paper-26 end-to-end replay verification report over existing canonical artifacts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "verification_id",
+    "generated_at_utc",
+    "lane_id",
+    "source_bundle_id",
+    "matched_comparator_bundle_id",
+    "runtime_code_surface",
+    "diagnostic_pack_version",
+    "step_chain_refs",
+    "artifact_validation_results",
+    "cross_check_results",
+    "provenance_match",
+    "provenance_mismatch_reason_codes",
+    "descriptor_localization_pass",
+    "paper25_envelope_status",
+    "final_blocker_summary",
+    "verification_status",
+    "replay_command"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p26_e2e_pipeline_verification_v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "paper_id": {
+      "type": "string",
+      "const": "paper_26"
+    },
+    "verification_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lane_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_bundle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "matched_comparator_bundle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_code_surface": {
+      "type": "string",
+      "minLength": 1
+    },
+    "diagnostic_pack_version": {
+      "type": "string",
+      "pattern": "^p26_diag_pack_v[0-9]+$"
+    },
+    "step_chain_refs": {
+      "$ref": "#/definitions/step_chain_refs"
+    },
+    "artifact_validation_results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/artifact_validation_result"
+      }
+    },
+    "cross_check_results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/cross_check_result"
+      }
+    },
+    "provenance_match": {
+      "type": "boolean"
+    },
+    "provenance_mismatch_reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "descriptor_localization_pass": {
+      "type": "boolean"
+    },
+    "paper25_envelope_status": {
+      "type": "string",
+      "enum": [
+        "not_required_for_descriptive_record",
+        "missing",
+        "partial",
+        "present_and_aligned_runtime_evidence_negative",
+        "present_and_aligned_candidate_evidence_audit_pending",
+        "pass",
+        "failed"
+      ]
+    },
+    "final_blocker_summary": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/final_blocker_reason_code"
+      }
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "pass_non_promoting",
+        "blocked_missing_artifact",
+        "blocked_validation_error",
+        "blocked_provenance_mismatch",
+        "blocked_paper25_envelope_missing",
+        "blocked_claim_overread"
+      ]
+    },
+    "replay_command": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "definitions": {
+    "step_chain_refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_3_adequacy_certificate_ref",
+        "step_6_compiled_field_report_ref",
+        "step_7_runtime_diagnostics_ref",
+        "step_8_event_lifecycle_ref",
+        "step_8_event_artifact_package_ref",
+        "step_9_canonical_lane_bundle_ref",
+        "step_10_representation_failure_audit_ref",
+        "step_11_claim_readiness_audit_ref",
+        "step_14_rich_region_descriptor_ref",
+        "step_15_descriptor_event_bridge_ref"
+      ],
+      "properties": {
+        "step_3_adequacy_certificate_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step_6_compiled_field_report_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step_7_runtime_diagnostics_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step_8_event_lifecycle_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step_8_event_artifact_package_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step_9_canonical_lane_bundle_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step_10_representation_failure_audit_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step_11_claim_readiness_audit_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step_14_rich_region_descriptor_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step_15_descriptor_event_bridge_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "artifact_validation_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_key",
+        "artifact_ref",
+        "status",
+        "error_count",
+        "errors"
+      ],
+      "properties": {
+        "step_key": {
+          "type": "string"
+        },
+        "artifact_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "error_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cross_check_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "check_id",
+        "status",
+        "details"
+      ],
+      "properties": {
+        "check_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "final_blocker_reason_code": {
+      "type": "string",
+      "enum": [
+        "paper25_envelope_missing",
+        "missing_same_seed_control_positive_holdout_panel",
+        "missing_seed_replicate_panel",
+        "missing_closure_functional_or_ambiguity_to_selection_proxy",
+        "appendix_c_witness_not_positive_on_sampled_steps",
+        "appendix_c_action_fail_closed",
+        "appendix_c_split_nonpersistent_candidate_not_allowed",
+        "retained_negative_discrimination_review_pending",
+        "step10_step11_claim_readiness_not_rerun",
+        "placeholder_p20_p24_evidence_families",
+        "candidate_event_evidence_non_promoting",
+        "missing_artifact",
+        "validation_error",
+        "provenance_mismatch",
+        "claim_overread"
+      ]
+    }
+  }
+}

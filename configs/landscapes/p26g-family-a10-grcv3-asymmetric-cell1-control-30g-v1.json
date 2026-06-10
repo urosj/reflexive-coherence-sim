@@ -1,0 +1,112 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26G Family A10 GRCV3-Like Asymmetric Cell-1 Control 30G v1",
+    "author": "Paper-26G Step-30G retained-control geometry-mass repair",
+    "date": "2026-05-08",
+    "description": "Direct repair of the Step-30F asymmetric cell-1-equivalent retained control. It preserves the carrier/nucleus/envelope role structure while damping mass, nucleus offset, envelope contrast, anisotropy, and angular modulation to suppress the unexpected +5 percent split-proxy leakage observed in Step 30-F.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "mass_damped_asymmetric_cytoplasm_carrier",
+      "parent": null,
+      "center": [0.5, 0.5],
+      "radius": 0.322,
+      "coherence": 0.72
+    },
+    {
+      "type": "ridge",
+      "name": "soft_asymmetric_plasma_membrane",
+      "parent": "mass_damped_asymmetric_cytoplasm_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.322,
+      "outer_radius": 0.366,
+      "interior_coherence": 0.72,
+      "exterior_coherence": 0.10,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.07,
+      "orientation_deg": 24.0,
+      "angular_modulation_amplitude": 0.025,
+      "angular_modulation_phase_deg": 210.0
+    },
+    {
+      "type": "basin",
+      "name": "nearly_centered_nucleus_role_region",
+      "parent": "mass_damped_asymmetric_cytoplasm_carrier",
+      "center": [0.496, 0.512],
+      "radius": 0.092,
+      "coherence": 0.78
+    },
+    {
+      "type": "ridge",
+      "name": "low_contrast_nuclear_envelope",
+      "parent": "nearly_centered_nucleus_role_region",
+      "ridge_type": "boundary",
+      "inner_radius": 0.092,
+      "outer_radius": 0.151,
+      "interior_coherence": 0.78,
+      "exterior_coherence": 0.705,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.04,
+      "orientation_deg": -16.0,
+      "angular_modulation_amplitude": 0.012,
+      "angular_modulation_phase_deg": 35.0
+    },
+    {
+      "type": "ridge",
+      "name": "very_soft_internal_containment_band",
+      "parent": "nearly_centered_nucleus_role_region",
+      "ridge_type": "internal",
+      "inner_radius": 0.151,
+      "outer_radius": 0.205,
+      "interior_coherence": 0.705,
+      "exterior_coherence": 0.685,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.08,
+      "orientation_deg": 12.0,
+      "angular_modulation_amplitude": 0.01,
+      "angular_modulation_phase_deg": 140.0
+    }
+  ]
+}

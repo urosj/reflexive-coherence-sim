@@ -1,0 +1,604 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_representation_failure_audit_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_representation_failure_audit_v1",
+  "description": "Step-10 Paper-26 representation failure-mode audit. The schema records lane-scoped failure checks and authority-boundary checks; cross-artifact and policy constraints are enforced by the lightweight Python validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "audit_version",
+    "generated_at_utc",
+    "audit_id",
+    "audit_status",
+    "canonical_lane_bundle_ref",
+    "canonical_lane_bundle_schema_id",
+    "canonical_lane_bundle_schema_version",
+    "bundle_id",
+    "source_bundle_id",
+    "matched_comparator_bundle_id",
+    "diagnostic_pack_version",
+    "runtime_code_surface",
+    "runtime_code_surface_match_required",
+    "evidence_authority_policy",
+    "source_payload_audit",
+    "expectation_surface_audits",
+    "imported_or_analogue_evidence",
+    "runtime_mode_audit",
+    "parameter_family_bridge_audit",
+    "lane_audits"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p26_representation_failure_audit_v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "paper_id": {
+      "type": "string",
+      "const": "paper_26"
+    },
+    "audit_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "audit_id": {
+      "type": "string"
+    },
+    "audit_status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "representation_development_only",
+        "downgrade_required",
+        "missing_artifact_remediation_required",
+        "source_upgrade_required",
+        "diagnostic_upgrade_required",
+        "selector_validation_required",
+        "telemetry_artifact_replay_required",
+        "legacy_evidence_quarantine_required",
+        "explicit_runtime_mode_optin_required"
+      ]
+    },
+    "canonical_lane_bundle_ref": {
+      "type": "string"
+    },
+    "canonical_lane_bundle_schema_id": {
+      "type": "string",
+      "const": "p26_canonical_lane_bundle_v1"
+    },
+    "canonical_lane_bundle_schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "bundle_id": {
+      "type": "string"
+    },
+    "source_bundle_id": {
+      "type": "string"
+    },
+    "matched_comparator_bundle_id": {
+      "type": "string"
+    },
+    "diagnostic_pack_version": {
+      "type": "string",
+      "pattern": "^p26_diag_pack_v[0-9]+$"
+    },
+    "runtime_code_surface": {
+      "type": "string"
+    },
+    "runtime_code_surface_match_required": {
+      "type": "boolean",
+      "const": true
+    },
+    "evidence_authority_policy": {
+      "$ref": "#/definitions/evidence_authority_policy"
+    },
+    "source_payload_audit": {
+      "$ref": "#/definitions/source_payload_audit"
+    },
+    "expectation_surface_audits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/expectation_surface_audit"
+      }
+    },
+    "imported_or_analogue_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/imported_or_analogue_evidence_entry"
+      }
+    },
+    "rich_descriptor_surface_audits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/rich_descriptor_surface_audit"
+      }
+    },
+    "descriptor_event_bridge_audits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/descriptor_event_bridge_audit"
+      }
+    },
+    "runtime_mode_audit": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/runtime_mode_audit_entry"
+      }
+    },
+    "parameter_family_bridge_audit": {
+      "$ref": "#/definitions/parameter_family_bridge_audit"
+    },
+    "lane_audits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/lane_audit"
+      }
+    }
+  },
+  "definitions": {
+    "evidence_authority_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_surfaces_are_evidence",
+        "visuals_are_primary_evidence",
+        "numeric_coefficient_transfer_allowed",
+        "runtime_modes_default_off",
+        "accepted_statuses_allowed_for_claim_support",
+        "downgrade_or_blocker_statuses"
+      ],
+      "properties": {
+        "expected_surfaces_are_evidence": {
+          "type": "boolean",
+          "const": false
+        },
+        "visuals_are_primary_evidence": {
+          "type": "boolean",
+          "const": false
+        },
+        "numeric_coefficient_transfer_allowed": {
+          "type": "boolean",
+          "const": false
+        },
+        "runtime_modes_default_off": {
+          "type": "boolean",
+          "const": true
+        },
+        "accepted_statuses_allowed_for_claim_support": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "accepted"
+            ]
+          }
+        },
+        "downgrade_or_blocker_statuses": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "strong_candidate",
+              "candidate",
+              "diagnostic",
+              "diagnostic_comparator",
+              "superseded",
+              "rejected",
+              "needs_rerun"
+            ]
+          }
+        }
+      }
+    },
+    "source_payload_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "forbidden_runtime_result_keys_present",
+        "hidden_lowering_private_blobs_present",
+        "status"
+      ],
+      "properties": {
+        "forbidden_runtime_result_keys_present": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hidden_lowering_private_blobs_present": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        }
+      }
+    },
+    "expectation_surface_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface_id",
+        "surface_kind",
+        "source_ref",
+        "evidence_role",
+        "claim_support_allowed",
+        "notes"
+      ],
+      "properties": {
+        "surface_id": {
+          "type": "string"
+        },
+        "surface_kind": {
+          "type": "string",
+          "enum": [
+            "expected_selector",
+            "expected_region_cache",
+            "lowering_manifest",
+            "source_motif_target",
+            "selector_report",
+            "telemetry_result",
+            "reviewed_catalog_entry"
+          ]
+        },
+        "source_ref": {
+          "type": "string"
+        },
+        "evidence_role": {
+          "type": "string",
+          "enum": [
+            "expectation",
+            "provenance",
+            "runtime_evidence",
+            "review_summary"
+          ]
+        },
+        "claim_support_allowed": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "imported_or_analogue_evidence_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "source_project",
+        "usage_role",
+        "catalog_status",
+        "claim_support_allowed",
+        "scope_match",
+        "runtime_code_surface_match",
+        "diagnostic_pack_match",
+        "notes"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "source_project": {
+          "type": "string"
+        },
+        "usage_role": {
+          "type": "string"
+        },
+        "catalog_status": {
+          "type": "string",
+          "enum": [
+            "accepted",
+            "strong_candidate",
+            "candidate",
+            "diagnostic",
+            "diagnostic_comparator",
+            "superseded",
+            "rejected",
+            "needs_rerun"
+          ]
+        },
+        "claim_support_allowed": {
+          "type": "boolean"
+        },
+        "scope_match": {
+          "type": "boolean"
+        },
+        "runtime_code_surface_match": {
+          "type": "boolean"
+        },
+        "diagnostic_pack_match": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "rich_descriptor_surface_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "descriptor_ref",
+        "compiled_report_ref",
+        "runtime_diagnostic_ref",
+        "descriptor_status",
+        "source_authority",
+        "evidence_role",
+        "claim_support_allowed",
+        "interpretation_boundary"
+      ],
+      "properties": {
+        "descriptor_ref": {
+          "type": "string"
+        },
+        "compiled_report_ref": {
+          "type": "string"
+        },
+        "runtime_diagnostic_ref": {
+          "type": "string"
+        },
+        "descriptor_status": {
+          "type": "string"
+        },
+        "source_authority": {
+          "type": "boolean"
+        },
+        "evidence_role": {
+          "type": "string",
+          "const": "precondition"
+        },
+        "claim_support_allowed": {
+          "type": "boolean",
+          "const": false
+        },
+        "interpretation_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "descriptor_event_bridge_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bridge_ref",
+        "lane_id",
+        "bridge_status",
+        "evidence_role",
+        "claim_support_allowed",
+        "audit_checks",
+        "interpretation_boundary"
+      ],
+      "properties": {
+        "bridge_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lane_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bridge_status": {
+          "type": "string"
+        },
+        "evidence_role": {
+          "type": "string",
+          "const": "adapter_audit"
+        },
+        "claim_support_allowed": {
+          "type": "boolean",
+          "const": false
+        },
+        "audit_checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "interpretation_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "runtime_mode_audit_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode_id",
+        "activates_runtime_behavior",
+        "opt_in_required",
+        "opt_in_ref",
+        "default_off",
+        "notes"
+      ],
+      "properties": {
+        "mode_id": {
+          "type": "string"
+        },
+        "activates_runtime_behavior": {
+          "type": "boolean"
+        },
+        "opt_in_required": {
+          "type": "boolean"
+        },
+        "opt_in_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "default_off": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "parameter_family_bridge_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transfer_mode",
+        "numeric_coefficient_transfer_allowed",
+        "referenced_axes",
+        "boundary_note"
+      ],
+      "properties": {
+        "transfer_mode": {
+          "type": "string",
+          "enum": [
+            "regime_family",
+            "motif_target",
+            "numeric_coefficient_transfer"
+          ]
+        },
+        "numeric_coefficient_transfer_allowed": {
+          "type": "boolean",
+          "const": false
+        },
+        "referenced_axes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "boundary_note": {
+          "type": "string"
+        }
+      }
+    },
+    "lane_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lane_id",
+        "lane_status_at_audit",
+        "overall_lane_audit_status",
+        "remediation_routes",
+        "summary",
+        "failure_checks"
+      ],
+      "properties": {
+        "lane_id": {
+          "type": "string"
+        },
+        "lane_status_at_audit": {
+          "type": "string",
+          "enum": [
+            "representation_development",
+            "artifact_incomplete",
+            "representation_ready_for_claim_audit"
+          ]
+        },
+        "overall_lane_audit_status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "representation_development_only",
+            "downgrade_required",
+            "missing_artifact_remediation_required",
+            "source_upgrade_required",
+            "diagnostic_upgrade_required",
+            "selector_validation_required",
+            "telemetry_artifact_replay_required",
+            "legacy_evidence_quarantine_required",
+            "explicit_runtime_mode_optin_required"
+          ]
+        },
+        "remediation_routes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "summary": {
+          "type": "string"
+        },
+        "failure_checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/failure_check"
+          }
+        }
+      }
+    },
+    "failure_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "check_id",
+        "category",
+        "status",
+        "severity",
+        "reason_codes",
+        "evidence_refs",
+        "remediation_route",
+        "notes"
+      ],
+      "properties": {
+        "check_id": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "not_applicable",
+            "blocked_pending_artifact"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "none",
+            "info",
+            "warning",
+            "blocking"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "remediation_route": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "blob_init_rows_found": true,
+    "claim_boundary_recorded": true,
+    "field_root_exists": true,
+    "source_60a_loaded": true
+  },
+  "date": "2026-06-01",
+  "intro": "Step 60C validates the gaussian-blob part of the Step 60 hypothesis before\ntreating it as evidence.\n\nThe simulator code proves only a routing fact: the legacy gaussian_blob\ninitializer is bypassed when an init-field, checkpoint, or compiled landscape is\nloaded, and blob-initialized C has no special preservation rule once it enters\nthe same RC update loop. That does not prove that a smooth blob rapidly\ncollapses into a peak/body/ghost object.\n\nThis step audits accessible blob-init P29C smoke artifacts through normal\noutputs/* paths. It asks whether early blob-init evolution actually shows a\nstrong broad-to-peak concentration jump. If it does not, the gaussian-collapse\nclaim remains a hypothesis requiring a dedicated longer validation run, not a\npremise for Step 60.\n",
+  "phase_status": "completed_analysis_only_legacy_blob_init_early_relaxation_audit",
+  "post_result_classification": {
+    "checkpoint_pair_count": 4,
+    "claim_boundary": "The gaussian initializer is bypassed for init-field / compiled landscape runs. Accessible blob-init smoke evidence must validate early collapse before the gaussian-collapse hypothesis can be used as evidence for RC dynamics.",
+    "delta_stats": {
+      "excess_effective_area_fraction_delta": {
+        "max": 0.00018966520738572523,
+        "mean": -0.003968485505324859,
+        "median": -0.0055363320315201525,
+        "min": -0.0055363320315201525
+      },
+      "excess_max_to_positive_mean_delta": {
+        "max": 0.0005915164947509766,
+        "mean": -0.005481839179992676,
+        "median": -0.002605915069580078,
+        "min": -0.02305889129638672
+      },
+      "excess_top_mass_fraction_delta": {
+        "max": 0.00015725630719613803,
+        "mean": 7.84760865981e-05,
+        "median": 0.00015725630719613803,
+        "min": -0.0002024274022431813
+      }
+    },
+    "field_dump_pair_count": 2,
+    "interpretation": "This audit checks only accessible short blob-init smoke artifacts. A weak or absent early drift does not disprove longer-run concentration ecology, but it prevents us from recording rapid gaussian collapse as already validated.",
+    "next_step": {
+      "mode": "analysis_only_before_cuda",
+      "purpose": "Use validated code mechanisms and field fingerprints, while keeping gaussian-collapse as validated, weak, absent, or pending according to this audit.",
+      "step_id": "60D",
+      "title": "Anti-Concentration Requirement Definition"
+    },
+    "not_claimed": [
+      "proof of RC theory",
+      "naturalization",
+      "abundance",
+      "identity persistence",
+      "new generator",
+      "general gaussian collapse across regimes"
+    ],
+    "overall_class": "accessible_blob_init_runs_show_only_weak_early_concentration_drift",
+    "row_count": 6,
+    "strong_collapse_count": 0,
+    "thresholds": {
+      "baseline_quantile": 0.05,
+      "strong_eff_area_drop": 0.05,
+      "strong_maxmean_delta": 0.15,
+      "strong_top_delta": 0.02,
+      "top_frac": 0.01
+    },
+    "weak_drift_count": 5
+  },
+  "rows": [
+    {
+      "artifact": "outputs/p29/step4-29c-read-only-native-c-export-v1/checkpoints/v22-v22-seed2901-nx64-ny64-steps2/p29c-native-C-blob-init-fixed-homeostat-off-nonlocal-off-closure-soft-seed2901-step2-S1-bbf68129.npz",
+      "delta": {
+        "excess_effective_area_fraction": -0.0055363320315201525,
+        "excess_max_to_positive_mean": -0.002605915069580078,
+        "excess_top_mass_fraction": 0.00015725630719613803
+      },
+      "early_blob_strong_concentration_collapse": false,
+      "early_blob_weak_concentration_drift": true,
+      "end": {
+        "excess_baseline_q": 1.3509035110473633,
+        "excess_effective_area_fraction": 0.6811689486972778,
+        "excess_max_to_positive_mean": 2.4901673793792725,
+        "excess_top_mass_fraction": 0.025119426928715792,
+        "max": 3.743628978729248,
+        "mean": 2.256136417388916,
+        "min": 0.9474080204963684,
+        "raw_top_mass_fraction": 0.016156253999561433,
+        "std": 0.6366609930992126
+      },
+      "end_label": "step2",
+      "init_source": "blob",
+      "source_kind": "checkpoint_pair",
+      "start": {
+        "excess_baseline_q": 1.324073314666748,
+        "excess_effective_area_fraction": 0.686705280728798,
+        "excess_max_to_positive_mean": 2.4927732944488525,
+        "excess_top_mass_fraction": 0.024962170621519654,
+        "max": 3.7314889430999756,
+        "mean": 2.233851909637451,
+        "min": 0.9116742014884949,
+        "raw_top_mass_fraction": 0.016184838214062774,
+        "std": 0.6322208642959595
+      },
+      "start_label": "step0"
+    },
+    {
+      "artifact": "outputs/p29/step7-29c-default-on-checkpoint-smoke-v1/checkpoints/v22-v22-seed2901-nx64-ny64-steps2/p29c-native-C-blob-init-fixed-homeostat-off-nonlocal-off-closure-soft-seed2901-step2-S1-7de00774.npz",
+      "delta": {
+        "excess_effective_area_fraction": -0.0055363320315201525,
+        "excess_max_to_positive_mean": -0.002605915069580078,
+        "excess_top_mass_fraction": 0.00015725630719613803
+      },
+      "early_blob_strong_concentration_collapse": false,
+      "early_blob_weak_concentration_drift": true,
+      "end": {
+        "excess_baseline_q": 1.3509035110473633,
+        "excess_effective_area_fraction": 0.6811689486972778,
+        "excess_max_to_positive_mean": 2.4901673793792725,
+        "excess_top_mass_fraction": 0.025119426928715792,
+        "max": 3.743628978729248,
+        "mean": 2.256136417388916,
+        "min": 0.9474080204963684,
+        "raw_top_mass_fraction": 0.016156253999561433,
+        "std": 0.6366609930992126
+      },
+      "end_label": "step2",
+      "init_source": "blob",
+      "source_kind": "checkpoint_pair",
+      "start": {
+        "excess_baseline_q": 1.324073314666748,
+        "excess_effective_area_fraction": 0.686705280728798,
+        "excess_max_to_positive_mean": 2.4927732944488525,
+        "excess_top_mass_fraction": 0.024962170621519654,
+        "max": 3.7314889430999756,
+        "mean": 2.233851909637451,
+        "min": 0.9116742014884949,
+        "raw_top_mass_fraction": 0.016184838214062774,
+        "std": 0.6322208642959595
+      },
+      "start_label": "step0"
+    },
+    {
+      "artifact": "outputs/p29/step4-29c-read-only-native-c-export-v3/checkpoints/v22-v22-seed2901-nx64-ny64-steps2/p29c-native-C-blob-init-fixed-homeostat-off-nonlocal-off-closure-soft-seed2901-step2-S1-4139b00b.npz",
+      "delta": {
+        "excess_effective_area_fraction": -0.0055363320315201525,
+        "excess_max_to_positive_mean": -0.002605915069580078,
+        "excess_top_mass_fraction": 0.00015725630719613803
+      },
+      "early_blob_strong_concentration_collapse": false,
+      "early_blob_weak_concentration_drift": true,
+      "end": {
+        "excess_baseline_q": 1.3509035110473633,
+        "excess_effective_area_fraction": 0.6811689486972778,
+        "excess_max_to_positive_mean": 2.4901673793792725,
+        "excess_top_mass_fraction": 0.025119426928715792,
+        "max": 3.743628978729248,
+        "mean": 2.256136417388916,
+        "min": 0.9474080204963684,
+        "raw_top_mass_fraction": 0.016156253999561433,
+        "std": 0.6366609930992126
+      },
+      "end_label": "step2",
+      "init_source": "blob",
+      "source_kind": "checkpoint_pair",
+      "start": {
+        "excess_baseline_q": 1.324073314666748,
+        "excess_effective_area_fraction": 0.686705280728798,
+        "excess_max_to_positive_mean": 2.4927732944488525,
+        "excess_top_mass_fraction": 0.024962170621519654,
+        "max": 3.7314889430999756,
+        "mean": 2.233851909637451,
+        "min": 0.9116742014884949,
+        "raw_top_mass_fraction": 0.016184838214062774,
+        "std": 0.6322208642959595
+      },
+      "start_label": "step0"
+    },
+    {
+      "artifact": "outputs/p29/step4-29c-read-only-native-c-export-v2/checkpoints/v22-v22-seed2901-nx64-ny64-steps2/p29c-native-C-blob-init-fixed-homeostat-off-nonlocal-off-closure-soft-seed2901-step2-S1-4139b00b.npz",
+      "delta": {
+        "excess_effective_area_fraction": -0.0055363320315201525,
+        "excess_max_to_positive_mean": -0.002605915069580078,
+        "excess_top_mass_fraction": 0.00015725630719613803
+      },
+      "early_blob_strong_concentration_collapse": false,
+      "early_blob_weak_concentration_drift": true,
+      "end": {
+        "excess_baseline_q": 1.3509035110473633,
+        "excess_effective_area_fraction": 0.6811689486972778,
+        "excess_max_to_positive_mean": 2.4901673793792725,
+        "excess_top_mass_fraction": 0.025119426928715792,
+        "max": 3.743628978729248,
+        "mean": 2.256136417388916,
+        "min": 0.9474080204963684,
+        "raw_top_mass_fraction": 0.016156253999561433,
+        "std": 0.6366609930992126
+      },
+      "end_label": "step2",
+      "init_source": "blob",
+      "source_kind": "checkpoint_pair",
+      "start": {
+        "excess_baseline_q": 1.324073314666748,
+        "excess_effective_area_fraction": 0.686705280728798,
+        "excess_max_to_positive_mean": 2.4927732944488525,
+        "excess_top_mass_fraction": 0.024962170621519654,
+        "max": 3.7314889430999756,
+        "mean": 2.233851909637451,
+        "min": 0.9116742014884949,
+        "raw_top_mass_fraction": 0.016184838214062774,
+        "std": 0.6322208642959595
+      },
+      "start_label": "step0"
+    },
+    {
+      "artifact": "outputs/p29/step7-29c-default-on-checkpoint-smoke-v1/export-telemetry/simulation-v22-cuda-seed-2901-1778665827-3.fields.npz",
+      "delta": {
+        "excess_effective_area_fraction": -0.0018552501132542698,
+        "excess_max_to_positive_mean": 0.0005915164947509766,
+        "excess_top_mass_fraction": 4.4258693047229125e-05
+      },
+      "early_blob_strong_concentration_collapse": false,
+      "early_blob_weak_concentration_drift": true,
+      "end": {
+        "excess_baseline_q": 1.3509035110473633,
+        "excess_effective_area_fraction": 0.6811689486972778,
+        "excess_max_to_positive_mean": 2.4901673793792725,
+        "excess_top_mass_fraction": 0.025119426928715792,
+        "max": 3.743628978729248,
+        "mean": 2.256136417388916,
+        "min": 0.9474080204963684,
+        "raw_top_mass_fraction": 0.016156253999561433,
+        "std": 0.6366609930992126
+      },
+      "end_label": "step2",
+      "init_source": "blob",
+      "source_kind": "field_dump",
+      "start": {
+        "excess_baseline_q": 1.3396625518798828,
+        "excess_effective_area_fraction": 0.6830241988105321,
+        "excess_max_to_positive_mean": 2.4895758628845215,
+        "excess_top_mass_fraction": 0.025075168235668563,
+        "max": 3.7320075035095215,
+        "mean": 2.2449541091918945,
+        "min": 0.937221109867096,
+        "raw_top_mass_fraction": 0.0161694142471529,
+        "std": 0.6341222524642944
+      },
+      "start_label": "step1"
+    },
+    {
+      "artifact": "outputs/p29/step6-29c-default-off-equivalence-v1/readback-telemetry/simulation-v22-cuda-seed-2901-1778665392-3.fields.npz",
+      "delta": {
+        "excess_effective_area_fraction": 0.00018966520738572523,
+        "excess_max_to_positive_mean": -0.02305889129638672,
+        "excess_top_mass_fraction": -0.0002024274022431813
+      },
+      "early_blob_strong_concentration_collapse": false,
+      "early_blob_weak_concentration_drift": false,
+      "end": {
+        "excess_baseline_q": 1.3458696603775024,
+        "excess_effective_area_fraction": 0.6787532630680326,
+        "excess_max_to_positive_mean": 2.376776695251465,
+        "excess_top_mass_fraction": 0.029184260529468688,
+        "max": 3.631802558898926,
+        "mean": 2.249990463256836,
+        "min": 0.9973099231719971,
+        "raw_top_mass_fraction": 0.018851341850827544,
+        "std": 0.6422644257545471
+      },
+      "end_label": "step2",
+      "init_source": "blob",
+      "source_kind": "field_dump",
+      "start": {
+        "excess_baseline_q": 1.3414826393127441,
+        "excess_effective_area_fraction": 0.6785635978606469,
+        "excess_max_to_positive_mean": 2.3998355865478516,
+        "excess_top_mass_fraction": 0.02938668793171187,
+        "max": 3.6355717182159424,
+        "mean": 2.2396135330200195,
+        "min": 1.0111242532730103,
+        "raw_top_mass_fraction": 0.01892547602905752,
+        "std": 0.6394649744033813
+      },
+      "start_label": "step1"
+    }
+  ],
+  "schema_name": "P30Step60CLegacyBlobInitEarlyRelaxationAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "field_root": "outputs/p29",
+    "source_60a": "outputs/p30/step60a-simulation-mechanism-code-review-v1/p30_step60a_simulation_mechanism_code_review_summary.json"
+  },
+  "verdict": "step60c_blob_init_strong_collapse_not_validated_weak_drift_only_non_promoting"
+}

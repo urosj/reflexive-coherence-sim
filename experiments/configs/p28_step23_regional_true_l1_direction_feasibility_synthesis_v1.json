@@ -1,0 +1,75 @@
+{
+  "schema_id": "p28_step23_regional_true_l1_direction_feasibility_synthesis_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_23",
+  "generated_at_utc": "2026-05-11T05:23:35Z",
+  "purpose": "Freeze Step 22 as a selected-target regional true-L1 direction feasibility result and choose the next continuation branch.",
+  "step22_summary_ref": "experiments/configs/p28_step22_true_l1_flux_on_geometry_qualified_targets_summary_v1.json",
+  "step22_verdict": "true_L1_direction_feasible_in_geometry_qualified_regions",
+  "frozen_result": "Regional true-L1 direction feasibility is supported in selected Step-21 geometry-qualified targets, especially east_organelle_pressure_baffle and east_organelle_moderate_membrane. This is not global true L1 and not persistent experience-like flux-curvature use.",
+  "step22_key_numbers": {
+    "geometry_qualified_count": 36,
+    "wins_at_0_05": 30,
+    "wins_at_0_10": 30,
+    "wins_at_0_15": 28,
+    "wins_at_0_20": 27,
+    "mean_flux_hessian_delta": 0.5480843161657363,
+    "mean_real_flux_hessian_alignment": 0.7167873839706674,
+    "mean_local_null_flux_hessian_alignment": 0.16870306780493122,
+    "mean_persistence_at_0_05_margin": 0.1655904280904281
+  },
+  "regional_candidate_decisions": [
+    {
+      "region_id": "east_organelle_pressure_baffle",
+      "status": "promoted_regional_candidate",
+      "n": 12,
+      "wins_at_0_15": 12,
+      "wins_at_0_20": 12,
+      "mean_flux_hessian_delta": 0.814607052231478,
+      "interpretation": "Strong selected-target true-L1 direction feasibility."
+    },
+    {
+      "region_id": "east_organelle_moderate_membrane",
+      "status": "promoted_regional_candidate",
+      "n": 12,
+      "wins_at_0_15": 12,
+      "wins_at_0_20": 12,
+      "mean_flux_hessian_delta": 0.7713404669509725,
+      "interpretation": "Strong selected-target true-L1 direction feasibility."
+    },
+    {
+      "region_id": "east_organelle_internal_damping_pocket",
+      "status": "mixed_non_promoted_candidate",
+      "n": 12,
+      "wins_at_0_15": 4,
+      "wins_at_0_20": 3,
+      "mean_flux_hessian_delta": 0.0583054293147583,
+      "interpretation": "Partial signal; not strong enough for promotion alone."
+    }
+  ],
+  "methodological_lesson": {
+    "status": "geometry_first_required",
+    "statement": "Broad semantic masks failed to recover true L1. Step 21 geometry qualification followed by Step 22 flux testing recovered regional true-L1 direction feasibility.",
+    "required_order": [
+      "qualify Hessian-stable geometry",
+      "test flux-Hessian alignment inside qualified regions",
+      "compare against local nulls",
+      "keep claims regional and direction-only"
+    ]
+  },
+  "persistence_caveat": {
+    "status": "not_persistent_experience_like_use",
+    "mean_persistence_at_0_05_margin": 0.1655904280904281,
+    "interpretation": "Step 22 supports direction feasibility, but persistence is too weak to call this persistent experience-like flux-curvature use."
+  },
+  "continuation_decision": {
+    "status": "active_null_replication_before_schema_formalization",
+    "interpretation": "Do not add a formal true-L1 report layer yet. The positive selected-target result should be replicated against active local nulls before schema formalization because the strongest Step-22 wins partly rely on local nulls with no usable flux-Hessian support.",
+    "next_step": "Step 24 - Active-Null Replication for Selected True-L1 Direction Targets"
+  },
+  "verdict": {
+    "status": "regional_true_L1_direction_feasibility_supported_in_selected_geometry_qualified_targets",
+    "claim_boundary": "Step 23 adds no empirical claims beyond Step 22. It freezes selected-target regional true-L1 direction feasibility and keeps L2 curvature classes, basin/ridge/saddle semantics, subjective experience, agency, spark, collapse, transfer, and PyGRC-equivalent event semantics blocked."
+  }
+}

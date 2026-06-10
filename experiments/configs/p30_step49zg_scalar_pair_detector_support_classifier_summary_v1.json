@@ -1,0 +1,643 @@
+{
+  "aggregate": {
+    "checkpoint_row_count": 4,
+    "checkpoint_surface_source_specific": true,
+    "current_detector_control_competitive": true,
+    "pair_multiplication_like_delta_rows": 0,
+    "role_mode_counts": {
+      "control::checkpoint_49zc": 2,
+      "control::no_feedback": 3,
+      "control::old_masked_flux_feedback": 1,
+      "control::scalar_pair_feedback": 3,
+      "source::checkpoint_49zc": 2,
+      "source::no_feedback": 3,
+      "source::old_masked_flux_feedback": 1,
+      "source::scalar_pair_feedback": 3
+    },
+    "scalar_feedback_row_count": 6,
+    "surface_class_counts": {
+      "control_competitive": 3,
+      "not_detected_on_either_role": 1,
+      "source_specific_candidate": 1
+    },
+    "v23_row_count": 14
+  },
+  "claim_boundary": {
+    "classification_only": true,
+    "cuda_dispatched": false,
+    "no_abundance_claim": true,
+    "no_basin_object_claim": true,
+    "no_collapse_claim": true,
+    "no_identity_claim": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "simulator_v22_modified": false,
+    "simulator_v23_modified": false
+  },
+  "date": "2026-05-27",
+  "intro": "Step 49ZG follows from 49ZF, but it is not another CUDA search.\n\n49ZE/H6 and 49ZF showed that v23 scalar_pair_feedback_v1 is real and opt-in:\nit detects an eligible scalar C pair at split commit and couples back into the\nPDE substrate. The problem is that the detector is too broad. It selects source\nrows, but it also selects the premature-lineage control rows that 49ZC marked as\nnot carrying the checkpoint-local scalar pair proxy.\n\nThat means the next object is not a geometry sweep and not a pair-multiplication\nclaim. The first validity criterion is more basic:\n\n  retain source detection;\n  reject premature-lineage controls;\n  only then ask what post-split geometry the feedback produces.\n\n49ZG therefore classifies the support surfaces already exposed by 49ZC-49ZF:\n\n  checkpoint-local scalar C pair proxy;\n  endpoint scalar C pair proxy;\n  live full-field scalar_pair_feedback_v1 detector at split commit;\n  post-feedback delta geometry.\n\nThe question is observation-first:\n\n  Which observed support surface separates source rows from premature controls,\n  and which surface is control-competitive?\n\nNo CUDA is run and neither v22 nor v23 is modified.\n",
+  "method": {
+    "cuda_dispatched": false,
+    "mode": "classification_only_detector_support_surface_audit",
+    "simulator_v22_modified": false,
+    "simulator_v23_modified": false,
+    "source_steps": [
+      "49ZC",
+      "49ZD",
+      "49ZE/H6",
+      "49ZF"
+    ]
+  },
+  "next_recommended_step": "If continuing with v23, validate a constrained scalar-pair detector support surface first. The minimal next CUDA criterion is source detection with premature-control rejection; pair multiplication or recurrence should remain a later rung.",
+  "phase_status": "completed_detector_support_surface_classification_non_promoting",
+  "post_result_classification": {
+    "automatic_classification_layer": {
+      "class": "automatic_post_result_classification_layer",
+      "integrated": true
+    },
+    "checkpoint_row_count": 4,
+    "checkpoint_support_surface": {
+      "candidate": "checkpoint_local_or_packet_local_scalar_pair_support",
+      "class": "source_specific_candidate",
+      "control_positive_unique_candidate_count": 0,
+      "source_positive_unique_candidate_count": 2
+    },
+    "claim_boundary": {
+      "classification_only": true,
+      "cuda_dispatched": false,
+      "no_abundance_claim": true,
+      "no_basin_object_claim": true,
+      "no_collapse_claim": true,
+      "no_identity_claim": true,
+      "no_learning_claim": true,
+      "no_recurrent_polarity_generation_claim": true,
+      "simulator_v22_modified": false,
+      "simulator_v23_modified": false
+    },
+    "consequence_surface": {
+      "class": "not_detected_on_either_role",
+      "control_pair_multiplication_like_delta_unique_candidate_count": 0,
+      "source_pair_multiplication_like_delta_unique_candidate_count": 0
+    },
+    "current_detector_surface": {
+      "class": "full_field_live_c_scalar_pair_detector_control_competitive",
+      "control_live_component_count_median": 1156.0,
+      "control_positive_unique_candidate_count": 2,
+      "source_live_component_count_median": 18.0,
+      "source_positive_unique_candidate_count": 2
+    },
+    "endpoint_support_surface": {
+      "class": "control_competitive",
+      "control_endpoint_component_count_median": 12.0,
+      "control_positive_unique_candidate_count": 2,
+      "source_endpoint_component_count_median": 4.0,
+      "source_positive_unique_candidate_count": 2
+    },
+    "first_validation_gate": "source_detected_control_rejected_before_pair_multiplication",
+    "proposed_constraint_candidates": [
+      {
+        "candidate": "checkpoint_local_scalar_pair_support",
+        "reason": "It is the only existing source-specific scalar pair surface.",
+        "status": "classification_candidate_not_cuda_validated"
+      },
+      {
+        "candidate": "packet_or_source_local_live_c_support",
+        "reason": "It may preserve split-time coupling while excluding broad premature-control full-field components.",
+        "status": "design_candidate_not_implemented"
+      },
+      {
+        "candidate": "crowding_rejection_or_sparse_component_gate",
+        "reason": "Controls show much higher live/endpoint component counts, but this is a post-hoc axis and must not be promoted without validation.",
+        "status": "diagnostic_axis_only"
+      }
+    ],
+    "recommended_next_step_class": "constrained_scalar_pair_detector_support_validation_before_geometry_claim",
+    "result_interpretation": "49ZG classifies the broad detector problem directly. The checkpoint-local scalar C pair proxy remains the only source-specific support surface in the existing evidence (2 source candidate(s), 0 control candidate(s)). By contrast, the v23 live full-field detector fires on 2 source candidate(s) and 2 premature-control candidate(s), while the endpoint scalar C pair proxy is also control-competitive (2 source candidate(s), 2 control candidate(s)). The control detections are not empty mistakes: they occur on crowded scalar surfaces with many components/eligible pairs, so unconstrained full-field scalar-pair detection is selecting available polarity structure rather than the checkpoint-local source object. Therefore the next CUDA step, if run, should first validate a constrained detector support surface. The first gate is source/control specificity, not pair multiplication.",
+    "v23_row_count": 14
+  },
+  "promotion_status": "non_promoting_p30_diagnostic",
+  "schema_name": "P30Step49ZGScalarPairDetectorSupportClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_verdicts": {
+    "49zc": "step49zc_complementary_dual_boundary_reinterpretation_observed_checkpoint_scalar_pair_proxy_reinterpreted_at_c_restart_readback_and_no_feedback_pair_proxy_reinterpreted_by_split_feedback_as_single_bipolar_scar_scalar_checkpoint_and_scar_resolution_source_specific_vector_proxies_control_competitive_non_promoting",
+    "49zd": "step49zd_operator_surface_mismatch_explains_dual_boundary_reinterpretation_c_initialized_scalar_only_restart_recomputes_operator_state_and_global_hashed_flux_coefficient_feedback_not_scalar_pair_targeted_non_promoting",
+    "49ze": "h6_complete_scalar_pair_probe_non_promoting",
+    "49zf": "step49zf_v23_repeat_search_geometry_observed_no_pairlike_discrimination_non_promoting"
+  },
+  "sources": {
+    "source_49zc_rows": "outputs/p30/step49zc-dual-boundary-complementarity-classifier-v1/p30_step49zc_dual_boundary_complementarity_classifier_classified_rows.jsonl",
+    "source_49zc_summary": "outputs/p30/step49zc-dual-boundary-complementarity-classifier-v1/p30_step49zc_dual_boundary_complementarity_classifier_summary.json",
+    "source_49zd_summary": "outputs/p30/step49zd-paired-operator-surface-mechanism-audit-v1/p30_step49zd_paired_operator_surface_mechanism_audit_summary.json",
+    "source_49ze_audits": "outputs/p30/step49ze-v23-scalar-pair-feedback-probe-v1/p30_step49ze_scalar_pair_feedback_probe_row_audits.jsonl",
+    "source_49ze_rows": "outputs/p30/step49ze-v23-scalar-pair-feedback-probe-v1/p30_step49ze_scalar_pair_feedback_probe_classified_rows.jsonl",
+    "source_49ze_summary": "outputs/p30/step49ze-v23-scalar-pair-feedback-probe-v1/p30_step49ze_scalar_pair_feedback_probe_summary.json",
+    "source_49zf_audits": "outputs/p30/step49zf-v23-lineage-aware-scalar-pair-search-v1/p30_step49zf_v23_lineage_aware_scalar_pair_search_row_audits.jsonl",
+    "source_49zf_rows": "outputs/p30/step49zf-v23-lineage-aware-scalar-pair-search-v1/p30_step49zf_v23_lineage_aware_scalar_pair_search_classified_rows.jsonl",
+    "source_49zf_summary": "outputs/p30/step49zf-v23-lineage-aware-scalar-pair-search-v1/p30_step49zf_v23_lineage_aware_scalar_pair_search_summary.json"
+  },
+  "status": "completed_classification_only_no_cuda",
+  "step_id": "49ZG",
+  "surface_classifications": {
+    "checkpoint_local_scalar_c_pair_proxy": {
+      "constraint_implication": "retain_as_detector_support_candidate",
+      "counts": {
+        "control": {
+          "positive_candidate_short_ids": [],
+          "positive_rows": 0,
+          "positive_unique_candidate_count": 0,
+          "row_count": 2,
+          "unique_candidate_count": 2
+        },
+        "source": {
+          "positive_candidate_short_ids": [
+            "38287aa3d549",
+            "a4854183f1ae"
+          ],
+          "positive_rows": 2,
+          "positive_unique_candidate_count": 2,
+          "row_count": 2,
+          "unique_candidate_count": 2
+        }
+      },
+      "description": "49ZC checkpoint-local scalar C pair proxy in exported C checkpoints.",
+      "metric_stats": {
+        "checkpoint_scalar_component_count": {
+          "control": {
+            "count": 2,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0
+          },
+          "source": {
+            "count": 2,
+            "max": 3.0,
+            "median": 2.5,
+            "min": 2.0
+          }
+        },
+        "checkpoint_scalar_component_spread_px": {
+          "control": {
+            "count": 2,
+            "max": 0.0,
+            "median": 0.0,
+            "min": 0.0
+          },
+          "source": {
+            "count": 2,
+            "max": 145.47222459212125,
+            "median": 145.142415847134,
+            "min": 144.81260710214676
+          }
+        }
+      },
+      "positive_rows": [
+        {
+          "candidate_short_id": "a4854183f1ae",
+          "evidence_step": "49ZC",
+          "mode": null,
+          "role": "source",
+          "row_id": null
+        },
+        {
+          "candidate_short_id": "38287aa3d549",
+          "evidence_step": "49ZC",
+          "mode": null,
+          "role": "source",
+          "row_id": null
+        }
+      ],
+      "surface_class": "source_specific_candidate",
+      "surface_id": "checkpoint_local_scalar_c_pair_proxy"
+    },
+    "live_full_field_scalar_pair_detector_at_split_commit": {
+      "constraint_implication": "must_be_constrained_or_rejected_before_next_cuda",
+      "counts": {
+        "control": {
+          "positive_candidate_short_ids": [
+            "74321e922bcb",
+            "8c3c7c10e375"
+          ],
+          "positive_rows": 3,
+          "positive_unique_candidate_count": 2,
+          "row_count": 3,
+          "unique_candidate_count": 2
+        },
+        "source": {
+          "positive_candidate_short_ids": [
+            "38287aa3d549",
+            "a4854183f1ae"
+          ],
+          "positive_rows": 3,
+          "positive_unique_candidate_count": 2,
+          "row_count": 3,
+          "unique_candidate_count": 2
+        }
+      },
+      "description": "Current v23 scalar_pair_feedback_v1 full-field live C detector at split commit.",
+      "metric_stats": {
+        "live_scalar_component_count_max": {
+          "control": {
+            "count": 3,
+            "max": 1156.0,
+            "median": 1156.0,
+            "min": 1117.0
+          },
+          "source": {
+            "count": 3,
+            "max": 48.0,
+            "median": 18.0,
+            "min": 18.0
+          }
+        },
+        "live_scalar_eligible_component_count_max": {
+          "control": {
+            "count": 3,
+            "max": 16.0,
+            "median": 16.0,
+            "min": 16.0
+          },
+          "source": {
+            "count": 3,
+            "max": 5.0,
+            "median": 5.0,
+            "min": 5.0
+          }
+        },
+        "live_scalar_selected_balance_max": {
+          "control": {
+            "count": 3,
+            "max": 0.961463391830712,
+            "median": 0.961463391830712,
+            "min": 0.8835700511286735
+          },
+          "source": {
+            "count": 3,
+            "max": 0.921641057979396,
+            "median": 0.4940340195252417,
+            "min": 0.4940340195252417
+          }
+        },
+        "live_scalar_selected_separation_px_max": {
+          "control": {
+            "count": 3,
+            "max": 132.79800800231826,
+            "median": 132.46482837795486,
+            "min": 132.46482837795486
+          },
+          "source": {
+            "count": 3,
+            "max": 144.92357180159422,
+            "median": 144.92357180159422,
+            "min": 142.39628422287177
+          }
+        }
+      },
+      "positive_rows": [
+        {
+          "candidate_short_id": "8c3c7c10e375",
+          "evidence_step": "49ZE",
+          "mode": "scalar_pair_feedback",
+          "role": "control",
+          "row_id": "49ze_scalar_pair_feedback_premature_control_no_scalar_checkpoint_pair_proxy_8c3c7c10"
+        },
+        {
+          "candidate_short_id": "a4854183f1ae",
+          "evidence_step": "49ZE",
+          "mode": "scalar_pair_feedback",
+          "role": "source",
+          "row_id": "49ze_scalar_pair_feedback_source_scalar_checkpoint_pair_proxy_a4854183"
+        },
+        {
+          "candidate_short_id": "74321e922bcb",
+          "evidence_step": "49ZF",
+          "mode": "scalar_pair_feedback",
+          "role": "control",
+          "row_id": "49zf_scalar_pair_feedback_premature_control_no_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src05_49R_y3185_northcap50_seed2_74321e92"
+        },
+        {
+          "candidate_short_id": "8c3c7c10e375",
+          "evidence_step": "49ZF",
+          "mode": "scalar_pair_feedback",
+          "role": "control",
+          "row_id": "49zf_scalar_pair_feedback_premature_control_no_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src05_49R_y3185_northcap50_seed2_8c3c7c10"
+        },
+        {
+          "candidate_short_id": "a4854183f1ae",
+          "evidence_step": "49ZF",
+          "mode": "scalar_pair_feedback",
+          "role": "source",
+          "row_id": "49zf_scalar_pair_feedback_source_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src02_49R_y3180_northcap46_seed2_a4854183"
+        },
+        {
+          "candidate_short_id": "38287aa3d549",
+          "evidence_step": "49ZF",
+          "mode": "scalar_pair_feedback",
+          "role": "source",
+          "row_id": "49zf_scalar_pair_feedback_source_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src04_49R_y3180_northcap50_seed2_38287aa3"
+        }
+      ],
+      "surface_class": "control_competitive",
+      "surface_id": "live_full_field_scalar_pair_detector_at_split_commit"
+    },
+    "scalar_feedback_pair_multiplication_like_delta": {
+      "constraint_implication": "not_useful_as_positive_detector",
+      "counts": {
+        "control": {
+          "positive_candidate_short_ids": [],
+          "positive_rows": 0,
+          "positive_unique_candidate_count": 0,
+          "row_count": 3,
+          "unique_candidate_count": 2
+        },
+        "source": {
+          "positive_candidate_short_ids": [],
+          "positive_rows": 0,
+          "positive_unique_candidate_count": 0,
+          "row_count": 3,
+          "unique_candidate_count": 2
+        }
+      },
+      "description": "Post-feedback delta geometry classified as pair-like or multiplication-like.",
+      "metric_stats": {
+        "max_abs_delta_post_activation_all_keys": {
+          "control": {
+            "count": 3,
+            "max": 0.009301147423684597,
+            "median": 0.0009943840559571981,
+            "min": 0.0001039472408592701
+          },
+          "source": {
+            "count": 3,
+            "max": 0.0025470182299613953,
+            "median": 0.0014735157019458711,
+            "min": 0.001154419529484585
+          }
+        }
+      },
+      "positive_rows": [],
+      "surface_class": "not_detected_on_either_role",
+      "surface_id": "scalar_feedback_pair_multiplication_like_delta"
+    },
+    "v23_endpoint_scalar_c_pair_proxy_all_modes": {
+      "constraint_implication": "must_be_constrained_or_rejected_before_next_cuda",
+      "counts": {
+        "control": {
+          "positive_candidate_short_ids": [
+            "74321e922bcb",
+            "8c3c7c10e375"
+          ],
+          "positive_rows": 7,
+          "positive_unique_candidate_count": 2,
+          "row_count": 7,
+          "unique_candidate_count": 2
+        },
+        "source": {
+          "positive_candidate_short_ids": [
+            "38287aa3d549",
+            "a4854183f1ae"
+          ],
+          "positive_rows": 7,
+          "positive_unique_candidate_count": 2,
+          "row_count": 7,
+          "unique_candidate_count": 2
+        }
+      },
+      "description": "Endpoint scalar C pair proxy across no-feedback, old-feedback, and scalar-feedback v23 rows.",
+      "metric_stats": {
+        "endpoint_scalar_component_count": {
+          "control": {
+            "count": 7,
+            "max": 13.0,
+            "median": 12.0,
+            "min": 12.0
+          },
+          "source": {
+            "count": 7,
+            "max": 5.0,
+            "median": 4.0,
+            "min": 4.0
+          }
+        },
+        "endpoint_scalar_eligible_pair_count": {
+          "control": {
+            "count": 7,
+            "max": 75.0,
+            "median": 65.0,
+            "min": 65.0
+          },
+          "source": {
+            "count": 7,
+            "max": 9.0,
+            "median": 6.0,
+            "min": 6.0
+          }
+        }
+      },
+      "positive_rows": [
+        {
+          "candidate_short_id": "8c3c7c10e375",
+          "evidence_step": "49ZE",
+          "mode": "no_feedback",
+          "role": "control",
+          "row_id": "49ze_no_feedback_premature_control_no_scalar_checkpoint_pair_proxy_8c3c7c10"
+        },
+        {
+          "candidate_short_id": "a4854183f1ae",
+          "evidence_step": "49ZE",
+          "mode": "no_feedback",
+          "role": "source",
+          "row_id": "49ze_no_feedback_source_scalar_checkpoint_pair_proxy_a4854183"
+        },
+        {
+          "candidate_short_id": "8c3c7c10e375",
+          "evidence_step": "49ZE",
+          "mode": "old_masked_flux_feedback",
+          "role": "control",
+          "row_id": "49ze_old_masked_flux_feedback_premature_control_no_scalar_checkpoint_pair_proxy_8c3c7c10"
+        },
+        {
+          "candidate_short_id": "a4854183f1ae",
+          "evidence_step": "49ZE",
+          "mode": "old_masked_flux_feedback",
+          "role": "source",
+          "row_id": "49ze_old_masked_flux_feedback_source_scalar_checkpoint_pair_proxy_a4854183"
+        },
+        {
+          "candidate_short_id": "8c3c7c10e375",
+          "evidence_step": "49ZE",
+          "mode": "scalar_pair_feedback",
+          "role": "control",
+          "row_id": "49ze_scalar_pair_feedback_premature_control_no_scalar_checkpoint_pair_proxy_8c3c7c10"
+        },
+        {
+          "candidate_short_id": "a4854183f1ae",
+          "evidence_step": "49ZE",
+          "mode": "scalar_pair_feedback",
+          "role": "source",
+          "row_id": "49ze_scalar_pair_feedback_source_scalar_checkpoint_pair_proxy_a4854183"
+        },
+        {
+          "candidate_short_id": "74321e922bcb",
+          "evidence_step": "49ZF",
+          "mode": "no_feedback",
+          "role": "control",
+          "row_id": "49zf_no_feedback_premature_control_no_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src05_49R_y3185_northcap50_seed2_74321e92"
+        },
+        {
+          "candidate_short_id": "8c3c7c10e375",
+          "evidence_step": "49ZF",
+          "mode": "no_feedback",
+          "role": "control",
+          "row_id": "49zf_no_feedback_premature_control_no_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src05_49R_y3185_northcap50_seed2_8c3c7c10"
+        },
+        {
+          "candidate_short_id": "a4854183f1ae",
+          "evidence_step": "49ZF",
+          "mode": "no_feedback",
+          "role": "source",
+          "row_id": "49zf_no_feedback_source_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src02_49R_y3180_northcap46_seed2_a4854183"
+        },
+        {
+          "candidate_short_id": "38287aa3d549",
+          "evidence_step": "49ZF",
+          "mode": "no_feedback",
+          "role": "source",
+          "row_id": "49zf_no_feedback_source_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src04_49R_y3180_northcap50_seed2_38287aa3"
+        },
+        {
+          "candidate_short_id": "74321e922bcb",
+          "evidence_step": "49ZF",
+          "mode": "scalar_pair_feedback",
+          "role": "control",
+          "row_id": "49zf_scalar_pair_feedback_premature_control_no_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src05_49R_y3185_northcap50_seed2_74321e92"
+        },
+        {
+          "candidate_short_id": "8c3c7c10e375",
+          "evidence_step": "49ZF",
+          "mode": "scalar_pair_feedback",
+          "role": "control",
+          "row_id": "49zf_scalar_pair_feedback_premature_control_no_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src05_49R_y3185_northcap50_seed2_8c3c7c10"
+        },
+        {
+          "candidate_short_id": "a4854183f1ae",
+          "evidence_step": "49ZF",
+          "mode": "scalar_pair_feedback",
+          "role": "source",
+          "row_id": "49zf_scalar_pair_feedback_source_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src02_49R_y3180_northcap46_seed2_a4854183"
+        },
+        {
+          "candidate_short_id": "38287aa3d549",
+          "evidence_step": "49ZF",
+          "mode": "scalar_pair_feedback",
+          "role": "source",
+          "row_id": "49zf_scalar_pair_feedback_source_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src04_49R_y3180_northcap50_seed2_38287aa3"
+        }
+      ],
+      "surface_class": "control_competitive",
+      "surface_id": "v23_endpoint_scalar_c_pair_proxy_all_modes"
+    },
+    "v23_no_feedback_endpoint_scalar_c_pair_proxy": {
+      "constraint_implication": "must_be_constrained_or_rejected_before_next_cuda",
+      "counts": {
+        "control": {
+          "positive_candidate_short_ids": [
+            "74321e922bcb",
+            "8c3c7c10e375"
+          ],
+          "positive_rows": 3,
+          "positive_unique_candidate_count": 2,
+          "row_count": 3,
+          "unique_candidate_count": 2
+        },
+        "source": {
+          "positive_candidate_short_ids": [
+            "38287aa3d549",
+            "a4854183f1ae"
+          ],
+          "positive_rows": 3,
+          "positive_unique_candidate_count": 2,
+          "row_count": 3,
+          "unique_candidate_count": 2
+        }
+      },
+      "description": "Endpoint scalar C pair proxy in matched v23 no-feedback rows.",
+      "metric_stats": {
+        "endpoint_scalar_component_count": {
+          "control": {
+            "count": 3,
+            "max": 13.0,
+            "median": 13.0,
+            "min": 12.0
+          },
+          "source": {
+            "count": 3,
+            "max": 5.0,
+            "median": 4.0,
+            "min": 4.0
+          }
+        },
+        "endpoint_scalar_eligible_pair_count": {
+          "control": {
+            "count": 3,
+            "max": 75.0,
+            "median": 75.0,
+            "min": 65.0
+          },
+          "source": {
+            "count": 3,
+            "max": 9.0,
+            "median": 6.0,
+            "min": 6.0
+          }
+        }
+      },
+      "positive_rows": [
+        {
+          "candidate_short_id": "8c3c7c10e375",
+          "evidence_step": "49ZE",
+          "mode": "no_feedback",
+          "role": "control",
+          "row_id": "49ze_no_feedback_premature_control_no_scalar_checkpoint_pair_proxy_8c3c7c10"
+        },
+        {
+          "candidate_short_id": "a4854183f1ae",
+          "evidence_step": "49ZE",
+          "mode": "no_feedback",
+          "role": "source",
+          "row_id": "49ze_no_feedback_source_scalar_checkpoint_pair_proxy_a4854183"
+        },
+        {
+          "candidate_short_id": "74321e922bcb",
+          "evidence_step": "49ZF",
+          "mode": "no_feedback",
+          "role": "control",
+          "row_id": "49zf_no_feedback_premature_control_no_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src05_49R_y3185_northcap50_seed2_74321e92"
+        },
+        {
+          "candidate_short_id": "8c3c7c10e375",
+          "evidence_step": "49ZF",
+          "mode": "no_feedback",
+          "role": "control",
+          "row_id": "49zf_no_feedback_premature_control_no_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src05_49R_y3185_northcap50_seed2_8c3c7c10"
+        },
+        {
+          "candidate_short_id": "a4854183f1ae",
+          "evidence_step": "49ZF",
+          "mode": "no_feedback",
+          "role": "source",
+          "row_id": "49zf_no_feedback_source_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src02_49R_y3180_northcap46_seed2_a4854183"
+        },
+        {
+          "candidate_short_id": "38287aa3d549",
+          "evidence_step": "49ZF",
+          "mode": "no_feedback",
+          "role": "source",
+          "row_id": "49zf_no_feedback_source_scalar_checkpoint_pair_proxy_49y_feedback_49v_g2_prepare_49v_src04_49R_y3180_northcap50_seed2_38287aa3"
+        }
+      ],
+      "surface_class": "control_competitive",
+      "surface_id": "v23_no_feedback_endpoint_scalar_c_pair_proxy"
+    }
+  },
+  "verdict": "step49zg_checkpoint_local_scalar_pair_proxy_source_specific_but_live_full_field_and_endpoint_scalar_pair_surfaces_control_competitive_constrain_detector_before_next_cuda_non_promoting"
+}

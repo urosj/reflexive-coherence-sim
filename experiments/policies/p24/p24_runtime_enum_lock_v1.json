@@ -1,0 +1,62 @@
+{
+  "schema_id": "p24_runtime_enum_lock_schema_v1",
+  "policy_id": "p24_runtime_enum_lock_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Lock runtime enum sets used by P24 so verdict overlays cannot drift from P23 runtime vocabulary.",
+  "intent": [
+    "Pin exact P1d topology runtime enum set.",
+    "Pin exact P1f-b panel-status runtime enum set.",
+    "Pin exact P1d division-like audit runtime enum set."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Near-synonym drift breaks reproducibility and claim traceability in campaign overlays.",
+    "how_to_use": "Validate stage/verdict schema enum-bearing fields and runtime outputs against this lock before campaign promotion.",
+    "what_not_to_do": "Do not introduce alternate labels in P24 runner outputs without versioning this lock."
+  },
+  "contract": {
+    "source_of_truth": {
+      "p1d_topology_runtime_enum": [
+        "experiments/policies/p23/basin_split/p23_shape_taxonomy_lock_v1.json",
+        "experiments/scripts/p23_p1d_taxonomy_readout_runner.py"
+      ],
+      "p1f_panel_status_runtime_enum": [
+        "experiments/scripts/p23_p1f_b_reinforcement_regime_runner.py"
+      ],
+      "p1d_division_like_runtime_enum": [
+        "experiments/scripts/p23_p1d_taxonomy_readout_runner.py"
+      ]
+    },
+    "p1d_topology_runtime_enum": [
+      "single_basin_compact",
+      "single_basin_rough",
+      "connected_multi_center_basin",
+      "subbasin_cluster_within_single_support",
+      "connected_two_lobe",
+      "necked_preseparation",
+      "two_basin_separated_transient",
+      "two_basin_separated_persistent",
+      "persistent_with_remerge_late"
+    ],
+    "p1f_panel_status_runtime_enum": [
+      "all_agree",
+      "mixed",
+      "mixed_with_disruption",
+      "disruption_dominant",
+      "competitive_mixed"
+    ],
+    "p1d_division_like_runtime_enum": [
+      "division_like_separation_supported",
+      "internal_dualization_only",
+      "connected_body_with_dual_centers",
+      "topology_insufficient_for_division_like_claim"
+    ],
+    "sentinel_values_allowed_only_in_stage_preflight": [
+      "unknown",
+      "unavailable"
+    ]
+  }
+}

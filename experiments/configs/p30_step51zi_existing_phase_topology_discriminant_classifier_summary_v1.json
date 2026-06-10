@@ -1,0 +1,126 @@
+{
+  "checks": {
+    "next_step_is_class_integration_not_cuda": true,
+    "phase_decoupling_observed": true,
+    "rows_loaded": true,
+    "source_51zh_loaded": true,
+    "three_families_classified": true,
+    "topology_separates_50ao": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "class": "topology_first_phase_second_conditioned_hierarchy_boundary",
+    "family_discriminant_classes": [
+      "conditioned_hierarchy_components_available_but_phase_decoupled",
+      "conditioned_hierarchy_near_or_selector_component_without_alignment",
+      "conditioned_hierarchy_weak_component_surface"
+    ],
+    "family_summaries": {
+      "50AI": {
+        "component_row_count": 27,
+        "family_discriminant_class": "conditioned_hierarchy_components_available_but_phase_decoupled",
+        "field_focus_score": {
+          "max": 5.903533004450126,
+          "mean": 2.262644754013461
+        },
+        "load_counts": {
+          "50AI_core0482_ring6_s00465": 19,
+          "50AI_core0482_ring6_s00475": 13,
+          "50AI_core0482_ring6_s00485": 2,
+          "50AI_core0484_ring6_s00465": 7,
+          "50AI_core0484_ring6_s00475": 4,
+          "50AI_core0486_ring6_s00465": 2,
+          "50AI_core0486_ring6_s00475": 2,
+          "50AI_core0486_ring6_s00485": 2
+        },
+        "phase_condition_counts": {
+          "field_rich_selector_weak_phase": 9,
+          "near_focus_selector_weak_phase": 9,
+          "neither_component_phase": 24,
+          "numeric_near_overlap_phase": 1,
+          "selector_near_field_weak_phase": 2,
+          "selector_rich_field_weakened_phase": 6
+        },
+        "row_count": 51,
+        "selector_score": {
+          "max": 0.4314568936567406,
+          "mean": 0.0959670828690469
+        },
+        "topology_condition": "ring6_bridge_scaffold_microfamily"
+      },
+      "50AO": {
+        "component_row_count": 2,
+        "family_discriminant_class": "conditioned_hierarchy_weak_component_surface",
+        "field_focus_score": {
+          "max": 2.4198700978046226,
+          "mean": 1.8360414113730406
+        },
+        "load_counts": {
+          "50AO_y3180_core04820_ring6_cap30_s00475": 3,
+          "50AO_y3182_core04820_ring6_cap30_s00475": 1,
+          "50AO_y318405_core04820_ring6_cap30_s00475": 4,
+          "50AO_y3186_core04820_ring6_cap30_s00475": 1,
+          "50AO_y3188_core04820_ring6_cap30_s00475": 1,
+          "50AO_y3192_core04820_ring6_cap30_s00475": 2
+        },
+        "phase_condition_counts": {
+          "near_focus_selector_weak_phase": 2,
+          "neither_component_phase": 10
+        },
+        "row_count": 12,
+        "selector_score": {
+          "max": 0.048198156969380845,
+          "mean": 0.019704192960204422
+        },
+        "topology_condition": "lower_anchor_placement_phase_microline"
+      },
+      "50AP": {
+        "component_row_count": 24,
+        "family_discriminant_class": "conditioned_hierarchy_near_or_selector_component_without_alignment",
+        "field_focus_score": {
+          "max": 2.5814243429381336,
+          "mean": 1.900217391794607
+        },
+        "load_counts": {
+          "50AP_exactC0_repA_core04820_ring6_cap30_s00475": 13,
+          "50AP_exactC0_repB_core04820_ring6_cap30_s00475": 13,
+          "50AP_exactC0_repC_core04820_ring6_cap30_s00475": 4,
+          "50AP_exactC0_repD_core04820_ring6_cap30_s00475": 4
+        },
+        "phase_condition_counts": {
+          "near_focus_selector_weak_phase": 8,
+          "neither_component_phase": 10,
+          "numeric_near_overlap_phase": 2,
+          "selector_near_field_weak_phase": 4,
+          "selector_rich_field_weakened_phase": 10
+        },
+        "row_count": 34,
+        "selector_score": {
+          "max": 0.4314568936567406,
+          "mean": 0.1850882868625535
+        },
+        "topology_condition": "exact_c0_repeatability_anchor"
+      }
+    },
+    "next_step": {
+      "cuda_gate": "No CUDA until the two-stage class yields a fixed validation question.",
+      "mode": "analysis_only_class_integration",
+      "purpose": "Integrate the result as a two-stage condition: topology gates component availability, then phase/timing gates alignment.",
+      "step_id": "51ZJ",
+      "title": "Two-Stage Conditioned Hierarchy Class Integration"
+    },
+    "not_claimed": [
+      "aligned conditioned hierarchy",
+      "condition-predictive validation",
+      "endogenous generator",
+      "naturalization"
+    ],
+    "phase_result": "Where components exist, field-rich and selector-rich phases remain separated; no aligned high-focus selector-competent row is present.",
+    "topology_result": "50AO weakens the component surface despite recurring hierarchy, while 50AI/50AP retain stronger component or near-component surfaces."
+  },
+  "report": "outputs/p30/step51zi-existing-phase-topology-discriminant-classifier-v1/p30_step51zi_existing_phase_topology_discriminant_classifier_report.md",
+  "schema_name": "P30Step51ZIExistingPhaseTopologyDiscriminantClassifierConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51zi-existing-phase-topology-discriminant-classifier-v1/p30_step51zi_existing_phase_topology_discriminant_classifier_summary.json",
+  "verdict": "step51zi_topology_first_phase_second_conditioned_hierarchy_boundary_non_promoting"
+}

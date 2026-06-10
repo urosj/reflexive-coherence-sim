@@ -1,0 +1,114 @@
+{
+  "schema_name": "P26GStep30ZTo30AERetainedControlMechanismSummary",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_range": "p26g_step_30z_to_30ae",
+  "generated_at_utc": "2026-05-09T00:00:00Z",
+  "purpose": "Record the retained-control mechanism search after Step 30-Y identified the missing property as tough-but-compliant nuclear membrane plus pressure-lobe suppression.",
+  "baseline_context": {
+    "step30t_status": "best_balanced_pre_pass_candidate",
+    "step30t_max_split": 0.011666666666666667,
+    "step30y_finding": "solid nuclear membrane improved baseline and +5 percent pressure behavior but worsened -2.5 percent relief brittleness",
+    "mechanistic_model": "Retained control requires identity anchor, pressure absorption, and relief non-separability. A hard nuclear membrane must be paired with a compliant/restored buffer, and late cytoplasmic anisotropy must not create a pressure lobe."
+  },
+  "candidate_screens": {
+    "step30z_graded_tough_nuclear_membrane": {
+      "source_landscape_ref": "configs/landscapes/p26g-family-a10-graded-tough-nuclear-membrane-cell1-control-30z-v1.json",
+      "compiled_field_ref": "outputs/p26/p26g-step30z-graded-tough-nuclear-membrane-fields-512/control/init_field.npz",
+      "campaign_manifest_ref": "outputs/p26/p26g-step30z-graded-tough-nuclear-membrane-screen-v1/campaign_manifest.json",
+      "hypothesis": "A tough inner nuclear face plus compliant outer sleeve can preserve identity and remove relief brittleness.",
+      "result": {
+        "minus025_max_split": 0.0,
+        "baseline_max_split": 0.0,
+        "plus050_max_split": 0.0016666666666666668,
+        "overall_max_split": 0.0016666666666666668
+      },
+      "interpretation": "Relief and baseline blockers were eliminated. The only residual was the deterministic one-step +5 percent startup blip inherited from the pressure-lobe geometry."
+    },
+    "step30aa_smaller_nucleus_same_support": {
+      "source_landscape_ref": "configs/landscapes/p26g-family-a10-smaller-nucleus-same-support-cell1-control-30aa-v1.json",
+      "compiled_field_ref": "outputs/p26/p26g-step30aa-smaller-nucleus-same-support-fields-512/control/init_field.npz",
+      "campaign_manifest_ref": "outputs/p26/p26g-step30aa-smaller-nucleus-same-support-screen-v1/campaign_manifest.json",
+      "hypothesis": "Reducing nucleus circumference may remove relief separability while preserving identity.",
+      "result": {
+        "minus025_max_split": 0.006666666666666667,
+        "baseline_max_split": 0.013333333333333334,
+        "plus050_max_split": 0.0016666666666666668,
+        "overall_max_split": 0.013333333333333334
+      },
+      "interpretation": "Rejected. Smaller nucleus circumference reduced neither the full blocker nor baseline identity; the nucleus became too weak as a retained-control identity anchor."
+    },
+    "step30ab_hard_inner_membrane_restored_buffer": {
+      "source_landscape_ref": "configs/landscapes/p26g-family-a10-hard-inner-membrane-restored-buffer-cell1-control-30ab-v1.json",
+      "compiled_field_ref": "outputs/p26/p26g-step30ab-hard-inner-membrane-restored-buffer-fields-512/control/init_field.npz",
+      "campaign_manifest_ref": "outputs/p26/p26g-step30ab-hard-inner-membrane-restored-buffer-screen-v1/campaign_manifest.json",
+      "hypothesis": "30-Y failed because the hard membrane dropped into a low-support moat; restoring a 30-T-like buffer should preserve toughness without relief separability.",
+      "result": {
+        "minus025_max_split": 0.0,
+        "baseline_max_split": 0.0,
+        "plus050_max_split": 0.0016666666666666668,
+        "overall_max_split": 0.0016666666666666668
+      },
+      "interpretation": "Relief and baseline blockers were eliminated. The result supports the restored-buffer interpretation of the 30-Y failure."
+    },
+    "step30ac_pressure_lobe_circularized": {
+      "source_landscape_ref": "configs/landscapes/p26g-family-a10-pressure-lobe-circularized-cell1-control-30ac-v1.json",
+      "compiled_field_ref": "outputs/p26/p26g-step30ac-pressure-lobe-circularized-fields-512/control/init_field.npz",
+      "campaign_manifest_ref": "outputs/p26/p26g-step30ac-pressure-lobe-circularized-screen-v1/campaign_manifest.json",
+      "hypothesis": "The remaining +5 percent startup blip is caused by late cytoplasmic anisotropy; circularizing that shell should remove the pressure lobe.",
+      "result": {
+        "minus025_max_split": 0.0,
+        "baseline_max_split": 0.0,
+        "plus050_max_split": 0.0,
+        "overall_max_split": 0.0
+      },
+      "interpretation": "Accepted. This is the first strict-zero retained-control candidate across all nine control corners."
+    },
+    "step30ad_pressure_lobe_dephased": {
+      "source_landscape_ref": "configs/landscapes/p26g-family-a10-pressure-lobe-dephased-cell1-control-30ad-v1.json",
+      "compiled_field_ref": "outputs/p26/p26g-step30ad-pressure-lobe-dephased-fields-512/control/init_field.npz",
+      "campaign_manifest_ref": "outputs/p26/p26g-step30ad-pressure-lobe-dephased-screen-v1/campaign_manifest.json",
+      "hypothesis": "Rotating/dephasing the cytoplasmic and pressure-sheath anisotropy should remove the pressure lobe if the lobe is phase-coupled.",
+      "result": {
+        "minus025_max_split": 0.0,
+        "baseline_max_split": 0.0,
+        "plus050_max_split": 0.0,
+        "overall_max_split": 0.0
+      },
+      "interpretation": "Also accepted as a mechanism confirmation, but not selected for adoption because it changes more of the pressure architecture than 30-AC."
+    },
+    "step30ae_pressure_lobe_damped": {
+      "source_landscape_ref": "configs/landscapes/p26g-family-a10-pressure-lobe-damped-cell1-control-30ae-v1.json",
+      "compiled_field_ref": "outputs/p26/p26g-step30ae-pressure-lobe-damped-fields-512/control/init_field.npz",
+      "campaign_manifest_ref": "outputs/p26/p26g-step30ae-pressure-lobe-damped-screen-v1/campaign_manifest.json",
+      "hypothesis": "Lowering cytoplasmic shell support near the pressure-lobe radius should remove the lobe if it is caused by excess local support.",
+      "result": {
+        "minus025_max_split": 0.0,
+        "baseline_max_split": 0.0,
+        "plus050_max_split": 0.04,
+        "overall_max_split": 0.04
+      },
+      "interpretation": "Rejected. Simple damping destabilized +5 percent pressure response, especially seed 2702. Pressure-lobe control is geometric/phase-sensitive, not just support-amplitude damping."
+    }
+  },
+  "adoption_decision": {
+    "adopted_control_candidate": "step30ac_pressure_lobe_circularized",
+    "adoption_reason": "30-AC is strict-zero across all nine control corners and makes the smallest interpretable change after 30-AB: circularizing the late cytoplasmic pressure shell and outer cytoplasmic gradient.",
+    "alternate_valid_candidate": "step30ad_pressure_lobe_dephased",
+    "alternate_not_selected_reason": "30-AD also passes but rotates/dephases more of the late pressure architecture, making it a stronger perturbation of the retained-control design than 30-AC.",
+    "rejected_candidates": [
+      "step30aa_smaller_nucleus_same_support",
+      "step30ae_pressure_lobe_damped"
+    ]
+  },
+  "cell_design_rule_inference": {
+    "single_nucleus_cell_rule": "A stable PDE-native cell-1 control needs a nucleus, a hard inner nuclear membrane, a restored/compliant perinuclear buffer, a pressure-damping cytoplasm, and a cytoplasmic shell that does not author late anisotropic pressure lobes.",
+    "future_multi_component_cell_rule": "A future cell-4-like design should treat each internal component as nucleus plus restored buffer, then place components inside a circularized or dephased shared cytoplasmic pressure shell rather than combining hard component boundaries with anisotropic outer lobes.",
+    "nonlinear_composition_note": "Removing support, shrinking the nucleus, and hardening the membrane are not interchangeable. The observed stable unit is a coupled property bundle, not a linear sum of geometry primitives."
+  },
+  "non_claims": [
+    "This record does not promote semantic split, collapse, spark, or commitment claims.",
+    "The retained-control pass is an envelope/control adequacy result for P26G Step 30.",
+    "Step 31 remains a downstream bridge/audit refresh, not a semantic promotion step."
+  ]
+}

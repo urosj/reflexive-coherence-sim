@@ -1,0 +1,113 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "next_step_is_analysis_not_cuda": true,
+    "preferred_candidate_is_domain_adapt_interval": true,
+    "rc_regime_compatibility_guard_added": true,
+    "slower_cadence_rejected_before_cuda": true,
+    "source_52o_loaded": true,
+    "source_52o_prefers_domain_cadence": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 52P reviews the first timescale contrast after 52O.\n\n52M showed that the baseline expresses CA1 at step 190 and selector competence\nonly later, after the field component has weakened. 52N therefore reframed the\nmissing object as phase/timescale composition, and 52O selected\ndomain-adaptation cadence as the least proxy-like v22 control for a first\ncontrast.\n\nThis review adds the missing RC-regime compatibility guard. Domain adaptation\nis not a neutral clock. In v22 it is part of how the RC substrate responds to\nfield pressure and bifurcation-like or identity-related event surfaces.\nReducing the cadence would make the run less RC-like and more dissipative, so\nit would test a different substrate rather than naturalizing the same CA1\nsurface.\n\nTherefore the slower-cadence contrast is rejected before CUDA. The next object\nmust keep the RC cadence protected and inspect the native event-phase relation\ninside the same declared regime.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "method_decision": "Do not run the slower domain-cadence contrast. The next step must classify the native domain/spark/split event-phase relation under the same declared RC cadence.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Record why slower domain cadence is rejected and define the same-cadence event-phase audit.",
+      "step_id": "52Q",
+      "title": "RC-Cadence Regime Validity Classifier"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning"
+    ],
+    "overall_class": "domain_cadence_contrast_rejected_by_rc_regime_boundary",
+    "regime_validity_guard": {
+      "allowed_next_scope": "Inspect event-phase relations under the same RC cadence before considering any new run.",
+      "baseline_value": 50,
+      "protected_control": "domain_adapt_interval",
+      "reason": "Domain adaptation cadence participates in RC responsiveness to pressure, bifurcation, spark, split, and identity-related event surfaces. Slowing it changes the regime.",
+      "rejected_direction": "slower cadence / larger interval"
+    },
+    "rejected_contrast": {
+      "baseline_reference": {
+        "domain_adapt_interval": 50,
+        "initial_surface": "locked_exact_c0_ring6_cap30",
+        "load_id": "52E_baseline_exact_c0_ring6_cap30",
+        "seed": 2741,
+        "source_step": "52E"
+      },
+      "candidate": {
+        "domain_adapt_interval": 100,
+        "initial_surface": "same_locked_exact_c0_ring6_cap30",
+        "load_id": "52Q_domain_cadence100_exact_c0_ring6_cap30",
+        "seed": 2741,
+        "step_id": "52Q"
+      },
+      "classification_after_review": {
+        "classes": [
+          "rc_cadence_protected_timescale_boundary",
+          "domain_cadence_change_rejected_as_regime_change",
+          "event_phase_audit_required_under_same_cadence"
+        ],
+        "must_classify_before_next_cuda": true,
+        "primary_question": "Can slower domain cadence be treated as a same-regime timescale contrast?"
+      },
+      "contrast_id": "52Q_exact_c0_ring6_cap30_domain_interval_100",
+      "fixed_change": {
+        "control": "domain_adapt_interval",
+        "direction": "slower_adaptive_domain_update_cadence",
+        "from": 50,
+        "rationale": "Doubling the interval removes the baseline update at step 150 before the CA1 bridge and delays the next update until step 200, making it a bounded test of field-loss timing without changing support mass.",
+        "to": 100
+      },
+      "preservation_contract": {
+        "no_internal_support_mass_reweighting": true,
+        "no_local_c_polarity_probe": true,
+        "no_post_split_explicit_c_delta": true,
+        "no_retention_mask": true,
+        "no_split_feedback": true,
+        "no_support_footprint_expansion": true,
+        "no_v22_pde_code_change": true,
+        "same_core_mask": true,
+        "same_initial_c0": true,
+        "same_seed": true,
+        "same_shoulder_mask": true,
+        "same_total_dose": true
+      },
+      "rejection": {
+        "method_lesson": "A timescale knob is admissible only if it preserves the RC function under investigation. Here the knob changes that function, so it cannot test naturalization of the locked CA1 surface.",
+        "reason": "Slower domain-adaptation cadence changes RC responsiveness to bifurcation-like and identity-related events. It is not a neutral timescale knob for the same regime.",
+        "status": "rejected_before_cuda"
+      },
+      "validation_windows": {
+        "baseline_ca1_step": 190,
+        "required_audit_range": [
+          150,
+          320
+        ],
+        "required_step_interval": 10,
+        "selector_reference_steps": [
+          280,
+          290,
+          300,
+          310,
+          320
+        ]
+      }
+    },
+    "source_52o_class": "domain_adapt_cadence_preferred_timescale_contrast"
+  },
+  "schema_name": "P30Step52PFixedDomainCadenceContrastBoundaryReviewSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_52o_summary": "outputs/p30/step52o-v22-timescale-knob-feasibility-audit-v1/p30_step52o_v22_timescale_knob_feasibility_audit_summary.json"
+  },
+  "verdict": "step52p_domain_cadence_contrast_rejected_before_cuda_non_promoting"
+}

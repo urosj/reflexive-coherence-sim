@@ -1,0 +1,131 @@
+{
+  "aggregate": {
+    "c_restart_readback_transform_class_counts": {
+      "control_early_polarity_without_checkpoint_scalar_pair_proxy": 2,
+      "source_checkpoint_scalar_pair_proxy_to_early_polarity_without_pair_readback": 2
+    },
+    "control_c_restart_early_polarity_rows": 2,
+    "control_checkpoint_grad_pair_proxy_rows": 2,
+    "control_checkpoint_scalar_pair_proxy_rows": 0,
+    "control_dual_boundary_transform_class_counts": {
+      "control_dual_boundary_vector_proxy_non_specific_unresolved": 2
+    },
+    "control_no_feedback_endpoint_c_pair_proxy_rows": 0,
+    "control_no_feedback_endpoint_pair_proxy_rows": 2,
+    "control_no_feedback_endpoint_raw_j_pair_proxy_rows": 2,
+    "control_rows": 2,
+    "control_split_feedback_single_bipolar_rows": 0,
+    "dual_boundary_transform_class_counts": {
+      "control_dual_boundary_vector_proxy_non_specific_unresolved": 2,
+      "source_dual_boundary_pair_proxy_reinterpreted_not_preserved": 2
+    },
+    "row_count": 4,
+    "source_c_restart_early_polarity_rows": 2,
+    "source_c_restart_pair_readable_rows": 0,
+    "source_c_restart_principal_lobe_separation_median_px": 1.7087259929431002,
+    "source_checkpoint_grad_pair_proxy_rows": 1,
+    "source_checkpoint_scalar_component_spread_median_px": 145.142415847134,
+    "source_checkpoint_scalar_pair_proxy_rows": 2,
+    "source_dual_boundary_transform_class_counts": {
+      "source_dual_boundary_pair_proxy_reinterpreted_not_preserved": 2
+    },
+    "source_no_feedback_endpoint_c_pair_proxy_rows": 1,
+    "source_no_feedback_endpoint_pair_proxy_rows": 2,
+    "source_no_feedback_endpoint_raw_j_pair_proxy_rows": 2,
+    "source_no_feedback_j_pair_center_spread_median_px": 187.6074325783187,
+    "source_pair_rows": 2,
+    "source_split_feedback_component_count_median": 2.5,
+    "source_split_feedback_pair_relation_rows": 0,
+    "source_split_feedback_peak_delta_median": 0.0023917455822627842,
+    "source_split_feedback_single_bipolar_rows": 2,
+    "split_feedback_transform_class_counts": {
+      "control_endpoint_vector_pair_proxy_to_unresolved_scar": 2,
+      "source_no_feedback_pair_proxy_to_resolved_single_bipolar_scar": 2
+    }
+  },
+  "claim_boundary": {
+    "checkpoint_c_proxy_not_delta_j_identity": true,
+    "classification_only": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_native_recurrent_execute_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "paper_30_extension_only": true,
+    "simulator_v22_unchanged": true,
+    "summary": "P30 diagnostic only; classification-only dual-boundary audit. The observed pair-like proxies are not operational pair preservation, identity, abundance, native recurrent execution, or recurrent polarity generation. No CUDA and no v22 modification.",
+    "vector_proxies_control_competitive": true
+  },
+  "classification": {
+    "c_restart_readback_class": "checkpoint_scalar_pair_proxy_reinterpreted_at_c_restart_readback",
+    "combined_boundary_class": "complementary_dual_boundary_reinterpretation_observed",
+    "proxy_specificity_class": "scalar_checkpoint_and_scar_resolution_source_specific_vector_proxies_control_competitive",
+    "recurrent_polarity_generation_observed": false,
+    "result_interpretation": "49ZC keeps the two 49ZB questions together and classifies a complementary dual-boundary transform. 2 source rows carried the 49R pair relation. 2 / 2 had source-specific scalar C pair proxies in the exported checkpoint, while 0 / 2 were pair-readable after immediate C-restart readback; both were read instead as early-polarity rows. That means checkpoint storage is not empty of pair-like scalar structure, but staged readback does not preserve the operational pair relation. 2 / 2 source rows also had no-feedback endpoint pair proxies, but broad vector proxies are control-competitive. Under split-feedback readback, 0 / 2 recovered pair-like geometry and 2 / 2 resolved as single-bipolar scars. The two observations are complementary: C-restart/readback reinterprets checkpoint scalar pair structure as early polarity without pair relation, and split-feedback coupling/readback reinterprets endpoint pair proxies as scar resolution rather than pair preservation or multiplication.",
+    "split_feedback_class": "no_feedback_pair_proxy_reinterpreted_by_split_feedback_as_single_bipolar_scar"
+  },
+  "date": "2026-05-26",
+  "intro": "Step 49ZC follows from 49ZB and keeps both open questions in the same analysis.\n\n49ZB produced two complementary observations:\n\n  C-restart/readback side:\n    source-pair rows have a source-specific scalar C pair proxy in the exported\n    checkpoint, but the immediate staged C-restart readback presents early\n    polarity without a pair-readable relation.\n\n  split-feedback side:\n    source-pair rows and controls both show broad no-feedback endpoint vector\n    pair proxies, but split-feedback readback maps the source-pair branch to a\n    resolved single-bipolar scar and controls to unresolved scars.\n\nThese are not alternatives. The point is not to choose whether the boundary is\n\"C restart\" or \"split feedback\". The observations describe two different\noperator surfaces in the staged chain. Step 49ZC classifies them together:\n\n  what happens when checkpoint-local scalar pair structure is read back as a\n  staged C restart object?\n\n  what happens when endpoint pair proxies are passed through split-feedback\n  coupling/readback?\n\nThis is still observation-first classification. It uses existing artifacts only,\nruns no CUDA, and does not change simulation-v22-cuda.py.\n",
+  "method": {
+    "cuda_dispatched": false,
+    "mode": "classification_only_dual_boundary_complementarity",
+    "simulator_v22_modified": false,
+    "source_steps": [
+      "49ZA",
+      "49Z",
+      "49ZB"
+    ]
+  },
+  "next_recommended_step": "Keep readback and feedback coupled in the next design instrument. If the goal is pair preservation, audit or redesign the C-restart readback channel that turns scalar C pair structure into early polarity. If the goal is meaningful split consequence, audit or redesign split-feedback coupling so it acts on the scalar pair object rather than broad vector proxies. Do not choose one boundary as the whole answer; treat them as paired operator surfaces.",
+  "post_result_classification": {
+    "automatic_classification_layer": {
+      "class": "automatic_post_result_classification_layer",
+      "integrated": true
+    },
+    "c_restart_readback_boundary": {
+      "class": "checkpoint_scalar_pair_proxy_reinterpreted_at_c_restart_readback",
+      "control_checkpoint_scalar_pair_proxy_rows": 0,
+      "source_c_restart_early_polarity_rows": 2,
+      "source_c_restart_pair_readable_rows": 0,
+      "source_checkpoint_scalar_pair_proxy_rows": 2,
+      "source_pair_rows": 2
+    },
+    "claim_boundary": {
+      "class": "dual_boundary_reinterpretation_not_recurrent_polarity_generation",
+      "native_recurrent_execute_promoted": false,
+      "recurrent_polarity_generation_promoted": false
+    },
+    "combined_boundary": {
+      "class": "complementary_dual_boundary_reinterpretation_observed",
+      "readback_and_feedback_are_complementary": true
+    },
+    "proxy_specificity": {
+      "checkpoint_grad_control_rows": 2,
+      "class": "scalar_checkpoint_and_scar_resolution_source_specific_vector_proxies_control_competitive",
+      "endpoint_pair_proxy_control_rows": 2,
+      "endpoint_raw_j_control_rows": 2
+    },
+    "split_feedback_boundary": {
+      "class": "no_feedback_pair_proxy_reinterpreted_by_split_feedback_as_single_bipolar_scar",
+      "control_no_feedback_endpoint_pair_proxy_rows": 2,
+      "control_split_feedback_single_bipolar_rows": 0,
+      "source_no_feedback_endpoint_pair_proxy_rows": 2,
+      "source_pair_rows": 2,
+      "source_split_feedback_pair_relation_rows": 0,
+      "source_split_feedback_single_bipolar_rows": 2
+    }
+  },
+  "schema_name": "P30Step49ZCDualBoundaryComplementarityClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_49zb_verdict": "step49zb_checkpoint_local_pair_proxy_present_boundary_shifted_after_checkpoint_checkpoint_scalar_proxy_source_specific_but_vector_proxies_control_competitive_non_promoting",
+  "sources": {
+    "source_49z_rows": "outputs/p30/step49z-scar-class-split-classifier-v1/p30_step49z_scar_class_split_classifier_classified_rows.jsonl",
+    "source_49za_rows": "outputs/p30/step49za-pair-relation-loss-boundary-classifier-v1/p30_step49za_pair_relation_loss_boundary_classifier_classified_rows.jsonl",
+    "source_49zb_rows": "outputs/p30/step49zb-checkpoint-no-feedback-pair-audit-v1/p30_step49zb_checkpoint_no_feedback_pair_audit_classified_rows.jsonl",
+    "source_49zb_summary": "outputs/p30/step49zb-checkpoint-no-feedback-pair-audit-v1/p30_step49zb_checkpoint_no_feedback_pair_audit_summary.json"
+  },
+  "status": "completed_classification_only_no_cuda",
+  "verdict": "step49zc_complementary_dual_boundary_reinterpretation_observed_checkpoint_scalar_pair_proxy_reinterpreted_at_c_restart_readback_and_no_feedback_pair_proxy_reinterpreted_by_split_feedback_as_single_bipolar_scar_scalar_checkpoint_and_scar_resolution_source_specific_vector_proxies_control_competitive_non_promoting"
+}

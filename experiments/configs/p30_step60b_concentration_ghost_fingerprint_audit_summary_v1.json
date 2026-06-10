@@ -1,0 +1,115 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "analysis_only": true,
+    "failed_files_below_half": true,
+    "field_dumps_found": true,
+    "field_root_exists": true,
+    "rows_classified": true,
+    "source_60a_expected_class": true
+  },
+  "date": "2026-06-01",
+  "failed_files": [],
+  "intro": "Step 60B tests the Step 60A code-derived expectation against accessible P30\nfield dumps.\n\nThe hypothesis is not merely \"mass gets high.\" It is:\n\n  C concentrates into a comparatively small high-mass support,\n  while broader C-body, gradient, metric, readback, or spark-interface support\n  remains as a body/ghost footprint.\n\nThis is analysis-only over existing outputs/p30 field dumps. No CUDA run is\nperformed. The default pass is intentionally lightweight: it audits C\nconcentration and metric-body ghost support first, because large field dumps\nshould not turn this mechanism review back into a broad parameter search.\n",
+  "phase_status": "completed_analysis_only_concentration_ghost_fingerprint_audit",
+  "post_result_classification": {
+    "concentrated_row_count": 63,
+    "concentration_fraction": 0.984375,
+    "failed_file_count": 0,
+    "field_dump_count": 16,
+    "ghost_fraction": 1.0,
+    "ghost_row_count": 64,
+    "interpretation": "This audit treats concentration as high structured mass living in a small effective area, and ghost/body support as metric/readback/gradient/spark-interface high-support regions that lie mostly over low-C cells. The result is a fingerprint classifier, not a proof of mechanism.",
+    "metric_stats": {
+      "body_area_fraction": {
+        "max": 0.01263427734375,
+        "mean": 0.00441741943359375,
+        "median": 0.00311279296875,
+        "min": 0.0
+      },
+      "body_to_peak_mass_ratio": {
+        "max": 0.0504604281675119,
+        "mean": 0.0035018507942089845,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "effective_area_fraction": {
+        "max": 0.008727411924298899,
+        "mean": 0.0030662638266954977,
+        "median": 0.0025593138555237483,
+        "min": 0.0
+      },
+      "gradient_ghost_top_low_c_fraction": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null
+      },
+      "max_to_positive_mean": {
+        "max": 4.525543689727783,
+        "mean": 2.7848003916442394,
+        "median": 2.8422542810440063,
+        "min": 0.0
+      },
+      "metric_ghost_top_low_c_fraction": {
+        "max": 1.0,
+        "mean": 0.9116491147741148,
+        "median": 0.9377289377289377,
+        "min": 0.7472527472527473
+      },
+      "readback_ghost_top_low_c_fraction": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null
+      },
+      "spark_interface_ghost_top_low_c_fraction": {
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null
+      },
+      "top_mass_fraction": {
+        "max": 0.9999999999999847,
+        "mean": 0.9810289637287617,
+        "median": 0.9999999999990934,
+        "min": 0.0
+      }
+    },
+    "next_step": {
+      "mode": "analysis_only_before_cuda",
+      "purpose": "Validate the gaussian-blob collapse hypothesis separately, because gaussian_blob is bypassed for loaded init-field / compiled-landscape runs.",
+      "step_id": "60C",
+      "title": "Legacy Blob-Init Early Relaxation Audit"
+    },
+    "not_claimed": [
+      "proof of RC theory",
+      "naturalization",
+      "abundance",
+      "identity persistence",
+      "new generator",
+      "endpoint selector promotion"
+    ],
+    "overall_class": "accessible_field_dumps_support_concentration_body_ghost_fingerprint",
+    "sample_row_count": 64,
+    "thresholds": {
+      "background": 0.45,
+      "body_threshold": 0.02,
+      "concentration_effective_area_fraction_max": 0.1,
+      "concentration_top_mass_fraction_min": 0.35,
+      "ghost_low_c_top_support_fraction_min": 0.5,
+      "ghost_top_frac": 0.05,
+      "low_c_threshold": 0.02,
+      "support_mode": "metric",
+      "top_frac": 0.01
+    }
+  },
+  "schema_name": "P30Step60BConcentrationGhostFingerprintAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "field_root": "outputs/p30",
+    "source_60a": "outputs/p30/step60a-simulation-mechanism-code-review-v1/p30_step60a_simulation_mechanism_code_review_summary.json"
+  },
+  "verdict": "step60b_concentration_body_ghost_fingerprint_supported_non_promoting"
+}

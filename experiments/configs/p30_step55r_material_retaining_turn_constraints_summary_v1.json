@@ -1,0 +1,73 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "constraint_contract_defined": true,
+    "source_55q_expected_class": true,
+    "thresholds_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 55R turns the failed lip conversion into a reusable design contract.\n\n55Q showed why the lip is not a synchrony generator: it increases the late\nrelative outward-J turn while depleting the step90 material floor and dropping\nthe N ladder. That kind of \"improvement\" is exactly the proxy-localization\ntrap Step 50 exposed.\n\n55R therefore defines the next acceptance surface in functional terms. A\nfuture design must not merely raise orientation or coupling. It must retain\nthe material floor while forming the turn, and it must not lower the observed\ncapture ladder relative to the matched control.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "constraints": {
+      "coupled_window_floor": {
+        "rule": "A candidate must reach the observed TM4 floor for step90 material multiplied by late relative turn.",
+        "threshold": 0.012878712946124832
+      },
+      "ladder_non_regression": {
+        "55p_design_ladder_rung": "N0_support_bias_only",
+        "baseline_ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "rule": "A designed row must not drop below the matched control's N rung while claiming functional progress."
+      },
+      "late_relative_turn_formation": {
+        "rule": "A candidate must reach the observed TM4 floor for delta_80_100__j_outward_unweighted_mean.",
+        "threshold": 0.0017561661661602557
+      },
+      "material_floor_retention": {
+        "rule": "A candidate must keep step90 inner-near high mass at or above the TM4 positive floor.",
+        "threshold": 7.333425045013428
+      },
+      "reject_proxy_orientation_gain_with_material_loss": {
+        "evidence": {
+          "55p_design_class": "TM2_turn_without_material",
+          "55p_orientation_gain": 0.0016699277475709096,
+          "55p_step90_material_change": -3.4122443199157715
+        },
+        "rule": "Do not count orientation gain as progress if step90 material falls below the TM4 material floor."
+      }
+    },
+    "demoted_objects": [
+      "orientation_gain_alone",
+      "lip_mass_transfer_alone",
+      "midpoint_coupling_pass_without_material_floor",
+      "N_ladder_regression_with_vector_improvement"
+    ],
+    "interpretation": "55R closes the current lip branch. The next useful object is not a stronger lip, but a mechanism that lets the field turn while retaining material. This preserves the observation-first method: the acceptance rule follows what the TM1/TM2/TM4 controls showed, not a predicted parameter target.",
+    "next_step": {
+      "mode": "analysis_first",
+      "purpose": "Start a new bounded design arc from the retained function, selecting one candidate mechanism that can form turn without spending the material reservoir.",
+      "step_id": "56A",
+      "title": "Material-Retaining Turn Generator Design"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "material_retaining_turn_formation_constraints_defined",
+    "retained_function": "material_retaining_late_relative_outward_j_turn_formation"
+  },
+  "schema_name": "P30Step55RMaterialRetainingTurnConstraintsSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_55m_summary": "outputs/p30/step55m-outward-j-turn-formation-driver-audit-v1/p30_step55m_outward_j_turn_formation_driver_audit_summary.json",
+    "source_55q_summary": "outputs/p30/step55q-synchrony-probe-evidence-classifier-v1/p30_step55q_synchrony_probe_evidence_classifier_summary.json"
+  },
+  "verdict": "step55r_material_retaining_turn_formation_constraints_defined_non_promoting"
+}

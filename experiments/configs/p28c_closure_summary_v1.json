@@ -1,0 +1,62 @@
+{
+  "schema_id": "p28c_closure_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28c",
+  "step_id": "step_10",
+  "generated_at_utc": "2026-05-11T10:34:12Z",
+  "purpose": "Close Paper 28C operator tensor telemetry infrastructure branch.",
+  "source_refs": {
+    "step7_default_off_regression": "experiments/configs/p28c_default_off_regression_v1.json",
+    "step8_operator_tensor_smoke": "experiments/configs/p28c_operator_tensor_dump_smoke_v1.json",
+    "step9_l4_reopen_criteria": "experiments/configs/p28c_l4_reopen_criteria_v1.json"
+  },
+  "doc_hashes": {
+    "experiments/papers/28B-OperatorTensorTelemetryGapAndPlanForP28L4.md": "bc9416210618ee6909c30c9a151d8b4f885b94a5166ae93b59cf9fdcf8b1ce51",
+    "experiments/papers/28C-OperatorTensorTelemetryImplementationChecklistForP28L4.md": "57b769f8dd65d742698bf43cf360d898d932daa22e0952c9e875a8293b6f9823",
+    "experiments/papers/28-Handoff.md": "6fed8f6af4e3fcb607715a512026d1d72dd24be934a1169631b9361e0366fde5",
+    "experiments/README.md": "3bf9a126bbd271d16a067d635be9bc0d35f24c53063d325636fc4a762f0ce26f"
+  },
+  "checks": {
+    "default_off_regression_passed": true,
+    "default_on_tensor_smoke_passed": true,
+    "l4_reopen_criteria_defined": true,
+    "l4_reopen_ready_for_analyzer_prototype": true,
+    "docs_updated": true
+  },
+  "final_validation": {
+    "status": "passed",
+    "command": "./venv/bin/python -m pytest -q tests/test_v22_normal_form_runtime_wiring.py tests/test_p28_l1r_example_report.py tests/test_p28_compute_flux_curvature_experience.py tests/test_p28_flux_curvature_experience_report_contract.py",
+    "passed_count": 53,
+    "recorded_scope": "focused v22 runtime wiring, P28 report contract, P28 analyzer, and P28C closure artifacts"
+  },
+  "closure_status": {
+    "status": "operator_tensor_telemetry_ready_for_L4_analysis",
+    "blocked_reason": null,
+    "claim_boundary": [
+      "L4 analyzer prototype may be built from tensor telemetry",
+      "L4 report emission remains unavailable until analyzer validation passes",
+      "No experience, agency, spark, collapse, transfer, or semantic event claim is promoted by 28C"
+    ]
+  },
+  "validated_tensor_telemetry": {
+    "required_raw_K_fields": [
+      "post_K_raw__K_raw_xx_field",
+      "post_K_raw__K_raw_xy_field",
+      "post_K_raw__K_raw_yy_field"
+    ],
+    "tensor_field_count": 15,
+    "tensor_form": "[[xx, xy], [xy, yy]]",
+    "basis": "grid_xy",
+    "stage_boundary": "post_K_raw and post_g_postblend remain distinct stages"
+  },
+  "next_p28_actions": [
+    "build_non_promoting_l4_analyzer_prototype_from_step8_tensor_dump",
+    "keep_L4_unavailable_in_reports_until_analyzer_validation_passes",
+    "if_validation_fails_close_L4_as_blocked_with_reason"
+  ],
+  "verdict": {
+    "status": "operator_tensor_telemetry_ready_for_L4_analysis",
+    "step10_pass": true,
+    "summary": "28C is closed as infrastructure-ready for P28 L4 analyzer-prototype work."
+  }
+}

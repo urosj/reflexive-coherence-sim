@@ -1,0 +1,43 @@
+{
+  "schema_id": "p18_policy_ids_v1",
+  "analysis_bundle_defaults": {
+    "window_policy_id": "rhs_windowing_v1_equal10_over_total_steps",
+    "scalar_policy_id": "p18_scalars_v1",
+    "slope_method_id": "p18_slope_v1_ols_on_window_means",
+    "crossover_persistence_id": "p18_crossover_v1_2_consecutive_windows"
+  },
+  "canonicalization_policy_ids": {
+    "row_identity_policy_id": "p18_row_identity_policy_v1",
+    "row_order_policy_id": "p18_row_order_policy_v1",
+    "float_canonicalization_policy_id": "p18_float_canonicalization_v1",
+    "json_canonicalization_policy_id": "p18_json_canonicalization_v1",
+    "scalar_float_canonicalization_policy_id": "p18_scalar_float_canonicalization_v1"
+  },
+  "runtime_policy_ids": {
+    "nan_policy_id": "p18_nan_policy_v1",
+    "missing_metric_policy_id": "p18_missing_metric_policy_v1",
+    "baseline_health_policy_id_default": "p18_baseline_health_claim_v1",
+    "baseline_health_policy_id_default_v19": "p19_baseline_health_claim_calibrated_v1",
+    "baseline_health_claim_policy_id": "p18_baseline_health_claim_v1",
+    "baseline_health_claim_512_dx0p1_steps2000_policy_id": "p18_baseline_health_claim_512_dx0p1_steps2000_v1",
+    "baseline_health_valid_runtime_policy_id": "p18_baseline_health_valid_runtime_v1",
+    "v19_claim_calibration_policy_id_default": "p19_claim_calibration_policy_v3",
+    "v19_bucket_valve_policy_id": "p19_bucket_valve_v1",
+    "v19_claim_fail_allowlist_policy_id": "p19_claim_fail_allowlist_v1",
+    "v19_calibration_bundle_id": "v19_claim_calibration_bundle_v5",
+    "v19_robustness_policy_id": "p19_robustness_severity_v1",
+    "v19_operator_regime_policy_id": "p19_operator_regime_severity_v1",
+    "output_authority_policy_id": "p18_output_authority_policy_v1",
+    "stage2_membership_policy_id": "p18_stage2_membership_policy_v1",
+    "promotion_determinism_policy_id": "p18_promotion_determinism_policy_v1",
+    "determinism_audit_policy_id": "p18_determinism_audit_policy_v1",
+    "campaign_completion_policy_id": "p18_campaign_completion_policy_v1",
+    "analysis_lineage_policy_id": "p18_analysis_lineage_policy_v1"
+  },
+  "allowed_campaign_kinds": [
+    "core_only",
+    "domain_only",
+    "homeostat_only",
+    "mixed"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "check_pass_count": 7,
+  "check_total_count": 7,
+  "checks": {
+    "both_lost_high_surface_by_first_dump": true,
+    "both_source_rows_had_high_surface": true,
+    "claim_ceiling_preserved": true,
+    "no_cuda_run_required": true,
+    "source_52za_completed": true,
+    "source_52za_loaded": true,
+    "two_rows_available": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 52ZB classifies what 52ZA actually showed.\n\n52ZA was meant to test whether late-band native C states can be carried forward\nas staged C-initialized continuation candidates. The first naive classification\nlooked like a containment hold, but the corrected metric showed the opposite\nboundary: both exported late-band C fields began with high-surface pixels above\nthe declared background floor and then fell below that floor before the first\ncontinuation dump.\n\nSo 52ZB does not ask how to improve the C chain. It asks what this observation\nmeans for the naturalization method. If a property disappears when only C is\nrestored, the property is not C-field-native in the replay sense. The missing\nobject is runtime context: flux, operator/readback state, domain/homeostat\nphase, identity/event state, or their live coupling.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "interpretation": "The late-band surface did not survive as a C-only replay object. The observation demotes staged C-initialized chaining for this property and redirects the arc toward runtime-context dependency.",
+    "method_lesson": "Naturalization cannot be inferred from carrying forward C alone when the expressed property depends on live PDE context. The next step should classify which context channels differ between the native source row and the staged C restart.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Compare native source fields at steps 280/300 against the first staged continuation dumps to classify whether the missing support is scalar amplitude, flux, gradient/operator, readback, domain phase, or their coupling.",
+      "step_id": "52ZC",
+      "title": "Runtime-Context Dependency Contrast"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "c_only_replay_loses_late_surface_context",
+    "row_summaries": [
+      {
+        "final_dump_step": 200,
+        "final_global_peak_c": 0.07626446336507797,
+        "final_high_pixel_count": 0,
+        "first_dump_step": 5,
+        "first_global_peak_c": 0.25984296202659607,
+        "first_high_pixel_count": 0,
+        "near_fraction_delta_low_structured": 0.32079418905969587,
+        "row_class": "cinit_high_surface_reset_below_background_floor",
+        "row_id": "52za_cinit_step280_same_regime",
+        "source_global_peak_c": 0.6661117076873779,
+        "source_high_pixel_count": 590,
+        "source_step": 280,
+        "source_to_first_global_peak_delta": -0.40626874566078186,
+        "source_to_first_high_pixel_delta": -590,
+        "support_fraction_delta_low_structured": 0.258055182514632
+      },
+      {
+        "final_dump_step": 200,
+        "final_global_peak_c": 0.07857358455657959,
+        "final_high_pixel_count": 0,
+        "first_dump_step": 5,
+        "first_global_peak_c": 0.27404576539993286,
+        "first_high_pixel_count": 0,
+        "near_fraction_delta_low_structured": 0.32038947435203524,
+        "row_class": "cinit_high_surface_reset_below_background_floor",
+        "row_id": "52za_cinit_step300_same_regime",
+        "source_global_peak_c": 0.6986982822418213,
+        "source_high_pixel_count": 687,
+        "source_step": 300,
+        "source_to_first_global_peak_delta": -0.4246525168418884,
+        "source_to_first_high_pixel_delta": -687,
+        "support_fraction_delta_low_structured": 0.2527561065298482
+      }
+    ]
+  },
+  "schema_name": "P30Step52ZBCInitializedContinuationOutcomeClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_52za_summary": "outputs/p30/step52za-late-band-c-initialized-continuation-validation-v1/p30_step52za_late_band_c_initialized_continuation_validation_summary.json"
+  },
+  "verdict": "step52zb_c_only_replay_loses_late_surface_context_non_promoting"
+}

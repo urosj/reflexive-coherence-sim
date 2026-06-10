@@ -1,0 +1,84 @@
+{
+  "expected": {
+    "basin_count": {
+      "op": "eq",
+      "value": 6
+    },
+    "declared_junction_count": {
+      "op": "min",
+      "value": 1
+    },
+    "detected_ridge_count": {
+      "op": "min",
+      "value": 6
+    },
+    "detected_valley_count": {
+      "op": "min",
+      "value": 4
+    }
+  },
+  "failures": [],
+  "family": "cell-4",
+  "init_field": "outputs/p15h-cell4-512-s500-v12-v16-cuda-outside-rerun1/compiled/init_field.npz",
+  "metrics": {
+    "basin_areas": {
+      "1": 74592,
+      "2": 10056,
+      "3": 2950,
+      "4": 2953,
+      "5": 2954,
+      "6": 1315
+    },
+    "basin_count": 6,
+    "basin_degree": {
+      "1": 5,
+      "2": 5,
+      "3": 5,
+      "4": 5,
+      "5": 5,
+      "6": 5
+    },
+    "c0_mass": 51691.00991243124,
+    "c0_mean": 0.19718555417034622,
+    "declared_basin_degree": {
+      "mitochondrion_1": 1,
+      "mitochondrion_2": 1,
+      "mitochondrion_3": 1,
+      "nucleus": 1,
+      "routing_junction": 4
+    },
+    "declared_junction_count": 1,
+    "declared_ridge_count": 6,
+    "declared_valley_count": 4,
+    "detected_ridge_count": 6,
+    "detected_valley_count": 4,
+    "dominant_basin_count": 1,
+    "junction_count": 6,
+    "ridge_component_count": 2,
+    "ridge_component_sizes": [
+      17508,
+      9083
+    ],
+    "ridge_gradient_threshold": 0.0,
+    "ridge_loop_count": 2,
+    "ridge_scores": {
+      "mito_membrane_1": 0.014906212596417615,
+      "mito_membrane_2": 0.01695919085229064,
+      "mito_membrane_3": 0.015724978653069925,
+      "nuclear_envelope": 0.015206896679211636,
+      "plasma_membrane": 0.025948834078999648,
+      "routing_junction_ridge": 0.013860541905001888
+    },
+    "valley_component_count": 1,
+    "valley_component_sizes": [
+      4337
+    ],
+    "valley_scores": {
+      "channel_junction_to_mito1": 0.08263517836831369,
+      "channel_junction_to_mito2": 0.06307034598971917,
+      "channel_junction_to_mito3": 0.07800544846927682,
+      "channel_nucleus_to_junction": 0.08453059156586662
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,404 @@
+{
+  "schema_id": "p29_step3_p28_qualified_target_inventory_v1",
+  "schema_version": 1,
+  "paper_id": "P29",
+  "step_id": "3",
+  "generated_at_utc": "2026-05-13T00:00:00Z",
+  "purpose": "Inventory the strongest P28-qualified targets and determine whether existing artifacts can support S0/S1 replay for Paper 29 learning-as-geometric-aftereffect experiments.",
+  "target_stack": {
+    "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+    "alias_id": "cell_4_stable_withtransit",
+    "source_step": "B21",
+    "landscape_ref": "configs/landscapes/cell-4-stable-withtransit.json",
+    "landscape_sha256": "0906c53c7c0f55f15b28a7154834ee9c3fb05abd5972abac816e0d9d5e1d1948",
+    "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "envelope_role": "known_21e_dt_drop_transfer_envelope",
+    "target_regions": [
+      "east_organelle_pressure_baffle",
+      "east_organelle_moderate_membrane"
+    ],
+    "operator_tensor_stage": "post_K_raw::rb_term",
+    "seeds": [
+      2701,
+      2702,
+      2703
+    ]
+  },
+  "p28_layer_support": {
+    "L1r": {
+      "status": "supported_selected_region",
+      "support_refs": [
+        "experiments/configs/p28_step25_l1r_report_layer_decision_v1.json",
+        "experiments/configs/p28_step26_l1r_example_report_summary_v1.json",
+        "experiments/configs/p28_step27_l1r_closeout_summary_v1.json"
+      ],
+      "summary": "L1r is closed as selected-region, geometry-qualified, active-null-replicated true Hessian-direction readback. It is not global true L1."
+    },
+    "L2t": {
+      "status": "supported_selected_region",
+      "support_refs": [
+        "experiments/configs/p28_step44_l2_tensor_refinement_summary_v1.json",
+        "experiments/configs/p28_step45_l2t_report_layer_decision_v1.json"
+      ],
+      "support_sha256": {
+        "p28_step44_l2_tensor_refinement_summary_v1.json": "7c64fa733a36dfae421d2208ec7514f7d571ff8ddee29262b8cd27e1b415065e",
+        "p28_step45_l2t_report_layer_decision_v1.json": "83c209a9b7e5cf6d14787d4ecd2de9d72aa2580cd2c68426aa9eaeb6387e46f3"
+      },
+      "summary": "L2t is formalized as selected-region readback-tensor shape over post_K_raw::rb_term, not semantic L2."
+    },
+    "L3a": {
+      "status": "supported_targeted_region",
+      "support_refs": [
+        "experiments/configs/p28_step34_targeted_l3a_stratum_confirmation_summary_v1.json",
+        "experiments/configs/p28_step35_l3a_report_layer_decision_v1.json"
+      ],
+      "support_sha256": {
+        "p28_step34_targeted_l3a_stratum_confirmation_summary_v1.json": "2b8528c06471632f059a3d1cc81c250e9045d6a12e4426720508698082f6326f",
+        "p28_step35_l3a_report_layer_decision_v1.json": "01e5f299f2c59cce8ec4c46a3efa31868be889341553aa4bb87340257f7f4d20"
+      },
+      "summary": "L3a is formalized only for cell_4_stable_withtransit under E1 with accepted scalars direction_stability, hessian_frobenius, and max_abs_eigenvalue over windows dt=1,2,3."
+    },
+    "L4rb": {
+      "status": "supported_selected_region",
+      "support_refs": [
+        "experiments/configs/p28_step40_l4_l3a_target_rerun_summary_v1.json",
+        "experiments/configs/p28_step42_l4rb_report_layer_decision_v1.json"
+      ],
+      "support_sha256": {
+        "p28_step40_l4_l3a_target_rerun_summary_v1.json": "9ad1d7413a2c860b0ef133d6c4593cea7fb54d78927e6b2f2677a85371f52331",
+        "p28_step42_l4rb_report_layer_decision_v1.json": "3b48001356f1c61d8136720234e57336abc8298fb76df54a352814e4e0cc0f53"
+      },
+      "summary": "L4rb is formalized as selected-region readback-term operator-direction over post_K_raw::rb_term. Broad L4 and post_g_postblend alignment remain blocked."
+    }
+  },
+  "source_state_artifacts": {
+    "S0_initial_field": {
+      "path": "outputs/p26/p26h-stage-a-fields-512/cell_4_stable_withtransit/init_field.npz",
+      "sha256": "ae121df39c84ff57b5395d91371b338dc410343deb9e1234fec263539b9939bc",
+      "keys": {
+        "C0": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "float32",
+          "role": "native-resolution initial scalar field"
+        },
+        "ridge_mask": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "role": "source/readback mask"
+        },
+        "valley_mask": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "uint8",
+          "role": "source/readback mask"
+        },
+        "basin_labels": {
+          "shape": [
+            512,
+            512
+          ],
+          "dtype": "int32",
+          "role": "source/readback labels"
+        }
+      },
+      "replay_role": "exact_S0_C_field_available"
+    }
+  },
+  "p28_step40_diagnostic_runs": [
+    {
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "seed": 2701,
+      "field_dump": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778497726-457974.fields.npz",
+      "field_dump_sha256": "6752fe29e3fcf8a7482a91a5af88615f1ed193be7f1ec87cb931cd1be5ef0cb7",
+      "telemetry_jsonl": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778497726-457974.jsonl",
+      "homeostat_config": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/homeostat_config.json"
+    },
+    {
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "seed": 2702,
+      "field_dump": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702/telemetry/simulation-v22-cuda-seed-2702-1778497726-457975.fields.npz",
+      "field_dump_sha256": "328538a7337c482e2a97b1c73f1ebcda0ca3d8a4dfa6e0632f782880bf442b28",
+      "telemetry_jsonl": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702/telemetry/simulation-v22-cuda-seed-2702-1778497726-457975.jsonl",
+      "homeostat_config": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702/telemetry/homeostat_config.json"
+    },
+    {
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "seed": 2703,
+      "field_dump": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703/telemetry/simulation-v22-cuda-seed-2703-1778497726-457976.fields.npz",
+      "field_dump_sha256": "6591614d76a0733b27faf034047333d37c5f02c09966fa2b1676b5e5dc28f450",
+      "telemetry_jsonl": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703/telemetry/simulation-v22-cuda-seed-2703-1778497726-457976.jsonl",
+      "homeostat_config": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703/telemetry/homeostat_config.json"
+    }
+  ],
+  "field_dump_inventory": {
+    "resolution": [
+      128,
+      128
+    ],
+    "native_runtime_resolution": [
+      512,
+      512
+    ],
+    "sampled_steps": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500,
+      550,
+      600
+    ],
+    "available_field_groups": [
+      "post_core_pre_closure__C_field",
+      "post_core_pre_closure__M_field",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field",
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_J_postclamp__J_mag_field",
+      "post_K_raw__K_raw_xx_field",
+      "post_K_raw__K_raw_xy_field",
+      "post_K_raw__K_raw_yy_field",
+      "post_K_raw__grad_term_xx_field",
+      "post_K_raw__grad_term_xy_field",
+      "post_K_raw__grad_term_yy_field",
+      "post_K_raw__rb_term_xx_field",
+      "post_K_raw__rb_term_xy_field",
+      "post_K_raw__rb_term_yy_field",
+      "post_K_raw__id_term_xx_field",
+      "post_K_raw__id_term_xy_field",
+      "post_K_raw__id_term_yy_field",
+      "post_g_postblend__g_xx_field",
+      "post_g_postblend__g_xy_field",
+      "post_g_postblend__g_yy_field"
+    ],
+    "state_replay_limitations": [
+      "Field dumps are downsampled to 128x128 while the runtime was 512x512.",
+      "Fields are sampled readback surfaces, not native simulator restart snapshots.",
+      "No Step-40 snapshot files were found under the requested snapshot directories.",
+      "Adaptive-domain/homeostat runtime state is recorded as telemetry/config summaries, not as a restorable native state object.",
+      "Operator tensors are readback tensors for analysis; they are not persisted as a runtime operator state that can be restored directly."
+    ]
+  },
+  "state_replay_assessment": {
+    "existing_artifacts_sufficient_for_exact_S0_replay": true,
+    "existing_artifacts_sufficient_for_exact_S1_replay": false,
+    "native_C_replay_checkpoint_available": false,
+    "replay_execution_status": "blocked_until_default_off_native_C_checkpoint_export_exists",
+    "state_replay_mode_from_existing_artifacts": "C_only",
+    "replay_authority_from_existing_artifacts": "diagnostic_only",
+    "operator_state_available": false,
+    "operator_readback_available": true,
+    "domain_state_available": false,
+    "domain_config_available": true,
+    "random_state_available": false,
+    "claim_downgrades": [
+      "Existing Step-40 artifacts may support retrospective G0/G1-style diagnostic comparisons, but not exact P@S1 replay.",
+      "Operator-mediated aftereffect claims require a new capture or replay policy because current operator tensors are readback-only and downsampled.",
+      "Domain-sensitive replay claims require explicit domain/homeostat state capture or a declared reconstructed/diagnostic replay mode.",
+      "Deterministic reset/replay claims require seed and random-state policy beyond current sampled readback artifacts."
+    ],
+    "new_runs_required_for_exact_or_reconstructed_S1_replay": true
+  },
+  "per_seed_replay_feasibility": [
+    {
+      "seed": 2701,
+      "available_state": [
+        "native S0 C from p26h init_field.npz",
+        "downsampled Step-40 C/J/gradC/operator readback at sampled steps",
+        "homeostat/domain config summaries",
+        "source landscape and mask provenance"
+      ],
+      "missing_state": [
+        "native S1 C checkpoint compatible with --init-field",
+        "native runtime snapshot restore object",
+        "restorable operator state",
+        "restorable adaptive-domain/homeostat dynamic state",
+        "random-state snapshot"
+      ],
+      "state_replay_mode": "C_only",
+      "replay_authority": "diagnostic_only",
+      "native_C_replay_checkpoint_available": false,
+      "replay_execution_status": "blocked",
+      "downgraded_claims": [
+        "operator-mediated G2",
+        "L2t-aftereffect from restored operator state",
+        "L4rb-aftereffect from restored operator state",
+        "exact domain-sensitive replay",
+        "deterministic stochastic-state replay"
+      ]
+    },
+    {
+      "seed": 2702,
+      "available_state": [
+        "native S0 C from p26h init_field.npz",
+        "downsampled Step-40 C/J/gradC/operator readback at sampled steps",
+        "homeostat/domain config summaries",
+        "source landscape and mask provenance"
+      ],
+      "missing_state": [
+        "native S1 C checkpoint compatible with --init-field",
+        "native runtime snapshot restore object",
+        "restorable operator state",
+        "restorable adaptive-domain/homeostat dynamic state",
+        "random-state snapshot"
+      ],
+      "state_replay_mode": "C_only",
+      "replay_authority": "diagnostic_only",
+      "native_C_replay_checkpoint_available": false,
+      "replay_execution_status": "blocked",
+      "downgraded_claims": [
+        "operator-mediated G2",
+        "L2t-aftereffect from restored operator state",
+        "L4rb-aftereffect from restored operator state",
+        "exact domain-sensitive replay",
+        "deterministic stochastic-state replay"
+      ]
+    },
+    {
+      "seed": 2703,
+      "available_state": [
+        "native S0 C from p26h init_field.npz",
+        "downsampled Step-40 C/J/gradC/operator readback at sampled steps",
+        "homeostat/domain config summaries",
+        "source landscape and mask provenance"
+      ],
+      "missing_state": [
+        "native S1 C checkpoint compatible with --init-field",
+        "native runtime snapshot restore object",
+        "restorable operator state",
+        "restorable adaptive-domain/homeostat dynamic state",
+        "random-state snapshot"
+      ],
+      "state_replay_mode": "C_only",
+      "replay_authority": "diagnostic_only",
+      "native_C_replay_checkpoint_available": false,
+      "replay_execution_status": "blocked",
+      "downgraded_claims": [
+        "operator-mediated G2",
+        "L2t-aftereffect from restored operator state",
+        "L4rb-aftereffect from restored operator state",
+        "exact domain-sensitive replay",
+        "deterministic stochastic-state replay"
+      ]
+    }
+  ],
+  "active_null_candidate_provenance": {
+    "status": "candidate_regions_identified_from_p28_but_policy_not_locked_until_step5",
+    "source_refs": [
+      "experiments/configs/p28_step24_active_null_replication_summary_v1.json",
+      "experiments/configs/p28_step44_l2_tensor_refinement_summary_v1.json",
+      "experiments/configs/p28_step45_l2t_report_layer_decision_v1.json"
+    ],
+    "target_to_candidate_active_nulls": {
+      "east_organelle_pressure_baffle": [
+        "west_organelle_pressure_baffle",
+        "south_organelle_pressure_baffle",
+        "west_organelle_moderate_membrane",
+        "south_organelle_moderate_membrane",
+        "subthreshold_branch_hub_to_west_organelle"
+      ],
+      "east_organelle_moderate_membrane": [
+        "west_organelle_moderate_membrane",
+        "south_organelle_moderate_membrane",
+        "west_organelle_pressure_baffle",
+        "south_organelle_pressure_baffle",
+        "subthreshold_branch_hub_to_west_organelle"
+      ]
+    },
+    "available_provenance": [
+      "same source-family/envelope/seed provenance in P28 target reruns",
+      "active-null region ids used by P28 active-null replication",
+      "failed geometry qualification status for active nulls in P28 Step 24",
+      "non-overlap fractions in P28 Step 24",
+      "area-ratio/comparability labels in P28 Step 24",
+      "flux/readback activity measurements in P28 Step 24 and Step 44"
+    ],
+    "missing_until_step5": [
+      "P29-specific active-null pass/fail thresholds",
+      "P29-specific no-exposure/sham/reset control mapping",
+      "P29-specific active-null region selection priority",
+      "P29-specific active-null activity floor"
+    ]
+  },
+  "provisional_g_rung_ceiling_from_steps3_4": {
+    "G0_state_aftereffect": "possible_after_new_exposure_capture",
+    "G1_response_aftereffect": "blocked_until_native_C_replay_checkpoint_export_and_P_at_S1_execution",
+    "G2_geometry_mediated_response": "possible_only_as_regenerated_readback_diagnostic_after_new_runs; restored_operator_state_claims_blocked",
+    "G3_region_specific_aftereffect": "possible_after_shifted_or_local_null_policy",
+    "G4_active_null_replicated_aftereffect": "blocked_until_step5_active_null_policy",
+    "G5_persistent_aftereffect": "unavailable_for_first_pass_until persistence windows and repeated readback are implemented",
+    "G6_functional_retuning": "unavailable_for_first_pass_until response metrics are implemented",
+    "G7_learning_profile_dynamics": "deferred"
+  },
+  "step6_report_skeleton_readiness": {
+    "can_populate_from_step3_step4": [
+      "source_family",
+      "runtime_envelope",
+      "seed",
+      "target_region",
+      "perturbation_id",
+      "perturbation_equivalence_policy",
+      "anchor_mode",
+      "state_replay_mode",
+      "replay_authority",
+      "response_windows",
+      "artifact_refs",
+      "claim_downgrades"
+    ],
+    "requires_step5": [
+      "control_ids",
+      "active_null_policy",
+      "no_exposure_control",
+      "sham_control",
+      "reset_replay_control"
+    ],
+    "requires_step7_or_later": [
+      "S1 checkpoint path",
+      "P_at_S0 run ids",
+      "P_at_S1 run ids",
+      "measured G-rung outcomes"
+    ]
+  },
+  "minimal_new_capture_policy_recommendation": {
+    "status": "required_before_step7_runner_or_step11_panel",
+    "capture_requirements": [
+      "Persist native-resolution 512x512 C at S0 and S1.",
+      "Persist perturbation-free recovery state S1 before applying P@S1.",
+      "Persist or explicitly reset adaptive-domain/homeostat state; do not treat missing domain state as exact replay.",
+      "Persist random-state or declare deterministic seed-only replay authority.",
+      "Enable RC_READBACK_OPERATOR_TENSOR_DUMP=1 and persist post_K_raw::rb_term tensor readback at declared cadence.",
+      "Record same perturbation equivalence policy and response-window policy before any learning panel.",
+      "Retain active-null masks/regions and their activity checks for G4+."
+    ],
+    "recommended_initial_replay_authority": "reconstructed_or_diagnostic_only_until_native_snapshot_restore_exists",
+    "do_not_do": [
+      "Do not upsample Step-40 128x128 C fields and call them exact S1.",
+      "Do not infer operator-state replay from readback tensor dumps.",
+      "Do not claim G4+ without active-null provenance.",
+      "Do not run perturbation experiments before Step 4-6 policies are locked."
+    ]
+  },
+  "verdict": {
+    "status": "p28_targets_inventory_complete_new_capture_required_for_replay",
+    "step3_pass": true,
+    "summary": "The strongest P28 target stack is identified and has L1r, L2t, targeted L3a, and L4rb support. Existing artifacts are sufficient for diagnostic readback inventory but not for exact S1 replay. Paper 29 requires a minimal new capture/replay policy before perturbation experiments."
+  },
+  "next_step_decision": {
+    "next_step": "Step 4 - Define perturbation and exposure protocol",
+    "condition": "Step 4 may define the perturbation protocol, but Step 7/11 execution must wait for the new capture/replay policy implied by this inventory."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema_id": "p28c_step3_flag_plumbing_audit_readiness_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28c",
+  "generated_at_utc": "2026-05-11T09:42:28Z",
+  "purpose": "Audit Step 3 as pure flag plumbing before adding tensor payloads in Step 4.",
+  "source_refs": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "step3_summary": "experiments/configs/p28c_step3_default_off_flag_plumbing_summary_v1.json"
+  },
+  "audit_checks": {
+    "default_expression_exact_false_only": true,
+    "truthy_variants_not_enabled_by_parser": true,
+    "no_solver_branch_depends_on_flag": true,
+    "no_control_function_mentions_flag": true,
+    "return_signatures_recorded": true,
+    "metadata_records_false_true": true,
+    "metadata_records_contract_version": true,
+    "metadata_records_runtime_hash": true,
+    "default_off_field_keys_match_step1": true,
+    "default_on_field_keys_match_step1": true,
+    "no_tensor_payloads_emitted": true
+  },
+  "occurrences": {
+    "OPERATOR_TENSOR_DUMP_ENABLED": [
+      2386,
+      2573,
+      2709
+    ],
+    "operator_tensor_dump_enabled": [
+      2573,
+      2709
+    ],
+    "operator_tensor_telemetry_contract_id": [
+      2570,
+      2706
+    ],
+    "operator_tensor_telemetry_contract_version": [
+      2571,
+      2707
+    ],
+    "operator_tensor_runtime_script_hash": [
+      2574,
+      2711
+    ],
+    "operator_tensor_coordinate_convention": [
+      2712
+    ],
+    "operator_tensor_stage_semantics": [
+      2713
+    ]
+  },
+  "forbidden_branches_found": [],
+  "control_function_flag_mentions": {
+    "def update_metric_from_K": false,
+    "def step_core": false,
+    "def step_events": false,
+    "def step_domain": false
+  },
+  "function_signatures": {
+    "update_metric_from_K": "def update_metric_from_K(C, Jx, Jy, g_xx, g_xy, g_yy, I_sum):",
+    "step_core": "def step_core(     C,     g_xx,     g_xy,     g_yy,     target_mass,     spark_mask,     I_sum,     *,     split_feedback_core_state: dict[str, Any] | None = None, ):"
+  },
+  "gate_answers": {
+    "flag_is_exact_opt_in_one_only": true,
+    "flag_is_metadata_only_so_far": true,
+    "default_off_inventory_matches_step1_exactly": true,
+    "default_on_is_harmless_before_payloads": true
+  },
+  "verdict": {
+    "status": "step3_pure_flag_plumbing_step4_allowed",
+    "all_required_checks_pass": true,
+    "summary": "Step 3 is pure flag plumbing. Step 4 may add read-only tensor hook payloads under the explicit flag."
+  },
+  "next_step": {
+    "recommended_step": "28C Step 4 - Add Read-Only Tensor Hook Payloads",
+    "allowed_scope": "tensor hook payloads only under RC_READBACK_OPERATOR_TENSOR_DUMP=1"
+  }
+}

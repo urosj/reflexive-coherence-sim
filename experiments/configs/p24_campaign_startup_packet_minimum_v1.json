@@ -1,0 +1,37 @@
+{
+  "schema_id": "p24_campaign_startup_packet_minimum_schema_v1",
+  "policy_id": "p24_campaign_startup_packet_minimum_v1",
+  "purpose": "Minimum startup packet fixture for P24 campaign bootstrap and lineage emission.",
+  "intent": [
+    "Provide one startup-packet example for preflight and snapshot tests.",
+    "Pin required startup keys before wider campaign runner integration."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Startup drift breaks provenance long before stage logic runs.",
+    "how_to_use": "Use this fixture shape when creating campaign startup packets and validating preflight paths.",
+    "what_not_to_do": "Do not launch campaigns with startup packets missing tier/profile/policy lineage fields."
+  },
+  "startup_packet": {
+    "inherited_root_ids": ["outputs/p22/S202...", "outputs/p23/S230..."],
+    "upstream_summary_paths": [
+      "outputs/p22/S202.../reports/p22_j7_conservation_observer_closure_summary_v1.json",
+      "outputs/p23/S230.../reports/p23_taxonomy_readout_summary_v1.json"
+    ],
+    "upstream_summary_hashes": ["sha256:example_a", "sha256:example_b"],
+    "selected_cells": ["cell1", "cell4"],
+    "selected_envelopes": ["adapt3", "adapt50"],
+    "selected_tier": "extended",
+    "selected_prior_band": "p24_axis1_prior_band_a",
+    "selected_prior_registry_policy_id": "p24_axis1_prior_registry_v1",
+    "selected_prior_source_ids": ["p14", "p18", "p19"],
+    "selected_comparator_package": "experiments/configs/p24_comparator_package_minimum_v1.json",
+    "selected_comparator_package_id": "p24_cmp_pkg_example_v1",
+    "selected_window_profile": "p24_window_checkpoint_contract_v1",
+    "selected_checkpoint_profile": "p24_window_checkpoint_contract_v1",
+    "selected_canonicalization_profile_id": "p24_stage_canonicalization_v1",
+    "selected_search_budget_profile_id": "p24_search_budget_profile_v1",
+    "campaign_horizon_steps": 1000,
+    "allow_probe_split_diagnostics": false,
+    "policy_bundle_hash": "bundle_hash_example"
+  }
+}

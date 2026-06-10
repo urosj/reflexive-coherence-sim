@@ -1,0 +1,46 @@
+{
+  "schema_id": "v21_level_c_bridge_critical_point_scope_v1",
+  "policy_id": "v21_level_c_bridge_critical_point_scope_v1",
+  "status": "scoping_only_not_claim_capable",
+  "scope": {
+    "paper": "paper21",
+    "source_level": "level_b_effective_split_phenomenology",
+    "target_level": "level_c_formal_spark_split",
+    "bridge_scoping_only": true,
+    "non_promotion": true
+  },
+  "diagnostic_family_id": "critical_point_or_equivalent_structural_witness",
+  "allowed_proxy_surfaces": [
+    "critical_point_candidate_count_proxy",
+    "critical_point_persistence_score_proxy",
+    "critical_transition_indicator_proxy",
+    "critical_gradient_collapse_proxy"
+  ],
+  "required_output_root_pattern": "outputs/S*/v21-levelc-bridge-*",
+  "forbidden_output_root_patterns": [
+    "outputs/v21-*",
+    "outputs/S*/v21-section6-*",
+    "outputs/S*/v21-gic-*"
+  ],
+  "required_report_metadata_fields": [
+    "critical_point_diagnostics_policy_id",
+    "critical_point_diagnostics_schema_id",
+    "critical_point_proxy_semantics",
+    "critical_point_non_promotion"
+  ],
+  "versioning_contract": {
+    "schema_versioning_required": true,
+    "policy_id_bump_on_semantic_change": true,
+    "field_rename_requires_schema_bump": true
+  },
+  "non_goals": [
+    "Does not certify Level-C by itself.",
+    "Does not certify true critical-point existence.",
+    "Does not upgrade Level-B verdict semantics."
+  ],
+  "next_steps": [
+    "specify packet-level critical-point proxy extraction rules",
+    "add critical-point negative controls and inversion checks",
+    "run deterministic replay before any claim-lane activation"
+  ]
+}

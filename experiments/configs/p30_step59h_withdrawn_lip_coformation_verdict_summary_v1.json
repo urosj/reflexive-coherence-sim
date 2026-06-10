@@ -1,0 +1,61 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "59E_expected_class": true,
+    "59F_expected_class": true,
+    "59G_expected_class": true,
+    "analysis_only_closure": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 59H closes the withdrawn-lip coformation test.\n\n59F was a valid bounded CUDA test because it came from a named failure mode:\n55J at 0.20 looked like balance-without-material, so 59F withdrew the lip\ntransfer to 0.10 to ask whether material could be preserved while balance\nremained.\n\n59G answered no. The candidate stayed balance-without-material in all three\nrows. That is not a failed prediction to optimize around. It is a classifier:\nthe interface-lip mechanism is currently a balance-context control, not a\ncapture-balance coformation generator.\n",
+  "phase_status": "completed_analysis_only_closure",
+  "post_result_classification": {
+    "interpretation": "The withdrawn interface-lip candidate preserved balance but not material. This makes the lip mechanism a useful balance-only control. The missing coformation object is not weaker lip dose; it is a material-supply-preserving way to add or retain vector-context balance.",
+    "next_step": {
+      "mode": "analysis_design_before_cuda",
+      "purpose": "Define a candidate that starts from a material-preserving anchor and introduces balance context without turning the test into a lip-dose sweep.",
+      "step_id": "59I",
+      "title": "Material-Supply-Preserving Balance Design"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "interface_lip_is_balance_control_not_coformation_generator",
+    "result_counts": {
+      "component_class_counts": {
+        "balance_without_material": 3
+      },
+      "material_balance_count": 0,
+      "recovery_count": 0,
+      "route_class_counts": {
+        "material_led_against_ambient_drag": 3
+      }
+    },
+    "retained_boundary": {
+      "balance_context_control": "interface_lip_family",
+      "blocked_next_move": "do not sweep lip transfer fraction",
+      "missing_component": "material_supply_or_capture_preservation",
+      "required_next_design": "start from a material-preserving source and add balance context without draining the material floor"
+    },
+    "step_classes": {
+      "59E": "single_withdrawn_lip_coformation_cuda_candidate_defined",
+      "59F": "withdrawn_interface_lip_cuda_completed_pending_balance_classifier",
+      "59G": "withdrawn_lip_remains_balance_without_material"
+    }
+  },
+  "schema_name": "P30Step59HWithdrawnLipCoformationVerdictSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "59E": "outputs/p30/step59e-capture-balance-coformation-test-design-v1/p30_step59e_capture_balance_coformation_test_design_summary.json",
+    "59F": "outputs/p30/step59f-withdrawn-interface-lip-coformation-cuda-test-v1/p30_step59f_withdrawn_interface_lip_coformation_cuda_test_summary.json",
+    "59G": "outputs/p30/step59g-withdrawn-lip-balance-route-classifier-v1/p30_step59g_withdrawn_lip_balance_route_classifier_summary.json"
+  },
+  "verdict": "step59h_interface_lip_is_balance_control_not_coformation_generator_non_promoting"
+}

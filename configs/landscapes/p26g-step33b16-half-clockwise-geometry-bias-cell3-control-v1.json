@@ -1,0 +1,331 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26G Step 33F B16 Half Clockwise Geometry Bias Cell-3 Control v1",
+    "author": "Paper-26G Step-33F directed-transport iteration",
+    "date": "2026-05-10",
+    "description": "Second-round B14 refinement. Keeps the path-shape directionality hypothesis but halves endpoint shifts and channel bending to preserve the B8 leakage boundary.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "cell3_loop_cell_carrier",
+      "parent": null,
+      "center": [
+        0.5,
+        0.5
+      ],
+      "radius": 0.34,
+      "coherence": 0.75
+    },
+    {
+      "type": "ridge",
+      "name": "cell3_loop_outer_cell_membrane",
+      "parent": "cell3_loop_cell_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.34,
+      "outer_radius": 0.384,
+      "interior_coherence": 0.75,
+      "exterior_coherence": 0.19,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.03,
+      "orientation_deg": 18.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "central_30ac_nucleus",
+      "parent": "cell3_loop_cell_carrier",
+      "center": [
+        0.499,
+        0.504
+      ],
+      "radius": 0.11,
+      "coherence": 0.824
+    },
+    {
+      "type": "ridge",
+      "name": "central_30ac_hard_inner_membrane",
+      "parent": "central_30ac_nucleus",
+      "ridge_type": "boundary",
+      "inner_radius": 0.11,
+      "outer_radius": 0.14,
+      "interior_coherence": 0.98,
+      "exterior_coherence": 0.82,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.002,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "central_30ac_restored_perinuclear_buffer",
+      "parent": "central_30ac_nucleus",
+      "ridge_type": "internal",
+      "inner_radius": 0.14,
+      "outer_radius": 0.242,
+      "interior_coherence": 0.82,
+      "exterior_coherence": 0.784,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.004,
+      "orientation_deg": 6.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "central_30ac_circularized_cytoplasmic_pressure_shell",
+      "parent": "central_30ac_nucleus",
+      "ridge_type": "internal",
+      "inner_radius": 0.242,
+      "outer_radius": 0.304,
+      "interior_coherence": 0.784,
+      "exterior_coherence": 0.748,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.0,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "central_30ac_outer_cytoplasmic_gradient",
+      "parent": "central_30ac_nucleus",
+      "ridge_type": "internal",
+      "inner_radius": 0.304,
+      "outer_radius": 0.33,
+      "interior_coherence": 0.748,
+      "exterior_coherence": 0.726,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.0,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "cell3_loop_outer_pressure_compliance_sheath",
+      "parent": "cell3_loop_cell_carrier",
+      "ridge_type": "internal",
+      "inner_radius": 0.33,
+      "outer_radius": 0.366,
+      "interior_coherence": 0.72,
+      "exterior_coherence": 0.69,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.02,
+      "orientation_deg": 30.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "west_organelle_pressure_baffle",
+      "parent": "cell3_loop_cell_carrier",
+      "center": [
+        0.34,
+        0.44
+      ],
+      "radius": 0.035,
+      "coherence": 0.746
+    },
+    {
+      "type": "ridge",
+      "name": "west_organelle_moderate_membrane",
+      "parent": "west_organelle_pressure_baffle",
+      "ridge_type": "boundary",
+      "inner_radius": 0.035,
+      "outer_radius": 0.052,
+      "interior_coherence": 0.762,
+      "exterior_coherence": 0.742,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.006,
+      "orientation_deg": -10.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "west_organelle_internal_damping_pocket",
+      "parent": "west_organelle_pressure_baffle",
+      "center": [
+        0.34,
+        0.44
+      ],
+      "radius": 0.017,
+      "coherence": 0.706
+    },
+    {
+      "type": "basin",
+      "name": "east_organelle_pressure_baffle",
+      "parent": "cell3_loop_cell_carrier",
+      "center": [
+        0.623,
+        0.418
+      ],
+      "radius": 0.037,
+      "coherence": 0.748
+    },
+    {
+      "type": "ridge",
+      "name": "east_organelle_moderate_membrane",
+      "parent": "east_organelle_pressure_baffle",
+      "ridge_type": "boundary",
+      "inner_radius": 0.037,
+      "outer_radius": 0.055,
+      "interior_coherence": 0.764,
+      "exterior_coherence": 0.742,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.004,
+      "orientation_deg": 12.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "east_organelle_internal_damping_pocket",
+      "parent": "east_organelle_pressure_baffle",
+      "center": [
+        0.62,
+        0.42
+      ],
+      "radius": 0.018,
+      "coherence": 0.708
+    },
+    {
+      "type": "basin",
+      "name": "south_organelle_pressure_baffle",
+      "parent": "cell3_loop_cell_carrier",
+      "center": [
+        0.583,
+        0.662
+      ],
+      "radius": 0.033,
+      "coherence": 0.744
+    },
+    {
+      "type": "ridge",
+      "name": "south_organelle_moderate_membrane",
+      "parent": "south_organelle_pressure_baffle",
+      "ridge_type": "boundary",
+      "inner_radius": 0.033,
+      "outer_radius": 0.049,
+      "interior_coherence": 0.758,
+      "exterior_coherence": 0.74,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.006,
+      "orientation_deg": 28.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "south_organelle_internal_damping_pocket",
+      "parent": "south_organelle_pressure_baffle",
+      "center": [
+        0.58,
+        0.66
+      ],
+      "radius": 0.016,
+      "coherence": 0.704
+    },
+    {
+      "type": "valley",
+      "name": "subthreshold_channel_nucleus_to_west_organelle",
+      "from": "central_30ac_nucleus",
+      "to": "west_organelle_pressure_baffle",
+      "path_type": "bezier",
+      "control_points": [
+        [
+          0.435,
+          0.506
+        ],
+        [
+          0.377,
+          0.474
+        ]
+      ],
+      "width": 0.006,
+      "coherence": 0.735
+    },
+    {
+      "type": "valley",
+      "name": "subthreshold_channel_nucleus_to_east_organelle",
+      "from": "central_30ac_nucleus",
+      "to": "east_organelle_pressure_baffle",
+      "path_type": "bezier",
+      "control_points": [
+        [
+          0.548,
+          0.483
+        ],
+        [
+          0.596,
+          0.447
+        ]
+      ],
+      "width": 0.006,
+      "coherence": 0.735
+    },
+    {
+      "type": "valley",
+      "name": "subthreshold_channel_east_to_south_organelle",
+      "from": "east_organelle_pressure_baffle",
+      "to": "south_organelle_pressure_baffle",
+      "path_type": "bezier",
+      "control_points": [
+        [
+          0.646,
+          0.528
+        ],
+        [
+          0.616,
+          0.618
+        ]
+      ],
+      "width": 0.0055,
+      "coherence": 0.733
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema_id": "p18_campaign_manifest_v1",
+  "campaign_id": "p18-iter3csim-lens2-zeta-scout-v1",
+  "campaign_kind": "core_only",
+  "baseline_health_policy_id": "p18_baseline_health_claim_v1",
+  "analysis_bundle": {
+    "window_policy_id": "rhs_windowing_v1_equal10_over_total_steps",
+    "scalar_policy_id": "p18_scalars_v1",
+    "slope_method_id": "p18_slope_v1_ols_on_window_means",
+    "crossover_persistence_id": "p18_crossover_v1_2_consecutive_windows"
+  },
+  "envelope": {
+    "sim_script": "simulations/active/simulation-v18-cuda.py",
+    "cell": "cell-4",
+    "init_field": "outputs/landscapes/cell-4-nx64/init_field.npz",
+    "nx": 64,
+    "ny": 64,
+    "dx": 0.1,
+    "steps_fast": 300,
+    "steps_long": 600,
+    "allow_mixed_envelopes": false
+  },
+  "acceptance": {
+    "rule_id": "p18_rank_v1_tcross_then_tail_slope_then_readback_guard"
+  },
+  "threshold_bundle": {
+    "bundle_id": "p18_thresholds_v1"
+  },
+  "policy_bundle": {
+    "bundle_id": "p18_policy_ids_v1"
+  },
+  "discretization": {
+    "comparability_mode": "comparable",
+    "rescaling_note": ""
+  },
+  "fixed_knobs": {
+    "closure_mode": "soft",
+    "nonlocal_mode": "on",
+    "domain_mode": "fixed"
+  },
+  "baseline": {
+    "row_spec": {
+      "zeta_flux_scale": 1.0
+    },
+    "seeds": [
+      42
+    ]
+  },
+  "sweep": {
+    "knob_specs": [
+      {
+        "knob": "zeta_flux_scale",
+        "family": "core",
+        "values": [
+          0.8,
+          1.0,
+          1.2,
+          1.4
+        ]
+      }
+    ],
+    "seeds": [
+      42
+    ]
+  },
+  "promotion": {
+    "stage1_horizon_steps": 300,
+    "stage2_horizon_steps": 600,
+    "max_stage2_rows_per_seed": 1,
+    "ranking_rule_id": "p18_rank_v1_tcross_then_tail_slope_then_readback_guard"
+  },
+  "boundary_probe": {
+    "probe_policy_id": "p18_probe_v1",
+    "enabled": true
+  },
+  "crosspaper": {
+    "mode": "provisional",
+    "required_papers": [
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "tolerances": {
+    "baseline_health": {
+      "R_tail_over_init": {
+        "abs": 0.08,
+        "rel": 0.08
+      },
+      "p2r_tail_over_init": {
+        "abs": 0.08,
+        "rel": 0.08
+      },
+      "J_clamp_hit_fraction": {
+        "abs": 0.01,
+        "rel": 0.25
+      },
+      "dt_adv_fallback_fraction": {
+        "abs": 0.01,
+        "rel": 0.25
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema_id": "p26_event_lifecycle_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "event_lifecycle_version": "1.0.0",
+  "generated_at_utc": "2026-05-04T09:10:00Z",
+  "lane_id": "p26_spindle_center_coupling_blocked_lane",
+  "runtime_diagnostics_package_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_v1.json",
+  "runtime_diagnostics_package_schema_id": "p26_runtime_geometry_diagnostics_package_v1",
+  "runtime_diagnostics_package_schema_version": "1.0.0",
+  "certificate_ref": "experiments/configs/p26_landscape_adequacy_certificate_canonical_holdout_v1.json",
+  "certificate_schema_id": "p26_landscape_adequacy_certificate_v1",
+  "certificate_schema_version": "1.0.0",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "translation_mode": "lossless_source_normalization",
+  "lowering_lane": "pde_native",
+  "semantic_authority": "direct_source",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "event_status": "windowed_measurement",
+  "claim_readiness_blockers": [
+    "runtime windows are high-flux relaxation evidence, not semantic transfer evidence",
+    "claim audit must retain the positive spindle comparison before guarded-holdout wording"
+  ],
+  "pre_event_ambiguity": {
+    "status": "available",
+    "artifact_ref": "experiments/configs/p26_canonical_holdout_event_window_bundle_v1.json#/pre_event_ambiguity",
+    "interpretation_boundary": "Pre-event ambiguity is anchored to the initial compiled-field state and remains relative to the matched control and positive spindle alternative.",
+    "start_step": 1,
+    "end_step": 1,
+    "placeholder_reason": null,
+    "relative_to_matched_alternatives": true,
+    "matched_alternative_ids": [
+      "p26_cell_1_control_lane",
+      "p26_spindle_transfer_mediation_lane"
+    ],
+    "ambiguity_basis": "matched_alternative_overlap"
+  },
+  "transition_window": {
+    "status": "available",
+    "artifact_ref": "experiments/configs/p26_canonical_holdout_event_window_bundle_v1.json#/transition_window",
+    "interpretation_boundary": "The transition window is a measured high-flux runtime-relaxation window; it is not by itself a semantic transfer witness.",
+    "start_step": 1,
+    "end_step": 46,
+    "placeholder_reason": null,
+    "relative_to_matched_alternatives": false,
+    "matched_alternative_ids": [],
+    "ambiguity_basis": "matched_alternative_boundary_probe"
+  },
+  "post_event_persistence": {
+    "status": "available",
+    "artifact_ref": "experiments/configs/p26_canonical_holdout_event_window_bundle_v1.json#/post_event_persistence",
+    "interpretation_boundary": "Post-event persistence is the low-flux tail after the measured high-flux relaxation window.",
+    "start_step": 47,
+    "end_step": 600,
+    "placeholder_reason": null,
+    "relative_to_matched_alternatives": false,
+    "matched_alternative_ids": [],
+    "ambiguity_basis": "matched_alternative_boundary_probe",
+    "persistence_observed": true
+  },
+  "retained_negative": {
+    "required": true,
+    "status": "attached",
+    "artifact_refs": [
+      "experiments/configs/p26_canonical_spindle_retained_negative_comparison_v1.json"
+    ],
+    "blocked_inference": "Guarded holdout interpretation must retain the matched positive spindle relaxation-window comparison."
+  },
+  "concentration_cautions": [
+    {
+      "artifact_ref": "experiments/configs/p26_canonical_holdout_time_resolved_field_dump_manifest_v1.json",
+      "caution_type": "fixed_grid_intensity",
+      "note": "Compiled spindle intensity is informative but not by itself a closure-functional or transfer witness."
+    }
+  ],
+  "structured_snapshot_sidecars": [
+    {
+      "artifact_ref": "experiments/configs/p26_canonical_holdout_structured_snapshot_sidecar_v1.json",
+      "purpose": "spindle_state_reconstruction",
+      "required_for_honest_reconstruction": true
+    }
+  ],
+  "descriptor_artifact_links": [
+    {
+      "descriptor_bundle_ref": "experiments/configs/p26_rich_region_descriptor_canonical_holdout_v1.json",
+      "compiled_descriptor_report_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_holdout_rich_descriptor_v1.json#/reports/rich_region_descriptor_report",
+      "runtime_descriptor_diagnostic_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_rich_descriptor_v1.json#/diagnostics/rich_region_descriptor_proxies",
+      "linked_descriptor_ids": [
+        "holdout_left_reservoir",
+        "holdout_spindle_core",
+        "holdout_right_reservoir",
+        "holdout_guarded_center_corridor"
+      ],
+      "linked_event_window_refs": [
+        "experiments/configs/p26_canonical_holdout_event_window_bundle_v1.json#/transition_window"
+      ],
+      "evidence_role": "source_precondition_link",
+      "interpretation_boundary": "Descriptor ids link authored guarded-region roles to event-window artifacts as preconditions only; they do not convert high-flux relaxation into evidence of blocked semantic transfer."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "analysis_only": true,
+    "classification_complete": true,
+    "mass_floor_crossing_absent_all_rows": true,
+    "rows_loaded": true,
+    "selector_absent": true,
+    "source_59za_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 59ZB classifies the 59ZA fresh-seed availability result.\n\n59ZA tested the A2 rung from 59Z: can fresh seeds in historically selected\nfamilies produce the gate-transition selector without direct feature repair?\nThe answer was no in this small panel. 59ZB records what that means and where\nthe selector failed, without converting the failure into a repair recipe.\n",
+  "phase_status": "completed_analysis_only_fresh_seed_availability_classifier",
+  "post_result_classification": {
+    "classified_rows": [
+      {
+        "family": "53F_baseline_exact_c0_ring6_cap30",
+        "gate85_edge_margin": 0.0012898807763122022,
+        "gate85_mass": 4.1788482666015625,
+        "gate85_opposition": true,
+        "mass_delta_80_85": 1.3964624404907227,
+        "missing_selector_parts": [
+          "mass_floor_crossing",
+          "margin_retention"
+        ],
+        "pre80_mass": 2.78238582611084,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2761",
+        "seed": 2761,
+        "selector_pass": false,
+        "transition_class": "selector_absent_sparse_or_subthreshold"
+      },
+      {
+        "family": "53F_baseline_exact_c0_ring6_cap30",
+        "gate85_edge_margin": -0.0006533137056976557,
+        "gate85_mass": 3.716982364654541,
+        "gate85_opposition": false,
+        "mass_delta_80_85": 0.680262565612793,
+        "missing_selector_parts": [
+          "mass_floor_crossing",
+          "margin_retention",
+          "gate_opposition"
+        ],
+        "pre80_mass": 3.036719799041748,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2762",
+        "seed": 2762,
+        "selector_pass": false,
+        "transition_class": "selector_absent_sparse_or_subthreshold"
+      },
+      {
+        "family": "53F_baseline_exact_c0_ring6_cap30",
+        "gate85_edge_margin": 0.001326644269283861,
+        "gate85_mass": 3.251142978668213,
+        "gate85_opposition": true,
+        "mass_delta_80_85": -0.6497452259063721,
+        "missing_selector_parts": [
+          "mass_floor_crossing"
+        ],
+        "pre80_mass": 3.900888204574585,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2763",
+        "seed": 2763,
+        "selector_pass": false,
+        "transition_class": "margin_opposition_without_mass_crossing"
+      },
+      {
+        "family": "54F_baseline_early_route_availability",
+        "gate85_edge_margin": 0.0017869608127512038,
+        "gate85_mass": 4.373788833618164,
+        "gate85_opposition": false,
+        "mass_delta_80_85": 1.3389880657196045,
+        "missing_selector_parts": [
+          "mass_floor_crossing",
+          "margin_retention",
+          "gate_opposition"
+        ],
+        "pre80_mass": 3.0348007678985596,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2764",
+        "seed": 2764,
+        "selector_pass": false,
+        "transition_class": "selector_absent_sparse_or_subthreshold"
+      },
+      {
+        "family": "54F_baseline_early_route_availability",
+        "gate85_edge_margin": -0.0002712792484089732,
+        "gate85_mass": 2.4563145637512207,
+        "gate85_opposition": true,
+        "mass_delta_80_85": 0.712397575378418,
+        "missing_selector_parts": [
+          "mass_floor_crossing",
+          "margin_retention"
+        ],
+        "pre80_mass": 1.7439169883728027,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2765",
+        "seed": 2765,
+        "selector_pass": false,
+        "transition_class": "selector_absent_sparse_or_subthreshold"
+      },
+      {
+        "family": "54F_baseline_early_route_availability",
+        "gate85_edge_margin": -0.00033476518001407385,
+        "gate85_mass": 3.575242519378662,
+        "gate85_opposition": false,
+        "mass_delta_80_85": 1.303992509841919,
+        "missing_selector_parts": [
+          "mass_floor_crossing",
+          "margin_retention",
+          "gate_opposition"
+        ],
+        "pre80_mass": 2.271250009536743,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2766",
+        "seed": 2766,
+        "selector_pass": false,
+        "transition_class": "selector_absent_sparse_or_subthreshold"
+      }
+    ],
+    "fresh_row_count": 6,
+    "gate85_mass_range": {
+      "max": 4.373788833618164,
+      "min": 2.4563145637512207,
+      "threshold": 6.0
+    },
+    "interpretation": "The 59X/59Y selector is historically specific but not fresh-seed available in this small panel. Every fresh row missed mass-floor crossing into the gate; some also lost margin or lacked gate opposition. This should not be repaired by adding mass. The result demotes A2 native availability for the tested families and points to the conditions that allow gate-time mass arrival while preserving margin and opposition.",
+    "method_guard": "Do not convert this into direct mass repair. The tested naturalization object was selector availability under fresh seeds, and that object failed in this panel.",
+    "missing_selector_part_counts": {
+      "gate_opposition": 3,
+      "margin_retention": 5,
+      "mass_floor_crossing": 6
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "fresh_seed_availability_absent_due_to_mass_floor_shortfall_with_secondary_relation_losses",
+    "selected_count": 0
+  },
+  "schema_name": "P30Step59ZBFreshSeedAvailabilityResultClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_59za": "outputs/p30/step59za-fresh-seed-gate-transition-availability-panel-v1/p30_step59za_fresh_seed_gate_transition_availability_panel_summary.json"
+  },
+  "verdict": "step59zb_fresh_seed_availability_absent_due_to_mass_floor_shortfall_non_promoting"
+}

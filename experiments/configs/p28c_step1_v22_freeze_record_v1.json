@@ -1,0 +1,250 @@
+{
+  "schema_id": "p28c_step1_v22_freeze_record_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28c",
+  "step_id": "step_1",
+  "generated_at_utc": "2026-05-11T09:11:37Z",
+  "purpose": "Freeze current simulation-v22-cuda behavior before adding opt-in operator tensor telemetry.",
+  "code_hashes": {
+    "simulations/active/simulation-v22-cuda.py": "22a8060a86a052e212abb66bf510ecf777959db53e2c2008cfe5821cf5350460",
+    "simulations/helpers/readback_hooks.py": "901e90e939af59782dfb5d1552fa41c0a9cc4fbd6ba1c2ded7a195b076dabaf5",
+    "experiments/scripts/p28_compute_flux_curvature_experience.py": "bbe121e6c237da2641f5f4c795385e949cd5d55c025fa7120b2ba95a35c042bd",
+    "experiments/scripts/p28_flux_curvature_experience_report_contract.py": "993d78d51ab85de36109244c3f4f1df3c9f84a1db6aa983e02bed43cb520b883",
+    "experiments/schemas/p28/p28_flux_curvature_experience_report_schema_v1.json": "8b42e9f48d5724f3075a084435d04c8b6e4b253c8f7f5bb2c74075a748a28994",
+    "experiments/papers/28B-OperatorTensorTelemetryGapAndPlanForP28L4.md": "de57f50283c6032522ac688890df35698bb2d91e8636c9ec8c891e51aacab4b6",
+    "experiments/papers/28C-OperatorTensorTelemetryImplementationChecklistForP28L4.md": "cc5347ba68e47b95af450178fe356413cd5ce356028c982cec0cb88a38ccb200"
+  },
+  "environment_contract": {
+    "RC_READBACK_OPERATOR_TENSOR_DUMP": "absent_or_unset",
+    "RC_READBACK_FIELD_DUMP": "1",
+    "RC_READBACK_FIELD_DOWNSAMPLE": "4",
+    "RC_READBACK_FIELD_INTERVAL": "1",
+    "RC_READBACK_HOOKS": "1"
+  },
+  "pre_edit_tests": {
+    "command": "./venv/bin/python -m pytest -q tests/test_v22_normal_form_runtime_wiring.py tests/test_p28_compute_flux_curvature_experience.py tests/test_p28_flux_curvature_experience_report_contract.py tests/test_p28_l1r_example_report.py",
+    "status": "passed",
+    "passed_count": 41,
+    "duration_seconds": 8.35,
+    "log_ref": "outputs/p28c/step1-v22-freeze-v1/pre_edit_tests.log",
+    "log_sha256": "31127105d3441c5d7e72c47d8407e6f57d89a5c983f5fbd47662bfb48aed3b42"
+  },
+  "default_off_smoke": {
+    "command": "unset RC_READBACK_OPERATOR_TENSOR_DUMP; RC_READBACK_HOOKS=1 RC_READBACK_FIELD_DUMP=1 RC_READBACK_FIELD_DOWNSAMPLE=4 RC_READBACK_FIELD_INTERVAL=1 RC_READBACK_TELEMETRY_BASE_DIR=outputs/p28c/step1-v22-freeze-v1/readback-telemetry ./venv/bin/python simulations/active/simulation-v22-cuda.py --headless --headless-steps 2 --nx 64 --ny 64 --seed 2801 --storage-mode memory --snapshot-interval 100 --closure-mode soft --nonlocal-mode off --domain-mode fixed --operator-diagnostics --operator-diagnostics-interval 1",
+    "status": "passed",
+    "device_line": "Using device: cuda",
+    "gpu_line": "GPU: NVIDIA GeForce RTX 5060 Ti",
+    "headless_done_line": "[HEADLESS DONE] steps=2  dt=4.744e-04  mass=91.5156  I_mass=7.6499  ids=2",
+    "hooks_line": "[HOOKS] records=39  steps=2  missing_steps=0",
+    "log_ref": "outputs/p28c/step1-v22-freeze-v1/default_off_smoke.log",
+    "log_sha256": "0103d5a104825744a8d6b37b6a1c827d4028363537ddfa827be814a0aaeda6cb",
+    "telemetry_jsonl_ref": "outputs/p28c/step1-v22-freeze-v1/readback-telemetry/simulation-v22-cuda-seed-2801-1778490602-397644.jsonl",
+    "telemetry_jsonl_sha256": "74754e2b1ceea3881bdde624e8d12ae53c7800c5a9968849899460efaec3034a"
+  },
+  "field_key_inventory": {
+    "field_dump_ref": "outputs/p28c/step1-v22-freeze-v1/readback-telemetry/simulation-v22-cuda-seed-2801-1778490602-397644.fields.npz",
+    "field_dump_sha256": "2a31a574269752b764d1e0c58e9266f6c8cc5cde3da99da215cfb198a030da90",
+    "field_key_count": 12,
+    "field_keys": [
+      "post_J_postclamp__J_mag_field",
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_rb_trace_field",
+      "post_core_pre_closure__C_field",
+      "post_core_pre_closure__M_field",
+      "post_core_pre_closure__spark_active_mask_field",
+      "post_core_pre_closure__spark_interface_mask_field",
+      "post_g_postblend__G_frob_field",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "fields": {
+      "post_J_postclamp__J_mag_field": {
+        "shape": [
+          4,
+          16,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "post_J_postclamp__Jx_field": {
+        "shape": [
+          4,
+          16,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "post_J_postclamp__Jy_field": {
+        "shape": [
+          4,
+          16,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "post_K_raw__T_grad_trace_field": {
+        "shape": [
+          2,
+          16,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "post_K_raw__T_rb_trace_field": {
+        "shape": [
+          2,
+          16,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "post_core_pre_closure__C_field": {
+        "shape": [
+          2,
+          16,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "post_core_pre_closure__M_field": {
+        "shape": [
+          2,
+          16,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "post_core_pre_closure__spark_active_mask_field": {
+        "shape": [
+          2,
+          16,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "post_core_pre_closure__spark_interface_mask_field": {
+        "shape": [
+          2,
+          16,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "post_g_postblend__G_frob_field": {
+        "shape": [
+          2,
+          16,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "post_gradC__gradC_dx_field": {
+        "shape": [
+          2,
+          16,
+          16
+        ],
+        "dtype": "float32"
+      },
+      "post_gradC__gradC_dy_field": {
+        "shape": [
+          2,
+          16,
+          16
+        ],
+        "dtype": "float32"
+      }
+    },
+    "field_steps": {
+      "post_J_postclamp__J_mag_field": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "post_J_postclamp__Jx_field": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "post_J_postclamp__Jy_field": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "post_K_raw__T_grad_trace_field": [
+        1,
+        2
+      ],
+      "post_K_raw__T_rb_trace_field": [
+        1,
+        2
+      ],
+      "post_core_pre_closure__C_field": [
+        1,
+        2
+      ],
+      "post_core_pre_closure__M_field": [
+        1,
+        2
+      ],
+      "post_core_pre_closure__spark_active_mask_field": [
+        1,
+        2
+      ],
+      "post_core_pre_closure__spark_interface_mask_field": [
+        1,
+        2
+      ],
+      "post_g_postblend__G_frob_field": [
+        1,
+        2
+      ],
+      "post_gradC__gradC_dx_field": [
+        1,
+        2
+      ],
+      "post_gradC__gradC_dy_field": [
+        1,
+        2
+      ]
+    },
+    "expected_default_off_fields_present": [
+      "post_J_postclamp__J_mag_field",
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_rb_trace_field",
+      "post_core_pre_closure__C_field",
+      "post_core_pre_closure__M_field",
+      "post_core_pre_closure__spark_active_mask_field",
+      "post_core_pre_closure__spark_interface_mask_field",
+      "post_g_postblend__G_frob_field",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "expected_default_off_fields_missing": [],
+    "unexpected_operator_tensor_fields_present": [],
+    "operator_tensor_fields_absent_as_expected": [
+      "post_K_raw__K_raw_xx_field",
+      "post_K_raw__K_raw_xy_field",
+      "post_K_raw__K_raw_yy_field",
+      "post_g_postblend__g_xx_field",
+      "post_g_postblend__g_xy_field",
+      "post_g_postblend__g_yy_field"
+    ]
+  },
+  "freeze_verdict": {
+    "status": "v22_default_off_freeze_recorded",
+    "default_off_field_keys_valid": true,
+    "summary": "Current v22 default-off field-dump behavior is frozen before operator tensor telemetry edits. No operator tensor component fields are present in the default-off dump."
+  },
+  "next_step": {
+    "recommended_step": "28C Step 2 - Define Tensor Telemetry Contract",
+    "guard": "Do not edit simulation-v22-cuda.py until this freeze record is preserved."
+  }
+}

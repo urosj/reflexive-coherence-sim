@@ -1,0 +1,84 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "analysis_only": true,
+    "candidate_axes_present": true,
+    "source_54m_support_demoted": true,
+    "source_54p_inner_capture_retained": true,
+    "source_55a_expected_design": true,
+    "source_55a_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 55B chooses the first capture-generating function to test.\n\n55A listed four possible axes. Step 55B must avoid two traps:\n\n  do not continue support or threshold tuning,\n  and do not jump to CUDA before the function is named.\n\nThe first axis should be measurable in existing rows, close to the retained\nobject, and capable of becoming a reusable design principle rather than a\nsingle-row proxy.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "axis_review": [
+      {
+        "axis": "interface_capture_geometry",
+        "reason": "Geometry is likely important, but all current rows share the same baseline geometry. Changing geometry now would risk becoming a broad design search before we know what local function the geometry should generate.",
+        "status": "defer_until_orientation_boundary_known"
+      },
+      {
+        "axis": "pre_domain_phase_alignment",
+        "reason": "The route window already showed that timing matters. As a first Step 55 axis, phase risks collapsing back into route-window proxy tuning unless paired with a concrete local transport function.",
+        "status": "retain_as_context_not_first_axis"
+      },
+      {
+        "axis": "local_gradient_or_flux_orientation",
+        "reason": "This is closest to the retained object. Inner-near capture is a local transport/capture process, and the field dumps include Jx/Jy and gradC_dx/gradC_dy, so we can audit directed carrier motion without changing PDE logic or launching a new run.",
+        "status": "selected_first"
+      },
+      {
+        "axis": "support_body_release_shape",
+        "reason": "54M and 54P demoted support from selector to bias. Support shape may matter later, but making it the first axis would repeat the Step 50-style support optimization trap.",
+        "status": "defer_support_is_bias_not_selector"
+      }
+    ],
+    "function_to_test": "Does the route-selecting inner-near capture require directed local flux/gradient orientation into the support-to-inner-near interface during the step70-to-step100 window?",
+    "method_guard": "55C must use existing rows first. If orientation does not separate route/capture rows, Step 55 must reclassify the missing object instead of launching geometry or seed sweeps.",
+    "minimal_gate": {
+      "classification_ladder": [
+        "O0 orientation_absent_or_relaxing",
+        "O1 support_biased_without_inner_capture_orientation",
+        "O2 inner_near_capture_with_orientation_candidate",
+        "O3 orientation_plus_capture_route_window",
+        "O4 orientation_capture_domain_release_composition"
+      ],
+      "measurements": [
+        "J vector normal alignment in the inner-near band",
+        "gradC normal alignment in the inner-near band",
+        "inward/outward signed flux across the support boundary",
+        "alignment deltas from step70 to step100"
+      ],
+      "mode": "analysis_only",
+      "step_id": "55C",
+      "title": "Existing Inner-Near Flux Orientation Audit"
+    },
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Audit whether local vector orientation distinguishes route-selecting inner-near capture.",
+      "step_id": "55C",
+      "title": "Existing Inner-Near Flux Orientation Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "local_gradient_flux_orientation_axis_selected",
+    "selected_axis": "local_gradient_or_flux_orientation"
+  },
+  "schema_name": "P30Step55BCaptureFunctionAxisSelectionSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_54m_summary": "outputs/p30/step54m-near-lift-driver-candidate-audit-v1/p30_step54m_near_lift_driver_candidate_audit_summary.json",
+    "source_54p_summary": "outputs/p30/step54p-transport-shape-boundary-classifier-v1/p30_step54p_transport_shape_boundary_classifier_summary.json",
+    "source_55a_summary": "outputs/p30/step55a-natural-inner-near-capture-regime-design-v1/p30_step55a_natural_inner_near_capture_regime_design_summary.json"
+  },
+  "verdict": "step55b_local_gradient_flux_orientation_axis_selected_non_promoting"
+}

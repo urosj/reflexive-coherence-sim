@@ -1,0 +1,158 @@
+{
+  "schema_id": "p22_appendix_c_instrumentation_policy_v1",
+  "policy_id": "p26_appendix_c_instrumentation_policy_step19_2_positive_stability_v1",
+  "version": 1,
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "runtime_split_operator_in_scope": false,
+    "instrumentation_mode": "split_era_instrumentation_validation",
+    "paper_id": "paper_26",
+    "purpose": "P26 Step-19.2 geometry-only positive-stability Appendix-C instrumentation policy wrapper."
+  },
+  "lineage": {
+    "boundary_lock_policy_id": "p22_appendix_c_split_era_instrumentation_boundary_lock_v1",
+    "allowed_witness_policy_ids": [
+      "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1"
+    ],
+    "allowed_event_policy_ids": [
+      "p22_appendix_c_event_policy_report_only_v1"
+    ],
+    "required_preview_action_policy_ids": [
+      "p22_appendix_c_action_policy_bifurcation_preview_v1"
+    ],
+    "required_seedable_action_policy_ids": [
+      "p26_appendix_c_action_policy_step19_2_positive_stability_v1"
+    ],
+    "lineage_resolution": {
+      "source": "policy_artifacts_only",
+      "hardcoded_runtime_constants_forbidden": true
+    },
+    "wrapped_policy_id": "p22_appendix_c_instrumentation_policy_split_era_validation_v1",
+    "wrapper_reason": "Allow P26 Step-19.2 geometry-only positive-stability packet ids without changing Appendix-C gate semantics."
+  },
+  "policy_contract": {
+    "validation_paths": {
+      "authoritative_acceptance": {
+        "enabled": true,
+        "acceptance_eligible": true
+      },
+      "comparator_probe": {
+        "enabled": true,
+        "acceptance_eligible": false
+      }
+    },
+    "sampled_step_denominator_contract": {
+      "denominator_kind": "sampled_witness_steps_only",
+      "divergence_rate_requires_denominator_emitted": true
+    },
+    "reinterpretation_status_enum_lock": [
+      "preserved",
+      "drifted",
+      "replaced",
+      "transitional"
+    ],
+    "cross_cell_parity": {
+      "required": false,
+      "replacement": "p26_control_positive_holdout_parity",
+      "required_lanes": [
+        "control",
+        "positive_spindle",
+        "guarded_holdout"
+      ]
+    },
+    "validation_tranche": {
+      "authoritative_stable_anchor_packet_ids": [
+        "p26_step19_2::control::cell1",
+        "p26_step19_2::positive::routeb_spindle_stabilized_positive_v1",
+        "p26_step19_2::holdout::routeb_spindle_sharpened_holdout_v1"
+      ],
+      "comparator_control_packet_ids": [
+        "p26_step19_2::control::cell1"
+      ]
+    },
+    "required_observer_families": {
+      "legacy_no_split": {
+        "required": true,
+        "frozen_baseline": true
+      },
+      "split_aware_support_aware": {
+        "required": true
+      }
+    },
+    "divergence_classification_policy": {
+      "policy_id": "p22_appendix_c_instrumentation_divergence_classification_v1",
+      "classes": [
+        "agreement",
+        "bounded_divergence",
+        "drift",
+        "replacement_required"
+      ]
+    },
+    "replacement_advisory_policy": {
+      "policy_id": "p22_appendix_c_instrumentation_replacement_advisory_v1",
+      "advisory_only_without_explicit_promotion": true
+    },
+    "semantic_status_fields": {
+      "route_semantics_status": {
+        "allowed_values": [
+          "preserved",
+          "drifted",
+          "replaced",
+          "transitional"
+        ],
+        "enum_locked": true
+      },
+      "window_semantics_status": {
+        "allowed_values": [
+          "preserved",
+          "drifted",
+          "replaced",
+          "transitional"
+        ],
+        "enum_locked": true
+      },
+      "topology_semantics_status": {
+        "allowed_values": [
+          "preserved",
+          "drifted",
+          "replaced",
+          "transitional"
+        ],
+        "enum_locked": true
+      },
+      "blocked_semantics_status": {
+        "allowed_values": [
+          "preserved",
+          "drifted",
+          "replaced",
+          "transitional"
+        ],
+        "enum_locked": true
+      }
+    },
+    "failure_uncertainty_admissibility": {
+      "allowed_codes": [
+        "none"
+      ],
+      "disallowed_codes_fail_closed": true
+    },
+    "legacy_only_acceptance_forbidden": true,
+    "non_authoritative_probe_contract": {
+      "probe_cases_explicitly_tagged": true,
+      "excluded_from_authoritative_acceptance_by_rule": true
+    }
+  },
+  "non_override": {
+    "instrumentation_layer_may_relate_but_not_redefine": true,
+    "witness_layer_override_allowed": false,
+    "event_layer_override_allowed": false,
+    "preview_action_layer_override_allowed": false,
+    "seedable_action_layer_override_allowed": false
+  },
+  "notes": {
+    "intent": "H1 split-era instrumentation policy lock prior to runtime field wiring.",
+    "next_dependency": "H2 runtime field wiring for instrumentation surfaces."
+  },
+  "namespace": "p26_step19_2_positive_stability"
+}

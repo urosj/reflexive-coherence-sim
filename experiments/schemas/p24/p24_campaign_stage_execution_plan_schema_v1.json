@@ -1,0 +1,191 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_campaign_stage_execution_plan_schema_v1",
+  "title": "p24_campaign_stage_execution_plan_schema_v1",
+  "description": "Schema for orchestrator stage-execution + governance planning output under runtime contract routing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "campaign_id",
+    "generated_at_utc",
+    "mode",
+    "plan_kind",
+    "eligibility_semantics",
+    "requested_stage_depth",
+    "selected_stage_sequence",
+    "reached_stage_sequence",
+    "highest_reached_stage_id",
+    "runner_byproduct_stage_ids",
+    "runner_byproduct_non_authoritative_for_campaign_scope",
+    "stage_eligibility_plan",
+    "selected_prior_band",
+    "selected_comparator_package_id",
+    "selected_window_profile",
+    "selected_checkpoint_profile",
+    "selected_search_budget_profile_id",
+    "governance_engine_executed",
+    "governance_action",
+    "governance_branch_status",
+    "governance_stop_trigger_reason_codes",
+    "governance_widening_stop_force_rule_passed",
+    "branch_status_transitions",
+    "governance_artifact_paths",
+    "plan_digest"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p24_campaign_stage_execution_plan_v1"
+    },
+    "policy_id": {"type": "string"},
+    "campaign_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "mode": {
+      "type": "string",
+      "enum": ["campaign", "probe"]
+    },
+    "plan_kind": {
+      "type": "string",
+      "enum": ["descriptive_pre_routing_skeleton", "executed_contract_routing"]
+    },
+    "eligibility_semantics": {
+      "type": "string",
+      "enum": ["provisional_non_interpretive", "runtime_contract_gated"]
+    },
+    "requested_stage_depth": {
+      "type": "string",
+      "enum": ["AB", "CD", "E", "F"]
+    },
+    "selected_stage_sequence": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["A", "B", "C", "D", "E", "F"]}
+    },
+    "reached_stage_sequence": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["A", "B", "C", "D", "E", "F"]}
+    },
+    "highest_reached_stage_id": {
+      "type": "string",
+      "enum": ["", "A", "B", "C", "D", "E", "F"]
+    },
+    "runner_byproduct_stage_ids": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["A", "B", "C", "D", "E", "F"]}
+    },
+    "runner_byproduct_non_authoritative_for_campaign_scope": {"type": "boolean"},
+    "stage_eligibility_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage_id",
+          "eligible",
+          "required_upstream_surfaces",
+          "blocked_reason_codes"
+        ],
+        "properties": {
+          "stage_id": {"type": "string", "enum": ["A", "B", "C", "D", "E", "F"]},
+          "eligible": {"type": "boolean"},
+          "required_upstream_surfaces": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "blocked_reason_codes": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    },
+    "selected_prior_band": {"type": "string"},
+    "selected_comparator_package_id": {"type": "string"},
+    "selected_window_profile": {"type": "string"},
+    "selected_checkpoint_profile": {"type": "string"},
+    "selected_search_budget_profile_id": {"type": "string"},
+    "governance_engine_executed": {"type": "boolean"},
+    "governance_action": {
+      "type": "string",
+      "enum": [
+        "not_evaluated",
+        "widen_local",
+        "deepen_current_band",
+        "rollback_prior_band",
+        "freeze_band_for_deep_study",
+        "close_branch_exhausted"
+      ]
+    },
+    "governance_branch_status": {
+      "type": "string",
+      "enum": [
+        "",
+        "active",
+        "rollback_pending",
+        "band_frozen_for_deepening",
+        "branch_exhausted"
+      ]
+    },
+    "governance_stop_trigger_reason_codes": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "governance_widening_stop_force_rule_passed": {"type": "boolean"},
+    "branch_status_transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "transition_index",
+          "from_branch_status",
+          "to_branch_status",
+          "transition_reason_codes",
+          "source"
+        ],
+        "properties": {
+          "transition_index": {"type": "integer"},
+          "from_branch_status": {
+            "type": "string",
+            "enum": ["active", "rollback_pending", "band_frozen_for_deepening", "branch_exhausted"]
+          },
+          "to_branch_status": {
+            "type": "string",
+            "enum": ["active", "rollback_pending", "band_frozen_for_deepening", "branch_exhausted"]
+          },
+          "transition_reason_codes": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "source": {
+            "type": "string",
+            "enum": ["search_budget_governor", "orchestrator_fallback"]
+          }
+        }
+      }
+    },
+    "governance_artifact_paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "search_budget_governance_report_path",
+        "expansion_trace_rows_path",
+        "branch_summary_path",
+        "next_expansion_context_path",
+        "governor_history_path",
+        "branch_governance_trace_rows_path"
+      ],
+      "properties": {
+        "search_budget_governance_report_path": {"type": "string"},
+        "expansion_trace_rows_path": {"type": "string"},
+        "branch_summary_path": {"type": "string"},
+        "next_expansion_context_path": {"type": "string"},
+        "governor_history_path": {"type": "string"},
+        "branch_governance_trace_rows_path": {"type": "string"}
+      }
+    },
+    "plan_digest": {"type": "string"},
+    "notes": {"type": "string"}
+  }
+}

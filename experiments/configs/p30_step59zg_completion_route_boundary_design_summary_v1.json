@@ -1,0 +1,337 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "analysis_only": true,
+    "cuda_contract_defined": true,
+    "direct_feature_forcing_forbidden": true,
+    "primary_route_present": true,
+    "secondary_route_present": true,
+    "source_59zf_expected_class": true
+  },
+  "date": "2026-06-01",
+  "intro": "Step 59ZG turns 59ZF's route selection into a bounded test contract.\n\nThe primary route is not a direct attempt to force the endpoint selector.\nIt asks whether a lane that already supplies:\n\n  preloaded band\n  sufficient 80->85 material arrival\n  retained margin\n\ncan naturally also produce gate opposition under fresh seeds.\n\nThe secondary comparator is the 53P margin-stress route, which already\nsupplies:\n\n  preloaded band\n  sufficient 80->85 material arrival\n  gate opposition\n\nbut loses margin retention. The comparator is included to prevent us from\nmistaking any one-component completion route for a universal solution.\n",
+  "phase_status": "completed_analysis_only_completion_route_boundary",
+  "post_result_classification": {
+    "interpretation": "59ZG defines a fresh test that asks whether observed near-component lanes can complete the missing component without directly forcing it. The primary route tests opposition completion because it preserves the harder material-arrival and margin parts; 53P is retained as a secondary margin-stress comparator.",
+    "next_step": {
+      "allowed": [
+        "fresh seeds",
+        "existing scripts and fixed existing route geometries",
+        "fixed 59ZD thresholds",
+        "immediate 59ZD-style backchain classification",
+        "row family comparison by missing component"
+      ],
+      "fixed_backchain_condition": "59ZD",
+      "forbidden": [
+        "directly forcing gate opposition",
+        "directly adding or clamping edge margin",
+        "directly adding material mass",
+        "changing v22/v23 PDE logic",
+        "threshold tuning after output",
+        "claiming naturalization from one passing row"
+      ],
+      "mode": "bounded_cuda_then_immediate_classifier",
+      "primary_route": {
+        "component_scripts": [
+          {
+            "component": "52e_retention",
+            "fresh_seeds": [
+              2767,
+              2768,
+              2769
+            ],
+            "load_ids": [
+              "52E_phase_retention_body_reflux_support"
+            ],
+            "purpose": "test whether retention-support route can produce gate opposition while retaining preload/arrival/margin",
+            "script": "p30_run_step52e_fixed_phase_retention_contrast.py"
+          },
+          {
+            "component": "53j_context",
+            "fresh_seeds": [
+              2770,
+              2771,
+              2772
+            ],
+            "purpose": "test whether context-role route can produce gate opposition while retaining preload/arrival/margin",
+            "script": "p30_run_step53j_fixed_context_role_availability_gate.py"
+          }
+        ],
+        "name": "opposition_completion_route",
+        "success_shape": "at least one fresh row passes the full 59ZD backchain and primary rows still mostly retain preload/arrival/margin"
+      },
+      "secondary_comparator": {
+        "component_scripts": [
+          {
+            "component": "53p_margin_stress",
+            "fresh_seeds": [
+              2773,
+              2774,
+              2775
+            ],
+            "purpose": "test whether arrival/opposition route can retain margin under fresh seeds",
+            "script": "p30_run_step53p_pre_domain_near_carrier_availability_gate.py"
+          }
+        ],
+        "name": "53p_margin_stress_route",
+        "success_shape": "classified as margin-retained completion only if full 59ZD backchain appears; otherwise remains stress comparator"
+      },
+      "step_id": "59ZH",
+      "title": "Fresh Completion Route Availability Gate"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "completion_route_boundary_defined_primary_opposition_with_53p_margin_stress_comparator",
+    "source_primary_route": {
+      "distinct_row_ids": [
+        "52e_prepare_52E_phase_retention_body_reflux_support_seed2741",
+        "53j_prepare_53J_baseline_context_role_availability_seed2745"
+      ],
+      "distinct_source_steps": [
+        "step52e-fixed-phase-retention-contrast-v1",
+        "step53j-fixed-context-role-availability-gate-v1",
+        "step59v-cm4-on-time-edge-reproduction-gate-v1"
+      ],
+      "missing_parts": [
+        "gate_opposition"
+      ],
+      "missing_risk": 1.0,
+      "part_availability_of_missing": 0.5254237288135594,
+      "route_class": "least_destructive_completion_candidate",
+      "route_kind": "opposition_completion_route",
+      "route_score": 6.47542372881356,
+      "route_title": "preload_arrival_margin_provider_missing_gate_opposition",
+      "row_count": 3,
+      "rows": [
+        {
+          "backchain_parts": {
+            "gate_opposition": false,
+            "margin_retained": true,
+            "preloaded_band": true,
+            "sufficient_gate_arrival": true
+          },
+          "band_mass80": 4.63736629486084,
+          "band_mass85": 6.689105033874512,
+          "margin_retained": true,
+          "mass_delta_80_85": 2.051738739013672,
+          "missing_parts": [
+            "gate_opposition"
+          ],
+          "opposition85": false,
+          "route_kind": "opposition_completion_route",
+          "row_id": "52e_prepare_52E_phase_retention_body_reflux_support_seed2741",
+          "source_step": "step52e-fixed-phase-retention-contrast-v1"
+        },
+        {
+          "backchain_parts": {
+            "gate_opposition": false,
+            "margin_retained": true,
+            "preloaded_band": true,
+            "sufficient_gate_arrival": true
+          },
+          "band_mass80": 4.326728343963623,
+          "band_mass85": 6.03428840637207,
+          "margin_retained": true,
+          "mass_delta_80_85": 1.7075600624084473,
+          "missing_parts": [
+            "gate_opposition"
+          ],
+          "opposition85": false,
+          "route_kind": "opposition_completion_route",
+          "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745",
+          "source_step": "step53j-fixed-context-role-availability-gate-v1"
+        },
+        {
+          "backchain_parts": {
+            "gate_opposition": false,
+            "margin_retained": true,
+            "preloaded_band": true,
+            "sufficient_gate_arrival": true
+          },
+          "band_mass80": 4.326728343963623,
+          "band_mass85": 6.03428840637207,
+          "margin_retained": true,
+          "mass_delta_80_85": 1.7075600624084473,
+          "missing_parts": [
+            "gate_opposition"
+          ],
+          "opposition85": false,
+          "route_kind": "opposition_completion_route",
+          "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745",
+          "source_step": "step59v-cm4-on-time-edge-reproduction-gate-v1"
+        }
+      ],
+      "supplied_parts": [
+        "margin_retained",
+        "preloaded_band",
+        "sufficient_gate_arrival"
+      ],
+      "supplied_score": 6.5
+    },
+    "source_secondary_route": {
+      "distinct_row_ids": [
+        "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+        "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+      ],
+      "distinct_source_steps": [
+        "step53p-pre-domain-near-carrier-availability-gate-v1",
+        "step59v-cm4-on-time-edge-reproduction-gate-v1"
+      ],
+      "missing_parts": [
+        "margin_retained"
+      ],
+      "missing_risk": 1.25,
+      "part_availability_of_missing": 0.4406779661016949,
+      "route_class": "arrival_stress_margin_retention_candidate",
+      "route_kind": "margin_retention_completion_route",
+      "route_score": 5.7406779661016945,
+      "route_title": "preload_arrival_opposition_provider_missing_margin",
+      "row_count": 3,
+      "rows": [
+        {
+          "backchain_parts": {
+            "gate_opposition": true,
+            "margin_retained": false,
+            "preloaded_band": true,
+            "sufficient_gate_arrival": true
+          },
+          "band_mass80": 4.53019905090332,
+          "band_mass85": 7.540139198303223,
+          "margin_retained": false,
+          "mass_delta_80_85": 3.0099401473999023,
+          "missing_parts": [
+            "margin_retained"
+          ],
+          "opposition85": true,
+          "route_kind": "margin_retention_completion_route",
+          "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+          "source_step": "step53p-pre-domain-near-carrier-availability-gate-v1"
+        },
+        {
+          "backchain_parts": {
+            "gate_opposition": true,
+            "margin_retained": false,
+            "preloaded_band": true,
+            "sufficient_gate_arrival": true
+          },
+          "band_mass80": 4.253868579864502,
+          "band_mass85": 6.721659183502197,
+          "margin_retained": false,
+          "mass_delta_80_85": 2.4677906036376953,
+          "missing_parts": [
+            "margin_retained"
+          ],
+          "opposition85": true,
+          "route_kind": "margin_retention_completion_route",
+          "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+          "source_step": "step53p-pre-domain-near-carrier-availability-gate-v1"
+        },
+        {
+          "backchain_parts": {
+            "gate_opposition": true,
+            "margin_retained": false,
+            "preloaded_band": true,
+            "sufficient_gate_arrival": true
+          },
+          "band_mass80": 4.53019905090332,
+          "band_mass85": 7.540139198303223,
+          "margin_retained": false,
+          "mass_delta_80_85": 3.0099401473999023,
+          "missing_parts": [
+            "margin_retained"
+          ],
+          "opposition85": true,
+          "route_kind": "margin_retention_completion_route",
+          "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+          "source_step": "step59v-cm4-on-time-edge-reproduction-gate-v1"
+        }
+      ],
+      "supplied_parts": [
+        "gate_opposition",
+        "preloaded_band",
+        "sufficient_gate_arrival"
+      ],
+      "supplied_score": 6.25
+    },
+    "test_contract": {
+      "allowed": [
+        "fresh seeds",
+        "existing scripts and fixed existing route geometries",
+        "fixed 59ZD thresholds",
+        "immediate 59ZD-style backchain classification",
+        "row family comparison by missing component"
+      ],
+      "fixed_backchain_condition": "59ZD",
+      "forbidden": [
+        "directly forcing gate opposition",
+        "directly adding or clamping edge margin",
+        "directly adding material mass",
+        "changing v22/v23 PDE logic",
+        "threshold tuning after output",
+        "claiming naturalization from one passing row"
+      ],
+      "mode": "bounded_cuda_then_immediate_classifier",
+      "primary_route": {
+        "component_scripts": [
+          {
+            "component": "52e_retention",
+            "fresh_seeds": [
+              2767,
+              2768,
+              2769
+            ],
+            "load_ids": [
+              "52E_phase_retention_body_reflux_support"
+            ],
+            "purpose": "test whether retention-support route can produce gate opposition while retaining preload/arrival/margin",
+            "script": "p30_run_step52e_fixed_phase_retention_contrast.py"
+          },
+          {
+            "component": "53j_context",
+            "fresh_seeds": [
+              2770,
+              2771,
+              2772
+            ],
+            "purpose": "test whether context-role route can produce gate opposition while retaining preload/arrival/margin",
+            "script": "p30_run_step53j_fixed_context_role_availability_gate.py"
+          }
+        ],
+        "name": "opposition_completion_route",
+        "success_shape": "at least one fresh row passes the full 59ZD backchain and primary rows still mostly retain preload/arrival/margin"
+      },
+      "secondary_comparator": {
+        "component_scripts": [
+          {
+            "component": "53p_margin_stress",
+            "fresh_seeds": [
+              2773,
+              2774,
+              2775
+            ],
+            "purpose": "test whether arrival/opposition route can retain margin under fresh seeds",
+            "script": "p30_run_step53p_pre_domain_near_carrier_availability_gate.py"
+          }
+        ],
+        "name": "53p_margin_stress_route",
+        "success_shape": "classified as margin-retained completion only if full 59ZD backchain appears; otherwise remains stress comparator"
+      },
+      "step_id": "59ZH",
+      "title": "Fresh Completion Route Availability Gate"
+    }
+  },
+  "schema_name": "P30Step59ZGCompletionRouteBoundaryDesignSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_59zf": "outputs/p30/step59zf-near-family-completion-route-selection-v1/p30_step59zf_near_family_completion_route_selection_summary.json"
+  },
+  "verdict": "step59zg_completion_route_boundary_defined_non_promoting"
+}

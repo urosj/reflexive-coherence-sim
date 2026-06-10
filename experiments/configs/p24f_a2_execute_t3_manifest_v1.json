@@ -1,0 +1,352 @@
+{
+  "schema_id": "p24f_a2_execute_t3_manifest_v1",
+  "inputs": {
+    "in_glob": "experiments/configs/p24f_a2_execute_*_v1.json",
+    "selection_rules": [
+      "family=iii1_bridge",
+      "anchor=anchorc",
+      "edge_case=(xi040,z100) retained as context",
+      "execute includes nearest comparators only",
+      "non-empty expected_hash only"
+    ],
+    "edge_key": {
+      "xi": "040",
+      "z": "100"
+    },
+    "nearest_comparators": [
+      {
+        "xi": "040",
+        "z": "150"
+      },
+      {
+        "xi": "070",
+        "z": "100"
+      }
+    ]
+  },
+  "reason_counts": {
+    "edge_context_missing_hash": 2,
+    "nearest_comparator_included": 8,
+    "not_t3_target": 24
+  },
+  "outputs": {
+    "config": "experiments/configs/p24f_a2_execute_t3_anchorc_v1.json",
+    "case_count": 4
+  },
+  "primary_assignments": [
+    {
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z150_r1_700",
+      "primary_tranche": "T3",
+      "t4_overlay": false,
+      "anchor": "anchorc"
+    },
+    {
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z150_r2_700",
+      "primary_tranche": "T3",
+      "t4_overlay": false,
+      "anchor": "anchorc"
+    },
+    {
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z100_r1_700",
+      "primary_tranche": "T3",
+      "t4_overlay": false,
+      "anchor": "anchorc"
+    },
+    {
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z100_r2_700",
+      "primary_tranche": "T3",
+      "t4_overlay": false,
+      "anchor": "anchorc"
+    }
+  ],
+  "edge_context_rows": [
+    {
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z100_r1_700",
+      "xi": "040",
+      "z": "100",
+      "expected_hash_nonempty": false,
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi040_z100_v1.json"
+    },
+    {
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z100_r2_700",
+      "xi": "040",
+      "z": "100",
+      "expected_hash_nonempty": false,
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi040_z100_v1.json"
+    }
+  ],
+  "source_case_audit_rows": [
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi040_z100_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z100_r1_700",
+      "xi": "040",
+      "z": "100",
+      "included": false,
+      "reason": "edge_context_missing_hash"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi040_z100_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z100_r2_700",
+      "xi": "040",
+      "z": "100",
+      "included": false,
+      "reason": "edge_context_missing_hash"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi040_z150_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z150_r1_700",
+      "xi": "040",
+      "z": "150",
+      "included": true,
+      "reason": "nearest_comparator_included"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi040_z150_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z150_r2_700",
+      "xi": "040",
+      "z": "150",
+      "included": true,
+      "reason": "nearest_comparator_included"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi040_z200_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z200_r1_700",
+      "xi": "040",
+      "z": "200",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi040_z200_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z200_r2_700",
+      "xi": "040",
+      "z": "200",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi070_z100_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z100_r1_700",
+      "xi": "070",
+      "z": "100",
+      "included": true,
+      "reason": "nearest_comparator_included"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi070_z100_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z100_r2_700",
+      "xi": "070",
+      "z": "100",
+      "included": true,
+      "reason": "nearest_comparator_included"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi070_z150_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z150_r1_700",
+      "xi": "070",
+      "z": "150",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi070_z150_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z150_r2_700",
+      "xi": "070",
+      "z": "150",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi070_z200_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z200_r1_700",
+      "xi": "070",
+      "z": "200",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi070_z200_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z200_r2_700",
+      "xi": "070",
+      "z": "200",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi100_z100_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z100_r1_700",
+      "xi": "100",
+      "z": "100",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi100_z100_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z100_r2_700",
+      "xi": "100",
+      "z": "100",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi100_z150_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z150_r1_700",
+      "xi": "100",
+      "z": "150",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi100_z150_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z150_r2_700",
+      "xi": "100",
+      "z": "150",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi100_z200_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z200_r1_700",
+      "xi": "100",
+      "z": "200",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_anchorc_xi100_z200_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z200_r2_700",
+      "xi": "100",
+      "z": "200",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z150_r1_700",
+      "xi": "040",
+      "z": "150",
+      "included": true,
+      "reason": "nearest_comparator_included"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z150_r2_700",
+      "xi": "040",
+      "z": "150",
+      "included": true,
+      "reason": "nearest_comparator_included"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z200_r1_700",
+      "xi": "040",
+      "z": "200",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z200_r2_700",
+      "xi": "040",
+      "z": "200",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z100_r1_700",
+      "xi": "070",
+      "z": "100",
+      "included": true,
+      "reason": "nearest_comparator_included"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z100_r2_700",
+      "xi": "070",
+      "z": "100",
+      "included": true,
+      "reason": "nearest_comparator_included"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z150_r1_700",
+      "xi": "070",
+      "z": "150",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z150_r2_700",
+      "xi": "070",
+      "z": "150",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z200_r1_700",
+      "xi": "070",
+      "z": "200",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z200_r2_700",
+      "xi": "070",
+      "z": "200",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z100_r1_700",
+      "xi": "100",
+      "z": "100",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z100_r2_700",
+      "xi": "100",
+      "z": "100",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z150_r1_700",
+      "xi": "100",
+      "z": "150",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z150_r2_700",
+      "xi": "100",
+      "z": "150",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z200_r1_700",
+      "xi": "100",
+      "z": "200",
+      "included": false,
+      "reason": "not_t3_target"
+    },
+    {
+      "source_config": "experiments/configs/p24f_a2_execute_t1_anchorc_v1.json",
+      "case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z200_r2_700",
+      "xi": "100",
+      "z": "200",
+      "included": false,
+      "reason": "not_t3_target"
+    }
+  ]
+}

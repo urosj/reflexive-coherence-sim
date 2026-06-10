@@ -1,0 +1,130 @@
+{
+  "schema_id": "p26g_step33d_cell4_routing_hub_upgrade_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "P26G",
+  "step_id": "33-D",
+  "summary_status": "passing_cell4_like_routing_hub_control_found",
+  "date": "2026-05-10",
+  "purpose": "Record the upgrade from the passing B8 cell-3-like loop-channel retained control to a cell-4-like retained control with a saddle-like routing hub and branch-channel imprints.",
+  "legacy_basis": {
+    "cell3_ref": "configs/landscapes/cell-3.json",
+    "cell4_ref": "configs/landscapes/cell-4.json",
+    "cell4_added_structure": [
+      "routing_junction basin",
+      "routing_junction_ridge",
+      "channel_nucleus_to_junction",
+      "channel_junction_to_mito1",
+      "channel_junction_to_mito2",
+      "channel_junction_to_mito3"
+    ]
+  },
+  "runtime_envelope": {
+    "runtime_code": "simulations/active/simulation-v22-cuda.py",
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1,
+    "steps": 600,
+    "domain_mode": "fixed",
+    "closure_mode": "soft",
+    "nonlocal_mode": "on",
+    "v_guard_claim_gate_enabled": true,
+    "appendix_c_event_action_split_enabled": true
+  },
+  "attempts": [
+    {
+      "attempt_id": "B9",
+      "landscape_ref": "configs/landscapes/p26g-step33b9-cell4-routing-hub-only-control-v1.json",
+      "compiled_field_ref": "outputs/p26/p26g-step33b9-cell4-routing-hub-only-fields-512/control/init_field.npz",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b9-cell4-routing-hub-only-control-probe120-v1/campaign_manifest.json",
+      "result": "pass_probe120",
+      "interpretation": "A pressure-neutral routing hub added on top of B8 does not itself destabilize the retained control in the 120-step probe."
+    },
+    {
+      "attempt_id": "B10",
+      "landscape_ref": "configs/landscapes/p26g-step33b10-subthreshold-cell4-hub-branches-control-v1.json",
+      "compiled_field_ref": "outputs/p26/p26g-step33b10-subthreshold-cell4-hub-branches-fields-512/control/init_field.npz",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b10-subthreshold-cell4-hub-branches-control-probe120-v1/campaign_manifest.json",
+      "full_manifest_ref": "outputs/p26/p26g-step33b10-subthreshold-cell4-hub-branches-control-screen-v1/campaign_manifest.json",
+      "result": "pass_full600",
+      "hub_design": {
+        "hub_radius": 0.021,
+        "hub_coherence": 0.744,
+        "hub_ridge_inner_outer": [0.021, 0.032],
+        "hub_ridge_coherence": [0.758, 0.740]
+      },
+      "branch_design": {
+        "branch_widths": [0.0042, 0.0040, 0.0040, 0.0038],
+        "branch_coherence": 0.740,
+        "design_label": "subthreshold_hub_branch_imprints"
+      },
+      "interpretation": "Cell-4-like hub-and-branch geometry can be present in the PDE retained control when the hub is pressure-neutral and branch channels are subthreshold imprints rather than low-coherence route grooves."
+    }
+  ],
+  "full_screen_results": [
+    {
+      "corner": "minus025-control-seed-2701",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "minus025-control-seed-2702",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "minus025-control-seed-2703",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus000-control-seed-2701",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus000-control-seed-2702",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus000-control-seed-2703",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus050-control-seed-2701",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus050-control-seed-2702",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus050-control-seed-2703",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    }
+  ],
+  "lessons": [
+    "B8 provides the stable cell-3-like baseline with subthreshold loop-channel imprints.",
+    "A pressure-neutral routing hub can be added without destabilizing the retained control.",
+    "The full cell-4-like hub-and-branch topology passes when branch channels are narrower and less contrastive than B8's already-subthreshold loop imprints.",
+    "The stable PDE form is not legacy low-coherence routing. It is a retained geometry imprint of the cell-4 topology below the fixed Appendix-C event/action/split boundary."
+  ],
+  "claim_boundary": {
+    "non_promoting": true,
+    "allowed_interpretation": "B10 is a stable cell-4-like retained-control baseline with pressure-neutral hub and subthreshold branch imprints under the sampled P20 perturb/return screen.",
+    "blocked_interpretation": "B10 does not prove active transport, semantic routing, transfer, spark, collapse, commitment, or graph-equivalent cell-4 behavior."
+  }
+}

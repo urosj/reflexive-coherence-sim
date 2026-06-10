@@ -1,0 +1,54 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "baseline_and_design_loaded": true,
+    "source_55o_expected_class": true,
+    "source_55p_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 55Q classifies the 55P one-row synchrony probe.\n\n55P did not try to optimize a parameter surface. It asked whether the known\nlip condition could convert a material-only control into turn/material\ncoformation. The answer was no: the lip lifted the relative outward-J turn,\nbut the material floor collapsed below the TM4 range and the N ladder dropped.\n\n55Q records the methodological consequence. The missing object is not a\nstronger lip or a higher orientation score. It is material-retaining turn\nformation: a regime function that forms the late relative turn without\nspending the local material reservoir needed for capture.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "baseline_vs_design_comparison": {
+      "baseline_class": "TM1_material_without_turn",
+      "baseline_coupling": 0.005795892650206413,
+      "baseline_ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+      "baseline_orientation_value": 0.0007323992904275656,
+      "baseline_step90_inner_high_mass": 7.913569450378418,
+      "coupling_change": 0.005017762417526016,
+      "design_class": "TM2_turn_without_material",
+      "design_coupling": 0.01081365506773243,
+      "design_ladder_rung": "N0_support_bias_only",
+      "design_orientation_value": 0.002402327037998475,
+      "design_step90_inner_high_mass": 4.5013251304626465,
+      "orientation_gain": 0.0016699277475709096,
+      "step90_material_change": -3.4122443199157715
+    },
+    "interpretation": "55Q demotes the lip condition as a synchrony generator. It increases the late relative outward-J turn but spends the material floor, so the system moves from material-only to turn-only rather than into coformation. The retained generator target is material-retaining turn formation.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Define non-negotiable constraints for any next design: preserve the material floor while raising late relative outward turn, and reject orientation gains that lower the N rung.",
+      "step_id": "55R",
+      "title": "Material-Retaining Turn Formation Constraints"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "lip_induces_turn_by_depleting_material_floor"
+  },
+  "schema_name": "P30Step55QSynchronyProbeEvidenceClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_55o_summary": "outputs/p30/step55o-coformation-temporal-order-contrast-audit-v1/p30_step55o_coformation_temporal_order_contrast_audit_summary.json",
+    "source_55p_summary": "outputs/p30/step55p-minimal-synchrony-conversion-probe-v1/p30_step55p_minimal_synchrony_conversion_probe_summary.json"
+  },
+  "verdict": "step55q_lip_induces_turn_by_depleting_material_floor_non_promoting"
+}

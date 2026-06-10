@@ -1,0 +1,99 @@
+{
+  "schema_name": "P26GFamilyA2MicroSweepStaticReview",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26g_step_29b",
+  "review_id": "p26g_family_a2_micro_sweep_static_review_v1",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "prior_step29_summary_ref": "experiments/configs/p26g_family_a_baseline_campaign_summary_v1.json",
+  "prior_step29a_summary_ref": "experiments/configs/p26g_family_a1_baseline_campaign_summary_v1.json",
+  "review_scope": "Seed-2703 rescue micro-sweep first batch for P26G Family A.2.",
+  "runtime_envelope_for_later_steps": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1,
+    "steps": 600,
+    "seeds": [2703],
+    "appendix_c_event_action_split_gates_preserved": true,
+    "v_guard_claim_gate_enabled": true
+  },
+  "batch1_artifacts": {
+    "positive_a2_low": {
+      "landscape_spec": "configs/landscapes/p26g-family-a2-low-routeb-positive-v1.json",
+      "landscape_sha256": "1611819f1b88328d6157d6b5b37f22202d6ca8ffaab6016eeb58c7a6befd8976"
+    },
+    "positive_a2_shape": {
+      "landscape_spec": "configs/landscapes/p26g-family-a2-shape-routeb-positive-v1.json",
+      "landscape_sha256": "da0af93cb273441f43a2f0f320cb8dc21e9b2504cb56f783ab6a49a55b46f160"
+    },
+    "unchanged_holdout": "configs/landscapes/p26g-family-a-routeb-stabilized-holdout-v1.json",
+    "unchanged_control": "configs/landscapes/cell-1.json"
+  },
+  "validation_results": {
+    "positive_a2_low_landscape_spec_valid": true,
+    "positive_a2_shape_landscape_spec_valid": true,
+    "holdout_unchanged": true,
+    "control_unchanged": true,
+    "detector_or_solver_changes": false,
+    "paper25_gate_changes": false
+  },
+  "repair_target": {
+    "failure_mode": "seed_2703_positive_holdout_tie_at_zero",
+    "family_a_mass_delta_vs_step19_2_fraction": -0.024664530954,
+    "family_a1_mass_delta_vs_step19_2_fraction": 0.010526127971,
+    "micro_sweep_strategy": "test one low-mass interpolation and one shape-focused local-geometry variant before another full panel"
+  },
+  "compiled_static_metrics": {
+    "positive_a2_low": {
+      "c0_mass": 95279.3536889106,
+      "c0_mean": 0.36346188998760454,
+      "mass_delta_vs_step19_2_fraction": -0.009724313333,
+      "support_fraction": {
+        "c0_gt_0_3": 0.3587493896484375,
+        "c0_gt_0_5": 0.265380859375,
+        "c0_gt_0_7": 0.0968475341796875,
+        "c0_gt_0_9": 0.0968475341796875
+      },
+      "primitive_pixel_counts": {
+        "left_daughter_support": 14074,
+        "right_daughter_support": 14074,
+        "left_daughter_anchor": 4378,
+        "right_daughter_anchor": 4378,
+        "central_soft_separatrix": 2640
+      }
+    },
+    "positive_a2_shape": {
+      "c0_mass": 94579.28637874126,
+      "c0_mean": 0.3607913451337481,
+      "mass_delta_vs_step19_2_fraction": -0.016999353194,
+      "support_fraction": {
+        "c0_gt_0_3": 0.3577117919921875,
+        "c0_gt_0_5": 0.26169586181640625,
+        "c0_gt_0_7": 0.10015869140625,
+        "c0_gt_0_9": 0.10015869140625
+      },
+      "primitive_pixel_counts": {
+        "left_daughter_support": 14508,
+        "right_daughter_support": 14508,
+        "left_daughter_anchor": 4378,
+        "right_daughter_anchor": 4378,
+        "central_soft_separatrix": 2696
+      }
+    }
+  },
+  "static_checks": {
+    "landscape_specs_validate": "pass",
+    "seed2703_only_scope_recorded": "pass",
+    "control_and_holdout_unchanged": "pass",
+    "a2_low_inside_low_mass_target": "pass",
+    "a2_shape_near_family_a_loading_with_shape_change": "pass",
+    "ready_for_cuda_micro_sweep": "pass"
+  },
+  "review_status": "pass_ready_for_step_29b_batch1",
+  "non_claims": [
+    "Seed-2703-only discovery cannot reopen Step 30.",
+    "A candidate hit must still pass the full three-seed Step-29 validation panel.",
+    "No detector, solver, threshold, runtime-mode, or Paper-25 gate changes are introduced."
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema_name": "P26GPromotedStableCellAliasManifest",
+  "schema_version": "1.0.0",
+  "manifest_id": "p26g_promoted_stable_cell_alias_manifest_v1",
+  "paper_id": "paper_26",
+  "paper_ref": "experiments/papers/26G-ClaimUpgradeSeedFamiliesForPDE-RC.md",
+  "tutorial_ref": "experiments/papers/26G-FunctionalGeometryTutorialFromAbstractCellsToStablePDECells.md",
+  "history_ref": "experiments/papers/26G-Step33A-Cell4LikeControlSearchHistory.md",
+  "generated_at_utc": "2026-05-10T00:00:00Z",
+  "purpose": "Register the P26G stable cell aliases promoted into configs/landscapes next to the original cell-X seeds.",
+  "runtime_boundary": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "grid": {
+      "nx": 512,
+      "ny": 512,
+      "dx": 0.1
+    },
+    "steps": 600,
+    "seeds": [
+      2701,
+      2702,
+      2703
+    ],
+    "perturbations": [
+      -0.025,
+      0.0,
+      0.05
+    ],
+    "detector_or_threshold_changes_allowed": false,
+    "solver_changes_allowed": false,
+    "paper25_gate_relaxation_allowed": false
+  },
+  "claim_boundary": {
+    "cell_x_stable_meaning": "Retained-control stable under the P26G/P25 envelope that produced the alias.",
+    "cell_x_stable_withtransit_meaning": "Stable with measured transport-aligned signal under the P26G/P25 envelope; non-promoting with respect to routing or transfer claims.",
+    "non_claims": [
+      "No spark claim",
+      "No collapse claim",
+      "No commitment claim",
+      "No semantic transfer claim",
+      "No graph-equivalent routing claim",
+      "No PyGRC-equivalent event semantics claim"
+    ]
+  },
+  "aliases": [
+    {
+      "alias_id": "cell_1_stable",
+      "alias_path": "configs/landscapes/cell-1-stable.json",
+      "source_step": "30-AC",
+      "source_path": "configs/landscapes/p26g-family-a10-pressure-lobe-circularized-cell1-control-30ac-v1.json",
+      "role": "stable_cell_1_like_retained_control_geometry",
+      "evidence_refs": [
+        "experiments/configs/p26g_step30_full_control30ac_robustness_summary_v1.json",
+        "experiments/configs/p26g_step30z_to_30ae_retained_control_mechanism_summary_v1.json"
+      ],
+      "known_result": "strict_zero_retained_control_across_all_nine_perturbation_seed_cases"
+    },
+    {
+      "alias_id": "cell_2_stable",
+      "alias_path": "configs/landscapes/cell-2-stable.json",
+      "source_step": "B6",
+      "source_path": "configs/landscapes/p26g-step33b6-central-nucleus-three-organelle-baffles-control-v1.json",
+      "role": "stable_cell_2_like_central_nucleus_plus_organelle_pressure_baffles",
+      "evidence_refs": [
+        "experiments/configs/p26g_step33b_corrected_cell4_organelle_baffle_summary_v1.json"
+      ],
+      "known_result": "strict_zero_retained_control_response_over_full_nine_run_panel"
+    },
+    {
+      "alias_id": "cell_3_stable",
+      "alias_path": "configs/landscapes/cell-3-stable.json",
+      "source_step": "B8",
+      "source_path": "configs/landscapes/p26g-step33b8-subthreshold-cell3-loop-channels-control-v1.json",
+      "role": "stable_cell_3_like_subthreshold_loop_channel_imprint",
+      "evidence_refs": [
+        "experiments/configs/p26g_step33c_cell3_loop_channel_upgrade_summary_v1.json",
+        "experiments/configs/p26g_step33e_stable_cell_transport_structure_audit_summary_v1.json"
+      ],
+      "known_result": "stable_structure_preserved_under_relaxation_with_mean_non_directed_flux_alignment"
+    },
+    {
+      "alias_id": "cell_4_stable",
+      "alias_path": "configs/landscapes/cell-4-stable.json",
+      "source_step": "B10",
+      "source_path": "configs/landscapes/p26g-step33b10-subthreshold-cell4-hub-branches-control-v1.json",
+      "role": "stable_cell_4_like_pressure_neutral_hub_and_branch_imprint",
+      "evidence_refs": [
+        "experiments/configs/p26g_step33d_cell4_routing_hub_upgrade_summary_v1.json",
+        "experiments/configs/p26g_step33e_stable_cell_transport_structure_audit_summary_v1.json"
+      ],
+      "known_result": "stable_structure_preserved_under_relaxation_with_partial_mixed_branch_alignment"
+    },
+    {
+      "alias_id": "cell_3_stable_withtransit",
+      "alias_path": "configs/landscapes/cell-3-stable-withtransit.json",
+      "source_step": "B17",
+      "source_path": "configs/landscapes/p26g-step33b17-serial-east-south-bias-cell3-control-v1.json",
+      "role": "stable_cell_3_like_transport_aligned_non_directed_signal",
+      "evidence_refs": [
+        "experiments/configs/p26g_step33f_b8_directed_transport_iteration_summary_v1.json"
+      ],
+      "known_result": "zero_appendix_c_leakage_and_intended_signed_tail_flux_on_all_three_authored_paths_but_non_directed"
+    },
+    {
+      "alias_id": "cell_4_stable_withtransit",
+      "alias_path": "configs/landscapes/cell-4-stable-withtransit.json",
+      "source_step": "B21",
+      "source_path": "configs/landscapes/p26g-step33b21-hub-pressure-rectifier-cell4-control-v1.json",
+      "role": "stable_cell_4_like_hub_branch_rectifier_signal",
+      "evidence_refs": [
+        "experiments/configs/p26g_step33g_b10_branch_alignment_iteration_summary_v1.json"
+      ],
+      "known_result": "zero_appendix_c_leakage_and_strong_localized_hub_branch_direction_signal_but_mixed_role_signs"
+    }
+  ],
+  "closure_status": "p26g_clean_closure_complete"
+}

@@ -1,0 +1,104 @@
+{
+  "schema_id": "p26g_step33b_corrected_cell4_organelle_baffle_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "P26G",
+  "step_id": "33-B",
+  "summary_status": "passing_corrected_cell4_like_control_found",
+  "date": "2026-05-10",
+  "purpose": "Record the Step 33-B correction from tri-nucleus ablations to a faithful cell-4-like retained-control design with one central nucleus and three organelle pressure baffles.",
+  "runtime_envelope": {
+    "runtime_code": "simulations/active/simulation-v22-cuda.py",
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1,
+    "steps": 600,
+    "domain_mode": "fixed",
+    "closure_mode": "soft",
+    "nonlocal_mode": "on",
+    "v_guard_claim_gate_enabled": true,
+    "appendix_c_event_action_split_enabled": true
+  },
+  "screen": {
+    "landscape_ref": "configs/landscapes/p26g-step33b6-central-nucleus-three-organelle-baffles-control-v1.json",
+    "compiled_field_ref": "outputs/p26/p26g-step33b6-central-nucleus-three-organelle-baffles-fields-512/control/init_field.npz",
+    "probe_manifest_ref": "outputs/p26/p26g-step33b6-central-nucleus-three-organelle-baffles-control-probe120-v1/campaign_manifest.json",
+    "full_manifest_ref": "outputs/p26/p26g-step33b6-central-nucleus-three-organelle-baffles-control-screen-v1/campaign_manifest.json",
+    "perturbations": [-0.025, 0.0, 0.05],
+    "seeds": [2701, 2702, 2703],
+    "lane": "control",
+    "result": "pass",
+    "all_event_action_split_zero": true
+  },
+  "full_screen_results": [
+    {
+      "corner": "minus025-control-seed-2701",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "minus025-control-seed-2702",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "minus025-control-seed-2703",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus000-control-seed-2701",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus000-control-seed-2702",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus000-control-seed-2703",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus050-control-seed-2701",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus050-control-seed-2702",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus050-control-seed-2703",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    }
+  ],
+  "design_correction": {
+    "incorrect_branch": "B1-B5 treated the follow-up as a tri-nucleus or satellite-nucleus problem.",
+    "legacy_cell4_structure": "Legacy cell-4 has one central nucleus plus three organelle basins, a routing junction, and channels.",
+    "corrected_branch": "B6 preserves one 30AC-like central nucleus and adds three low-contrast organelle pressure baffles without routing junctions or valleys."
+  },
+  "lessons": [
+    "A stable 30AC nucleus should not be split into multiple hard nuclei; that creates detector-legible multiplicity.",
+    "Soft satellites can become too permissive under positive pressure.",
+    "The passing cell-4-like retained-control baseline keeps identity centralized and makes the three organelles pressure-handling structures, not independent support centers.",
+    "The organelle baffles can be present as real PDE geometry while remaining below the Appendix-C event/action/split detector boundary."
+  ],
+  "claim_boundary": {
+    "non_promoting": true,
+    "allowed_interpretation": "B6 is a retained-control geometry result. It supports a stable cell-4-like control baseline under the sampled P20 perturb/return screen.",
+    "blocked_interpretation": "B6 does not prove semantic routing, transfer, spark, collapse, or graph-equivalent cell-4 behavior."
+  }
+}

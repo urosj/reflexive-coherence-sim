@@ -1,0 +1,3709 @@
+{
+  "schema_id": "p24f_a2_condition_manifest_v1",
+  "batch_id": "24f_a2_xi_zeta_response_class_sensitivity_v1",
+  "ordering_policy_id": "p24f_a2_order_coupling_anchor_landscape_rerun_v1",
+  "xi_scales": [
+    0.4,
+    0.7,
+    1.0
+  ],
+  "zeta_scales": [
+    1.0,
+    1.5,
+    2.0
+  ],
+  "anchors": [
+    {
+      "anchor_id": "anchora",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35
+    },
+    {
+      "anchor_id": "anchorb",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5
+    },
+    {
+      "anchor_id": "anchorc",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35
+    }
+  ],
+  "reruns_per_condition": 2,
+  "condition_count": 108,
+  "lane_count": 216,
+  "conditions": [
+    {
+      "condition_id": "l1_cell1_baseline__anchora__xi040__z100",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi040_z100_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi040_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi040_z100_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi040_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchora__xi040__z100",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi040_z100_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi040_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi040_z100_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi040_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchora__xi040__z100",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi040_z100_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi040_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi040_z100_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi040_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchora__xi040__z100",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi040_z100_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi040_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi040_z100_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi040_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorb__xi040__z100",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi040_z100_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi040_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi040_z100_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi040_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorb__xi040__z100",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi040_z100_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi040_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi040_z100_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi040_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorb__xi040__z100",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi040_z100_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi040_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi040_z100_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi040_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorb__xi040__z100",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi040_z100_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi040_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi040_z100_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi040_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorc__xi040__z100",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi040_z100_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi040_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi040_z100_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi040_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorc__xi040__z100",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi040_z100_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi040_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi040_z100_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi040_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorc__xi040__z100",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi040_z100_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi040_z100_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorc__xi040__z100",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi040_z100_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi040_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi040_z100_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi040_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi040_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchora__xi040__z150",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi040_z150_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi040_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi040_z150_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi040_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchora__xi040__z150",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi040_z150_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi040_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi040_z150_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi040_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchora__xi040__z150",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi040_z150_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi040_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi040_z150_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi040_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchora__xi040__z150",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi040_z150_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi040_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi040_z150_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi040_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorb__xi040__z150",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi040_z150_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi040_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi040_z150_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi040_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorb__xi040__z150",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi040_z150_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi040_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi040_z150_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi040_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorb__xi040__z150",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi040_z150_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi040_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi040_z150_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi040_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorb__xi040__z150",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi040_z150_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi040_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi040_z150_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi040_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorc__xi040__z150",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi040_z150_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi040_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi040_z150_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi040_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorc__xi040__z150",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi040_z150_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi040_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi040_z150_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi040_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorc__xi040__z150",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi040_z150_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi040_z150_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorc__xi040__z150",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.4,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi040_z150_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi040_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi040_z150_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi040_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi040_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchora__xi040__z200",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.4,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi040_z200_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi040_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi040_z200_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi040_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchora__xi040__z200",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.4,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi040_z200_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi040_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi040_z200_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi040_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchora__xi040__z200",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.4,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi040_z200_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi040_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi040_z200_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi040_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchora__xi040__z200",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.4,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi040_z200_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi040_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi040_z200_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi040_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorb__xi040__z200",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.4,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi040_z200_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi040_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi040_z200_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi040_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorb__xi040__z200",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.4,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi040_z200_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi040_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi040_z200_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi040_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorb__xi040__z200",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.4,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi040_z200_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi040_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi040_z200_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi040_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorb__xi040__z200",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.4,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi040_z200_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi040_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi040_z200_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi040_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorc__xi040__z200",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.4,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi040_z200_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi040_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi040_z200_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi040_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorc__xi040__z200",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.4,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi040_z200_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi040_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi040_z200_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi040_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorc__xi040__z200",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.4,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi040_z200_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi040_z200_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi040_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorc__xi040__z200",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.4,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi040_z200_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi040_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi040_z200_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi040_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi040_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchora__xi070__z100",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi070_z100_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi070_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi070_z100_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi070_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchora__xi070__z100",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi070_z100_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi070_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi070_z100_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi070_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchora__xi070__z100",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi070_z100_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi070_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi070_z100_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi070_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchora__xi070__z100",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi070_z100_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi070_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi070_z100_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi070_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorb__xi070__z100",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi070_z100_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi070_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi070_z100_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi070_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorb__xi070__z100",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi070_z100_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi070_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi070_z100_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi070_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorb__xi070__z100",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi070_z100_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi070_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi070_z100_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi070_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorb__xi070__z100",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi070_z100_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi070_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi070_z100_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi070_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorc__xi070__z100",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi070_z100_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi070_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi070_z100_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi070_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorc__xi070__z100",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi070_z100_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi070_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi070_z100_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi070_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorc__xi070__z100",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi070_z100_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi070_z100_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorc__xi070__z100",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi070_z100_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi070_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi070_z100_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi070_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi070_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchora__xi070__z150",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi070_z150_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi070_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi070_z150_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi070_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchora__xi070__z150",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi070_z150_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi070_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi070_z150_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi070_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchora__xi070__z150",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi070_z150_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi070_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi070_z150_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi070_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchora__xi070__z150",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi070_z150_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi070_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi070_z150_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi070_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorb__xi070__z150",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi070_z150_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi070_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi070_z150_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi070_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorb__xi070__z150",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi070_z150_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi070_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi070_z150_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi070_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorb__xi070__z150",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi070_z150_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi070_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi070_z150_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi070_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorb__xi070__z150",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi070_z150_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi070_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi070_z150_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi070_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorc__xi070__z150",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi070_z150_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi070_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi070_z150_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi070_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorc__xi070__z150",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi070_z150_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi070_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi070_z150_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi070_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorc__xi070__z150",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi070_z150_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi070_z150_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorc__xi070__z150",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.7,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi070_z150_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi070_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi070_z150_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi070_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi070_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchora__xi070__z200",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.7,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi070_z200_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi070_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi070_z200_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi070_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchora__xi070__z200",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.7,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi070_z200_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi070_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi070_z200_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi070_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchora__xi070__z200",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.7,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi070_z200_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi070_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi070_z200_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi070_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchora__xi070__z200",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 0.7,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi070_z200_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi070_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi070_z200_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi070_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorb__xi070__z200",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.7,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi070_z200_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi070_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi070_z200_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi070_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorb__xi070__z200",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.7,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi070_z200_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi070_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi070_z200_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi070_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorb__xi070__z200",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.7,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi070_z200_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi070_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi070_z200_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi070_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorb__xi070__z200",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 0.7,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi070_z200_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi070_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi070_z200_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi070_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorc__xi070__z200",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.7,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi070_z200_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi070_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi070_z200_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi070_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorc__xi070__z200",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.7,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi070_z200_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi070_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi070_z200_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi070_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorc__xi070__z200",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.7,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi070_z200_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi070_z200_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi070_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorc__xi070__z200",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 0.7,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi070_z200_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi070_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi070_z200_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi070_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi070_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchora__xi100__z100",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi100_z100_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi100_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi100_z100_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi100_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchora__xi100__z100",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi100_z100_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi100_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi100_z100_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi100_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchora__xi100__z100",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi100_z100_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi100_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi100_z100_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi100_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchora__xi100__z100",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi100_z100_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi100_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi100_z100_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi100_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorb__xi100__z100",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi100_z100_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi100_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi100_z100_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi100_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorb__xi100__z100",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi100_z100_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi100_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi100_z100_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi100_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorb__xi100__z100",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi100_z100_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi100_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi100_z100_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi100_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorb__xi100__z100",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi100_z100_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi100_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi100_z100_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi100_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorc__xi100__z100",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi100_z100_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi100_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi100_z100_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi100_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorc__xi100__z100",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi100_z100_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi100_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi100_z100_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi100_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorc__xi100__z100",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi100_z100_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi100_z100_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorc__xi100__z100",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi100_z100_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi100_z100_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi100_z100_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi100_z100_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi100_z100-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchora__xi100__z150",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi100_z150_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi100_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi100_z150_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi100_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchora__xi100__z150",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi100_z150_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi100_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi100_z150_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi100_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchora__xi100__z150",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi100_z150_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi100_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi100_z150_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi100_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchora__xi100__z150",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi100_z150_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi100_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi100_z150_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi100_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorb__xi100__z150",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi100_z150_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi100_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi100_z150_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi100_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorb__xi100__z150",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi100_z150_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi100_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi100_z150_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi100_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorb__xi100__z150",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi100_z150_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi100_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi100_z150_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi100_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorb__xi100__z150",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi100_z150_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi100_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi100_z150_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi100_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorc__xi100__z150",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi100_z150_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi100_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi100_z150_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi100_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorc__xi100__z150",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi100_z150_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi100_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi100_z150_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi100_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorc__xi100__z150",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi100_z150_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi100_z150_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorc__xi100__z150",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 1.0,
+      "zeta_scale": 1.5,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi100_z150_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi100_z150_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi100_z150_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi100_z150_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi100_z150-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchora__xi100__z200",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 1.0,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi100_z200_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi100_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchora_da25_s035_xi100_z200_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchora_da25_s035_xi100_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchora__xi100__z200",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 1.0,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi100_z200_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi100_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchora_da25_s035_xi100_z200_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchora_da25_s035_xi100_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchora__xi100__z200",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 1.0,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi100_z200_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi100_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchora_da25_s035_xi100_z200_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchora_da25_s035_xi100_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchora__xi100__z200",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 25,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchora",
+      "xi_scale": 1.0,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi100_z200_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi100_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchora_da25_s035_xi100_z200_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchora_da25_s035_xi100_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchora_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchora_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorb__xi100__z200",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 1.0,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi100_z200_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi100_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorb_da10_s050_xi100_z200_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorb_da10_s050_xi100_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorb__xi100__z200",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 1.0,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi100_z200_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi100_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorb_da10_s050_xi100_z200_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorb_da10_s050_xi100_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorb__xi100__z200",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 1.0,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi100_z200_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi100_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorb_da10_s050_xi100_z200_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorb_da10_s050_xi100_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorb__xi100__z200",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 10,
+      "spark_threshold_closure_slope": 0.5,
+      "anchor_id": "anchorb",
+      "xi_scale": 1.0,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi100_z200_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi100_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorb_da10_s050_xi100_z200_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorb_da10_s050_xi100_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorb_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorb_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l1_cell1_baseline__anchorc__xi100__z200",
+      "landscape_id": "l1_cell1_baseline",
+      "landscape_role": "baseline_control",
+      "family_class": "cell1_baseline",
+      "cell": "cell1",
+      "packet_id": "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 1.0,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi100_z200_r1_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi100_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l1_cell1_baseline_anchorc_da50_s035_xi100_z200_r2_700",
+          "execute_case_name": "execute_l1_cell1_baseline_anchorc_da50_s035_xi100_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l2_s6_canonical__anchorc__xi100__z200",
+      "landscape_id": "l2_s6_canonical",
+      "landscape_role": "canonical_periodic",
+      "family_class": "s6_canonical_periodic",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 1.0,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi100_z200_r1_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi100_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l2_s6_canonical_anchorc_da50_s035_xi100_z200_r2_700",
+          "execute_case_name": "execute_l2_s6_canonical_anchorc_da50_s035_xi100_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l3_iii1_bridge__anchorc__xi100__z200",
+      "landscape_id": "l3_iii1_bridge",
+      "landscape_role": "bridge_enhanced_periodic",
+      "family_class": "s6_bridge_enhanced",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 1.0,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi100_z200_r1_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l3_iii1_bridge_anchorc_da50_s035_xi100_z200_r2_700",
+          "execute_case_name": "execute_l3_iii1_bridge_anchorc_da50_s035_xi100_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    },
+    {
+      "condition_id": "l4_z2c_negative__anchorc__xi100__z200",
+      "landscape_id": "l4_z2c_negative",
+      "landscape_role": "negative_conversion_control",
+      "family_class": "s6_negative_conversion_control",
+      "cell": "cell4",
+      "packet_id": "fs0p10-tb0p50-ss0p08-sl0p50::cell4",
+      "init_field": "outputs/landscapes/cell-4-s6-periodic-seam-ring-wave11z-anchorridge062-nx512/init_field.npz",
+      "domain_adapt_interval": 50,
+      "spark_threshold_closure_slope": 0.35,
+      "anchor_id": "anchorc",
+      "xi_scale": 1.0,
+      "zeta_scale": 2.0,
+      "lane_count": 2,
+      "lanes": [
+        {
+          "rerun_id": "r1",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi100_z200_r1_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi100_z200_r1_700"
+        },
+        {
+          "rerun_id": "r2",
+          "prepare_case_name": "prepare_l4_z2c_negative_anchorc_da50_s035_xi100_z200_r2_700",
+          "execute_case_name": "execute_l4_z2c_negative_anchorc_da50_s035_xi100_z200_r2_700"
+        }
+      ],
+      "recommended_prepare_out_root": "outputs/p22/S24f-a2-prepare-anchorc_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "recommended_executehash_out_root": "outputs/p22/S24f-a2-execute-anchorc_xi100_z200-1000steps-<YYYY-MM-DD>-r1",
+      "gate_status": {
+        "A2-G0": "pending",
+        "A2-G1": "pending",
+        "A2-G2": "pending"
+      }
+    }
+  ]
+}

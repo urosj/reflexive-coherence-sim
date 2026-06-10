@@ -1,0 +1,84 @@
+{
+  "schema_name": "P26GFamilyA3MicroSweepBatchSummary",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26g_step_29c",
+  "summary_id": "p26g_family_a3_micro_sweep_batch1_summary_v1",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "static_review_ref": "experiments/configs/p26g_family_a3_micro_sweep_static_review_v1.json",
+  "derivation_record_ref": "experiments/configs/p26g_family_a3_derivation_record_v1.json",
+  "campaign_manifest_ref": "outputs/p26/p26g-family-a3-micro-sweep-batch1-v1/campaign_manifest.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "grid": {
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1
+  },
+  "steps": 600,
+  "seed": 2701,
+  "run_count": 4,
+  "all_runs_passed": true,
+  "control_and_holdout_unchanged": true,
+  "detector_or_threshold_changes": false,
+  "solver_changes": false,
+  "paper25_gate_relaxation": false,
+  "lane_results": {
+    "control": {
+      "event": 0.0,
+      "action": 0.0,
+      "split": 0.0,
+      "normal_form_fit_ok": 0.06,
+      "normal_form_mu_positive": 0.05,
+      "spark_mask_interface_fraction_mean": 0.10150264104207357
+    },
+    "holdout": {
+      "event": 0.0,
+      "action": 0.0,
+      "split": 0.0,
+      "normal_form_fit_ok": 0.07,
+      "normal_form_mu_positive": 0.03166666666666667,
+      "spark_mask_interface_fraction_mean": 0.10000328063964843
+    },
+    "positive_a3_bridge": {
+      "event": 0.09833333333333333,
+      "action": 0.03666666666666667,
+      "split": 0.03666666666666667,
+      "event_windows": 59,
+      "action_windows": 22,
+      "split_windows": 22,
+      "sampled_windows": 600,
+      "normal_form_fit_ok": 0.041666666666666664,
+      "normal_form_mu_positive": 0.03833333333333333,
+      "spark_mask_interface_fraction_mean": 0.10000251134236654,
+      "seed2701_pass": true
+    },
+    "positive_a3_relief": {
+      "event": 0.013333333333333334,
+      "action": 0.0016666666666666668,
+      "split": 0.0016666666666666668,
+      "event_windows": 8,
+      "action_windows": 1,
+      "split_windows": 1,
+      "sampled_windows": 600,
+      "normal_form_fit_ok": 0.04,
+      "normal_form_mu_positive": 0.03333333333333333,
+      "spark_mask_interface_fraction_mean": 0.10000253677368164,
+      "seed2701_pass": true
+    }
+  },
+  "candidate_selection": {
+    "selected_candidate": "positive_a3_bridge",
+    "selection_reason": "Both A3 candidates clear seed 2701 on event/action/split against zero control and holdout. positive_a3_bridge is selected for full validation because it restores Family-A-like action/split persistence while preserving the A2-shape seed-2703 daughter geometry strategy.",
+    "full_validation_required_before_step30": true
+  },
+  "gate_review": {
+    "seed2701_candidate_found": true,
+    "step30_allowed": false,
+    "next_required_action": "run_full_9_run_step29_validation_panel_for_selected_candidate"
+  },
+  "non_claims": [
+    "This is seed-specific discovery evidence only.",
+    "This artifact does not reopen P20 robustness or claim audit.",
+    "The selected candidate must pass the full three-seed baseline panel before Step 30 can proceed."
+  ]
+}

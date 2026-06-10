@@ -1,0 +1,74 @@
+{
+  "aggregate": {
+    "G0_emitted_count": 0,
+    "G1_emitted_count": 0,
+    "G2_emitted_count": 0,
+    "run_count": 1
+  },
+  "claim_boundary": {
+    "G3_G4_not_attempted": true,
+    "G5_G7_not_attempted": true,
+    "aftereffect_claims_emitted": false,
+    "candidate_geometric_learning_claim_emitted": false
+  },
+  "date": "2026-05-13",
+  "manifest_ref": "outputs/p29/step7-replay-harness-smoke-v2/p29_step7_replay_harness_manifest_v1.json",
+  "next_valid_action": {
+    "purpose": "Add region-specific and active-null gates for G3-G4 before any selected-region aftereffect claim.",
+    "step": "29A_step9"
+  },
+  "reports": [
+    "outputs/p29/step8-g0-g2-analyzer-v1/p29_step8_g0_g2_report_seed2701_v1.json"
+  ],
+  "rows": [
+    {
+      "diagnostics": {
+        "G0": {
+          "checkpoint_step": 2,
+          "global_C_mass_S0": 65518.9361063987,
+          "global_C_mass_S1": 59061.97249366688,
+          "global_C_mass_delta": -6456.963612731823,
+          "global_C_mean_abs_delta": 0.10083758144758856,
+          "status": "computed",
+          "support_fraction_S0": 0.47534942626953125,
+          "support_fraction_S1": 0.47534942626953125,
+          "window_satisfied": false
+        },
+        "G1": {
+          "C_response_normalized_mean_abs_delta": 0.1029914911044471,
+          "J_response_normalized_mean_abs_delta": 1.182548496055879,
+          "common_C_steps": [
+            1,
+            2
+          ],
+          "common_J_steps": [
+            1,
+            2
+          ],
+          "max_common_step": 2,
+          "status": "computed",
+          "window_satisfied": false
+        },
+        "G2": {
+          "common_step_count": 2,
+          "reason": "fewer_than_3_common_steps",
+          "status": "unavailable"
+        }
+      },
+      "g_status": {
+        "G0": "unavailable",
+        "G1": "unavailable",
+        "G2": "blocked"
+      },
+      "report": "outputs/p29/step8-g0-g2-analyzer-v1/p29_step8_g0_g2_report_seed2701_v1.json",
+      "seed": 2701
+    }
+  ],
+  "schema_name": "P29Step8G0G2AnalyzerSummary",
+  "schema_version": "1.0.0",
+  "step": "29A_step8",
+  "verdict": {
+    "interpretation": "The analyzer can read Step-7 replay artifacts and compute state/response/operator diagnostics, but the current 2-step smoke does not satisfy declared response windows and emits no Paper-29 aftereffect claim.",
+    "status": "G0_G2_analyzer_validated_window_limited_no_claim_emission"
+  }
+}

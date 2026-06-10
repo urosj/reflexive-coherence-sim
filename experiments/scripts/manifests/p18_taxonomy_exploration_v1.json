@@ -1,0 +1,100 @@
+{
+  "enforce_unique_true_label": true,
+  "label_precedence_order": [
+    "explore_execution_failed",
+    "explore_missing_metrics",
+    "explore_operator_regime_shifted",
+    "explore_baseline_unhealthy",
+    "explore_mechanistically_interesting",
+    "explore_stable_observed"
+  ],
+  "labels": {
+    "explore_baseline_unhealthy": {
+      "all_of": [
+        "signal_explore_baseline_unhealthy"
+      ],
+      "none_of": [
+        "signal_explore_execution_failed",
+        "signal_explore_missing_metrics",
+        "signal_explore_operator_regime_shifted"
+      ],
+      "primary_evidence_key": "campaign_verdict_path",
+      "required_evidence_keys": [
+        "campaign_verdict_path"
+      ]
+    },
+    "explore_execution_failed": {
+      "all_of": [
+        "signal_explore_execution_failed"
+      ],
+      "primary_evidence_key": "stage1_rows_path",
+      "required_evidence_keys": [
+        "stage1_rows_path"
+      ]
+    },
+    "explore_mechanistically_interesting": {
+      "all_of": [
+        "signal_explore_mechanistically_interesting"
+      ],
+      "none_of": [
+        "signal_explore_execution_failed",
+        "signal_explore_missing_metrics",
+        "signal_explore_operator_regime_shifted",
+        "signal_explore_baseline_unhealthy"
+      ],
+      "primary_evidence_key": "scalar_series_path",
+      "required_evidence_keys": [
+        "scalar_series_path"
+      ]
+    },
+    "explore_missing_metrics": {
+      "all_of": [
+        "signal_explore_missing_metrics"
+      ],
+      "none_of": [
+        "signal_explore_execution_failed"
+      ],
+      "primary_evidence_key": "row_result_path",
+      "required_evidence_keys": [
+        "row_result_path"
+      ]
+    },
+    "explore_operator_regime_shifted": {
+      "all_of": [
+        "signal_explore_operator_regime_shifted"
+      ],
+      "none_of": [
+        "signal_explore_execution_failed",
+        "signal_explore_missing_metrics"
+      ],
+      "primary_evidence_key": "operator_verdict_path",
+      "required_evidence_keys": [
+        "operator_verdict_path"
+      ]
+    },
+    "explore_stable_observed": {
+      "all_of": [
+        "signal_explore_stable_observed"
+      ],
+      "none_of": [
+        "signal_explore_execution_failed",
+        "signal_explore_missing_metrics",
+        "signal_explore_operator_regime_shifted",
+        "signal_explore_baseline_unhealthy",
+        "signal_explore_mechanistically_interesting"
+      ],
+      "primary_evidence_key": "row_result_path",
+      "required_evidence_keys": [
+        "row_result_path"
+      ]
+    }
+  },
+  "required_evidence_keys": [
+    "row_result_path",
+    "scalar_series_path",
+    "campaign_verdict_path",
+    "stage1_rows_path"
+  ],
+  "schema_id": "p18_taxonomy_exploration_v1",
+  "taxonomy_policy_id": "p18_taxonomy_exploration_v1"
+}

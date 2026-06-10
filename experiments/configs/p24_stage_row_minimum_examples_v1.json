@@ -1,0 +1,329 @@
+{
+  "schema_id": "p24_stage_row_minimum_examples_schema_v1",
+  "policy_id": "p24_stage_row_minimum_examples_v1",
+  "purpose": "Provide one minimum emitted row example per stage (A-F) to lock naming/shape before runner implementation.",
+  "intent": [
+    "Catch field-name drift before coding full runners.",
+    "Show canonical rule/reason/provenance payload shape.",
+    "Keep stage output contracts teachable to contributors."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Most runner drift is introduced during first row emission. A-F examples provide a concrete target.",
+    "how_to_use": "Use these as fixtures in early runner unit tests and schema validation tests.",
+    "what_not_to_do": "Do not rename fields in runner output without updating this file and the schemas/contracts."
+  },
+  "rows_by_stage": [
+    {
+      "campaign_id": "p24_example_campaign",
+      "stage_id": "A_growth",
+      "startup_context": {
+        "startup_packet_hash": "startup_packet_hash_example",
+        "selected_tier": "extended",
+        "selected_prior_registry_policy_id": "p24_axis1_prior_registry_v1",
+        "selected_prior_band": "p24_axis1_prior_band_a",
+        "selected_comparator_package_id": "p24_cmp_pkg_example_v1",
+        "selected_window_profile": "p24_window_checkpoint_contract_v1",
+        "selected_checkpoint_profile": "p24_window_checkpoint_contract_v1",
+        "policy_bundle_hash": "policy_bundle_hash_example"
+      },
+      "stage_status": "pass",
+      "window_id": "growth_window",
+      "checkpoint_id": "pre_growth",
+      "triggered_pass_rule_ids": ["p24_a_growth_presence_v1"],
+      "triggered_downgrade_rule_ids": [],
+      "triggered_insufficient_evidence_rule_ids": [],
+      "triggered_reason_codes": ["A_GROWTH_PRESENCE_CONFIRMED"],
+      "required_upstream_fields_present_flag": true,
+      "rerun_stability_check_passed_flag": true,
+      "canonicalization_profile_id": "p24_stage_canonicalization_v1",
+      "comparator_package_id": "p24_cmp_pkg_example_v1",
+      "comparator_family_ids_present": [
+        "baseline_neutral",
+        "neighbor_failure",
+        "adapt_pair",
+        "candidate_vs_near_miss"
+      ],
+      "comparator_match_group_id": "cmp_group_a_growth",
+      "comparator_delta_ref": "cmp_delta_a_growth",
+      "comparator_minimum_set_satisfied_flag": true,
+      "expansion_wave_id": "wave_001",
+      "expansion_action": "deepen_current_band",
+      "branch_status": "active",
+      "search_budget_profile_id": "p24_search_budget_profile_v1",
+      "expansion_step_index": 1,
+      "inside_prior_band_flag": true,
+      "prior_band_exit_reason_code": "none",
+      "prior_source_ids": [
+        "p14",
+        "p18",
+        "p19"
+      ],
+      "stage_input_provenance": {
+        "source_artifacts": ["p23_taxonomy_readout_rows_v1", "p23_p1f_reinforcement_observer_rows_v1"],
+        "source_fields_used": ["support_component_count", "reinforce_support_area_obs"],
+        "policy_ids": ["p24_stage_gate_contract_v1"]
+      },
+      "stage_row_digest": "example_digest_a"
+    },
+    {
+      "campaign_id": "p24_example_campaign",
+      "stage_id": "B_maturation",
+      "startup_context": {
+        "startup_packet_hash": "startup_packet_hash_example",
+        "selected_tier": "extended",
+        "selected_prior_registry_policy_id": "p24_axis1_prior_registry_v1",
+        "selected_prior_band": "p24_axis1_prior_band_a",
+        "selected_comparator_package_id": "p24_cmp_pkg_example_v1",
+        "selected_window_profile": "p24_window_checkpoint_contract_v1",
+        "selected_checkpoint_profile": "p24_window_checkpoint_contract_v1",
+        "policy_bundle_hash": "policy_bundle_hash_example"
+      },
+      "stage_status": "pass",
+      "window_id": "maturation_window",
+      "checkpoint_id": "mature_parent",
+      "triggered_pass_rule_ids": ["p24_b_persistence_and_structure_v1"],
+      "triggered_downgrade_rule_ids": [],
+      "triggered_insufficient_evidence_rule_ids": [],
+      "triggered_reason_codes": ["B_MATURATION_CONFIRMED"],
+      "required_upstream_fields_present_flag": true,
+      "rerun_stability_check_passed_flag": true,
+      "canonicalization_profile_id": "p24_stage_canonicalization_v1",
+      "comparator_package_id": "p24_cmp_pkg_example_v1",
+      "comparator_family_ids_present": [
+        "baseline_neutral",
+        "neighbor_failure",
+        "adapt_pair",
+        "candidate_vs_near_miss"
+      ],
+      "comparator_match_group_id": "cmp_group_b_maturation",
+      "comparator_delta_ref": "cmp_delta_b_maturation",
+      "comparator_minimum_set_satisfied_flag": true,
+      "expansion_wave_id": "wave_001",
+      "expansion_action": "deepen_current_band",
+      "branch_status": "active",
+      "search_budget_profile_id": "p24_search_budget_profile_v1",
+      "expansion_step_index": 1,
+      "inside_prior_band_flag": true,
+      "prior_band_exit_reason_code": "none",
+      "prior_source_ids": [
+        "p14",
+        "p18",
+        "p19"
+      ],
+      "stage_input_provenance": {
+        "source_artifacts": ["p23_taxonomy_readout_rows_v1", "p23_primitive_composition_observer_v3_rows_v1"],
+        "source_fields_used": ["taxonomy_shape_class", "primitive_ridge_wall_count"],
+        "policy_ids": ["p24_stage_gate_contract_v1"]
+      },
+      "stage_row_digest": "example_digest_b"
+    },
+    {
+      "campaign_id": "p24_example_campaign",
+      "stage_id": "C_differentiation",
+      "startup_context": {
+        "startup_packet_hash": "startup_packet_hash_example",
+        "selected_tier": "extended",
+        "selected_prior_registry_policy_id": "p24_axis1_prior_registry_v1",
+        "selected_prior_band": "p24_axis1_prior_band_a",
+        "selected_comparator_package_id": "p24_cmp_pkg_example_v1",
+        "selected_window_profile": "p24_window_checkpoint_contract_v1",
+        "selected_checkpoint_profile": "p24_window_checkpoint_contract_v1",
+        "policy_bundle_hash": "policy_bundle_hash_example"
+      },
+      "stage_status": "pass",
+      "window_id": "differentiation_window",
+      "checkpoint_id": "pre_bifurcation",
+      "triggered_pass_rule_ids": ["p24_c_differentiation_present_v1"],
+      "triggered_downgrade_rule_ids": [],
+      "triggered_insufficient_evidence_rule_ids": [],
+      "triggered_reason_codes": ["C_DIFFERENTIATION_CONFIRMED"],
+      "required_upstream_fields_present_flag": true,
+      "rerun_stability_check_passed_flag": true,
+      "canonicalization_profile_id": "p24_stage_canonicalization_v1",
+      "comparator_package_id": "p24_cmp_pkg_example_v1",
+      "comparator_family_ids_present": [
+        "baseline_neutral",
+        "neighbor_failure",
+        "adapt_pair",
+        "candidate_vs_near_miss"
+      ],
+      "comparator_match_group_id": "cmp_group_c_differentiation",
+      "comparator_delta_ref": "cmp_delta_c_differentiation",
+      "comparator_minimum_set_satisfied_flag": true,
+      "expansion_wave_id": "wave_002",
+      "expansion_action": "widen_local",
+      "branch_status": "active",
+      "search_budget_profile_id": "p24_search_budget_profile_v1",
+      "expansion_step_index": 2,
+      "inside_prior_band_flag": false,
+      "prior_band_exit_reason_code": "axis_I_radius_increase",
+      "prior_source_ids": [
+        "p14",
+        "p18",
+        "p19"
+      ],
+      "stage_input_provenance": {
+        "source_artifacts": ["p23_taxonomy_readout_rows_v1", "p23_primitive_composition_observer_v3_rows_v1"],
+        "source_fields_used": ["taxonomy_shape_class", "primitive_valley_channel_count"],
+        "policy_ids": ["p24_stage_gate_contract_v1"]
+      },
+      "stage_row_digest": "example_digest_c"
+    },
+    {
+      "campaign_id": "p24_example_campaign",
+      "stage_id": "D_bifurcation_activation",
+      "startup_context": {
+        "startup_packet_hash": "startup_packet_hash_example",
+        "selected_tier": "extended",
+        "selected_prior_registry_policy_id": "p24_axis1_prior_registry_v1",
+        "selected_prior_band": "p24_axis1_prior_band_a",
+        "selected_comparator_package_id": "p24_cmp_pkg_example_v1",
+        "selected_window_profile": "p24_window_checkpoint_contract_v1",
+        "selected_checkpoint_profile": "p24_window_checkpoint_contract_v1",
+        "policy_bundle_hash": "policy_bundle_hash_example"
+      },
+      "stage_status": "pass",
+      "window_id": "bifurcation_onset_window",
+      "checkpoint_id": "immediate_post_bifurcation",
+      "triggered_pass_rule_ids": ["p24_d_semantic_bifurcation_active_v1"],
+      "triggered_downgrade_rule_ids": [],
+      "triggered_insufficient_evidence_rule_ids": [],
+      "triggered_reason_codes": ["D_BIFURCATION_ACTIVATION_CONFIRMED"],
+      "required_upstream_fields_present_flag": true,
+      "rerun_stability_check_passed_flag": true,
+      "canonicalization_profile_id": "p24_stage_canonicalization_v1",
+      "comparator_package_id": "p24_cmp_pkg_example_v1",
+      "comparator_family_ids_present": [
+        "baseline_neutral",
+        "neighbor_failure",
+        "adapt_pair",
+        "candidate_vs_near_miss"
+      ],
+      "comparator_match_group_id": "cmp_group_d_bifurcation",
+      "comparator_delta_ref": "cmp_delta_d_bifurcation",
+      "comparator_minimum_set_satisfied_flag": true,
+      "expansion_wave_id": "wave_002",
+      "expansion_action": "widen_local",
+      "branch_status": "active",
+      "search_budget_profile_id": "p24_search_budget_profile_v1",
+      "expansion_step_index": 2,
+      "inside_prior_band_flag": false,
+      "prior_band_exit_reason_code": "axis_I_radius_increase",
+      "prior_source_ids": [
+        "p14",
+        "p18",
+        "p19"
+      ],
+      "stage_input_provenance": {
+        "source_artifacts": ["p22_j7_conservation_observer_closure_rows_v1", "p23_taxonomy_readout_rows_v1"],
+        "source_fields_used": ["split_executed_count", "taxonomy_shape_class"],
+        "policy_ids": ["p24_stage_gate_contract_v1"]
+      },
+      "stage_row_digest": "example_digest_d"
+    },
+    {
+      "campaign_id": "p24_example_campaign",
+      "stage_id": "E_redistribution_outcome",
+      "startup_context": {
+        "startup_packet_hash": "startup_packet_hash_example",
+        "selected_tier": "extended",
+        "selected_prior_registry_policy_id": "p24_axis1_prior_registry_v1",
+        "selected_prior_band": "p24_axis1_prior_band_a",
+        "selected_comparator_package_id": "p24_cmp_pkg_example_v1",
+        "selected_window_profile": "p24_window_checkpoint_contract_v1",
+        "selected_checkpoint_profile": "p24_window_checkpoint_contract_v1",
+        "policy_bundle_hash": "policy_bundle_hash_example"
+      },
+      "stage_status": "pass",
+      "window_id": "redistribution_window",
+      "checkpoint_id": "late_redistribution",
+      "triggered_pass_rule_ids": ["p24_e_redistribution_success_v1"],
+      "triggered_downgrade_rule_ids": [],
+      "triggered_insufficient_evidence_rule_ids": [],
+      "triggered_reason_codes": ["E_REDISTRIBUTION_SUCCESS_CONFIRMED"],
+      "required_upstream_fields_present_flag": true,
+      "rerun_stability_check_passed_flag": true,
+      "canonicalization_profile_id": "p24_stage_canonicalization_v1",
+      "comparator_package_id": "p24_cmp_pkg_example_v1",
+      "comparator_family_ids_present": [
+        "baseline_neutral",
+        "neighbor_failure",
+        "adapt_pair",
+        "candidate_vs_near_miss"
+      ],
+      "comparator_match_group_id": "cmp_group_e_redistribution",
+      "comparator_delta_ref": "cmp_delta_e_redistribution",
+      "comparator_minimum_set_satisfied_flag": true,
+      "expansion_wave_id": "wave_002",
+      "expansion_action": "freeze_band_for_deep_study",
+      "branch_status": "band_frozen_for_deepening",
+      "search_budget_profile_id": "p24_search_budget_profile_v1",
+      "expansion_step_index": 2,
+      "inside_prior_band_flag": false,
+      "prior_band_exit_reason_code": "axis_I_radius_increase",
+      "prior_source_ids": [
+        "p14",
+        "p18",
+        "p19"
+      ],
+      "stage_input_provenance": {
+        "source_artifacts": ["p23_taxonomy_readout_rows_v1", "p23_p1f_reinforcement_regime_summary_v1"],
+        "source_fields_used": ["division_like_separation_audit_status", "reinforcement_panel_agreement_status"],
+        "policy_ids": ["p24_stage_gate_contract_v1", "p24_redistribution_contract_v1"]
+      },
+      "stage_row_digest": "example_digest_e"
+    },
+    {
+      "campaign_id": "p24_example_campaign",
+      "stage_id": "F_strong_persistence_autonomy",
+      "startup_context": {
+        "startup_packet_hash": "startup_packet_hash_example",
+        "selected_tier": "extended",
+        "selected_prior_registry_policy_id": "p24_axis1_prior_registry_v1",
+        "selected_prior_band": "p24_axis1_prior_band_a",
+        "selected_comparator_package_id": "p24_cmp_pkg_example_v1",
+        "selected_window_profile": "p24_window_checkpoint_contract_v1",
+        "selected_checkpoint_profile": "p24_window_checkpoint_contract_v1",
+        "policy_bundle_hash": "policy_bundle_hash_example"
+      },
+      "stage_status": "insufficient_evidence",
+      "window_id": "persistence_window",
+      "checkpoint_id": "persistence_tail",
+      "triggered_pass_rule_ids": [],
+      "triggered_downgrade_rule_ids": [],
+      "triggered_insufficient_evidence_rule_ids": ["p24_f_tail_insufficient_v1"],
+      "triggered_reason_codes": ["F_PERSISTENCE_TAIL_TOO_SHORT"],
+      "required_upstream_fields_present_flag": true,
+      "rerun_stability_check_passed_flag": true,
+      "canonicalization_profile_id": "p24_stage_canonicalization_v1",
+      "comparator_package_id": "p24_cmp_pkg_example_v1",
+      "comparator_family_ids_present": [
+        "baseline_neutral",
+        "neighbor_failure",
+        "adapt_pair",
+        "candidate_vs_near_miss"
+      ],
+      "comparator_match_group_id": "cmp_group_f_persistence",
+      "comparator_delta_ref": "cmp_delta_f_persistence",
+      "comparator_minimum_set_satisfied_flag": true,
+      "expansion_wave_id": "wave_003",
+      "expansion_action": "rollback_prior_band",
+      "branch_status": "rollback_pending",
+      "search_budget_profile_id": "p24_search_budget_profile_v1",
+      "expansion_step_index": 3,
+      "inside_prior_band_flag": true,
+      "prior_band_exit_reason_code": "none",
+      "prior_source_ids": [
+        "p14",
+        "p18",
+        "p19"
+      ],
+      "stage_input_provenance": {
+        "source_artifacts": ["p23_persistence_remerge_summary_v1", "p23_daughter_localization_summary_v1"],
+        "source_fields_used": ["persistence_metrics", "daughter_localization_metrics"],
+        "policy_ids": ["p24_stage_gate_contract_v1"]
+      },
+      "stage_row_digest": "example_digest_f"
+    }
+  ]
+}

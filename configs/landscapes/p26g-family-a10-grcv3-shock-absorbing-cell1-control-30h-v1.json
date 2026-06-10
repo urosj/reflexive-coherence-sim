@@ -1,0 +1,135 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26G Family A10 GRCV3 Shock-Absorbing Cell-1 Control 30H v1",
+    "author": "Paper-26G Step-30H retained-control perturbation-buffer repair",
+    "date": "2026-05-08",
+    "description": "Shock-absorbing repair of the Step-30F asymmetric cell-1-equivalent retained control. The design preserves one carrier, one nucleus-like region, and one envelope-like boundary, but adds a continuous low-contrast buffer/sheath and weak counter-pressure support to redistribute perturbation loading instead of allowing the field to form two Route-B-legible support lobes.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "intact_asymmetric_cytoplasm_carrier",
+      "parent": null,
+      "center": [0.5, 0.5],
+      "radius": 0.335,
+      "coherence": 0.765
+    },
+    {
+      "type": "ridge",
+      "name": "elastic_plasma_membrane",
+      "parent": "intact_asymmetric_cytoplasm_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.335,
+      "outer_radius": 0.374,
+      "interior_coherence": 0.765,
+      "exterior_coherence": 0.18,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.11,
+      "orientation_deg": 29.0,
+      "angular_modulation_amplitude": 0.045,
+      "angular_modulation_phase_deg": 210.0
+    },
+    {
+      "type": "ridge",
+      "name": "outer_pressure_absorbing_sheath",
+      "parent": "intact_asymmetric_cytoplasm_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.374,
+      "outer_radius": 0.424,
+      "interior_coherence": 0.70,
+      "exterior_coherence": 0.30,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.06,
+      "orientation_deg": -58.0,
+      "angular_modulation_amplitude": 0.035,
+      "angular_modulation_phase_deg": 35.0
+    },
+    {
+      "type": "basin",
+      "name": "contained_nucleus_role_region",
+      "parent": "intact_asymmetric_cytoplasm_carrier",
+      "center": [0.490, 0.526],
+      "radius": 0.101,
+      "coherence": 0.835
+    },
+    {
+      "type": "ridge",
+      "name": "compliant_nuclear_envelope",
+      "parent": "contained_nucleus_role_region",
+      "ridge_type": "boundary",
+      "inner_radius": 0.101,
+      "outer_radius": 0.165,
+      "interior_coherence": 0.835,
+      "exterior_coherence": 0.745,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.06,
+      "orientation_deg": -18.0,
+      "angular_modulation_amplitude": 0.018,
+      "angular_modulation_phase_deg": 35.0
+    },
+    {
+      "type": "basin",
+      "name": "weak_counter_pressure_support",
+      "parent": "intact_asymmetric_cytoplasm_carrier",
+      "center": [0.540, 0.462],
+      "radius": 0.078,
+      "coherence": 0.755
+    },
+    {
+      "type": "ridge",
+      "name": "counter_pressure_diffusion_band",
+      "parent": "weak_counter_pressure_support",
+      "ridge_type": "internal",
+      "inner_radius": 0.078,
+      "outer_radius": 0.145,
+      "interior_coherence": 0.755,
+      "exterior_coherence": 0.735,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.18,
+      "orientation_deg": 43.0,
+      "angular_modulation_amplitude": 0.018,
+      "angular_modulation_phase_deg": 240.0
+    }
+  ]
+}

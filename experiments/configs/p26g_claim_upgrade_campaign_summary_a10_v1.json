@@ -1,0 +1,124 @@
+{
+  "schema_name": "P26GClaimUpgradeCampaignSummaryA10",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30b",
+  "summary_id": "p26g_claim_upgrade_campaign_summary_a10_v1",
+  "purpose": "Evaluate A10 basin-ecology Route-B positive under the full Step-30 minimal P20 perturbation robustness panel after retained baseline validation passed.",
+  "active_family": "family_a10_basin_ecology",
+  "baseline_validation_ref": "experiments/configs/p26g_family_a10_retained_baseline_summary_v1.json",
+  "positive_robustness_ref": "experiments/configs/p26g_family_a10_positive_robustness_screen_summary_v1.json",
+  "campaign_manifest_ref": "outputs/p26/p26g-step30-b-a10-basin-ecology-p20-robustness-v1/campaign_manifest.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "grid": {
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1
+  },
+  "steps": 600,
+  "seeds": [2701, 2702, 2703],
+  "lanes": ["control", "positive", "holdout"],
+  "perturbations": [-0.025, 0.05],
+  "run_count": 18,
+  "all_runs_passed": true,
+  "runtime_scope": {
+    "topology_changed": false,
+    "c0_amplitude_only_perturbation": true,
+    "appendix_c_event_action_split_gates_same_as_step19_2": true,
+    "v_guard_claim_gate_enabled": true,
+    "solver_or_detector_semantics_changed": false
+  },
+  "perturbation_results": {
+    "minus025": {
+      "perturbation": -0.025,
+      "seed_results": {
+        "2701": {
+          "control": {"event": 0.006666666666666667, "action": 0.0, "split": 0.0},
+          "positive": {"event": 0.10166666666666667, "action": 0.03833333333333333, "split": 0.03833333333333333},
+          "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive_minus_holdout": {"event": 0.10166666666666667, "action": 0.03833333333333333, "split": 0.03833333333333333},
+          "seed_discrimination_pass": true,
+          "control_leakage_observed": true
+        },
+        "2702": {
+          "control": {"event": 0.01, "action": 0.008333333333333333, "split": 0.008333333333333333},
+          "positive": {"event": 0.013333333333333334, "action": 0.0033333333333333335, "split": 0.0033333333333333335},
+          "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive_minus_holdout": {"event": 0.013333333333333334, "action": 0.0033333333333333335, "split": 0.0033333333333333335},
+          "seed_discrimination_pass": true,
+          "control_leakage_observed": true,
+          "control_exceeds_positive_action_split": true
+        },
+        "2703": {
+          "control": {"event": 0.006666666666666667, "action": 0.0016666666666666668, "split": 0.0016666666666666668},
+          "positive": {"event": 0.10166666666666667, "action": 0.03166666666666667, "split": 0.03166666666666667},
+          "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive_minus_holdout": {"event": 0.10166666666666667, "action": 0.03166666666666667, "split": 0.03166666666666667},
+          "seed_discrimination_pass": true,
+          "control_leakage_observed": true
+        }
+      },
+      "positive_beats_holdout_seed_count": 3,
+      "control_leakage_seeds": [2701, 2702, 2703],
+      "candidate_support_pass": false,
+      "diagnosis": "Negative amplitude perturbation preserves positive-over-holdout discrimination for A10, but retained control leaks on all three seeds. Seed 2702 is especially thin: retained control action/split exceeds positive action/split even though positive still beats holdout."
+    },
+    "plus050": {
+      "perturbation": 0.05,
+      "seed_results": {
+        "2701": {
+          "control": {"event": 0.01, "action": 0.005, "split": 0.005},
+          "positive": {"event": 0.09833333333333333, "action": 0.02666666666666667, "split": 0.02666666666666667},
+          "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive_minus_holdout": {"event": 0.09833333333333333, "action": 0.02666666666666667, "split": 0.02666666666666667},
+          "seed_discrimination_pass": true,
+          "control_leakage_observed": true
+        },
+        "2702": {
+          "control": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive": {"event": 0.03333333333333333, "action": 0.011666666666666667, "split": 0.011666666666666667},
+          "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive_minus_holdout": {"event": 0.03333333333333333, "action": 0.011666666666666667, "split": 0.011666666666666667},
+          "seed_discrimination_pass": true,
+          "control_leakage_observed": false
+        },
+        "2703": {
+          "control": {"event": 0.0033333333333333335, "action": 0.0, "split": 0.0},
+          "positive": {"event": 0.09833333333333333, "action": 0.02666666666666667, "split": 0.02666666666666667},
+          "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive_minus_holdout": {"event": 0.09833333333333333, "action": 0.02666666666666667, "split": 0.02666666666666667},
+          "seed_discrimination_pass": true,
+          "control_leakage_observed": true
+        }
+      },
+      "positive_beats_holdout_seed_count": 3,
+      "control_leakage_seeds": [2701, 2703],
+      "candidate_support_pass": false,
+      "diagnosis": "Positive amplitude perturbation preserves positive-over-holdout discrimination for A10, but retained control leaks on seeds 2701 and 2703."
+    }
+  },
+  "step30_gate_review": {
+    "p20_robustness_does_not_reverse_positive_vs_holdout_discrimination": true,
+    "p20_robustness_does_not_introduce_material_control_leakage": false,
+    "holdout_remains_zero_all_perturbations": true,
+    "positive_lane_remains_detector_legible_all_perturbations": true,
+    "candidate_support_review_ready": false,
+    "step31_allowed": false,
+    "classification": "claim_upgrade_blocked_by_retained_control_leakage_after_positive_discrimination_pass",
+    "primary_blocker": "retained_control_leakage_under_p20_perturbation",
+    "secondary_observation": "positive_margin_thin_minus025_seed2702",
+    "interpretation": "A10 improves materially over the earlier A4 Step-30 result: positive-over-holdout discrimination is preserved for every seed and both perturbations, and the holdout remains zero. The claim-upgrade blocker is now retained-control leakage under amplitude perturbation, not positive-lane dropout or holdout leakage."
+  },
+  "primary_findings": [
+    "All 18 A10 Step-30B CUDA runs completed successfully.",
+    "A10 positive beats holdout on event/action/split for all seeds under both -2.5% and +5% C0 amplitude perturbations.",
+    "Holdout remains zero on event/action/split for all seeds and perturbations.",
+    "Retained control leaks under perturbation: all three seeds leak at -2.5%, and seeds 2701/2703 leak at +5%.",
+    "The remaining blocker is retained-control leakage; A10 fixes the positive-lane robustness failure that blocked earlier Family-A variants."
+  ],
+  "non_claims": [
+    "Step 30B does not permit claim upgrade because retained-control leakage violates the P20 robustness gate.",
+    "Step 30B does not prove collapse, commitment, formal spark, semantic transfer, or graph-equivalent event semantics.",
+    "No detector, solver, topology, runtime-gate, or Paper-25 claim-boundary change was introduced."
+  ]
+}

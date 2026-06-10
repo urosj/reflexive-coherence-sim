@@ -1,0 +1,426 @@
+{
+  "check_pass_count": 8,
+  "check_total_count": 8,
+  "checks": {
+    "analysis_only": true,
+    "claim_boundary_recorded": true,
+    "code_anchors_sufficient": true,
+    "code_sources_found": true,
+    "source_60b_loaded": true,
+    "source_60e_loaded": true,
+    "theory_anchors_sufficient": true,
+    "theory_sources_found": true
+  },
+  "date": "2026-06-01",
+  "diagnostics": {
+    "code_anchor_count": 11,
+    "theory_anchor_count": 9
+  },
+  "intro": "Step 60F answers the question raised after the long Gaussian/blob validation:\ndoes the theory and implementation imply that spread-area coherence/mass is\nconcentration-prone?\n\nThe synthesis is analysis-only. It does not try to promote a basin, identity,\nor durable object. It asks whether the Step 60E result should be treated as an\naccident of one run family or as the expected behavior of the RC PDE\nimplementation under the current v22/v23 substrate.\n\nThe answer is source-mode aware but direct: broad smooth support is not, by\nitself, a durable RC object. The papers predict that non-uniform coherence\nredistributes through C-weighted flux, gradient/curvature feedback, and\nself-reinforcing attractor wells. The code implements that expectation through\nC-weighted transport, metric feedback from C/gradC/J, nonnegative projection\nback through existing C support, and separate metric/readback traces that can\noutlive the concentrated C peak as a body or ghost.\n",
+  "phase_status": "completed_analysis_only_theory_code_concentration_synthesis",
+  "post_result_classification": {
+    "central_synthesis": "Spread-area coherence/mass is expected to be concentration-prone in the current RC PDE implementation. The theory predicts conserved coherence redistribution, gradient amplification, and self-reinforcing attractor wells; v22/v23 implement C-weighted flux, C/gradC/J metric feedback, and C-proportional mass projection. Step 60E then shows that smooth Gaussian support under the Step 47 E4 envelope either begins the observed window already concentration-prone or reaches a delayed concentration turning point, while Step 60B shows broad metric ghost support around concentrated C peaks in accessible P30 dumps.",
+    "code_anchor_lines": {
+      "adaptive_domain": [
+        {
+          "context": "def step_domain(C, g_xx, g_xy, g_yy, I_cont, I_tensor, n_active, target_mass, step):",
+          "line": 7480,
+          "pattern": "def step_domain",
+          "source": "simulations/active/simulation-v22-cuda.py"
+        },
+        {
+          "context": "def step_domain(C, g_xx, g_xy, g_yy, I_cont, I_tensor, n_active, target_mass, step):",
+          "line": 8934,
+          "pattern": "def step_domain",
+          "source": "simulations/active/simulation-v23-cuda.py"
+        }
+      ],
+      "c_grad_flux_metric_feedback": [
+        {
+          "context": "K_xx = lam_pot*C*g_xx + grad_term_xx + id_term_xx + rb_term_xx",
+          "line": 4267,
+          "pattern": "K_xx = lam_pot*C*g_xx",
+          "source": "simulations/active/simulation-v22-cuda.py"
+        },
+        {
+          "context": "K_xx = lam_pot*C*g_xx + grad_term_xx + id_term_xx + rb_term_xx",
+          "line": 4729,
+          "pattern": "K_xx = lam_pot*C*g_xx",
+          "source": "simulations/active/simulation-v23-cuda.py"
+        }
+      ],
+      "c_weighted_flux": [
+        {
+          "context": "Jx = C * (g_xx*v_up + g_xy*v_vp)",
+          "line": 4052,
+          "pattern": "Jx = C *",
+          "source": "simulations/active/simulation-v22-cuda.py"
+        },
+        {
+          "context": "Jx = C * (g_xx*v_up + g_xy*v_vp)",
+          "line": 4510,
+          "pattern": "Jx = C *",
+          "source": "simulations/active/simulation-v23-cuda.py"
+        }
+      ],
+      "c_weighted_projection": [
+        {
+          "context": "weight = torch.where(C > 0.0, C, torch.tensor(1e-12, device=device))",
+          "line": 4554,
+          "pattern": "weight = torch.where(C > 0.0",
+          "source": "simulations/active/simulation-v22-cuda.py"
+        },
+        {
+          "context": "weight = torch.where(C > 0.0, C, torch.tensor(1e-12, device=device))",
+          "line": 5016,
+          "pattern": "weight = torch.where(C > 0.0",
+          "source": "simulations/active/simulation-v23-cuda.py"
+        }
+      ],
+      "chemical_potential": [
+        {
+          "context": "def delta_P_over_delta_C(C, g_xx, g_xy, g_yy, spark_mask, I_sum):",
+          "line": 3942,
+          "pattern": "def delta_P_over_delta_C",
+          "source": "simulations/active/simulation-v22-cuda.py"
+        },
+        {
+          "context": "def delta_P_over_delta_C(C, g_xx, g_xy, g_yy, spark_mask, I_sum):",
+          "line": 4400,
+          "pattern": "def delta_P_over_delta_C",
+          "source": "simulations/active/simulation-v23-cuda.py"
+        }
+      ],
+      "chemical_potential_phi": [
+        {
+          "context": "phi = -kappa_grad * laplace_B + dV",
+          "line": 3958,
+          "pattern": "phi = -kappa_grad * laplace_B + dV",
+          "source": "simulations/active/simulation-v22-cuda.py"
+        },
+        {
+          "context": "phi = -kappa_grad * laplace_B + dV",
+          "line": 4416,
+          "pattern": "phi = -kappa_grad * laplace_B + dV",
+          "source": "simulations/active/simulation-v23-cuda.py"
+        }
+      ],
+      "flux": [
+        {
+          "context": "def compute_flux(",
+          "line": 3983,
+          "pattern": "def compute_flux",
+          "source": "simulations/active/simulation-v22-cuda.py"
+        },
+        {
+          "context": "def compute_flux(",
+          "line": 4441,
+          "pattern": "def compute_flux",
+          "source": "simulations/active/simulation-v23-cuda.py"
+        }
+      ],
+      "mass_projection": [
+        {
+          "context": "def project_to_invariant(C, g_xx, g_xy, g_yy, target_mass):",
+          "line": 4542,
+          "pattern": "def project_to_invariant",
+          "source": "simulations/active/simulation-v22-cuda.py"
+        },
+        {
+          "context": "def project_to_invariant(C, g_xx, g_xy, g_yy, target_mass):",
+          "line": 5004,
+          "pattern": "def project_to_invariant",
+          "source": "simulations/active/simulation-v23-cuda.py"
+        }
+      ],
+      "metric_update": [
+        {
+          "context": "def update_metric_from_K(C, Jx, Jy, g_xx, g_xy, g_yy, I_sum):",
+          "line": 4209,
+          "pattern": "def update_metric_from_K",
+          "source": "simulations/active/simulation-v22-cuda.py"
+        },
+        {
+          "context": "def update_metric_from_K(C, Jx, Jy, g_xx, g_xy, g_yy, I_sum):",
+          "line": 4671,
+          "pattern": "def update_metric_from_K",
+          "source": "simulations/active/simulation-v23-cuda.py"
+        }
+      ],
+      "potential": [
+        {
+          "context": "def Vprime_base(C):",
+          "line": 3611,
+          "pattern": "def Vprime_base",
+          "source": "simulations/active/simulation-v22-cuda.py"
+        },
+        {
+          "context": "def Vprime_base(C):",
+          "line": 4069,
+          "pattern": "def Vprime_base",
+          "source": "simulations/active/simulation-v23-cuda.py"
+        }
+      ],
+      "rk2_clamp_projection_loop": [
+        {
+          "context": "def rk2_step(",
+          "line": 4563,
+          "pattern": "def rk2_step",
+          "source": "simulations/active/simulation-v22-cuda.py"
+        },
+        {
+          "context": "def rk2_step(",
+          "line": 5025,
+          "pattern": "def rk2_step",
+          "source": "simulations/active/simulation-v23-cuda.py"
+        }
+      ]
+    },
+    "diagnostic_translation": {
+      "candidate_object": "active_body_coupled_transport_relation_with_turning_point_margin",
+      "necessary_distinction": "active_body_vs_metric_readback_ghost",
+      "replicability_requirement": "The relation must have margin against concentration turning points and hardware/event bifurcation sensitivity, not merely pass at one selected endpoint.",
+      "wrong_object": "broad_area_mass_or_shape_as_durability"
+    },
+    "durability_implication": "A durable/replicable pattern over bifurcations should not be sought as spread mass that resists concentration. It should be sought as a regime relation that keeps the body C-active, transport-authoritative, source/phase-coupled, and able to regenerate support after concentration pressure or domain/event bifurcation.",
+    "evidence_join": {
+      "step60b_class": "accessible_field_dumps_support_concentration_body_ghost_fingerprint",
+      "step60b_concentration_fraction": 0.984375,
+      "step60b_ghost_fraction": 1.0,
+      "step60e_class": "long_step47_envelope_gaussian_relaxation_shows_delayed_concentration_turning_point",
+      "step60e_class_counts": {
+        "already_concentrated_at_first_observed_sample": 6,
+        "delayed_concentration_turning_point_observed": 3
+      },
+      "step60e_controlled_gaussian_first_sample_concentration_rows": 6,
+      "step60e_legacy_blob_delayed_turning_rows": 3
+    },
+    "mechanistic_chain": [
+      {
+        "code_basis": [
+          "mass_projection",
+          "c_weighted_projection"
+        ],
+        "id": "TC1_conservation_implies_redistribution_not_disappearance",
+        "statement": "The theory conserves total coherence, so a broad field does not simply dissipate away. Local decreases must be balanced by increases elsewhere, making concentration a natural redistribution mode when gradients exist.",
+        "theory_basis": [
+          "rc_continuity",
+          "uniformity_not_attractor"
+        ]
+      },
+      {
+        "code_basis": [
+          "flux",
+          "c_weighted_flux"
+        ],
+        "id": "TC2_c_weighted_flux_gives_peaks_transport_authority",
+        "statement": "Flux is C-weighted in theory and implementation. Once a region becomes higher-C, it has more transport authority than the broad low-amplitude body, so support can feed the peak rather than remain evenly distributed.",
+        "theory_basis": [
+          "rc_flux_definition",
+          "gradient_amplification"
+        ]
+      },
+      {
+        "code_basis": [
+          "metric_update",
+          "c_grad_flux_metric_feedback"
+        ],
+        "id": "TC3_gradient_and_flux_write_geometry",
+        "statement": "C, gradC, and J enter the coherence tensor/metric feedback. This makes interfaces and flux paths geometry-producing surfaces, not passive byproducts.",
+        "theory_basis": [
+          "rc_tensor_definition",
+          "self_reinforcing_attractor"
+        ]
+      },
+      {
+        "code_basis": [
+          "metric_update"
+        ],
+        "id": "TC4_metric_readback_can_outlive_c_body",
+        "statement": "Because metric/readback support is updated as a separate geometry field, the simulator can leave a broad footprint after C authority has concentrated. This is the peak/body/ghost split seen in Step 60B and 60E.",
+        "theory_basis": [
+          "rc_tensor_definition"
+        ]
+      },
+      {
+        "code_basis": [
+          "rk2_clamp_projection_loop",
+          "adaptive_domain"
+        ],
+        "id": "TC5_uniform_spread_mass_is_not_a_native_stability_condition",
+        "statement": "The theory explicitly rejects uniform flattening as a stable attractor, and the code has no special preservation rule for smooth Gaussian support. A durable object must therefore be an active transport-coupled relation, not a wide initialized mass shape.",
+        "theory_basis": [
+          "uniformity_not_attractor",
+          "coherence_toy_seed_accumulation"
+        ]
+      },
+      {
+        "code_basis": [
+          "adaptive_domain",
+          "metric_update"
+        ],
+        "id": "TC6_one_field_rc_does_not_guarantee_recurrent_multiplication",
+        "statement": "The theory permits differentiation and branching pressure, but one-field RC does not by itself guarantee reusable identity multiplication. Recurrent durability needs additional active support conditions, not only concentration.",
+        "theory_basis": [
+          "one_field_not_fractal_reproduction",
+          "non_uniform_branching"
+        ]
+      }
+    ],
+    "next_step": {
+      "mode": "analysis_first",
+      "purpose": "Measure whether broad body support remains C-active and flux/phase-coupled before and after the concentration turning point, or whether it becomes passive metric/readback ghost around a peak.",
+      "step_id": "60G",
+      "title": "Active Body Coupling and Turning-Point Margin Diagnostic"
+    },
+    "not_claimed": [
+      "formal proof of RC theory",
+      "semantic basin identity",
+      "native naturalization",
+      "abundance",
+      "recurrent polarity generation",
+      "universal rapid Gaussian collapse",
+      "that concentration alone is a desirable endpoint"
+    ],
+    "overall_class": "spread_coherence_concentration_is_theory_code_consistent_fixed_substrate_projection",
+    "theory_anchor_lines": {
+      "coherence_toy_seed_accumulation": [
+        {
+          "context": "so coherence flows **toward the maximum of $\\mathrm{EI}^\\star(x)$**, which is at $x_0$. Thus coherence starts diffusing inwards and accumulating around the seed. As $C$ grows locally, the term $\\lambda C$ in $\\rho_{\\text{compat}}(x,t) = R_0",
+          "line": 500,
+          "pattern": "coherence flows **toward the maximum",
+          "source": "papers/2025-11-Coherence.md"
+        }
+      ],
+      "gradient_amplification": [
+        {
+          "context": "where the coherence velocity $v_C$ is a functional of local gradients and the induced geometry $K_{\\mu\\nu}[C]$. Whenever the field exhibits any non-zero gradient $\\nabla C$, the resulting flux $J_C = C v_C$ amplifies the gradient rather tha",
+          "line": 217,
+          "pattern": "Whenever the field exhibits any non-zero gradient",
+          "source": "papers/2025-11-RC-IdentityChoiceAbundance.md"
+        }
+      ],
+      "non_uniform_branching": [
+        {
+          "context": "**Proof (sketch).** Non-uniformity follows from the fact that either $K_{\\mu\\nu}$, $\\nabla C$, or $J_\\mu$ is non-constant on $\\Omega\\times[0,\\infty)$. Since geometry and flux depend reflexively on $C$, any perturbation in coherence induces ",
+          "line": 740,
+          "pattern": "Non-uniformity follows",
+          "source": "papers/2025-11-FractalReflexiveCoherence.md"
+        }
+      ],
+      "one_field_not_fractal_reproduction": [
+        {
+          "context": "So far, we've shown how to generate more than one loop yet still preserve the invariants and the dynamics of the original one-field system. However, the method is more exploratory and experimental than practical. First, we've only dealt wit",
+          "line": 183,
+          "pattern": "one-field",
+          "source": "papers/2025-11-FractalReflexiveCoherence.md"
+        }
+      ],
+      "rc_continuity": [
+        {
+          "context": "- Continuity equation $\\partial_t C + \\nabla_\\mu J_C^\\mu =0$.",
+          "line": 20,
+          "pattern": "\\partial_t C",
+          "source": "papers/2025-11-RC-IdentityChoiceAbundance.md"
+        },
+        {
+          "context": "\\partial_t C + \\nabla_\\mu J_C^\\mu = 0 .",
+          "line": 47,
+          "pattern": "\\partial_t C",
+          "source": "papers/2025-11-ReflexiveCoherence.md"
+        },
+        {
+          "context": "\\partial_t C(x,t) + \\nabla\\cdot \\mathbf{J}_C(x,t) = 0,",
+          "line": 161,
+          "pattern": "\\partial_t C",
+          "source": "papers/2025-11-Coherence.md"
+        },
+        {
+          "context": "\\partial_t C_A+\\nabla_\\mu J_A^\\mu =0, \\qquad",
+          "line": 80,
+          "pattern": "\\partial_t C",
+          "source": "papers/2025-11-FractalReflexiveCoherence.md"
+        }
+      ],
+      "rc_flux_definition": [
+        {
+          "context": "- $J_C = C\\,v_C$ is its associated coherence flux with $v_C(x,t)$ representing a coherence-velocity.",
+          "line": 15,
+          "pattern": "J_C = C",
+          "source": "papers/2025-11-RC-IdentityChoiceAbundance.md"
+        },
+        {
+          "context": "J_C = C v_C,",
+          "line": 23,
+          "pattern": "J_C = C",
+          "source": "papers/2025-11-ReflexiveCoherence.md"
+        },
+        {
+          "context": "J_C = C(x,t) \\frac{ A_0^\\alpha \\left(\\mathrm{EI}^\\star(x)\\right)^\\beta }{ R_0 + \\lambda C(x,t) + \\varepsilon }.",
+          "line": 484,
+          "pattern": "J_C = C",
+          "source": "papers/2025-11-Coherence.md"
+        }
+      ],
+      "rc_tensor_definition": [
+        {
+          "context": "- Additionally, let $K_{\\mu\\nu}[C]$ denote the coherence tensor $K_{\\mu\\nu}= \\lambda_C C g_{\\mu\\nu}+ \\xi_C \\nabla_\\mu C\\nabla_\\nu C+ \\zeta_C j_\\mu j_\\nu\\ .$",
+          "line": 16,
+          "pattern": "K_{\\mu\\nu}",
+          "source": "papers/2025-11-RC-IdentityChoiceAbundance.md"
+        },
+        {
+          "context": "Let $K_{\\mu\\nu}[C]$ denote the **coherence tensor**, i.e. the effective geometry induced by $C$ and its gradients,",
+          "line": 28,
+          "pattern": "K_{\\mu\\nu}",
+          "source": "papers/2025-11-ReflexiveCoherence.md"
+        },
+        {
+          "context": "### Coherence tensor $K_{\\mu\\nu}$",
+          "line": 191,
+          "pattern": "K_{\\mu\\nu}",
+          "source": "papers/2025-11-Coherence.md"
+        },
+        {
+          "context": "We present Fractal Reflexive Coherence (FRC), an extension of the Reflexive Coherence (RC) framework that resolves a central limitation shared by single-field and two-field RC, the inability to propagate identity across scales. While classi",
+          "line": 8,
+          "pattern": "K_{\\mu\\nu}",
+          "source": "papers/2025-11-FractalReflexiveCoherence.md"
+        }
+      ],
+      "self_reinforcing_attractor": [
+        {
+          "context": "An attractor is therefore **self-reinforcing**",
+          "line": 231,
+          "pattern": "An attractor is therefore **self-reinforcing**",
+          "source": "papers/2025-11-RC-IdentityChoiceAbundance.md"
+        }
+      ],
+      "uniformity_not_attractor": [
+        {
+          "context": "Thus, uniformity cannot be an attractor, only differentiated structures are stable.",
+          "line": 264,
+          "pattern": "uniformity cannot be an attractor",
+          "source": "papers/2025-11-RC-IdentityChoiceAbundance.md"
+        }
+      ]
+    }
+  },
+  "schema_name": "P30Step60FTheoryCodeConcentrationSynthesisSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "code_sources": [
+      "simulations/active/simulation-v22-cuda.py",
+      "simulations/active/simulation-v23-cuda.py"
+    ],
+    "source_60b": "outputs/p30/step60b-concentration-ghost-fingerprint-audit-v1/p30_step60b_concentration_ghost_fingerprint_audit_summary.json",
+    "source_60e": "outputs/p30/step60e-long-gaussian-relaxation-turning-point-v1/p30_step60e_long_gaussian_relaxation_turning_point_summary.json",
+    "theory_sources": [
+      "papers/2025-11-RC-IdentityChoiceAbundance.md",
+      "papers/2025-11-ReflexiveCoherence.md",
+      "papers/2025-11-Coherence.md",
+      "papers/2025-11-FractalReflexiveCoherence.md"
+    ]
+  },
+  "verdict": "step60f_theory_code_concentration_synthesis_completed_non_promoting"
+}

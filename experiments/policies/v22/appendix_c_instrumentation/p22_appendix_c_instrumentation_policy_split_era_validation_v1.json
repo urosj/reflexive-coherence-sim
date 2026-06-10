@@ -1,0 +1,155 @@
+{
+  "schema_id": "p22_appendix_c_instrumentation_policy_v1",
+  "policy_id": "p22_appendix_c_instrumentation_policy_split_era_validation_v1",
+  "version": 1,
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "runtime_split_operator_in_scope": false,
+    "instrumentation_mode": "split_era_instrumentation_validation"
+  },
+  "lineage": {
+    "boundary_lock_policy_id": "p22_appendix_c_split_era_instrumentation_boundary_lock_v1",
+    "allowed_witness_policy_ids": [
+      "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1"
+    ],
+    "allowed_event_policy_ids": [
+      "p22_appendix_c_event_policy_report_only_v1"
+    ],
+    "required_preview_action_policy_ids": [
+      "p22_appendix_c_action_policy_bifurcation_preview_v1"
+    ],
+    "required_seedable_action_policy_ids": [
+      "p22_appendix_c_action_policy_bifurcation_seedable_v1"
+    ],
+    "lineage_resolution": {
+      "source": "policy_artifacts_only",
+      "hardcoded_runtime_constants_forbidden": true
+    }
+  },
+  "policy_contract": {
+    "validation_paths": {
+      "authoritative_acceptance": {
+        "enabled": true,
+        "acceptance_eligible": true
+      },
+      "comparator_probe": {
+        "enabled": true,
+        "acceptance_eligible": false
+      }
+    },
+    "sampled_step_denominator_contract": {
+      "denominator_kind": "sampled_witness_steps_only",
+      "divergence_rate_requires_denominator_emitted": true
+    },
+    "reinterpretation_status_enum_lock": [
+      "preserved",
+      "drifted",
+      "replaced",
+      "transitional"
+    ],
+    "cross_cell_parity": {
+      "required": true,
+      "required_cells": [
+        "cell1",
+        "cell4"
+      ]
+    },
+    "validation_tranche": {
+      "authoritative_stable_anchor_packet_ids": [
+        "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+        "fs0p00-tb0p50-ss0p08-sl0p35::cell4",
+        "fs0p10-tb0p50-ss0p08-sl0p50::cell1",
+        "fs0p10-tb0p50-ss0p08-sl0p50::cell4"
+      ],
+      "comparator_control_packet_ids": [
+        "fs0p00-tb0p50-ss0p05-sl0p50::cell1",
+        "fs0p10-tb0p50-ss0p05-sl0p35::cell4",
+        "negative_control::cell1",
+        "negative_control::cell4"
+      ]
+    },
+    "required_observer_families": {
+      "legacy_no_split": {
+        "required": true,
+        "frozen_baseline": true
+      },
+      "split_aware_support_aware": {
+        "required": true
+      }
+    },
+    "divergence_classification_policy": {
+      "policy_id": "p22_appendix_c_instrumentation_divergence_classification_v1",
+      "classes": [
+        "agreement",
+        "bounded_divergence",
+        "drift",
+        "replacement_required"
+      ]
+    },
+    "replacement_advisory_policy": {
+      "policy_id": "p22_appendix_c_instrumentation_replacement_advisory_v1",
+      "advisory_only_without_explicit_promotion": true
+    },
+    "semantic_status_fields": {
+      "route_semantics_status": {
+        "allowed_values": [
+          "preserved",
+          "drifted",
+          "replaced",
+          "transitional"
+        ],
+        "enum_locked": true
+      },
+      "window_semantics_status": {
+        "allowed_values": [
+          "preserved",
+          "drifted",
+          "replaced",
+          "transitional"
+        ],
+        "enum_locked": true
+      },
+      "topology_semantics_status": {
+        "allowed_values": [
+          "preserved",
+          "drifted",
+          "replaced",
+          "transitional"
+        ],
+        "enum_locked": true
+      },
+      "blocked_semantics_status": {
+        "allowed_values": [
+          "preserved",
+          "drifted",
+          "replaced",
+          "transitional"
+        ],
+        "enum_locked": true
+      }
+    },
+    "failure_uncertainty_admissibility": {
+      "allowed_codes": [
+        "none"
+      ],
+      "disallowed_codes_fail_closed": true
+    },
+    "legacy_only_acceptance_forbidden": true,
+    "non_authoritative_probe_contract": {
+      "probe_cases_explicitly_tagged": true,
+      "excluded_from_authoritative_acceptance_by_rule": true
+    }
+  },
+  "non_override": {
+    "instrumentation_layer_may_relate_but_not_redefine": true,
+    "witness_layer_override_allowed": false,
+    "event_layer_override_allowed": false,
+    "preview_action_layer_override_allowed": false,
+    "seedable_action_layer_override_allowed": false
+  },
+  "notes": {
+    "intent": "H1 split-era instrumentation policy lock prior to runtime field wiring.",
+    "next_dependency": "H2 runtime field wiring for instrumentation surfaces."
+  }
+}

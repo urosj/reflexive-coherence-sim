@@ -1,0 +1,165 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_event_lifecycle_summary_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_event_lifecycle_summary_v1",
+  "description": "Step-8 event lifecycle summary for Paper-26 lanes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "event_lifecycle_version",
+    "generated_at_utc",
+    "lane_id",
+    "runtime_diagnostics_package_ref",
+    "runtime_diagnostics_package_schema_id",
+    "runtime_diagnostics_package_schema_version",
+    "certificate_ref",
+    "certificate_schema_id",
+    "certificate_schema_version",
+    "source_bundle_id",
+    "matched_comparator_bundle_id",
+    "translation_mode",
+    "lowering_lane",
+    "semantic_authority",
+    "diagnostic_pack_version",
+    "event_status",
+    "claim_readiness_blockers",
+    "pre_event_ambiguity",
+    "transition_window",
+    "post_event_persistence",
+    "retained_negative",
+    "concentration_cautions",
+    "structured_snapshot_sidecars"
+  ],
+  "properties": {
+    "schema_id": {"type": "string", "const": "p26_event_lifecycle_summary_v1"},
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "paper_id": {"type": "string", "const": "paper_26"},
+    "event_lifecycle_version": {"type": "string", "const": "1.0.0"},
+    "generated_at_utc": {"type": "string"},
+    "lane_id": {"type": "string"},
+    "runtime_diagnostics_package_ref": {"type": "string"},
+    "runtime_diagnostics_package_schema_id": {"type": "string", "const": "p26_runtime_geometry_diagnostics_package_v1"},
+    "runtime_diagnostics_package_schema_version": {"type": "string", "const": "1.0.0"},
+    "certificate_ref": {"type": "string"},
+    "certificate_schema_id": {"type": "string", "const": "p26_landscape_adequacy_certificate_v1"},
+    "certificate_schema_version": {"type": "string", "const": "1.0.0"},
+    "source_bundle_id": {"type": "string"},
+    "matched_comparator_bundle_id": {"type": "string"},
+    "translation_mode": {"type": "string", "enum": ["lossless_source_normalization", "direct_translation", "explicit_enrichment"]},
+    "lowering_lane": {"type": "string", "enum": ["pde_native", "compatibility", "mixed"]},
+    "semantic_authority": {"type": "string", "enum": ["direct_source", "explicit_enrichment", "runtime_only"]},
+    "diagnostic_pack_version": {"type": "string", "pattern": "^p26_diag_pack_v[0-9]+$"},
+    "event_status": {"type": "string", "enum": ["placeholder_only", "windowed_measurement", "counterexample_attached"]},
+    "claim_readiness_blockers": {"type": "array", "items": {"type": "string"}},
+    "pre_event_ambiguity": {"$ref": "#/definitions/window_block"},
+    "transition_window": {"$ref": "#/definitions/window_block"},
+    "post_event_persistence": {"$ref": "#/definitions/post_event_block"},
+    "retained_negative": {"$ref": "#/definitions/retained_negative"},
+    "concentration_cautions": {"type": "array", "items": {"$ref": "#/definitions/caution_entry"}},
+    "structured_snapshot_sidecars": {"type": "array", "items": {"$ref": "#/definitions/sidecar_entry"}},
+    "descriptor_artifact_links": {"type": "array", "items": {"$ref": "#/definitions/descriptor_artifact_link"}}
+  },
+  "definitions": {
+    "window_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "artifact_ref",
+        "interpretation_boundary",
+        "start_step",
+        "end_step",
+        "placeholder_reason",
+        "relative_to_matched_alternatives",
+        "matched_alternative_ids",
+        "ambiguity_basis"
+      ],
+      "properties": {
+        "status": {"type": "string", "enum": ["available", "placeholder"]},
+        "artifact_ref": {"type": "string"},
+        "interpretation_boundary": {"type": "string"},
+        "start_step": {"type": ["integer", "null"], "minimum": 0},
+        "end_step": {"type": ["integer", "null"], "minimum": 0},
+        "placeholder_reason": {"type": ["string", "null"]},
+        "relative_to_matched_alternatives": {"type": "boolean"},
+        "matched_alternative_ids": {"type": "array", "items": {"type": "string"}},
+        "ambiguity_basis": {
+          "type": "string",
+          "enum": ["matched_alternative_overlap", "matched_alternative_boundary_probe", "placeholder_only"]
+        }
+      }
+    },
+    "post_event_block": {
+      "allOf": [
+        {"$ref": "#/definitions/window_block"},
+        {
+          "type": "object",
+          "required": ["persistence_observed"],
+          "properties": {
+            "persistence_observed": {"type": ["boolean", "null"]}
+          }
+        }
+      ]
+    },
+    "retained_negative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "status", "artifact_refs", "blocked_inference"],
+      "properties": {
+        "required": {"type": "boolean"},
+        "status": {"type": "string", "enum": ["attached", "not_required", "missing"]},
+        "artifact_refs": {"type": "array", "items": {"type": "string"}},
+        "blocked_inference": {"type": "string", "minLength": 1}
+      }
+    },
+    "caution_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_ref", "caution_type", "note"],
+      "properties": {
+        "artifact_ref": {"type": "string"},
+        "caution_type": {
+          "type": "string",
+          "enum": ["fixed_grid_intensity", "concentration_peak_overread", "endpoint_only_snapshot_risk"]
+        },
+        "note": {"type": "string"}
+      }
+    },
+    "sidecar_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_ref", "purpose", "required_for_honest_reconstruction"],
+      "properties": {
+        "artifact_ref": {"type": "string"},
+        "purpose": {"type": "string"},
+        "required_for_honest_reconstruction": {"type": "boolean"}
+      }
+    },
+    "descriptor_artifact_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "descriptor_bundle_ref",
+        "compiled_descriptor_report_ref",
+        "runtime_descriptor_diagnostic_ref",
+        "linked_descriptor_ids",
+        "linked_event_window_refs",
+        "evidence_role",
+        "interpretation_boundary"
+      ],
+      "properties": {
+        "descriptor_bundle_ref": {"type": "string"},
+        "compiled_descriptor_report_ref": {"type": "string"},
+        "runtime_descriptor_diagnostic_ref": {"type": "string"},
+        "linked_descriptor_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "linked_event_window_refs": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "evidence_role": {"type": "string", "enum": ["source_precondition_link"]},
+        "interpretation_boundary": {"type": "string"}
+      }
+    }
+  }
+}

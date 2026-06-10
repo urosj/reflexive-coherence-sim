@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_expansion_trace_rows_schema_v1",
+  "title": "p24_expansion_trace_rows_schema_v1",
+  "description": "Schema for per-wave expansion trace rows enforcing anti-drift widening/deepen/rollback/freeze/close decisions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "generated_at_utc",
+    "rows"
+  ],
+  "properties": {
+    "schema_id": {"type": "string", "const": "p24_expansion_trace_rows_schema_v1"},
+    "policy_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "campaign_id",
+          "expansion_wave_id",
+          "expansion_step_index",
+          "search_budget_profile_id",
+          "axis_radius_by_family",
+          "free_axis_count",
+          "inside_prior_band_flag",
+          "prior_band_exit_reason_code",
+          "expansion_action",
+          "stop_trigger_reason_codes",
+          "rollback_target_band_id",
+          "frozen_band_id",
+          "branch_status",
+          "branch_exhausted_flag",
+          "row_digest"
+        ],
+        "properties": {
+          "campaign_id": {"type": "string"},
+          "expansion_wave_id": {"type": "string"},
+          "expansion_step_index": {"type": "integer"},
+          "search_budget_profile_id": {"type": "string"},
+          "axis_radius_by_family": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["axis_I", "axis_II", "axis_III"],
+            "properties": {
+              "axis_I": {"type": "integer"},
+              "axis_II": {"type": "integer"},
+              "axis_III": {"type": "integer"}
+            }
+          },
+          "free_axis_count": {"type": "integer"},
+          "inside_prior_band_flag": {"type": "boolean"},
+          "prior_band_exit_reason_code": {"type": "string"},
+          "expansion_action": {
+            "type": "string",
+            "enum": [
+              "widen_local",
+              "deepen_current_band",
+              "rollback_prior_band",
+              "freeze_band_for_deep_study",
+              "close_branch_exhausted"
+            ]
+          },
+          "stop_trigger_reason_codes": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "rollback_target_band_id": {"type": "string"},
+          "frozen_band_id": {"type": "string"},
+          "branch_status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "rollback_pending",
+              "band_frozen_for_deepening",
+              "branch_exhausted"
+            ]
+          },
+          "branch_exhausted_flag": {"type": "boolean"},
+          "row_digest": {"type": "string"}
+        }
+      }
+    }
+  }
+}

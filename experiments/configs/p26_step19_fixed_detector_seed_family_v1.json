@@ -1,0 +1,73 @@
+{
+  "schema_name": "P26Step19FixedDetectorSeedFamily",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "step_19",
+  "seed_family_id": "p26_step19_routeb_spindle_seed_redesign_v1",
+  "purpose": "Redesign the P26 spindle seeds toward the existing Paper-25/Appendix-C Route-B fixed detector instead of adding a P26-specific event detector.",
+  "non_negotiables": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "new_runtime_detector_allowed": false,
+    "new_p26_event_detector_allowed": false,
+    "appendix_c_gate_semantics_changed": false,
+    "paper25_gate_semantics_changed": false,
+    "grid": {
+      "nx": 512,
+      "ny": 512,
+      "dx": 0.1
+    }
+  },
+  "step18_failure_target": {
+    "source_campaign_manifest": "outputs/p26/step18-envelope-campaign-v3/campaign_manifest.json",
+    "source_campaign_summary": "experiments/configs/p26_canonical_spindle_p25_envelope_campaign_summary_v1.json",
+    "primary_blocker": "appendix_c_witness_not_positive_on_sampled_steps",
+    "detector_alignment_gap": "Step-18 seeds produced continuous-field spindle phenomenology, but the fixed Appendix-C Route-B gate did not classify sampled telemetry as positive split/action evidence.",
+    "seed_redesign_hypothesis": "A two-daughter parent-support geometry, rather than a mediation corridor geometry, is a better PDE-native seed for the existing Route-B detector."
+  },
+  "lanes": [
+    {
+      "lane_name": "control",
+      "lane_id": "p26_cell_1_control_lane",
+      "landscape_spec": "configs/landscapes/cell-1.json",
+      "compiled_field_target": "outputs/p26/step19-fields-512/control/init_field.npz",
+      "packet_id": "p26_step19::control::cell1",
+      "role": "same-runtime control"
+    },
+    {
+      "lane_name": "positive",
+      "lane_id": "p26_spindle_transfer_mediation_lane",
+      "landscape_spec": "configs/landscapes/p26-step19-routeb-spindle-bifurcation-v1.json",
+      "compiled_field_target": "outputs/p26/step19-fields-512/positive/init_field.npz",
+      "packet_id": "p26_step19::positive::routeb_spindle_bifurcation_v1",
+      "role": "fixed-detector Route-B positive candidate"
+    },
+    {
+      "lane_name": "holdout",
+      "lane_id": "p26_spindle_center_coupling_blocked_lane",
+      "landscape_spec": "configs/landscapes/p26-step19-routeb-spindle-guarded-holdout-v1.json",
+      "compiled_field_target": "outputs/p26/step19-fields-512/holdout/init_field.npz",
+      "packet_id": "p26_step19::holdout::routeb_spindle_guarded_v1",
+      "role": "gross-geometry retained negative without two-daughter support"
+    }
+  ],
+  "appendix_c_policies": {
+    "event_regime_label": "routeb_legible_split_support",
+    "action_policy_id": "p26_appendix_c_action_policy_step19_routeb_seed_redesign_v1",
+    "action_policy_path": "experiments/policies/p26/appendix_c/p26_appendix_c_action_policy_step19_routeb_seed_redesign_v1.json",
+    "instrumentation_policy_id": "p26_appendix_c_instrumentation_policy_step19_routeb_seed_redesign_v1",
+    "instrumentation_policy_path": "experiments/policies/p26/appendix_c/p26_appendix_c_instrumentation_policy_step19_routeb_seed_redesign_v1.json",
+    "split_policy_id": "p26_appendix_c_split_execution_policy_step19_routeb_seed_redesign_v1",
+    "split_policy_path": "experiments/policies/p26/appendix_c/p26_appendix_c_split_execution_policy_step19_routeb_seed_redesign_v1.json"
+  },
+  "campaign_command_template": "./venv/bin/python experiments/scripts/p26_run_step18_envelope_campaign.py --out-root outputs/p26/step19-routeb-seed-redesign-campaign-v1 --field-root outputs/p26/step19-fields-512 --packet-prefix p26_step19 --positive-packet-slug routeb_spindle_bifurcation_v1 --holdout-packet-slug routeb_spindle_guarded_v1 --appendix-c-event-regime-label routeb_legible_split_support --appendix-c-action-policy-id p26_appendix_c_action_policy_step19_routeb_seed_redesign_v1 --appendix-c-action-policy-path experiments/policies/p26/appendix_c/p26_appendix_c_action_policy_step19_routeb_seed_redesign_v1.json --appendix-c-instrumentation-policy-id p26_appendix_c_instrumentation_policy_step19_routeb_seed_redesign_v1 --appendix-c-instrumentation-policy-path experiments/policies/p26/appendix_c/p26_appendix_c_instrumentation_policy_step19_routeb_seed_redesign_v1.json --appendix-c-split-policy-id p26_appendix_c_split_execution_policy_step19_routeb_seed_redesign_v1 --appendix-c-split-policy-path experiments/policies/p26/appendix_c/p26_appendix_c_split_execution_policy_step19_routeb_seed_redesign_v1.json --seeds 2701 2702 2703 --nx 512 --ny 512 --dx 0.1 --steps 600 --max-workers 4 --cuda-devices 0 1 2 3 --allow-overwrite",
+  "compiled_field_artifacts": {
+    "control": "outputs/p26/step19-fields-512/control/init_field.npz",
+    "positive": "outputs/p26/step19-fields-512/positive/init_field.npz",
+    "holdout": "outputs/p26/step19-fields-512/holdout/init_field.npz"
+  },
+  "dry_run_manifest": "outputs/p26/step19-routeb-seed-redesign-dryrun-v1/campaign_manifest.json",
+  "campaign_manifest": "outputs/p26/step19-routeb-seed-redesign-campaign-v1/campaign_manifest.json",
+  "campaign_summary": "experiments/configs/p26_step19_routeb_seed_redesign_campaign_summary_v1.json",
+  "campaign_review": "experiments/configs/p26_step19_fixed_detector_seed_review_v1.json",
+  "current_status": "candidate_evidence_observed_audit_required"
+}

@@ -1,0 +1,78 @@
+{
+  "schema_name": "P26GStep30ECell3ControlScreen",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30e",
+  "screen_id": "p26g_step30e_cell3_control_screen_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Evaluate whether canonical cell-3 is a viable retained-control candidate for A10 Step-30 robustness after cell-1 leaked under perturbation and cell-0-like simple carrier was rejected.",
+  "inputs": {
+    "step30c_analysis_ref": "experiments/configs/p26g_step30c_retained_control_leakage_analysis_v1.json",
+    "step30d_decision_ref": "experiments/configs/p26g_step30d_retained_control_decision_v1.json",
+    "cell3_source_ref": "configs/landscapes/cell-3.json",
+    "compiled_cell3_control_ref": "outputs/p26/p26g-step30e-cell3-control-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30e-cell3-control-screen-v1/campaign_manifest.json"
+  },
+  "control_equivalence_review": {
+    "canonical_cell_lineage_member": true,
+    "preserves_internal_cell_structure": true,
+    "closer_to_cell1_than_cell0": true,
+    "risk": "Cell-3 adds organelles and valley channels, so it may create route-like affordances rather than suppressing Route-B detector activity.",
+    "allowed_interpretation": "diagnostic legacy-cell control comparison",
+    "forbidden_interpretation": "automatic replacement for cell-1 retained control"
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs": 9
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.09666666666666666, "action": 0.023333333333333334, "split": 0.023333333333333334},
+      "2702": {"event": 0.023333333333333334, "action": 0.015, "split": 0.015},
+      "2703": {"event": 0.02, "action": 0.006666666666666667, "split": 0.006666666666666667}
+    },
+    "baseline": {
+      "2701": {"event": 0.023333333333333334, "action": 0.01, "split": 0.01},
+      "2702": {"event": 0.02666666666666667, "action": 0.01, "split": 0.01},
+      "2703": {"event": 0.013333333333333334, "action": 0.006666666666666667, "split": 0.006666666666666667}
+    },
+    "plus050": {
+      "2701": {"event": 0.09833333333333333, "action": 0.03166666666666667, "split": 0.03166666666666667},
+      "2702": {"event": 0.013333333333333334, "action": 0.0016666666666666668, "split": 0.0016666666666666668},
+      "2703": {"event": 0.013333333333333334, "action": 0.0033333333333333335, "split": 0.0033333333333333335}
+    }
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "perturbed_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "cell3_rejected_legacy_control_channels_are_routeb_leaky"
+  },
+  "interpretation": {
+    "primary_finding": "Cell-3 is not a viable retained-control repair. It leaks at baseline and under both amplitude perturbation signs.",
+    "why_it_matters": "Cell-3 is closer to the canonical cell progression than cell-0, but its organelles and valley channels create route-like structure that the Appendix-C Route-B detector reads as event/action/split-positive.",
+    "project_inference": "Legacy cell controls are too coarse for the P26G A10 claim-upgrade gate. The retained control should be engineered with the same care as A10: a GRC-v3-like asymmetric cell-1-equivalent control that preserves internal structure but avoids two-daughter or route-like affordances."
+  },
+  "recommended_next_step": {
+    "step": "step30f_grcv3_like_asymmetric_cell1_control",
+    "design_requirements": [
+      "preserve cell-1-equivalent carrier, nucleus, and envelope control role",
+      "replace simple gaussian/blob-like primitives with richer asymmetric support geometry",
+      "avoid valley/channel affordances that resemble Route-B transfer or split routes",
+      "keep baseline and perturbed control event/action/split fractions at zero",
+      "do not change A10 positive geometry, retained holdout geometry, detector thresholds, solver semantics, or Paper-25 gates"
+    ]
+  },
+  "non_claims": [
+    "The cell-3 screen does not close Step 30.",
+    "The cell-3 screen does not justify checking Step 31.",
+    "The cell-3 screen is evidence about control design adequacy, not evidence for claim promotion."
+  ]
+}

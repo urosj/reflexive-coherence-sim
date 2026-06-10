@@ -1,0 +1,79 @@
+{
+  "schema_id": "p28c_default_off_regression_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28c",
+  "step_id": "step_7",
+  "generated_at_utc": "2026-05-11T10:28:11Z",
+  "purpose": "Run post-edit default-off regression after Step 6 contract tests.",
+  "source_refs": {
+    "step1_freeze": "experiments/configs/p28c_step1_v22_freeze_record_v1.json",
+    "step6_contract_test_summary": "experiments/configs/p28c_step6_contract_test_summary_v1.json",
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py"
+  },
+  "runtime_code_hash_after_step7": "93e31a6cb76dcbdddb6098a42f4f900a4bedaa947f9b82631ba868e9ce29fa64",
+  "focused_test_suite": {
+    "command": "./venv/bin/python -m pytest -q tests/test_v22_normal_form_runtime_wiring.py tests/test_p28_l1r_example_report.py tests/test_p28_compute_flux_curvature_experience.py tests/test_p28_flux_curvature_experience_report_contract.py",
+    "status": "passed",
+    "passed_count": 49,
+    "duration_seconds": 8.49
+  },
+  "default_off_smoke": {
+    "command": "unset RC_READBACK_OPERATOR_TENSOR_DUMP; RC_READBACK_HOOKS=1 RC_READBACK_FIELD_DUMP=1 RC_READBACK_FIELD_DOWNSAMPLE=4 RC_READBACK_FIELD_INTERVAL=1 RC_READBACK_TELEMETRY_BASE_DIR=outputs/p28c/step7-default-off-regression-v1/default-off-telemetry ./venv/bin/python simulations/active/simulation-v22-cuda.py --headless --headless-steps 2 --nx 64 --ny 64 --seed 2801 --storage-mode memory --snapshot-interval 100 --closure-mode soft --nonlocal-mode off --domain-mode fixed --operator-diagnostics --operator-diagnostics-interval 1",
+    "log_ref": "outputs/p28c/step7-default-off-regression-v1/default_off_smoke.log",
+    "log_sha256": "6151db6c3a94cd985e0620776e4182dda7611c6384ad88b17c193a77a579b95a",
+    "telemetry_jsonl_ref": "outputs/p28c/step7-default-off-regression-v1/default-off-telemetry/simulation-v22-cuda-seed-2801-1778495285-439759.jsonl",
+    "telemetry_jsonl_sha256": "8c2a9659ff430645c2c33ce2f033805eaca01a371b09555ce8289a9652d9629f",
+    "field_dump_ref": "outputs/p28c/step7-default-off-regression-v1/default-off-telemetry/simulation-v22-cuda-seed-2801-1778495285-439759.fields.npz",
+    "field_dump_sha256": "2a31a574269752b764d1e0c58e9266f6c8cc5cde3da99da215cfb198a030da90",
+    "operator_tensor_dump_enabled": false,
+    "operator_tensor_l4_availability_hint": "L4_unavailable_operator_tensor_dump_disabled",
+    "field_key_count": 12,
+    "field_keys": [
+      "post_J_postclamp__J_mag_field",
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_rb_trace_field",
+      "post_core_pre_closure__C_field",
+      "post_core_pre_closure__M_field",
+      "post_core_pre_closure__spark_active_mask_field",
+      "post_core_pre_closure__spark_interface_mask_field",
+      "post_g_postblend__G_frob_field",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "tensor_field_keys": []
+  },
+  "scalar_baseline_step3_default_off": {
+    "[HEADLESS DONE]": "[HEADLESS DONE] steps=2  dt=4.744e-04  mass=91.5156  I_mass=7.6499  ids=2",
+    "[HOOKS]": "[HOOKS] records=39  steps=2  missing_steps=0",
+    "[EVENT]": "[EVENT] spark_score_mean=6.816135e-02  spark_score_max=8.618168e-01  collapse_score_mean=0.000000e+00  collapse_score_max=0.000000e+00  closure_birth_score=4.951725e-01  closure_sparks_factor=1.000000e+00  closure_mass_factor=8.940233e-01  closure_interval_factor=5.538698e-01  closure_births=1.000000e+00",
+    "[NONLOCAL]": "[NONLOCAL] mode=off  strength=0.050  term_mean=0.000000e+00  term_rms=0.000000e+00",
+    "[OPERATOR]": "[OPERATOR] detK_mean=1.763068e+00  detK_min=3.362065e-01  condK_mean=1.275706e+00  condK_max=3.014099e+00  detg_mean=9.855439e-01  detg_min=9.563404e-01  g_drift_rms=9.342922e-03  deg_detK_frac=0.000000e+00  deg_condK_frac=0.000000e+00  deg_detg_frac=0.000000e+00"
+  },
+  "scalar_current_step7_default_off": {
+    "[HEADLESS DONE]": "[HEADLESS DONE] steps=2  dt=4.744e-04  mass=91.5156  I_mass=7.6499  ids=2",
+    "[HOOKS]": "[HOOKS] records=39  steps=2  missing_steps=0",
+    "[EVENT]": "[EVENT] spark_score_mean=6.816135e-02  spark_score_max=8.618168e-01  collapse_score_mean=0.000000e+00  collapse_score_max=0.000000e+00  closure_birth_score=4.951725e-01  closure_sparks_factor=1.000000e+00  closure_mass_factor=8.940233e-01  closure_interval_factor=5.538698e-01  closure_births=1.000000e+00",
+    "[NONLOCAL]": "[NONLOCAL] mode=off  strength=0.050  term_mean=0.000000e+00  term_rms=0.000000e+00",
+    "[OPERATOR]": "[OPERATOR] detK_mean=1.763068e+00  detK_min=3.362065e-01  condK_mean=1.275706e+00  condK_max=3.014099e+00  detg_mean=9.855439e-01  detg_min=9.563404e-01  g_drift_rms=9.342922e-03  deg_detK_frac=0.000000e+00  deg_condK_frac=0.000000e+00  deg_detg_frac=0.000000e+00"
+  },
+  "checks": {
+    "step6_contract_tests_locked": true,
+    "focused_test_suite_passed": true,
+    "default_off_flag_disabled": true,
+    "default_off_field_keys_match_step1_freeze": true,
+    "default_off_no_tensor_keys": true,
+    "default_off_scalar_lines_match_step3_default_off": true,
+    "default_off_metadata_does_not_imply_l4_available": true
+  },
+  "verdict": {
+    "status": "default_off_regression_passed",
+    "step7_pass": true,
+    "summary": "Default-off behavior remains unchanged after Step 6: field keys match the freeze, no tensor keys leak, and scalar telemetry matches the baseline."
+  },
+  "next_step": {
+    "recommended_step": "28C Step 8 - Run Default-On Tensor Telemetry Smoke",
+    "guard": "Default-off behavior is preserved; default-on tensor telemetry can now be validated as L4 input provenance."
+  }
+}

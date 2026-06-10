@@ -1,0 +1,46 @@
+{
+  "schema_id": "v21_level_c_bridge_topology_transition_scope_v1",
+  "policy_id": "v21_level_c_bridge_topology_transition_scope_v1",
+  "status": "scoping_only_not_claim_capable",
+  "scope": {
+    "paper": "paper21",
+    "source_level": "level_b_effective_split_phenomenology",
+    "target_level": "level_c_formal_spark_split",
+    "bridge_scoping_only": true,
+    "non_promotion": true
+  },
+  "diagnostic_family_id": "topology_or_basin_count_transition_witness",
+  "allowed_proxy_surfaces": [
+    "support_topology_component_count_proxy",
+    "support_topology_transition_event_count_proxy",
+    "support_connectivity_change_proxy",
+    "basin_count_proxy_estimate"
+  ],
+  "required_output_root_pattern": "outputs/S*/v21-levelc-bridge-*",
+  "forbidden_output_root_patterns": [
+    "outputs/v21-*",
+    "outputs/S*/v21-section6-*",
+    "outputs/S*/v21-gic-*"
+  ],
+  "required_report_metadata_fields": [
+    "topology_diagnostics_policy_id",
+    "topology_diagnostics_schema_id",
+    "topology_proxy_semantics",
+    "topology_non_promotion"
+  ],
+  "versioning_contract": {
+    "schema_versioning_required": true,
+    "policy_id_bump_on_semantic_change": true,
+    "field_rename_requires_schema_bump": true
+  },
+  "non_goals": [
+    "Does not certify Level-C by itself.",
+    "Does not assert formal basin birth counts.",
+    "Does not upgrade Level-B verdict semantics."
+  ],
+  "next_steps": [
+    "specify packet-level topology proxy extraction rules",
+    "add negative controls for topology proxy false positives",
+    "add deterministic replay checks before any claim-lane activation"
+  ]
+}

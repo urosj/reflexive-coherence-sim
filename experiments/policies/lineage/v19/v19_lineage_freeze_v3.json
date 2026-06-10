@@ -1,0 +1,33 @@
+{
+  "child_runtime": {
+    "guard_schema_version": "v19_guard_v1",
+    "j_guard_mode": "hard_radial",
+    "semantic_state": "section1_step1_step2_step3_in_progress",
+    "sim_script": "simulations/active/simulation-v19-cuda.py",
+    "sim_script_sha256": "e229cd7c5980ab33ac4dfaf2030ca684dec7ac3f3da1d0949d68029002e383bd",
+    "v_guard_claim_gate_enabled": false,
+    "v_guard_mode": "adaptive_radial_p95",
+    "v_guard_quantile_method": "nearest_rank_kthvalue"
+  },
+  "freeze_date": "2026-03-02",
+  "freeze_status": "active",
+  "notes": [
+    "v1 scaffold artifact remains historical; v2 captured section1 step1/step2 checkpoint.",
+    "v3 captures section1 step3 velocity guard radial/adaptive semantics.",
+    "Velocity claim gating stays disabled pending calibration thresholds."
+  ],
+  "parent": {
+    "sim_family": "v18",
+    "sim_script": "simulations/active/simulation-v18-cuda.py",
+    "sim_script_sha256": "ec4400da24f10111f2903508073d7681faf4c07aa451c00783fa3d6edc33d42f"
+  },
+  "schema_id": "v19_lineage_freeze_v3",
+  "semantic_deltas": [
+    "v19 family continues from v18 lineage",
+    "section1-step1: J guard changed to hard radial with native severity aggregates",
+    "section1-step2: C emergency fallback telemetry + fallback witness wired",
+    "section1-step3: velocity guard changed to adaptive radial semantics with native severity aggregates"
+  ],
+  "sim_family": "v19",
+  "sim_version": "v19"
+}

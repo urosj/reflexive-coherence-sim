@@ -1,0 +1,124 @@
+{
+  "schema_id": "p26_runtime_geometry_diagnostics_package_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "diagnostic_package_version": "1.0.0",
+  "generated_at_utc": "2026-04-22T00:00:00Z",
+  "lane_id": "p26_minimum_boundary_lane",
+  "compiled_field_adequacy_report_ref": "experiments/configs/p26_compiled_field_adequacy_report_minimum_v1.json",
+  "compiled_field_adequacy_report_schema_id": "p26_compiled_field_adequacy_report_v1",
+  "compiled_field_adequacy_report_schema_version": "1.0.0",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "provenance": {
+    "declared_lane_role": "boundary",
+    "matched_comparator_bundle_id": "p26_bundle_minimum_v1",
+    "source_bundle_id": "p26_minimum_source_bundle_v1",
+    "source_semantics_mode": "compact_kernel",
+    "translation_mode": "lossless_source_normalization",
+    "lowering_lane": "pde_native",
+    "semantic_authority": "direct_source"
+  },
+  "package_status": "pass",
+  "claim_readiness_blockers": [
+    "transition-window summary remains a declared placeholder until Step 8 event artifacts are present"
+  ],
+  "diagnostics": {
+    "effective_measure": {
+      "diagnostic_type": "bounded_proxy",
+      "evidence_class": "compile_attached_proxy",
+      "interpretation_boundary": "Thresholded support area is a bounded proxy and not a closure witness by itself.",
+      "artifact_ref": "experiments/configs/p26_compiled_field_adequacy_report_minimum_v1.json#/reports/effective_measure_proxy_report",
+      "scope_linked": true,
+      "comparator_linked": true,
+      "status": "available",
+      "anchor_metadata": {
+        "anchor_kind": "global_support",
+        "anchor_id": "thresholded_c0_support",
+        "realization_method": "area_where_c0_exceeds_threshold"
+      },
+      "summary": {
+        "threshold": 0.5,
+        "area_fraction": 0.18,
+        "c0_max": 0.94,
+        "c0_mean": 0.22
+      }
+    },
+    "basin_compatibility": {
+      "diagnostic_type": "bounded_proxy",
+      "evidence_class": "compile_attached_proxy",
+      "interpretation_boundary": "Declared corridor compatibility reflects authored geometry and does not by itself prove runtime transfer.",
+      "artifact_ref": "experiments/configs/p26_compiled_field_adequacy_report_minimum_v1.json#/reports/compatibility_hints_report",
+      "scope_linked": true,
+      "comparator_linked": true,
+      "status": "available",
+      "anchor_metadata": {
+        "anchor_kind": "declared_basin_graph",
+        "anchor_id": "corridor_compatibility_table",
+        "realization_method": "declared_valley_corridor_inventory"
+      },
+      "summary": {
+        "declared_corridors_count": 3,
+        "isolated_basins_count": 0
+      }
+    },
+    "curvature_soft_mode": {
+      "diagnostic_type": "bounded_proxy",
+      "evidence_class": "offline_proxy",
+      "interpretation_boundary": "Xi-map RMS and ridge overlap are curvature-like diagnostics, not a final Hessian object.",
+      "artifact_ref": "experiments/configs/p26_k_terms_summary_minimum_v1.json#/xi",
+      "scope_linked": true,
+      "comparator_linked": true,
+      "status": "available",
+      "anchor_metadata": {
+        "anchor_kind": "ridge_overlap_proxy",
+        "anchor_id": "xi_hotspot_vs_ridge",
+        "realization_method": "quantile_hotspot_overlap"
+      },
+      "summary": {
+        "proxy_source": "xi_grad_sq_hotspot",
+        "rms": 0.41,
+        "hotspot_threshold": 0.12,
+        "ridge_overlap": 0.83
+      }
+    },
+    "readback_flux": {
+      "diagnostic_type": "bounded_proxy",
+      "evidence_class": "offline_proxy",
+      "interpretation_boundary": "Zeta flux-hint RMS is a bounded readback/flux proxy, not an event-resolved runtime transfer proof.",
+      "artifact_ref": "experiments/configs/p26_k_terms_summary_minimum_v1.json#/zeta",
+      "scope_linked": true,
+      "comparator_linked": true,
+      "status": "available",
+      "anchor_metadata": {
+        "anchor_kind": "flux_hint_proxy",
+        "anchor_id": "zeta_rms",
+        "realization_method": "gradient_hint_energy"
+      },
+      "summary": {
+        "proxy_source": "zeta_flux_hint",
+        "available": true,
+        "rms": 0.09,
+        "placeholder_reason": null
+      }
+    },
+    "transition_window_summary": {
+      "diagnostic_type": "open_target_placeholder",
+      "evidence_class": "open_target_placeholder",
+      "interpretation_boundary": "Transition windows are required for claim-ready collapse language but may remain explicit placeholders before Step 8 artifactization.",
+      "artifact_ref": "step8_pending",
+      "scope_linked": true,
+      "comparator_linked": true,
+      "status": "placeholder",
+      "anchor_metadata": {
+        "anchor_kind": "event_window",
+        "anchor_id": "step8_pending",
+        "realization_method": "placeholder_until_event_lifecycle_contract"
+      },
+      "summary": {
+        "measurement_source": "step8_pending",
+        "window_count": null,
+        "placeholder_reason": "event lifecycle artifact contract not yet attached"
+      }
+    }
+  }
+}

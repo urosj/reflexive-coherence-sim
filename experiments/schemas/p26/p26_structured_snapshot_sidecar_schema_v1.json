@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_structured_snapshot_sidecar_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_structured_snapshot_sidecar_v1",
+  "description": "Supporting Step-8 structured snapshot sidecar contract for Paper-26 lanes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "purpose",
+    "snapshots"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p26_structured_snapshot_sidecar_v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "snapshots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "step"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "step": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

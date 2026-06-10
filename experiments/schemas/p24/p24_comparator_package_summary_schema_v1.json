@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_comparator_package_summary_schema_v1",
+  "title": "p24_comparator_package_summary_schema_v1",
+  "description": "Schema for comparator package summary emitted per campaign.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "campaign_id",
+    "generated_at_utc",
+    "comparator_package_id",
+    "required_families",
+    "emitted_families",
+    "minimum_required_set",
+    "minimum_required_set_satisfied",
+    "parity_checks",
+    "allowed_differences_applied",
+    "summary_digest"
+  ],
+  "properties": {
+    "schema_id": {"type": "string", "const": "p24_comparator_package_summary_schema_v1"},
+    "policy_id": {"type": "string"},
+    "campaign_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "comparator_package_id": {"type": "string"},
+    "required_families": {"type": "array", "items": {"type": "string"}},
+    "emitted_families": {"type": "array", "items": {"type": "string"}},
+    "minimum_required_set": {"type": "array", "items": {"type": "string"}},
+    "minimum_required_set_satisfied": {"type": "boolean"},
+    "parity_checks": {"type": "object", "additionalProperties": true},
+    "allowed_differences_applied": {"type": "array", "items": {"type": "string"}},
+    "summary_digest": {"type": "string"}
+  }
+}

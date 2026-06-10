@@ -1,0 +1,1118 @@
+{
+  "schema_id": "p28_flux_curvature_experience_report_v1",
+  "schema_version": "1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Paper 28 Flux-Curvature Experience Diagnostic Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "report_id",
+    "generated_at_utc",
+    "source_run",
+    "source_landscape",
+    "runtime_envelope",
+    "detector_scope",
+    "metric_layers",
+    "analysis_provenance",
+    "regions",
+    "claim_ceiling",
+    "blocked_claims",
+    "report_status"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "p28_flux_curvature_experience_report_v1"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "paper_id": {
+      "const": "paper_28"
+    },
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_run": {
+      "$ref": "#/$defs/source_run"
+    },
+    "source_landscape": {
+      "$ref": "#/$defs/source_landscape"
+    },
+    "runtime_envelope": {
+      "$ref": "#/$defs/runtime_envelope"
+    },
+    "detector_scope": {
+      "$ref": "#/$defs/detector_scope"
+    },
+    "metric_layers": {
+      "$ref": "#/$defs/metric_layers"
+    },
+    "analysis_provenance": {
+      "$ref": "#/$defs/analysis_provenance"
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/region_report"
+      }
+    },
+    "claim_ceiling": {
+      "const": "diagnostic"
+    },
+    "blocked_claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "subjective_experience",
+          "agency",
+          "semantic_transfer",
+          "formal_collapse",
+          "formal_spark",
+          "pygrc_equivalent_event_semantics",
+          "fine_component_mechanism_without_resolution",
+          "region_specific_signal_without_null_mask",
+          "hessian_principal_curvature_from_l1d",
+          "basin_ridge_saddle_classes_from_l1d",
+          "global_true_l1_from_selected_region_l1r",
+          "persistent_experience_from_l1r_direction_only",
+          "leakage_detection_from_l0_or_l1d",
+          "transit_proof_from_l0_or_l1d"
+          ,
+          "general_l3a_from_targeted_l3a",
+          "l3b_reinforcement_erosion_no_change_from_l3a",
+          "semantic_L2_basin_ridge_saddle_classes",
+          "global_L2_from_selected_tensor_regions",
+          "experience_or_agency_from_L2_tensor_refinement",
+          "spark_or_collapse_from_L2_tensor_refinement",
+          "post_g_postblend_L2_promotion",
+          "global_L4_from_selected_region_L4rb",
+          "final_induced_metric_alignment_from_raw_rb_term",
+          "post_g_postblend_alignment_from_L4rb",
+          "experience_or_agency_from_L4rb"
+        ]
+      }
+    },
+    "report_status": {
+      "type": "string",
+      "enum": [
+        "diagnostic_complete",
+        "diagnostic_partial",
+        "blocked_missing_flux",
+        "blocked_missing_masks",
+        "blocked_validation_error"
+      ]
+    }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullable_non_empty_string": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "number_or_null": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "fraction_or_null": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "campaign_ref",
+        "field_dump_ref",
+        "telemetry_jsonl_ref",
+        "lane_id",
+        "seed",
+        "steps"
+      ],
+      "properties": {
+        "run_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "campaign_ref": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "field_dump_ref": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "telemetry_jsonl_ref": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "lane_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "perturbation": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "source_landscape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "landscape_ref",
+        "landscape_schema_version",
+        "mask_policy_ref"
+      ],
+      "properties": {
+        "landscape_ref": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "landscape_schema_version": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "mask_policy_ref": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "runtime_envelope": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "runtime_code_surface",
+        "runtime_family",
+        "telemetry_grid_shape",
+        "source_grid_shape",
+        "field_downsample",
+        "field_interval"
+      ],
+      "properties": {
+        "runtime_code_surface": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "runtime_family": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "telemetry_grid_shape": {
+          "$ref": "#/$defs/grid_shape"
+        },
+        "source_grid_shape": {
+          "$ref": "#/$defs/grid_shape"
+        },
+        "field_downsample": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "field_interval": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "detector_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "detector_surface",
+        "claim_gate_status",
+        "non_promoting"
+      ],
+      "properties": {
+        "detector_surface": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "claim_gate_status": {
+          "type": "string",
+          "enum": [
+            "not_applicable",
+            "non_promoting",
+            "blocked",
+            "diagnostic_only"
+          ]
+        },
+        "non_promoting": {
+          "type": "boolean"
+        }
+      }
+    },
+    "metric_layers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "L0_flux_gradient",
+        "L1_principal_curvature",
+        "L2_curvature_classes",
+        "L3_curvature_update",
+        "L4_induced_geometry"
+      ],
+      "properties": {
+        "L0_flux_gradient": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "L1d_structure_tensor_direction_proxy": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "L1r_true_hessian_direction_geometry_qualified_region": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "L2t_readback_tensor_shape_selected_region": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "L3a_targeted_update_correlation_cell4_E1": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "L4rb_readback_term_direction_selected_region": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "L1_principal_curvature": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "L2_curvature_classes": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "L3_curvature_update": {
+          "$ref": "#/$defs/layer_status"
+        },
+        "L4_induced_geometry": {
+          "$ref": "#/$defs/layer_status"
+        }
+      }
+    },
+    "layer_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reason_codes"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "emitted",
+            "unavailable",
+            "exploratory"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "analysis_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analyzer_version",
+        "input_artifact_hashes",
+        "snapshot_cadence",
+        "sampled_step_ids",
+        "gradient_method",
+        "hessian_method",
+        "hessian_stability_status",
+        "flux_source",
+        "flux_field_keys",
+        "gradient_field_keys",
+        "C_field_key",
+        "stored_step_intersection",
+        "compatible_alignment_sign",
+        "sign_calibration_ref",
+        "duplicate_J_step_policy",
+        "raw_alignment_formula",
+        "compatible_alignment_formula",
+        "boundary_condition",
+        "curvature_thresholds",
+        "unavailable_layers",
+        "eps",
+        "thresholds",
+        "null_mask_policy"
+      ],
+      "properties": {
+        "analyzer_version": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "input_artifact_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "snapshot_cadence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sampled_step_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "gradient_method": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "hessian_method": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "hessian_stability_status": {
+          "type": "string",
+          "enum": [
+            "not_run",
+            "pass",
+            "exploratory",
+            "failed",
+            "unavailable"
+          ]
+        },
+        "flux_source": {
+          "type": "string",
+          "enum": [
+            "stored",
+            "reconstructed_operator",
+            "unavailable"
+          ]
+        },
+        "flux_field_keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "gradient_field_keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "C_field_key": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "stored_step_intersection": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "compatible_alignment_sign": {
+          "type": "integer",
+          "enum": [
+            -1,
+            1
+          ]
+        },
+        "sign_calibration_ref": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "duplicate_J_step_policy": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "raw_alignment_formula": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "compatible_alignment_formula": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "boundary_condition": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "curvature_thresholds": {
+          "type": "object"
+        },
+        "unavailable_layers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+            "L0",
+            "L1d",
+            "L1r",
+            "L2t",
+            "L3a",
+            "L4rb",
+            "L1",
+            "L2",
+              "L3",
+              "L4"
+            ]
+          }
+        },
+        "eps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "thresholds": {
+          "type": "object"
+        },
+        "null_mask_policy": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "region_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "region_id",
+        "region_class",
+        "source_primitive_refs",
+        "mask_source",
+        "mask_projection_method",
+        "mask_comparability_class",
+        "telemetry_grid_shape",
+        "mask_area_pixels",
+        "min_component_width_pixels",
+        "resolution_label",
+        "resolution_claim_ceiling",
+        "alignment_mean",
+        "alignment_std",
+        "tension_fraction",
+        "persistence_fraction",
+        "use_integral",
+        "occupancy_integral",
+        "principal_curvature_alignment_mean",
+        "curvature_class_use",
+        "hessian_shape_class_use",
+        "interpreted_geometry_class_use",
+        "curvature_update_correlation",
+        "induced_geometry_alignment_mean",
+        "sampled_steps",
+        "null_mask_results",
+        "interpretation"
+      ],
+      "properties": {
+        "region_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "region_class": {
+          "type": "string",
+          "enum": [
+            "whole_field",
+            "carrier_support",
+            "nucleus_identity_anchor",
+            "membrane_boundary",
+            "cytoplasm_support",
+            "valley_corridor",
+            "reserve_shoulder_buffer",
+            "daughter_support",
+            "organelle_baffle",
+            "routing_hub"
+          ]
+        },
+        "source_primitive_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "mask_source": {
+          "type": "string",
+          "enum": [
+            "explicit_mask",
+            "landscape_primitive_reconstruction",
+            "source_field_threshold_regions",
+            "whole_field"
+          ]
+        },
+        "mask_projection_method": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "mask_comparability_class": {
+          "type": "string",
+          "enum": [
+            "explicit_same_class",
+            "reconstructed_same_method",
+            "mixed_exploratory",
+            "whole_field_only"
+          ]
+        },
+        "telemetry_grid_shape": {
+          "$ref": "#/$defs/grid_shape"
+        },
+        "mask_area_pixels": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_component_width_pixels": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "resolution_label": {
+          "type": "string",
+          "enum": [
+            "well_resolved",
+            "marginal",
+            "under_resolved",
+            "whole_field"
+          ]
+        },
+        "resolution_claim_ceiling": {
+          "type": "string",
+          "enum": [
+            "broad_region_diagnostic",
+            "component_exploratory",
+            "resolution_limited",
+            "whole_field_only"
+          ]
+        },
+        "alignment_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "alignment_std": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "tension_fraction": {
+          "$ref": "#/$defs/fraction_or_null"
+        },
+        "persistence_fraction": {
+          "$ref": "#/$defs/fraction_or_null"
+        },
+        "use_integral": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "occupancy_integral": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "principal_curvature_alignment_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l1d_tensor_direction_alignment_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l1d_adjacent_scale_stability_mean": {
+          "$ref": "#/$defs/fraction_or_null"
+        },
+        "l1d_long_scale_stability_mean": {
+          "$ref": "#/$defs/fraction_or_null"
+        },
+        "l1d_anisotropy_confidence_mean": {
+          "$ref": "#/$defs/fraction_or_null"
+        },
+        "l1d_real_null_delta": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l1d_added_value_over_l0": {
+          "type": "boolean"
+        },
+        "l1d_emission_status": {
+          "type": "string",
+          "enum": [
+            "emitted",
+            "unavailable"
+          ]
+        },
+        "l1d_reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "l1r_emission_status": {
+          "type": "string",
+          "enum": [
+            "emitted",
+            "unavailable",
+            "exploratory"
+          ]
+        },
+        "l1r_reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "l1r_geometry_qualification_ref": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l1r_active_null_replication_ref": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l1r_target_region_id": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l1r_source_stratum": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l1r_envelope": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l1r_real_flux_hessian_alignment": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l1r_active_null_flux_hessian_alignment": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l1r_flux_hessian_delta": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l1r_strict_margin_wins": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "0.05",
+            "0.10",
+            "0.15",
+            "0.20"
+          ],
+          "properties": {
+            "0.05": {
+              "$ref": "#/$defs/fraction_or_null"
+            },
+            "0.10": {
+              "$ref": "#/$defs/fraction_or_null"
+            },
+            "0.15": {
+              "$ref": "#/$defs/fraction_or_null"
+            },
+            "0.20": {
+              "$ref": "#/$defs/fraction_or_null"
+            }
+          }
+        },
+        "l1r_claim_scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "selected_region_direction_only",
+            null
+          ]
+        },
+        "l2t_emission_status": {
+          "type": "string",
+          "enum": [
+            "emitted",
+            "unavailable",
+            "exploratory"
+          ]
+        },
+        "l2t_reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "l2t_step44_ref": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l2t_target_source_family": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l2t_target_envelope": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l2t_target_region_id": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l2t_tensor_stage": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l2t_active_null_policy": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l2t_seed_region_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "l2t_seed_region_pass_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "l2t_real_anisotropy_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l2t_active_null_anisotropy_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l2t_anisotropy_delta": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l2t_real_nonflat_fraction": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l2t_active_null_nonflat_fraction": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l2t_nonflat_fraction_delta": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l2t_real_strength_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l2t_active_null_strength_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l2t_strength_delta": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l2t_real_indefinite_fraction": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l2t_active_null_indefinite_fraction": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l2t_indefinite_fraction_delta": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l2t_claim_scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "selected_region_tensor_shape_only",
+            null
+          ]
+        },
+        "l3a_emission_status": {
+          "type": "string",
+          "enum": [
+            "emitted",
+            "unavailable",
+            "exploratory"
+          ]
+        },
+        "l3a_reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "l3a_step34_confirmation_ref": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l3a_target_source_family": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l3a_target_envelope": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l3a_target_region_id": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l3a_accepted_scalars": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/non_empty_string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "l3a_update_windows": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "l3a_correlation_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "l3a_correlation_win_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "l3a_mean_corr_delta": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l3a_real_corr_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l3a_active_null_corr_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l3a_claim_scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "targeted_update_correlation_cell4_E1_only",
+            null
+          ]
+        },
+        "l4rb_emission_status": {
+          "type": "string",
+          "enum": [
+            "emitted",
+            "unavailable",
+            "exploratory"
+          ]
+        },
+        "l4rb_reason_codes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "l4rb_step40_rerun_ref": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l4rb_step41_policy_ref": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l4rb_target_source_family": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l4rb_target_envelope": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l4rb_target_region_id": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l4rb_tensor_stage": {
+          "$ref": "#/$defs/nullable_non_empty_string"
+        },
+        "l4rb_comparators": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/non_empty_string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "l4rb_seed_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "l4rb_seed_pass_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "l4rb_real_alignment_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l4rb_max_null_alignment_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l4rb_real_minus_max_null_delta": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l4rb_delta_floor": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l4rb_claim_scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "selected_region_readback_term_direction_only",
+            null
+          ]
+        },
+        "curvature_class_use": {
+          "type": "object"
+        },
+        "hessian_shape_class_use": {
+          "type": "object"
+        },
+        "interpreted_geometry_class_use": {
+          "type": "object"
+        },
+        "curvature_update_correlation": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "induced_geometry_alignment_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "sampled_steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "null_mask_results": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/null_mask_result"
+          }
+        },
+        "interpretation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "evidence_label",
+            "summary",
+            "blocked_claims"
+          ],
+          "properties": {
+            "evidence_label": {
+              "type": "string",
+              "enum": [
+                "measured_outcome",
+                "recorded_design_intent",
+                "inferred_mechanism",
+                "unsupported_speculation"
+              ]
+            },
+            "summary": {
+              "$ref": "#/$defs/non_empty_string"
+            },
+            "blocked_claims": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/non_empty_string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "null_mask_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "null_type",
+        "status",
+        "alignment_mean",
+        "tension_fraction",
+        "use_integral",
+        "occupancy_integral",
+        "interpretation"
+      ],
+      "properties": {
+        "null_type": {
+          "type": "string",
+          "enum": [
+            "shifted_mask_same_area",
+            "rotated_mask_same_center",
+            "shuffled_region_labels",
+            "parent_region_subsample_same_area",
+            "not_applicable"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "not_applicable",
+            "unavailable"
+          ]
+        },
+        "alignment_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "tension_fraction": {
+          "$ref": "#/$defs/fraction_or_null"
+        },
+        "use_integral": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "occupancy_integral": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "l1d_tensor_direction_alignment_mean": {
+          "$ref": "#/$defs/number_or_null"
+        },
+        "interpretation": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "grid_shape": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    }
+  }
+}

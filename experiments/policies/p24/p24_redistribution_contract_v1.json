@@ -1,0 +1,206 @@
+{
+  "schema_id": "p24_redistribution_contract_schema_v1",
+  "policy_id": "p24_redistribution_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Operationalize redistribution classification so Stage-E and Section 10.6 claims remain auditable, fail-closed, and non-rhetorical.",
+  "intent": [
+    "Separate collapse, fragmentation, mixed disruption, daughter-supported redistribution, and redistribution success using explicit ordered predicates.",
+    "Pin insufficient-evidence conditions as a distinct decision outcome rather than an implicit negative class.",
+    "Require dedicated redistribution decision rows so Stage-E does not hide redistribution logic inside generic stage metrics."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Redistribution is easy to overcall when panel status, topology, and persistence evidence are mixed; this contract teaches explicit evidence composition.",
+    "how_to_use": "Compute redistribution indicators from pinned source surfaces, evaluate insufficient-evidence predicates first, then ordered class predicates, emit decision rows, and only then let Stage-E consume the resulting class.",
+    "what_not_to_do": "Do not let Stage-E runner code invent redistribution classes ad hoc or infer redistribution from reinforcement panel status alone."
+  },
+  "contract": {
+    "required_input_surfaces": [
+      "p23_taxonomy_readout_rows_v1",
+      "p23_p1f_a_reinforcement_observer_rows_v1",
+      "p23_p1f_b_reinforcement_regime_summary_v1",
+      "p23_persistence_remerge_summary_v1"
+    ],
+    "source_fields_for_decision": [
+      "taxonomy_shape_class",
+      "division_like_separation_audit_status",
+      "support_component_count",
+      "reinforce_support_area_obs",
+      "support_retention_source_present_flag",
+      "support_retention_pre_window_observed_steps",
+      "support_retention_redistribution_window_observed_steps",
+      "reinforcement_panel_agreement_status",
+      "persistence_decision",
+      "remerge_rate",
+      "separation_active_rows",
+      "persistent_with_remerge_late_default_non_level_c"
+    ],
+    "redistribution_classes": [
+      "collapse_dominant",
+      "fragmentation_dominant",
+      "mixed_with_disruption",
+      "redistribution_success",
+      "daughter_supported_redistribution",
+      "insufficient_evidence"
+    ],
+    "default_fallback_class": "mixed_with_disruption",
+    "default_fallback_reason_code": "REDISTRIBUTION_MIXED_SIGNAL_FALLBACK",
+    "class_separation_predicates": {
+      "ordered_rules": [
+        {
+          "rule_id": "p24_rdist_class_collapse_v1",
+          "target_class": "collapse_dominant",
+          "reason_code": "E_COLLAPSE_OR_FRAGMENTATION",
+          "any_of": [
+            {"field": "collapse_flag", "op": "eq", "value": true},
+            {"field": "post_split_support_retained_fraction", "op": "lt", "value": 0.25}
+          ]
+        },
+        {
+          "rule_id": "p24_rdist_class_fragmentation_v1",
+          "target_class": "fragmentation_dominant",
+          "reason_code": "E_COLLAPSE_OR_FRAGMENTATION",
+          "any_of": [
+            {"field": "fragmentation_flag", "op": "eq", "value": true}
+          ]
+        },
+        {
+          "rule_id": "p24_rdist_class_success_v1",
+          "target_class": "redistribution_success",
+          "reason_code": "E_REDISTRIBUTION_SUCCESS_CONFIRMED",
+          "all_of": [
+            {"field": "persistence_decision", "op": "eq", "value": "persistent"},
+            {"field": "p1d_topology_class", "op": "eq", "value": "two_basin_separated_persistent"},
+            {"field": "division_like_separation_audit_status", "op": "eq", "value": "division_like_separation_supported"},
+            {"field": "separation_active_rows", "op": "ge", "value": 80},
+            {"field": "collapse_flag", "op": "eq", "value": false},
+            {"field": "fragmentation_flag", "op": "eq", "value": false}
+          ],
+          "any_of": [
+            {"field": "p1f_panel_status", "op": "enum_in", "value": ["all_agree", "mixed"]}
+          ]
+        },
+        {
+          "rule_id": "p24_rdist_class_daughter_supported_v1",
+          "target_class": "daughter_supported_redistribution",
+          "reason_code": "E_DAUGHTER_SUPPORTED_REDISTRIBUTION_CONFIRMED",
+          "all_of": [
+            {"field": "persistence_decision", "op": "eq", "value": "persistent"},
+            {"field": "collapse_flag", "op": "eq", "value": false},
+            {"field": "fragmentation_flag", "op": "eq", "value": false}
+          ],
+          "any_of": [
+            {"field": "p1d_topology_class", "op": "enum_in", "value": ["two_basin_separated_persistent", "two_basin_separated_transient", "necked_preseparation"]}
+          ]
+        },
+        {
+          "rule_id": "p24_rdist_class_mixed_disruption_v1",
+          "target_class": "mixed_with_disruption",
+          "reason_code": "REDISTRIBUTION_MIXED_WITH_DISRUPTION",
+          "any_of": [
+            {"field": "p1f_panel_status", "op": "enum_in", "value": ["disruption_dominant", "mixed_with_disruption", "competitive_mixed"]},
+            {"field": "persistent_with_remerge_late", "op": "eq", "value": true},
+            {"field": "remerge_rate", "op": "gt", "value": 0.0}
+          ]
+        }
+      ]
+    },
+    "insufficient_evidence_conditions": {
+      "ordered_rules": [
+        {
+          "rule_id": "p24_rdist_insufficient_support_source_missing_v1",
+          "reason_code": "E_SUPPORT_RETENTION_SOURCE_SLICE_MISSING",
+          "any_of": [
+            {"field": "support_retention_source_present_flag", "op": "eq", "value": false}
+          ]
+        },
+        {
+          "rule_id": "p24_rdist_insufficient_window_v1",
+          "reason_code": "E_POST_SPLIT_WINDOW_TOO_SHORT",
+          "any_of": [
+            {"field": "redistribution_window_observed_steps", "op": "lt", "value": 80}
+          ]
+        },
+        {
+          "rule_id": "p24_rdist_insufficient_unresolved_topology_v1",
+          "reason_code": "E_POST_SPLIT_WINDOW_TOO_SHORT",
+          "any_of": [
+            {"field": "p1d_topology_class", "op": "enum_in", "value": ["unknown", "unavailable"]},
+            {"field": "division_like_separation_audit_status", "op": "eq", "value": "topology_insufficient_for_division_like_claim"}
+          ]
+        },
+        {
+          "rule_id": "p24_rdist_insufficient_unresolved_panel_v1",
+          "reason_code": "E_POST_SPLIT_WINDOW_TOO_SHORT",
+          "any_of": [
+            {"field": "p1f_panel_status", "op": "enum_in", "value": ["unknown", "unavailable"]}
+          ]
+        },
+        {
+          "rule_id": "p24_rdist_insufficient_missing_persistence_case_v1",
+          "reason_code": "E_POST_SPLIT_WINDOW_TOO_SHORT",
+          "any_of": [
+            {"field": "persistence_case_found_flag", "op": "eq", "value": false}
+          ]
+        }
+      ],
+      "insufficient_class": "insufficient_evidence"
+    },
+    "interaction_rules": [
+      {
+        "rule_id": "p24_rdist_interaction_disruption_overrides_success_panel_v1",
+        "effect_note": "Panel disruption evidence is retained even when topology appears separated; class remains ordered-predicate driven.",
+        "all_of": [
+          {"field": "p1d_topology_class", "op": "enum_in", "value": ["two_basin_separated_transient", "two_basin_separated_persistent"]},
+          {"field": "p1f_panel_status", "op": "enum_in", "value": ["disruption_dominant", "mixed_with_disruption", "competitive_mixed"]}
+        ]
+      },
+      {
+        "rule_id": "p24_rdist_interaction_persistence_topology_alignment_v1",
+        "effect_note": "Persistent topology + supported division-like status can only promote redistribution when collapse/fragmentation are absent.",
+        "all_of": [
+          {"field": "persistence_decision", "op": "eq", "value": "persistent"},
+          {"field": "division_like_separation_audit_status", "op": "eq", "value": "division_like_separation_supported"}
+        ]
+      }
+    ],
+    "required_decision_row_fields": [
+      "campaign_id",
+      "row_id",
+      "stage_id",
+      "window_id",
+      "checkpoint_id",
+      "redistribution_class",
+      "insufficient_evidence_flag",
+      "reason_codes",
+      "source_fields_used",
+      "derivation_rule_ids",
+      "interaction_rule_ids",
+      "input_surface_refs",
+      "policy_ids",
+      "row_digest"
+    ],
+    "decision_row_schema_id": "p24_redistribution_decision_rows_schema_v1",
+    "decision_rows_output_file": "p24_redistribution_decision_rows_v1.jsonl",
+    "stage_e_consumption_requirements": {
+      "stage_e_runner_must_consume_decision_rows": true,
+      "stage_e_runner_must_not_invent_class_outside_contract_enum": true,
+      "stage_e_runner_must_emit_decision_reason_codes": true
+    },
+    "stage_f_handoff_requirements": {
+      "stage_f_runner_must_consume_stage_e_decision_row_surface": true,
+      "stage_f_runner_must_not_rederive_redistribution_class_locally": true,
+      "required_stage_e_decision_fields_for_stage_f_entry": [
+        "redistribution_class",
+        "insufficient_evidence_flag",
+        "reason_codes",
+        "derivation_rule_ids",
+        "interaction_rule_ids",
+        "row_digest"
+      ]
+    }
+  }
+}

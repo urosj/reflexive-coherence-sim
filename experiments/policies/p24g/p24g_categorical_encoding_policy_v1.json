@@ -1,0 +1,67 @@
+{
+  "schema_id": "p24g_categorical_encoding_policy_v1",
+  "policy_id": "p24g_categorical_encoding_policy_v1",
+  "version": 1,
+  "status": "active",
+  "rationale": "Pin categorical encoding behavior for family/anchor/homeostat to avoid silent model-feature drift.",
+  "content_hash_scope": "normative_rules",
+  "content_hash_sha256": "5508c18506ed7a75b2e2be0f4565140043bd1f4ad6eb913be51c41c370e656c5",
+  "normative_rules": {
+    "applies_to_predictors": [
+      "P1",
+      "P2a",
+      "P2b"
+    ],
+    "stage_a_encoding": {
+      "family_id": {
+        "method": "one_hot",
+        "drop": "none",
+        "known_order": [
+          "cell1",
+          "iii1",
+          "z2c",
+          "s6"
+        ]
+      },
+      "anchor_id": {
+        "method": "one_hot",
+        "drop": "none",
+        "known_order": [
+          "anchora",
+          "anchorb",
+          "anchorc"
+        ]
+      },
+      "homeostat_mode": {
+        "method": "binary_indicator",
+        "positive_value": "off",
+        "negative_value": "domain",
+        "feature_name": "homeostat_mode_is_off"
+      }
+    },
+    "stage_b_interactions": {
+      "enabled": true,
+      "interaction_terms": [
+        "family_id_x_anchor_id",
+        "family_id_x_homeostat_mode",
+        "anchor_id_x_homeostat_mode"
+      ]
+    },
+    "unknown_category_handling": {
+      "allow_unknown_categories": false,
+      "default_behavior": "fail_closed",
+      "allow_override": false
+    },
+    "feature_space_lock": {
+      "require_training_feature_manifest": true,
+      "require_apply_feature_manifest_match": true,
+      "allow_missing_columns": false,
+      "allow_extra_columns": false
+    },
+    "required_audit_outputs": [
+      "encoded_feature_manifest",
+      "category_value_counts",
+      "unknown_category_rows"
+    ]
+  }
+}

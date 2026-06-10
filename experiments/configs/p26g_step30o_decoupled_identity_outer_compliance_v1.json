@@ -1,0 +1,104 @@
+{
+  "schema_name": "P26GStep30ODecoupledIdentityOuterCompliance",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30o",
+  "screen_id": "p26g_step30o_decoupled_identity_outer_compliance_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Test whether the Step-30N outer-compliance structure can be combined with the Step-30M central-identity strength, decoupling positive-loading control from relief-leakage control.",
+  "hypothesis": {
+    "basis": "30-N showed that restored outer compliance fully controlled +5 percent pressure loading but lost the 30-M relief improvement. 30-M showed that stronger central identity improved -2.5 percent relief leakage but reopened +5 percent pressure loading.",
+    "prediction": "Keeping 30-N outer compliance while restoring 30-M central identity should preserve clean +5 percent behavior and improve -2.5 percent behavior toward 30-M.",
+    "risk": "The PDE field may not let central identity and outer compliance behave as independent authored controls; restoring central identity could shift stress into a new relief-sensitive mode."
+  },
+  "inputs": {
+    "step30m_record_ref": "experiments/configs/p26g_step30m_distributed_compliance_central_identity_lock_v1.json",
+    "step30n_record_ref": "experiments/configs/p26g_step30n_distributed_compliance_identity_compromise_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-distributed-compliance-cell1-control-30o-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30o-decoupled-identity-compliance-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30o-decoupled-identity-compliance-screen-v1/campaign_manifest.json"
+  },
+  "design_changes_from_30n": {
+    "preserves_distributed_compliance": true,
+    "new_primitives_added": false,
+    "angular_modulation_present": false,
+    "localized_counter_support_present": false,
+    "daughter_channel_flux_primitives_present": false,
+    "outer_compliance_preserved_from_30n": true,
+    "carrier_coherence": {"from": 0.752, "to": 0.752},
+    "pre_membrane_sheath_coherence": {"from": [0.715, 0.685], "to": [0.715, 0.685]},
+    "outer_membrane_exterior": {"from": 0.19, "to": 0.19},
+    "central_identity_restored_toward_30m": true,
+    "nucleus_coherence": {"from": 0.848, "to": 0.855},
+    "nuclear_envelope_coherence": {"from": [0.848, 0.8], "to": [0.855, 0.805]},
+    "inner_band_coherence": {"from": [0.8, 0.772], "to": [0.805, 0.775]}
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 9,
+    "new_cuda_runs_supplemental_corner": 0
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.056666666666666664, "action": 0.03833333333333333, "split": 0.03833333333333333, "fit_ok": 0.6229508196721312, "mu080": 0.45161290322580644},
+      "2702": {"event": 0.06666666666666667, "action": 0.025, "split": 0.025, "fit_ok": 0.4426229508196721, "mu080": 0.41935483870967744},
+      "2703": {"event": 0.03666666666666667, "action": 0.023333333333333334, "split": 0.023333333333333334, "fit_ok": 0.5901639344262295, "mu080": 0.3548387096774194}
+    },
+    "baseline": {
+      "2701": {"event": 0.03, "action": 0.01, "split": 0.01, "fit_ok": 0.6229508196721312, "mu080": 0.2903225806451613},
+      "2702": {"event": 0.02, "action": 0.013333333333333334, "split": 0.013333333333333334, "fit_ok": 0.6065573770491803, "mu080": 0.25806451612903225},
+      "2703": {"event": 0.02666666666666667, "action": 0.008333333333333333, "split": 0.008333333333333333, "fit_ok": 0.6721311475409836, "mu080": 0.3225806451612903}
+    },
+    "plus050": {
+      "2701": {"event": 0.006666666666666667, "action": 0.005, "split": 0.005, "fit_ok": 0.7540983606557377, "mu080": 0.1935483870967742},
+      "2702": {"event": 0.013333333333333334, "action": 0.008333333333333333, "split": 0.008333333333333333, "fit_ok": 0.7213114754098361, "mu080": 0.41935483870967744},
+      "2703": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.6721311475409836, "mu080": 0.12903225806451613}
+    }
+  },
+  "comparison_to_prior": {
+    "step30m_minus025_max_split": 0.013333333333333334,
+    "step30n_minus025_max_split": 0.03333333333333333,
+    "step30o_minus025_max_split": 0.03833333333333333,
+    "step30m_baseline_max_split": 0.015,
+    "step30n_baseline_max_split": 0.01,
+    "step30o_baseline_max_split": 0.013333333333333334,
+    "step30m_plus050_max_split": 0.021666666666666667,
+    "step30n_plus050_max_split": 0.0,
+    "step30o_plus050_max_split": 0.008333333333333333,
+    "directional_result": "outer_compliance_mostly_preserved_positive_loading_control_but_restored_central_identity_did_not_restore_relief_control"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "plus050_remained_bounded_relative_to_30m": true,
+    "relief_improved_toward_30m": false,
+    "relief_regressed_vs_30n": true,
+    "baseline_regressed_vs_30n": true,
+    "decoupling_prediction_confirmed": false,
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "decoupled_identity_outer_compliance_rejected_relief_worsened_despite_pressure_control"
+  },
+  "interpretation": {
+    "primary_finding": "The decoupling prediction failed. Preserving 30-N outer compliance kept +5 percent relatively bounded, but restoring 30-M central identity did not recover 30-M relief control.",
+    "blocking_finding": "-2.5 percent relief leakage increased to max split 0.038333, worse than 30-N and much worse than 30-M.",
+    "why_it_matters": "The authored structural controls are not independent in the evolved PDE field. Central identity, outer compliance, and distributed compliance interact through the continuous substrate; moving one layer can alter relief modes even when the outer layer is held fixed.",
+    "design_inference": "The next retained-control design should not simply combine best scalar settings from prior candidates. It needs a different structural move that changes how relief pressure is redistributed, likely by altering radial gradients or adding non-Route-B inert dissipation without creating daughter-like supports.",
+    "program_inference": "The Step-30 loop has moved from local parameter tuning to field-mechanics diagnosis. The retained control is failing because a one-nucleus geometry can still become detector-legible under relief or pressure if its compliance gradients create transient two-support organization."
+  },
+  "non_claims": [
+    "Step 30-O does not close Step 30.",
+    "Step 30-O does not justify checking Step 31.",
+    "Step 30-O does not permit replacing the retained control.",
+    "Step 30-O is evidence about retained-control structural coupling, not evidence for claim promotion.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

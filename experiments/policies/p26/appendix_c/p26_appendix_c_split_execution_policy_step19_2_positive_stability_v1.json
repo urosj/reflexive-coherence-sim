@@ -1,0 +1,239 @@
+{
+  "schema_id": "p22_appendix_c_split_execution_policy_v1",
+  "policy_id": "p26_appendix_c_split_execution_policy_step19_2_positive_stability_v1",
+  "version": 1,
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "runtime_split_operator_in_scope": true,
+    "split_execution_mode": "bounded_true_split_first_wave",
+    "paper_id": "paper_26",
+    "purpose": "P26 Step-19.2 geometry-only positive-stability Appendix-C split policy wrapper."
+  },
+  "lineage": {
+    "boundary_lock_policy_id": "p22_appendix_c_true_split_boundary_lock_v1",
+    "allowed_witness_policy_ids": [
+      "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1"
+    ],
+    "allowed_event_policy_ids": [
+      "p22_appendix_c_event_policy_report_only_v1"
+    ],
+    "required_preview_action_policy_ids": [
+      "p22_appendix_c_action_policy_bifurcation_preview_v1"
+    ],
+    "required_seedable_action_policy_ids": [
+      "p26_appendix_c_action_policy_step19_2_positive_stability_v1"
+    ],
+    "required_instrumentation_policy_ids": [
+      "p26_appendix_c_instrumentation_policy_step19_2_positive_stability_v1"
+    ],
+    "stable_runtime_lineage_policy_id": "p22_appendix_e_runtime_expected_set_v3_stable_broadening_fullmatrix",
+    "lineage_resolution": {
+      "source": "policy_artifacts_only",
+      "hardcoded_runtime_constants_forbidden": true
+    },
+    "wrapped_policy_id": "p22_appendix_c_split_execution_policy_v1",
+    "wrapper_reason": "Allow P26 Step-19.2 geometry-only positive-stability packet ids without changing Appendix-C gate semantics."
+  },
+  "policy_schema_validation": {
+    "required_keys": [
+      "scope",
+      "lineage",
+      "policy_contract",
+      "non_override",
+      "namespace"
+    ],
+    "required_contract_keys": [
+      "split_packet_reducer_contract",
+      "split_sampling_cadence_contract",
+      "execution_tranche",
+      "split_status_ladder",
+      "split_runtime_ladder",
+      "two_phase_commit_contract",
+      "daughter_count_contract",
+      "support_partition_contract",
+      "parent_post_split_lifecycle_contract",
+      "reversibility_contract",
+      "failure_uncertainty_admissibility",
+      "zero_leakage_contract",
+      "post_execution_observer_contract",
+      "determinism_scope_contract",
+      "golden_fixture_contract"
+    ],
+    "strict_enum_fields": [
+      "split_status_ladder",
+      "split_runtime_ladder",
+      "parent_post_split_lifecycle_contract.allowed_values",
+      "reversibility_contract.allowed_values"
+    ],
+    "cadence_reducer_lock_required": true
+  },
+  "policy_contract": {
+    "split_packet_reducer_contract": {
+      "policy_id": "p22_appendix_c_split_packet_reducer_policy_v1",
+      "packet_level_execution_eligibility_required": true,
+      "packet_must_be_in_allowed_packet_ids": true
+    },
+    "split_sampling_cadence_contract": {
+      "policy_id": "p22_appendix_c_split_sampling_cadence_policy_v1",
+      "authoritative_cadence_set": [
+        10
+      ],
+      "comparator_cadence_set": [
+        5
+      ],
+      "escalation_only_cadence_set": [
+        1
+      ],
+      "escalation_only_non_authoritative_unless_reversioned": true
+    },
+    "execution_tranche": {
+      "stable_trusted_anchors_only": false,
+      "allowed_packet_ids": [
+        "p26_step19_2::control::cell1",
+        "p26_step19_2::positive::routeb_spindle_stabilized_positive_v1",
+        "p26_step19_2::holdout::routeb_spindle_sharpened_holdout_v1"
+      ],
+      "prohibited_tranches": [
+        "interface_replacement",
+        "blocked_partial",
+        "negative_control",
+        "probe"
+      ],
+      "p26_descriptor_supported_spindle_scope": true
+    },
+    "split_status_ladder": [
+      "none",
+      "candidate",
+      "preview_only",
+      "seedable_only",
+      "execution_eligible",
+      "split_executed"
+    ],
+    "split_runtime_ladder": [
+      "none",
+      "emit_only",
+      "bifurcation_preview_only",
+      "bifurcation_seedable_only",
+      "split_execution_prepare_only",
+      "execute_split"
+    ],
+    "two_phase_commit_contract": {
+      "prepare_mode_required": true,
+      "execute_requires_prepare_hash_match": true,
+      "prepare_hash_field": "appendix_c_split_prepare_hash",
+      "prepare_hash_rounding_contract_id_field": "appendix_c_split_prepare_hash_rounding_contract_id",
+      "prepare_hash_rounding_contract_id": "p22_appendix_c_split_prepare_hash_rounding_contract_v1",
+      "prepare_hash_input_keys": [
+        "run_id",
+        "packet_id",
+        "step",
+        "parent_identity_id",
+        "witness_policy_id",
+        "event_policy_id",
+        "preview_action_policy_id",
+        "seedable_action_policy_id",
+        "instrumentation_policy_id",
+        "split_policy_id",
+        "split_packet_reducer_policy_id",
+        "split_sampling_cadence_policy_id",
+        "primary_daughter_targets",
+        "support_partition_mode",
+        "parent_post_split_lifecycle",
+        "reversibility_mode"
+      ],
+      "canonical_key_order_required": true,
+      "forbid_clock_random_device_order_inputs": true,
+      "execute_block_if_policy_ids_differ_from_prepare": true
+    },
+    "daughter_count_contract": {
+      "fixed_daughter_count_required": true,
+      "fixed_daughter_count": 2
+    },
+    "support_partition_contract": {
+      "selected_mode": "partition_parent_support_into_two_daughters",
+      "allowed_modes": [
+        "partition_parent_support_into_two_daughters",
+        "instantiate_two_daughters_from_parent_shell_retained",
+        "instantiate_two_daughters_with_parent_shell_depleted"
+      ],
+      "boundedness_accounting_required": true
+    },
+    "parent_post_split_lifecycle_contract": {
+      "selected_value": "parent_partitioned",
+      "allowed_values": [
+        "parent_supervisory_shell",
+        "parent_depleted_shell",
+        "parent_partitioned",
+        "parent_replaced"
+      ],
+      "enum_required": true
+    },
+    "reversibility_contract": {
+      "selected_value": "irreversible",
+      "allowed_values": [
+        "irreversible",
+        "reversible_with_merge_contract",
+        "diagnostic_only_reversible_not_enabled"
+      ]
+    },
+    "failure_uncertainty_admissibility": {
+      "allowed_codes": [
+        "none",
+        "prerequisites_missing_not_attempted"
+      ],
+      "disallowed_codes_fail_closed": true
+    },
+    "zero_leakage_contract": {
+      "executed_split_count_interface_must_be_zero": true,
+      "executed_split_count_blocked_must_be_zero": true,
+      "executed_split_count_negative_must_be_zero": true,
+      "executed_split_count_probe_must_be_zero": true
+    },
+    "post_execution_observer_contract": {
+      "split_aware_observers_required": true,
+      "legacy_observers_baseline_only": true,
+      "legacy_only_execution_certification_forbidden": true
+    },
+    "determinism_scope_contract": {
+      "authoritative_requires_matched_device_mapping": true,
+      "authoritative_requires_matched_cadence_policy": true,
+      "authoritative_requires_matched_reducer_policy": true,
+      "classification_determinism_required": true,
+      "semantic_projection_determinism_required": true,
+      "cross_device_geometry_hash_diagnostic_only_unless_promoted": true
+    },
+    "boundedness_contract": {
+      "per_step_boundedness_required": true,
+      "cumulative_support_budget_boundedness_required": true,
+      "cumulative_daughter_count_boundedness_required": true,
+      "unbounded_proliferation_forbidden": true
+    },
+    "golden_fixture_contract": {
+      "required": true,
+      "required_fixtures": [
+        "execution_eligible_prepare_only_positive",
+        "split_executed",
+        "downgraded_seedable_only",
+        "prohibited_tranche_hard_fail"
+      ]
+    },
+    "non_authoritative_probe_contract": {
+      "probe_cases_explicitly_tagged": true,
+      "excluded_from_authoritative_execution_acceptance_by_rule": true
+    }
+  },
+  "non_override": {
+    "witness_layer_override_allowed": false,
+    "event_layer_override_allowed": false,
+    "preview_action_layer_override_allowed": false,
+    "seedable_action_layer_override_allowed": false,
+    "instrumentation_layer_override_allowed": false,
+    "lower_layer_truth_fields_immutable_post_execution": true
+  },
+  "namespace": "p26_step19_2_positive_stability",
+  "notes": {
+    "intent": "I1 split execution policy lock for first bounded execution wave under Appendix I-Exec.",
+    "next_dependency": "I2 runtime split field wiring with prepare-only mode."
+  }
+}

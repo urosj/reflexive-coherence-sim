@@ -1,0 +1,778 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "seventeen_rows_loaded": true,
+    "source_58b_expected_class": true,
+    "source_58c_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 58D audits temporal synchronization of the emergence conditions.\n\n58A-C show that robustness is not explained by a stable family label or a\nsingle condition. Material can appear without turning; turning can appear\nwithout material; and the only surplus positive is row-specific.\n\n58D therefore treats robustness as condition co-arrival:\n\n  does the trajectory bring material availability and non-collapsing J_outward\n  into the same approach window?\n\nThis remains analysis-only. It compares surplus positives, edge positives,\nmaterial-ready/turning-missing near misses, and turning-only components using\nthe existing 70-90 local trajectories.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "interpretation": "58D shifts robustness from static structure to condition co-arrival. Recovery appears when material availability and non-collapsing J_outward are synchronized in the 85-to-90 approach window. The evidence is still sparse: one surplus synchronized row, two edge synchronized rows, and explicit near-misses where material or turning appears without the other. The next design should therefore ask how to create synchronized co-arrival, not how to raise a scalar threshold.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Close the analysis arc or define a minimal future test for synchronized co-arrival without optimizing thresholds.",
+      "step_id": "58E",
+      "title": "Emergence Conditions Closure"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "robustness_condition_is_synchronized_coarrival_with_sparse_surplus",
+    "sync_group_summary": {
+      "edge_synchronized_coarrival": {
+        "mean_j_delta_85_90": -0.00064227101393044,
+        "mean_mass85": 6.683670997619629,
+        "mean_mass90": 7.4144651889801025,
+        "positive_count": 2,
+        "row_count": 2,
+        "row_ids": [
+          "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741",
+          "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742"
+        ]
+      },
+      "material_ready_turning_collapse": {
+        "mean_j_delta_85_90": -0.0023180763237178326,
+        "mean_mass85": 7.540139198303223,
+        "mean_mass90": 7.913569450378418,
+        "positive_count": 0,
+        "row_count": 1,
+        "row_ids": [
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+        ]
+      },
+      "partial_material_context": {
+        "mean_j_delta_85_90": -0.0010430822148919106,
+        "mean_mass85": 6.721659183502197,
+        "mean_mass90": 6.746890068054199,
+        "positive_count": 0,
+        "row_count": 1,
+        "row_ids": [
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+        ]
+      },
+      "subthreshold_or_absent": {
+        "mean_j_delta_85_90": -0.0017629994617891498,
+        "mean_mass85": 3.6729223330815635,
+        "mean_mass90": 3.5563810666402182,
+        "positive_count": 0,
+        "row_count": 6,
+        "row_ids": [
+          "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2743",
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2747",
+          "54f_prepare_54F_baseline_early_route_availability_seed2750",
+          "54f_prepare_54F_baseline_early_route_availability_seed2751",
+          "54s_prepare_54S_baseline_inner_near_capture_availability_seed2754",
+          "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2752"
+        ]
+      },
+      "surplus_synchronized_coarrival": {
+        "mean_j_delta_85_90": -0.0005439799278974533,
+        "mean_mass85": 7.70958137512207,
+        "mean_mass90": 8.994074821472168,
+        "positive_count": 1,
+        "row_count": 1,
+        "row_ids": [
+          "54f_prepare_54F_baseline_early_route_availability_seed2749"
+        ]
+      },
+      "turning_available_material_absent": {
+        "mean_j_delta_85_90": -0.0002425388665869832,
+        "mean_mass85": 3.9892566998799643,
+        "mean_mass90": 4.6287974913914995,
+        "positive_count": 0,
+        "row_count": 6,
+        "row_ids": [
+          "53j_prepare_53J_baseline_context_role_availability_seed2744",
+          "53j_prepare_53J_baseline_context_role_availability_seed2745",
+          "54s_prepare_54S_baseline_inner_near_capture_availability_seed2752",
+          "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753",
+          "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2753",
+          "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2754"
+        ]
+      }
+    },
+    "trajectory_rows": [
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "condition_class": "E3_recovery_emergence_observed",
+        "condition_margins": {
+          "approach_material_available": 0.0,
+          "step90_material_floor": 0.0,
+          "turning_approach_noncollapsing": 0.0006025019101798534
+        },
+        "j_out_deltas": {
+          "70_80": -0.0024179672909667715,
+          "80_85": -0.000841422937810421,
+          "80_90": -0.0011824429966509342,
+          "85_90": -0.00034102005884051323
+        },
+        "j_out_steps": {
+          "70": -8.411020098719746e-05,
+          "75": -0.0013433730928227305,
+          "80": -0.002502077491953969,
+          "85": -0.00334350042976439,
+          "90": -0.0036845204886049032
+        },
+        "margin_class": "positive_boundary_edge",
+        "mass_deltas": {
+          "70_80": 2.2032413482666016,
+          "80_85": 1.5837650299072266,
+          "80_90": 2.8608474731445312,
+          "85_90": 1.2770824432373047
+        },
+        "mass_steps": {
+          "70": 2.269336223602295,
+          "75": 2.670759677886963,
+          "80": 4.4725775718688965,
+          "85": 6.056342601776123,
+          "90": 7.333425045013428
+        },
+        "post90_material_recovery_pass": true,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741",
+        "sync_class": "edge_synchronized_coarrival"
+      },
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "condition_class": "E3_recovery_emergence_observed",
+        "condition_margins": {
+          "approach_material_available": 1.2546567916870117,
+          "step90_material_floor": 0.1620802879333496,
+          "turning_approach_noncollapsing": 0.0
+        },
+        "j_out_deltas": {
+          "70_80": -0.0007315629627555609,
+          "80_85": 0.0019764574244618416,
+          "80_90": 0.001032935455441475,
+          "85_90": -0.0009435219690203667
+        },
+        "j_out_steps": {
+          "70": 0.0031295313965529203,
+          "75": 0.0049560293555259705,
+          "80": 0.0023979684337973595,
+          "85": 0.004374425858259201,
+          "90": 0.0034309038892388344
+        },
+        "margin_class": "positive_boundary_edge",
+        "mass_deltas": {
+          "70_80": 2.161802887916565,
+          "80_85": 3.4573001861572266,
+          "80_90": 3.641806125640869,
+          "85_90": 0.18450593948364258
+        },
+        "mass_steps": {
+          "70": 1.6918963193893433,
+          "75": 5.107269287109375,
+          "80": 3.853699207305908,
+          "85": 7.310999393463135,
+          "90": 7.495505332946777
+        },
+        "post90_material_recovery_pass": true,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742",
+        "sync_class": "edge_synchronized_coarrival"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "condition_class": "E0_conditions_absent_or_subthreshold",
+        "condition_margins": {
+          "approach_material_available": -3.8142054080963135,
+          "step90_material_floor": -5.817131996154785,
+          "turning_approach_noncollapsing": -0.001677758918958716
+        },
+        "j_out_deltas": {
+          "70_80": -0.0005372236482799053,
+          "80_85": -0.001954352715983987,
+          "80_90": -0.00457563360396307,
+          "85_90": -0.0026212808879790828
+        },
+        "j_out_steps": {
+          "70": 0.005184787791222334,
+          "75": 0.0039854757487773895,
+          "80": 0.004647564142942429,
+          "85": 0.0026932114269584417,
+          "90": 7.193053897935897e-05
+        },
+        "margin_class": "negative_no_condition",
+        "mass_deltas": {
+          "70_80": 0.4855234622955322,
+          "80_85": 0.5166287422180176,
+          "80_90": -0.20921540260314941,
+          "85_90": -0.725844144821167
+        },
+        "mass_steps": {
+          "70": 1.2399849891662598,
+          "75": 1.0016705989837646,
+          "80": 1.725508451461792,
+          "85": 2.2421371936798096,
+          "90": 1.5162930488586426
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2743",
+        "sync_class": "subthreshold_or_absent"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "condition_class": "E1_turning_without_material",
+        "condition_margins": {
+          "approach_material_available": -2.9507904052734375,
+          "step90_material_floor": -3.82442045211792,
+          "turning_approach_noncollapsing": 2.681079786270857e-05
+        },
+        "j_out_deltas": {
+          "70_80": -0.0017421972006559372,
+          "80_85": -0.000717180548235774,
+          "80_90": -0.0016338917193934321,
+          "85_90": -0.0009167111711576581
+        },
+        "j_out_steps": {
+          "70": 0.004480433184653521,
+          "75": 0.002139013959094882,
+          "80": 0.0027382359839975834,
+          "85": 0.0020210554357618093,
+          "90": 0.0011043442646041512
+        },
+        "margin_class": "negative_single_condition_component",
+        "mass_deltas": {
+          "70_80": 0.8012509346008301,
+          "80_85": 0.42178845405578613,
+          "80_90": 0.8252408504486084,
+          "85_90": 0.40345239639282227
+        },
+        "mass_steps": {
+          "70": 1.8825128078460693,
+          "75": 1.6237107515335083,
+          "80": 2.6837637424468994,
+          "85": 3.1055521965026855,
+          "90": 3.509004592895508
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2744",
+        "sync_class": "turning_available_material_absent"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "condition_class": "E1_turning_without_material",
+        "condition_margins": {
+          "approach_material_available": -0.022054195404052734,
+          "step90_material_floor": -0.3666863441467285,
+          "turning_approach_noncollapsing": 8.724839426577091e-05
+        },
+        "j_out_deltas": {
+          "70_80": -0.0006123860366642475,
+          "80_85": -0.00041618465911597013,
+          "80_90": -0.0012724582338705659,
+          "85_90": -0.0008562735747545958
+        },
+        "j_out_steps": {
+          "70": 0.0027208419051021338,
+          "75": 0.004320304840803146,
+          "80": 0.0021084558684378862,
+          "85": 0.001692271209321916,
+          "90": 0.0008359976345673203
+        },
+        "margin_class": "negative_single_condition_component",
+        "mass_deltas": {
+          "70_80": 2.406091570854187,
+          "80_85": 1.7075600624084473,
+          "80_90": 2.640010356903076,
+          "85_90": 0.9324502944946289
+        },
+        "mass_steps": {
+          "70": 1.920636773109436,
+          "75": 3.8363466262817383,
+          "80": 4.326728343963623,
+          "85": 6.03428840637207,
+          "90": 6.966738700866699
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745",
+        "sync_class": "turning_available_material_absent"
+      },
+      {
+        "coformation_class": "TM1_material_without_turn",
+        "condition_class": "E2_material_ready_turning_missing",
+        "condition_margins": {
+          "approach_material_available": 1.4837965965270996,
+          "step90_material_floor": 0.5801444053649902,
+          "turning_approach_noncollapsing": -0.001374554354697466
+        },
+        "j_out_deltas": {
+          "70_80": -0.0012132583651691675,
+          "80_85": 0.0024881151039153337,
+          "80_90": 0.00017003878019750118,
+          "85_90": -0.0023180763237178326
+        },
+        "j_out_steps": {
+          "70": 0.004211119841784239,
+          "75": 0.008307354524731636,
+          "80": 0.0029978614766150713,
+          "85": 0.005485976580530405,
+          "90": 0.0031679002568125725
+        },
+        "margin_class": "negative_two_condition_near_miss",
+        "mass_deltas": {
+          "70_80": 2.4156951904296875,
+          "80_85": 3.0099401473999023,
+          "80_90": 3.3833703994750977,
+          "85_90": 0.3734302520751953
+        },
+        "mass_steps": {
+          "70": 2.114503860473633,
+          "75": 5.416507244110107,
+          "80": 4.53019905090332,
+          "85": 7.540139198303223,
+          "90": 7.913569450378418
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+        "sync_class": "material_ready_turning_collapse"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "condition_class": "E0_conditions_absent_or_subthreshold",
+        "condition_margins": {
+          "approach_material_available": -0.09820842742919922,
+          "step90_material_floor": -1.213651180267334,
+          "turning_approach_noncollapsing": -0.00038405763916671276
+        },
+        "j_out_deltas": {
+          "70_80": -0.0014875046908855438,
+          "80_85": 0.0015781382098793983,
+          "80_90": 0.0002505586016923189,
+          "85_90": -0.0013275796081870794
+        },
+        "j_out_steps": {
+          "70": 0.004647149704396725,
+          "75": 0.007107309065759182,
+          "80": 0.003159645013511181,
+          "85": 0.004737783223390579,
+          "90": 0.0034102036152035
+        },
+        "margin_class": "negative_no_condition",
+        "mass_deltas": {
+          "70_80": 1.708035945892334,
+          "80_85": 2.4514002799987793,
+          "80_90": 2.613039970397949,
+          "85_90": 0.16163969039916992
+        },
+        "mass_steps": {
+          "70": 1.7986979484558105,
+          "75": 4.423836708068848,
+          "80": 3.5067338943481445,
+          "85": 5.958134174346924,
+          "90": 6.119773864746094
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2747",
+        "sync_class": "subthreshold_or_absent"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "condition_class": "E1_material_without_full_context",
+        "condition_margins": {
+          "approach_material_available": 0.6653165817260742,
+          "step90_material_floor": -0.5865349769592285,
+          "turning_approach_noncollapsing": -9.956024587154388e-05
+        },
+        "j_out_deltas": {
+          "70_80": 0.0005360296927392483,
+          "80_85": 0.0006250455044209957,
+          "80_90": -0.00041803671047091484,
+          "85_90": -0.0010430822148919106
+        },
+        "j_out_steps": {
+          "70": 0.004774018656462431,
+          "75": 0.008968080393970013,
+          "80": 0.005310048349201679,
+          "85": 0.005935093853622675,
+          "90": 0.004892011638730764
+        },
+        "margin_class": "negative_single_condition_component",
+        "mass_deltas": {
+          "70_80": 2.1047468185424805,
+          "80_85": 2.4677906036376953,
+          "80_90": 2.4930214881896973,
+          "85_90": 0.025230884552001953
+        },
+        "mass_steps": {
+          "70": 2.1491217613220215,
+          "75": 5.410778045654297,
+          "80": 4.253868579864502,
+          "85": 6.721659183502197,
+          "90": 6.746890068054199
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+        "sync_class": "partial_material_context"
+      },
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "condition_class": "E3_recovery_emergence_observed",
+        "condition_margins": {
+          "approach_material_available": 1.6532387733459473,
+          "step90_material_floor": 1.6606497764587402,
+          "turning_approach_noncollapsing": 0.00039954204112291336
+        },
+        "j_out_deltas": {
+          "70_80": 0.0033728699199855328,
+          "80_85": 0.003393367864191532,
+          "80_90": 0.002849387936294079,
+          "85_90": -0.0005439799278974533
+        },
+        "j_out_steps": {
+          "70": 0.004816877190023661,
+          "75": 0.01043288316577673,
+          "80": 0.008189747110009193,
+          "85": 0.011583114974200726,
+          "90": 0.011039135046303272
+        },
+        "margin_class": "positive_surplus_condition_candidate",
+        "mass_deltas": {
+          "70_80": 2.8714122772216797,
+          "80_85": 2.1840591430664062,
+          "80_90": 3.468552589416504,
+          "85_90": 1.2844934463500977
+        },
+        "mass_steps": {
+          "70": 2.6541099548339844,
+          "75": 5.109287261962891,
+          "80": 5.525522232055664,
+          "85": 7.70958137512207,
+          "90": 8.994074821472168
+        },
+        "post90_material_recovery_pass": true,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749",
+        "sync_class": "surplus_synchronized_coarrival"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "condition_class": "E0_conditions_absent_or_subthreshold",
+        "condition_margins": {
+          "approach_material_available": -2.4893667697906494,
+          "step90_material_floor": -2.871005058288574,
+          "turning_approach_noncollapsing": -0.00041493040043860674
+        },
+        "j_out_deltas": {
+          "70_80": -0.0012538984883576632,
+          "80_85": -0.0006206011166796088,
+          "80_90": -0.0019790534861385822,
+          "85_90": -0.0013584523694589734
+        },
+        "j_out_steps": {
+          "70": 0.003798804711550474,
+          "75": 0.0052746064029634,
+          "80": 0.002544906223192811,
+          "85": 0.0019243051065132022,
+          "90": 0.0005658527370542288
+        },
+        "margin_class": "negative_no_condition",
+        "mass_deltas": {
+          "70_80": 1.2166143655776978,
+          "80_85": 1.3112788200378418,
+          "80_90": 2.2067229747772217,
+          "85_90": 0.8954441547393799
+        },
+        "mass_steps": {
+          "70": 1.039082646369934,
+          "75": 2.504148483276367,
+          "80": 2.255697011947632,
+          "85": 3.5669758319854736,
+          "90": 4.4624199867248535
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2750",
+        "sync_class": "subthreshold_or_absent"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "condition_class": "E0_conditions_absent_or_subthreshold",
+        "condition_margins": {
+          "approach_material_available": -3.2138359546661377,
+          "step90_material_floor": -5.889334440231323,
+          "turning_approach_noncollapsing": -0.0018175301374867558
+        },
+        "j_out_deltas": {
+          "70_80": -0.0012018890120089054,
+          "80_85": -0.0015777172520756721,
+          "80_90": -0.004338769358582795,
+          "85_90": -0.0027610521065071225
+        },
+        "j_out_steps": {
+          "70": 0.006765781901776791,
+          "75": 0.005396094173192978,
+          "80": 0.005563892889767885,
+          "85": 0.003986175637692213,
+          "90": 0.0012251235311850905
+        },
+        "margin_class": "negative_no_condition",
+        "mass_deltas": {
+          "70_80": 0.9925761222839355,
+          "80_85": 0.20778536796569824,
+          "80_90": -1.1906306743621826,
+          "85_90": -1.3984160423278809
+        },
+        "mass_steps": {
+          "70": 1.6421451568603516,
+          "75": 1.6590673923492432,
+          "80": 2.634721279144287,
+          "85": 2.8425066471099854,
+          "90": 1.4440906047821045
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2751",
+        "sync_class": "subthreshold_or_absent"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "condition_class": "E1_turning_without_material",
+        "condition_margins": {
+          "approach_material_available": -2.512883186340332,
+          "step90_material_floor": -2.9565629959106445,
+          "turning_approach_noncollapsing": 0.0008916293736547232
+        },
+        "j_out_deltas": {
+          "70_80": 0.00022773328237235546,
+          "80_85": 0.0002314177982043475,
+          "80_90": 0.000179525202838704,
+          "85_90": -5.18925953656435e-05
+        },
+        "j_out_steps": {
+          "70": 0.00016425750800408423,
+          "75": 0.0004984648548997939,
+          "80": 0.0003919907903764397,
+          "85": 0.0006234085885807872,
+          "90": 0.0005715159932151437
+        },
+        "margin_class": "negative_single_condition_component",
+        "mass_deltas": {
+          "70_80": 1.4321958422660828,
+          "80_85": 1.2005119323730469,
+          "80_90": 2.033914566040039,
+          "85_90": 0.8334026336669922
+        },
+        "mass_steps": {
+          "70": 0.9107516407966614,
+          "75": 2.304727077484131,
+          "80": 2.342947483062744,
+          "85": 3.543459415435791,
+          "90": 4.376862049102783
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2752",
+        "sync_class": "turning_available_material_absent"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "condition_class": "E1_turning_without_material",
+        "condition_margins": {
+          "approach_material_available": -1.0103397369384766,
+          "step90_material_floor": -2.256525993347168,
+          "turning_approach_noncollapsing": 0.00011431891471147537
+        },
+        "j_out_deltas": {
+          "70_80": -0.00031257420778274536,
+          "80_85": 0.0011889999732375145,
+          "80_90": 0.0003597969189286232,
+          "85_90": -0.0008292030543088913
+        },
+        "j_out_steps": {
+          "70": 0.004261009860783815,
+          "75": 0.007180667947977781,
+          "80": 0.00394843565300107,
+          "85": 0.0051374356262385845,
+          "90": 0.004308232571929693
+        },
+        "margin_class": "negative_single_condition_component",
+        "mass_deltas": {
+          "70_80": 1.3969556093215942,
+          "80_85": 1.9934229850769043,
+          "80_90": 2.0243191719055176,
+          "85_90": 0.03089618682861328
+        },
+        "mass_steps": {
+          "70": 1.655624270439148,
+          "75": 4.056695938110352,
+          "80": 3.052579879760742,
+          "85": 5.0460028648376465,
+          "90": 5.07689905166626
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753",
+        "sync_class": "turning_available_material_absent"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "condition_class": "E0_conditions_absent_or_subthreshold",
+        "condition_margins": {
+          "approach_material_available": -1.6277093887329102,
+          "step90_material_floor": -2.991095542907715,
+          "turning_approach_noncollapsing": -0.0003330849576741457
+        },
+        "j_out_deltas": {
+          "70_80": -0.0007016283925622702,
+          "80_85": 0.0019221939146518707,
+          "80_90": 0.0006455869879573584,
+          "85_90": -0.0012766069266945124
+        },
+        "j_out_steps": {
+          "70": 0.0034213473554700613,
+          "75": 0.00529220886528492,
+          "80": 0.002719718962907791,
+          "85": 0.004641912877559662,
+          "90": 0.0033653059508651495
+        },
+        "margin_class": "negative_no_condition",
+        "mass_deltas": {
+          "70_80": 1.2102895975112915,
+          "80_85": 2.0595269203186035,
+          "80_90": 1.9732232093811035,
+          "85_90": -0.0863037109375
+        },
+        "mass_steps": {
+          "70": 1.1588166952133179,
+          "75": 3.383833885192871,
+          "80": 2.3691062927246094,
+          "85": 4.428633213043213,
+          "90": 4.342329502105713
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2754",
+        "sync_class": "subthreshold_or_absent"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "condition_class": "E0_conditions_absent_or_subthreshold",
+        "condition_margins": {
+          "approach_material_available": -3.0571956634521484,
+          "step90_material_floor": -3.8800456523895264,
+          "turning_approach_noncollapsing": -0.0002895029028877616
+        },
+        "j_out_deltas": {
+          "70_80": -0.000199786270968616,
+          "80_85": 0.0006573612336069345,
+          "80_90": -0.0005756636383011937,
+          "85_90": -0.0012330248719081283
+        },
+        "j_out_steps": {
+          "70": 0.0015464700991287827,
+          "75": 0.003165723057463765,
+          "80": 0.0013466838281601667,
+          "85": 0.0020040450617671013,
+          "90": 0.000771020189858973
+        },
+        "margin_class": "negative_no_condition",
+        "mass_deltas": {
+          "70_80": 1.03011816740036,
+          "80_85": 1.0614006519317627,
+          "80_90": 1.5156331062316895,
+          "85_90": 0.45423245429992676
+        },
+        "mass_steps": {
+          "70": 0.9076281189918518,
+          "75": 2.0132389068603516,
+          "80": 1.937746286392212,
+          "85": 2.9991469383239746,
+          "90": 3.4533793926239014
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2752",
+        "sync_class": "subthreshold_or_absent"
+      },
+      {
+        "coformation_class": "TM2_turn_without_material",
+        "condition_class": "E1_turning_without_material",
+        "condition_margins": {
+          "approach_material_available": -3.2074851989746094,
+          "step90_material_floor": -4.384222745895386,
+          "turning_approach_noncollapsing": 0.0011166430776938796
+        },
+        "j_out_deltas": {
+          "70_80": -5.347831756807864e-05,
+          "80_85": 0.0007476845639757812,
+          "80_90": 0.0009208056726492941,
+          "85_90": 0.00017312110867351294
+        },
+        "j_out_steps": {
+          "70": 0.00023350186529569328,
+          "75": 0.0003429469361435622,
+          "80": 0.00018002354772761464,
+          "85": 0.0009277081117033958,
+          "90": 0.0011008292203769088
+        },
+        "margin_class": "negative_single_condition_component",
+        "mass_deltas": {
+          "70_80": 0.6486889123916626,
+          "80_85": 1.036910891532898,
+          "80_90": 1.1372557878494263,
+          "85_90": 0.10034489631652832
+        },
+        "mass_steps": {
+          "70": 1.1632575988769531,
+          "75": 2.3143415451049805,
+          "80": 1.8119465112686157,
+          "85": 2.8488574028015137,
+          "90": 2.949202299118042
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2753",
+        "sync_class": "turning_available_material_absent"
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "condition_class": "E1_turning_without_material",
+        "condition_margins": {
+          "approach_material_available": -2.698962688446045,
+          "step90_material_floor": -2.4393467903137207,
+          "turning_approach_noncollapsing": 0.001969248056411743
+        },
+        "j_out_deltas": {
+          "70_80": 0.000628612469881773,
+          "80_85": -0.0009287465363740921,
+          "80_90": 9.69795510172844e-05,
+          "85_90": 0.0010257260873913765
+        },
+        "j_out_steps": {
+          "70": 0.004416369833052158,
+          "75": 0.002496515167877078,
+          "80": 0.005044982302933931,
+          "85": 0.004116235766559839,
+          "90": 0.005141961853951216
+        },
+        "margin_class": "negative_single_condition_component",
+        "mass_deltas": {
+          "70_80": 0.897146463394165,
+          "80_85": 0.09104156494140625,
+          "80_90": 1.6277399063110352,
+          "85_90": 1.536698341369629
+        },
+        "mass_steps": {
+          "70": 2.369191884994507,
+          "75": 1.6500537395477295,
+          "80": 3.266338348388672,
+          "85": 3.357379913330078,
+          "90": 4.894078254699707
+        },
+        "post90_material_recovery_pass": false,
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2754",
+        "sync_class": "turning_available_material_absent"
+      }
+    ]
+  },
+  "schema_name": "P30Step58DConditionSynchronizationTrajectoryAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_56k_summary": "outputs/p30/step56k-pre-recovery-precursor-audit-v1/p30_step56k_pre_recovery_precursor_audit_summary.json",
+    "source_58b_summary": "outputs/p30/step58b-emergence-condition-margin-audit-v1/p30_step58b_emergence_condition_margin_audit_summary.json",
+    "source_58c_summary": "outputs/p30/step58c-surplus-context-source-audit-v1/p30_step58c_surplus_context_source_audit_summary.json"
+  },
+  "verdict": "step58d_robustness_condition_is_synchronized_coarrival_with_sparse_surplus_non_promoting"
+}

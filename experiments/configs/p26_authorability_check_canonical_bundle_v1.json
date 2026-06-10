@@ -1,0 +1,82 @@
+{
+  "schema_id": "p26_authorability_check_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "generated_at_utc": "2026-04-22T00:00:00Z",
+  "authorability_check_id": "p26_authorability_canonical_spindle_bundle_v1",
+  "source_adequacy_contract_ref": "experiments/configs/p26_source_adequacy_contract_canonical_bundle_v1.json",
+  "source_adequacy_contract_schema_id": "p26_source_adequacy_contract_v1",
+  "source_adequacy_contract_schema_version": "1.0.0",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "scope": {
+    "family": "pde_rc",
+    "anchor": "cell-1",
+    "tuple_id": "canonical_p26_spindle_bundle",
+    "policy_readback_condition_id": "baseline_readback_policy_v1"
+  },
+  "proposal_evaluation_scope": "shared_distinction_bundle",
+  "proposed_source_fields": [
+    {
+      "field_name": "center_coupling_bias",
+      "distinction_summary": "Proposed richer field distinguishing permissive spindle mediation from intentionally guarded center coupling."
+    }
+  ],
+  "comparison_bundle": {
+    "bundle_id": "p26_canonical_bundle_v1",
+    "reference_resolution_mode": "concrete_lane_reference",
+    "positive_lane": {
+      "lane_id": "p26_spindle_transfer_mediation_lane",
+      "landscape_id": "p26_spindle_transfer_mediation",
+      "role_under_test": "positive"
+    },
+    "control_or_suppressor_lane": {
+      "lane_id": "p26_cell_1_control_lane",
+      "landscape_id": "cell_1_control",
+      "role_under_test": "control_or_suppressor"
+    },
+    "retained_negative_required": true,
+    "retained_negative_lane": {
+      "lane_id": "p26_spindle_center_coupling_blocked_lane",
+      "landscape_id": "p26_spindle_center_coupling_blocked",
+      "role_under_test": "retained_negative"
+    },
+    "matched_policy_readback_conditions": true
+  },
+  "question_answers": {
+    "distinction_pre_run_geometry_bearing": true,
+    "existing_structure_already_authors_distinction": true,
+    "runtime_trace_only_classification": false,
+    "direct_translation_path_available": true
+  },
+  "comparison_accounting": {
+    "semantic_differences_under_test": [
+      "ridge_confinement_profile",
+      "valley_corridor_support"
+    ],
+    "semantic_differences_held_fixed": [
+      "family=pde_rc",
+      "policy_readback_condition=baseline_readback_policy_v1",
+      "semantic_authority=direct_source"
+    ],
+    "semantically_authoritative_difference_families": [
+      "basin_ridge_valley_geometry"
+    ],
+    "invalidating_multiple_semantic_deltas": false
+  },
+  "authorability_outcome": "existing_structure_sufficient",
+  "promotion_decision": {
+    "promotion_allowed": false,
+    "decision_summary": "The canonical spindle distinction remains authorable with the existing basin/ridge/valley source surface, so new source promotion is blocked."
+  },
+  "pass_predicates_satisfied": [
+    "matched control, positive, and retained-negative lanes are declared",
+    "comparison scope is explicit",
+    "existing structure already authors the intended spindle distinction"
+  ],
+  "fail_predicates_triggered": [
+    "new source field promotion blocked because the current primitive surface remains sufficient"
+  ],
+  "reason_codes": [
+    "existing_structure_already_authors_condition"
+  ]
+}

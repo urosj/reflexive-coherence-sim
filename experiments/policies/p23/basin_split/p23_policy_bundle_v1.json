@@ -1,0 +1,295 @@
+{
+  "schema_id": "p23_policy_bundle_schema_v1",
+  "policy_id": "p23_policy_bundle_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false,
+    "phase": "p23_pre_p1_lock"
+  },
+  "policy_ids_manifest": "p23_policy_ids_v1",
+  "analysis_surface_contract": {
+    "p23_analysis_surface_policy_id": "p23_analysis_surface_policy_v1",
+    "analysis_surface_source": "policy_pinned_effective_surface",
+    "analysis_surface_preprocessing_rule": "policy_declared_only"
+  },
+  "effective_surface_contract": {
+    "p23_effective_surface_policy_id": "p23_effective_surface_policy_v1",
+    "p23_hessian_surface_id": "p23_hessian_surface_effective_support_q_v1",
+    "authoritative_import_surface": "imported_p22_effective_surface_ref",
+    "hessian_surface_source_kind": "policy_pinned_effective_surface",
+    "raw_surface_mixing_forbidden": true,
+    "allowed_preprocessing": {
+      "smoothing_rule": "policy_declared_only",
+      "denoise_rule": "policy_declared_only",
+      "normalization_rule": "grid_native"
+    }
+  },
+  "hessian_contract": {
+    "p23_hessian_neighborhood_policy_id": "p23_hessian_neighborhood_policy_v1",
+    "neighborhood_method": "local_fit_or_fd_policy_pinned",
+    "boundary_behavior": "fail_closed_if_insufficient_support",
+    "minimum_data_support_required": true,
+    "units_convention": "grid_index_units"
+  },
+  "theory_bridge_contract": {
+    "p23_theory_bridge_lock_policy_id": "p23_theory_bridge_lock_v1",
+    "x_s_selector_policy_id": "p23_xs_selector_policy_v1",
+    "hessian_surface_id": "p23_hessian_surface_effective_support_q_v1",
+    "hessian_neighborhood_policy_id": "p23_hessian_neighborhood_policy_v1",
+    "soft_direction_estimator_policy_id": "p23_soft_direction_estimator_policy_v1",
+    "normal_form_fit_policy_id": "p23_normal_form_fit_policy_v1",
+    "daughter_prediction_policy_id": "p23_daughter_prediction_policy_v1",
+    "observed_daughter_representative_policy_id": "p23_representative_point_policy_v1",
+    "localization_error_policy_id": "p23_localization_error_policy_v1",
+    "bridge_persistence_remerge_policy_id": "p23_bridge_persistence_remerge_policy_v1",
+    "deterministic_reproduction_required": true,
+    "bridge_layer_diagnostic_only": true,
+    "runtime_mutation_gate_forbidden": true
+  },
+  "xs_selector_contract": {
+    "p23_xs_selector_policy_id": "p23_xs_selector_policy_v1",
+    "selector_rule": "gradient_argmin_inside_policy_declared_critical_region",
+    "multiple_critical_region_tie_break": "stable_lexicographic_after_score_sort",
+    "imported_xs_authoritative": true,
+    "reestimate_if_missing": false
+  },
+  "representative_point_contract": {
+    "p23_representative_point_policy_id": "p23_representative_point_policy_v1",
+    "primary_rule": "basin_centroid",
+    "secondary_rule": "deepest_extremum_diagnostic_only",
+    "policy_ordered_fallback_required": true
+  },
+  "basin_detector_contract": {
+    "p23_basin_detector_policy_id": "p23_basin_detector_policy_v1",
+    "p23_basin_detector_contract_policy_id": "p23_basin_detector_contract_policy_v1",
+    "observation_surface_source": "policy_pinned_effective_surface",
+    "ontology_order": [
+      "observation_surface",
+      "preprocessed_surface",
+      "support_set",
+      "support_component",
+      "local_extremum_candidate",
+      "noise_extremum",
+      "subbasin_candidate",
+      "basin_region",
+      "connected_multi_center_basin",
+      "true_two_basin_separation"
+    ],
+    "basin_count_derived_from_detector_state": true,
+    "extremum_count_non_authoritative": true
+  },
+  "primitive_ontology_contract": {
+    "ordered_objects": [
+      "observation_surface",
+      "preprocessed_surface",
+      "support_set",
+      "support_component",
+      "local_extremum_candidate",
+      "noise_extremum",
+      "subbasin_candidate",
+      "basin_region",
+      "connected_multi_center_basin",
+      "true_two_basin_separation"
+    ],
+    "ontology_order_strict": true,
+    "shape_taxonomy_must_follow_primitive_layer": true,
+    "level_decisions_cannot_bypass_primitive_layer": true,
+    "forbid_direct_jump_to_two_basin_separated_persistent_without_transient_or_direct_event": true
+  },
+  "lineage_matching_contract": {
+    "p23_component_lineage_match_policy_id": "p23_component_lineage_match_policy_v1",
+    "p23_basin_region_lineage_match_policy_id": "p23_basin_region_lineage_match_policy_v1",
+    "deterministic_matching_required": true,
+    "cross_time_relabel_handling": "policy_pinned_split_merge_relabel_aware",
+    "tie_break_rule": "stable_lexicographic_after_score_sort"
+  },
+  "shape_and_identity_contract": {
+    "p23_shape_taxonomy_policy_id": "p23_shape_taxonomy_policy_v1",
+    "p23_shape_taxonomy_lock_policy_id": "p23_shape_taxonomy_lock_v1",
+    "p23_identity_basin_sidecar_policy_id": "p23_identity_basin_sidecar_policy_v1",
+    "shape_subordinate_to_detector_state": true,
+    "identity_channel_role": "supporting_sidecar_only",
+    "identity_channel_non_certifying": true,
+    "persistent_with_remerge_late_default_level_c": false
+  },
+  "primitive_composition_contract": {
+    "p23_primitive_composition_policy_id": "p23_primitive_composition_policy_v1",
+    "p23_primitive_composition_vocabulary_policy_id": "p23_primitive_composition_vocabulary_policy_v1",
+    "elements": [
+      "basin_core",
+      "subbasin_core",
+      "ridge_wall",
+      "valley_channel",
+      "saddle_pass",
+      "junction_node",
+      "enclosing_ring"
+    ],
+    "relations": [
+      "encloses(basin,subbasin)",
+      "connects(channel,basin_i,basin_j)",
+      "separates(ridge,region_i,region_j)",
+      "routes_via(junction,channel_a,channel_b)"
+    ],
+    "composition_layer_non_certifying": true,
+    "composition_layer_non_overriding": true
+  },
+  "primitive_composition_v2_contract": {
+    "p23_primitive_composition_v2_policy_id": "p23_primitive_composition_v2_policy_v1",
+    "p23_primitive_composition_v2_surface_provenance_policy_id": "p23_primitive_composition_v2_surface_provenance_policy_v1",
+    "ordered_detection_stages": [
+      "ridge_wall_and_enclosing_ring",
+      "valley_channel_and_junction_node",
+      "saddle_pass",
+      "relation_logic",
+      "taxonomy_diagnostic_compare_only"
+    ],
+    "required_detection_modes": [
+      "direct_surface_step",
+      "init_surface_step0",
+      "fallback_proxy"
+    ],
+    "direct_surface_required_for_strong_primitive_claims": true,
+    "fallback_proxy_must_remain_diagnostic_only": true,
+    "taxonomy_revision_suggestion_diagnostic_only": true,
+    "composition_layer_non_certifying": true,
+    "composition_layer_non_overriding": true
+  },
+  "reinforcement_observer_contract": {
+    "p23_reinforcement_observer_policy_id": "p23_p1f_reinforcement_observer_policy_v1",
+    "p23_reinforcement_observable_panel_policy_id": "p23_reinforcement_observable_panel_policy_v1",
+    "p23_reinforcement_smoothing_policy_id": "p23_reinforcement_smoothing_policy_v1",
+    "p23_reinforcement_derivative_policy_id": "p23_reinforcement_derivative_policy_v1",
+    "p23_reinforcement_window_policy_id": "p23_reinforcement_window_policy_v1",
+    "p23_reinforcement_object_attachment_policy_id": "p23_reinforcement_object_attachment_policy_v1",
+    "observable_panel_fields": [
+      "reinforce_barrier_depth_obs",
+      "reinforce_separator_depth_obs",
+      "reinforce_escape_cost_obs",
+      "reinforce_curvature_obs",
+      "reinforce_softmode_margin_obs",
+      "reinforce_basin_sharpness_obs",
+      "reinforce_basin_area_obs",
+      "reinforce_support_area_obs",
+      "reinforce_subbasin_area_obs",
+      "reinforce_area_ratio_obs",
+      "reinforce_outside_depletion_obs",
+      "reinforce_neighbor_contrast_obs",
+      "reinforce_flux_supply_margin_obs",
+      "reinforce_topology_complexity_obs",
+      "reinforce_channel_routing_obs",
+      "reinforce_enclosure_strength_obs"
+    ],
+    "attachment_types": [
+      "support_component",
+      "basin_region",
+      "subbasin_candidate",
+      "daughter_pair",
+      "separator_candidate",
+      "enclosing_structure"
+    ],
+    "observer_non_certifying": true,
+    "observer_non_mutating": true
+  },
+  "reinforcement_regime_contract": {
+    "p23_reinforcement_regime_classifier_policy_id": "p23_reinforcement_regime_classifier_policy_v1",
+    "p23_reinforcement_inflection_policy_id": "p23_reinforcement_inflection_policy_v1",
+    "p23_reinforcement_regime_enum_policy_id": "p23_reinforcement_regime_enum_policy_v1",
+    "p23_reinforcement_disagreement_policy_id": "p23_reinforcement_disagreement_policy_v1",
+    "allowed_regime_classes": [
+      "insufficient_data",
+      "flat_or_none",
+      "monotone_increasing",
+      "monotone_saturating",
+      "slow_fast_slow_candidate",
+      "thresholded_transition",
+      "nonmonotone_competitive",
+      "reversal_or_decay",
+      "split_disrupted",
+      "ambiguous_mixed"
+    ],
+    "candidate_s_curve_is_non_theoremic": true,
+    "split_competition_disruption_required": true,
+    "regime_layer_non_certifying": true,
+    "regime_layer_non_mutating": true
+  },
+  "shape_taxonomy_lock_contract": {
+    "required_shape_classes": [
+      "single_basin_compact",
+      "single_basin_rough",
+      "connected_multi_center_basin",
+      "subbasin_cluster_within_single_support",
+      "connected_two_lobe",
+      "necked_preseparation",
+      "two_basin_separated_transient",
+      "two_basin_separated_persistent",
+      "persistent_with_remerge_late"
+    ],
+    "direct_jump_to_two_basin_separated_persistent_requires_transient_or_direct_event": true,
+    "direct_separation_event_policy_required": true,
+    "below_persistent_not_level_c": true,
+    "persistent_with_remerge_late_not_level_c_by_default": true,
+    "shape_labels_non_certifying": true
+  },
+  "observation_envelope_contract": {
+    "p23_observation_envelope_policy_id": "p23_observation_envelope_policy_v1",
+    "profiles": [
+      {
+        "id": "domain_adapt_interval_3",
+        "domain_adapt_interval": 3,
+        "semantic_role": "spark_activity_lane",
+        "intent": "dt_drop_and_stronger_split_activity_observation"
+      },
+      {
+        "id": "domain_adapt_interval_50",
+        "domain_adapt_interval": 50,
+        "semantic_role": "stability_tracking_lane",
+        "intent": "long_horizon_basin_detection_stability_observation"
+      }
+    ],
+    "notes": [
+      "domain_adapt_interval_3 is used to observe stronger spark/split activity and daughter-basin development regimes",
+      "domain_adapt_interval_50 is used to observe detector stability and basin tracking quality over time"
+    ]
+  },
+  "decision_contract": {
+    "p23_decision_label_policy_id": "p23_decision_label_policy_v1",
+    "decision_output_label": "level_c_supported_explore_only",
+    "explore_only_required": true,
+    "claim_lane_forbidden": true
+  },
+  "import_requirements": {
+    "required_root_manifest_file": "p22_root_manifest_v1.json",
+    "required_summary_file": "reports/p22_j7_conservation_observer_closure_summary_v1.json",
+    "required_rows_file": "reports/p22_j7_conservation_observer_closure_rows_v1.json",
+    "required_activation_metadata_fields": [
+      "appendix_c_split_execute_action_fraction",
+      "appendix_c_split_feedback_active_fraction"
+    ],
+    "required_case_command_policy_flags": [
+      "--normal-form-witness-policy-id",
+      "--appendix-c-event-policy-id",
+      "--appendix-c-action-policy-id",
+      "--appendix-c-instrumentation-policy-id",
+      "--appendix-c-split-policy-id"
+    ],
+    "missing_required_surface_fail_closed": true
+  },
+  "baseline_interpretation_guardrails": {
+    "zero_pre_activation_divergence_lock": true,
+    "post_activation_causal_onset_lock_t_plus_1": true,
+    "late_identity_divergence_lock": true,
+    "channel_specific_reinforcement_lock": {
+      "geometry_identity_reinforced": true,
+      "dt_readback_not_reinforced": true
+    },
+    "bounded_one_split_dominant_pattern_lock": true
+  },
+  "determinism_contract": {
+    "row_plan_hash_required": true,
+    "packet_hash_required": true,
+    "imported_root_hash_required": true,
+    "deterministic_row_order": "stable_sort_by_row_id",
+    "deterministic_hash_algorithm": "sha256_canonical_json"
+  }
+}

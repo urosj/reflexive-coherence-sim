@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "corrected_model_demotes_authored_target_as_universal_requirement": true,
+    "corrected_model_has_local_null_anchor_role": true,
+    "next_step_updates_writer_not_cuda": true,
+    "source_51n_loaded": true,
+    "source_51q_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "class": "authored_target_anchor_overconstraint_detected_corrected_to_declared_anchor_model",
+    "cuda_capture_ready": false,
+    "local_null_rows_should_not_require_authored_target": true,
+    "new_schema_object": "declared_primary_anchor_plus_comparator_anchor_set",
+    "next_step": {
+      "cuda_gate": "CUDA capture remains method-gated until the v1.1 sidecar writer validates existing rows under declared anchor roles.",
+      "mode": "implementation_no_cuda",
+      "purpose": "Update the sidecar writer/validator to use primary_anchor and comparator_anchor_set instead of requiring authored-target anchors for every row.",
+      "step_id": "51S",
+      "title": "Sidecar Schema V1.1 Anchor-Role Update"
+    },
+    "old_schema_problem": "authored_target_required_for_all_contextual_extraction"
+  },
+  "report": "outputs/p30/step51r-anchor-semantics-correction-classifier-v1/p30_step51r_anchor_semantics_correction_classifier_report.md",
+  "schema_name": "P30Step51RAnchorSemanticsCorrectionClassifierConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51r-anchor-semantics-correction-classifier-v1/p30_step51r_anchor_semantics_correction_classifier_summary.json",
+  "verdict": "step51r_authored_target_anchor_overconstraint_corrected_non_promoting"
+}

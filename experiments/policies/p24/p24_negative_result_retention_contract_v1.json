@@ -1,0 +1,59 @@
+{
+  "schema_id": "p24_negative_result_retention_contract_schema_v1",
+  "policy_id": "p24_negative_result_retention_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Require negative-result retention so failed branches remain reusable evidence.",
+  "intent": [
+    "Require rejected-regime rows per campaign wave.",
+    "Require reason codes, evidence roots, and search context for each rejection.",
+    "Prevent loss of near-miss learning between campaign waves."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Methodology value comes from retained failures, not only retained positives.",
+    "how_to_use": "Emit `p24_rejected_regimes_v1.jsonl` in every campaign and classify each retained rejection by class and reason code.",
+    "what_not_to_do": "Do not drop near-miss regimes without structured rejection context."
+  },
+  "contract": {
+    "required_output_file": "p24_rejected_regimes_v1.jsonl",
+    "rejection_class_enum": [
+      "near_miss_parent_regime",
+      "near_miss_daughter_separation_regime",
+      "other_rejected_regime"
+    ],
+    "required_rejection_fields": [
+      "campaign_id",
+      "rejection_id",
+      "stage_id",
+      "ladder_class_at_rejection",
+      "rejection_class",
+      "rejection_reason_codes",
+      "evidence_root",
+      "expansion_wave_id",
+      "branch_status",
+      "search_budget_profile_id"
+    ],
+    "recommended_near_miss_retention_fields": [
+      "near_miss_id",
+      "near_miss_stage_status",
+      "near_miss_triggered_reason_codes",
+      "near_miss_window_id",
+      "near_miss_checkpoint_id",
+      "near_miss_delta_ref"
+    ],
+    "required_reason_code_examples": [
+      "A_DIFFUSE_OR_FLAT_PARENT",
+      "B_FRAGILE_PARENT_REGIME",
+      "C_SINGLE_BLOB_ONLY",
+      "D_SEMANTIC_ONLY_NO_TOPOLOGY_TRANSITION",
+      "E_COLLAPSE_OR_FRAGMENTATION",
+      "F_SINGLE_REMNANT_OR_REMERGE_RISK",
+      "INSUFFICIENT_EVIDENCE_RETAINED",
+      "NEAR_MISS_PARENT_NOT_PROMOTED"
+    ],
+    "per_wave_negative_summary_required": true
+  }
+}

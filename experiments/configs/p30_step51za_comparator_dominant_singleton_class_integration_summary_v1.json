@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "all_rows_comparator_dominant": true,
+    "margins_are_negative": true,
+    "next_step_is_hierarchy_classification": true,
+    "proposal_peak_is_dominant_role": true,
+    "source_51z_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "a_rung": "A1q_comparator_dominant_singleton_family",
+    "best_comparator_key_counts": {
+      "proposal_B_peak_mask": 8,
+      "proposal_C_peak_mask": 1
+    },
+    "best_comparator_role_counts": {
+      "proposal_peak": 9
+    },
+    "class": "proposal_peak_dominant_over_recurrent_local_null_singleton_support",
+    "next_step": {
+      "cuda_gate": "No CUDA; classify existing object hierarchy first.",
+      "mode": "analysis_only_existing_objects",
+      "purpose": "Use the 51Z object table to classify the support hierarchy by role instead of optimizing the local-null singleton.",
+      "step_id": "51ZB",
+      "title": "Role-Resolved Support Hierarchy Classifier"
+    },
+    "not_claimed": [
+      "quality-bounded local-null support generator",
+      "native abundance",
+      "naturalization"
+    ],
+    "primary_minus_best_comparator": {
+      "max": -0.14212211966514587,
+      "mean": -0.19311848282814026,
+      "min": -0.2763691544532776
+    },
+    "row_quality_class_counts": {
+      "comparator_dominant_singleton_family": 9
+    },
+    "source_class": "comparator_dominant_singleton_family"
+  },
+  "report": "outputs/p30/step51za-comparator-dominant-singleton-class-integration-v1/p30_step51za_comparator_dominant_singleton_class_integration_report.md",
+  "schema_name": "P30Step51ZAComparatorDominantSingletonClassIntegrationConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51za-comparator-dominant-singleton-class-integration-v1/p30_step51za_comparator_dominant_singleton_class_integration_summary.json",
+  "verdict": "step51za_proposal_peak_dominant_over_recurrent_local_null_singleton_support_non_promoting"
+}

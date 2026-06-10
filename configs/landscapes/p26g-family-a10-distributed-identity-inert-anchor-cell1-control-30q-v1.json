@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26G Family A10 Distributed Identity Inert Anchor Cell-1 Control 30Q v1",
+    "author": "Paper-26G Step-30Q retained-control inert baseline anchor test",
+    "date": "2026-05-08",
+    "description": "Follow-up to Step 30-P. It preserves the distributed identity gradient that improved relief and pressure behavior, but adds a weak symmetric inert baseline anchor to recover resting-state inertness without reintroducing a hard central obstacle, localized counter-support, daughter basin, route channel, angular modulation, or flux.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "distributed_identity_anchor_cell_carrier",
+      "parent": null,
+      "center": [0.5, 0.5],
+      "radius": 0.340,
+      "coherence": 0.750
+    },
+    {
+      "type": "ridge",
+      "name": "compliant_outer_membrane",
+      "parent": "distributed_identity_anchor_cell_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.340,
+      "outer_radius": 0.384,
+      "interior_coherence": 0.750,
+      "exterior_coherence": 0.190,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.030,
+      "orientation_deg": 18.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "weak_symmetric_inert_anchor",
+      "parent": "distributed_identity_anchor_cell_carrier",
+      "center": [0.500, 0.500],
+      "radius": 0.066,
+      "coherence": 0.858
+    },
+    {
+      "type": "basin",
+      "name": "broad_identity_gradient_region",
+      "parent": "distributed_identity_anchor_cell_carrier",
+      "center": [0.500, 0.503],
+      "radius": 0.124,
+      "coherence": 0.836
+    },
+    {
+      "type": "ridge",
+      "name": "soft_anchor_transition",
+      "parent": "weak_symmetric_inert_anchor",
+      "ridge_type": "boundary",
+      "inner_radius": 0.066,
+      "outer_radius": 0.122,
+      "interior_coherence": 0.858,
+      "exterior_coherence": 0.836,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.000,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "distributed_identity_inner_gradient",
+      "parent": "broad_identity_gradient_region",
+      "ridge_type": "internal",
+      "inner_radius": 0.124,
+      "outer_radius": 0.182,
+      "interior_coherence": 0.836,
+      "exterior_coherence": 0.808,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.006,
+      "orientation_deg": 4.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "distributed_identity_middle_gradient",
+      "parent": "broad_identity_gradient_region",
+      "ridge_type": "internal",
+      "inner_radius": 0.182,
+      "outer_radius": 0.250,
+      "interior_coherence": 0.808,
+      "exterior_coherence": 0.772,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.008,
+      "orientation_deg": 12.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "distributed_identity_outer_gradient",
+      "parent": "broad_identity_gradient_region",
+      "ridge_type": "internal",
+      "inner_radius": 0.250,
+      "outer_radius": 0.322,
+      "interior_coherence": 0.772,
+      "exterior_coherence": 0.732,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.012,
+      "orientation_deg": 22.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "outer_pressure_compliance_sheath",
+      "parent": "distributed_identity_anchor_cell_carrier",
+      "ridge_type": "internal",
+      "inner_radius": 0.322,
+      "outer_radius": 0.364,
+      "interior_coherence": 0.720,
+      "exterior_coherence": 0.690,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.020,
+      "orientation_deg": 30.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "aggregate": {
+    "boundary_class_counts": {
+      "checkpoint_local_pair_proxy_present_source_pair_not_fully_lost_at_checkpoint": 2,
+      "control_no_source_pair_relation": 2
+    },
+    "checkpoint_grad_pair_proxy_control_rows": 2,
+    "checkpoint_grad_pair_proxy_source_rows": 1,
+    "checkpoint_pair_proxy_control_rows": 2,
+    "checkpoint_pair_proxy_rows": 4,
+    "checkpoint_pair_proxy_source_rows": 2,
+    "checkpoint_scalar_component_count_source_median": 2.5,
+    "checkpoint_scalar_pair_proxy_control_rows": 0,
+    "checkpoint_scalar_pair_proxy_source_rows": 2,
+    "control_rows": 2,
+    "no_feedback_endpoint_c_pair_proxy_control_rows": 0,
+    "no_feedback_endpoint_c_pair_proxy_source_rows": 1,
+    "no_feedback_endpoint_j_pair_proxy_control_rows": 2,
+    "no_feedback_endpoint_j_pair_proxy_source_rows": 2,
+    "no_feedback_endpoint_pair_proxy_control_rows": 2,
+    "no_feedback_endpoint_pair_proxy_rows": 4,
+    "no_feedback_endpoint_pair_proxy_source_rows": 2,
+    "no_feedback_endpoint_scalar_component_count_source_median": 1.5,
+    "row_count": 4,
+    "source_pair_boundary_class_counts": {
+      "checkpoint_local_pair_proxy_present_source_pair_not_fully_lost_at_checkpoint": 2
+    },
+    "source_pair_rows": 2,
+    "split_feedback_pair_relation_source_rows": 0,
+    "split_feedback_single_bipolar_source_rows": 2
+  },
+  "claim_boundary": {
+    "checkpoint_c_proxy_not_delta_j_identity": true,
+    "classification_only": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_native_recurrent_execute_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "paper_30_extension_only": true,
+    "simulator_v22_unchanged": true,
+    "summary": "P30 diagnostic only; classification-only checkpoint/no-feedback pair audit. Checkpoint C proxies are not the same object as source delta-J pair relation. No CUDA, no v22 modification, no native recurrent execution, no recurrent polarity generation, no identity, abundance, basin, learning, collapse, or reproduction claim is promoted."
+  },
+  "classification": {
+    "checkpoint_pair_proxy_source_rows": 2,
+    "no_feedback_endpoint_pair_proxy_source_rows": 2,
+    "recurrent_polarity_generation_observed": false,
+    "result_interpretation": "49ZB strengthens the 49ZA boundary with checkpoint-local and no-feedback endpoint proxies. 2 source rows carried the 49R local-pair relation. 2 / 2 source-pair rows expressed a checkpoint-local pair proxy in exported C0 (counting scalar high-C multiplicity or grad(C0) local-pair structure). The scalar checkpoint proxy is more specific: 2 / 2 source-pair rows and 0 / 2 controls. The gradient checkpoint proxy is broader: 2 / 2 controls also express it. 2 / 2 source-pair rows expressed a no-feedback endpoint pair proxy (counting endpoint raw-J local-pair structure or endpoint C multiplicity). The endpoint raw-J proxy is also broad: 2 / 2 controls express it. 0 / 2 source-pair rows recovered pair-like geometry under split-feedback readback. The stronger boundary class is checkpoint_local_pair_proxy_present_boundary_shifted_after_checkpoint. The source-specific part of the evidence is checkpoint scalar C multiplicity, not the broad vector proxies. Because checkpoint C proxies are not identical to the source delta-J pair relation, this remains a mechanistic boundary audit rather than recurrence or identity evidence.",
+    "split_feedback_pair_relation_source_rows": 0,
+    "stronger_boundary_class": "checkpoint_local_pair_proxy_present_boundary_shifted_after_checkpoint"
+  },
+  "date": "2026-05-26",
+  "intro": "Step 49ZB follows from 49ZA.\n\n49ZA located the earliest observed pair-relation loss at the staged C\nrestart/readback boundary, but explicitly left a stronger mechanistic boundary\nopen:\n\n  does the exported candidate-time C checkpoint already lack the pair relation,\n  or does the pair relation disappear only when that C field is restarted and\n  read back as a generation-2 row?\n\n49ZB audits two stronger surfaces with existing artifacts only:\n\n  checkpoint-local C:\n    the exported candidate-time C0 field used to initialize generation 2.\n\n  no-feedback endpoint:\n    the matched generation-2 execute run without split-feedback coupling.\n\nThe source pair relation is still defined by the existing 49R local-pair\ncomponent classifier. For checkpoint C, 49ZB cannot use signed delta-J\ndirectly because the exported checkpoint contains scalar C0 only. It therefore\nreports bounded proxies: scalar high-C component multiplicity and grad(C0)\nlocal-pair structure. For no-feedback endpoint, it applies the same signed\ncomponent-pair logic to endpoint raw J and also reports endpoint C component\nmultiplicity.\n\nThis is classification-only. It does not run CUDA and does not change\nsimulation-v22-cuda.py.\n",
+  "method": {
+    "cuda_dispatched": false,
+    "min_component_pixels": 12,
+    "mode": "classification_only_checkpoint_no_feedback_pair_audit",
+    "roi_radius": 80,
+    "scalar_threshold_frac": 0.65,
+    "sign_threshold_frac": 0.25,
+    "simulator_v22_modified": false,
+    "source_steps": [
+      "49R",
+      "49V",
+      "49Y",
+      "49ZA"
+    ]
+  },
+  "next_recommended_step": "If checkpoint/no-feedback proxies are absent, redesign candidate-time staging to preserve or regenerate pair structure before execute. If checkpoint proxies are present but readback loses them, audit the C-restart readback operator. If no-feedback endpoint proxies are present but feedback loses them, audit split-feedback coupling geometry.",
+  "post_result_classification": {
+    "automatic_classification_layer": {
+      "class": "automatic_post_result_classification_layer",
+      "integrated": true
+    },
+    "checkpoint_local_boundary": {
+      "checkpoint_pair_proxy_control_rows": 2,
+      "checkpoint_pair_proxy_source_rows": 2,
+      "class": "checkpoint_local_pair_proxy_present",
+      "control_rows": 2,
+      "gradient_proxy_control_rows": 2,
+      "gradient_proxy_source_rows": 1,
+      "scalar_proxy_control_rows": 0,
+      "scalar_proxy_source_rows": 2,
+      "source_pair_rows": 2
+    },
+    "claim_boundary": {
+      "class": "checkpoint_and_endpoint_proxies_not_source_delta_j_identity",
+      "native_recurrent_execute_promoted": false,
+      "recurrent_polarity_generation_promoted": false
+    },
+    "no_feedback_endpoint_boundary": {
+      "class": "no_feedback_endpoint_pair_proxy_present",
+      "control_rows": 2,
+      "endpoint_pair_proxy_control_rows": 2,
+      "endpoint_pair_proxy_source_rows": 2,
+      "raw_j_proxy_control_rows": 2,
+      "raw_j_proxy_source_rows": 2,
+      "scalar_c_proxy_control_rows": 0,
+      "scalar_c_proxy_source_rows": 1,
+      "source_pair_rows": 2
+    },
+    "proxy_specificity": {
+      "checkpoint_gradient_control_rows": 2,
+      "checkpoint_scalar_control_rows": 0,
+      "checkpoint_scalar_source_rows": 2,
+      "class": "checkpoint_scalar_proxy_source_specific_but_vector_proxies_control_competitive",
+      "endpoint_raw_j_control_rows": 2
+    },
+    "split_feedback_boundary": {
+      "class": "split_feedback_pair_relation_not_recovered",
+      "source_pair_rows": 2,
+      "split_feedback_pair_relation_source_rows": 0
+    },
+    "stronger_boundary": {
+      "class": "checkpoint_local_pair_proxy_present_boundary_shifted_after_checkpoint"
+    }
+  },
+  "schema_name": "P30Step49ZBCheckpointNoFeedbackPairAuditSummary",
+  "schema_version": "1.0.0",
+  "sources": {
+    "source_49r_pairs": "outputs/p30/step49r-reproduction-selector-availability-expansion-v1/component_pair_classifier/p30_step49r_component_pair_classifier_summary.json",
+    "source_49r_polarity": "outputs/p30/step49r-reproduction-selector-availability-expansion-v1/resolvable_polarity_probe/p30_step49r_resolvable_polarity_probe_summary.json",
+    "source_49v_g2_manifest": "outputs/p30/step49v-candidate-time-c-staging-audit-v1/generation2_candidate_time_prepare/p30_step49v_generation2_candidate_time_prepare_manifest.json",
+    "source_49y_no_feedback_manifest": "outputs/p30/step49y-lineage-aware-second-generation-execute-validation-v1/no_feedback_execute/p30_step49y_no_feedback_execute_manifest.json",
+    "source_49za_rows": "outputs/p30/step49za-pair-relation-loss-boundary-classifier-v1/p30_step49za_pair_relation_loss_boundary_classifier_classified_rows.jsonl"
+  },
+  "status": "completed_classification_only_no_cuda",
+  "verdict": "step49zb_checkpoint_local_pair_proxy_present_boundary_shifted_after_checkpoint_checkpoint_scalar_proxy_source_specific_but_vector_proxies_control_competitive_non_promoting"
+}

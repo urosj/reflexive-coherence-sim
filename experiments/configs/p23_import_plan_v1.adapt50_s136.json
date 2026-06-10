@@ -1,0 +1,79 @@
+{
+  "schema_id": "p23_import_plan_v1",
+  "plan_id": "p23_import_plan_v1_adapt50_s136",
+  "scope": {
+    "lane": "explore_only",
+    "non_promotion": true,
+    "request_claim_lane": false,
+    "phase": "p23_p0_baseline_import_lock"
+  },
+  "required_decisive_roots": [
+    "outputs/p22/S153-e084-i17-appendixje-j7-bridge-adapt50-2026-03-25-r1"
+  ],
+  "required_coverage_tags": [
+    "stability_tracking_lane",
+    "adapt50_execute_lane"
+  ],
+  "imports": [
+    {
+      "row_id": "s153_cell1_prepare",
+      "source_root": "outputs/p22/S153-e084-i17-appendixje-j7-bridge-adapt50-2026-03-25-r1",
+      "source_paper_stage": "paper22_appendix_j_adapt50_prepare",
+      "eligible_for_p23_import": true,
+      "source_summary_relpath": "reports/p22_j7_conservation_observer_closure_summary_v1.json",
+      "source_rows_relpath": "reports/p22_j7_conservation_observer_closure_rows_v1.json",
+      "source_case_name": "prepare_cell1_700_adapt50",
+      "source_row_name": "prepare_cell1_700_adapt50",
+      "authoritative_case": true,
+      "non_authoritative_probe_case": false,
+      "coverage_tags": [
+        "stability_tracking_lane",
+        "adapt50_prepare_lane"
+      ],
+      "replay_horizon_steps": 700,
+      "imported_witness_surfaces_available": true,
+      "imported_activation_metadata_available": true,
+      "imported_sidecars": []
+    },
+    {
+      "row_id": "s153_cell1_execute_r1",
+      "source_root": "outputs/p22/S153-e084-i17-appendixje-j7-bridge-adapt50-2026-03-25-r1",
+      "source_paper_stage": "paper22_appendix_j_adapt50_execute",
+      "eligible_for_p23_import": true,
+      "source_summary_relpath": "reports/p22_j7_conservation_observer_closure_summary_v1.json",
+      "source_rows_relpath": "reports/p22_j7_conservation_observer_closure_rows_v1.json",
+      "source_case_name": "execute_cell1_r1_700_adapt50",
+      "source_row_name": "execute_cell1_r1_700_adapt50",
+      "authoritative_case": true,
+      "non_authoritative_probe_case": false,
+      "coverage_tags": [
+        "stability_tracking_lane",
+        "adapt50_execute_lane"
+      ],
+      "replay_horizon_steps": 700,
+      "imported_witness_surfaces_available": true,
+      "imported_activation_metadata_available": true,
+      "imported_sidecars": []
+    },
+    {
+      "row_id": "s153_cell1_execute_r2_probe",
+      "source_root": "outputs/p22/S153-e084-i17-appendixje-j7-bridge-adapt50-2026-03-25-r1",
+      "source_paper_stage": "paper22_appendix_j_adapt50_execute_probe",
+      "eligible_for_p23_import": true,
+      "source_summary_relpath": "reports/p22_j7_conservation_observer_closure_summary_v1.json",
+      "source_rows_relpath": "reports/p22_j7_conservation_observer_closure_rows_v1.json",
+      "source_case_name": "execute_cell1_r2_700_adapt50_probe",
+      "source_row_name": "execute_cell1_r2_700_adapt50_probe",
+      "authoritative_case": false,
+      "non_authoritative_probe_case": true,
+      "coverage_tags": [
+        "stability_tracking_lane",
+        "probe_lane"
+      ],
+      "replay_horizon_steps": 700,
+      "imported_witness_surfaces_available": true,
+      "imported_activation_metadata_available": true,
+      "imported_sidecars": []
+    }
+  ]
+}

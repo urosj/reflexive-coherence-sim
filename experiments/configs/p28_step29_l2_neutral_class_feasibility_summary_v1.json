@@ -1,0 +1,1827 @@
+{
+  "schema_id": "p28_step29_l2_neutral_class_feasibility_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_29",
+  "generated_at_utc": "2026-05-11T06:59:54Z",
+  "purpose": "Test neutral Hessian-shape class feasibility only inside L1r-qualified regions.",
+  "step24_active_null_ref": "experiments/configs/p28_step24_active_null_replication_summary_v1.json",
+  "step28_l1_boundary_ref": "experiments/configs/p28_step28_l1r_generalization_probe_summary_v1.json",
+  "step28_verdict": "L1r_selected_region_only_global_L1_still_blocked",
+  "neutral_class_policy": {
+    "allowed_labels": [
+      "positive_definite",
+      "negative_definite",
+      "indefinite",
+      "flat_or_weak",
+      "ill_conditioned"
+    ],
+    "semantic_labels_blocked": [
+      "basin_like",
+      "ridge_like",
+      "saddle_like"
+    ],
+    "hessian_scales": [
+      1,
+      2,
+      4
+    ],
+    "stable_neutral_class_gate": "adjacent class agreement >= 0.70, dominant class fraction >= 0.55, non-flat fraction >= 0.20",
+    "active_null_gate": "real class agreement beats active null by >= 0.05 and dominant fraction is not worse"
+  },
+  "row_count": 24,
+  "failure_count": 0,
+  "failures": [],
+  "overall": {
+    "n": 24,
+    "real_stable_count": 24,
+    "active_null_stable_count": 20,
+    "real_beats_active_null_count": 4,
+    "same_neutral_class_as_active_null_count": 22,
+    "class_agreement_delta": {
+      "n": 24,
+      "mean": -0.010928767206964137,
+      "std": 0.0868085700833574,
+      "min": -0.1604361268274811,
+      "max": 0.10730663087548131
+    },
+    "dominant_fraction_delta": {
+      "n": 24,
+      "mean": -0.005499782337714115,
+      "std": 0.1587712325510298,
+      "min": -0.18926158872900622,
+      "max": 0.33192421072556944
+    },
+    "non_flat_fraction_delta": {
+      "n": 24,
+      "mean": 1.4712365585071534e-11,
+      "std": 1.6495806301191783e-10,
+      "min": -1.8184032057888544e-10,
+      "max": 5.50582135439015e-10
+    },
+    "real_class_agreement_adjacent": {
+      "n": 24,
+      "mean": 0.8193736566542807,
+      "std": 0.040222640685041645,
+      "min": 0.7545049920530268,
+      "max": 0.884380085161932
+    },
+    "real_dominant_class_fraction": {
+      "n": 24,
+      "mean": 0.7613623149734988,
+      "std": 0.08414898350262628,
+      "min": 0.6509394926881672,
+      "max": 0.8606900197400301
+    }
+  },
+  "by_region_id": {
+    "east_organelle_moderate_membrane": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 10,
+      "real_beats_active_null_count": 2,
+      "same_neutral_class_as_active_null_count": 11,
+      "class_agreement_delta": {
+        "n": 12,
+        "mean": 0.005948357283399226,
+        "std": 0.09073405855299323,
+        "min": -0.1604361268274811,
+        "max": 0.10730663087548131
+      },
+      "dominant_fraction_delta": {
+        "n": 12,
+        "mean": -0.09790473012056548,
+        "std": 0.1287246015632322,
+        "min": -0.18926158872900622,
+        "max": 0.1868856516427314
+      },
+      "non_flat_fraction_delta": {
+        "n": 12,
+        "mean": -2.7971523245777046e-11,
+        "std": 1.5732362814392333e-10,
+        "min": -1.8184032057888544e-10,
+        "max": 3.7480329950767555e-10
+      },
+      "real_class_agreement_adjacent": {
+        "n": 12,
+        "mean": 0.843166388947477,
+        "std": 0.03905997081357129,
+        "min": 0.7568671821665022,
+        "max": 0.884380085161932
+      },
+      "real_dominant_class_fraction": {
+        "n": 12,
+        "mean": 0.6783282634699197,
+        "std": 0.01331654589647367,
+        "min": 0.6509394926881672,
+        "max": 0.7050281176324829
+      }
+    },
+    "east_organelle_pressure_baffle": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 10,
+      "real_beats_active_null_count": 2,
+      "same_neutral_class_as_active_null_count": 11,
+      "class_agreement_delta": {
+        "n": 12,
+        "mean": -0.0278058916973275,
+        "std": 0.07917772184276267,
+        "min": -0.15520931946651761,
+        "max": 0.09352221361600654
+      },
+      "dominant_fraction_delta": {
+        "n": 12,
+        "mean": 0.08690516544513725,
+        "std": 0.12949608787307249,
+        "min": -0.03541103649658606,
+        "max": 0.33192421072556944
+      },
+      "non_flat_fraction_delta": {
+        "n": 12,
+        "mean": 5.739625441592011e-11,
+        "std": 1.6133125054208117e-10,
+        "min": -5.964473359654221e-11,
+        "max": 5.50582135439015e-10
+      },
+      "real_class_agreement_adjacent": {
+        "n": 12,
+        "mean": 0.7955809243610844,
+        "std": 0.024038554603958217,
+        "min": 0.7545049920530268,
+        "max": 0.8351936199341824
+      },
+      "real_dominant_class_fraction": {
+        "n": 12,
+        "mean": 0.8443963664770777,
+        "std": 0.013980881096684264,
+        "min": 0.8130731578617593,
+        "max": 0.8606900197400301
+      }
+    }
+  },
+  "by_region_class": {
+    "membrane_boundary": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 10,
+      "real_beats_active_null_count": 2,
+      "same_neutral_class_as_active_null_count": 11,
+      "class_agreement_delta": {
+        "n": 12,
+        "mean": 0.005948357283399226,
+        "std": 0.09073405855299323,
+        "min": -0.1604361268274811,
+        "max": 0.10730663087548131
+      },
+      "dominant_fraction_delta": {
+        "n": 12,
+        "mean": -0.09790473012056548,
+        "std": 0.1287246015632322,
+        "min": -0.18926158872900622,
+        "max": 0.1868856516427314
+      },
+      "non_flat_fraction_delta": {
+        "n": 12,
+        "mean": -2.7971523245777046e-11,
+        "std": 1.5732362814392333e-10,
+        "min": -1.8184032057888544e-10,
+        "max": 3.7480329950767555e-10
+      },
+      "real_class_agreement_adjacent": {
+        "n": 12,
+        "mean": 0.843166388947477,
+        "std": 0.03905997081357129,
+        "min": 0.7568671821665022,
+        "max": 0.884380085161932
+      },
+      "real_dominant_class_fraction": {
+        "n": 12,
+        "mean": 0.6783282634699197,
+        "std": 0.01331654589647367,
+        "min": 0.6509394926881672,
+        "max": 0.7050281176324829
+      }
+    },
+    "organelle_baffle": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 10,
+      "real_beats_active_null_count": 2,
+      "same_neutral_class_as_active_null_count": 11,
+      "class_agreement_delta": {
+        "n": 12,
+        "mean": -0.0278058916973275,
+        "std": 0.07917772184276267,
+        "min": -0.15520931946651761,
+        "max": 0.09352221361600654
+      },
+      "dominant_fraction_delta": {
+        "n": 12,
+        "mean": 0.08690516544513725,
+        "std": 0.12949608787307249,
+        "min": -0.03541103649658606,
+        "max": 0.33192421072556944
+      },
+      "non_flat_fraction_delta": {
+        "n": 12,
+        "mean": 5.739625441592011e-11,
+        "std": 1.6133125054208117e-10,
+        "min": -5.964473359654221e-11,
+        "max": 5.50582135439015e-10
+      },
+      "real_class_agreement_adjacent": {
+        "n": 12,
+        "mean": 0.7955809243610844,
+        "std": 0.024038554603958217,
+        "min": 0.7545049920530268,
+        "max": 0.8351936199341824
+      },
+      "real_dominant_class_fraction": {
+        "n": 12,
+        "mean": 0.8443963664770777,
+        "std": 0.013980881096684264,
+        "min": 0.8130731578617593,
+        "max": 0.8606900197400301
+      }
+    }
+  },
+  "by_source_family": {
+    "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 8,
+      "real_beats_active_null_count": 3,
+      "same_neutral_class_as_active_null_count": 10,
+      "class_agreement_delta": {
+        "n": 12,
+        "mean": 0.0324567204595451,
+        "std": 0.05907807049361421,
+        "min": -0.08046358498538975,
+        "max": 0.10730663087548131
+      },
+      "dominant_fraction_delta": {
+        "n": 12,
+        "mean": 0.03155450861810128,
+        "std": 0.1754767722824062,
+        "min": -0.18665130773081573,
+        "max": 0.33192421072556944
+      },
+      "non_flat_fraction_delta": {
+        "n": 12,
+        "mean": -2.1523246148310213e-12,
+        "std": 1.1572438159580729e-10,
+        "min": -1.8184032057888544e-10,
+        "max": 1.6223355991940025e-10
+      },
+      "real_class_agreement_adjacent": {
+        "n": 12,
+        "mean": 0.8286673742656006,
+        "std": 0.03917184783894826,
+        "min": 0.7545049920530268,
+        "max": 0.8757242296833125
+      },
+      "real_dominant_class_fraction": {
+        "n": 12,
+        "mean": 0.7606805220737475,
+        "std": 0.0825217437901783,
+        "min": 0.6509394926881672,
+        "max": 0.8606900197400301
+      }
+    },
+    "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 12,
+      "real_beats_active_null_count": 1,
+      "same_neutral_class_as_active_null_count": 12,
+      "class_agreement_delta": {
+        "n": 12,
+        "mean": -0.054314254873473376,
+        "std": 0.08841174235622917,
+        "min": -0.1604361268274811,
+        "max": 0.10556916392185267
+      },
+      "dominant_fraction_delta": {
+        "n": 12,
+        "mean": -0.04255407329352951,
+        "std": 0.1299171659343694,
+        "min": -0.18926158872900622,
+        "max": 0.26904125903487275
+      },
+      "non_flat_fraction_delta": {
+        "n": 12,
+        "mean": 3.1577055784974086e-11,
+        "std": 2.0115008590223944e-10,
+        "min": -1.396346371862478e-10,
+        "max": 5.50582135439015e-10
+      },
+      "real_class_agreement_adjacent": {
+        "n": 12,
+        "mean": 0.8100799390429608,
+        "std": 0.03909656775421987,
+        "min": 0.7568671821665022,
+        "max": 0.884380085161932
+      },
+      "real_dominant_class_fraction": {
+        "n": 12,
+        "mean": 0.7620441078732502,
+        "std": 0.0857399263340155,
+        "min": 0.6686258672356761,
+        "max": 0.858804660373336
+      }
+    }
+  },
+  "by_envelope": {
+    "E1_p21e_dt_drop_adaptive_homeostat_i3": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 10,
+      "real_beats_active_null_count": 3,
+      "same_neutral_class_as_active_null_count": 10,
+      "class_agreement_delta": {
+        "n": 12,
+        "mean": -0.01652990863113569,
+        "std": 0.0872873917955668,
+        "min": -0.1604361268274811,
+        "max": 0.10730663087548131
+      },
+      "dominant_fraction_delta": {
+        "n": 12,
+        "mean": 0.02262371136163969,
+        "std": 0.16254140580990523,
+        "min": -0.18665130773081573,
+        "max": 0.33192421072556944
+      },
+      "non_flat_fraction_delta": {
+        "n": 12,
+        "mean": -5.0093817982599376e-12,
+        "std": 9.645617712591312e-11,
+        "min": -1.7031620558327631e-10,
+        "max": 1.6223355991940025e-10
+      },
+      "real_class_agreement_adjacent": {
+        "n": 12,
+        "mean": 0.8175876857764202,
+        "std": 0.03793243045109934,
+        "min": 0.7568671821665022,
+        "max": 0.8786976658021687
+      },
+      "real_dominant_class_fraction": {
+        "n": 12,
+        "mean": 0.7656455488957463,
+        "std": 0.08324640895238755,
+        "min": 0.6701160244862103,
+        "max": 0.8578211733797814
+      }
+    },
+    "E2_adaptive_i3_homeostat_off": {
+      "n": 12,
+      "real_stable_count": 12,
+      "active_null_stable_count": 10,
+      "real_beats_active_null_count": 1,
+      "same_neutral_class_as_active_null_count": 12,
+      "class_agreement_delta": {
+        "n": 12,
+        "mean": -0.005327625782792583,
+        "std": 0.0859629067845802,
+        "min": -0.15520931946651761,
+        "max": 0.10556916392185267
+      },
+      "dominant_fraction_delta": {
+        "n": 12,
+        "mean": -0.03362327603706792,
+        "std": 0.14971652605230623,
+        "min": -0.18926158872900622,
+        "max": 0.30658421543431313
+      },
+      "non_flat_fraction_delta": {
+        "n": 12,
+        "mean": 3.4434112968403006e-11,
+        "std": 2.1057216425690814e-10,
+        "min": -1.8184032057888544e-10,
+        "max": 5.50582135439015e-10
+      },
+      "real_class_agreement_adjacent": {
+        "n": 12,
+        "mean": 0.8211596275321412,
+        "std": 0.04231398094572661,
+        "min": 0.7545049920530268,
+        "max": 0.884380085161932
+      },
+      "real_dominant_class_fraction": {
+        "n": 12,
+        "mean": 0.7570790810512512,
+        "std": 0.08482597514863596,
+        "min": 0.6509394926881672,
+        "max": 0.8606900197400301
+      }
+    }
+  },
+  "real_neutral_class_counts": {
+    "indefinite": 24
+  },
+  "active_null_neutral_class_counts": {
+    "indefinite": 22,
+    "negative_definite": 2
+  },
+  "rows": [
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.6789809092988393,
+        "neutral_class_fractions": {
+          "positive_definite": 0.006797938448126665,
+          "negative_definite": 0.31422115224883085,
+          "indefinite": 0.6789809092988393,
+          "flat_or_weak": 4.203390288307122e-12,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8757242296833125,
+        "class_agreement_2_4": 0.8766731740104569,
+        "class_agreement_1_4": 0.7805263149166726,
+        "class_agreement_adjacent": 0.8757242296833125,
+        "non_flat_fraction": 0.9999999999957966,
+        "hessian_anisotropy_mean": 0.7822169695746413,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.865632217029655,
+        "neutral_class_fractions": {
+          "positive_definite": 0.022005849267989153,
+          "negative_definite": 0.11236193354012244,
+          "indefinite": 0.865632217029655,
+          "flat_or_weak": 1.6223350768391565e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8544316602535023,
+        "class_agreement_2_4": 0.938270484074846,
+        "class_agreement_1_4": 0.841464107775074,
+        "class_agreement_adjacent": 0.8544316602535023,
+        "non_flat_fraction": 0.9999999998377664,
+        "hessian_anisotropy_mean": 0.863267075877868,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": 0.021292569429810282,
+      "dominant_fraction_delta": -0.18665130773081573,
+      "non_flat_fraction_delta": 1.5803014452586694e-10,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8578211733797814,
+        "neutral_class_fractions": {
+          "positive_definite": 0.009643480285234289,
+          "negative_definite": 0.13253534633498437,
+          "indefinite": 0.8578211733797814,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.7739680752681125,
+        "class_agreement_2_4": 0.9411291488242784,
+        "class_agreement_1_4": 0.7561749037776445,
+        "class_agreement_adjacent": 0.7739680752681125,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.8284722465514543,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.865632217029655,
+        "neutral_class_fractions": {
+          "positive_definite": 0.022005849267989153,
+          "negative_definite": 0.11236193354012244,
+          "indefinite": 0.865632217029655,
+          "flat_or_weak": 1.6223350768391565e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8544316602535023,
+        "class_agreement_2_4": 0.938270484074846,
+        "class_agreement_1_4": 0.841464107775074,
+        "class_agreement_adjacent": 0.8544316602535023,
+        "non_flat_fraction": 0.9999999998377664,
+        "hessian_anisotropy_mean": 0.863267075877868,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": -0.08046358498538975,
+      "dominant_fraction_delta": -0.007811043649873617,
+      "non_flat_fraction_delta": 1.6223355991940025e-10,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.6752690656708973,
+        "neutral_class_fractions": {
+          "positive_definite": 0.007127120234868717,
+          "negative_definite": 0.3176038140483281,
+          "indefinite": 0.6752690656708973,
+          "flat_or_weak": 4.590607456220438e-11,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8337312380419073,
+        "class_agreement_2_4": 0.87699633023178,
+        "class_agreement_1_4": 0.7368794786614535,
+        "class_agreement_adjacent": 0.8337312380419073,
+        "non_flat_fraction": 0.9999999999540939,
+        "hessian_anisotropy_mean": 0.7767200638698277,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8273706967069557,
+        "neutral_class_fractions": {
+          "positive_definite": 0.06483811558059653,
+          "negative_definite": 0.10779118762881146,
+          "indefinite": 0.8273706967069557,
+          "flat_or_weak": 8.363607077399874e-11,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8028177577975365,
+        "class_agreement_2_4": 0.8899171086858014,
+        "class_agreement_1_4": 0.8304097534406549,
+        "class_agreement_adjacent": 0.8028177577975365,
+        "non_flat_fraction": 0.9999999999163639,
+        "hessian_anisotropy_mean": 0.8661905537490374,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": 0.030913480244370795,
+      "dominant_fraction_delta": -0.15210163103605845,
+      "non_flat_fraction_delta": 3.7730041313466245e-11,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8473734362594098,
+        "neutral_class_fractions": {
+          "positive_definite": 0.012916193142649605,
+          "negative_definite": 0.13971037057547603,
+          "indefinite": 0.8473734362594098,
+          "flat_or_weak": 2.24645904729227e-11,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8118346005395121,
+        "class_agreement_2_4": 0.9444536430758881,
+        "class_agreement_1_4": 0.7854747893011103,
+        "class_agreement_adjacent": 0.8118346005395121,
+        "non_flat_fraction": 0.9999999999775354,
+        "hessian_anisotropy_mean": 0.8303551527259954,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8273706967069557,
+        "neutral_class_fractions": {
+          "positive_definite": 0.06483811558059653,
+          "negative_definite": 0.10779118762881146,
+          "indefinite": 0.8273706967069557,
+          "flat_or_weak": 8.363607077399874e-11,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8028177577975365,
+        "class_agreement_2_4": 0.8899171086858014,
+        "class_agreement_1_4": 0.8304097534406549,
+        "class_agreement_adjacent": 0.8028177577975365,
+        "non_flat_fraction": 0.9999999999163639,
+        "hessian_anisotropy_mean": 0.8661905537490374,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": 0.009016842741975561,
+      "dominant_fraction_delta": 0.02000273955245402,
+      "non_flat_fraction_delta": 6.117151230000673e-11,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "south_organelle_pressure_baffle",
+      "active_null_region_class": "organelle_baffle",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.7050281176324829,
+        "neutral_class_fractions": {
+          "positive_definite": 0.009463121226239726,
+          "negative_definite": 0.28550876097096123,
+          "indefinite": 0.7050281176324829,
+          "flat_or_weak": 1.703162162573355e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8489780371936572,
+        "class_agreement_2_4": 0.8993058385760293,
+        "class_agreement_1_4": 0.7758473887992502,
+        "class_agreement_adjacent": 0.8489780371936572,
+        "non_flat_fraction": 0.9999999998296838,
+        "hessian_anisotropy_mean": 0.7613374456902099,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "south_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 56.0,
+        "dominant_neutral_class": "negative_definite",
+        "dominant_class_fraction": 0.5181424659897514,
+        "neutral_class_fractions": {
+          "positive_definite": 0.008075593584656307,
+          "negative_definite": 0.5181424659897514,
+          "indefinite": 0.4737819404255921,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.7416714063181759,
+        "class_agreement_2_4": 0.8253203161088962,
+        "class_agreement_1_4": 0.6226168680303016,
+        "class_agreement_adjacent": 0.7416714063181759,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.7804156601039406,
+        "stable_neutral_class": false
+      },
+      "same_neutral_class_as_active_null": false,
+      "class_agreement_delta": 0.10730663087548131,
+      "dominant_fraction_delta": 0.1868856516427314,
+      "non_flat_fraction_delta": -1.7031620558327631e-10,
+      "real_beats_active_null_neutral_class": true
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "south_organelle_pressure_baffle",
+      "active_null_region_class": "organelle_baffle",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8500666767153209,
+        "neutral_class_fractions": {
+          "positive_definite": 0.012384388034509378,
+          "negative_definite": 0.13754893520274356,
+          "indefinite": 0.8500666767153209,
+          "flat_or_weak": 4.7426373733126246e-11,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8351936199341824,
+        "class_agreement_2_4": 0.9445979697869638,
+        "class_agreement_1_4": 0.8049877208269296,
+        "class_agreement_adjacent": 0.8351936199341824,
+        "non_flat_fraction": 0.9999999999525736,
+        "hessian_anisotropy_mean": 0.8248244690080009,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "south_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 56.0,
+        "dominant_neutral_class": "negative_definite",
+        "dominant_class_fraction": 0.5181424659897514,
+        "neutral_class_fractions": {
+          "positive_definite": 0.008075593584656307,
+          "negative_definite": 0.5181424659897514,
+          "indefinite": 0.4737819404255921,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.7416714063181759,
+        "class_agreement_2_4": 0.8253203161088962,
+        "class_agreement_1_4": 0.6226168680303016,
+        "class_agreement_adjacent": 0.7416714063181759,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.7804156601039406,
+        "stable_neutral_class": false
+      },
+      "same_neutral_class_as_active_null": false,
+      "class_agreement_delta": 0.09352221361600654,
+      "dominant_fraction_delta": 0.33192421072556944,
+      "non_flat_fraction_delta": -4.7426396143634975e-11,
+      "real_beats_active_null_neutral_class": true
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "south_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.6509394926881672,
+        "neutral_class_fractions": {
+          "positive_definite": 0.007444082071087328,
+          "negative_definite": 0.34161642494422,
+          "indefinite": 0.6509394926881672,
+          "flat_or_weak": 2.9652538188255823e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.875200802455944,
+        "class_agreement_2_4": 0.8918533000942434,
+        "class_agreement_1_4": 0.8041844423009392,
+        "class_agreement_adjacent": 0.875200802455944,
+        "non_flat_fraction": 0.9999999997034746,
+        "hessian_anisotropy_mean": 0.7710896432038014,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "south_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 68.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8025195853044779,
+        "neutral_class_fractions": {
+          "positive_definite": 0.09763796924280799,
+          "negative_definite": 0.09984244532832036,
+          "indefinite": 0.8025195853044779,
+          "flat_or_weak": 1.2439378800994272e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.7809389098349767,
+        "class_agreement_2_4": 0.8286496665208132,
+        "class_agreement_1_4": 0.7591024350600165,
+        "class_agreement_adjacent": 0.7809389098349767,
+        "non_flat_fraction": 0.9999999998756062,
+        "hessian_anisotropy_mean": 0.8782717761448199,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": 0.09426189262096729,
+      "dominant_fraction_delta": -0.15158009261631067,
+      "non_flat_fraction_delta": -1.721315312508409e-10,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "south_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8606900197400301,
+        "neutral_class_fractions": {
+          "positive_definite": 0.013168106279836514,
+          "negative_definite": 0.12614187385768147,
+          "indefinite": 0.8606900197400301,
+          "flat_or_weak": 1.2245188788528378e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8009202619135758,
+        "class_agreement_2_4": 0.9368373806418359,
+        "class_agreement_1_4": 0.7654942432843964,
+        "class_agreement_adjacent": 0.8009202619135758,
+        "non_flat_fraction": 0.9999999998775481,
+        "hessian_anisotropy_mean": 0.8305698082907575,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "south_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 68.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8025195853044779,
+        "neutral_class_fractions": {
+          "positive_definite": 0.09763796924280799,
+          "negative_definite": 0.09984244532832036,
+          "indefinite": 0.8025195853044779,
+          "flat_or_weak": 1.2439378800994272e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.7809389098349767,
+        "class_agreement_2_4": 0.8286496665208132,
+        "class_agreement_1_4": 0.7591024350600165,
+        "class_agreement_adjacent": 0.7809389098349767,
+        "non_flat_fraction": 0.9999999998756062,
+        "hessian_anisotropy_mean": 0.8782717761448199,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": 0.01998135207859908,
+      "dominant_fraction_delta": 0.058170434435552254,
+      "non_flat_fraction_delta": 1.9418910923718613e-12,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "subthreshold_channel_nucleus_to_west_organelle",
+      "active_null_region_class": "nucleus_identity_anchor",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.6846676714109005,
+        "neutral_class_fractions": {
+          "positive_definite": 0.00784573113630705,
+          "negative_definite": 0.3074865972709522,
+          "indefinite": 0.6846676714109005,
+          "flat_or_weak": 1.8184034438375936e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8657406021090513,
+        "class_agreement_2_4": 0.8740381236195722,
+        "class_agreement_1_4": 0.7754366788437353,
+        "class_agreement_adjacent": 0.8657406021090513,
+        "non_flat_fraction": 0.9999999998181597,
+        "hessian_anisotropy_mean": 0.7865960886412272,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_channel_nucleus_to_west_organelle",
+        "region_class": "nucleus_identity_anchor",
+        "mask_area_pixels": 31.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.5126069213446918,
+        "neutral_class_fractions": {
+          "positive_definite": 0.006839382907675628,
+          "negative_definite": 0.4805536957476326,
+          "indefinite": 0.5126069213446918,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.9631949790112017,
+        "class_agreement_2_4": 0.7702496586701996,
+        "class_agreement_1_4": 0.7433277445078686,
+        "class_agreement_adjacent": 0.7702496586701996,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.6685433564135366,
+        "stable_neutral_class": false
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": 0.09549094343885178,
+      "dominant_fraction_delta": 0.1720607500662087,
+      "non_flat_fraction_delta": -1.8184032057888544e-10,
+      "real_beats_active_null_neutral_class": true
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "subthreshold_channel_nucleus_to_west_organelle",
+      "active_null_region_class": "nucleus_identity_anchor",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8191911367790049,
+        "neutral_class_fractions": {
+          "positive_definite": 0.04288687032580058,
+          "negative_definite": 0.13792199289519488,
+          "indefinite": 0.8191911367790049,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.7982323479590747,
+        "class_agreement_2_4": 0.9105012201842729,
+        "class_agreement_1_4": 0.7868822119882317,
+        "class_agreement_adjacent": 0.7982323479590747,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.8295190297679262,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_channel_nucleus_to_west_organelle",
+        "region_class": "nucleus_identity_anchor",
+        "mask_area_pixels": 31.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.5126069213446918,
+        "neutral_class_fractions": {
+          "positive_definite": 0.006839382907675628,
+          "negative_definite": 0.4805536957476326,
+          "indefinite": 0.5126069213446918,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.9631949790112017,
+        "class_agreement_2_4": 0.7702496586701996,
+        "class_agreement_1_4": 0.7433277445078686,
+        "class_agreement_adjacent": 0.7702496586701996,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.6685433564135366,
+        "stable_neutral_class": false
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": 0.02798268928887515,
+      "dominant_fraction_delta": 0.30658421543431313,
+      "non_flat_fraction_delta": 0.0,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.6850654074483763,
+        "neutral_class_fractions": {
+          "positive_definite": 0.00847487483219843,
+          "negative_definite": 0.30645971760028673,
+          "indefinite": 0.6850654074483763,
+          "flat_or_weak": 1.1913852312420869e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8699796840358505,
+        "class_agreement_2_4": 0.8771421645294522,
+        "class_agreement_1_4": 0.7752489319040009,
+        "class_agreement_adjacent": 0.8699796840358505,
+        "non_flat_fraction": 0.9999999998808615,
+        "hessian_anisotropy_mean": 0.7855136415582711,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8484841943583453,
+        "neutral_class_fractions": {
+          "positive_definite": 0.05204045602058955,
+          "negative_definite": 0.0994753494753256,
+          "indefinite": 0.8484841943583453,
+          "flat_or_weak": 1.4573957738620314e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.827154529961942,
+        "class_agreement_2_4": 0.8906077738331276,
+        "class_agreement_1_4": 0.8348164982727129,
+        "class_agreement_adjacent": 0.827154529961942,
+        "non_flat_fraction": 0.9999999998542605,
+        "hessian_anisotropy_mean": 0.8637849271881478,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": 0.04282515407390841,
+      "dominant_fraction_delta": -0.16341878690996903,
+      "non_flat_fraction_delta": 2.6601054692321213e-11,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8130731578617593,
+        "neutral_class_fractions": {
+          "positive_definite": 0.04255336844716424,
+          "negative_definite": 0.14437347364351516,
+          "indefinite": 0.8130731578617593,
+          "flat_or_weak": 4.7561182105238666e-11,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.7545049920530268,
+        "class_agreement_2_4": 0.9140809188412999,
+        "class_agreement_1_4": 0.7615966694661774,
+        "class_agreement_adjacent": 0.7545049920530268,
+        "non_flat_fraction": 0.9999999999524388,
+        "hessian_anisotropy_mean": 0.8331501903099626,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8484841943583453,
+        "neutral_class_fractions": {
+          "positive_definite": 0.05204045602058955,
+          "negative_definite": 0.0994753494753256,
+          "indefinite": 0.8484841943583453,
+          "flat_or_weak": 1.4573957738620314e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.827154529961942,
+        "class_agreement_2_4": 0.8906077738331276,
+        "class_agreement_1_4": 0.8348164982727129,
+        "class_agreement_adjacent": 0.827154529961942,
+        "non_flat_fraction": 0.9999999998542605,
+        "hessian_anisotropy_mean": 0.8637849271881478,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": -0.07264953790891526,
+      "dominant_fraction_delta": -0.03541103649658606,
+      "non_flat_fraction_delta": 9.817835433523214e-11,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "cell4_pressure_neutral_hub_ridge",
+      "active_null_region_class": "routing_hub",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.696082250183817,
+        "neutral_class_fractions": {
+          "positive_definite": 0.00789535065881441,
+          "negative_definite": 0.2960223991573685,
+          "indefinite": 0.696082250183817,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8786976658021687,
+        "class_agreement_2_4": 0.8993252772893996,
+        "class_agreement_1_4": 0.8096741569096227,
+        "class_agreement_adjacent": 0.8786976658021687,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.7732813120941423,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "cell4_pressure_neutral_hub_ridge",
+        "region_class": "routing_hub",
+        "mask_area_pixels": 30.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.7579536904612386,
+        "neutral_class_fractions": {
+          "positive_definite": 0.006504306122478742,
+          "negative_definite": 0.2355420034162828,
+          "indefinite": 0.7579536904612386,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.898570405454397,
+        "class_agreement_2_4": 0.8564675170382893,
+        "class_agreement_1_4": 0.8001516983424097,
+        "class_agreement_adjacent": 0.8564675170382893,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.6659230076114068,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": 0.02223014876387941,
+      "dominant_fraction_delta": -0.06187144027742164,
+      "non_flat_fraction_delta": 0.0,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "cell4_pressure_neutral_hub_ridge",
+      "active_null_region_class": "routing_hub",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.848751650478576,
+        "neutral_class_fractions": {
+          "positive_definite": 0.012351373499677703,
+          "negative_definite": 0.13889697602174642,
+          "indefinite": 0.848751650478576,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.7999500827416564,
+        "class_agreement_2_4": 0.945898303525947,
+        "class_agreement_1_4": 0.7639197575330192,
+        "class_agreement_adjacent": 0.7999500827416564,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.8411111192466326,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "cell4_pressure_neutral_hub_ridge",
+        "region_class": "routing_hub",
+        "mask_area_pixels": 30.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.7579536904612386,
+        "neutral_class_fractions": {
+          "positive_definite": 0.006504306122478742,
+          "negative_definite": 0.2355420034162828,
+          "indefinite": 0.7579536904612386,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.898570405454397,
+        "class_agreement_2_4": 0.8564675170382893,
+        "class_agreement_1_4": 0.8001516983424097,
+        "class_agreement_adjacent": 0.8564675170382893,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.6659230076114068,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": -0.05651743429663292,
+      "dominant_fraction_delta": 0.09079796001733742,
+      "non_flat_fraction_delta": 0.0,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "subthreshold_branch_hub_to_west_organelle",
+      "active_null_region_class": "valley_corridor",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.6724477654999201,
+        "neutral_class_fractions": {
+          "positive_definite": 0.028443017181233127,
+          "negative_definite": 0.29910921726619305,
+          "indefinite": 0.6724477654999201,
+          "flat_or_weak": 5.265378047304334e-11,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.7568671821665022,
+        "class_agreement_2_4": 0.8832231641808285,
+        "class_agreement_1_4": 0.7243674501909351,
+        "class_agreement_adjacent": 0.7568671821665022,
+        "non_flat_fraction": 0.9999999999473462,
+        "hessian_anisotropy_mean": 0.7921901139428811,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_branch_hub_to_west_organelle",
+        "region_class": "valley_corridor",
+        "mask_area_pixels": 29.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.7967218293262112,
+        "neutral_class_fractions": {
+          "positive_definite": 0.005980798575976731,
+          "negative_definite": 0.19729737209781212,
+          "indefinite": 0.7967218293262112,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.9233751597759693,
+        "class_agreement_2_4": 0.9173033089939833,
+        "class_agreement_1_4": 0.8509687144133599,
+        "class_agreement_adjacent": 0.9173033089939833,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.676198262537566,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": -0.1604361268274811,
+      "dominant_fraction_delta": -0.12427406382629103,
+      "non_flat_fraction_delta": -5.265377023278006e-11,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "subthreshold_channel_nucleus_to_west_organelle",
+      "active_null_region_class": "nucleus_identity_anchor",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8408615776585477,
+        "neutral_class_fractions": {
+          "positive_definite": 0.012870603280488778,
+          "negative_definite": 0.14626781903950292,
+          "indefinite": 0.8408615776585477,
+          "flat_or_weak": 2.146056909419751e-11,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8175403176918599,
+        "class_agreement_2_4": 0.9520916004612208,
+        "class_agreement_1_4": 0.7947987388172926,
+        "class_agreement_adjacent": 0.8175403176918599,
+        "non_flat_fraction": 0.9999999999785394,
+        "hessian_anisotropy_mean": 0.8296810861960632,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_channel_nucleus_to_west_organelle",
+        "region_class": "nucleus_identity_anchor",
+        "mask_area_pixels": 34.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.571820318623675,
+        "neutral_class_fractions": {
+          "positive_definite": 0.006087882037110203,
+          "negative_definite": 0.4220917993392148,
+          "indefinite": 0.571820318623675,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8915896862034708,
+        "class_agreement_2_4": 0.7513287217259925,
+        "class_agreement_1_4": 0.8102915429436229,
+        "class_agreement_adjacent": 0.7513287217259925,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.6571406182256667,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": 0.06621159596586734,
+      "dominant_fraction_delta": 0.26904125903487275,
+      "non_flat_fraction_delta": -2.1460611066004276e-11,
+      "real_beats_active_null_neutral_class": true
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "subthreshold_branch_hub_to_west_organelle",
+      "active_null_region_class": "valley_corridor",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.6701160244862103,
+        "neutral_class_fractions": {
+          "positive_definite": 0.02886329554864823,
+          "negative_definite": 0.30102067982998976,
+          "indefinite": 0.6701160244862103,
+          "flat_or_weak": 1.3515170671642584e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8123067055618887,
+        "class_agreement_2_4": 0.8835964107089357,
+        "class_agreement_1_4": 0.755965521565993,
+        "class_agreement_adjacent": 0.8123067055618887,
+        "non_flat_fraction": 0.9999999998648483,
+        "hessian_anisotropy_mean": 0.7924741442072263,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_branch_hub_to_west_organelle",
+        "region_class": "valley_corridor",
+        "mask_area_pixels": 29.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8047608810420961,
+        "neutral_class_fractions": {
+          "positive_definite": 0.004938588291723811,
+          "negative_definite": 0.19030053066618,
+          "indefinite": 0.8047608810420961,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.9182676892626571,
+        "class_agreement_2_4": 0.9150012096778437,
+        "class_agreement_1_4": 0.8529867369916584,
+        "class_agreement_adjacent": 0.9150012096778437,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.6737904643949859,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": -0.10269450411595504,
+      "dominant_fraction_delta": -0.13464485655588576,
+      "non_flat_fraction_delta": -1.3515166763511388e-10,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "subthreshold_branch_hub_to_west_organelle",
+      "active_null_region_class": "valley_corridor",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8449479394851536,
+        "neutral_class_fractions": {
+          "positive_definite": 0.013537281566635058,
+          "negative_definite": 0.14151477889594224,
+          "indefinite": 0.8449479394851536,
+          "flat_or_weak": 5.226915219499832e-11,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.766260474692283,
+        "class_agreement_2_4": 0.9503652250643342,
+        "class_agreement_1_4": 0.7383518585470767,
+        "class_agreement_adjacent": 0.766260474692283,
+        "non_flat_fraction": 0.9999999999477308,
+        "hessian_anisotropy_mean": 0.830298531857843,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_branch_hub_to_west_organelle",
+        "region_class": "valley_corridor",
+        "mask_area_pixels": 29.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8047608810420961,
+        "neutral_class_fractions": {
+          "positive_definite": 0.004938588291723811,
+          "negative_definite": 0.19030053066618,
+          "indefinite": 0.8047608810420961,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.9182676892626571,
+        "class_agreement_2_4": 0.9150012096778437,
+        "class_agreement_1_4": 0.8529867369916584,
+        "class_agreement_adjacent": 0.9150012096778437,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.6737904643949859,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": -0.14874073498556073,
+      "dominant_fraction_delta": 0.04018705844305748,
+      "non_flat_fraction_delta": -5.226918897704991e-11,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "south_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.6813808792720183,
+        "neutral_class_fractions": {
+          "positive_definite": 0.0069009422240773645,
+          "negative_definite": 0.3117181783619753,
+          "indefinite": 0.6813808792720183,
+          "flat_or_weak": 1.4192912086366337e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.884380085161932,
+        "class_agreement_2_4": 0.914154959627478,
+        "class_agreement_1_4": 0.8211937433501126,
+        "class_agreement_adjacent": 0.884380085161932,
+        "non_flat_fraction": 0.9999999998580709,
+        "hessian_anisotropy_mean": 0.7585038674945122,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "south_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 68.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.864614190717145,
+        "neutral_class_fractions": {
+          "positive_definite": 0.021148061617499065,
+          "negative_definite": 0.1142377476045215,
+          "indefinite": 0.864614190717145,
+          "flat_or_weak": 6.083447343652619e-11,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.7788109212400793,
+        "class_agreement_2_4": 0.936605091954366,
+        "class_agreement_1_4": 0.7418978728236053,
+        "class_agreement_adjacent": 0.7788109212400793,
+        "non_flat_fraction": 0.9999999999391656,
+        "hessian_anisotropy_mean": 0.880308731264088,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": 0.10556916392185267,
+      "dominant_fraction_delta": -0.18323331144512667,
+      "non_flat_fraction_delta": -8.109468652151008e-11,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "seed": "2701",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "south_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.858804660373336,
+        "neutral_class_fractions": {
+          "positive_definite": 0.01454771879382138,
+          "negative_definite": 0.12664762076745664,
+          "indefinite": 0.858804660373336,
+          "flat_or_weak": 6.538586463968871e-11,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8247349747633603,
+        "class_agreement_2_4": 0.9313042584321887,
+        "class_agreement_1_4": 0.7786593433851966,
+        "class_agreement_adjacent": 0.8247349747633603,
+        "non_flat_fraction": 0.9999999999346141,
+        "hessian_anisotropy_mean": 0.8270812733150086,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "south_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 68.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.864614190717145,
+        "neutral_class_fractions": {
+          "positive_definite": 0.021148061617499065,
+          "negative_definite": 0.1142377476045215,
+          "indefinite": 0.864614190717145,
+          "flat_or_weak": 6.083447343652619e-11,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.7788109212400793,
+        "class_agreement_2_4": 0.936605091954366,
+        "class_agreement_1_4": 0.7418978728236053,
+        "class_agreement_adjacent": 0.7788109212400793,
+        "non_flat_fraction": 0.9999999999391656,
+        "hessian_anisotropy_mean": 0.880308731264088,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": 0.045924053523280994,
+      "dominant_fraction_delta": -0.005809530343808933,
+      "non_flat_fraction_delta": -4.551470311753292e-12,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.6686258672356761,
+        "neutral_class_fractions": {
+          "positive_definite": 0.007392674397637873,
+          "negative_definite": 0.3239814581909071,
+          "indefinite": 0.6686258672356761,
+          "flat_or_weak": 1.7577888557427586e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.785132967234339,
+        "class_agreement_2_4": 0.8790672844242112,
+        "class_agreement_1_4": 0.6951582130182697,
+        "class_agreement_adjacent": 0.785132967234339,
+        "non_flat_fraction": 0.9999999998242212,
+        "hessian_anisotropy_mean": 0.7820751084876004,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8553919512645167,
+        "neutral_class_fractions": {
+          "positive_definite": 0.03787474776299322,
+          "negative_definite": 0.1067333004219082,
+          "indefinite": 0.8553919512645167,
+          "flat_or_weak": 5.505821721543349e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.851866373311445,
+        "class_agreement_2_4": 0.916468312509722,
+        "class_agreement_1_4": 0.8542011776734286,
+        "class_agreement_adjacent": 0.851866373311445,
+        "non_flat_fraction": 0.9999999994494179,
+        "hessian_anisotropy_mean": 0.860038774562531,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": -0.06673340607710598,
+      "dominant_fraction_delta": -0.18676608402884065,
+      "non_flat_fraction_delta": 3.7480329950767555e-10,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "seed": "2702",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "west_organelle_moderate_membrane",
+      "active_null_region_class": "membrane_boundary",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8452668817172267,
+        "neutral_class_fractions": {
+          "positive_definite": 0.014346821752017505,
+          "negative_definite": 0.14038629653075552,
+          "indefinite": 0.8452668817172267,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.7691375373719266,
+        "class_agreement_2_4": 0.9405833575257526,
+        "class_agreement_1_4": 0.7414900183182884,
+        "class_agreement_adjacent": 0.7691375373719266,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.8292009060008009,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "west_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 76.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8553919512645167,
+        "neutral_class_fractions": {
+          "positive_definite": 0.03787474776299322,
+          "negative_definite": 0.1067333004219082,
+          "indefinite": 0.8553919512645167,
+          "flat_or_weak": 5.505821721543349e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.851866373311445,
+        "class_agreement_2_4": 0.916468312509722,
+        "class_agreement_1_4": 0.8542011776734286,
+        "class_agreement_adjacent": 0.851866373311445,
+        "non_flat_fraction": 0.9999999994494179,
+        "hessian_anisotropy_mean": 0.860038774562531,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": -0.08272883593951841,
+      "dominant_fraction_delta": -0.010125069547289978,
+      "non_flat_fraction_delta": 5.50582135439015e-10,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "active_null_region_id": "subthreshold_branch_hub_to_west_organelle",
+      "active_null_region_class": "valley_corridor",
+      "real": {
+        "region_id": "east_organelle_moderate_membrane",
+        "region_class": "membrane_boundary",
+        "mask_area_pixels": 86.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.6713357108117318,
+        "neutral_class_fractions": {
+          "positive_definite": 0.009127132540790634,
+          "negative_definite": 0.3195371565078429,
+          "indefinite": 0.6713357108117318,
+          "flat_or_weak": 1.3963467332894865e-10,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.8312574679231709,
+        "class_agreement_2_4": 0.9125332536589461,
+        "class_agreement_1_4": 0.7727892658309269,
+        "class_agreement_adjacent": 0.8312574679231709,
+        "non_flat_fraction": 0.9999999998603654,
+        "hessian_anisotropy_mean": 0.7653577983498291,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_branch_hub_to_west_organelle",
+        "region_class": "valley_corridor",
+        "mask_area_pixels": 29.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.860597299540738,
+        "neutral_class_fractions": {
+          "positive_definite": 0.005459798821521568,
+          "negative_definite": 0.13394290163774022,
+          "indefinite": 0.860597299540738,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.94990312687096,
+        "class_agreement_2_4": 0.9617837763953008,
+        "class_agreement_1_4": 0.9206175599206284,
+        "class_agreement_adjacent": 0.94990312687096,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.6921990493992389,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": -0.11864565894778911,
+      "dominant_fraction_delta": -0.18926158872900622,
+      "non_flat_fraction_delta": -1.396346371862478e-10,
+      "real_beats_active_null_neutral_class": false
+    },
+    {
+      "entry_id": "step7::p26h_stage_b_envelope_replicate::cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "run_id": "cell_4_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "seed": "2703",
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "active_null_region_id": "subthreshold_branch_hub_to_west_organelle",
+      "active_null_region_class": "valley_corridor",
+      "real": {
+        "region_id": "east_organelle_pressure_baffle",
+        "region_class": "organelle_baffle",
+        "mask_area_pixels": 70.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.8459080872767871,
+        "neutral_class_fractions": {
+          "positive_definite": 0.014817536571362406,
+          "negative_definite": 0.13927437609220553,
+          "indefinite": 0.8459080872767871,
+          "flat_or_weak": 5.964471896121202e-11,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.7946938074044424,
+        "class_agreement_2_4": 0.9313408474905714,
+        "class_agreement_1_4": 0.7546727378012517,
+        "class_agreement_adjacent": 0.7946938074044424,
+        "non_flat_fraction": 0.9999999999403553,
+        "hessian_anisotropy_mean": 0.826338809098584,
+        "stable_neutral_class": true
+      },
+      "active_null": {
+        "region_id": "subthreshold_branch_hub_to_west_organelle",
+        "region_class": "valley_corridor",
+        "mask_area_pixels": 29.0,
+        "dominant_neutral_class": "indefinite",
+        "dominant_class_fraction": 0.860597299540738,
+        "neutral_class_fractions": {
+          "positive_definite": 0.005459798821521568,
+          "negative_definite": 0.13394290163774022,
+          "indefinite": 0.860597299540738,
+          "flat_or_weak": 0.0,
+          "ill_conditioned": 0.0
+        },
+        "class_agreement_1_2": 0.94990312687096,
+        "class_agreement_2_4": 0.9617837763953008,
+        "class_agreement_1_4": 0.9206175599206284,
+        "class_agreement_adjacent": 0.94990312687096,
+        "non_flat_fraction": 1.0,
+        "hessian_anisotropy_mean": 0.6921990493992389,
+        "stable_neutral_class": true
+      },
+      "same_neutral_class_as_active_null": true,
+      "class_agreement_delta": -0.15520931946651761,
+      "dominant_fraction_delta": -0.014689212263950924,
+      "non_flat_fraction_delta": -5.964473359654221e-11,
+      "real_beats_active_null_neutral_class": false
+    }
+  ],
+  "verdict": {
+    "status": "neutral_L2_exploratory_in_L1r_regions",
+    "interpretation": "Some L1r regions have stable neutral Hessian-shape labels, but active-null competition or coverage prevents L2 promotion.",
+    "claim_boundary": "Step 29 uses neutral Hessian-shape labels only. It does not emit basin/ridge/saddle semantics, subjective experience, agency, spark, collapse, transfer, leakage proof, transit proof, or PyGRC-equivalent event semantics."
+  }
+}

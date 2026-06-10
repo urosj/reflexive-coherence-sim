@@ -1,0 +1,69 @@
+{
+  "schema_id": "p26f_evidence_attachment_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "attachment_id": "p26f_p22_witness_attachment_step19_2_positive_v1",
+  "evidence_family": "p22_normal_form_witness",
+  "source_paper": "paper_22",
+  "attachment_mode": "adapter_record",
+  "lane_id": "p26_spindle_transfer_mediation_lane",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "descriptor_refs": [
+    "experiments/configs/p26_rich_region_descriptor_canonical_positive_v1.json"
+  ],
+  "source_artifact_refs": [
+    "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+    "experiments/configs/p26_step19_2_positive_stability_seed_review_v1.json"
+  ],
+  "retained_negative_refs": [
+    "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_2_v1.json"
+  ],
+  "evidence_summary": {
+    "status": "candidate_support",
+    "p25_evidence_classification": "candidate",
+    "p25_claim_ceiling": "candidate_continuation_support_only",
+    "fixed_substrate_caution": true,
+    "holdout_evidence_classification": "diagnostic",
+    "summary_metrics": {
+      "normal_form_witness_enabled_all_runs": true,
+      "positive_fit_ok_fraction_mean": 0.6120218579234972,
+      "positive_sigma080_candidate_present_fraction_mean": 1.0,
+      "positive_mu_positive_fraction_mean": 0.5591397849462366,
+      "positive_event_fraction_mean": 0.04555555555555555,
+      "positive_action_fraction_mean": 0.02388888888888889,
+      "positive_split_fraction_mean": 0.02388888888888889,
+      "holdout_event_fraction_mean": 0.0022222222222222222,
+      "all_positive_seeds_beat_holdout_on_event_action_split": true
+    }
+  },
+  "claim_boundary": {
+    "claim_support_allowed": false,
+    "non_promoting": true,
+    "allowed_claim_ceiling": "candidate_continuation_support_only",
+    "blocked_stronger_terms": [
+      "semantic_transfer",
+      "collapse",
+      "commitment",
+      "formal_spark",
+      "split_capable_branch",
+      "pygrc_equivalent_graph_event"
+    ],
+    "non_promoting_note": "Normal-form legibility is detector-bound Step-19.2 evidence; it does not certify spark, collapse, commitment, semantic transfer, or PyGRC-equivalent graph semantics."
+  },
+  "scope_compatibility": {
+    "all_required_scope_checks_pass": true,
+    "scope_checks": {
+      "lane_id_match": true,
+      "runtime_code_surface_match": true,
+      "diagnostic_pack_match": true,
+      "comparator_bundle_match": true,
+      "descriptor_scope_match": true,
+      "retained_negative_scope_match": true,
+      "seed_replicate_scope_match": true
+    },
+    "reason_codes": []
+  }
+}

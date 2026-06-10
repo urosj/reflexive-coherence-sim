@@ -1,0 +1,92 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "regime_design_defined": true,
+    "source_55h_expected_boundary": true,
+    "source_55h_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 55I translates the retained object into a bounded regime-design test.\n\n55H retained:\n\n  oriented material coupling for inner-near capture\n\nThe next test must not be a seed sweep or support-mass search. It should make\none minimal designed condition that could plausibly generate the function:\nmaterial at a releasable interface plus an outward J turn.\n\nThis remains design, not proof. A designed source geometry can show that the\ncondition is coherent, but naturalization would still require withdrawal,\navailability, and recurrence gates.\n",
+  "phase_status": "completed_analysis_only_design",
+  "post_result_classification": {
+    "minimal_cuda_gate": {
+      "allowed": [
+        "source C0 geometry design",
+        "mass-preserving redistribution",
+        "fixed seeds",
+        "same regime/cadence as 54S"
+      ],
+      "classification": [
+        "N0 support bias only",
+        "N1 weak/subthreshold inner lift",
+        "N2 route-selecting inner capture without route",
+        "N3 capture plus reservoir route window",
+        "N4 domain release composition",
+        "OM0 no oriented material coupling",
+        "OM1 weak orientation or weak material alone",
+        "OM2 oriented material coupling candidate",
+        "OM3 oriented material coupling plus N3/N4"
+      ],
+      "disallowed": [
+        "runtime probe support",
+        "split feedback",
+        "threshold tuning",
+        "support total mass increase",
+        "broad geometry panel"
+      ],
+      "mode": "bounded_cuda_design_probe",
+      "rows": [
+        "same three seeds as 54S: 2752/2753/2754",
+        "one mass-preserving interface-capture-lip geometry",
+        "54S baseline rows reused as controls, not rerun"
+      ],
+      "step_id": "55J",
+      "title": "Interface Capture Lip Design Probe"
+    },
+    "next_step": {
+      "mode": "bounded_cuda_design_probe",
+      "purpose": "Run one mass-preserving source-geometry design against the 54S seeds and classify whether it increases oriented material coupling and N-rung maturity.",
+      "step_id": "55J",
+      "title": "Interface Capture Lip Design Probe"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "oriented_material_capture_regime_design_defined",
+    "retained_object": "oriented_material_coupling_for_inner_near_capture",
+    "selected_design": {
+      "claim_ceiling": "Designed source-geometry condition only. Passing rows would show that the condition is coherent, not that the fixed baseline has naturalized it.",
+      "description": "Redistribute a small fixed fraction of the baseline shoulder mass from the support shoulder to an immediately adjacent inner-near lip. Total applied mass is preserved. The test asks whether a boundary-coupled material interface can generate the oriented material coupling class without runtime feedback or split intervention.",
+      "design_id": "interface_capture_lip_mass_preserving",
+      "design_type": "source_geometry_design_probe"
+    },
+    "why_not_other_axes_first": [
+      {
+        "axis": "support_mass_search",
+        "reason": "Support amount was already demoted to bias, not selector."
+      },
+      {
+        "axis": "seed_panel",
+        "reason": "54S showed fixed-baseline availability is low; more seeds would only estimate rarity."
+      },
+      {
+        "axis": "phase_only",
+        "reason": "Phase matters, but without a local material-coupling function it becomes another route proxy."
+      }
+    ]
+  },
+  "schema_name": "P30Step55IOrientedMaterialCaptureRegimeDesignSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_55h_summary": "outputs/p30/step55h-oriented-material-coupling-boundary-classifier-v1/p30_step55h_oriented_material_coupling_boundary_classifier_summary.json"
+  },
+  "verdict": "step55i_oriented_material_capture_regime_design_defined_non_promoting"
+}

@@ -1,0 +1,40 @@
+{
+  "schema_id": "p24_log_reconstruction_contract_schema_v1",
+  "policy_id": "p24_log_reconstruction_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Define experimentation-log and reconstruction requirements so P24 remains reproducible and teachable.",
+  "intent": [
+    "Treat logs as first-class evidence artifacts.",
+    "Require claim-to-root traceability.",
+    "Preserve command/policy/hash lineage in every session."
+  ],
+  "educational_notes": {
+    "why_this_exists": "P24's methodological value depends on others being able to replay and audit campaign evolution.",
+    "how_to_use": "Enforce minimum log payload and evidence-root references per session.",
+    "what_not_to_do": "Do not summarize outcomes without exact commands and artifact paths."
+  },
+  "contract": {
+    "required_log_sections": [
+      "goal",
+      "changed_files",
+      "exact_commands",
+      "key_outcomes",
+      "failed_attempts_or_reversals",
+      "persistent_artifact_paths"
+    ],
+    "required_traceability_fields": [
+      "claim_to_root_links",
+      "policy_id_links",
+      "summary_hash_links",
+      "comparator_package_links",
+      "search_budget_context_links",
+      "window_checkpoint_profile_links"
+    ],
+    "reconstruction_tier_recording_required": true,
+    "downgrade_reason_logging_required": true
+  }
+}

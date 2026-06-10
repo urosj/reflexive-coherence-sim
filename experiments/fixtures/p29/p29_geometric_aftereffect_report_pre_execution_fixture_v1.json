@@ -1,0 +1,369 @@
+{
+  "schema_id": "p29_geometric_aftereffect_report_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_29",
+  "report_id": "p29_pre_execution_contract_fixture_v1",
+  "generated_at_utc": "2026-05-13T00:00:00Z",
+  "source_context": {
+    "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+    "runtime_envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "seed": 2701,
+    "target_region": "east_organelle_pressure_baffle",
+    "companion_regions": [
+      "east_organelle_moderate_membrane"
+    ],
+    "source_landscape_ref": "configs/landscapes/cell-4-stable-withtransit.json",
+    "source_landscape_sha256": "0906c53c7c0f55f15b28a7154834ee9c3fb05abd5972abac816e0d9d5e1d1948"
+  },
+  "perturbation": {
+    "perturbation_id": "P29_P1_source_anchored_east_organelle_pressure_baffle_support_load_v1",
+    "family": "support_loading_pulse",
+    "target_region": "east_organelle_pressure_baffle",
+    "field_modified": "C",
+    "amplitude_policy": "pulse_mass = 0.025 * mass_S0(east_organelle_pressure_baffle)",
+    "duration_steps": 0,
+    "start_step": "step0_pre_run",
+    "spatial_profile": "P28_named_region_mask::east_organelle_pressure_baffle",
+    "anchor_mode": "source_defined_geometry",
+    "equivalence_policy": {
+      "same_amplitude": true,
+      "same_duration": true,
+      "same_spatial_profile": true,
+      "same_target_coordinate_policy": true,
+      "same_boundary_domain_interpretation": true,
+      "same_runtime_envelope": true,
+      "non_equivalence_reasons": []
+    },
+    "response_windows": {
+      "coordinate_system": "relative_to_perturbation_onset",
+      "exposure_window": {
+        "start": "step0_pre_run",
+        "end": "step0_pre_run",
+        "relative_to": "perturbation_onset"
+      },
+      "immediate_response_window": {
+        "start": "1",
+        "end": "120",
+        "relative_to": "perturbation_onset"
+      },
+      "recovery_window": {
+        "start": "121",
+        "end": "600",
+        "relative_to": "perturbation_onset"
+      },
+      "aftereffect_measurement_window": {
+        "start": "600",
+        "end": "600",
+        "relative_to": "P_at_S0_perturbation_onset"
+      },
+      "replay_response_window": {
+        "start": "1",
+        "end": "120",
+        "relative_to": "P_at_S1_perturbation_onset"
+      },
+      "replay_recovery_window": {
+        "start": "121",
+        "end": "600",
+        "relative_to": "P_at_S1_perturbation_onset"
+      }
+    }
+  },
+  "states": {
+    "S0": {
+      "state_id": "S0",
+      "status": "available",
+      "artifact_ref": "outputs/p26/p26h-stage-a-fields-512/cell_4_stable_withtransit/init_field.npz",
+      "sha256": "ae121df39c84ff57b5395d91371b338dc410343deb9e1234fec263539b9939bc",
+      "reason_codes": []
+    },
+    "S1": {
+      "state_id": "S1",
+      "status": "available",
+      "artifact_ref": "outputs/p29/step7-29c-default-on-checkpoint-smoke-v1/checkpoints/v22-v22-seed2901-nx64-ny64-steps2/p29c-native-C-blob-init-fixed-homeostat-off-nonlocal-off-closure-soft-seed2901-step2-S1-7de00774.npz",
+      "sha256": "ac9a1fa42f4563c7afcdd854315bc3d1cf949c2b4827abc9604a0a0d1c484fd0",
+      "reason_codes": []
+    },
+    "S1_replay": {
+      "state_id": "S1_replay",
+      "status": "available",
+      "artifact_ref": "outputs/p29/step7-29c-default-on-checkpoint-smoke-v1/reload-telemetry/simulation-v22-cuda-seed-2901-1778665865-3.jsonl",
+      "sha256": "8ce060a32db3bda051b08953bbe61f3d61ea91f03f81c452e56be05971733f3a",
+      "reason_codes": []
+    },
+    "state_replay_mode": "C_only",
+    "replay_authority": "C_initialized_replay_only",
+    "native_C_replay_checkpoint_available": true,
+    "operator_state_available": false,
+    "operator_readback_available": true,
+    "domain_state_available": false,
+    "domain_config_available": true,
+    "random_state_available": false
+  },
+  "execution_state": {
+    "controls_locked": true,
+    "controls_executed": false,
+    "aftereffect_claims_emitted": false,
+    "P_at_S1_execution_authority": "available_C_initialized_replay_only"
+  },
+  "controls": {
+    "no_exposure": {
+      "control_id": "P29_C0_no_exposure_same_elapsed_E1_v1",
+      "policy_locked": true,
+      "execution_status": "not_executed",
+      "reason_codes": [
+        "controls_not_executed"
+      ]
+    },
+    "sham_perturbation": {
+      "control_id": "P29_C1_sham_source_anchored_non_target_support_load_v1",
+      "policy_locked": true,
+      "execution_status": "not_executed",
+      "reason_codes": [
+        "controls_not_executed"
+      ]
+    },
+    "reset_replay": {
+      "control_id": "P29_C2_reset_replay_P_at_S0_v1",
+      "policy_locked": true,
+      "execution_status": "not_executed",
+      "reason_codes": [
+        "controls_not_executed",
+        "runner_missing"
+      ]
+    },
+    "shifted_local_null": {
+      "control_id": "P29_C3a_shifted_local_null_region_v1",
+      "policy_locked": true,
+      "execution_status": "not_executed",
+      "reason_codes": [
+        "controls_not_executed"
+      ]
+    },
+    "active_null": {
+      "control_id": "P29_C3_active_null_same_run_geometry_unqualified_v1",
+      "policy_locked": true,
+      "execution_status": "not_executed",
+      "eligibility_policy": {
+        "same_run_envelope_seed_required": true,
+        "failed_geometry_or_target_gate_required": true,
+        "target_overlap_fraction_max": 0.01,
+        "strict_area_ratio_min": 0.75,
+        "strict_area_ratio_max": 1.33,
+        "preferred_flux_weight_ratio_min": 0.25,
+        "finite_readback_fraction_min": 0.95,
+        "denominators": {
+          "finite_readback_fraction": "finite readback samples divided by total samples inside candidate active-null mask over the matched response window",
+          "flux_weight_ratio": "integrated |J| over candidate active-null mask divided by integrated |J| over the paired target mask over the same response window",
+          "nonzero_readback": "candidate active-null region has nonzero finite support for the metric layer being compared"
+        }
+      },
+      "margin_policy": {
+        "metric_space": "normalized_aftereffect_metric",
+        "aggregation": "target_minus_max_eligible_active_null",
+        "direction": "higher_is_stronger_after_metric_orientation",
+        "candidate_margin": 0.05,
+        "strong_margin": 0.15
+      },
+      "reason_codes": [
+        "active_null_execution_missing"
+      ]
+    },
+    "opposite_region": {
+      "control_id": "P29_C4_opposite_region_symmetry_control_v1",
+      "policy_locked": true,
+      "execution_status": "not_executed",
+      "reason_codes": [
+        "controls_not_executed"
+      ]
+    },
+    "optional_envelope": {
+      "control_id": "P29_C5_optional_envelope_comparison_v1",
+      "policy_locked": true,
+      "execution_status": "not_executed",
+      "reason_codes": [
+        "not_applicable_for_first_panel"
+      ]
+    }
+  },
+  "g_ladder_status": {
+    "G0": {
+      "status": "unavailable",
+      "reason_codes": [
+        "controls_not_executed",
+        "analyzer_not_run"
+      ],
+      "evidence_refs": [],
+      "control_refs": [
+        "P29_C0_no_exposure_same_elapsed_E1_v1"
+      ]
+    },
+    "G1": {
+      "status": "unavailable",
+      "reason_codes": [
+        "P_at_S1_execution_not_yet_run",
+        "controls_not_executed",
+        "analyzer_not_run"
+      ],
+      "evidence_refs": [],
+      "control_refs": [
+        "P29_C2_reset_replay_P_at_S0_v1"
+      ]
+    },
+    "G2": {
+      "status": "blocked",
+      "reason_codes": [
+        "operator_state_unavailable",
+        "controls_not_executed",
+        "analyzer_not_run"
+      ],
+      "evidence_refs": [],
+      "control_refs": [
+        "P29_C0_no_exposure_same_elapsed_E1_v1",
+        "P29_C1_sham_source_anchored_non_target_support_load_v1"
+      ]
+    },
+    "G3": {
+      "status": "unavailable",
+      "reason_codes": [
+        "controls_not_executed",
+        "analyzer_not_run"
+      ],
+      "evidence_refs": [],
+      "control_refs": [
+        "P29_C3a_shifted_local_null_region_v1"
+      ]
+    },
+    "G4": {
+      "status": "blocked",
+      "reason_codes": [
+        "active_null_execution_missing",
+        "analyzer_not_run"
+      ],
+      "evidence_refs": [],
+      "control_refs": [
+        "P29_C3_active_null_same_run_geometry_unqualified_v1"
+      ]
+    },
+    "G5": {
+      "status": "blocked",
+      "reason_codes": [
+        "G4_required_for_selected_region_G5_G6"
+      ],
+      "evidence_refs": [],
+      "control_refs": []
+    },
+    "G6": {
+      "status": "blocked",
+      "reason_codes": [
+        "G4_required_for_selected_region_G5_G6"
+      ],
+      "evidence_refs": [],
+      "control_refs": []
+    },
+    "G7": {
+      "status": "unavailable",
+      "reason_codes": [
+        "not_applicable_for_first_panel"
+      ],
+      "evidence_refs": [],
+      "control_refs": []
+    }
+  },
+  "p28_readback_layers": {
+    "L0": {
+      "availability": "available",
+      "support_refs": [
+        "experiments/configs/p28_step46_final_flux_curvature_ladder_closeout_v1.json"
+      ],
+      "downgrade_reason": null
+    },
+    "L1d": {
+      "availability": "available",
+      "support_refs": [
+        "experiments/configs/p28_step46_final_flux_curvature_ladder_closeout_v1.json"
+      ],
+      "downgrade_reason": null
+    },
+    "L1r": {
+      "availability": "available",
+      "support_refs": [
+        "experiments/configs/p28_step27_l1r_closeout_summary_v1.json"
+      ],
+      "downgrade_reason": null
+    },
+    "L2t": {
+      "availability": "available",
+      "support_refs": [
+        "experiments/configs/p28_step45_l2t_report_layer_decision_v1.json"
+      ],
+      "downgrade_reason": null
+    },
+    "L3a": {
+      "availability": "available",
+      "support_refs": [
+        "experiments/configs/p28_step35_l3a_report_layer_decision_v1.json"
+      ],
+      "downgrade_reason": null
+    },
+    "L4rb": {
+      "availability": "available",
+      "support_refs": [
+        "experiments/configs/p28_step42_l4rb_report_layer_decision_v1.json"
+      ],
+      "downgrade_reason": null
+    }
+  },
+  "aftereffect_metrics": [],
+  "active_null_results": [],
+  "claim_ceiling": "diagnostic_state_only",
+  "claim_ceiling_derivation": {
+    "derived_from_replay_authority": "C_initialized_replay_only",
+    "native_C_replay_checkpoint_available": true,
+    "derived_from_controls": "controls_locked_not_executed",
+    "controls_executed": false,
+    "active_null_execution": "missing",
+    "derived_from_readback_availability": "P28 readback layers available as prior support only; no P29 aftereffect readback executed",
+    "result": "diagnostic_state_only"
+  },
+  "claim_downgrades": [
+    "missing_operator_state",
+    "missing_domain_state",
+    "missing_random_state",
+    "C_initialized_replay_only",
+    "partial_replay",
+    "controls_not_executed",
+    "active_null_execution_missing",
+    "operator_readback_only_not_operator_state"
+  ],
+  "blocked_claims": [
+    "cognitive_learning",
+    "semantic_learning",
+    "memory_module",
+    "understanding",
+    "agency",
+    "choice",
+    "formal_collapse",
+    "formal_spark",
+    "pygrc_equivalent_event_semantics",
+    "subjective_experience",
+    "operator_state_claim_from_C_only_replay",
+    "G4_without_active_nulls",
+    "G5_or_G6_selected_region_claim_without_G4",
+    "cross_envelope_learning_without_matched_controls"
+  ],
+  "analysis_provenance": {
+    "analyzer_version": "not_run",
+    "contract_refs": [
+      "experiments/configs/p29_step3_p28_qualified_target_inventory_v1.json",
+      "experiments/configs/p29_step4_perturbation_exposure_protocol_v1.json",
+      "experiments/configs/p29_step5_control_policy_v1.json",
+      "experiments/schemas/p29/p29_geometric_aftereffect_report_schema_v1.json",
+      "experiments/configs/p29c_step7_default_on_checkpoint_smoke_summary_v1.json",
+      "experiments/configs/p29c_step8_handoff_summary_v1.json"
+    ],
+    "artifact_hashes": {
+      "experiments/configs/p29c_step7_default_on_checkpoint_smoke_summary_v1.json": "673beeb8f56fa374b2ffdbd50d1f2fc8ca9d1bab57738d379c0d0fc273799ebb"
+    }
+  },
+  "report_status": "contract_defined_not_executed"
+}

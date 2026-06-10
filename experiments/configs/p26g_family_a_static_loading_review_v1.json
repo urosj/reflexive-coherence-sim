@@ -1,0 +1,170 @@
+{
+  "schema_name": "P26GFamilyAStaticLoadingReview",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26g_step_28",
+  "review_id": "p26g_family_a_static_loading_review_v1",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "inventory_ref": "experiments/configs/p26g_claim_upgrade_seed_family_inventory_v1.json",
+  "family_id": "family_a_stabilized_route_b_spindle",
+  "review_scope": "Static source/loading review before CUDA for P26G Family A.",
+  "runtime_envelope_for_later_steps": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1,
+    "steps": 600,
+    "seeds": [2701, 2702, 2703],
+    "appendix_c_event_action_split_gates_preserved": true,
+    "v_guard_claim_gate_enabled": true
+  },
+  "authored_artifacts": {
+    "positive_landscape_spec": "configs/landscapes/p26g-family-a-routeb-stabilized-positive-v1.json",
+    "positive_landscape_sha256": "6caaa2658de4b8a0ff7b0102532aeed23129d34fe536cc499947bcfe61a79247",
+    "positive_descriptor_ref": "experiments/configs/p26g_family_a_rich_region_descriptor_positive_v1.json",
+    "holdout_landscape_spec": "configs/landscapes/p26g-family-a-routeb-stabilized-holdout-v1.json",
+    "holdout_landscape_sha256": "35916936822b242b2d0f11ebce4957f9db39f280794001ecb4e1c1f92e8679e8",
+    "holdout_descriptor_ref": "experiments/configs/p26g_family_a_rich_region_descriptor_holdout_v1.json"
+  },
+  "validation_results": {
+    "positive_landscape_spec_valid": true,
+    "holdout_landscape_spec_valid": true,
+    "positive_descriptor_valid": true,
+    "holdout_descriptor_valid": true,
+    "detector_or_solver_changes": false,
+    "paper25_gate_changes": false
+  },
+  "source_design_changes": {
+    "positive_from_step19_2": [
+      "lowered carrier background from 0.34 to 0.30 and shrank carrier radius from 0.49 to 0.48",
+      "broadened daughter supports from radius 0.125 to 0.130",
+      "increased daughter anchor radius from 0.068 to 0.072",
+      "increased parent shell loading to keep total C0 mass inside the Step-24B useful loading window",
+      "widened central soft separatrix from 0.032 to 0.034",
+      "narrowed relief bands from 0.020 to 0.018 to reduce diffuse off-route support"
+    ],
+    "holdout_from_step19_1": [
+      "lowered diffuse carrier background from 0.34 to 0.30",
+      "preserved single guarded core topology",
+      "kept zero valley/separatrix declarations",
+      "reduced high-coherence central anchor support relative to Step-19.1"
+    ]
+  },
+  "loading_window_policy": {
+    "reference_positive": "configs/landscapes/p26-step19-2-routeb-spindle-stabilized-positive-v1.json",
+    "observed_step24b_useful_interval_fraction": {
+      "lower": -0.025,
+      "upper": 0.05
+    },
+    "positive_mass_delta_vs_step19_2_fraction": -0.024664530954,
+    "inside_declared_window": true,
+    "avoided_loading_regimes": [-0.1, -0.05, 0.1],
+    "interpretation": "Family A adds mass inside the parent spindle shell rather than restoring diffuse carrier support; this keeps total positive C0 loading just inside the lower edge of the Step-24B useful interval while preserving reduced background support."
+  },
+  "compiled_static_metrics": {
+    "family_a_positive": {
+      "c0_mass": 93841.78200541437,
+      "c0_mean": 0.3579779892174315,
+      "basin_count": 8,
+      "dominant_basin_count": 2,
+      "declared_ridge_count": 2,
+      "declared_valley_count": 3,
+      "detected_ridge_count": 2,
+      "detected_valley_count": 3,
+      "support_fraction": {
+        "c0_gt_0_3": 0.35709381103515625,
+        "c0_gt_0_5": 0.260009765625,
+        "c0_gt_0_7": 0.0951995849609375,
+        "c0_gt_0_9": 0.0951995849609375
+      },
+      "primitive_pixel_counts": {
+        "left_daughter_support": 13866,
+        "right_daughter_support": 13866,
+        "left_daughter_anchor": 4254,
+        "right_daughter_anchor": 4254,
+        "central_soft_separatrix": 2628,
+        "upper_relief_band": 1714,
+        "lower_relief_band": 1714
+      }
+    },
+    "family_a_holdout": {
+      "c0_mass": 78295.86092415452,
+      "c0_mean": 0.29867500657712753,
+      "basin_count": 4,
+      "dominant_basin_count": 2,
+      "declared_ridge_count": 3,
+      "declared_valley_count": 0,
+      "detected_ridge_count": 3,
+      "detected_valley_count": 0,
+      "support_fraction": {
+        "c0_gt_0_3": 0.322479248046875,
+        "c0_gt_0_5": 0.1865692138671875,
+        "c0_gt_0_7": 0.0084381103515625,
+        "c0_gt_0_9": 0.0
+      },
+      "primitive_pixel_counts": {
+        "single_guarded_core": 13844,
+        "central_soft_anchor": 2212
+      }
+    },
+    "step19_2_positive_reference": {
+      "c0_mass": 96214.87694641948,
+      "c0_mean": 0.36703062799995223,
+      "support_fraction": {
+        "c0_gt_0_3": 0.7480545043945312,
+        "c0_gt_0_5": 0.24462127685546875,
+        "c0_gt_0_7": 0.087554931640625,
+        "c0_gt_0_9": 0.0290069580078125
+      },
+      "primitive_pixel_counts": {
+        "left_daughter_support": 12816,
+        "right_daughter_support": 12816,
+        "left_daughter_anchor": 3802,
+        "right_daughter_anchor": 3802,
+        "central_soft_separatrix": 2300,
+        "upper_relief_band": 1894,
+        "lower_relief_band": 1894
+      }
+    },
+    "step19_1_holdout_reference": {
+      "c0_mass": 87561.32811272144,
+      "c0_mean": 0.33401995892609193,
+      "support_fraction": {
+        "c0_gt_0_3": 0.7434539794921875,
+        "c0_gt_0_5": 0.234039306640625,
+        "c0_gt_0_7": 0.07000732421875,
+        "c0_gt_0_9": 0.0
+      },
+      "primitive_pixel_counts": {
+        "single_guarded_core": 14956,
+        "central_soft_anchor": 2480
+      }
+    }
+  },
+  "static_checks": {
+    "landscape_specs_validate": "pass",
+    "descriptor_sidecars_validate": "pass",
+    "positive_routeb_topology_preserved": "pass",
+    "positive_daughter_support_occupancy_preserved_or_improved": "pass",
+    "positive_initial_c0_mass_inside_step24b_window": "pass",
+    "diffuse_background_support_reduced": "pass",
+    "holdout_retains_single_core_no_daughter_affordance": "pass",
+    "retained_negative_contrast_present": "pass",
+    "ready_for_cuda_baseline": "pass"
+  },
+  "retained_negative_contrast": {
+    "positive_declared_valleys": 3,
+    "holdout_declared_valleys": 0,
+    "positive_high_support_fraction_c0_gt_0_9": 0.0951995849609375,
+    "holdout_high_support_fraction_c0_gt_0_9": 0.0,
+    "positive_daughter_support_pixels_each": 13866,
+    "holdout_daughter_support_pixels_each": 0,
+    "interpretation": "The positive keeps explicit two-daughter and separatrix/relief geometry; the holdout remains a single guarded core without daughter or valley affordances."
+  },
+  "review_status": "pass_ready_for_step_29",
+  "non_claims": [
+    "Static source/loading review does not predict runtime event success.",
+    "No claim promotion follows from this artifact.",
+    "CUDA baseline and P20 robustness are still required before bridge/audit refresh."
+  ]
+}

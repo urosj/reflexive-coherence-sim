@@ -1,0 +1,150 @@
+{
+  "schema_name": "P26GFamilyA3DerivationRecord",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26g_step_29c",
+  "record_id": "p26g_family_a3_derivation_record_v1",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "purpose": "Record how Step 29-C candidate designs were inferred from Family A, A.1, and A.2 seed-level shifts.",
+  "input_artifacts": {
+    "family_a_static_review_ref": "experiments/configs/p26g_family_a_static_loading_review_v1.json",
+    "family_a_baseline_summary_ref": "experiments/configs/p26g_family_a_baseline_campaign_summary_v1.json",
+    "family_a1_static_review_ref": "experiments/configs/p26g_family_a1_static_loading_review_v1.json",
+    "family_a1_baseline_summary_ref": "experiments/configs/p26g_family_a1_baseline_campaign_summary_v1.json",
+    "family_a2_static_review_ref": "experiments/configs/p26g_family_a2_micro_sweep_static_review_v1.json",
+    "family_a2_micro_sweep_summary_ref": "experiments/configs/p26g_family_a2_micro_sweep_batch1_summary_v1.json",
+    "family_a2_shape_validation_summary_ref": "experiments/configs/p26g_family_a2_shape_validation_campaign_summary_v1.json"
+  },
+  "seed_shift_observations": [
+    {
+      "family": "family_a",
+      "source_summary": "strong baseline for seeds 2701 and 2702; seed 2703 inert",
+      "mass_delta_vs_step19_2_fraction": -0.024664530954,
+      "seed_results": {
+        "2701": {
+          "event": 0.08166666666666667,
+          "action": 0.03166666666666667,
+          "split": 0.03166666666666667,
+          "interpretation": "strong action/split persistence"
+        },
+        "2702": {
+          "event": 0.08166666666666667,
+          "action": 0.02666666666666667,
+          "split": 0.02666666666666667,
+          "interpretation": "strong action/split persistence"
+        },
+        "2703": {
+          "event": 0.0,
+          "action": 0.0,
+          "split": 0.0,
+          "interpretation": "inert positive under original Family A geometry/loading"
+        }
+      }
+    },
+    {
+      "family": "family_a1",
+      "source_summary": "localized mass increase overcorrected and suppressed all seeds",
+      "mass_delta_vs_step19_2_fraction": 0.010526127971,
+      "seed_results": {
+        "2701": {
+          "event": 0.0,
+          "action": 0.0,
+          "split": 0.0
+        },
+        "2702": {
+          "event": 0.0,
+          "action": 0.0,
+          "split": 0.0
+        },
+        "2703": {
+          "event": 0.0,
+          "action": 0.0,
+          "split": 0.0
+        }
+      },
+      "interpretation": "the useful geometry/loading window is non-monotonic; adding localized mass is not a safe recovery rule"
+    },
+    {
+      "family": "family_a2_shape",
+      "source_summary": "shape-focused repair fixed seed 2703 and preserved event evidence for all seeds, but weakened seed 2701 action/split",
+      "mass_delta_vs_step19_2_fraction": -0.016999353194,
+      "seed_results": {
+        "2701": {
+          "event": 0.01,
+          "action": 0.0,
+          "split": 0.0,
+          "event_windows": 6,
+          "action_split_windows": 0,
+          "failure_reason": "event_positive_but_action_split_tie_zero"
+        },
+        "2702": {
+          "event": 0.02666666666666667,
+          "action": 0.006666666666666667,
+          "split": 0.006666666666666667
+        },
+        "2703": {
+          "event": 0.01,
+          "action": 0.0016666666666666668,
+          "split": 0.0016666666666666668
+        }
+      },
+      "interpretation": "A2-shape repairs the seed-2703 boundary but leaves seed 2701 event windows too sparse or nonpersistent for action/split"
+    }
+  ],
+  "failure_reason_detail_for_seed_2701": {
+    "family_a": {
+      "event_windows": 49,
+      "action_split_windows": 19,
+      "action_reason_counts": {
+        "action_gate_pass_seedable_ready": 19,
+        "fatal_fail_closed": 551,
+        "preview_admissibility_required": 30
+      }
+    },
+    "family_a2_shape": {
+      "event_windows": 6,
+      "action_split_windows": 0,
+      "action_reason_counts": {
+        "fatal_fail_closed": 594,
+        "preview_admissibility_required": 6
+      }
+    },
+    "method_inference": "Seed 2701 does not need generic event creation; it needs enough duration or continuity for event windows to become seedable action/split windows."
+  },
+  "design_prediction": {
+    "base_candidate": "positive_a2_shape",
+    "preserve": [
+      "A2-shape daughter geometry that repaired seed 2703",
+      "reduced diffuse carrier background",
+      "no A1-style parent-shell mass increase"
+    ],
+    "restore": [
+      "Family-A-like persistence through central separatrix or relief-band continuity",
+      "action/split duration without global mass increase"
+    ],
+    "avoid": [
+      "large parent shell loading increase",
+      "diffuse carrier support restoration",
+      "detector or threshold changes"
+    ]
+  },
+  "candidate_designs": [
+    {
+      "candidate_id": "positive_a3_bridge",
+      "base": "positive_a2_shape",
+      "change": "slightly stronger/wider central separatrix plus minimally stronger relief bands; parent shell unchanged",
+      "hypothesis": "convert seed-2701 report-only event windows into seedable action/split windows by improving central continuity"
+    },
+    {
+      "candidate_id": "positive_a3_relief",
+      "base": "positive_a2_shape",
+      "change": "central separatrix near A2-shape; upper/lower relief bands widened and raised; anchors minimally changed",
+      "hypothesis": "recover action/split persistence through lateral relief continuity rather than central mass"
+    }
+  ],
+  "non_claims": [
+    "This is a design-method record, not runtime evidence.",
+    "The inferred candidates do not alter detector thresholds, solver semantics, runtime mode, or Paper-25 gates.",
+    "A seed-specific hit cannot reopen Step 30 without full three-seed validation."
+  ]
+}

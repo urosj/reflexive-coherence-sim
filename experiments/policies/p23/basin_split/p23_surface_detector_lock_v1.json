@@ -1,0 +1,37 @@
+{
+  "schema_id": "p23_surface_detector_lock_schema_v1",
+  "policy_id": "p23_surface_detector_lock_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "phase": "p23_pre_p1_lock"
+  },
+  "analysis_surface_contract": {
+    "analysis_surface_policy_id": "p23_analysis_surface_policy_v1",
+    "analysis_surface_source": "policy_pinned_effective_surface",
+    "analysis_surface_preprocessing_rule": "policy_declared_only"
+  },
+  "hessian_surface_contract": {
+    "hessian_surface_id": "p23_hessian_surface_effective_support_q_v1",
+    "hessian_source_surface": "policy_pinned_effective_surface",
+    "hessian_smoothing_rule": "policy_declared_only",
+    "hessian_boundary_rule": "fail_closed_if_insufficient_support"
+  },
+  "surface_overlap_contract": {
+    "mixed_surface_hessian_forbidden": true,
+    "dual_surface_packet_allowed_if_explicit": true,
+    "required_dual_surface_fields": [
+      "detector_surface_ref",
+      "bridge_surface_ref",
+      "surface_overlap_status"
+    ],
+    "default_if_surfaces_differ": "non_level_c_unless_surface_equivalence_policy_passes"
+  },
+  "basin_detector_contract": {
+    "basin_detector_policy_id": "p23_basin_detector_policy_v1",
+    "connectivity_rule": "policy_pinned",
+    "minimum_area_rule": "policy_pinned",
+    "merge_distance_rule": "policy_pinned",
+    "split_merge_tiebreak_rule": "policy_pinned"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "historical_rows_loaded": true,
+    "source_57b_expected_class": true,
+    "step52e_prior_nonpromoting_class_loaded": true,
+    "step52j_prior_nonpromoting_class_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 57C classifies what Step 57B changes in the evidence history.\n\nThe point is not that history happened to contain two passing rows. The point\nis that those rows were already known, but they were being read through the\nCA1/CA2 component-availability lens. Under that older lens, Step 52E was\nnon-promoting because the retention contrast collapsed component availability.\n\nThe post90 recovery classifier asks a different question:\n\n  did the row retain enough step90 inner-near material,\n  and did local J_outward recover from step90 to step95?\n\n57C therefore integrates the backcast by separating these axes. If the same\nhistorical rows are negative for component availability but positive for\npost90 recovery, then Step 52 did not merely fail. It exposed a recovery-axis\nobject that the earlier taxonomy did not yet know how to name.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "absent_families": {
+      "52J_surface_preserving_selector_resolution_contrast": 1
+    },
+    "absent_roles": {
+      "surface_preserving_selector_resolution_contrast": 1
+    },
+    "absent_rows": [
+      {
+        "historical_backcast_class": "H0_no_material_no_recovery",
+        "inner_area_px": 3793,
+        "j_delta_90_95": -0.0032605002634227276,
+        "j_outward_mean_90": 0.004291516728699207,
+        "j_outward_mean_95": 0.0010310165816918015,
+        "load_id": "52J_existing_shoulder_selector_resolution_shift",
+        "mass_at_90": 3.0203847885131836,
+        "post90_material_recovery_pass": false,
+        "row_family": "52J_surface_preserving_selector_resolution_contrast",
+        "row_id": "52j_prepare_52J_existing_shoulder_selector_resolution_shift_seed2741",
+        "row_role": "surface_preserving_selector_resolution_contrast",
+        "source_area_px": 8958
+      }
+    ],
+    "historical_axis_rows": [
+      {
+        "historical_backcast_class": "H3_post90_material_recovery_candidate",
+        "inner_area_px": 3793,
+        "j_delta_90_95": 0.0016095368191599846,
+        "j_outward_mean_90": -0.0036845204886049032,
+        "j_outward_mean_95": -0.0020749836694449186,
+        "load_id": "52E_baseline_exact_c0_ring6_cap30",
+        "mass_at_90": 7.333425045013428,
+        "post90_material_recovery_pass": true,
+        "row_family": "52E_fixed_phase_retention_contrast",
+        "row_id": "52e_prepare_52E_baseline_exact_c0_ring6_cap30_seed2741",
+        "row_role": "baseline",
+        "source_area_px": 8958
+      },
+      {
+        "historical_backcast_class": "H3_post90_material_recovery_candidate",
+        "inner_area_px": 4491,
+        "j_delta_90_95": 0.00172546471003443,
+        "j_outward_mean_90": 0.000725371646694839,
+        "j_outward_mean_95": 0.002450836356729269,
+        "load_id": "52E_phase_retention_body_reflux_support",
+        "mass_at_90": 8.224401473999023,
+        "post90_material_recovery_pass": true,
+        "row_family": "52E_fixed_phase_retention_contrast",
+        "row_id": "52e_prepare_52E_phase_retention_body_reflux_support_seed2741",
+        "row_role": "fixed_retention_contrast",
+        "source_area_px": 10600
+      },
+      {
+        "historical_backcast_class": "H0_no_material_no_recovery",
+        "inner_area_px": 3793,
+        "j_delta_90_95": -0.0032605002634227276,
+        "j_outward_mean_90": 0.004291516728699207,
+        "j_outward_mean_95": 0.0010310165816918015,
+        "load_id": "52J_existing_shoulder_selector_resolution_shift",
+        "mass_at_90": 3.0203847885131836,
+        "post90_material_recovery_pass": false,
+        "row_family": "52J_surface_preserving_selector_resolution_contrast",
+        "row_id": "52j_prepare_52J_existing_shoulder_selector_resolution_shift_seed2741",
+        "row_role": "surface_preserving_selector_resolution_contrast",
+        "source_area_px": 8958
+      }
+    ],
+    "integration_read": {
+      "component_axis_and_recovery_axis_separated": true,
+      "same_area_not_sufficient": true,
+      "step52e_all_positive_under_post90_recovery": true,
+      "step52j_all_negative_under_post90_recovery": true
+    },
+    "interpretation": "57C shows why bounded integration is not classification for its own sake. The historical 52E rows were non-promoting for component availability but positive for post90 material recovery. That makes post90 recovery a reusable axis distinct from CA1/CA2 availability. The 52J selector-resolution shift then acts as a same-seed negative contrast: preserving broad source area did not preserve recovery.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Decompose the 52E-positive/52J-negative contrast to find which local field property distinguishes the recovery axis before any new CUDA run.",
+      "step_id": "57D",
+      "title": "Recovery-Axis Decomposition"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "step52_history_reclassified_as_recovery_axis_with_selector_shift_loss",
+    "prior_step52_classes": {
+      "52E": "component_availability_collapsed",
+      "52J": "surface_not_preserved_or_component_collapsed"
+    },
+    "selected_families": {
+      "52E_fixed_phase_retention_contrast": 2
+    },
+    "selected_roles": {
+      "baseline": 1,
+      "fixed_retention_contrast": 1
+    },
+    "selected_rows": [
+      {
+        "historical_backcast_class": "H3_post90_material_recovery_candidate",
+        "inner_area_px": 3793,
+        "j_delta_90_95": 0.0016095368191599846,
+        "j_outward_mean_90": -0.0036845204886049032,
+        "j_outward_mean_95": -0.0020749836694449186,
+        "load_id": "52E_baseline_exact_c0_ring6_cap30",
+        "mass_at_90": 7.333425045013428,
+        "post90_material_recovery_pass": true,
+        "row_family": "52E_fixed_phase_retention_contrast",
+        "row_id": "52e_prepare_52E_baseline_exact_c0_ring6_cap30_seed2741",
+        "row_role": "baseline",
+        "source_area_px": 8958
+      },
+      {
+        "historical_backcast_class": "H3_post90_material_recovery_candidate",
+        "inner_area_px": 4491,
+        "j_delta_90_95": 0.00172546471003443,
+        "j_outward_mean_90": 0.000725371646694839,
+        "j_outward_mean_95": 0.002450836356729269,
+        "load_id": "52E_phase_retention_body_reflux_support",
+        "mass_at_90": 8.224401473999023,
+        "post90_material_recovery_pass": true,
+        "row_family": "52E_fixed_phase_retention_contrast",
+        "row_id": "52e_prepare_52E_phase_retention_body_reflux_support_seed2741",
+        "row_role": "fixed_retention_contrast",
+        "source_area_px": 10600
+      }
+    ]
+  },
+  "schema_name": "P30Step57CHistoricalCandidateIntegrationClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_52e_summary": "outputs/p30/step52e-fixed-phase-retention-contrast-v1/p30_step52e_fixed_phase_retention_contrast_summary.json",
+    "source_52j_summary": "outputs/p30/step52j-surface-preserving-selector-resolution-contrast-v1/p30_step52j_surface_preserving_selector_resolution_contrast_summary.json",
+    "source_57b_summary": "outputs/p30/step57b-targeted-historical-backcast-v1/p30_step57b_targeted_historical_backcast_summary.json"
+  },
+  "verdict": "step57c_step52_history_reclassified_as_recovery_axis_with_selector_shift_loss_non_promoting"
+}

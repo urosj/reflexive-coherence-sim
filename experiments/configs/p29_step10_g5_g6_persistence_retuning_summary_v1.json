@@ -1,0 +1,122 @@
+{
+  "aggregate": {
+    "G4_available_count": 0,
+    "G5_emitted_count": 0,
+    "G6_emitted_count": 0,
+    "full_recovery_window_count": 0,
+    "row_count": 2
+  },
+  "analyzer_version": "p29_step10_g5_g6_persistence_retuning_v1",
+  "artifact_hashes": {
+    "experiments/configs/p29_step8_g0_g2_analyzer_summary_v1.json": "2977116c7b336398e7b9a356e9863bbd7b08b64f2241f0b9faf3519a16ec9a97",
+    "experiments/configs/p29_step9_g3_g4_region_gate_summary_v1.json": "5831dcac59331a07a3bfd90cbab43bb701ed69cf8d72c9de3b036ba23f9c3a3e"
+  },
+  "claim_boundary": {
+    "G5_persistent_aftereffect_emitted": false,
+    "G6_functional_retuning_emitted": false,
+    "candidate_geometric_learning_claim_emitted": false,
+    "negative_retuning_is_valid_boundary_evidence": true
+  },
+  "date": "2026-05-13",
+  "dependencies": {
+    "G5_requires": [
+      "G4 active-null replication",
+      "full response window",
+      "full recovery/persistence window"
+    ],
+    "G6_requires": [
+      "G4 active-null replication",
+      "full recovery window",
+      "functional metric direction policy"
+    ]
+  },
+  "metric_contract": {
+    "flux_response_proxy": "target-region J response delta",
+    "operator_retuning_proxy": "target-region post_K_raw::rb_term Frobenius response delta",
+    "persistence_proxy": "fraction of eligible active-null comparisons where target-minus-active-null C response delta >= 0.05",
+    "retuning_classes": [
+      "strong_positive_retuning",
+      "weak_positive_retuning",
+      "mixed_or_neutral",
+      "weak_negative_retuning",
+      "strong_negative_retuning",
+      "unavailable"
+    ],
+    "support_depth_proxy": "target-region C response delta relative to active-null max where available"
+  },
+  "next_valid_action": {
+    "purpose": "Run the first narrow panel now that Steps 3-10 define capture, replay, analyzers, active-null gates, persistence, and retuning checks.",
+    "step": "29A_step11"
+  },
+  "rows": [
+    {
+      "G4_available": false,
+      "G5_status": "unavailable",
+      "G6_status": "unavailable",
+      "flux_response_proxy_J_delta": 0.6774276190896797,
+      "full_recovery_window_satisfied": false,
+      "full_response_window_satisfied": false,
+      "functional_retuning_classes": {
+        "active_null_specificity": "mixed_or_neutral",
+        "flux_response": "strong_positive_retuning",
+        "operator_retuning": "strong_positive_retuning",
+        "shifted_null_specificity": "mixed_or_neutral",
+        "support_depth": "mixed_or_neutral"
+      },
+      "max_common_step": 2,
+      "operator_retuning_proxy_rb_term_frob_delta": 1.1299967300964344,
+      "persistence_proxy_active_null_win_fraction": 0.0,
+      "reason_codes": [
+        "response_windows_mismatch",
+        "G4_required_for_selected_region_G5_G6"
+      ],
+      "seed": 2701,
+      "support_depth_proxy_C_response_delta": 0.07380963449643277,
+      "target_minus_max_active_null_C_response_delta": -0.03250530548020872,
+      "target_minus_shifted_C_response_delta": -0.013191902295726685,
+      "target_region": "east_organelle_pressure_baffle"
+    },
+    {
+      "G4_available": false,
+      "G5_status": "unavailable",
+      "G6_status": "unavailable",
+      "flux_response_proxy_J_delta": 0.5650203996269644,
+      "full_recovery_window_satisfied": false,
+      "full_response_window_satisfied": false,
+      "functional_retuning_classes": {
+        "active_null_specificity": "mixed_or_neutral",
+        "flux_response": "strong_positive_retuning",
+        "operator_retuning": "strong_positive_retuning",
+        "shifted_null_specificity": "mixed_or_neutral",
+        "support_depth": "mixed_or_neutral"
+      },
+      "max_common_step": 2,
+      "operator_retuning_proxy_rb_term_frob_delta": 0.9082762538164945,
+      "persistence_proxy_active_null_win_fraction": 0.0,
+      "reason_codes": [
+        "response_windows_mismatch",
+        "G4_required_for_selected_region_G5_G6"
+      ],
+      "seed": 2701,
+      "support_depth_proxy_C_response_delta": 0.10006915132733286,
+      "target_minus_max_active_null_C_response_delta": -0.006245788649308623,
+      "target_minus_shifted_C_response_delta": -0.004137251509356149,
+      "target_region": "east_organelle_moderate_membrane"
+    }
+  ],
+  "schema_name": "P29Step10G5G6PersistenceRetuningSummary",
+  "schema_version": "1.0.0",
+  "step": "29A_step10",
+  "step8_summary_ref": "experiments/configs/p29_step8_g0_g2_analyzer_summary_v1.json",
+  "step8_window_state": {
+    "G0_emitted_count": 0,
+    "G1_emitted_count": 0,
+    "G2_emitted_count": 0,
+    "run_count": 1
+  },
+  "step9_summary_ref": "experiments/configs/p29_step9_g3_g4_region_gate_summary_v1.json",
+  "verdict": {
+    "interpretation": "The analyzer defines persistence and functional-retuning metrics, including positive and negative retuning classes, but emits no G5/G6 evidence until full recovery windows and G4 active-null replication are available.",
+    "status": "G5_G6_persistence_retuning_gates_validated_unavailable_until_full_window_G4"
+  }
+}

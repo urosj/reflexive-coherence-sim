@@ -1,0 +1,33 @@
+{
+  "schema_id": "v21_performance_baseline_smoke_policy_v1",
+  "policy_id": "v21_performance_baseline_smoke_policy_v1",
+  "scope": {
+    "paper": "paper21",
+    "lane": "explore_only",
+    "non_promotion": true
+  },
+  "policy_note": "Benchmark-specific tolerated envelopes only; no global fixed slowdown threshold.",
+  "benchmarks": {
+    "homeostat_cell4_nx128_steps220_lowsoft_slope_low": {
+      "required_device": "cuda",
+      "required_steps": 220,
+      "required_init_field_suffix": "outputs/landscapes/cell-4-nx128/init_field.npz",
+      "required_knob_values": {
+        "closure_mode": "soft",
+        "domain_mode": "adaptive",
+        "nonlocal_mode": "on",
+        "homeostat_mode": "domain",
+        "homeostat_target": "A_active",
+        "homeostat_source_shape": "mask_high",
+        "homeostat_source_balance": "global"
+      },
+      "required_command_tokens": [
+        "--domain-mode adaptive",
+        "--domain-adapt-interval 3",
+        "--homeostat-mode domain",
+        "--homeostat-target A_active"
+      ],
+      "max_regression_ratio": 1.25
+    }
+  }
+}

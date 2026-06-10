@@ -1,0 +1,88 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "field_dump_loaded": true,
+    "no_cuda_run_executed": true,
+    "replay_authority_bounded": true,
+    "selected_steps_exported": true,
+    "source_52y_loaded": true,
+    "source_52y_prefers_c_initialized_continuation": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 52Z prepares the bounded C-initialized continuation feasibility artifact.\n\n52Y rejected support-mass tuning, selector-score tuning, cadence slowing, and\nstatic geometry panels. The preferred feasibility object is a same-regime\ncontinuation from native late-band C states. This is not native snapshot\nrestore and not deterministic exact replay. It is C-initialized replay only:\nthe C field is exported as a new initial field while operator, homeostat,\ndomain, random, and runtime state are not restored.\n",
+  "phase_status": "completed_analysis_only_exported_candidates",
+  "post_result_classification": {
+    "candidates": [
+      {
+        "init_field_key": "C0",
+        "init_field_npz": "outputs/p30/step52z-late-band-c-initialized-continuation-feasibility-v1/source/52Z_late_band_step280_C0.npz",
+        "init_field_sha256": "29636ba29b128bcabec51e305b7a0446d9820f0549ec638cc0e6e6be2de969c8",
+        "replay_authority": "C_initialized_replay_only",
+        "schema_name": "P30Step52ZLateBandCInitializedCandidate",
+        "schema_version": "1.0.0",
+        "selection_reason": "Step 280 is the first selector-competent late-band row. Step 300 is a protected domain-update row inside the late selector band.",
+        "sidecar": "outputs/p30/step52z-late-band-c-initialized-continuation-feasibility-v1/source/52Z_late_band_step280_C0.json",
+        "source_field_dump": "outputs/p30/step52e-fixed-phase-retention-contrast-v1/prepare_search/52e_prepare_52E_baseline_exact_c0_ring6_cap30_seed2741/telemetry/simulation-v22-cuda-seed-2741-1780163592-149862.fields.npz",
+        "source_step": 280,
+        "unsupported_restore": [
+          "native snapshot restore",
+          "operator runtime restore",
+          "domain/homeostat dynamic restore",
+          "random-state restore",
+          "identity tensor restore",
+          "deterministic exact replay"
+        ]
+      },
+      {
+        "init_field_key": "C0",
+        "init_field_npz": "outputs/p30/step52z-late-band-c-initialized-continuation-feasibility-v1/source/52Z_late_band_step300_C0.npz",
+        "init_field_sha256": "62b35990d295d5138b2724618f836f73f39fa1507d02b01a41fe3fbc1ff281c8",
+        "replay_authority": "C_initialized_replay_only",
+        "schema_name": "P30Step52ZLateBandCInitializedCandidate",
+        "schema_version": "1.0.0",
+        "selection_reason": "Protected domain-update row inside the late selector band.",
+        "sidecar": "outputs/p30/step52z-late-band-c-initialized-continuation-feasibility-v1/source/52Z_late_band_step300_C0.json",
+        "source_field_dump": "outputs/p30/step52e-fixed-phase-retention-contrast-v1/prepare_search/52e_prepare_52E_baseline_exact_c0_ring6_cap30_seed2741/telemetry/simulation-v22-cuda-seed-2741-1780163592-149862.fields.npz",
+        "source_step": 300,
+        "unsupported_restore": [
+          "native snapshot restore",
+          "operator runtime restore",
+          "domain/homeostat dynamic restore",
+          "random-state restore",
+          "identity tensor restore",
+          "deterministic exact replay"
+        ]
+      }
+    ],
+    "method_decision": "A future CUDA step may run at most these two C-initialized continuation candidates first. The result must be classified as staged C-initialized continuation, not exact replay or native restore.",
+    "next_step": {
+      "mode": "bounded_cuda_optional",
+      "purpose": "Run the two exported late-band C0 states under the same v22 regime/cadence and classify whether containment, CA1-like reformation, or further expansion appears.",
+      "step_id": "52ZA",
+      "title": "Two-Row Late-Band C-Initialized Continuation Validation"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "late_band_c_initialized_continuation_feasible_not_run",
+    "selected_steps": [
+      280,
+      300
+    ]
+  },
+  "schema_name": "P30Step52ZLateBandCInitializedContinuationFeasibilitySummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "field_dump": "outputs/p30/step52e-fixed-phase-retention-contrast-v1/prepare_search/52e_prepare_52E_baseline_exact_c0_ring6_cap30_seed2741/telemetry/simulation-v22-cuda-seed-2741-1780163592-149862.fields.npz",
+    "source_52e_summary": "outputs/p30/step52e-fixed-phase-retention-contrast-v1/p30_step52e_fixed_phase_retention_contrast_summary.json",
+    "source_52y_summary": "outputs/p30/step52y-containment-generator-boundary-classifier-v1/p30_step52y_containment_generator_boundary_classifier_summary.json"
+  },
+  "verdict": "step52z_late_band_c_initialized_continuation_feasible_not_run_non_promoting"
+}

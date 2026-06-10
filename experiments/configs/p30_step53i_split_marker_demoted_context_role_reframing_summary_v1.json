@@ -1,0 +1,210 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "reference_windows_classified": true,
+    "seed_context_classes_assigned": true,
+    "source_53h_completed": true,
+    "source_53h_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 53I reclassifies the 53H boundary.\n\n53F first looked like a split-onset role-taxonomy replication problem. 53H\nshowed that this is too narrow: seed 2742 lost split eligibility, but still\nshowed domain/late closure and near-shift context at the reference windows.\n\nSo 53I asks whether split eligibility should be demoted from \"the generator\"\nto \"one possible marker of a deeper context-role sequence.\" This keeps the\nmethod observation-first: classify what survived, not only what missed the\nprevious marker.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "interpretation": "Split eligibility is not the whole role generator. Seed 2742 loses the split marker but retains domain and late context-role markers, while seed 2743 retains only early/unresolved split behavior. The next object should be a split-independent context-role sequence, not a stronger split gate.",
+    "next_step": {
+      "mode": "bounded_cuda_gated",
+      "purpose": "Run a small fixed-seed extension of the same baseline regime and classify context-role availability directly, with split eligibility recorded only as a marker.",
+      "step_id": "53J",
+      "title": "Fixed Context-Role Availability Gate"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "split_marker_demoted_context_role_sequence_candidate",
+    "seed_context_rows": [
+      {
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "split_marked_early_discriminant",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 1.0217143297195435,
+            "global_peak_delta_reference_to_plus40": -0.4297206997871399,
+            "near_fraction_delta_reference_to_plus40": 0.02367420122027397,
+            "nearest_role_class_within_15": "isolated_early_split_onset_context_discriminant_not_generator",
+            "nearest_split_onset_within_15": 70,
+            "reference_step": 70,
+            "seed": 2741,
+            "split_execution_eligible_at_reference": true,
+            "split_reason_at_reference": "execution_gate_pass_prepare_only",
+            "support_fraction_delta_reference_to_plus40": 0.14254164695739746
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              198
+            ],
+            "context_role_class": "split_marked_domain_context_role",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.5040076971054077,
+            "global_peak_delta_reference_to_plus40": 0.039586544036865234,
+            "near_fraction_delta_reference_to_plus40": 0.05575491487979889,
+            "nearest_role_class_within_15": "domain_aligned_ca1_band_entry_candidate",
+            "nearest_split_onset_within_15": 150,
+            "reference_step": 150,
+            "seed": 2741,
+            "split_execution_eligible_at_reference": true,
+            "split_reason_at_reference": "execution_gate_pass_prepare_only",
+            "support_fraction_delta_reference_to_plus40": -0.055625081062316895
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              276,
+              324
+            ],
+            "context_role_class": "split_marked_late_context_role",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.6352015733718872,
+            "global_peak_delta_reference_to_plus40": 0.06349670886993408,
+            "near_fraction_delta_reference_to_plus40": 0.08681517839431763,
+            "nearest_role_class_within_15": "late_postgap_split_onset_to_closure_recoupling_candidate",
+            "nearest_split_onset_within_15": 260,
+            "reference_step": 260,
+            "seed": 2741,
+            "split_execution_eligible_at_reference": true,
+            "split_reason_at_reference": "execution_gate_pass_prepare_only",
+            "support_fraction_delta_reference_to_plus40": -0.08691316843032837
+          }
+        ],
+        "seed": 2741,
+        "seed_context_class": "split_marked_domain_late_context_sequence"
+      },
+      {
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "unmarked_early_relaxation",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 1.1367647647857666,
+            "global_peak_delta_reference_to_plus40": -0.15073120594024658,
+            "near_fraction_delta_reference_to_plus40": 0.008282853290438652,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 70,
+            "seed": 2742,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": 0.18323707580566406
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              175,
+              218
+            ],
+            "context_role_class": "split_unmarked_domain_context_role",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.6287693381309509,
+            "global_peak_delta_reference_to_plus40": 0.03917151689529419,
+            "near_fraction_delta_reference_to_plus40": 0.058474449440836906,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 150,
+            "seed": 2742,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": -0.04909485578536987
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              296
+            ],
+            "context_role_class": "split_unmarked_late_context_role",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.7227619886398315,
+            "global_peak_delta_reference_to_plus40": 0.08420330286026001,
+            "near_fraction_delta_reference_to_plus40": 0.050885677337646484,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 260,
+            "seed": 2742,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": -0.06340408325195312
+          }
+        ],
+        "seed": 2742,
+        "seed_context_class": "split_unmarked_domain_late_context_sequence"
+      },
+      {
+        "reference_roles": [
+          {
+            "closure_births_after_reference_within_70": [],
+            "context_role_class": "split_marked_early_discriminant",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.9492648243904114,
+            "global_peak_delta_reference_to_plus40": -0.4133005738258362,
+            "near_fraction_delta_reference_to_plus40": -0.01759570650756359,
+            "nearest_role_class_within_15": "isolated_early_split_onset_context_discriminant_not_generator",
+            "nearest_split_onset_within_15": 80,
+            "reference_step": 70,
+            "seed": 2743,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": -0.20837846398353577
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              171,
+              218
+            ],
+            "context_role_class": "domain_context_role_absent_or_weak",
+            "domain_homeostat_enabled_at_reference": true,
+            "global_peak_c_at_reference": 0.449389785528183,
+            "global_peak_delta_reference_to_plus40": 0.006870895624160767,
+            "near_fraction_delta_reference_to_plus40": 0.0,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 150,
+            "seed": 2743,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "seedable_not_positive",
+            "support_fraction_delta_reference_to_plus40": 0.0
+          },
+          {
+            "closure_births_after_reference_within_70": [
+              274,
+              324
+            ],
+            "context_role_class": "late_context_role_absent_or_weak",
+            "domain_homeostat_enabled_at_reference": false,
+            "global_peak_c_at_reference": 0.48895588517189026,
+            "global_peak_delta_reference_to_plus40": 0.027216166257858276,
+            "near_fraction_delta_reference_to_plus40": 1.0429630492581055e-05,
+            "nearest_role_class_within_15": null,
+            "nearest_split_onset_within_15": null,
+            "reference_step": 260,
+            "seed": 2743,
+            "split_execution_eligible_at_reference": false,
+            "split_reason_at_reference": "failure_code_not_allowed_nonpersistent_candidate",
+            "support_fraction_delta_reference_to_plus40": 0.018600881099700928
+          }
+        ],
+        "seed": 2743,
+        "seed_context_class": "context_role_sequence_absent_or_mixed"
+      }
+    ]
+  },
+  "schema_name": "P30Step53ISplitMarkerDemotedContextRoleReframingSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53h_summary": "outputs/p30/step53h-cross-seed-role-loss-boundary-audit-v1/p30_step53h_cross_seed_role_loss_boundary_audit_summary.json"
+  },
+  "verdict": "step53i_split_marker_demoted_context_role_sequence_candidate_non_promoting"
+}

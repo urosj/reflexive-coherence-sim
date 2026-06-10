@@ -1,0 +1,1800 @@
+{
+  "schema_id": "p28_flux_curvature_experience_report_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "report_id": "p28_step26_l1r_example_east_organelle_pressure_baffle_v1",
+  "generated_at_utc": "2026-05-11T05:49:55Z",
+  "source_run": {
+    "run_id": "cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+    "campaign_ref": "outputs/p26/p26h-stage-b-envelope-replicate-v1",
+    "field_dump_ref": "outputs/p26/p26h-stage-b-envelope-replicate-v1/cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778415748-124082.fields.npz",
+    "telemetry_jsonl_ref": "outputs/p26/p26h-stage-b-envelope-replicate-v1/cell_3_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778415748-124082.jsonl",
+    "lane_id": "unknown",
+    "seed": 2701,
+    "perturbation": null,
+    "steps": 600
+  },
+  "source_landscape": {
+    "landscape_ref": "configs/landscapes/cell-3-stable-withtransit.json",
+    "landscape_schema_version": "2.0.0",
+    "mask_policy_ref": "experiments/configs/p28_region_mask_policy_v1.json"
+  },
+  "runtime_envelope": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "runtime_family": "simulation-v22-cuda",
+    "telemetry_grid_shape": [
+      128,
+      128
+    ],
+    "source_grid_shape": [
+      512,
+      512
+    ],
+    "field_downsample": 4,
+    "field_interval": 50
+  },
+  "detector_scope": {
+    "detector_surface": "Paper-28 L0 + selected-region L1r diagnostic example",
+    "claim_gate_status": "diagnostic_only",
+    "non_promoting": true
+  },
+  "metric_layers": {
+    "L0_flux_gradient": {
+      "status": "emitted",
+      "reason_codes": []
+    },
+    "L1_principal_curvature": {
+      "status": "unavailable",
+      "reason_codes": [
+        "hessian_stability_not_passed"
+      ]
+    },
+    "L2_curvature_classes": {
+      "status": "unavailable",
+      "reason_codes": [
+        "hessian_stability_not_passed",
+        "C_energy_convention_not_calibrated"
+      ]
+    },
+    "L3_curvature_update": {
+      "status": "unavailable",
+      "reason_codes": [
+        "curvature_update_not_implemented"
+      ]
+    },
+    "L4_induced_geometry": {
+      "status": "unavailable",
+      "reason_codes": [
+        "operator_alignment_contract_not_implemented"
+      ]
+    },
+    "L1d_structure_tensor_direction_proxy": {
+      "status": "unavailable",
+      "reason_codes": [
+        "structure_tensor_direction_not_run_for_step26_example"
+      ]
+    },
+    "L1r_true_hessian_direction_geometry_qualified_region": {
+      "status": "emitted",
+      "reason_codes": []
+    }
+  },
+  "analysis_provenance": {
+    "analyzer_version": "p28_l0_l2_analyzer_v1",
+    "input_artifact_hashes": {
+      "field_dump_ref": "sha256:42643f867c65aca19dd6926aaa5bfe5e41ecc83d18dcc64767d74882a92b35c4",
+      "landscape_ref": "sha256:53d03bfcea29cd3ad21f4c1c44173b8aea2471ed9c200453f4db1fce34134366",
+      "telemetry_jsonl_ref": "sha256:ec95b932a87a562b89818cd3ab9d28a4c12417886cb25f3540ab528193a53389"
+    },
+    "snapshot_cadence": 50,
+    "sampled_step_ids": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500,
+      550,
+      600
+    ],
+    "gradient_method": "stored_post_gradC",
+    "hessian_method": "central_difference_periodic_vs_smooth3_central_difference_stability_check",
+    "hessian_stability_status": "exploratory",
+    "flux_source": "stored",
+    "flux_field_keys": [
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field"
+    ],
+    "gradient_field_keys": [
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "C_field_key": "post_core_pre_closure__C_field",
+    "stored_step_intersection": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500,
+      550,
+      600
+    ],
+    "compatible_alignment_sign": -1,
+    "sign_calibration_ref": "experiments/configs/p28_flux_reconstruction_sign_policy_v1.json",
+    "duplicate_J_step_policy": "first_post_J_postclamp_occurrence_per_step",
+    "raw_alignment_formula": "A_raw = (J_C dot grad C) / (|J_C| |grad C| + eps)",
+    "compatible_alignment_formula": "A_compatible = -A_raw",
+    "boundary_condition": "stored_runtime_telemetry_grid",
+    "curvature_thresholds": {
+      "flat_or_weak_abs_eigenvalue_threshold": 8.739992613164902e-07,
+      "class_agreement_weighted": 0.5253789416382966,
+      "principal_eigenvector_alignment_weighted": 0.7542196871731309,
+      "stability_class_agreement_min": 0.85,
+      "stability_eigenvector_alignment_min": 0.75,
+      "C_energy_convention_status": "not_promoted_to_interpreted_geometry_classes"
+    },
+    "unavailable_layers": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L1d"
+    ],
+    "eps": 1e-08,
+    "thresholds": {
+      "minimum_reportable_mask_area_pixels": 16,
+      "minimum_component_width_pixels_for_component_claim": 2.0,
+      "persistence_alignment_min": 0.5,
+      "persistence_tension_max": 0.1
+    },
+    "null_mask_policy": "required_for_region_specific_signal"
+  },
+  "regions": [
+    {
+      "region_id": "whole_field",
+      "region_class": "whole_field",
+      "source_primitive_refs": [],
+      "mask_source": "whole_field",
+      "mask_projection_method": "telemetry_grid_identity",
+      "mask_comparability_class": "whole_field_only",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 16384.0,
+      "min_component_width_pixels": null,
+      "resolution_label": "whole_field",
+      "resolution_claim_ceiling": "whole_field_only",
+      "alignment_mean": 0.8732062732088786,
+      "alignment_std": 0.40623497079178056,
+      "tension_fraction": 0.05367863142743897,
+      "persistence_fraction": 0.16666666666666666,
+      "use_integral": 9300.452724009343,
+      "occupancy_integral": 1322.776329599104,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "not_applicable",
+          "status": "not_applicable",
+          "alignment_mean": null,
+          "tension_fraction": null,
+          "use_integral": null,
+          "occupancy_integral": null,
+          "interpretation": "Whole-field region has no spatially shifted null mask."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "cell3_loop_cell_carrier",
+      "region_class": "cytoplasm_support",
+      "source_primitive_refs": [
+        "cell3_loop_cell_carrier"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 5940.0,
+      "min_component_width_pixels": 87.04,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "broad_region_diagnostic",
+      "alignment_mean": 0.8732062732088787,
+      "alignment_std": 0.40623497079178045,
+      "tension_fraction": 0.05367863142743898,
+      "persistence_fraction": 0.16666666666666666,
+      "use_integral": 9300.452724009343,
+      "occupancy_integral": 1321.1239541275274,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 0.928479518538274,
+          "tension_fraction": 0.022486648134144062,
+          "use_integral": 4130.214266565235,
+          "occupancy_integral": 525.4808539857171,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "cell3_loop_outer_cell_membrane",
+      "region_class": "membrane_boundary",
+      "source_primitive_refs": [
+        "cell3_loop_outer_cell_membrane"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 1648.0,
+      "min_component_width_pixels": 5.631999999999998,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "broad_region_diagnostic",
+      "alignment_mean": 1.9540058317293244e-05,
+      "alignment_std": 6.5285738601398164e-06,
+      "tension_fraction": 0.007945141432135773,
+      "persistence_fraction": 0.0,
+      "use_integral": 3.146787234963123e-13,
+      "occupancy_integral": 0.2607544894424822,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 0.8809774806972122,
+          "tension_fraction": 0.05527887349319687,
+          "use_integral": 1632.7727792449687,
+          "occupancy_integral": 382.0606402736565,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "central_30ac_nucleus",
+      "region_class": "nucleus_identity_anchor",
+      "source_primitive_refs": [
+        "central_30ac_nucleus"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 626.0,
+      "min_component_width_pixels": 28.16,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "broad_region_diagnostic",
+      "alignment_mean": 0.9869806786548051,
+      "alignment_std": 0.061654514402167494,
+      "tension_fraction": 0.0008500632790694152,
+      "persistence_fraction": 0.25,
+      "use_integral": 4963.625686818046,
+      "occupancy_integral": 973.6848678281027,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 0.9468984891544423,
+          "tension_fraction": 0.020952925528377103,
+          "use_integral": 23.080364116351202,
+          "occupancy_integral": 2.030200870248153,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "central_30ac_hard_inner_membrane",
+      "region_class": "membrane_boundary",
+      "source_primitive_refs": [
+        "central_30ac_hard_inner_membrane"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 378.0,
+      "min_component_width_pixels": 3.8400000000000016,
+      "resolution_label": "marginal",
+      "resolution_claim_ceiling": "component_exploratory",
+      "alignment_mean": 0.5395838151922815,
+      "alignment_std": 0.7208550534710157,
+      "tension_fraction": 0.21482953493597373,
+      "persistence_fraction": 0.16666666666666666,
+      "use_integral": 1746.952863066643,
+      "occupancy_integral": 104.28394761215998,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 0.9694541119296946,
+          "tension_fraction": 0.0033606264375393505,
+          "use_integral": 58.67268787994421,
+          "occupancy_integral": 3.925165582770262,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "central_30ac_restored_perinuclear_buffer",
+      "region_class": "nucleus_identity_anchor",
+      "source_primitive_refs": [
+        "central_30ac_restored_perinuclear_buffer"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 2009.0,
+      "min_component_width_pixels": 13.055999999999997,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "broad_region_diagnostic",
+      "alignment_mean": 0.8690792443113504,
+      "alignment_std": 0.38727837975198265,
+      "tension_fraction": 0.052019675749671306,
+      "persistence_fraction": 0.08333333333333333,
+      "use_integral": 2189.6602680099722,
+      "occupancy_integral": 212.9062537113824,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 0.9485579699585212,
+          "tension_fraction": 0.00835273018061354,
+          "use_integral": 833.5781878806264,
+          "occupancy_integral": 60.57234136618149,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "central_30ac_circularized_cytoplasmic_pressure_shell",
+      "region_class": "cytoplasm_support",
+      "source_primitive_refs": [
+        "central_30ac_circularized_cytoplasmic_pressure_shell"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 1738.0,
+      "min_component_width_pixels": 7.936,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "broad_region_diagnostic",
+      "alignment_mean": 0.9401480110384026,
+      "alignment_std": 0.22065048837059065,
+      "tension_fraction": 0.014758032379904636,
+      "persistence_fraction": 0.08333333333333333,
+      "use_integral": 393.9339040726423,
+      "occupancy_integral": 29.52584143085747,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 0.9286793071379658,
+          "tension_fraction": 0.018111759169652766,
+          "use_integral": 1863.354923187759,
+          "occupancy_integral": 181.28887535182014,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "central_30ac_outer_cytoplasmic_gradient",
+      "region_class": "cytoplasm_support",
+      "source_primitive_refs": [
+        "central_30ac_outer_cytoplasmic_gradient"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 856.0,
+      "min_component_width_pixels": 3.328000000000003,
+      "resolution_label": "marginal",
+      "resolution_claim_ceiling": "component_exploratory",
+      "alignment_mean": -0.012477995263583811,
+      "alignment_std": 0.010633055872872083,
+      "tension_fraction": 0.9989509470073032,
+      "persistence_fraction": 0.0,
+      "use_integral": 1.7285907017715216e-10,
+      "occupancy_integral": 0.13666430725590453,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 0.9026666848903819,
+          "tension_fraction": 0.0425105440744761,
+          "use_integral": 915.3772666161904,
+          "occupancy_integral": 172.49701048415275,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "cell3_loop_outer_pressure_compliance_sheath",
+      "region_class": "membrane_boundary",
+      "source_primitive_refs": [
+        "cell3_loop_outer_pressure_compliance_sheath"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 1284.0,
+      "min_component_width_pixels": 4.607999999999997,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "broad_region_diagnostic",
+      "alignment_mean": 1.796586335502099e-05,
+      "alignment_std": 8.788566766422171e-06,
+      "tension_fraction": 0.08672481309427779,
+      "persistence_fraction": 0.0,
+      "use_integral": 2.640560480452413e-13,
+      "occupancy_integral": 0.20319809091475113,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 0.9049071121091449,
+          "tension_fraction": 0.04141204276674009,
+          "use_integral": 1363.431922162093,
+          "occupancy_integral": 358.47463919871797,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "west_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "source_primitive_refs": [
+        "west_organelle_pressure_baffle"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 65.0,
+      "min_component_width_pixels": 8.96,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "broad_region_diagnostic",
+      "alignment_mean": 0.8308409762703725,
+      "alignment_std": 0.4411708541086346,
+      "tension_fraction": 0.056080472539963545,
+      "persistence_fraction": 0.08333333333333333,
+      "use_integral": 92.01104983480734,
+      "occupancy_integral": 9.575265553368354,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 0.94553100161058,
+          "tension_fraction": 0.00022651153667111804,
+          "use_integral": 78.40504934131367,
+          "occupancy_integral": 5.206376237751385,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "west_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "source_primitive_refs": [
+        "west_organelle_moderate_membrane"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 76.0,
+      "min_component_width_pixels": 2.1759999999999993,
+      "resolution_label": "marginal",
+      "resolution_claim_ceiling": "component_exploratory",
+      "alignment_mean": 0.7205684971878408,
+      "alignment_std": 0.6209004182147163,
+      "tension_fraction": 0.12070191961771534,
+      "persistence_fraction": 0.08333333333333333,
+      "use_integral": 101.12206946246714,
+      "occupancy_integral": 10.0576893765828,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 0.9298820999829503,
+          "tension_fraction": 0.014194939598819666,
+          "use_integral": 84.92312495308725,
+          "occupancy_integral": 7.140331645197496,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "west_organelle_internal_damping_pocket",
+      "region_class": "organelle_baffle",
+      "source_primitive_refs": [
+        "west_organelle_internal_damping_pocket"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 15.0,
+      "min_component_width_pixels": 4.352,
+      "resolution_label": "under_resolved",
+      "resolution_claim_ceiling": "resolution_limited",
+      "alignment_mean": 0.7757143151658005,
+      "alignment_std": 0.48828233114776615,
+      "tension_fraction": 0.06407096563695347,
+      "persistence_fraction": 0.08333333333333333,
+      "use_integral": 22.680435542345492,
+      "occupancy_integral": 2.3702819959569297,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 0.9919864943045646,
+          "tension_fraction": 0.00023165124707097637,
+          "use_integral": 13.091570144145456,
+          "occupancy_integral": 0.9724336779037799,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "source_primitive_refs": [
+        "east_organelle_pressure_baffle"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 70.0,
+      "min_component_width_pixels": 9.472,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "broad_region_diagnostic",
+      "alignment_mean": 0.42200981757598405,
+      "alignment_std": 0.8300165861731235,
+      "tension_fraction": 0.28634854865877274,
+      "persistence_fraction": 0.16666666666666666,
+      "use_integral": 124.54099287128157,
+      "occupancy_integral": 15.396156115755085,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 4.263080528312989e-12,
+          "tension_fraction": 0.05742149790537858,
+          "use_integral": 1.2275441182983305e-19,
+          "occupancy_integral": 0.011074288177267041,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Step-26 example L1r emission: selected-region, geometry-qualified, active-null-replicated Hessian-direction readback for east organelle pressure baffle. This is not global true L1 and does not emit L2 curvature classes.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution",
+          "global_true_l1_from_selected_region_l1r",
+          "persistent_experience_from_l1r_direction_only",
+          "hessian_principal_curvature_from_l1d",
+          "basin_ridge_saddle_classes_from_l1d"
+        ]
+      },
+      "l1r_emission_status": "emitted",
+      "l1r_reason_codes": [],
+      "l1r_geometry_qualification_ref": "experiments/configs/p28_step21_hessian_stable_geometry_search_summary_v1.json",
+      "l1r_active_null_replication_ref": "experiments/configs/p28_step24_active_null_replication_summary_v1.json",
+      "l1r_target_region_id": "east_organelle_pressure_baffle",
+      "l1r_source_stratum": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+      "l1r_envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "l1r_real_flux_hessian_alignment": 0.7632652096065016,
+      "l1r_active_null_flux_hessian_alignment": 0.5593139240723782,
+      "l1r_flux_hessian_delta": 0.20395128553412334,
+      "l1r_strict_margin_wins": {
+        "0.05": 1.0,
+        "0.10": 1.0,
+        "0.15": 1.0,
+        "0.20": 1.0
+      },
+      "l1r_claim_scope": "selected_region_direction_only"
+    },
+    {
+      "region_id": "east_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "source_primitive_refs": [
+        "east_organelle_moderate_membrane"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 86.0,
+      "min_component_width_pixels": 2.3040000000000003,
+      "resolution_label": "marginal",
+      "resolution_claim_ceiling": "component_exploratory",
+      "alignment_mean": 0.6040910009229631,
+      "alignment_std": 0.7360514320344081,
+      "tension_fraction": 0.21252362668827995,
+      "persistence_fraction": 0.3333333333333333,
+      "use_integral": 258.9882311192743,
+      "occupancy_integral": 26.637812482120506,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 1.8150124402499916e-12,
+          "tension_fraction": 0.2551762575164928,
+          "use_integral": 1.2948716918481817e-19,
+          "occupancy_integral": 0.013605579299206028,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "east_organelle_internal_damping_pocket",
+      "region_class": "organelle_baffle",
+      "source_primitive_refs": [
+        "east_organelle_internal_damping_pocket"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 18.0,
+      "min_component_width_pixels": 4.608,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "broad_region_diagnostic",
+      "alignment_mean": 0.9626787699414491,
+      "alignment_std": 0.15469313805018295,
+      "tension_fraction": 0.005531934768895451,
+      "persistence_fraction": 0.16666666666666666,
+      "use_integral": 18.030887501312154,
+      "occupancy_integral": 3.41525955071999,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 5.9055674522272646e-12,
+          "tension_fraction": 0.056827139450044396,
+          "use_integral": 4.649479013105464e-20,
+          "occupancy_integral": 0.002847670488684173,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "south_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "source_primitive_refs": [
+        "south_organelle_pressure_baffle"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 56.0,
+      "min_component_width_pixels": 8.448,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "broad_region_diagnostic",
+      "alignment_mean": 0.9153947010989908,
+      "alignment_std": 0.17332820260629497,
+      "tension_fraction": 0.009754312678085974,
+      "persistence_fraction": 0.16666666666666666,
+      "use_integral": 88.70485142883688,
+      "occupancy_integral": 8.55655106093775,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 2.4970505144504694e-13,
+          "tension_fraction": 0.0006282231671993169,
+          "use_integral": 5.77695889282901e-21,
+          "occupancy_integral": 0.008859270788130166,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "south_organelle_moderate_membrane",
+      "region_class": "membrane_boundary",
+      "source_primitive_refs": [
+        "south_organelle_moderate_membrane"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 68.0,
+      "min_component_width_pixels": 2.048,
+      "resolution_label": "marginal",
+      "resolution_claim_ceiling": "component_exploratory",
+      "alignment_mean": 0.9262052147469559,
+      "alignment_std": 0.26146841138844756,
+      "tension_fraction": 0.019386802037458517,
+      "persistence_fraction": 0.25,
+      "use_integral": 74.4790446186515,
+      "occupancy_integral": 9.123574134163201,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 3.2613907269413053e-13,
+          "tension_fraction": 0.008268235171188038,
+          "use_integral": 8.563223679335881e-21,
+          "occupancy_integral": 0.010757684159824995,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "south_organelle_internal_damping_pocket",
+      "region_class": "organelle_baffle",
+      "source_primitive_refs": [
+        "south_organelle_internal_damping_pocket"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 14.0,
+      "min_component_width_pixels": 4.096,
+      "resolution_label": "under_resolved",
+      "resolution_claim_ceiling": "resolution_limited",
+      "alignment_mean": 0.9601586822778743,
+      "alignment_std": 0.09367043782239194,
+      "tension_fraction": 1.3667863281317783e-17,
+      "persistence_fraction": 0.16666666666666666,
+      "use_integral": 27.003231865229804,
+      "occupancy_integral": 2.417283274047501,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 1.1435214545778737e-13,
+          "tension_fraction": 0.0020481983780580243,
+          "use_integral": 8.74078049483734e-22,
+          "occupancy_integral": 0.002214817987772714,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "subthreshold_channel_nucleus_to_west_organelle",
+      "region_class": "nucleus_identity_anchor",
+      "source_primitive_refs": [
+        "subthreshold_channel_nucleus_to_west_organelle"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 31.0,
+      "min_component_width_pixels": 0.64,
+      "resolution_label": "under_resolved",
+      "resolution_claim_ceiling": "resolution_limited",
+      "alignment_mean": 0.9609134216069151,
+      "alignment_std": 0.09836407047730043,
+      "tension_fraction": 0.0011571464134309476,
+      "persistence_fraction": 0.25,
+      "use_integral": 195.78065120717324,
+      "occupancy_integral": 55.6503367168178,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 0.9747155856625354,
+          "tension_fraction": 0.00012578623517987795,
+          "use_integral": 8.055340569264649,
+          "occupancy_integral": 0.6451294188543836,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "subthreshold_channel_nucleus_to_east_organelle",
+      "region_class": "nucleus_identity_anchor",
+      "source_primitive_refs": [
+        "subthreshold_channel_nucleus_to_east_organelle"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 33.0,
+      "min_component_width_pixels": 0.8192,
+      "resolution_label": "under_resolved",
+      "resolution_claim_ceiling": "resolution_limited",
+      "alignment_mean": 0.9105094235558099,
+      "alignment_std": 0.3595702362423794,
+      "tension_fraction": 0.03934368698610221,
+      "persistence_fraction": 0.25,
+      "use_integral": 219.5390431328807,
+      "occupancy_integral": 71.99493038802491,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": -9.896963144623364e-10,
+          "tension_fraction": 0.9836353005647662,
+          "use_integral": 1.666873713689552e-18,
+          "occupancy_integral": 0.005220803683698705,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    },
+    {
+      "region_id": "subthreshold_channel_east_to_south_organelle",
+      "region_class": "valley_corridor",
+      "source_primitive_refs": [
+        "subthreshold_channel_east_to_south_organelle"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "primitive_geometry_on_telemetry_grid_nearest_binary",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 58.0,
+      "min_component_width_pixels": 0.8448,
+      "resolution_label": "under_resolved",
+      "resolution_claim_ceiling": "resolution_limited",
+      "alignment_mean": 0.5594250846612666,
+      "alignment_std": 0.7359658441407265,
+      "tension_fraction": 0.20225095491002107,
+      "persistence_fraction": 0.16666666666666666,
+      "use_integral": 116.3279762378517,
+      "occupancy_integral": 11.209351487391094,
+      "principal_curvature_alignment_mean": null,
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "shifted_mask_same_area",
+          "status": "pass",
+          "alignment_mean": 3.9324954813455536e-12,
+          "tension_fraction": 0.03642205794461889,
+          "use_integral": 2.358603443371019e-20,
+          "occupancy_integral": 0.009175706460843239,
+          "interpretation": "Deterministic shifted-mask control on the same telemetry grid; used to bound region-specific interpretation."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Diagnostic flux-gradient and neutral Hessian-shape readback. Region-specific mechanism claims remain blocked until null-mask comparison and, for fine components, sufficient resolution are available. Interpreted geometry classes are intentionally not emitted without C/energy convention promotion.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l1r_emission_status": "unavailable",
+      "l1r_reason_codes": [
+        "region_not_selected_for_step26_l1r_example"
+      ],
+      "l1r_geometry_qualification_ref": null,
+      "l1r_active_null_replication_ref": null,
+      "l1r_target_region_id": null,
+      "l1r_source_stratum": null,
+      "l1r_envelope": null,
+      "l1r_real_flux_hessian_alignment": null,
+      "l1r_active_null_flux_hessian_alignment": null,
+      "l1r_flux_hessian_delta": null,
+      "l1r_strict_margin_wins": null,
+      "l1r_claim_scope": null
+    }
+  ],
+  "claim_ceiling": "diagnostic",
+  "blocked_claims": [
+    "subjective_experience",
+    "agency",
+    "semantic_transfer",
+    "formal_collapse",
+    "formal_spark",
+    "pygrc_equivalent_event_semantics",
+    "region_specific_signal_without_null_mask",
+    "hessian_principal_curvature_from_l1d",
+    "basin_ridge_saddle_classes_from_l1d",
+    "global_true_l1_from_selected_region_l1r",
+    "persistent_experience_from_l1r_direction_only"
+  ],
+  "report_status": "diagnostic_complete"
+}

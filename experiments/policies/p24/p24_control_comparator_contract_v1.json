@@ -1,0 +1,193 @@
+{
+  "schema_id": "p24_control_comparator_contract_schema_v1",
+  "policy_id": "p24_control_comparator_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Require control/comparator structure so candidate interpretation is contrastive and explanatory.",
+  "intent": [
+    "Require baseline and nearby-failure comparators.",
+    "Require envelope-paired comparators when both adapt lanes are in scope.",
+    "Emit candidate-vs-nearby-miss summaries per stage."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Search papers become uninformative when they only list positives; comparators teach mechanism.",
+    "how_to_use": "Attach comparator package id to each promoted candidate and emit matched-delta rows.",
+    "what_not_to_do": "Do not treat isolated positives as evidence without nearby controls."
+  },
+  "contract": {
+    "comparator_families": {
+      "baseline_neutral": {
+        "id": "baseline_neutral",
+        "description": "Split-neutral baseline control under matched startup/policy conditions.",
+        "mandatory_when": "always"
+      },
+      "neighbor_failure": {
+        "id": "neighbor_failure",
+        "description": "Nearby prior-band miss/failure comparator used to explain why the candidate is not generic.",
+        "mandatory_when": "always_for_interesting_candidate"
+      },
+      "adapt_pair": {
+        "id": "adapt_pair",
+        "description": "Envelope pair comparator between adapt3 and adapt50 under matched campaign settings.",
+        "mandatory_when": "both_envelopes_in_scope"
+      },
+      "candidate_vs_near_miss": {
+        "id": "candidate_vs_near_miss",
+        "description": "Direct candidate versus near-miss comparison rows with explicit interpretation deltas.",
+        "mandatory_when": "always_for_interesting_candidate"
+      }
+    },
+    "comparator_selection_rules": {
+      "selection_policy_id": "p24_comparator_selection_v1",
+      "baseline_neutral": {
+        "same_cell_required": true,
+        "same_mode_required": true,
+        "same_stage_window_required": true,
+        "same_tier_required": true
+      },
+      "neighbor_failure": {
+        "minimum_neighbor_count": 1,
+        "must_share_prior_band": true,
+        "must_be_non_passing_on_target_stage": true
+      },
+      "adapt_pair": {
+        "required_envelopes": [
+          "adapt3",
+          "adapt50"
+        ],
+        "same_cell_mode_stage_required": true
+      },
+      "candidate_vs_near_miss": {
+        "minimum_rows_per_stage": 1,
+        "requires_explicit_delta_note": true
+      }
+    },
+    "minimum_interesting_candidate_gate": {
+      "gate_policy_id": "p24_minimum_interesting_candidate_gate_v1",
+      "required_families_always": [
+        "baseline_neutral",
+        "neighbor_failure",
+        "candidate_vs_near_miss"
+      ],
+      "conditionally_required_families": [
+        {
+          "family_id": "adapt_pair",
+          "required_when": "both_envelopes_in_scope"
+        }
+      ],
+      "interesting_candidate_requires_minimum_set": true,
+      "gate_fail_reason_codes": [
+        "CMP_BASELINE_NEUTRAL_MISSING",
+        "CMP_NEIGHBOR_FAILURE_MISSING",
+        "CMP_CANDIDATE_NEAR_MISS_MISSING",
+        "CMP_ADAPT_PAIR_MISSING_WHEN_REQUIRED",
+        "CMP_PARITY_CHECK_FAILED"
+      ]
+    },
+    "comparator_parity_rules": {
+      "same_startup_packet_required_families": [
+        "baseline_neutral",
+        "candidate_vs_near_miss"
+      ],
+      "same_tier_required_families": [
+        "baseline_neutral",
+        "neighbor_failure",
+        "adapt_pair",
+        "candidate_vs_near_miss"
+      ],
+      "same_policy_bundle_required_families": [
+        "baseline_neutral",
+        "neighbor_failure",
+        "adapt_pair",
+        "candidate_vs_near_miss"
+      ],
+      "same_window_checkpoint_profile_required_families": [
+        "baseline_neutral",
+        "neighbor_failure",
+        "adapt_pair",
+        "candidate_vs_near_miss"
+      ],
+      "allowed_differences_by_family": {
+        "baseline_neutral": [
+          "target_split_control_only"
+        ],
+        "neighbor_failure": [
+          "single_axis_or_small_band_delta"
+        ],
+        "adapt_pair": [
+          "selected_envelope_only"
+        ],
+        "candidate_vs_near_miss": [
+          "candidate_id_only"
+        ]
+      }
+    },
+    "required_comparator_outputs": {
+      "stage_rows_required_fields": [
+        "comparator_package_id",
+        "comparator_family_ids_present",
+        "comparator_match_group_id",
+        "comparator_delta_ref",
+        "comparator_minimum_set_satisfied_flag"
+      ],
+      "verdict_rows_required_fields": [
+        "comparator_package_id",
+        "comparator_family_ids_present",
+        "comparator_minimum_set_satisfied_flag",
+        "comparator_interpretation_delta_note"
+      ],
+      "campaign_summary_required_fields": [
+        "comparator_package_id",
+        "required_families",
+        "emitted_families",
+        "minimum_required_set",
+        "minimum_required_set_satisfied",
+        "parity_checks",
+        "allowed_differences_applied"
+      ],
+      "manifest_required_fields": [
+        "comparator_package_id",
+        "comparator_parity_report_digest"
+      ],
+      "artifact_files_required": [
+        "p24_candidate_vs_nearby_miss_rows_v1.jsonl",
+        "p24_comparator_package_summary_v1.json"
+      ],
+      "candidate_vs_nearby_miss_rows_required_fields": [
+        "campaign_id",
+        "comparator_package_id",
+        "stage_id",
+        "window_id",
+        "checkpoint_id",
+        "candidate_id",
+        "near_miss_id",
+        "near_miss_stage_status",
+        "near_miss_triggered_reason_codes",
+        "nearest_success_candidate_id_or_none",
+        "comparator_family",
+        "match_group_id",
+        "delta_metrics",
+        "delta_note",
+        "parity_checks",
+        "expansion_wave_id",
+        "branch_status",
+        "search_budget_profile_id",
+        "evidence_root",
+        "row_digest"
+      ],
+      "candidate_vs_near_miss_reconstructability_fields": [
+        "near_miss_selection_rule_id",
+        "delta_metrics.near_miss_selection_score",
+        "delta_metrics.near_miss_selection_score_components"
+      ]
+    },
+    "comparator_package_id_required": true,
+    "comparator_schema_references": {
+      "candidate_vs_nearby_miss_rows_schema_id": "p24_candidate_vs_nearby_miss_rows_schema_v1",
+      "comparator_package_summary_schema_id": "p24_comparator_package_summary_schema_v1"
+    }
+  }
+}

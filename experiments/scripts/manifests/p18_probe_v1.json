@@ -1,0 +1,32 @@
+{
+  "schema_id": "p18_probe_v1",
+  "probe_policy_id": "p18_probe_v1",
+  "generator_policy_id": "p18_boundary_probe_generator_v1",
+  "radius_steps": 1,
+  "include_center": true,
+  "pass_status_values": [
+    "pass"
+  ],
+  "status_source": "reports/2A.seed_matrix.json.rows[].status",
+  "status_authority_id": "p18_probe_status_from_2A_seed_matrix_v1",
+  "axis_value_sort_policy_id": "p18_probe_axis_value_sort_numeric_ascending_v1",
+  "value_tie_break_rule_id": "p18_probe_cohort_value_tie_break_lowest_row_id_v1",
+  "campaign_kind_axis_families": {
+    "core_only": [
+      "core"
+    ],
+    "domain_only": [
+      "domain"
+    ],
+    "homeostat_only": [
+      "homeostat",
+      "domain"
+    ],
+    "mixed": [
+      "core",
+      "homeostat",
+      "domain"
+    ]
+  },
+  "contiguous_radius_policy_id": "p18_boundary_contiguous_radius_v1"
+}

@@ -1,0 +1,92 @@
+{
+  "aggregate": {
+    "all_consequence_class_counts": {
+      "control_fail_closed_no_feedback_induced_delta": 2,
+      "source_neck_proximal_axis_reweighting_without_multiplication": 1,
+      "source_pole_anchored_axis_reweighting_without_multiplication": 1
+    },
+    "carrier_scale_pair_feedback_on_local_split_rows": 2,
+    "control_fail_closed_no_delta_rows": 2,
+    "control_row_count": 2,
+    "detector_specificity_gate_passed_49zj": true,
+    "max_peak_delta_magnitude": 0.0024972812016571186,
+    "median_carrier_pair_to_daughter_separation_ratio": 71.83139739534377,
+    "median_pair_separation_px": 143.6627947907594,
+    "overall_consequence_class": "source_specific_heterogeneous_pair_axis_reweighting_without_multiplication",
+    "row_count": 4,
+    "source_consequence_class_counts": {
+      "source_neck_proximal_axis_reweighting_without_multiplication": 1,
+      "source_pole_anchored_axis_reweighting_without_multiplication": 1
+    },
+    "source_consequence_heterogeneous": true,
+    "source_local_pair_multiplication_rows": 0,
+    "source_neck_proximal_rows": 1,
+    "source_pair_axis_reweighting_rows": 2,
+    "source_pole_anchored_rows": 1,
+    "source_row_count": 2
+  },
+  "check_pass_count": 11,
+  "check_total_count": 11,
+  "checks": {
+    "four_scalar_rows_classified": true,
+    "no_cuda_dispatched": true,
+    "sim_v22_exists": true,
+    "sim_v23_exists": true,
+    "source_49zj_detector_gate_passed": true,
+    "source_49zj_summary_loaded": true,
+    "source_classified_rows_loaded": true,
+    "source_manifest_runs_loaded": true,
+    "source_row_audits_loaded": true,
+    "two_control_rows_classified": true,
+    "two_source_rows_classified": true
+  },
+  "claim_boundary": {
+    "classification_only": true,
+    "cuda_dispatched": false,
+    "no_abundance_claim": true,
+    "no_basin_object_claim": true,
+    "no_collapse_claim": true,
+    "no_identity_claim": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "no_reproduction_claim": true,
+    "simulator_v22_modified": false,
+    "simulator_v23_modified": false,
+    "summary": "49ZK classifies the geometry consequence of 49ZJ. It does not promote pair multiplication, recurrence, identity, reproduction, abundance, basin objecthood, learning, or collapse."
+  },
+  "classified_rows_path": "outputs/p30/step49zk-post-gate-geometry-consequence-classifier-v1/p30_step49zk_post_gate_geometry_consequence_classifier_classified_rows.jsonl",
+  "date": "2026-05-27",
+  "files": {
+    "sim_v22": "simulations/active/simulation-v22-cuda.py",
+    "sim_v23": "simulations/active/simulation-v23-cuda.py"
+  },
+  "interpretation": "49ZK classifies the 49ZJ post-gate consequence as source-specific pair-axis reweighting without pair multiplication. Both source rows were detected and coupled by the min_component_pixels=512 checkpoint_C0 detector, while both premature controls failed closed with no induced field delta. The source consequences are heterogeneous within the same higher class: one row is pole-anchored axis reweighting and one row is neck-proximal axis reweighting. In both rows, the local-pair multiplication classifier remains negative. The detected scalar pair is carrier-scale relative to the local split daughter separation, so the observed intervention is better described as a carrier-axis reweighting/scar consequence than as a daughter-pair multiplication mechanism.",
+  "intro": "Step 49ZK classifies the geometry consequence of the Step 49ZJ source-specific\ndetector gate.\n\n49ZJ established a narrow but real rung advance:\n\n  source_detected_control_rejected_before_pair_multiplication = true\n\nThat should not be collapsed into either \"multiplication failed\" or\n\"reproduction succeeded.\" 49ZK asks what the source-specific coupling actually\ndid to the detected scalar pair.\n\nThis is classification-only. It runs no CUDA and changes neither v22 nor v23.\n",
+  "next_recommended_step": "Define Step 49ZL as an intervention-design choice, not another blind search: either target the neck-to-two-pole transform explicitly, or alter the coefficient map so source-specific feedback creates two local pair centers instead of a single carrier-axis reweighting.",
+  "parameters": {
+    "delta_mask_fraction": 0.25,
+    "distribution_radius_px": 30.0,
+    "max_centroid_separation_px": 180.0,
+    "max_components_considered": 16,
+    "min_centroid_separation_px": 4.0,
+    "min_component_pixels": 512,
+    "threshold_quantile": 0.985
+  },
+  "phase_status": "completed_post_gate_geometry_consequence_classification_non_promoting",
+  "promotion_status": "non_promoting_p30_diagnostic",
+  "schema_name": "P30Step49ZKPostGateGeometryConsequenceClassifierSummary",
+  "schema_version": "1.0.0",
+  "sha256": {
+    "sim_v22": "eeb660415aed429e69a318e406b61fb3bacda0977cc149f617d5f512d132adb1",
+    "sim_v23": "fa88a2b4e1b7b1d5776953c264fbc0dc59027fe9b684356700ffc4a5695ae603"
+  },
+  "source_49zj_verdict": "step49zj_min_component_pixels_detector_gate_passed_geometry_classified_non_promoting",
+  "source_artifacts": {
+    "source_49zj_classified": "outputs/p30/step49zj-min-component-pixels-validation-v1/p30_step49zj_min_component_pixels_validation_classified_rows.jsonl",
+    "source_49zj_manifest": "outputs/p30/step49zj-min-component-pixels-validation-v1/p30_step49zj_min_component_pixels_validation_manifest.json",
+    "source_49zj_row_audits": "outputs/p30/step49zj-min-component-pixels-validation-v1/p30_step49zj_min_component_pixels_validation_row_audits.jsonl",
+    "source_49zj_summary": "outputs/p30/step49zj-min-component-pixels-validation-v1/p30_step49zj_min_component_pixels_validation_summary.json"
+  },
+  "step_id": "49ZK",
+  "verdict": "step49zk_source_specific_axis_reweighting_classified_without_pair_multiplication_non_promoting"
+}

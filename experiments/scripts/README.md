@@ -1,0 +1,455 @@
+# Experiments Scripts
+
+Canonical location for experiment runners, scoring, schema, and verification scripts.
+
+Runtime helper note:
+- Canonical simulator runtime helpers live under `simulations/helpers/` (for example `simulations/helpers/init_field_loader.py`, `simulations/helpers/readback_hooks.py`).
+
+## P24 default interaction (authoritative)
+
+Paper-24 governed campaigns are run through one authoritative entrypoint:
+- `./venv/bin/python experiments/scripts/run_p24_governed_campaign.py --mode campaign ...`
+
+Authoritative example (campaign mode):
+- `./venv/bin/python experiments/scripts/run_p24_governed_campaign.py --campaign-id p24_default_campaign_r1 --out-root outputs/p24/S100-p24-default-campaign-2026-04-01-r1 --mode campaign --target-stage-depth F --row-id s213_cell1_execute_r1 --allow-overwrite`
+
+Diagnostic example (probe mode, non-authoritative):
+- `./venv/bin/python experiments/scripts/run_p24_governed_campaign.py --campaign-id p24_probe_diagnostic_r1 --out-root outputs/p24/S100-p24-probe-diagnostic-2026-04-01-r1 --mode probe --target-stage-depth AB --row-id s213_cell1_execute_r1 --run-audit --emit-log-payload --allow-overwrite`
+
+Probe-to-campaign conversion rule:
+- probe outputs are never directly promotable.
+- conversion requires campaign-mode rerun with parity checks:
+  - `--resume-from-root <probe_root> --campaign-conversion-code probe_to_campaign_rerun`.
+
+Migration note:
+- `experiments/scripts/run_p24_campaign_from_p23.sh` and direct stage runner invocation are retained for diagnostics/probing.
+- scientific/authoritative P24 interpretation must come from governed campaign-mode outputs.
+
+Key entrypoints:
+- `python experiments/scripts/p18.py lock-manifest --manifest ... --out ... [--policy-bundle ...] [--threshold-bundle ...]`
+  - Paper-18 Sub-Iteration 1A manifest lock command. Writes canonical lock/hash artifacts (`campaign_manifest.lock.json`, `campaign_manifest_hash.txt`, `envelope_hash_inputs.json`, `envelope_hash.txt`) and completion marker `reports/1A.done.json` with output-root safety enforcement.
+  - Bundle resolution is bundle-id first: if explicit bundle paths are omitted, bundle files are resolved from the manifest directory, then `experiments/scripts/manifests/`.
+- `python experiments/scripts/validate_p18_campaign_manifest.py --manifest ...`
+  - Validate Paper-18 campaign manifest schema/contract for Sub-Iteration 1A before lock generation.
+- `python experiments/scripts/run_p18_campaign.py --manifest ... --phase dependency-check --out-dir ...`
+  - Paper-18 Sub-Iteration 1B guardrail materialization only. Enforces `1A` prerequisite/hash integrity and lock-bundle hash integrity, then emits deterministic row-plan artifacts (`1B.row_plan.json`, `1B.guardrails.json`, `1B.plan_digest.json`, `1B.done.json`) without running rows. `reports/1B.row_plan.json` is the authoritative execution source; `manifest/expanded_rows.json` is debug-only pre-guardrail expansion.
+  - Failure marker contract: failed `dependency-check` writes `reports/1B.failure.json` (+ `reports/failure_code.txt`) and must not emit `reports/1B.done.json`.
+- `python experiments/scripts/run_p18_campaign.py --manifest ... --phase stage-run --out-dir ... [--row-plan ...] [--stage2-row-ids ... --allow-manual-stage2-selection]`
+  - Paper-18 Sub-Iteration 1C stage-run spine. Consumes `1B.row_plan.json` (authoritative source check enforced), runs baseline gate, emits `baseline/baseline_row.json`, `baseline/baseline_health.json`, `baseline/baseline_health_pass.txt`, stage artifacts (`stage1_fast/rows.json`, per-row `row_spec.lock.json` + `row_result.json`), `reports/promotion_report.json`, `stage2_long/rows.json`, `reports/campaign_verdict.json`, and compact CI diff artifact `reports/campaign_digest.json`, then marks completion in `reports/1C.done.json`.
+  - Current 1C backend is deterministic infrastructure materialization (synthetic row metrics for orchestration proof); simulator-backed execution integration is deferred to later sub-iterations.
+  - Synthetic-mode provenance fields are explicit in outputs: `execution_mode="synthetic_contract_only"` and `simulator_executed=false`.
+  - `campaign_verdict.json` includes `promotion_report_hash` computed under normalization policy `p18_report_normalization_v1` (path/timestamp-insensitive).
+  - Negative-gate coverage:
+    - mismatched `--row-plan` vs `authoritative_execution_source` -> `failed_authoritative_source_mismatch`,
+    - row-plan hash mismatch vs `reports/1B.done.json` or `reports/1B.plan_digest.json` -> `failed_row_plan_hash_mismatch`,
+    - manual stage2 selection without explicit opt-in -> `failed_stage2_manual_launch`,
+    - stage2 selection containing non-promoted row ids (with manual opt-in) -> `failed_stage2_orphan`,
+    - missing emitted row replay artifacts -> `failed_missing_replay_artifacts`.
+  - Failure marker contract: failed `stage-run` writes `reports/1C.failure.json` (+ `reports/failure_code.txt`) and must not emit `reports/1C.done.json`.
+- `python experiments/scripts/run_p18_campaign.py --manifest ... --phase determinism-audit --out-dir ... [--rerun-root ...]`
+  - Paper-18 Sub-Iteration 1D reproducibility/audit orchestrator. Requires `reports/1C.done.json`, re-materializes `1A` prereq fixtures in a fresh rerun root, executes internal `dependency-check` + `stage-run`, then verifies deterministic equality for:
+    - `reports/1B.plan_digest.json` (`row_plan_hash`),
+    - `reports/1B.row_plan.json.bundle_hashes` (reference/rerun/lock equality),
+    - normalized `reports/promotion_report.json`,
+    - normalized `reports/campaign_verdict.json`,
+    - normalized `reports/campaign_digest.json`.
+  - Enforces promotion proof integrity checks on both reference and rerun reports:
+    - `inputs_used[].row_result_hash` re-hash checks,
+    - tie-break trace recomputation,
+    - pinned proof metadata checks (`sort_key_policy_id`, `sort_key_fields`, `t_cross_null_means`, `t_cross_sort_sentinel`).
+  - Runs one same-seed replay row determinism audit, writes `reports/determinism_audit.json`, `reports/1D.evidence.json`, `reports/1D.done_marker_checks.json`, and marks completion in `reports/1D.done.json`.
+  - Uses pinned normalization policy `p18_report_normalization_v1` (drops path/timestamp-style fields for cross-root comparability).
+  - 1D is a pre-2D contract: roots that already contain `reports/2D.done.json` are rejected with `failed_determinism_audit_setup`; post-2D reproducibility authority is `reports/2B.digest_consistency.json`.
+  - Failure marker contract: failed `determinism-audit` writes `reports/1D.failure.json` (+ `reports/failure_code.txt`) and must not emit `reports/1D.done.json`.
+  - Dedicated 1D failure codes include `failed_determinism_audit_setup`, `failed_promotion_proof_inconsistent`, `failed_promotion_inputs_hash_mismatch`, `failed_bundle_lineage_mismatch`, `failed_done_marker_contract`, and lock-integrity prereq failures such as `failed_lock_bundle_integrity`.
+- `python experiments/scripts/run_p18_campaign.py --manifest ... --phase robustness --out-dir ...`
+  - Paper-18 Sub-Iteration 2A seed-robustness contract. Requires `1A.done.json`, `1B.done.json`, and `1C.done.json`, then evaluates stage1 rows against deterministic pack-local baseline matching:
+    - baseline selector key: `(pack_id, seed, envelope_hash, analysis_bundle_lineage_id)`,
+    - tie-break for multiple baseline candidates: lowest `row_id`.
+  - Emits:
+    - `reports/2A.seed_matrix.csv`,
+    - `reports/2A.seed_matrix.json`,
+    - `reports/2A.robustness_verdict.json` (also mirrored to `reports/robustness_report.json`),
+    - `reports/2A.done.json` on success.
+  - Seed-matrix row identity is explicit via `matrix_row_id = sha256(row_id, seed, pack_id, baseline_row_id)` for stable diffing across runs.
+  - Robustness pass criteria are pinned in outputs under `robustness_policy_id`/`robustness_core_gate` and currently require `readback_guard_pass=true` and `operator_shift_flag=false`.
+  - Robustness verdict echoes lock bundle hashes and includes compact per-row summaries (`row_summaries`) for CI-friendly audits.
+  - Integrates identity-invariance status (`pass|warn|fail|not_applicable`) with pinned policy id and per-metric breakdown, plus pass-rate gating (`k_required/n_required`) from threshold bundle `seed_robustness`.
+  - Failure marker contract: failed `robustness` writes `reports/2A.failure.json` (+ `reports/failure_code.txt`) and must not emit `reports/2A.done.json`.
+  - Primary 2A failure codes: `failed_missing_seed_baseline`, `failed_robustness_pass_rate`.
+- `python experiments/scripts/run_p18_campaign.py --manifest ... --phase taxonomy --out-dir ...`
+  - Paper-18 Sub-Iteration 2B deterministic row taxonomy. Requires `1A.done.json`, `1B.done.json`, `1C.done.json`, `2A.done.json`, and `2C.done.json`.
+  - Supports mode split without new phase ids:
+    - claim mode (default): `--mode claim` (existing claim taxonomy behavior),
+    - explore mode: `--mode explore` (prereqs: `1A/1B/1C/2C1`; optional `2D1`) with separate artifacts:
+      - `reports/2B.explore_taxonomy.json`,
+      - `reports/taxonomy_explore_rows.csv`,
+      - `reports/taxonomy_explore_summary.json`,
+      - `reports/2B.explore.done.json`.
+  - Inputs consumed:
+    - `reports/2C.scalar_series.json` (authoritative scalar/lineage inputs),
+    - `reports/2C.analysis_bundle_resolved.json` (resolved analysis/bundle identity),
+    - `reports/2A.seed_matrix.json` (robustness + identity statuses),
+    - `reports/promotion_report.json` and `reports/campaign_verdict.json` (selection/verdict context),
+    - `stage1_fast/rows.json` (execution status context).
+  - Uses pinned taxonomy policy manifest (`p18_taxonomy_v1.json`) with fixed precedence order and per-label evidence requirements, then enforces:
+    - exactly one true label per row (`failed_taxonomy_non_unique` on overlap),
+    - at least one true label per row (`failed_taxonomy_unclassified` on none),
+    - required evidence pointers for selected label (`failed_taxonomy_missing_evidence`).
+  - Evidence contract:
+    - `evidence_paths` are emitted as campaign-root relative paths,
+    - `evidence_pointers` are JSON pointers resolved against authoritative JSON artifacts,
+    - each selected label emits both `primary_evidence_key` and `primary_evidence_pointer`.
+  - Cross-artifact binding:
+    - validates `analysis_bundle_lineage_id` across consumed 2B inputs,
+    - validates `row_plan_hash` consistency between `reports/1C.done.json`, `reports/campaign_verdict.json`, and `reports/campaign_digest.json`.
+    - runs digest-consistency validation across:
+      - `reports/campaign_digest.json`,
+      - `reports/promotion_report.json`,
+      - `reports/2A.robustness_verdict.json`,
+      - `reports/2C.analysis_bundle_resolved.json`,
+      - `reports/2B.taxonomy.json`,
+      requiring equality on `campaign_id`, `manifest_hash`, `envelope_hash`, `analysis_bundle_lineage_id`, `row_plan_hash`, `bundle_hashes`, and `promotion_report_hash`.
+  - Emits:
+    - `reports/2B.taxonomy.json` (authoritative),
+    - `reports/taxonomy_rows.csv`,
+    - `reports/taxonomy_summary.json`,
+    - `reports/2B.determinism.json`,
+    - `reports/2B.digest_consistency.json`,
+    - `reports/2B.evidence.json`,
+    - `reports/2B.done.json` on success.
+  - `reports/taxonomy_rows.csv` is a derived convenience mirror; later phases must consume `reports/2B.taxonomy.json` only.
+  - Also updates:
+    - `reports/2A.robustness_verdict.json.taxonomy_histogram`,
+    - `reports/campaign_digest.json.taxonomy_histogram`.
+  - Failure marker contract: failed `taxonomy` writes `reports/2B.failure.json` (+ `reports/failure_code.txt`) and must not emit `reports/2B.done.json`.
+  - Primary 2B failure codes: `failed_prerequisite_mismatch_2B`, `failed_taxonomy_non_unique`, `failed_taxonomy_unclassified`, `failed_taxonomy_missing_evidence`, `failed_digest_consistency`.
+- `python experiments/scripts/run_p18_campaign.py --manifest ... --phase analysis --out-dir ...`
+  - Paper-18 Sub-Iteration 2C scalar/window/lineage hardening. Requires `1A.done.json`, `1B.done.json`, `1C.done.json`, and `2A.done.json`, then materializes authoritative scalar-series artifacts from stage1 row results under pinned analysis policies.
+  - Legacy alias behavior: runs the split contract by ensuring `2C1` is materialized first, then performs join semantics on claim-path inputs.
+  - Enforces:
+    - analysis-bundle echo consistency (`row_result.json` + `row_spec.lock.json` vs lock),
+    - `analysis_bundle_lineage_id` gate (cross-lineage aggregation blocked by default),
+    - required-metric + NaN/Inf policies for derived scalar inputs,
+    - scalar consistency gate for `t_cross_p2r` under reporting mode `window_start_step_equal10` (reported value must match series-derived value).
+  - Emits:
+    - `reports/2C.analysis_bundle_resolved.json` (plus mirror `reports/analysis_bundle.json`),
+    - `reports/2C.scalar_series.json`,
+    - `reports/equal10_metrics.csv`,
+    - `reports/event_window_report.json`,
+    - `reports/2C.evidence.json`,
+    - `reports/2C.done.json` on success.
+  - Failure marker contract: failed `analysis` writes `reports/2C.failure.json` (+ `reports/failure_code.txt`) and must not emit `reports/2C.done.json`.
+  - Primary 2C failure codes: `failed_policy_id_mismatch`, `failed_missing_metric_policy`, `failed_nan_policy_violation`, `failed_cross_lineage_aggregation_blocked`, `failed_scalar_inconsistency`.
+- `python experiments/scripts/run_p18_campaign.py --manifest ... --phase analysis-stage --out-dir ...`
+  - Paper-18 Sub-Iteration 2C1 exploration analysis surface. Requires `1A.done.json`, `1B.done.json`, and `1C.done.json` (does not require `2A.done.json`).
+  - Produces row-intrinsic scalar/window materialization for SIM exploration while preserving lineage/policy/NaN checks.
+  - If `1C` failed with `failed_baseline_health` before stage1 sweep rows were emitted, `analysis-stage` can materialize a baseline-only fallback from `baseline/baseline_row.json` and labels payloads with `source_mode=baseline_fallback`.
+  - Emits:
+    - `reports/2C1.analysis_bundle_resolved.json`,
+    - `reports/2C1.scalar_series.json`,
+    - `reports/2C1.equal10_metrics.csv`,
+    - `reports/2C1.event_window_report.json`,
+    - `reports/2C1.evidence.json`,
+    - `reports/2C1.done.json` on success.
+  - Failure marker contract: failed `analysis-stage` writes `reports/2C1.failure.json` (+ `reports/failure_code.txt`) and must not emit `reports/2C1.done.json`.
+- `python experiments/scripts/run_p18_campaign.py --manifest ... --phase analysis-join --out-dir ...`
+  - Paper-18 Sub-Iteration 2C2 claim-join surface. Requires `1A.done.json`, `1B.done.json`, `1C.done.json`, `2A.done.json`, and `2C1.done.json`.
+  - Produces baseline-joined delta series for claim-path coupling after robustness gates pass.
+  - Emits:
+    - `reports/2C2.analysis_bundle_resolved.json`,
+    - `reports/2C2.delta_series.json`,
+    - `reports/2C2.equal10_metrics.csv`,
+    - `reports/2C2.event_window_report.json`,
+    - `reports/2C2.evidence.json`,
+    - `reports/2C2.done.json` on success.
+  - Failure marker contract: failed `analysis-join` writes `reports/2C2.failure.json` (+ `reports/failure_code.txt`) and must not emit `reports/2C2.done.json`.
+- `python experiments/scripts/run_p18_campaign.py --manifest ... --phase operator-diagnostics --out-dir ...`
+  - Paper-18 Sub-Iteration 2D operator-regime diagnostics and guardrail binding. Requires `1A/1B/1C/1D/2A/2B/2C.done.json`.
+  - Inputs consumed:
+    - `stage1_fast/rows.json`,
+    - `reports/2A.seed_matrix.json` + `reports/2A.robustness_verdict.json`,
+    - `reports/2B.taxonomy.json`,
+    - `reports/2C.scalar_series.json` + `reports/2C.analysis_bundle_resolved.json`,
+    - `reports/promotion_report.json`, `reports/campaign_verdict.json`, `reports/campaign_digest.json`.
+  - Uses pinned policy `p18_operator_regime_policy_v1` and threshold bundle `operator_regime_shift_max` to evaluate per-row baseline-relative operator drift.
+  - Emits:
+    - `reports/2D.operator_series.json` (authoritative),
+    - `reports/operator_metrics.csv` (mirror),
+    - `reports/2D.operator_regime_verdict.json` (authoritative),
+    - `reports/2D.evidence.json`,
+    - `reports/2D.done.json` on success.
+  - Propagates 2D operator status into authoritative row/report surfaces:
+    - stage1 `row_result.json` (`operator_regime_status`, `operator_regime_shift_flag`, `operator_regime_detail`),
+    - `reports/2A.seed_matrix.json` + `reports/2A.robustness_verdict.json`,
+    - `reports/2C.scalar_series.json` + `reports/2C.analysis_bundle_resolved.json`,
+    - `reports/2B.taxonomy.json`,
+    - `reports/campaign_digest.json` (`operator_regime_histogram`).
+  - Rebinds post-propagation hashes (`row_result_hash`, `promotion_report_hash`, verdict/digest linkage) and refreshes `reports/2B.digest_consistency.json`.
+  - Failure marker contract: failed `operator-diagnostics` writes `reports/2D.failure.json` (+ `reports/failure_code.txt`) and must not emit `reports/2D.done.json`.
+  - Primary 2D failure codes: `failed_prerequisite_mismatch_2D`, `failed_missing_operator_metric`, `failed_operator_regime_shift`, `failed_missing_seed_baseline`, `failed_digest_consistency`.
+- `python experiments/scripts/run_p18_campaign.py --manifest ... --phase operator-diagnostics-exploration --out-dir ...`
+  - Exploration-only operator diagnostics (`2D1`) for non-claim analysis surfaces. Requires `1A.done.json`, `1B.done.json`, and `2C1.done.json`.
+  - Inputs consumed:
+    - `reports/2C1.scalar_series.json`,
+    - `reports/2C1.analysis_bundle_resolved.json`,
+    - per-row `row_result.json` referenced by 2C1 scalar rows.
+  - Uses pinned policy `p18_operator_regime_policy_v1` and threshold bundle `operator_regime_shift_max` for baseline-relative operator checks when baseline rows exist; marks missing baseline explicitly for non-baseline rows.
+  - Emits:
+    - `reports/2D1.operator_series.json`,
+    - `reports/2D1.operator_regime_verdict.json`,
+    - `reports/2D1.operator_metrics.csv`,
+    - `reports/2D1.evidence.json`,
+    - `reports/2D1.done.json`,
+    - `reports/2D1.done_marker_checks.json`.
+  - Marks payloads with `operator_mode=exploration_non_claim` and `claim_eligible=false`; does not write claim surfaces (`promotion_report`, `campaign_digest`, `2A/2B/2D`).
+  - Failure marker contract: failed `operator-diagnostics-exploration` writes `reports/2D1.failure.json` (+ `reports/failure_code.txt`) and must not emit `reports/2D1.done.json`.
+- `python experiments/scripts/generate_p18_boundary_probes.py --manifest ... --rows ... --out-dir ...`
+  - Paper-18 Sub-Iteration 3A boundary probe automation. Requires `1A.done.json` and full Iteration-2 completion markers (`2A/2B/2C/2D.done.json`) with matching manifest hash + analysis lineage.
+  - Enforces lock-bundle integrity and resolves pinned probe policy by `boundary_probe.probe_policy_id` (currently `p18_probe_v1`).
+  - Inputs consumed:
+    - `reports/2A.seed_matrix.json`,
+    - `reports/promotion_report.json`,
+    - `reports/2B.taxonomy.json`,
+    - `reports/campaign_digest.json`,
+    - finalists rows JSON from `--rows` (typically `reports/3A.finalists.json`).
+  - Deterministic generation:
+    - campaign-kind axis filtering from probe policy (`core_only` -> core sweep families),
+    - finalist rows must be stage2-selected sweep rows,
+    - neighborhood expansion around finalist axis value with pinned `radius_steps`/`include_center`,
+    - pass status authority pinned to 2A seed-matrix status source (`status_source` + `status_authority_id`),
+    - axis value ordering pinned by policy (`axis_value_sort_policy_id`) and duplicate-axis deterministic representative tie-break (`value_tie_break_rule_id=lowest_row_id`),
+    - width metrics (`pass_width_count`, `pass_width_fraction`, `max_contiguous_pass_radius`).
+  - Emits:
+    - `reports/3A.boundary_probe_rows.json` (authoritative),
+    - `reports/boundary_probe_rows.csv`,
+    - `reports/boundary_probe_summary.json`,
+    - `reports/3A.evidence.json`,
+    - `reports/3A.done_marker_checks.json`,
+    - `reports/3A.done.json` on success.
+  - Probe-row payloads echo provenance identity per row (`manifest_hash`, `envelope_hash`, `analysis_bundle_lineage_id`, `row_plan_hash`).
+  - Failure marker contract: failed 3A writes `reports/3A.failure.json` (+ `reports/failure_code.txt`) and must not emit `reports/3A.done.json`.
+  - Primary 3A failure codes: `failed_prerequisite_mismatch_3A`, `failed_lock_bundle_integrity`, `failed_boundary_probe_generation`.
+- `python experiments/scripts/run_p18_crosspaper_checks.py --manifest ... --campaign-root ...`
+  - Paper-18 Sub-Iteration 3B cross-paper envelope mapping + verdict bundle. Requires `1A/1B/1C/1D/2A/2B/2C/2D/3A.done.json` and authoritative reports (`campaign_digest`, `promotion_report`, `2A.robustness_verdict`, `2B.taxonomy`, `2D.operator_regime_verdict`, `boundary_probe_summary`, `2A.seed_matrix`).
+  - Enforces lock-bundle integrity and cross-artifact identity consistency (`manifest_hash`, `envelope_hash`, `analysis_bundle_lineage_id`, `row_plan_hash`, `bundle_hashes`, normalized `promotion_report_hash`) before evaluation.
+  - Uses pinned policy `experiments/scripts/manifests/p18_crosspaper_policy_v1.json` and manifest crosspaper contract:
+    - `mode=block|provisional|off`,
+    - `required_papers` subset from `{13,14,15,16}`.
+  - Emits:
+    - `reports/3B.crosspaper_envelope_mapping.json` (authoritative),
+    - `reports/3B.crosspaper_verdict.json` (authoritative),
+    - `reports/3B.paper_checks/<row_id>/paper_<paper_id>.json` (per-paper evaluator evidence),
+    - compatibility mirrors `reports/crosspaper_envelope_mapping.json` and `reports/crosspaper_report.json`,
+    - `reports/3B.evidence.json`,
+    - `reports/3B.done_marker_checks.json`,
+    - `reports/3B.done.json` on success.
+  - Per-paper verdict entries include explicit `paper_run_status=executed|not_run|evaluator_error`, evaluator provenance (`evaluator_policy_id`, `evaluator_policy_hash`), and evidence paths to per-paper artifacts.
+  - Policy execution semantics are pinned in `execution_policy` (including `provisional_allows_mapping_only` and evaluator-artifact requirements).
+  - Updates `reports/campaign_digest.json.crosspaper_verdict`.
+  - Failure marker contract: failed 3B writes `reports/3B.failure.json` (+ `reports/failure_code.txt`) and must not emit `reports/3B.done.json`.
+  - Primary 3B failure codes: `failed_prerequisite_mismatch_3B`, `failed_lock_bundle_integrity`, `failed_crosspaper_blocked`, `failed_crosspaper_mapping_incomplete`, `failed_crosspaper_mixed_envelopes`, `failed_crosspaper_evaluator_failed`.
+- `python experiments/scripts/run_p18_nightly_smoke.py --manifest-json ... --policy-json ... --golden-digest-json ... [--manifest-lock-json ...] [--profile core|full] [--comparison-mode auto|synthetic_strict_hash|simulator_stage2_set] [--compare-crosspaper-mode off|mapping_only|verdict_hash] [--retain-last N]`
+  - Paper-18 Sub-Iteration 3C nightly regression integrity runner. Always creates a fresh timestamped/nightly-id run root under `outputs/p18-nightly/` and executes the deterministic campaign spine (`lock-manifest -> dependency-check -> stage-run -> determinism-audit -> robustness -> analysis -> taxonomy -> operator-diagnostics`); profile `full` additionally runs `3A` boundary probes and `3B` crosspaper checks.
+  - `--manifest-lock-json` enables lock-source mode (Pattern A): nightly seeds campaign root from a pre-locked manifest and emits `1A.done.json` from that lock without relocking from source manifest JSON.
+  - Uses pinned policy `experiments/scripts/manifests/p18_nightly_policy_v1.json` and golden digest `experiments/scripts/manifests/p18_golden_nightly_digest_v1.json`.
+  - Simulator micro profile assets are available:
+    - manifest: `experiments/scripts/manifests/p18_campaign_manifest_v1.iter3c_sim_micro.json`
+    - thresholds: `experiments/scripts/manifests/p18_thresholds_micro_v1.json`
+    - golden digest: `experiments/scripts/manifests/p18_golden_nightly_digest_sim_micro_v1.json`
+  - Emits:
+    - `<run_root>/nightly_digest.json`,
+    - `<run_root>/nightly_digest_diff.json`,
+    - `<run_root>/reports/3C.done.json` on success (plus `3C.done_marker_checks.json`),
+    - `<run_root>/reports/3C.failure.json` + `failure_code.txt` on failure.
+  - Comparison semantics:
+    - `auto` selects strict normalized hash compare in synthetic mode and stage2-set compare in simulator mode,
+    - digest includes `comparison_mode_resolved`, `promotion_compare_strategy`, and `crosspaper_compare_strategy`,
+    - digest/report hashing uses path/timestamp-insensitive normalization,
+    - crosspaper compare policy is profile-aware (`core=off`, `full=mapping_only` by default).
+  - Schema/normalization compatibility gate:
+    - golden `expected.schema_id` + `expected.normalization_policy_id` must match emitted nightly digest (`failed_nightly_schema_mismatch` on mismatch).
+  - `nightly_digest_diff.json` includes actionable mismatch records (`key_path`, `category`, `expected`, `observed`) plus `mismatch_category_counts`.
+  - Nightly digest identity now includes both `bundle_hashes` and `bundle_ids` (threshold/policy), so threshold-surface changes are explicit in drift classification.
+  - Primary 3C failure codes: `failed_nightly_schema_mismatch`, `failed_identity_drift`, `failed_execution`, `failed_analysis_inconsistency`, `failed_promotion_change`, `failed_crosspaper_change`, `failed_regression_integrity`, `failed_nightly_setup`.
+- `bash experiments/scripts/run_p18_nightly_smoke.sh`
+  - Shell wrapper for the 3C nightly runner with env overrides (`MANIFEST_JSON`, `POLICY_JSON`, `GOLDEN_DIGEST_JSON`, `OUT_ROOT`, `RUN_ID`, `PROFILE`, `COMPARISON_MODE`, `COMPARE_CROSSPAPER_MODE`, `RETAIN_LAST`).
+- `bash experiments/p18/scripts/run_p18_claim.sh` and `bash experiments/p18/scripts/run_p18_explore.sh`
+  - Paper-18 delivery wrappers (3D packaging) with shared defaults in `experiments/p18/scripts/_common.sh`.
+  - Claim wrapper runs claim path end-to-end (`--mode claim`); explore wrapper runs exploration path (`--mode explore`) and uses explore golden by default.
+  - Manifests/docs/goldens are packaged under `experiments/p18/{manifests,docs}`; examples live in `experiments/p18/manifests/examples/`.
+- `bash experiments/scripts/run_v17_iter1_baselines.sh`
+  - Paper-16 Iteration-1 baseline freeze (`simulation-v17-cuda.py`, `rotation_mode=off`) with envelope lock manifest.
+- `bash experiments/scripts/run_v18_iter2_imploder_harness.sh`
+  - Paper-17 Iteration-2 pinned imploder harness (`v18`): runs `homeostat=off` baseline and `homeostat=domain` on the same envelope, then emits summary packs plus `imploder_harness_report.json` with proxy checks.
+- `python experiments/scripts/run_v18_homeostat_nightly_smoke.py --manifest-json ... [--cases ...]`
+  - Paper-17 post-Iteration-3 tiny TierB/TierC semantic-identity smoke runner using a frozen canonical candidate set. Enforces strict homeostat envelope/semantics/hash invariants and writes `nightly_smoke_summary.json`.
+- `bash experiments/scripts/run_v18_homeostat_nightly_smoke.sh`
+  - Shell wrapper for the nightly smoke runner with env overrides for schedule jobs.
+- `experiments/scripts/manifests/homeostat_candidate_set_iter2_cell4_claim_candidates_top5_plus_bestperfrac_v1.json`
+  - Checked-in canonical candidate-set manifest (`candidate_set_policy_id`) with pinned policy IDs, threshold manifest, source-init setpoint anchor, and default smoke subset.
+- `python experiments/scripts/run_v18_iteration4_matrix.py --candidate-manifest ... --conditions ...`
+  - Paper-17 Iteration-4 `v18` homeostasis-only matrix runner (Tier-C backed) with stable `run_id`, per-condition `envelope_hash`, strict packet verification option, and machine-readable outputs (`matrix_manifest.json`, `iteration4_matrix_rows.json/.tsv`, `comparison_note.md`).
+- `bash experiments/scripts/run_v18_iteration4_matrix.sh`
+  - Shell wrapper for Iteration-4 matrix runs with env overrides (subset/all-cases, CUDA device fan-out, verify-each toggle).
+- `python experiments/scripts/run_v17_iteration5_matrix.py --conditions ... --cuda-devices ... --parallel-workers ...`
+  - Paper-17 Iteration-5 `v17` v2 rotation x homeostasis matrix runner (Tier-C backed), with strict verifier-by-default, stable run ids/envelope hashes, and machine-readable outputs (`matrix_manifest.json`, `iteration5_matrix_rows.json/.tsv`, `comparison_note.md`).
+- `bash experiments/scripts/run_v17_iteration5_matrix.sh`
+  - Shell wrapper for Iteration-5 matrix runs with env overrides (`CUDA_DEVICES`, `PARALLEL_WORKERS`, `VERIFY_EACH`, `CASES`, and pinned `HOMEOSTAT_VALUE_A_ACTIVE`).
+- `python experiments/scripts/run_v17_iteration5_p13_p14_compare.py --matrix-root ...`
+  - Post-process Iteration-5 `v17` v2 matrix packets by running Paper-13 field-persistence scoring on each `rb` branch and joining those outputs with Paper-14 TierB/TierC readback metrics into a comparison pack (`iteration5_p13_p14_rows.json/.tsv`, `comparison_note.md`, `p13_p14_manifest.json`).
+- `experiments/scripts/manifests/homeostat_cli_presets_v1_v2.json`
+  - Pinned Section-10A preset manifest for `v18` (`off`, H1 conservative, H2-disabled exploratory placeholder) and `v17` v2 combined conservative preset, including frozen policy IDs and threshold defaults.
+- `bash experiments/scripts/run_rotation_iteration5_pack.sh`
+  - Paper-16 Iteration-5 canonical rotation matrix pack (sections 9/10/10A): runs Tier-C matrix, writes manifest, and emits summary artifacts.
+- `python experiments/scripts/run_rotation_iteration5_matrix.py --out-dir ... [--include-r2b]`
+  - Programmatic Paper-16 matrix runner (baseline/R1a/R1b/R2 and optional R2B) with pinned 10A presets in `matrix_manifest.json` and per-run ledger outputs (`iteration5_run_ledger.json/.tsv`).
+- `python experiments/scripts/summarize_rotation_iteration5.py --manifest-json ... --out-dir ...`
+  - Build Paper-16 comparison artifacts (`comparison_metrics.tsv`, `comparison_summary.json/md`, `comparison_panel.png`, `threshold_default_manifest.json`) with envelope-dirty attribution masking.
+- `experiments/scripts/rotation_v1_presets.py`
+  - Canonical Paper-16 section-10A rotation presets and matrix case builder (`seed_only`, `warmup_vortex`, `reflexive_gradC`, `reflexive_J2_memory`).
+- `bash experiments/scripts/run_readback_ci_smoke.sh`
+  - Fast smoke: schema validate + short Tier B packet + packet verifier.
+  - Use `STRICT_VERIFY=1` to make verifier gaps fail the script.
+- `bash experiments/scripts/run_readback_tierc_smoke.sh`
+  - Fast Suite-B smoke: short Tier C wrapper run + packet verifier (checks `tierC_scores.json` / `scores_B.json` contract).
+- `bash experiments/scripts/run_readback_frg_suites_matrix_smoke.sh`
+  - Cross-version smoke for FRG suites A/B (`v12-cuda..v16-cuda`) on tiny envelope with packet verification.
+- `bash experiments/scripts/run_readback_iteration3_tierA.sh`
+  - Tier A counterfactual snapshot diagnostics.
+- `bash experiments/scripts/run_readback_iteration4_tierB.sh`
+  - Tier B paired-trajectory audit packet.
+- `bash experiments/scripts/run_readback_iteration6_matrix.sh`
+  - Cross-version matrix packet + fingerprint report.
+- `python experiments/scripts/validate_landscape_spec.py`
+  - Validate Paper-15 `LandscapeSpec` v1 files.
+- `python experiments/scripts/build_coherence_landscape.py --spec ... --nx ... --ny ... --dx ... --out ...`
+  - Compile a `LandscapeSpec` into `init_field.npz` + `meta.json` (optional debug preview).
+- `python experiments/scripts/check_landscape_detectability.py --init-field ... --spec ... --family cell-<n> --strict`
+  - Enforce pre-run primitive detectability gate and write `detectability_report.json`.
+- `python experiments/scripts/analyze_landscape_k_terms.py --init-field ... --spec ... --out ... [--strict]`
+  - Compute offline `K`-proxy diagnostics (`lambda/xi/(optional zeta)`), hotspot fractions, and `xi`-to-ridge overlap metrics.
+- `bash experiments/scripts/run_landscape_iteration2_build_pack.sh`
+  - Build and gate canonical `Cell-0..Cell-4` compiled packs.
+- `bash experiments/scripts/run_landscape_iteration3_loader_smoke.sh`
+  - Verify loader parity (`default == --init-mode blob`) and field-init smoke across `v12`..`v16`.
+- `bash experiments/scripts/run_landscape_iteration4_k_diagnostics.sh`
+  - Build canonical `Cell-0..Cell-4` artifacts and run strict offline `K` diagnostics with summary TSV output.
+- `bash experiments/scripts/run_landscape_iteration5_efficacy_pack.sh`
+  - Run aligned Tier-B readback sweeps for `blob` and compiled `Cell-0..Cell-4`, then emit a comparison pack.
+- `python experiments/scripts/summarize_landscape_efficacy.py --runs-root ... --thresholds-json ... --out-dir ...`
+  - Build stable comparison artifacts (`comparison_metrics.tsv`, `comparison_summary.json/md`, and side-by-side panel).
+- `python experiments/scripts/summarize_seed_robustness.py --runs-root ... [--thresholds-json ...] [--out-dir ...]`
+  - Aggregate multi-seed robustness packs with strict-vs-loose diagnostics and per-gate strict failure counts.
+- `python experiments/scripts/check_readback_frg_suite_migration.py --before-root ... --after-root ... [--seed ...]`
+  - Compare before/after TierB packets for legacy-key compatibility and Suite-A contract fields.
+- `bash experiments/scripts/run_landscape_iteration1_baselines.sh`
+  - Freeze baseline comparison envelope for Paper-15 Iteration 1.
+- `bash experiments/scripts/run_landscape_agent_request.sh --mode ... --input-type ... --input-path ... --nx ... --ny ... --dx ... [--steps ...]`
+  - One-command wrapper for Paper-15 agent requests (visualize or analyze from spec/init-field), aligned with `experiments/papers/15H-CoherenceLandscape-AgenticGuide.md`.
+
+Paper-20 (`v20_*`) key scripts:
+- `python experiments/scripts/v20_section1_contracts.py {inventory,feature-contract,feature-smoke,feature-manifest} ...`
+  - Paper-20 Section-1 telemetry inventory + feature-contract surfaces.
+- `python experiments/scripts/v20_section5a_basin_cards.py {build-skeleton,build-enabled} ...`
+  - Paper-20 Section-5 basin-card scaffolding/enabled artifacts.
+- `python experiments/scripts/v20_section6c_perturb_tranche.py {run-tranche,run-standard-tranche} ...`
+  - Paper-20 Section-6 perturb tranche execution paths.
+- `python experiments/scripts/v20_section9a_synthesis.py build-skeleton ...`
+  - Paper-20 Section-9 cross-landscape synthesis artifacts.
+- `python experiments/scripts/v20_section10b_final_closeout.py build-final ...`
+  - Paper-20 final closeout package generator.
+- `python experiments/scripts/v20_output_hygiene.py {list,write-manifest} ...`
+  - Paper-20 output-root hygiene + manifest writer.
+
+Paper-21 (`v21_*`) key scripts:
+- `python experiments/scripts/v21_section1_compat_contract.py {emit-contract,run-gate} ...`
+  - Section-1 compatibility contract and packet/report gate.
+- `python experiments/scripts/v21_section6_levelb_split_report.py build-report ...`
+  - Section-6 Level-B effective-split report scaffold.
+- `python experiments/scripts/v21_section8_claim_lane_boundary.py build-report ...`
+  - Section-8 claim-lane boundary gate (deferred lane hard lock).
+- `python experiments/scripts/v21_cross_section_seal_gate.py --section8-seal-report ... --section9-followon-report ... --section11-closeout-report ... --section8-followon-boundary-report ... --out-dir ...`
+  - S40 cross-section seal gate.
+- `python experiments/scripts/v21_paper20_integrity_freeze_check.py --lock ... --out-dir ...`
+  - S41 Paper-20 canonical integrity freeze check.
+- `python experiments/scripts/v21_section42_e2e_consumer_replay.py --fresh-hook-stream ... --section1-gate-report ... --section7-compat-report ... --out-dir ...`
+  - S42 end-to-end consumer replay witness.
+- `python experiments/scripts/v21_final_determinism_audit.py --pair label:path_a:path_b ... --projection-id v21_determinism_projection_v1 --out-dir ...`
+  - S43 determinism audit on declared semantic projection.
+- `python experiments/scripts/v21_paper21a_final_seal.py --s40-report ... --s41-report ... --s42-report ... --s43-report ... --s8-seal-report ... --s9-seal-report ... --out-dir ...`
+  - S44 final seal aggregation report.
+- `python experiments/scripts/v21_output_hygiene.py {list,write-manifest,family-audit} ...`
+  - Paper-21 output-root hygiene, manifest writer, and family/provenance audit.
+- `python experiments/scripts/run_v21_readback_persistence_controls.py --run-id ... --sim-script simulations/active/simulation-v21-cuda.py ...`
+  - Wrapper alias for readback persistence controls using the `v21` simulator lane.
+- `python experiments/scripts/run_v19_readback_persistence_controls.py --run-id ... --sim-script simulations/active/simulation-v21-cuda.py ...`
+  - Retained legacy wrapper for compatibility/historical workflows; prefer `run_v21_*` for new work. Provenance fields (`sim_family`, `sim_script`) remain authoritative.
+
+Paper-20 complete current script inventory (alphabetical):
+- `experiments/scripts/v20_anchor_sensitivity_dt_context_build.py`
+- `experiments/scripts/v20_anchor_sensitivity_dt_context_enrich.py`
+- `experiments/scripts/v20_dt_collapse_confidence_layer.py`
+- `experiments/scripts/v20_dt_collapse_context.py`
+- `experiments/scripts/v20_dt_collapse_coupling.py`
+- `experiments/scripts/v20_dt_collapse_hypothesis_assessment.py`
+- `experiments/scripts/v20_dt_collapse_hypothesis_robustness.py`
+- `experiments/scripts/v20_dt_collapse_lens.py`
+- `experiments/scripts/v20_dt_collapse_meta_synthesis.py`
+- `experiments/scripts/v20_dt_collapse_phenomenology_synthesis.py`
+- `experiments/scripts/v20_guardrails.py`
+- `experiments/scripts/v20_output_hygiene.py`
+- `experiments/scripts/v20_section10a_interim_closeout.py`
+- `experiments/scripts/v20_section10b_final_closeout.py`
+- `experiments/scripts/v20_section1_contracts.py`
+- `experiments/scripts/v20_section2_clustering.py`
+- `experiments/scripts/v20_section2b_thresholds.py`
+- `experiments/scripts/v20_section3a_guardrailA.py`
+- `experiments/scripts/v20_section3b_guardrailB.py`
+- `experiments/scripts/v20_section3c_guardrailC.py`
+- `experiments/scripts/v20_section4a_noisefloor_skeleton.py`
+- `experiments/scripts/v20_section5a_basin_cards.py`
+- `experiments/scripts/v20_section6a_perturb_scaffold.py`
+- `experiments/scripts/v20_section6b_replay_evidence.py`
+- `experiments/scripts/v20_section6c_perturb_tranche.py`
+- `experiments/scripts/v20_section7a_skeleton.py`
+- `experiments/scripts/v20_section7b_populated.py`
+- `experiments/scripts/v20_section8a_sci_skeleton.py`
+- `experiments/scripts/v20_section9a_synthesis.py`
+- `experiments/scripts/v20_section9b_predictive_loo.py`
+
+Paper-21 complete current script inventory (alphabetical; `v21_*` + retained compatibility wrapper):
+- `experiments/scripts/run_v19_readback_persistence_controls.py`
+- `experiments/scripts/run_v21_readback_persistence_controls.py`
+- `experiments/scripts/v21_cross_section_seal_gate.py`
+- `experiments/scripts/v21_dt_collapse_routeb_evaluability.py`
+- `experiments/scripts/v21_dt_collapse_routeb_window_stability.py`
+- `experiments/scripts/v21_final_determinism_audit.py`
+- `experiments/scripts/v21_guardrails.py`
+- `experiments/scripts/v21_output_hygiene.py`
+- `experiments/scripts/v21_paper20_integrity_freeze_check.py`
+- `experiments/scripts/v21_paper21a_final_seal.py`
+- `experiments/scripts/v21_section11_closeout_snapshot.py`
+- `experiments/scripts/v21_section11_performance_baseline_smoke.py`
+- `experiments/scripts/v21_section1_compat_contract.py`
+- `experiments/scripts/v21_section2_runner_audit.py`
+- `experiments/scripts/v21_section3_spark_path_inventory.py`
+- `experiments/scripts/v21_section3a_formula_parameterization.py`
+- `experiments/scripts/v21_section3a_gate_status.py`
+- `experiments/scripts/v21_section3a_parameter_effect_witness.py`
+- `experiments/scripts/v21_section3a_parameter_effect_witness_dt.py`
+- `experiments/scripts/v21_section3a_slope_softness_probe.py`
+- `experiments/scripts/v21_section42_e2e_consumer_replay.py`
+- `experiments/scripts/v21_section4_semantic_naming_audit.py`
+- `experiments/scripts/v21_section5_levela_diagnostics.py`
+- `experiments/scripts/v21_section6_levelb_split_report.py`
+- `experiments/scripts/v21_section6_summary_coherence_gate.py`
+- `experiments/scripts/v21_section7_consumer_compat.py`
+- `experiments/scripts/v21_section8_claim_lane_boundary.py`
+- `experiments/scripts/v21_section8_seal.py`
+- `experiments/scripts/v21_section9_critical_point_scope.py`
+- `experiments/scripts/v21_section9_followon_precondition.py`
+- `experiments/scripts/v21_section9_levelc_bridge_scope.py`
+- `experiments/scripts/v21_section9_seal.py`
+- `experiments/scripts/v21_section9_split_certification_feasibility.py`
+- `experiments/scripts/v21_section9_topology_transition_scope.py`

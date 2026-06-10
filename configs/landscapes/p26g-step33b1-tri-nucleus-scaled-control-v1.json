@@ -1,0 +1,218 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26G Step 33B1 Tri-Nucleus Scaled Control v1",
+    "author": "Paper-26G Step-33B tri-nucleus ablation",
+    "date": "2026-05-09",
+    "description": "Tri-nucleus retained-control ablation derived from 30AC. It asks whether the stable one-nucleus 30AC retained unit can be multiplied into three smaller nucleus-like units inside one shared cell envelope before adding any cell-4 organelle, route, valley, or junction structure. Each nucleus core is scaled so three cores have approximately the same total area as the single 30AC nucleus.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "tri_nucleus_shared_cell_carrier",
+      "parent": null,
+      "center": [0.5, 0.5],
+      "radius": 0.35,
+      "coherence": 0.748
+    },
+    {
+      "type": "ridge",
+      "name": "tri_nucleus_compliant_outer_cell_membrane",
+      "parent": "tri_nucleus_shared_cell_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.35,
+      "outer_radius": 0.392,
+      "interior_coherence": 0.748,
+      "exterior_coherence": 0.19,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.02,
+      "orientation_deg": 18.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "scaled_nucleus_west",
+      "parent": "tri_nucleus_shared_cell_carrier",
+      "center": [0.43, 0.46],
+      "radius": 0.064,
+      "coherence": 0.824
+    },
+    {
+      "type": "ridge",
+      "name": "scaled_nucleus_west_hard_membrane",
+      "parent": "scaled_nucleus_west",
+      "ridge_type": "boundary",
+      "inner_radius": 0.064,
+      "outer_radius": 0.082,
+      "interior_coherence": 0.98,
+      "exterior_coherence": 0.82,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.002,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "scaled_nucleus_west_pressure_buffer",
+      "parent": "scaled_nucleus_west",
+      "ridge_type": "internal",
+      "inner_radius": 0.082,
+      "outer_radius": 0.14,
+      "interior_coherence": 0.82,
+      "exterior_coherence": 0.784,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.002,
+      "orientation_deg": 4.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "scaled_nucleus_east",
+      "parent": "tri_nucleus_shared_cell_carrier",
+      "center": [0.57, 0.46],
+      "radius": 0.064,
+      "coherence": 0.824
+    },
+    {
+      "type": "ridge",
+      "name": "scaled_nucleus_east_hard_membrane",
+      "parent": "scaled_nucleus_east",
+      "ridge_type": "boundary",
+      "inner_radius": 0.064,
+      "outer_radius": 0.082,
+      "interior_coherence": 0.98,
+      "exterior_coherence": 0.82,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.002,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "scaled_nucleus_east_pressure_buffer",
+      "parent": "scaled_nucleus_east",
+      "ridge_type": "internal",
+      "inner_radius": 0.082,
+      "outer_radius": 0.14,
+      "interior_coherence": 0.82,
+      "exterior_coherence": 0.784,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.002,
+      "orientation_deg": -4.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "scaled_nucleus_north",
+      "parent": "tri_nucleus_shared_cell_carrier",
+      "center": [0.5, 0.595],
+      "radius": 0.064,
+      "coherence": 0.824
+    },
+    {
+      "type": "ridge",
+      "name": "scaled_nucleus_north_hard_membrane",
+      "parent": "scaled_nucleus_north",
+      "ridge_type": "boundary",
+      "inner_radius": 0.064,
+      "outer_radius": 0.082,
+      "interior_coherence": 0.98,
+      "exterior_coherence": 0.82,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.002,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "scaled_nucleus_north_pressure_buffer",
+      "parent": "scaled_nucleus_north",
+      "ridge_type": "internal",
+      "inner_radius": 0.082,
+      "outer_radius": 0.14,
+      "interior_coherence": 0.82,
+      "exterior_coherence": 0.784,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.002,
+      "orientation_deg": 8.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "shared_circularized_cytoplasmic_pressure_shell",
+      "parent": "tri_nucleus_shared_cell_carrier",
+      "ridge_type": "internal",
+      "inner_radius": 0.225,
+      "outer_radius": 0.315,
+      "interior_coherence": 0.78,
+      "exterior_coherence": 0.746,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.0,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "shared_outer_pressure_compliance_sheath",
+      "parent": "tri_nucleus_shared_cell_carrier",
+      "ridge_type": "internal",
+      "inner_radius": 0.315,
+      "outer_radius": 0.366,
+      "interior_coherence": 0.72,
+      "exterior_coherence": 0.69,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.015,
+      "orientation_deg": 30.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    }
+  ]
+}

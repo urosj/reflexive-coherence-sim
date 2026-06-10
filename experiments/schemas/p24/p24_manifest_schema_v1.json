@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_manifest_schema_v1",
+  "title": "p24_manifest_schema_v1",
+  "description": "Schema for P24 campaign manifest and lineage hash surface.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "campaign_id",
+    "generated_at_utc",
+    "campaign_completion_status",
+    "fail_closed_reason_codes",
+    "input_roots",
+    "evidence_roots",
+    "output_files",
+    "startup_packet_hash",
+    "policy_bundle_hash",
+    "window_profile_id",
+    "checkpoint_profile_id",
+    "window_checkpoint_coverage_digest",
+    "runtime_enum_lock_policy_id",
+    "runtime_enum_mapping_table_hashes",
+    "comparator_package_id",
+    "comparator_parity_report_digest",
+    "search_budget_profile_id",
+    "expansion_trace_digest",
+    "branch_summary_digest",
+    "prior_source_ids",
+    "policy_ids",
+    "schema_ids",
+    "rows_digests"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p24_manifest_schema_v1"
+    },
+    "policy_id": {"type": "string"},
+    "campaign_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "authoritativeness": {
+      "type": "string",
+      "enum": [
+        "authoritative_campaign",
+        "non_authoritative_probe"
+      ]
+    },
+    "campaign_conversion_required": {"type": "boolean"},
+    "rerun_under_campaign_required": {"type": "boolean"},
+    "probe_mode_non_authoritative_flag": {"type": "boolean"},
+    "probe_verdict_policy": {
+      "type": "string",
+      "enum": [
+        "authoritative_verdict_rows",
+        "verdict_rows_omitted",
+        "non_authoritative_probe_result_forced"
+      ]
+    },
+    "authoritative_ladder_claims_blocked": {"type": "boolean"},
+    "campaign_completion_status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "partial_fail_closed",
+        "failed_preflight"
+      ]
+    },
+    "fail_closed_reason_codes": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "input_roots": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "evidence_roots": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "output_files": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "startup_packet_hash": {"type": "string"},
+    "policy_bundle_hash": {"type": "string"},
+    "window_profile_id": {"type": "string"},
+    "checkpoint_profile_id": {"type": "string"},
+    "window_checkpoint_coverage_digest": {"type": "string"},
+    "runtime_enum_lock_policy_id": {"type": "string"},
+    "runtime_enum_mapping_table_hashes": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "comparator_package_id": {"type": "string"},
+    "comparator_parity_report_digest": {"type": "string"},
+    "search_budget_profile_id": {"type": "string"},
+    "expansion_trace_digest": {"type": "string"},
+    "branch_summary_digest": {"type": "string"},
+    "prior_source_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "policy_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "schema_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "rows_digests": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

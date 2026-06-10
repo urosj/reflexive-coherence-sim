@@ -1,0 +1,143 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "candidate_surfaces_tested": true,
+    "matched_controls_present": true,
+    "no_cuda_run_required": true,
+    "source_53a_has_candidates": true,
+    "source_53a_loaded": true,
+    "transitions_loaded": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 53B tests whether the 53A event-local surfaces are discriminants.\n\n53A found domain/homeostat update rows and split-eligibility onset rows as\ncandidate event surfaces. 53B does not promote those candidates by name. It\ncompares each event surface against neighboring non-event transitions from the\nsame native trajectory. A surface is useful only if it separates event windows\nfrom matched controls; otherwise it is another broad proxy.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "interpretation": "53B tests whether event-local surfaces separate from neighboring non-event transitions. Periodic event surfaces must be composed with another axis before they can guide CUDA.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "If no single event surface is sufficient, combine domain cadence, split-onset, and closure-birth observations into a minimal composite event-local generator class before any CUDA.",
+      "step_id": "53C",
+      "title": "Composite Event-Local Generator Reframing"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "event_local_discriminant_candidate_found",
+    "surface_discriminants": [
+      {
+        "ca1_overlap_steps": [
+          150
+        ],
+        "control_count": 28,
+        "control_mean_carrier_expansion_delta": 0.07838284014906244,
+        "control_mean_context_change_norm": 0.09104403462844712,
+        "control_steps": [
+          40,
+          45,
+          55,
+          60,
+          90,
+          95,
+          105,
+          110,
+          140,
+          145,
+          155,
+          160,
+          190,
+          195,
+          205,
+          210,
+          240,
+          245,
+          255,
+          260,
+          290,
+          295,
+          305,
+          310,
+          340,
+          345,
+          355,
+          360
+        ],
+        "event_count": 7,
+        "event_mean_carrier_expansion_delta": -0.19311133193462418,
+        "event_mean_context_change_norm": 0.19231313779172654,
+        "event_minus_control_carrier_expansion_delta": -0.27149417208368665,
+        "event_minus_control_context_change_norm": 0.10126910316327942,
+        "event_steps": [
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          350
+        ],
+        "event_to_control_context_change_ratio": 2.1123090444811794,
+        "kind": "domain_homeostat",
+        "late_overlap_steps": [
+          300
+        ],
+        "row_class": "periodic_event_surface_discriminant_candidate_needs_composition",
+        "source_surface_classification": "candidate_event_local_generator_surface",
+        "surface_id": "domain_homeostat_update"
+      },
+      {
+        "ca1_overlap_steps": [
+          150
+        ],
+        "control_count": 12,
+        "control_mean_carrier_expansion_delta": 0.07330785458861035,
+        "control_mean_context_change_norm": 0.07208738579709623,
+        "control_steps": [
+          60,
+          65,
+          75,
+          80,
+          140,
+          145,
+          155,
+          160,
+          250,
+          255,
+          265,
+          270
+        ],
+        "event_count": 3,
+        "event_mean_carrier_expansion_delta": -0.09082953187409377,
+        "event_mean_context_change_norm": 0.1179118088889068,
+        "event_minus_control_carrier_expansion_delta": -0.16413738646270412,
+        "event_minus_control_context_change_norm": 0.045824423091810576,
+        "event_steps": [
+          70,
+          150,
+          260
+        ],
+        "event_to_control_context_change_ratio": 1.6356788026797393,
+        "kind": "appendix_c_split",
+        "late_overlap_steps": [
+          260
+        ],
+        "row_class": "event_surface_discriminant_candidate",
+        "source_surface_classification": "candidate_event_local_generator_surface",
+        "surface_id": "split_eligibility_onset"
+      }
+    ]
+  },
+  "schema_name": "P30Step53BEventLocalCoupledContextDiscriminantSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53a_summary": "outputs/p30/step53a-event-local-generator-surface-inventory-v1/p30_step53a_event_local_generator_surface_inventory_summary.json",
+    "source_53a_transitions": "outputs/p30/step53a-event-local-generator-surface-inventory-v1/p30_step53a_event_local_generator_surface_inventory_transitions.jsonl"
+  },
+  "verdict": "step53b_event_local_discriminant_candidate_found_non_promoting"
+}

@@ -1,0 +1,35 @@
+{
+  "schema_id": "p24_verdict_rederivation_contract_schema_v1",
+  "policy_id": "p24_verdict_rederivation_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Require deterministic verdict re-derivation from emitted provenance payload.",
+  "intent": [
+    "Keep verdict rows independently re-derivable without hidden runner state.",
+    "Tie ladder claims to emitted stage digests and handoff provenance surfaces.",
+    "Fail closed when digest lineage or derivation parity breaks."
+  ],
+  "educational_notes": {
+    "why_this_exists": "P24 verdicts are overlays; this contract teaches how to re-derive them from artifacts rather than trusting runner code.",
+    "how_to_use": "Run a deterministic re-derivation check after campaign emission and record report path in logs.",
+    "what_not_to_do": "Do not accept ladder verdicts when digest linkage or provenance handoff cannot be reconstructed."
+  },
+  "contract": {
+    "deterministic_rederivation_required": true,
+    "rederivation_must_use_emitted_provenance_payload_only": true,
+    "required_checks": [
+      "stage_rows_present",
+      "profile_detected",
+      "input_row_digests_match_stage_rows",
+      "rederivation_flag_true",
+      "expected_ladder_matches_actual",
+      "verdict_digest_recomputed_match",
+      "verdict_digest_deterministic_repeat_match"
+    ],
+    "required_output_report": "p24_verdict_rederivation_check_report_v1.json",
+    "fail_closed_on_any_row_mismatch": true
+  }
+}

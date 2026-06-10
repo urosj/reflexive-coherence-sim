@@ -1,0 +1,119 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26G Family A10 Membrane-Only Cell-0 Control 30W v1",
+    "author": "Paper-26G Step-30W retained-control membrane-only fallback test",
+    "date": "2026-05-09",
+    "description": "Ablation/fallback follow-up to Steps 30T-30V. This candidate removes the nucleus and nuclear membrane entirely, preserving only a one-compartment cell-0-like interior with the pressure-buffered outer membrane/sheath geometry learned in the late 30* loop. It tests whether retained-control leakage is caused by nested nucleus geometry or by the outer cell/mass envelope itself. No daughter basins, route channels, localized counter-support, angular modulation, or flux are authored.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "membrane_only_cell_interior",
+      "parent": null,
+      "center": [0.5, 0.5],
+      "radius": 0.340,
+      "coherence": 0.760
+    },
+    {
+      "type": "ridge",
+      "name": "pressure_buffered_outer_cell_membrane",
+      "parent": "membrane_only_cell_interior",
+      "ridge_type": "boundary",
+      "inner_radius": 0.340,
+      "outer_radius": 0.384,
+      "interior_coherence": 0.760,
+      "exterior_coherence": 0.190,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.030,
+      "orientation_deg": 18.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "broad_cytoplasmic_pressure_damping_shell",
+      "parent": "membrane_only_cell_interior",
+      "ridge_type": "internal",
+      "inner_radius": 0.220,
+      "outer_radius": 0.304,
+      "interior_coherence": 0.760,
+      "exterior_coherence": 0.744,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.008,
+      "orientation_deg": 16.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "outer_cytoplasmic_compliance_gradient",
+      "parent": "membrane_only_cell_interior",
+      "ridge_type": "internal",
+      "inner_radius": 0.304,
+      "outer_radius": 0.330,
+      "interior_coherence": 0.744,
+      "exterior_coherence": 0.724,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.014,
+      "orientation_deg": 24.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "outer_pressure_compliance_sheath",
+      "parent": "membrane_only_cell_interior",
+      "ridge_type": "internal",
+      "inner_radius": 0.330,
+      "outer_radius": 0.366,
+      "interior_coherence": 0.720,
+      "exterior_coherence": 0.690,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.020,
+      "orientation_deg": 30.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    }
+  ]
+}

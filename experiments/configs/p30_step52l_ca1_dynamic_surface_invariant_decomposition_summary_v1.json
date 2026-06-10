@@ -1,0 +1,131 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "invariants_defined": true,
+    "source_52e_loaded": true,
+    "source_52f_loaded": true,
+    "source_52i_loaded": true,
+    "source_52j_loaded": true,
+    "source_52k_loaded": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 52L decomposes the CA1 dynamic surface after two rejected generator\nclasses.\n\n52E showed that broad body retention ejects the surface into early\nfield-rich/selector-weak rows. 52J showed that preserving the static support\nmask is still not enough: a core-to-shoulder mass reweighting erased the\nclassified prepare surface. Therefore CA1 is not just a mask geometry and not\njust a field-support amount. It is a coupled dynamic relation.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "ca1_bridge_reference": {
+      "component_class": "CA1_bridge_reproduced_without_CA2",
+      "field_focus_fraction": 0.8654675460721196,
+      "load_id": "52E_baseline_exact_c0_ring6_cap30",
+      "prepare_step": 190,
+      "selector_competence_decomposition": {
+        "joint_selector_competent": false,
+        "missing_selector_competence_axes": [
+          "bounded_amplitude",
+          "lobe_separation",
+          "signed_balance"
+        ],
+        "threshold_checks": {
+          "bounded_amplitude": false,
+          "lobe_separation": false,
+          "neck_distance": true,
+          "selector_score": true,
+          "signed_balance": false
+        },
+        "threshold_ratios": {
+          "lobe_separation_vs_required": 0.929773505489629,
+          "neck_distance_vs_allowed": 0.1227588262191156,
+          "pre_polarity_max_vs_allowed": 3.5540700360928676,
+          "selector_score_vs_required": 1.0568410097572565,
+          "signed_balance_vs_required": 0.9221235932907441
+        },
+        "values": {
+          "lobe_separation_px": 2.617474385747062,
+          "neck_distance_px": 0.41002673599995715,
+          "pre_polarity_max": 0.01900942246380173,
+          "selector_score": 0.197770895569401,
+          "signed_balance": 0.5601490250696375
+        }
+      },
+      "selector_competent": false,
+      "selector_fraction": 1.0568410097572565
+    },
+    "ca1_dynamic_surface_invariants": [
+      {
+        "invariant_id": "I0_static_support_footprint",
+        "lesson": "The exact support footprint matters, but preserving it is not sufficient.",
+        "status_after_52e": "violated_by_added_retention_body",
+        "status_after_52j": "preserved"
+      },
+      {
+        "invariant_id": "I1_mass_distribution_within_surface",
+        "lesson": "CA1 depends on internal mass distribution, not merely total mass or mask support.",
+        "status_after_52e": "violated_by_core_reduction_plus_retention_addition",
+        "status_after_52j": "violated_by_core_to_shoulder_reweighting"
+      },
+      {
+        "invariant_id": "I2_no_broad_body_support",
+        "lesson": "Broad support creates early field-rich selector-weak ejection rather than bridge preservation.",
+        "status_after_52e": "violated",
+        "status_after_52j": "preserved"
+      },
+      {
+        "invariant_id": "I3_temporal_maturation_phase",
+        "lesson": "The bridge is a temporal relation around step 190, not an arbitrary static object.",
+        "status_after_52e": "ejected_to_steps_1_10",
+        "status_after_52j": "classified_prepare_surface_absent"
+      },
+      {
+        "invariant_id": "I4_seedable_prepare_surface",
+        "lesson": "Semantic event telemetry alone is not the CA1 surface; seedable prepare records must survive.",
+        "status_after_52e": "baseline_has_seedable_ca1_reference",
+        "status_after_52j": "candidate_count_zero"
+      }
+    ],
+    "method_decision": "Do not run another support-addition or mass-reweighting contrast yet. The next useful object is the native baseline transition from CA1 at step 190 to selector competence at step 280.",
+    "next_step": {
+      "mode": "analysis_only_existing_baseline",
+      "purpose": "Observe the locked baseline transition before designing another generator.",
+      "step_id": "52M",
+      "title": "Native CA1-to-Selector Maturation Path Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning"
+    ],
+    "overall_class": "ca1_dynamic_surface_invariants_defined",
+    "rejected_generator_classes": [
+      {
+        "class": "retention_support_ejects_surface_to_early_field_rich_selector_weak_state",
+        "generator": "broad_body_retention",
+        "step": "52E/52F"
+      },
+      {
+        "class": "static_surface_preservation_without_dynamic_ca1_preservation",
+        "generator": "core_to_existing_shoulder_reweighting",
+        "step": "52J/52K"
+      }
+    ],
+    "static_contrast_contract": {
+      "mass_balanced_against_baseline": true,
+      "no_added_support_cells_beyond_baseline_union": true,
+      "no_retention_mask": true,
+      "same_core_mask_as_baseline": true,
+      "same_shoulder_mask_as_baseline": true,
+      "support_surface_change_expected": "none"
+    }
+  },
+  "schema_name": "P30Step52LCA1DynamicSurfaceInvariantDecompositionSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_52e_summary": "outputs/p30/step52e-fixed-phase-retention-contrast-v1/p30_step52e_fixed_phase_retention_contrast_summary.json",
+    "source_52f_summary": "outputs/p30/step52f-fixed-contrast-outcome-classifier-v1/p30_step52f_fixed_contrast_outcome_classifier_summary.json",
+    "source_52i_summary": "outputs/p30/step52i-surface-preserving-selector-resolution-design-v1/p30_step52i_surface_preserving_selector_resolution_design_summary.json",
+    "source_52j_summary": "outputs/p30/step52j-surface-preserving-selector-resolution-contrast-v1/p30_step52j_surface_preserving_selector_resolution_contrast_summary.json",
+    "source_52k_summary": "outputs/p30/step52k-selector-resolution-contrast-classifier-v1/p30_step52k_selector_resolution_contrast_classifier_summary.json"
+  },
+  "verdict": "step52l_ca1_dynamic_surface_invariants_defined_non_promoting"
+}

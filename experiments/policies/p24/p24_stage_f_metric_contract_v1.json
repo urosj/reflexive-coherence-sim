@@ -1,0 +1,87 @@
+{
+  "schema_id": "p24_stage_f_metric_contract_schema_v1",
+  "policy_id": "p24_stage_f_metric_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false,
+    "phase": "p24_search_program"
+  },
+  "purpose": "Contract-pinned ownership and derivation semantics for Stage-F long-horizon persistence/autonomy metrics.",
+  "intent": [
+    "Prevent runner-local drift in Stage-F long-horizon metric computation.",
+    "Make daughter-independence derivation auditable via explicit source fields and rule ids.",
+    "Force explicit insufficiency behavior when daughter-localization inputs are missing or ambiguous."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Stage F is where autonomy-like language can be overcalled if long-horizon metrics are ad hoc. This contract makes ownership explicit and teachable.",
+    "how_to_use": "Load this contract in the Stage-F runner, emit metric derivation rule ids with outputs, and fail closed when required source slices are absent.",
+    "what_not_to_do": "Do not substitute convenience heuristics without updating this contract and recording the change in 24D."
+  },
+  "contract": {
+    "stage_id": "F_strong_persistence_autonomy",
+    "metric_derivations": {
+      "long_horizon_observed_steps": {
+        "source_artifacts": ["p23_taxonomy_readout_rows_v1"],
+        "source_fields": ["step"],
+        "derivation_rule_id": "p24_stage_f_long_horizon_observed_steps_v1"
+      },
+      "daughter_body_count_supported": {
+        "source_artifacts": ["p23_taxonomy_readout_rows_v1"],
+        "source_fields": ["taxonomy_shape_class", "division_like_separation_audit_status"],
+        "derivation_rule_id": "p24_stage_f_daughter_body_count_supported_v1"
+      },
+      "daughter_independence_score": {
+        "source_artifacts": ["p23_persistence_remerge_summary_v1", "p23_daughter_localization_summary_v1"],
+        "source_fields": [
+          "persistent_rows",
+          "candidate_rows",
+          "steps_total",
+          "remerge_rate",
+          "persistent_with_remerge_late_default_non_level_c",
+          "localization_error_norm_mean_mean",
+          "soft_axis_alignment_cosine_abs_mean"
+        ],
+        "derivation_rule_id": "p24_stage_f_daughter_independence_score_v1"
+      },
+      "persistence_fraction": {
+        "source_artifacts": ["p23_persistence_remerge_summary_v1"],
+        "source_fields": ["persistent_rows", "candidate_rows", "steps_total"],
+        "derivation_rule_id": "p24_stage_f_persistence_fraction_v1"
+      },
+      "remerge_risk_flag": {
+        "source_artifacts": ["p23_persistence_remerge_summary_v1"],
+        "source_fields": ["remerge_rate", "persistent_with_remerge_late_default_non_level_c"],
+        "derivation_rule_id": "p24_stage_f_remerge_risk_flag_v1"
+      },
+      "persistence_window_observed_steps": {
+        "source_artifacts": ["p23_taxonomy_readout_rows_v1"],
+        "source_fields": ["step"],
+        "derivation_rule_id": "p24_stage_f_persistence_window_observed_steps_v1"
+      },
+      "daughter_localization_source_present_flag": {
+        "source_artifacts": ["p23_daughter_localization_summary_v1"],
+        "source_fields": ["localization_error_norm_mean_mean", "soft_axis_alignment_cosine_abs_mean"],
+        "derivation_rule_id": "p24_stage_f_daughter_localization_source_present_flag_v1"
+      },
+      "daughter_localization_ambiguous_flag": {
+        "source_artifacts": ["p23_daughter_localization_summary_v1"],
+        "source_fields": ["localization_error_norm_mean_mean", "soft_axis_alignment_cosine_abs_mean"],
+        "derivation_rule_id": "p24_stage_f_daughter_localization_ambiguous_flag_v1"
+      }
+    },
+    "daughter_independence_formula": {
+      "weights": {
+        "persistence_fraction": 0.45,
+        "localization_alignment": 0.35,
+        "localization_error_margin": 0.2
+      },
+      "remerge_penalty": 0.2,
+      "clamp_range": [0.0, 1.0],
+      "notes": "Diagnostic-only score. Stage-gate predicates remain authoritative for pass/downgrade/insufficient outcomes."
+    },
+    "insufficient_reason_codes": {
+      "daughter_localization_missing": "F_DAUGHTER_LOCALIZATION_INPUT_MISSING_OR_AMBIGUOUS"
+    }
+  }
+}

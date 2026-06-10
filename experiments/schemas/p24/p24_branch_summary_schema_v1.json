@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_branch_summary_schema_v1",
+  "title": "p24_branch_summary_schema_v1",
+  "description": "Schema for branch-level search budget outcomes (deepen/rollback/freeze/close decisions).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "campaign_id",
+    "generated_at_utc",
+    "search_budget_profile_id",
+    "branch_status_counts",
+    "stop_trigger_counts",
+    "rollback_event_count",
+    "frozen_band_ids",
+    "exhausted_branch_count",
+    "summary_digest"
+  ],
+  "properties": {
+    "schema_id": {"type": "string", "const": "p24_branch_summary_schema_v1"},
+    "policy_id": {"type": "string"},
+    "campaign_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "search_budget_profile_id": {"type": "string"},
+    "branch_status_counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer"}
+    },
+    "stop_trigger_counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer"}
+    },
+    "rollback_event_count": {"type": "integer"},
+    "frozen_band_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "exhausted_branch_count": {"type": "integer"},
+    "summary_digest": {"type": "string"}
+  }
+}

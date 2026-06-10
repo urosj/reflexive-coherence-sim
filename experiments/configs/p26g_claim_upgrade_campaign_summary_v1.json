@@ -1,0 +1,106 @@
+{
+  "schema_name": "P26GClaimUpgradeCampaignSummary",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26g_step_30",
+  "summary_id": "p26g_claim_upgrade_campaign_summary_v1",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "active_family": "family_a4_anchor_persistence",
+  "baseline_validation_ref": "experiments/configs/p26g_family_a4_anchor_validation_campaign_summary_v1.json",
+  "campaign_manifest_ref": "outputs/p26/p26g-step30-a4-anchor-p20-robustness-v1/campaign_manifest.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "grid": {
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1
+  },
+  "steps": 600,
+  "seeds": [2701, 2702, 2703],
+  "lanes": ["control", "positive", "holdout"],
+  "perturbations": [-0.025, 0.05],
+  "run_count": 18,
+  "all_runs_passed": true,
+  "runtime_scope": {
+    "topology_changed": false,
+    "c0_amplitude_only_perturbation": true,
+    "appendix_c_event_action_split_gates_same_as_step19_2": true,
+    "v_guard_claim_gate_enabled": true,
+    "solver_or_detector_semantics_changed": false
+  },
+  "perturbation_results": {
+    "minus025": {
+      "perturbation": -0.025,
+      "seed_results": {
+        "2701": {
+          "control": {"event": 0.006666666666666667, "action": 0.0, "split": 0.0},
+          "positive": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive_minus_holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "seed_gate_pass": false
+        },
+        "2702": {
+          "control": {"event": 0.01, "action": 0.008333333333333333, "split": 0.008333333333333333},
+          "positive": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive_minus_holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "seed_gate_pass": false
+        },
+        "2703": {
+          "control": {"event": 0.006666666666666667, "action": 0.0016666666666666668, "split": 0.0016666666666666668},
+          "positive": {"event": 0.06166666666666667, "action": 0.035, "split": 0.035},
+          "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive_minus_holdout": {"event": 0.06166666666666667, "action": 0.035, "split": 0.035},
+          "seed_gate_pass": false
+        }
+      },
+      "positive_beats_holdout_seed_count": 0,
+      "candidate_support_pass": false,
+      "control_leakage_seeds": ["2701", "2702", "2703"],
+      "diagnosis": "Negative amplitude perturbation opens control detector activity and suppresses positive event/action/split for seeds 2701 and 2702."
+    },
+    "plus050": {
+      "perturbation": 0.05,
+      "seed_results": {
+        "2701": {
+          "control": {"event": 0.01, "action": 0.005, "split": 0.005},
+          "positive": {"event": 0.09833333333333333, "action": 0.015, "split": 0.015},
+          "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive_minus_holdout": {"event": 0.09833333333333333, "action": 0.015, "split": 0.015},
+          "seed_gate_pass": false
+        },
+        "2702": {
+          "control": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive": {"event": 0.08, "action": 0.01, "split": 0.01},
+          "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive_minus_holdout": {"event": 0.08, "action": 0.01, "split": 0.01},
+          "seed_gate_pass": true
+        },
+        "2703": {
+          "control": {"event": 0.0033333333333333335, "action": 0.0, "split": 0.0},
+          "positive": {"event": 0.06666666666666667, "action": 0.011666666666666667, "split": 0.011666666666666667},
+          "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+          "positive_minus_holdout": {"event": 0.06666666666666667, "action": 0.011666666666666667, "split": 0.011666666666666667},
+          "seed_gate_pass": false
+        }
+      },
+      "positive_beats_holdout_seed_count": 1,
+      "candidate_support_pass": false,
+      "control_leakage_seeds": ["2701", "2703"],
+      "diagnosis": "Positive amplitude perturbation preserves positive-over-holdout discrimination but introduces control leakage on seeds 2701 and 2703."
+    }
+  },
+  "step30_gate_review": {
+    "p20_robustness_does_not_reverse_positive_vs_holdout_discrimination": false,
+    "p20_robustness_does_not_introduce_material_control_leakage": false,
+    "candidate_support_review_ready": false,
+    "step31_allowed": false,
+    "classification": "claim_upgrade_blocked_by_control_leakage",
+    "secondary_blocker": "claim_upgrade_blocked_by_geometry_loading_brittleness",
+    "interpretation": "A4 anchor-persistence is strong at baseline but not robust under the declared minimal P20 amplitude perturbation panel. The +5% branch keeps positive evidence but leaks control; the -2.5% branch leaks control and suppresses positive evidence for two seeds."
+  },
+  "non_claims": [
+    "Step 30 does not invalidate the Step 29-D baseline result.",
+    "Step 30 blocks claim-upgrade progression for this artifact set because the perturbation panel fails retained-control and robustness criteria.",
+    "No detector, solver, topology, runtime-gate, or Paper-25 claim-boundary change was introduced."
+  ]
+}

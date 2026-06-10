@@ -1,0 +1,433 @@
+{
+  "schema_id": "p29_step5_control_policy_v1",
+  "schema_version": 1,
+  "paper_id": "P29",
+  "step_id": "5",
+  "generated_at_utc": "2026-05-13T00:00:00Z",
+  "purpose": "Lock the Paper 29 control policy before report-contract, runner, replay, analyzer, or CUDA execution work.",
+  "depends_on": {
+    "step3_inventory": "experiments/configs/p29_step3_p28_qualified_target_inventory_v1.json",
+    "step4_perturbation_protocol": "experiments/configs/p29_step4_perturbation_exposure_protocol_v1.json"
+  },
+  "target_stack": {
+    "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+    "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "primary_target_region": "east_organelle_pressure_baffle",
+    "companion_target_region": "east_organelle_moderate_membrane",
+    "perturbation_id": "P29_P1_source_anchored_east_organelle_pressure_baffle_support_load_v1",
+    "seeds": [
+      2701,
+      2702,
+      2703
+    ]
+  },
+  "control_set": {
+    "no_exposure_control": {
+      "control_id": "P29_C0_no_exposure_same_elapsed_E1_v1",
+      "purpose": "Separate exposure-induced state change from ordinary E1 runtime drift.",
+      "definition": "Run S0 under the same E1 envelope for the same elapsed 600 steps with no perturbation.",
+      "elapsed_time_policy": {
+        "run_steps": 600,
+        "matches_step4_schedule": "P_at_S0 exposure/recovery through S1 capture",
+        "comparison_checkpoint": "step600",
+        "window_alignment": "C0 step600 is compared against S1 step600 for G0 drift-corrected state-aftereffect checks."
+      },
+      "matched_fields": [
+        "source_family",
+        "seed",
+        "runtime_envelope",
+        "run_steps",
+        "readback_cadence",
+        "checkpoint_policy"
+      ],
+      "forbidden_changes": [
+        "source geometry",
+        "domain/homeostasis policy",
+        "detector thresholds",
+        "readback cadence",
+        "claim gates"
+      ],
+      "supports": [
+        "G0 state-aftereffect baseline",
+        "drift control for G1/G2"
+      ],
+      "does_not_support": [
+        "G4 active-null replication"
+      ]
+    },
+    "sham_perturbation_control": {
+      "control_id": "P29_C1_sham_source_anchored_non_target_support_load_v1",
+      "purpose": "Test whether an input-like pulse causes global response changes without engaging the target geometry.",
+      "definition": "Apply the same fixed absolute pulse mass, duration, and init-field timing as P1 to a source-defined non-target mask that has zero target overlap and no P28 target qualification.",
+      "target_engagement_audit": {
+        "target_overlap_fraction_required": 0.0,
+        "target_received_pulse_mass_required": 0.0,
+        "target_immediate_response_threshold": "defined_in_step6_report_contract_or_step8_analyzer",
+        "claim_rule": "If the sham pulse measurably engages the target above the declared threshold, it is not a valid sham for G1/G2 input-control interpretation."
+      },
+      "mask_selection_order": [
+        "same-run non-target background/support mask with zero overlap to target regions",
+        "opposite-side non-qualified organelle component if it is not selected as the active-null comparator for that row",
+        "fallback shifted/local mask only as G3-or-lower diagnostic"
+      ],
+      "same_as_P1": [
+        "pulse_mass",
+        "duration",
+        "start_step",
+        "runtime_envelope",
+        "readback_cadence",
+        "source-coordinate anchoring policy"
+      ],
+      "blocked_if": [
+        "target overlap is nonzero above tolerance",
+        "pulse mass is retuned after target-run inspection",
+        "sham region passes the target geometry qualification gate"
+      ],
+      "supports": [
+        "input-control evidence for G1/G2"
+      ],
+      "does_not_support": [
+        "G4 active-null replication unless it also passes active-null activity and failed-geometry rules"
+      ]
+    },
+    "reset_replay_control": {
+      "control_id": "P29_C2_reset_replay_P_at_S0_v1",
+      "purpose": "Separate aftereffect claims from determinism/noise or run-to-run drift.",
+      "definition": "Rerun P@S0 from the same S0, same perturbation, same envelope, same seed policy, and same readback settings.",
+      "matched_fields": [
+        "S0 init field",
+        "perturbation id",
+        "pulse mass",
+        "target mask hash",
+        "runtime envelope",
+        "seed policy",
+        "readback cadence"
+      ],
+      "interpretation": {
+        "low_reset_variance": "P@S0 versus P@S1 differences can be interpreted against a stable replay baseline.",
+        "high_reset_variance": "G1+ response-aftereffect claims are downgraded or blocked until variance is explained."
+      },
+      "variance_policy": {
+        "metric": "normalized_response_difference_between_independent_P_at_S0_replays",
+        "acceptable_variance_threshold": 0.05,
+        "downgrade_threshold": 0.10,
+        "block_threshold": 0.15,
+        "aggregation": "max_over_reported_G1_G6_metrics",
+        "note": "Thresholds are conservative placeholders for Step 6 schema fields; analyzer-specific metrics may add stricter thresholds but not looser ones without a new policy artifact."
+      },
+      "blocked_until": [
+        "Step 7 runner/replay harness exists"
+      ]
+    },
+    "shifted_local_null_control": {
+      "control_id": "P29_C3a_shifted_local_null_region_v1",
+      "purpose": "Support G3 region-specific aftereffect checks without active-null authority.",
+      "definition": "Use same-shape or same-area masks shifted or locally displaced from the target region while preserving source-family, envelope, seed, response window, and readback cadence.",
+      "construction_rules": [
+        "same or explicitly recorded mask area",
+        "zero target overlap above tolerance",
+        "same sampled step and response window",
+        "same metric extraction path as target",
+        "predeclared shift or local displacement rule before inspecting P29 outcome"
+      ],
+      "authority": "G3_only",
+      "does_not_support": [
+        "G4 active-null replicated aftereffect",
+        "G5/G6 selected-region promotion without active-null replication"
+      ],
+      "blocked_if": [
+        "shift selected post-hoc after outcome inspection",
+        "target overlap fraction exceeds 0.01",
+        "mask extraction method differs from target without exploratory downgrade"
+      ]
+    },
+    "active_null_region_control": {
+      "control_id": "P29_C3_active_null_same_run_geometry_unqualified_v1",
+      "purpose": "Test whether target aftereffects are specific to geometry-qualified regions rather than merely where flux/readback activity occurs.",
+      "definition": "Compare target-region aftereffect metrics against same-run, same-envelope, same-seed active regions that are flux/readback-active, non-overlapping, comparable in area, and failed geometry qualification or failed the target gate.",
+      "authority": "required_for_G4_plus",
+      "candidate_source_refs": [
+        "experiments/configs/p28_step24_active_null_replication_summary_v1.json",
+        "experiments/configs/p28_step44_l2_tensor_refinement_summary_v1.json",
+        "experiments/configs/p28_step45_l2t_report_layer_decision_v1.json"
+      ],
+      "target_to_candidate_active_nulls": {
+        "east_organelle_pressure_baffle": {
+          "primary": [
+            {
+              "region_id": "west_organelle_pressure_baffle",
+              "activity_required": "pass",
+              "non_overlap_required": "pass",
+              "area_ratio_class_required": "strict_preferred_or_relaxed_exploratory",
+              "failed_geometry_or_target_gate_required": true,
+              "failed_gate_id": "p28_step24_active_null_failed_geometry_qualification"
+            },
+            {
+              "region_id": "south_organelle_pressure_baffle",
+              "activity_required": "pass",
+              "non_overlap_required": "pass",
+              "area_ratio_class_required": "strict_preferred_or_relaxed_exploratory",
+              "failed_geometry_or_target_gate_required": true,
+              "failed_gate_id": "p28_step24_active_null_failed_geometry_qualification"
+            }
+          ],
+          "secondary": [
+            {
+              "region_id": "west_organelle_moderate_membrane",
+              "activity_required": "pass",
+              "non_overlap_required": "pass",
+              "area_ratio_class_required": "strict_preferred_or_relaxed_exploratory",
+              "failed_geometry_or_target_gate_required": true,
+              "failed_gate_id": "p28_step24_active_null_failed_geometry_qualification"
+            },
+            {
+              "region_id": "south_organelle_moderate_membrane",
+              "activity_required": "pass",
+              "non_overlap_required": "pass",
+              "area_ratio_class_required": "strict_preferred_or_relaxed_exploratory",
+              "failed_geometry_or_target_gate_required": true,
+              "failed_gate_id": "p28_step24_active_null_failed_geometry_qualification"
+            }
+          ],
+          "tertiary_exploratory": [
+            {
+              "region_id": "subthreshold_branch_hub_to_west_organelle",
+              "activity_required": "pass",
+              "non_overlap_required": "pass",
+              "area_ratio_class_required": "relaxed_exploratory_only",
+              "failed_geometry_or_target_gate_required": true,
+              "failed_gate_id": "p28_step24_active_null_failed_geometry_qualification"
+            }
+          ]
+        },
+        "east_organelle_moderate_membrane": {
+          "primary": [
+            {
+              "region_id": "west_organelle_moderate_membrane",
+              "activity_required": "pass",
+              "non_overlap_required": "pass",
+              "area_ratio_class_required": "strict_preferred_or_relaxed_exploratory",
+              "failed_geometry_or_target_gate_required": true,
+              "failed_gate_id": "p28_step24_active_null_failed_geometry_qualification"
+            },
+            {
+              "region_id": "south_organelle_moderate_membrane",
+              "activity_required": "pass",
+              "non_overlap_required": "pass",
+              "area_ratio_class_required": "strict_preferred_or_relaxed_exploratory",
+              "failed_geometry_or_target_gate_required": true,
+              "failed_gate_id": "p28_step24_active_null_failed_geometry_qualification"
+            }
+          ],
+          "secondary": [
+            {
+              "region_id": "west_organelle_pressure_baffle",
+              "activity_required": "pass",
+              "non_overlap_required": "pass",
+              "area_ratio_class_required": "strict_preferred_or_relaxed_exploratory",
+              "failed_geometry_or_target_gate_required": true,
+              "failed_gate_id": "p28_step24_active_null_failed_geometry_qualification"
+            },
+            {
+              "region_id": "south_organelle_pressure_baffle",
+              "activity_required": "pass",
+              "non_overlap_required": "pass",
+              "area_ratio_class_required": "strict_preferred_or_relaxed_exploratory",
+              "failed_geometry_or_target_gate_required": true,
+              "failed_gate_id": "p28_step24_active_null_failed_geometry_qualification"
+            }
+          ],
+          "tertiary_exploratory": [
+            {
+              "region_id": "subthreshold_branch_hub_to_west_organelle",
+              "activity_required": "pass",
+              "non_overlap_required": "pass",
+              "area_ratio_class_required": "relaxed_exploratory_only",
+              "failed_geometry_or_target_gate_required": true,
+              "failed_gate_id": "p28_step24_active_null_failed_geometry_qualification"
+            }
+          ]
+        }
+      },
+      "selection_priority": [
+        "same component class as target",
+        "same source family, envelope, seed, and sampled step",
+        "failed P28/P29 geometry qualification or failed target gate",
+        "non-overlap fraction >= 0.99",
+        "strict area ratio 0.75-1.33",
+        "preferred flux/readback activity floor passes",
+        "use max-active-null as comparator when multiple active nulls pass"
+      ],
+      "activity_floor": {
+        "preferred_flux_weight_ratio_min": 0.25,
+        "exploratory_flux_weight_ratio_min": 0.10,
+        "finite_readback_fraction_min": 0.95,
+        "nonzero_readback_required": true,
+        "denominators": {
+          "finite_readback_fraction": "finite readback samples divided by total samples inside candidate active-null mask over the matched response window",
+          "flux_weight_ratio": "integrated |J| over candidate active-null mask divided by integrated |J| over the paired target mask over the same response window",
+          "nonzero_readback": "candidate active-null region has nonzero finite support for the metric layer being compared"
+        },
+        "window_aggregation": "integrated_over_declared_response_window_then_paired_by_seed_source_envelope_metric",
+        "activity_floor_note": "Active nulls below preferred floor may be retained only as exploratory comparators and cannot alone support G4+."
+      },
+      "area_comparability": {
+        "strict_area_ratio_min": 0.75,
+        "strict_area_ratio_max": 1.33,
+        "relaxed_area_ratio_min": 0.33,
+        "relaxed_area_ratio_max": 3.0,
+        "claim_rule": "Strict-area active nulls can support G4. Relaxed-area active nulls can support exploratory boundary evidence unless no strict candidate exists and the report explicitly downgrades."
+      },
+      "overlap_rule": {
+        "target_overlap_fraction_max": 0.01,
+        "claim_rule": "Any active null above the overlap limit is invalid for G4."
+      },
+      "pass_rule": {
+        "comparator": "target_minus_max_active_null",
+        "metric_space": "normalized_aftereffect_metric",
+        "direction": "higher_is_stronger_after_metric_orientation",
+        "per_metric_required": true,
+        "metric_orientation_policy": {
+          "alignment_or_direction_contrast": "higher_is_stronger",
+          "return_time": "lower_is_stronger_then_inverted_to_normalized_improvement",
+          "leakage": "lower_is_stronger_then_inverted_to_normalized_improvement",
+          "tension": "lower_is_stronger_then_inverted_to_normalized_improvement",
+          "support_depth_or_occupancy": "metric_specific_direction_declared_in_step6",
+          "curvature_or_operator_strength": "metric_specific_direction_declared_in_step6"
+        },
+        "aggregation": "target_minus_max_eligible_active_null",
+        "minimum_margin_for_G4_candidate": 0.05,
+        "preferred_margin_for_G4_strong_candidate": 0.15,
+        "paired_by": [
+          "seed",
+          "source_family",
+          "envelope",
+          "response_window",
+          "metric_layer"
+        ],
+        "required_note": "The target must beat active nulls under declared metrics; shifted or empty null wins are insufficient for G4."
+      },
+      "blocked_if": [
+        "active null has no usable flux/readback activity",
+        "active null overlaps target above tolerance",
+        "active null has no failed-geometry or failed-target provenance",
+        "active null is selected post-hoc after inspecting P29 aftereffect outcome",
+        "same-run/envelope/seed provenance is missing"
+      ]
+    },
+    "opposite_region_control": {
+      "control_id": "P29_C4_opposite_region_symmetry_control_v1",
+      "purpose": "Measure whether an east-target aftereffect also appears in opposite-side structures.",
+      "target_to_opposite_regions": {
+        "east_organelle_pressure_baffle": [
+          "west_organelle_pressure_baffle",
+          "south_organelle_pressure_baffle"
+        ],
+        "east_organelle_moderate_membrane": [
+          "west_organelle_moderate_membrane",
+          "south_organelle_moderate_membrane"
+        ]
+      },
+      "authority": "symmetry_boundary_comparator_only",
+      "not_equivalent_to_active_null_by_default": true,
+      "interpretation": "Opposite-region controls are symmetry/boundary-map controls. They become G4 active nulls only if they also pass the active-null activity, non-overlap, area, and failed-geometry rules."
+    },
+    "optional_envelope_control": {
+      "control_id": "P29_C5_optional_envelope_comparison_v1",
+      "purpose": "Test whether aftereffects are envelope-specific rather than source-geometry-only.",
+      "candidate_envelopes": [
+        "E0_fixed_baseline",
+        "E1_p21e_dt_drop_adaptive_homeostat_i3",
+        "E2_adaptive_i3_homeostat_off",
+        "E4_adaptive_i50_counterexample"
+      ],
+      "required_for_first_panel": false,
+      "authoritative_for_E1_only_G0_G4_claims": false,
+      "first_panel_policy": "E1 is the locked first-panel envelope. Cross-envelope controls are optional and should not block initial G0-G4 feasibility.",
+      "claim_rule": "No cross-envelope learning claim is allowed without matched source, perturbation, seed, response-window, and control provenance."
+    }
+  },
+  "g_rung_control_requirements": {
+    "G0_state_aftereffect": [
+      "no_exposure_control"
+    ],
+    "G1_response_aftereffect": [
+      "reset_replay_control",
+      "matched P@S0 and P@S1 windows"
+    ],
+    "G2_geometry_mediated_response": [
+      "no_exposure_control",
+      "sham_perturbation_control",
+      "P28/P29 readback layer availability"
+    ],
+    "G3_region_specific_aftereffect": [
+      "target-region comparison",
+      "shifted_local_null_control"
+    ],
+    "G4_active_null_replicated_aftereffect": [
+      "active_null_region_control",
+      "target beats max active null under declared margins"
+    ],
+    "G5_persistent_aftereffect": [
+      "G4 if selected-region claim is made",
+      "persistence windows",
+      "no-exposure drift control"
+    ],
+    "G6_functional_retuning": [
+      "G4 if selected-region claim is made",
+      "reset/replay variance baseline",
+      "functional metric definition"
+    ],
+    "G7_learning_profile_dynamics": [
+      "repeated exposure schedule",
+      "dose/decay/saturation controls"
+    ]
+  },
+  "null_hierarchy": {
+    "empty_or_shifted_nulls": "may support G3 only",
+    "sham_perturbation": "may support input-control evidence for G1/G2",
+    "active_nulls": "required for G4+ selected-region candidate geometric learning claims",
+    "max_null_policy": "When multiple active nulls pass eligibility, compare target to the strongest active-null response/readback signal."
+  },
+  "step6_execution_state_to_inherit": {
+    "controls_locked": true,
+    "controls_executed": false,
+    "aftereffect_claims_emitted": false,
+    "P_at_S1_execution_authority": "blocked_until_step7_native_C_checkpoint_replay_prerequisite"
+  },
+  "claim_boundary": {
+    "step5_only_can_support": [
+      "controls_locked",
+      "active_null_policy_declared",
+      "G4_requirements_declared"
+    ],
+    "step5_only_cannot_support": [
+      "G0 state aftereffect",
+      "G1 response aftereffect",
+      "G4 active-null replicated aftereffect",
+      "candidate geometric learning"
+    ],
+    "blocked_language": [
+      "learning observed",
+      "memory formed",
+      "semantic learning",
+      "agency",
+      "choice",
+      "spark",
+      "collapse"
+    ]
+  },
+  "execution_status": {
+    "controls_runnable_now": false,
+    "reason": "Step 7 native C checkpoint/replay prerequisite is still missing. Step 5 locks policy only."
+  },
+  "verdict": {
+    "status": "control_policy_locked_no_execution",
+    "step5_pass": true,
+    "summary": "Step 5 locks no-exposure, sham, reset/replay, active-null, opposite-region, and optional envelope controls. Active nulls are required for G4+ and must be same-run/envelope/seed, active, non-overlapping, comparable, and geometry-unqualified or target-gate-failed."
+  },
+  "next_step_decision": {
+    "next_step": "Step 6 - Define report contract",
+    "condition": "The report contract can now encode controls and G-rung requirements. Runner execution remains blocked until Step 7 prerequisites are satisfied."
+  }
+}

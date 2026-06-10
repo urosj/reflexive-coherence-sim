@@ -1,0 +1,319 @@
+{
+  "ambiguity_policy": {
+    "default_status": "support_regime_unresolved",
+    "rules": [
+      "Missing required metrics emit unresolved, not failed.",
+      "Ambiguous nulls cannot promote local-specificity claims.",
+      "A positive target lane does not imply retained scaffold support.",
+      "High target retention does not imply stability without lane audit.",
+      "Envelope-conditioned rows must not be collapsed into universal support/suppression labels."
+    ]
+  },
+  "blocked_interpretations": [
+    "learning",
+    "memory",
+    "candidate_geometric_learning",
+    "functional_retuning",
+    "agency",
+    "spark_or_collapse",
+    "global_landscape_quality_ranking"
+  ],
+  "claim_boundary": [
+    "taxonomy only",
+    "no new simulations",
+    "no D-rung emitted",
+    "no aftereffect claim",
+    "no learning claim"
+  ],
+  "created_at_utc": "2026-05-19T09:11:31.858434+00:00",
+  "metric_dictionary": {
+    "centroid_migration": "distance between early and late C-weighted centroids",
+    "depletion_ratio": "one minus retention or declared loss metric",
+    "mass_fraction": "region_C_mass / whole_field_C_mass or declared comparison mass",
+    "pocket_overlap": "overlap between top-k/best-match pocket and authored mask",
+    "retention_ratio": "late region metric divided by early sampled region metric",
+    "target_null_area_ratio": "target mask area divided by null mask area",
+    "target_null_mass_ratio": "target C mass divided by null C mass",
+    "top_k_support_fraction": "fraction of mass in top-k C support"
+  },
+  "namespaces": {
+    "operating_lane_classes": [
+      {
+        "assignment_rule": "Diagnostic search label only; does not by itself imply survivability.",
+        "label": "viable_target_lane",
+        "meaning": "Target remains positive and near-ring/background competition is below the current lane threshold.",
+        "required_metrics": [
+          "final_contrast",
+          "target_retention_ratio",
+          "near_ring_to_target_final_ratio"
+        ]
+      },
+      {
+        "assignment_rule": "Emit when support may be leaving the authored region or null lanes become too similar.",
+        "label": "spill_or_background_lane_competition",
+        "meaning": "Target is positive, but near-ring or background lane becomes competitive.",
+        "required_metrics": [
+          "final_contrast",
+          "near_ring_to_target_final_ratio"
+        ]
+      },
+      {
+        "assignment_rule": "Emit when target minus background contrast is non-positive or below declared tolerance.",
+        "label": "suppression_or_contrast_reversal",
+        "meaning": "Foreground contrast is suppressed, near-zero, or reversed.",
+        "required_metrics": [
+          "final_contrast",
+          "foreground_contrast_over_background"
+        ]
+      },
+      {
+        "assignment_rule": "Emit when retention falls below the depletion threshold.",
+        "label": "target_depletion",
+        "meaning": "Target loses mass/support relative to early sampled state.",
+        "required_metrics": [
+          "target_retention_ratio",
+          "region_depletion_ratio"
+        ]
+      },
+      {
+        "assignment_rule": "Emit when compact top-k support dominates target mean.",
+        "label": "basin_bottom_concentration",
+        "meaning": "Operating-lane version of compact pocket concentration.",
+        "required_metrics": [
+          "target_top_k_over_mean",
+          "top_k_pocket_area"
+        ]
+      },
+      {
+        "assignment_rule": "Emit for boundary rows between support and failure classes.",
+        "label": "weak_positive_or_transition",
+        "meaning": "Weak positive support that is not yet viable or suppressed.",
+        "required_metrics": [
+          "final_contrast",
+          "target_retention_ratio"
+        ]
+      },
+      {
+        "assignment_rule": "Emit when authored-mask summary is underinterpretable without pocket tracking.",
+        "label": "pocket_candidate_requires_separate_tracking",
+        "meaning": "A smaller pocket may be the actual support carrier.",
+        "required_metrics": [
+          "target_top_k_over_mean",
+          "top_k_pocket_overlap_with_authored_mask"
+        ]
+      }
+    ],
+    "stability_search_classes": [
+      {
+        "assignment_rule": "Requires viable lane plus non-dominant near-ring competition in selected-shape screen.",
+        "label": "stable_candidate_core",
+        "meaning": "Candidate row for future survivability testing after lane/visual audit."
+      },
+      {
+        "assignment_rule": "Weak/ambiguous positive or mixed lane evidence.",
+        "label": "transition_candidate",
+        "meaning": "Boundary row useful for mapping operating range but not ready for promotion."
+      },
+      {
+        "assignment_rule": "Suppression, contrast reversal, target depletion, or background-dominated support.",
+        "label": "suppression_candidate",
+        "meaning": "Candidate failure/suppression row, possibly envelope-conditioned."
+      },
+      {
+        "assignment_rule": "Compact high-C substructure dominates interpretation.",
+        "label": "pocket_candidate_requires_separate_tracking",
+        "meaning": "Candidate where pocket tracking must precede authored-mask interpretation."
+      },
+      {
+        "assignment_rule": "Resolution/total-mass/background changes create non-comparable operating regime.",
+        "label": "incomparable_candidate",
+        "meaning": "Candidate whose ecological regime is too different for direct comparison."
+      }
+    ],
+    "support_regimes": [
+      {
+        "assignment_rule": "Emit when regional retention is positive and top-k concentration does not indicate collapse into a narrow pocket.",
+        "label": "retained_scaffold_support",
+        "meaning": "Coherence remains distributed across the authored mask or scaffold.",
+        "required_metrics": [
+          "region_retention_ratio",
+          "region_C_mass_fraction",
+          "region_top_k_C_fraction"
+        ],
+        "withhold_when": [
+          "top_k_pocket_overlap dominates authored mask support",
+          "near-ring support is target-competitive"
+        ]
+      },
+      {
+        "assignment_rule": "Emit when top-k support is compact and explains most target mass while broad authored support weakens.",
+        "label": "basin_bottom_concentration",
+        "meaning": "Coherence concentrates into a smaller high-C pocket inside or near the authored region.",
+        "required_metrics": [
+          "top_k_pocket_area",
+          "top_k_pocket_overlap_with_authored_mask",
+          "region_top_k_C_fraction"
+        ],
+        "withhold_when": [
+          "field snapshots are unavailable",
+          "pocket cannot be localized"
+        ]
+      },
+      {
+        "assignment_rule": "Emit when target retention or contrast becomes near-zero/negative without a compensating tracked pocket.",
+        "label": "evaporated_or_depleted_scaffold",
+        "meaning": "Authored region loses coherence support relative to its initial state or background.",
+        "required_metrics": [
+          "region_retention_ratio",
+          "region_depletion_ratio",
+          "foreground_contrast_over_background"
+        ],
+        "withhold_when": [
+          "same support reappears as a best-match pocket"
+        ]
+      },
+      {
+        "assignment_rule": "Emit when centroid/pocket displacement exceeds the declared support-locality tolerance.",
+        "label": "migrated_support",
+        "meaning": "High-C support moves away from the authored mask into a different lane or region.",
+        "required_metrics": [
+          "support_migration_distance",
+          "region_centroid_of_C",
+          "top_k_pocket_centroid"
+        ],
+        "withhold_when": [
+          "centroid shift is small",
+          "migration cannot be distinguished from diffusion"
+        ]
+      },
+      {
+        "assignment_rule": "Emit when background distribution dominates and target contrast is weak or unresolved.",
+        "label": "diffuse_background",
+        "meaning": "Coherence is broadly distributed and no target-specific support lane is resolved.",
+        "required_metrics": [
+          "whole_field_C_entropy",
+          "whole_field_C_gini_or_concentration",
+          "background_uniformity_or_gradient"
+        ],
+        "withhold_when": [
+          "localized target or pocket support is resolved"
+        ]
+      },
+      {
+        "assignment_rule": "Emit for empty/near-empty background rows where foreground support cannot be separated from reservoir exclusivity.",
+        "label": "foreground_island_support",
+        "meaning": "Foreground survives mainly because it is the only or dominant coherence island on a weak/empty background.",
+        "required_metrics": [
+          "background_C_mass",
+          "foreground_added_C_mass",
+          "foreground_to_background_mass_ratio"
+        ],
+        "withhold_when": [
+          "matched/high background controls show comparable support"
+        ]
+      },
+      {
+        "assignment_rule": "Emit when background and foreground scales are comparable and target lane remains interpretable.",
+        "label": "matched_background_support",
+        "meaning": "Foreground acts as a shaped modulation on a coherent background of comparable local scale.",
+        "required_metrics": [
+          "per_cell_background",
+          "foreground_delta",
+          "local_foreground_background_ratio"
+        ],
+        "withhold_when": [
+          "background swallows contrast",
+          "foreground is isolated on empty background"
+        ]
+      },
+      {
+        "assignment_rule": "Emit when target contrast is weak/reversed or near/background support is target-competitive.",
+        "label": "background_dominated_support",
+        "meaning": "Background support dominates or swallows foreground distinction.",
+        "required_metrics": [
+          "foreground_contrast_over_background",
+          "near_ring_to_target_final_ratio",
+          "background_retention_ratio"
+        ],
+        "withhold_when": [
+          "target lane remains clearly separable"
+        ]
+      },
+      {
+        "assignment_rule": "Emit whenever required metrics, masks, field dumps, or null comparators are unavailable.",
+        "label": "support_regime_unresolved",
+        "meaning": "Available evidence is insufficient or ambiguous.",
+        "required_metrics": [],
+        "withhold_when": []
+      }
+    ],
+    "target_null_relations": [
+      {
+        "assignment_rule": "Emit only when mass, area, lane class, and pocket/centroid context are comparable.",
+        "label": "same_support_regime",
+        "meaning": "Target and null occupy comparable support/lane regimes.",
+        "required_metrics": [
+          "area_ratio",
+          "mass_ratio",
+          "support_centroid_distance",
+          "top_k_overlap_or_distance",
+          "lane_class"
+        ]
+      },
+      {
+        "assignment_rule": "Emit when null samples a different lane, stronger pocket, or incompatible support scale.",
+        "label": "different_support_regime",
+        "meaning": "Target and null are not comparable ecological controls.",
+        "required_metrics": [
+          "area_ratio",
+          "mass_ratio",
+          "support_centroid_distance",
+          "lane_class"
+        ]
+      },
+      {
+        "assignment_rule": "Emit when masks, field dumps, or required comparison metrics are missing.",
+        "label": "support_regime_unresolved",
+        "meaning": "Cannot determine target/null comparability.",
+        "required_metrics": []
+      },
+      {
+        "assignment_rule": "Blocks local-specificity promotion if local null is equal or stronger.",
+        "label": "local_null_same_regime",
+        "meaning": "Shifted/local null is in the same support regime as target.",
+        "required_metrics": [
+          "target_vs_shifted_support_regime_match"
+        ]
+      },
+      {
+        "assignment_rule": "May support G3/D4 interpretation only if other gates pass.",
+        "label": "local_null_different_regime",
+        "meaning": "Shifted/local null samples a different support regime.",
+        "required_metrics": [
+          "target_vs_shifted_support_regime_match"
+        ]
+      },
+      {
+        "assignment_rule": "Required before active-null claims can be promoted.",
+        "label": "active_null_comparable",
+        "meaning": "Active null is flux/readback-active and support-regime comparable.",
+        "required_metrics": [
+          "target_vs_active_support_regime_match"
+        ]
+      },
+      {
+        "assignment_rule": "Blocks active-null-promoted interpretation.",
+        "label": "active_null_not_comparable",
+        "meaning": "Active null is active but support-regime-incompatible.",
+        "required_metrics": [
+          "target_vs_active_support_regime_match"
+        ]
+      }
+    ]
+  },
+  "paper_id": "P30",
+  "schema_name": "p30_support_regime_taxonomy",
+  "schema_version": 1,
+  "step": "Step 3 - Lock Support-Regime Taxonomy",
+  "verdict": "support_regime_taxonomy_locked_no_evidence_emitted"
+}

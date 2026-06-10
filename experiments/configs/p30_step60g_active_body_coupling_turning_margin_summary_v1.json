@@ -1,0 +1,345 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "analysis_only": true,
+    "pre_geometry_boundary_recorded": true,
+    "rows_classified": true,
+    "sample_rows_written": true,
+    "source_60f_expected_class": true,
+    "source_rows_loaded": true
+  },
+  "date": "2026-06-01",
+  "intro": "Step 60G is the analysis gate before proposing new geometry.\n\nStep 60F showed that spread-area coherence/mass is expected to be\nconcentration-prone in the current RC PDE implementation. The next question is\ntherefore not \"how do we make a broader shape,\" but:\n\n  when is broad support still active distributed C/transport support,\n  and when is it only passive metric/readback ghost around a peak?\n\nThis diagnostic uses the Step 60E field dumps only. It does not run CUDA and it\ndoes not propose a new geometry. It classifies whether the non-peak body keeps\nC mass, J/flux authority, and metric/readback overlap after the concentration\nturning point.\n",
+  "phase_status": "completed_analysis_only_active_body_coupling_turning_margin",
+  "post_result_classification": {
+    "active_body_class_counts": {
+      "active_distributed_body_retained_after_turn": 3,
+      "active_to_passive_metric_ghost_transition": 3,
+      "passive_metric_ghost_dominant_after_turn": 3
+    },
+    "active_retained_row_count": 3,
+    "classified_row_count": 9,
+    "group_summary": {
+      "controlled_multi_gaussian_bg045_ratio010": {
+        "class_counts": {
+          "active_to_passive_metric_ghost_transition": 3
+        },
+        "post_turn_active_support_score": {
+          "max": 0.016465921137406546,
+          "mean": 0.015983936280366966,
+          "median": 0.015761696854110403,
+          "min": 0.01572419084958395
+        },
+        "post_turn_metric_active_body_overlap": {
+          "max": 0.015059015059015059,
+          "mean": 0.014780898114231448,
+          "median": 0.014652014652014652,
+          "min": 0.014631664631664631
+        },
+        "post_turn_metric_ghost_fraction": {
+          "max": 0.9507326007326007,
+          "mean": 0.9419074752408085,
+          "median": 0.9388685388685388,
+          "min": 0.9361212861212862
+        },
+        "row_count": 3
+      },
+      "controlled_single_gaussian_bg045_ratio010": {
+        "class_counts": {
+          "passive_metric_ghost_dominant_after_turn": 3
+        },
+        "post_turn_active_support_score": {
+          "max": 0.18698073619948133,
+          "mean": 0.16685234859176815,
+          "median": 0.1621683121075125,
+          "min": 0.1514079974683106
+        },
+        "post_turn_metric_active_body_overlap": {
+          "max": 0.11536426536426538,
+          "mean": 0.10217066883733551,
+          "median": 0.09741554741554742,
+          "min": 0.09373219373219374
+        },
+        "post_turn_metric_ghost_fraction": {
+          "max": 0.7101750101750102,
+          "mean": 0.7002374169040836,
+          "median": 0.7037851037851037,
+          "min": 0.6867521367521368
+        },
+        "row_count": 3
+      },
+      "legacy_blob_config": {
+        "class_counts": {
+          "active_distributed_body_retained_after_turn": 3
+        },
+        "post_turn_active_support_score": {
+          "max": 0.7577687232048888,
+          "mean": 0.755042418997401,
+          "median": 0.7550389521463501,
+          "min": 0.7523195816409641
+        },
+        "post_turn_metric_active_body_overlap": {
+          "max": 0.37484737484737485,
+          "mean": 0.3324175824175824,
+          "median": 0.3557183557183557,
+          "min": 0.2666870166870167
+        },
+        "post_turn_metric_ghost_fraction": {
+          "max": 0.5330687830687831,
+          "mean": 0.46733821733821734,
+          "median": 0.444037444037444,
+          "min": 0.4249084249084249
+        },
+        "row_count": 3
+      }
+    },
+    "interpretation": "The diagnostic separates broad footprint from active support. Active support requires non-peak C mass and non-peak J authority after the turning point, plus overlap between high metric/readback support and that active body. Passive ghost support is high metric/readback footprint over low-C or low-authority cells. This is a pre-geometry boundary, not a design proposal.",
+    "next_step": {
+      "mode": "analysis_only_unless_user_redirects",
+      "purpose": "Use the 60G boundary to define minimal natural geometry requirements only after confirming which rows, if any, retain active distributed support rather than passive ghost support.",
+      "step_id": "60H",
+      "title": "Active-Support Condition Definition Before Geometry"
+    },
+    "not_claimed": [
+      "new geometry",
+      "basin identity",
+      "naturalization",
+      "abundance",
+      "semantic durability",
+      "that metric footprint alone is support"
+    ],
+    "overall_class": "step60e_contains_active_body_retention_candidates",
+    "passive_ghost_row_count": 6,
+    "proposal_check": {
+      "do_not_propose_geometry_yet": true,
+      "why": "The active-body support boundary must be measured before designing a counter-geometry; otherwise a new design can accidentally optimize broad ghost footprint rather than active distributed transport authority."
+    },
+    "thresholds": {
+      "active_score_threshold": 0.2,
+      "ghost_threshold": 0.6,
+      "low_c_threshold": 0.02,
+      "metric_overlap_threshold": 0.15,
+      "metric_top_frac": 0.05,
+      "readback_top_frac": 0.05,
+      "top_frac": 0.01,
+      "weak_active_score_threshold": 0.1
+    }
+  },
+  "row_summaries": [
+    {
+      "active_body_class": "active_to_passive_metric_ghost_transition",
+      "analysis_status": "classified",
+      "early_active_support_score": 0.733645289211327,
+      "first_step": 10,
+      "last_active_support_score": 0.0,
+      "last_metric_ghost_fraction": 0.8681318681318682,
+      "last_step": 600,
+      "post_turn_active_support_score_mean": 0.016465921137406546,
+      "post_turn_body_c_mass_share_mean": 0.013652887027047448,
+      "post_turn_body_j_authority_share_mean": 0.020382394944378542,
+      "post_turn_coupled_active_score_mean": 0.00998525876679146,
+      "post_turn_metric_active_body_overlap_mean": 0.015059015059015059,
+      "post_turn_metric_ghost_fraction_mean": 0.9361212861212862,
+      "post_turn_readback_ghost_fraction_mean": 0.9501042290953091,
+      "post_turn_sample_count": 60,
+      "pre_turn_sample_count": 0,
+      "relaxation_class": "already_concentrated_at_first_observed_sample",
+      "row_id": "60e_controlled_multi_gaussian_bg045_ratio010_seed2701",
+      "seed": 2701,
+      "source_id": "controlled_multi_gaussian_bg045_ratio010",
+      "turning_point_step": 10
+    },
+    {
+      "active_body_class": "active_to_passive_metric_ghost_transition",
+      "analysis_status": "classified",
+      "early_active_support_score": 0.7332197295286331,
+      "first_step": 10,
+      "last_active_support_score": 0.0,
+      "last_metric_ghost_fraction": 0.8962148962148963,
+      "last_step": 600,
+      "post_turn_active_support_score_mean": 0.01572419084958395,
+      "post_turn_body_c_mass_share_mean": 0.013306926868492863,
+      "post_turn_body_j_authority_share_mean": 0.018757786316995328,
+      "post_turn_coupled_active_score_mean": 0.00998322802127251,
+      "post_turn_metric_active_body_overlap_mean": 0.014631664631664631,
+      "post_turn_metric_ghost_fraction_mean": 0.9388685388685388,
+      "post_turn_readback_ghost_fraction_mean": 0.9527835221131379,
+      "post_turn_sample_count": 60,
+      "pre_turn_sample_count": 0,
+      "relaxation_class": "already_concentrated_at_first_observed_sample",
+      "row_id": "60e_controlled_multi_gaussian_bg045_ratio010_seed2702",
+      "seed": 2702,
+      "source_id": "controlled_multi_gaussian_bg045_ratio010",
+      "turning_point_step": 10
+    },
+    {
+      "active_body_class": "active_to_passive_metric_ghost_transition",
+      "analysis_status": "classified",
+      "early_active_support_score": 0.733411844118883,
+      "first_step": 10,
+      "last_active_support_score": 0.0,
+      "last_metric_ghost_fraction": 0.8327228327228328,
+      "last_step": 600,
+      "post_turn_active_support_score_mean": 0.015761696854110403,
+      "post_turn_body_c_mass_share_mean": 0.013334078032704545,
+      "post_turn_body_j_authority_share_mean": 0.018810349890834892,
+      "post_turn_coupled_active_score_mean": 0.00999301738907661,
+      "post_turn_metric_active_body_overlap_mean": 0.014652014652014652,
+      "post_turn_metric_ghost_fraction_mean": 0.9507326007326007,
+      "post_turn_readback_ghost_fraction_mean": 0.9645621365370488,
+      "post_turn_sample_count": 60,
+      "pre_turn_sample_count": 0,
+      "relaxation_class": "already_concentrated_at_first_observed_sample",
+      "row_id": "60e_controlled_multi_gaussian_bg045_ratio010_seed2703",
+      "seed": 2703,
+      "source_id": "controlled_multi_gaussian_bg045_ratio010",
+      "turning_point_step": 10
+    },
+    {
+      "active_body_class": "passive_metric_ghost_dominant_after_turn",
+      "analysis_status": "classified",
+      "early_active_support_score": 0.6344748874635309,
+      "first_step": 10,
+      "last_active_support_score": 0.2881422781981186,
+      "last_metric_ghost_fraction": 0.6190476190476191,
+      "last_step": 600,
+      "post_turn_active_support_score_mean": 0.1621683121075125,
+      "post_turn_body_c_mass_share_mean": 0.10821976417513873,
+      "post_turn_body_j_authority_share_mean": 0.24594945392841353,
+      "post_turn_coupled_active_score_mean": 0.029792776172276058,
+      "post_turn_metric_active_body_overlap_mean": 0.09741554741554742,
+      "post_turn_metric_ghost_fraction_mean": 0.7037851037851037,
+      "post_turn_readback_ghost_fraction_mean": 0.711111002866322,
+      "post_turn_sample_count": 60,
+      "pre_turn_sample_count": 0,
+      "relaxation_class": "already_concentrated_at_first_observed_sample",
+      "row_id": "60e_controlled_single_gaussian_bg045_ratio010_seed2701",
+      "seed": 2701,
+      "source_id": "controlled_single_gaussian_bg045_ratio010",
+      "turning_point_step": 10
+    },
+    {
+      "active_body_class": "passive_metric_ghost_dominant_after_turn",
+      "analysis_status": "classified",
+      "early_active_support_score": 0.6341744753887693,
+      "first_step": 10,
+      "last_active_support_score": 0.30693742670825497,
+      "last_metric_ghost_fraction": 0.5921855921855922,
+      "last_step": 600,
+      "post_turn_active_support_score_mean": 0.18698073619948133,
+      "post_turn_body_c_mass_share_mean": 0.1264299164215219,
+      "post_turn_body_j_authority_share_mean": 0.2792147466336566,
+      "post_turn_coupled_active_score_mean": 0.03591020210144897,
+      "post_turn_metric_active_body_overlap_mean": 0.11536426536426538,
+      "post_turn_metric_ghost_fraction_mean": 0.6867521367521368,
+      "post_turn_readback_ghost_fraction_mean": 0.6936823257298557,
+      "post_turn_sample_count": 60,
+      "pre_turn_sample_count": 0,
+      "relaxation_class": "already_concentrated_at_first_observed_sample",
+      "row_id": "60e_controlled_single_gaussian_bg045_ratio010_seed2702",
+      "seed": 2702,
+      "source_id": "controlled_single_gaussian_bg045_ratio010",
+      "turning_point_step": 10
+    },
+    {
+      "active_body_class": "passive_metric_ghost_dominant_after_turn",
+      "analysis_status": "classified",
+      "early_active_support_score": 0.6343632627674305,
+      "first_step": 10,
+      "last_active_support_score": 0.30598575931567884,
+      "last_metric_ghost_fraction": 0.6141636141636142,
+      "last_step": 600,
+      "post_turn_active_support_score_mean": 0.1514079974683106,
+      "post_turn_body_c_mass_share_mean": 0.1021210823866051,
+      "post_turn_body_j_authority_share_mean": 0.22793506359127508,
+      "post_turn_coupled_active_score_mean": 0.030098512016753894,
+      "post_turn_metric_active_body_overlap_mean": 0.09373219373219374,
+      "post_turn_metric_ghost_fraction_mean": 0.7101750101750102,
+      "post_turn_readback_ghost_fraction_mean": 0.7168571560083496,
+      "post_turn_sample_count": 60,
+      "pre_turn_sample_count": 0,
+      "relaxation_class": "already_concentrated_at_first_observed_sample",
+      "row_id": "60e_controlled_single_gaussian_bg045_ratio010_seed2703",
+      "seed": 2703,
+      "source_id": "controlled_single_gaussian_bg045_ratio010",
+      "turning_point_step": 10
+    },
+    {
+      "active_body_class": "active_distributed_body_retained_after_turn",
+      "analysis_status": "classified",
+      "early_active_support_score": 0.8411685184258236,
+      "first_step": 10,
+      "last_active_support_score": 0.7570540396009204,
+      "last_metric_ghost_fraction": 0.3711843711843712,
+      "last_step": 600,
+      "post_turn_active_support_score_mean": 0.7577687232048888,
+      "post_turn_body_c_mass_share_mean": 0.6896558626230531,
+      "post_turn_body_j_authority_share_mean": 0.8326090503410909,
+      "post_turn_coupled_active_score_mean": 0.2840237921553916,
+      "post_turn_metric_active_body_overlap_mean": 0.37484737484737485,
+      "post_turn_metric_ghost_fraction_mean": 0.4249084249084249,
+      "post_turn_readback_ghost_fraction_mean": 0.0,
+      "post_turn_sample_count": 6,
+      "pre_turn_sample_count": 54,
+      "relaxation_class": "delayed_concentration_turning_point_observed",
+      "row_id": "60e_legacy_blob_config_seed2701",
+      "seed": 2701,
+      "source_id": "legacy_blob_config",
+      "turning_point_step": 550
+    },
+    {
+      "active_body_class": "active_distributed_body_retained_after_turn",
+      "analysis_status": "classified",
+      "early_active_support_score": 0.8418946490013319,
+      "first_step": 10,
+      "last_active_support_score": 0.7503865360516138,
+      "last_metric_ghost_fraction": 0.39194139194139194,
+      "last_step": 600,
+      "post_turn_active_support_score_mean": 0.7523195816409641,
+      "post_turn_body_c_mass_share_mean": 0.6881060050308568,
+      "post_turn_body_j_authority_share_mean": 0.8225273203033008,
+      "post_turn_coupled_active_score_mean": 0.20048267854107774,
+      "post_turn_metric_active_body_overlap_mean": 0.2666870166870167,
+      "post_turn_metric_ghost_fraction_mean": 0.5330687830687831,
+      "post_turn_readback_ghost_fraction_mean": 0.0,
+      "post_turn_sample_count": 12,
+      "pre_turn_sample_count": 48,
+      "relaxation_class": "delayed_concentration_turning_point_observed",
+      "row_id": "60e_legacy_blob_config_seed2702",
+      "seed": 2702,
+      "source_id": "legacy_blob_config",
+      "turning_point_step": 490
+    },
+    {
+      "active_body_class": "active_distributed_body_retained_after_turn",
+      "analysis_status": "classified",
+      "early_active_support_score": 0.8433096414075286,
+      "first_step": 10,
+      "last_active_support_score": 0.7539939739318465,
+      "last_metric_ghost_fraction": 0.3907203907203907,
+      "last_step": 600,
+      "post_turn_active_support_score_mean": 0.7550389521463501,
+      "post_turn_body_c_mass_share_mean": 0.6913110267668997,
+      "post_turn_body_j_authority_share_mean": 0.8246417009849377,
+      "post_turn_coupled_active_score_mean": 0.2685393469038791,
+      "post_turn_metric_active_body_overlap_mean": 0.3557183557183557,
+      "post_turn_metric_ghost_fraction_mean": 0.444037444037444,
+      "post_turn_readback_ghost_fraction_mean": 0.0,
+      "post_turn_sample_count": 6,
+      "pre_turn_sample_count": 54,
+      "relaxation_class": "delayed_concentration_turning_point_observed",
+      "row_id": "60e_legacy_blob_config_seed2703",
+      "seed": 2703,
+      "source_id": "legacy_blob_config",
+      "turning_point_step": 550
+    }
+  ],
+  "schema_name": "P30Step60GActiveBodyCouplingTurningMarginSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_60e_rows": "outputs/p30/step60e-long-gaussian-relaxation-turning-point-v1/p30_step60e_long_gaussian_relaxation_turning_point_rows.json",
+    "source_60f": "outputs/p30/step60f-theory-code-concentration-synthesis-v1/p30_step60f_theory_code_concentration_synthesis_summary.json"
+  },
+  "verdict": "step60g_active_body_retention_candidates_found_non_promoting"
+}

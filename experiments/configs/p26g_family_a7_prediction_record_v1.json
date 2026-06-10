@@ -1,0 +1,70 @@
+{
+  "schema_name": "P26GFamilyA7PredictionRecord",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_29g",
+  "record_id": "p26g_family_a7_prediction_record_v1",
+  "purpose": "Define the A7 midpoint-relief candidate and its probe-first validation ladder before running full 600-step screening.",
+  "derivation_inputs": {
+    "a5_summary_ref": "experiments/configs/p26g_family_a5_positive_robustness_screen_summary_v1.json",
+    "a6_summary_ref": "experiments/configs/p26g_family_a6_positive_robustness_screen_summary_v1.json",
+    "step30a_failure_analysis_ref": "experiments/configs/p26g_step30a_robustness_failure_analysis_v1.json"
+  },
+  "bracket": {
+    "a5_relief": {
+      "relief_band_width": 0.0195,
+      "relief_band_coherence": 0.235,
+      "passes_negative_edge": true,
+      "fails_positive_edge": "+5% seed 2703 action/split dropout"
+    },
+    "a6_balanced_relief": {
+      "relief_band_width": 0.019,
+      "relief_band_coherence": 0.23,
+      "passes_positive_edge": true,
+      "fails_negative_edge": "-2.5% seed 2702 event/action/split dropout"
+    }
+  },
+  "candidate": {
+    "candidate_id": "a7_midpoint_relief",
+    "source_ref": "configs/landscapes/p26g-family-a7-midpoint-relief-routeb-positive-v1.json",
+    "relief_band_width": 0.01925,
+    "relief_band_coherence": 0.2325,
+    "design_rule": "Literal midpoint between the A5 and A6 relief-band settings; no other source-geometry or runtime changes."
+  },
+  "validation_ladder": [
+    {
+      "stage": "cheap_edge_probe",
+      "steps": 200,
+      "work_items": [
+        {
+          "perturbation": -0.025,
+          "seed": 2702,
+          "reason": "A6 negative-edge failure"
+        },
+        {
+          "perturbation": 0.05,
+          "seed": 2703,
+          "reason": "A5 positive-edge failure"
+        }
+      ],
+      "interpretation": "Probe pass is only a promotion-to-full-screen signal, not acceptance."
+    },
+    {
+      "stage": "full_positive_only_screen",
+      "steps": 600,
+      "work_items": "all seeds 2701/2702/2703 at -2.5%, baseline, and +5%",
+      "required_before_step30": true
+    },
+    {
+      "stage": "step30_eligibility",
+      "condition": "Run only if the full positive-only screen passes all event/action/split triplets.",
+      "boundary": "Positive-lane success still does not solve retained-control leakage; full Step-30 pass requires retained-control criteria to pass separately."
+    }
+  ],
+  "scope_boundary": {
+    "positive_lane_only_until_full_screen_pass": true,
+    "detector_or_solver_changed": false,
+    "claim_upgrade_allowed": false,
+    "step30_pass_claimable_from_29g_alone": false
+  }
+}

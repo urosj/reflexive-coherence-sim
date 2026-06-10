@@ -1,0 +1,117 @@
+{
+  "schema_name": "P26GStep30SPressureBufferedNuclearMembraneControl",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30s",
+  "screen_id": "p26g_step30s_pressure_buffered_nuclear_membrane_control_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Test whether external pressure buffering can preserve the Step-30R nuclear-membrane baseline identity while preventing the membrane/ring boundary from becoming +5 percent pressure-legible.",
+  "hypothesis": {
+    "basis": "30-R showed the nuclear membrane is the best baseline-identity primitive so far, but its membrane/ring boundary reopened +5 percent pressure leakage.",
+    "prediction": "Softening nuclear membrane contrast and adding a broader perinuclear/cytoplasmic pressure buffer should preserve baseline identity while reducing +5 percent pressure loading.",
+    "risk": "The added pressure buffer may diffuse identity enough to reopen baseline or relief leakage."
+  },
+  "inputs": {
+    "step30r_record_ref": "experiments/configs/p26g_step30r_cell_like_nuclear_membrane_control_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-pressure-buffered-nuclear-membrane-cell1-control-30s-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30s-pressure-buffered-nuclear-membrane-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30s-pressure-buffered-nuclear-membrane-screen-v1/campaign_manifest.json"
+  },
+  "design_changes_from_30r": {
+    "preserves_nuclear_membrane_architecture": true,
+    "new_primitives_added": false,
+    "angular_modulation_present": false,
+    "localized_counter_support_present": false,
+    "daughter_channel_flux_primitives_present": false,
+    "soft_nuclear_interior": {
+      "radius": {"from": 0.112, "to": 0.11},
+      "coherence": {"from": 0.834, "to": 0.832}
+    },
+    "nuclear_membrane": {
+      "outer_radius": {"from": 0.156, "to": 0.164},
+      "contrast": {"from": [0.834, 0.812], "to": [0.832, 0.816]},
+      "anisotropy_ratio": {"from": 1.004, "to": 1.002}
+    },
+    "perinuclear_pressure_buffer": {
+      "inner_radius": 0.164,
+      "outer_radius": 0.242,
+      "coherence": [0.816, 0.78],
+      "purpose": "absorb positive loading before the nuclear membrane becomes ring-legible"
+    },
+    "cytoplasmic_pressure_damping_shell": {
+      "inner_radius": 0.242,
+      "outer_radius": 0.304,
+      "coherence": [0.78, 0.744]
+    },
+    "outer_pressure_compliance_preserved": true
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 9,
+    "new_cuda_runs_supplemental_corner": 0
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.016666666666666666, "action": 0.008333333333333333, "split": 0.008333333333333333, "fit_ok": 0.14754098360655737, "mu080": 0.45161290322580644},
+      "2702": {"event": 0.02666666666666667, "action": 0.015, "split": 0.015, "fit_ok": 0.26229508196721313, "mu080": 0.2903225806451613},
+      "2703": {"event": 0.02666666666666667, "action": 0.008333333333333333, "split": 0.008333333333333333, "fit_ok": 0.18032786885245902, "mu080": 0.3225806451612903}
+    },
+    "baseline": {
+      "2701": {"event": 0.03, "action": 0.011666666666666667, "split": 0.011666666666666667, "fit_ok": 0.5737704918032787, "mu080": 0.3548387096774194},
+      "2702": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.2786885245901639, "mu080": 0.1935483870967742},
+      "2703": {"event": 0.02, "action": 0.008333333333333333, "split": 0.008333333333333333, "fit_ok": 0.22950819672131148, "mu080": 0.22580645161290322}
+    },
+    "plus050": {
+      "2701": {"event": 0.0033333333333333335, "action": 0.0033333333333333335, "split": 0.0033333333333333335, "fit_ok": 0.7540983606557377, "mu080": 0.3225806451612903},
+      "2702": {"event": 0.0033333333333333335, "action": 0.0033333333333333335, "split": 0.0033333333333333335, "fit_ok": 0.639344262295082, "mu080": 0.4838709677419355},
+      "2703": {"event": 0.0033333333333333335, "action": 0.0033333333333333335, "split": 0.0033333333333333335, "fit_ok": 0.7213114754098361, "mu080": 0.3548387096774194}
+    }
+  },
+  "comparison_to_prior": {
+    "step30r_baseline_max_split": 0.011666666666666667,
+    "step30s_baseline_max_split": 0.011666666666666667,
+    "step30r_minus025_max_split": 0.025,
+    "step30s_minus025_max_split": 0.015,
+    "step30r_plus050_max_split": 0.043333333333333335,
+    "step30s_plus050_max_split": 0.0033333333333333335,
+    "step30q_max_split": 0.03833333333333333,
+    "step30r_max_split": 0.043333333333333335,
+    "step30s_max_split": 0.015,
+    "directional_result": "pressure_buffered_nuclear_membrane_preserved_baseline_improved_relief_and_fixed_positive_loading_but_strict_zero_gate_still_failed"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "baseline_preserved_vs_30r": true,
+    "relief_improved_vs_30r": true,
+    "plus050_improved_vs_30r": true,
+    "best_balanced_late_loop_candidate": true,
+    "pressure_buffered_membrane_prediction_confirmed": "mostly",
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "pressure_buffered_nuclear_membrane_rejected_strict_gate_but_best_balanced_control"
+  },
+  "interpretation": {
+    "primary_finding": "The pressure-buffered nuclear membrane fixed the Step-30R +5 percent pressure failure, reducing +5 max split from 0.043333 to 0.003333 while preserving the 30-R baseline max split of 0.011667.",
+    "secondary_finding": "Relief behavior improved relative to 30-R, reducing -2.5 percent max split from 0.025 to 0.015.",
+    "blocking_finding": "The candidate still fails the strict retained-control gate because baseline and -2.5 percent corners remain nonzero.",
+    "why_it_matters": "This is strong evidence that the late-loop structural model is correct: nuclear membrane geometry supplies baseline identity, and exterior pressure buffering prevents positive loading from making the membrane ring-legible.",
+    "design_inference": "The next refinement should be narrow: keep the 30-S architecture and tune low-level residual baseline/relief leakage, likely by slightly strengthening resting identity or reducing residual seed-sensitive cytoplasmic drift without changing the pressure buffer.",
+    "program_inference": "The retained-control search has moved from exploration to mechanism-guided design. Step 30-S is not claim-ready, but it demonstrates a plausible naturalistic control primitive: pressure-buffered nuclear membrane geometry."
+  },
+  "non_claims": [
+    "Step 30-S does not close Step 30.",
+    "Step 30-S does not justify checking Step 31.",
+    "Step 30-S does not permit replacing the retained control.",
+    "Step 30-S is evidence about retained-control field mechanics, not evidence for claim promotion.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

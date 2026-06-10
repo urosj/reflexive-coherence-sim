@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "contract_locks_detector_before_classification": true,
+    "next_step_keeps_cuda_gated": true,
+    "object_schema_has_spatial_and_function_fields": true,
+    "quality_axes_include_specificity_and_withdrawal": true,
+    "source_51f_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "class": "support_object_extractor_requirements_defined",
+    "first_possible_support_pool_rung": "A2_local_support_pool_candidate",
+    "missing_implementation": "locked_existing_dump_extractor_or_dump_only_cuda_capture",
+    "next_step": {
+      "cuda_gate": "If dumps are absent or insufficient, define the smallest dump-only CUDA run; do not run it until the feasibility check says why.",
+      "mode": "analysis_only_or_existing_dump_only",
+      "purpose": "Check whether existing Step 49Z/50 artifacts contain enough field dumps to run the locked extractor without new CUDA.",
+      "step_id": "51H",
+      "title": "Support Object Extractor Dry Run Feasibility"
+    }
+  },
+  "report": "outputs/p30/step51g-support-object-extractor-requirements-v1/p30_step51g_support_object_extractor_requirements_report.md",
+  "schema_name": "P30Step51GSupportObjectExtractorRequirementsConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51g-support-object-extractor-requirements-v1/p30_step51g_support_object_extractor_requirements_summary.json",
+  "verdict": "step51g_support_object_extractor_requirements_defined_non_promoting"
+}

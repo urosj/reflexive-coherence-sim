@@ -1,0 +1,309 @@
+{
+  "schema_name": "P26GClaimUpgradeSeedFamilyInventory",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "paper_ref": "experiments/papers/26G-ClaimUpgradeSeedFamiliesForPDE-RC.md",
+  "step_id": "p26g_step_27",
+  "inventory_id": "p26g_claim_upgrade_seed_family_inventory_v1",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "purpose": "Define the bounded P26G seed-family inventory after P26F, with Family A as the first execution target and Family B/C retained as deferred motif-generalization candidates.",
+  "after_26f_baseline": {
+    "bridge_ref": "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_positive_after_26f_v1.json",
+    "step10_audit_ref": "experiments/configs/p26_representation_failure_audit_after_26f_v1.json",
+    "step11_audit_ref": "experiments/configs/p26_claim_readiness_audit_after_26f_v1.json",
+    "step16_e2e_ref": "experiments/configs/p26_e2e_pipeline_canonical_positive_after_26f_v1.json",
+    "step19_2_baseline_summary_ref": "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+    "step24b_forensics_ref": "experiments/configs/p26f_step24b_perturbation_magnitude_sweep_forensics_v1.json",
+    "final_blocker": "candidate_event_evidence_non_promoting",
+    "concrete_p20_blocker": "p20_geometry_loading_window_brittleness",
+    "p21_status": "out_of_scope_fixed_runtime_skip",
+    "p22_status": "non_promoting_adapter_support",
+    "p23_status": "non_promoting_adapter_support",
+    "p24_status": "non_promoting_adapter_support",
+    "baseline_interpretation": "After P26F, the canonical positive spindle lane has descriptor-localized candidate event evidence, but claim language remains non-promoting. The remaining actionable geometry-side blocker is the narrow geometry/loading window observed by P20 perturbation review."
+  },
+  "fixed_runtime_envelope": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "grid": {
+      "nx": 512,
+      "ny": 512,
+      "dx": 0.1
+    },
+    "steps": 600,
+    "seeds": [
+      2701,
+      2702,
+      2703
+    ],
+    "lanes": [
+      "control",
+      "positive",
+      "holdout"
+    ],
+    "same_seed_panel_required": true,
+    "v_guard_claim_gate_enabled": true,
+    "appendix_c_event_gate_enabled": true,
+    "appendix_c_action_gate_enabled": true,
+    "appendix_c_split_gate_enabled": true,
+    "normal_form_witness_enabled": true,
+    "detector_or_threshold_changes_allowed": false,
+    "solver_changes_allowed": false,
+    "paper25_gate_relaxation_allowed": false
+  },
+  "global_stop_go_gates": {
+    "static_review_before_cuda": true,
+    "baseline_before_p20_robustness": true,
+    "p20_robustness_before_bridge_audit_refresh": true,
+    "no_audit_refresh_without_active_family_improvement": true,
+    "family_bc_activation_policy": "Family B/C activate only if Family A fails, remains non-promoting for motif-specific reasons, or succeeds while leaving claim_upgrade_blocked_by_single_motif_dependence open.",
+    "baseline_gate": {
+      "positive_must_beat_holdout_all_seeds": true,
+      "surfaces": [
+        "appendix_c_event_positive_fraction",
+        "appendix_c_action_seedable_action_fraction",
+        "appendix_c_split_execution_eligible_fraction"
+      ],
+      "control_leakage_policy": "control must remain zero or below explicitly declared leakage tolerance"
+    },
+    "p20_gate": {
+      "required_perturbations": [
+        -0.025,
+        0.05
+      ],
+      "discrimination_must_not_reverse": true,
+      "material_control_leakage_must_not_appear": true
+    }
+  },
+  "first_execution_target": "family_a_stabilized_route_b_spindle",
+  "after_26g_closure": {
+    "closure_status": "family_a_step31_complete_plus_stable_cell_aliases_promoted",
+    "promoted_stable_cell_alias_manifest_ref": "experiments/configs/p26g_promoted_stable_cell_alias_manifest_v1.json",
+    "stable_aliases": [
+      "configs/landscapes/cell-1-stable.json",
+      "configs/landscapes/cell-2-stable.json",
+      "configs/landscapes/cell-3-stable.json",
+      "configs/landscapes/cell-4-stable.json",
+      "configs/landscapes/cell-3-stable-withtransit.json",
+      "configs/landscapes/cell-4-stable-withtransit.json"
+    ],
+    "tutorial_ref": "experiments/papers/26G-FunctionalGeometryTutorialFromAbstractCellsToStablePDECells.md",
+    "results_ref": "experiments/papers/26G-ClaimUpgradeSeedFamiliesForPDE-RC.md",
+    "step33_history_ref": "experiments/papers/26G-Step33A-Cell4LikeControlSearchHistory.md",
+    "interpretation": "P26G remains non-promoting for strong event semantics, but it now provides reusable stable PDE-native cell equivalents and bounded transport-signal variants for downstream work."
+  },
+  "promoted_stable_cell_aliases": [
+    {
+      "alias_path": "configs/landscapes/cell-1-stable.json",
+      "source_step": "30-AC",
+      "source_path": "configs/landscapes/p26g-family-a10-pressure-lobe-circularized-cell1-control-30ac-v1.json",
+      "role": "stable_cell_1_like_retained_control_geometry"
+    },
+    {
+      "alias_path": "configs/landscapes/cell-2-stable.json",
+      "source_step": "B6",
+      "source_path": "configs/landscapes/p26g-step33b6-central-nucleus-three-organelle-baffles-control-v1.json",
+      "role": "stable_cell_2_like_organelle_baffle_geometry"
+    },
+    {
+      "alias_path": "configs/landscapes/cell-3-stable.json",
+      "source_step": "B8",
+      "source_path": "configs/landscapes/p26g-step33b8-subthreshold-cell3-loop-channels-control-v1.json",
+      "role": "stable_cell_3_like_subthreshold_loop_channel_geometry"
+    },
+    {
+      "alias_path": "configs/landscapes/cell-4-stable.json",
+      "source_step": "B10",
+      "source_path": "configs/landscapes/p26g-step33b10-subthreshold-cell4-hub-branches-control-v1.json",
+      "role": "stable_cell_4_like_hub_branch_geometry"
+    },
+    {
+      "alias_path": "configs/landscapes/cell-3-stable-withtransit.json",
+      "source_step": "B17",
+      "source_path": "configs/landscapes/p26g-step33b17-serial-east-south-bias-cell3-control-v1.json",
+      "role": "stable_cell_3_like_transport_aligned_non_directed_signal"
+    },
+    {
+      "alias_path": "configs/landscapes/cell-4-stable-withtransit.json",
+      "source_step": "B21",
+      "source_path": "configs/landscapes/p26g-step33b21-hub-pressure-rectifier-cell4-control-v1.json",
+      "role": "stable_cell_4_like_hub_branch_rectifier_signal"
+    }
+  ],
+  "seed_families": [
+    {
+      "family_id": "family_a_stabilized_route_b_spindle",
+      "family_label": "Family A - Stabilized Route-B Spindle Variant",
+      "execution_status": "first_execution_target",
+      "purpose": "Keep the successful Step-19.2 two-daughter Route-B spindle motif while reducing perturbation brittleness and widening the geometry/loading window.",
+      "intended_positive_landscape_spec": {
+        "status": "to_author_in_step_28",
+        "planned_path": "configs/landscapes/p26g-family-a-routeb-stabilized-positive-v1.json",
+        "starting_point_ref": "configs/landscapes/p26-step19-2-routeb-spindle-stabilized-positive-v1.json",
+        "design_intent": "Maintain two-daughter support geometry; increase separatrix contrast without over-confining the positive lane; lower diffuse background support outside the authored route."
+      },
+      "intended_retained_negative_holdout_spec": {
+        "status": "to_author_in_step_28",
+        "planned_path": "configs/landscapes/p26g-family-a-routeb-stabilized-holdout-v1.json",
+        "starting_point_ref": "configs/landscapes/p26-step19-1-routeb-spindle-sharpened-holdout-v1.json",
+        "design_intent": "Preserve same-scope retained negative contrast while preventing holdout leakage under amplitude perturbation."
+      },
+      "control_lane": {
+        "lane_id": "canonical_cell_1_control",
+        "landscape_ref": "configs/landscapes/cell-1.json",
+        "expected_role": "zero_or_below_leakage_control"
+      },
+      "descriptor_sidecar_or_derivation_rule": {
+        "status": "derive_from_step19_2_descriptor_then_update_in_step_28",
+        "starting_descriptor_ref": "experiments/configs/p26_rich_region_descriptor_canonical_positive_v1.json",
+        "planned_positive_descriptor_ref": "experiments/configs/p26g_family_a_rich_region_descriptor_positive_v1.json",
+        "planned_holdout_descriptor_ref": "experiments/configs/p26g_family_a_rich_region_descriptor_holdout_v1.json"
+      },
+      "initialized_c0_mass_policy": {
+        "policy_id": "center_inside_step24b_useful_window",
+        "observed_useful_window": {
+          "lower_fraction": -0.025,
+          "upper_fraction": 0.05
+        },
+        "avoid_loading_fractions": [
+          -0.1,
+          -0.05,
+          0.1
+        ],
+        "static_review_requirement": "Compute initial effective support and C0 loading before CUDA; reject if the authored support is outside the declared window."
+      },
+      "expected_geometry_loading_window": {
+        "goal": "wider_than_step19_2_under_p20_perturb_return",
+        "minimum_window_to_test": [
+          -0.025,
+          0.05
+        ],
+        "failure_mode_targeted": "p20_geometry_loading_window_brittleness"
+      },
+      "expected_event_action_split_signature": {
+        "baseline_expectation": "positive beats holdout on event/action/split for seeds 2701, 2702, and 2703; control remains zero or below leakage tolerance.",
+        "target_relative_to_step19_2": "improve or at least match Step-19.2 baseline while improving P20 perturbation robustness.",
+        "expected_claim_status": "candidate_continuation_support_review_ready_if_p20_gate_passes"
+      },
+      "non_claims": [
+        "Does not claim collapse, commitment, formal spark, semantic transfer, or PyGRC-equivalent event semantics.",
+        "Does not change Appendix-C detectors, simulation-v22-cuda.py, or Paper-25 authority gates.",
+        "Does not promote beyond candidate continuation support unless downstream Paper-25 audits independently permit it."
+      ],
+      "paper25_claim_ceiling": "candidate_continuation_support_only"
+    },
+    {
+      "family_id": "family_b_delayed_gate_bifurcation",
+      "family_label": "Family B - Delayed-Gate Bifurcation Motif",
+      "execution_status": "deferred_candidate",
+      "activation_condition": "Activate if Family A fails baseline/P20 robustness, remains blocked by geometry-loading brittleness, or succeeds but leaves single-motif dependence unresolved.",
+      "purpose": "Test whether detector-legible candidate continuation can arise from a different PDE-native topology rather than only the Route-B spindle motif.",
+      "intended_positive_landscape_spec": {
+        "status": "planned_not_authored",
+        "planned_path": "configs/landscapes/p26g-family-b-delayed-gate-positive-v1.json",
+        "design_intent": "One parent reservoir, two daughter basins, and a soft central gate whose support becomes permissive only after accumulation."
+      },
+      "intended_retained_negative_holdout_spec": {
+        "status": "planned_not_authored",
+        "planned_path": "configs/landscapes/p26g-family-b-delayed-gate-holdout-v1.json",
+        "design_intent": "Same-scope holdout with the gate blocked, misaligned, or loading-incompatible while preserving comparable reservoir/daughter structure."
+      },
+      "control_lane": {
+        "lane_id": "canonical_cell_1_control",
+        "landscape_ref": "configs/landscapes/cell-1.json",
+        "expected_role": "zero_or_below_leakage_control"
+      },
+      "descriptor_sidecar_or_derivation_rule": {
+        "status": "planned_not_authored",
+        "planned_positive_descriptor_ref": "experiments/configs/p26g_family_b_rich_region_descriptor_positive_v1.json",
+        "planned_holdout_descriptor_ref": "experiments/configs/p26g_family_b_rich_region_descriptor_holdout_v1.json",
+        "derivation_rule": "Descriptor roles must distinguish parent reservoir, daughter basins, central delayed gate, and blocked/misaligned holdout gate."
+      },
+      "initialized_c0_mass_policy": {
+        "policy_id": "family_specific_loading_center_required",
+        "initial_prior": "Use the Step-24B -2.5% to +5% useful window as a prior, but require Step-32 static review to compute a motif-specific loading center.",
+        "static_review_requirement": "Reject before CUDA if loading causes immediate overfill or no daughter-support occupancy."
+      },
+      "expected_geometry_loading_window": {
+        "goal": "show motif-general candidate continuation without relying on the spindle Route-B geometry",
+        "minimum_window_to_test": [
+          -0.025,
+          0.05
+        ],
+        "failure_mode_targeted": "claim_upgrade_blocked_by_single_motif_dependence"
+      },
+      "expected_event_action_split_signature": {
+        "baseline_expectation": "positive delayed-gate lane beats its retained negative on event/action/split for declared seeds; control remains zero or below leakage tolerance.",
+        "target_relative_to_step19_2": "not required to exceed spindle magnitude, but must show same-family discrimination and motif independence.",
+        "expected_claim_status": "upgrade_family_candidate_non_promoting_or_candidate_continuation_support_review_ready"
+      },
+      "non_claims": [
+        "Does not claim formal bifurcation semantics; delayed gate is a PDE geometry/loading motif only.",
+        "Does not change detectors, solver, thresholds, or Paper-25 gates.",
+        "Does not promote graph-like branch semantics."
+      ],
+      "paper25_claim_ceiling": "candidate_continuation_support_only"
+    },
+    {
+      "family_id": "family_c_guarded_transfer_corridor",
+      "family_label": "Family C - Guarded Transfer Corridor Motif",
+      "execution_status": "deferred_candidate",
+      "activation_condition": "Activate if Family A/B fail to produce upgrade-ready evidence or if Family B succeeds but motif-dependence remains unresolved.",
+      "purpose": "Test a PDE-native analogue of mediated transfer without importing graph transfer semantics.",
+      "intended_positive_landscape_spec": {
+        "status": "planned_not_authored",
+        "planned_path": "configs/landscapes/p26g-family-c-guarded-corridor-positive-v1.json",
+        "design_intent": "Left and right reservoirs connected by a narrow robust corridor with lateral guard ridges and loading tuned to avoid global smear."
+      },
+      "intended_retained_negative_holdout_spec": {
+        "status": "planned_not_authored",
+        "planned_path": "configs/landscapes/p26g-family-c-guarded-corridor-holdout-v1.json",
+        "design_intent": "Corridor is geometrically present but loading-incompatible or guard-conflicted, preserving same-scope retained negative comparison."
+      },
+      "control_lane": {
+        "lane_id": "canonical_cell_1_control",
+        "landscape_ref": "configs/landscapes/cell-1.json",
+        "expected_role": "zero_or_below_leakage_control"
+      },
+      "descriptor_sidecar_or_derivation_rule": {
+        "status": "planned_not_authored",
+        "planned_positive_descriptor_ref": "experiments/configs/p26g_family_c_rich_region_descriptor_positive_v1.json",
+        "planned_holdout_descriptor_ref": "experiments/configs/p26g_family_c_rich_region_descriptor_holdout_v1.json",
+        "derivation_rule": "Descriptor roles must distinguish source reservoir, sink reservoir, guarded corridor, lateral guard ridges, and holdout guard conflict."
+      },
+      "initialized_c0_mass_policy": {
+        "policy_id": "corridor_transport_loading_center_required",
+        "initial_prior": "Use the Step-24B -2.5% to +5% useful window as a prior, but require Step-32 static review to avoid no-flow and global-smear regimes.",
+        "static_review_requirement": "Reject before CUDA if initial support is too diffuse for corridor-localized readback or too underloaded for corridor occupancy."
+      },
+      "expected_geometry_loading_window": {
+        "goal": "candidate transfer-window evidence with retained-negative contrast while remaining non-promoting.",
+        "minimum_window_to_test": [
+          -0.025,
+          0.05
+        ],
+        "failure_mode_targeted": "fixed_substrate_transfer_corridor_smear_or_blockage"
+      },
+      "expected_event_action_split_signature": {
+        "baseline_expectation": "positive guarded-corridor lane beats its retained negative on event/action/split or produces descriptor-localized transition-window evidence without control leakage.",
+        "target_relative_to_step19_2": "establish whether corridor-like PDE geometry can produce candidate transfer-window evidence distinct from Route-B spindle support.",
+        "expected_claim_status": "upgrade_family_candidate_non_promoting_or_candidate_continuation_support_review_ready"
+      },
+      "non_claims": [
+        "Does not claim semantic transfer, graph edge traversal, or PyGRC-equivalent mediated transfer.",
+        "Does not change detectors, solver, thresholds, or Paper-25 gates.",
+        "Does not promote corridor readback into formal event semantics without downstream Paper-25 authorization."
+      ],
+      "paper25_claim_ceiling": "candidate_continuation_support_only"
+    }
+  ],
+  "step27_acceptance": {
+    "all_three_families_present": true,
+    "family_a_marked_first_execution_target": true,
+    "after_26f_baseline_recorded": true,
+    "per_family_required_surfaces_recorded": true,
+    "fixed_runtime_envelope_recorded": true,
+    "stop_go_gates_recorded": true,
+    "family_bc_deferred_not_blocking_family_a": true
+  },
+  "inventory_status": "closed_after_26g_clean_closure"
+}

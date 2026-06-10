@@ -1,0 +1,119 @@
+{
+  "schema_name": "P26GStep30ARobustnessFailureAnalysis",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26g_step_30a",
+  "analysis_id": "p26g_step30a_robustness_failure_analysis_v1",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "purpose": "Analyze why the Step-30 P20 robustness panel failed and correlate the failure with the Step-29* geometry/loading design sequence.",
+  "input_artifacts": {
+    "step29b_a2_shape_summary_ref": "experiments/configs/p26g_family_a2_shape_validation_campaign_summary_v1.json",
+    "step29c_a3_bridge_summary_ref": "experiments/configs/p26g_family_a3_bridge_validation_campaign_summary_v1.json",
+    "step29d_a4_anchor_summary_ref": "experiments/configs/p26g_family_a4_anchor_validation_campaign_summary_v1.json",
+    "step30_campaign_summary_ref": "experiments/configs/p26g_claim_upgrade_campaign_summary_v1.json",
+    "step30_campaign_manifest_ref": "outputs/p26/p26g-step30-a4-anchor-p20-robustness-v1/campaign_manifest.json"
+  },
+  "baseline_a4_result": {
+    "active_family": "family_a4_anchor_persistence",
+    "baseline_seed_results": {
+      "2701": {"positive_event": 0.09833333333333333, "positive_action": 0.03333333333333333, "positive_split": 0.03333333333333333, "control_event_action_split": [0.0, 0.0, 0.0], "holdout_event_action_split": [0.0, 0.0, 0.0]},
+      "2702": {"positive_event": 0.09833333333333333, "positive_action": 0.02666666666666667, "positive_split": 0.02666666666666667, "control_event_action_split": [0.0, 0.0, 0.0], "holdout_event_action_split": [0.0, 0.0, 0.0]},
+      "2703": {"positive_event": 0.09833333333333333, "positive_action": 0.028333333333333332, "positive_split": 0.028333333333333332, "control_event_action_split": [0.0, 0.0, 0.0], "holdout_event_action_split": [0.0, 0.0, 0.0]}
+    },
+    "interpretation": "A4 anchor-persistence is a strong baseline candidate under the unperturbed fixed detector/runtime envelope."
+  },
+  "step30_failure_surfaces": {
+    "minus025": {
+      "perturbation": -0.025,
+      "control_leakage": {
+        "2701": {"event": 0.006666666666666667, "action": 0.0, "split": 0.0},
+        "2702": {"event": 0.01, "action": 0.008333333333333333, "split": 0.008333333333333333},
+        "2703": {"event": 0.006666666666666667, "action": 0.0016666666666666668, "split": 0.0016666666666666668}
+      },
+      "positive_response": {
+        "2701": {"event": 0.0, "action": 0.0, "split": 0.0},
+        "2702": {"event": 0.0, "action": 0.0, "split": 0.0},
+        "2703": {"event": 0.06166666666666667, "action": 0.035, "split": 0.035}
+      },
+      "failure_type": "combined_control_leakage_and_positive_underload",
+      "interpretation": "The negative perturbation creates detector activity in control while underloading the A4 positive for seeds 2701 and 2702."
+    },
+    "plus050": {
+      "perturbation": 0.05,
+      "control_leakage": {
+        "2701": {"event": 0.01, "action": 0.005, "split": 0.005},
+        "2702": {"event": 0.0, "action": 0.0, "split": 0.0},
+        "2703": {"event": 0.0033333333333333335, "action": 0.0, "split": 0.0}
+      },
+      "positive_response": {
+        "2701": {"event": 0.09833333333333333, "action": 0.015, "split": 0.015},
+        "2702": {"event": 0.08, "action": 0.01, "split": 0.01},
+        "2703": {"event": 0.06666666666666667, "action": 0.011666666666666667, "split": 0.011666666666666667}
+      },
+      "failure_type": "control_leakage_with_positive_margin_reduction",
+      "interpretation": "The positive lane remains above holdout under +5%, but control becomes detector-positive on seeds 2701 and 2703."
+    }
+  },
+  "reason_surface_summary": {
+    "minus025_positive_suppression": {
+      "2701": {"event_windows": 0, "action_windows": 0, "dominant_event_reason": "witness_not_positive", "dominant_action_reason": "fatal_fail_closed"},
+      "2702": {"event_windows": 0, "action_windows": 0, "dominant_event_reason": "witness_not_positive", "dominant_action_reason": "fatal_fail_closed"},
+      "2703": {"event_windows": 37, "action_windows": 21, "dominant_positive_reason": "reduced_but_still_seedable"}
+    },
+    "plus050_positive_margin_reduction": {
+      "2701": {"baseline_action_windows": 20, "plus050_action_windows": 9},
+      "2702": {"baseline_action_windows": 16, "plus050_action_windows": 6},
+      "2703": {"baseline_action_windows": 17, "plus050_action_windows": 7}
+    },
+    "control_leakage_reason": "Control leakage appears as a small number of admissibility/report or seedable windows after amplitude perturbation. This is independent of positive-lane source geometry."
+  },
+  "correlation_with_step29_sequence": [
+    {
+      "step": "29-B",
+      "lesson": "A2-shape made event evidence nonzero on all seeds but left one seed action/split-zero.",
+      "relevance_to_step30": "A geometry can be event-legible and still fail action/split robustness."
+    },
+    {
+      "step": "29-C",
+      "lesson": "Central bridge strengthening repaired seed 2701 but regressed seeds 2702 and 2703.",
+      "relevance_to_step30": "Central timing surfaces are seed-sensitive; robustness should not be pursued by simply strengthening the central separatrix."
+    },
+    {
+      "step": "29-D",
+      "lesson": "Local daughter-anchor persistence produced a strong baseline across all seeds.",
+      "relevance_to_step30": "Anchor persistence solved baseline seed spread but did not create an amplitude-robust loading window."
+    },
+    {
+      "step": "30",
+      "lesson": "Amplitude perturbation exposes two separate blockers: positive underload under -2.5% and control leakage under both perturbation signs.",
+      "relevance_to_step30": "Positive geometry redesign can address positive underload, but it cannot remove control leakage caused by perturbing the control field."
+    }
+  ],
+  "robustness_possibility_assessment": {
+    "positive_geometry_only_can_fix": [
+      "minus025_positive_underload_for_seeds_2701_2702",
+      "plus050_positive_action_split_margin_reduction"
+    ],
+    "positive_geometry_only_cannot_fix": [
+      "control_leakage_under_minus025",
+      "control_leakage_under_plus050"
+    ],
+    "assessment": "A 29-E positive redesign may improve positive robustness, but it cannot make the current Step-30 gate pass if the gate requires zero control leakage under perturbed control fields."
+  },
+  "recommended_29e_scope": {
+    "purpose": "Generate a robustness-aware positive candidate only for the positive-lane part of Step-30 failure.",
+    "design_direction": [
+      "preserve A4 daughter-anchor persistence",
+      "avoid central-bridge escalation",
+      "slightly broaden the positive loading window against -2.5% underload",
+      "avoid increasing global carrier or parent shell mass in a way that recreates A1 suppression"
+    ],
+    "required_boundary": "29-E must be reported as a positive-lane robustness candidate. Full Step-30 pass still requires a separate control-envelope decision or a control-stable retained-control design."
+  },
+  "classification": "robustness_blocked_by_control_envelope_and_positive_loading_window",
+  "non_claims": [
+    "Step 30-A does not change Step-30 acceptance criteria.",
+    "Step 30-A does not promote A4 despite its strong baseline result.",
+    "Step 30-A shows that a positive-only source redesign cannot eliminate control leakage under the current perturb-all-lanes robustness envelope."
+  ]
+}

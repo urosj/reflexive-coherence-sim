@@ -1,0 +1,817 @@
+{
+  "aggregate": {
+    "by_load_timing": {
+      "48B_y3170_northcap40::first": {
+        "observed_post_split_class_counts": {
+          "unresolved_polarity_scar": 3
+        },
+        "pair_like_rows": 0,
+        "row_count": 3,
+        "selector_class_counts": {
+          "initial_unreadable_split": 3
+        }
+      },
+      "48B_y3170_northcap40::latest": {
+        "observed_post_split_class_counts": {
+          "local_pair_multiplicity_like": 1,
+          "single_bipolar_scar": 2
+        },
+        "pair_like_rows": 1,
+        "row_count": 3,
+        "selector_class_counts": {
+          "compact_balanced_pre_split_body": 3
+        }
+      },
+      "48B_y3170_northcap40::middle": {
+        "observed_post_split_class_counts": {
+          "local_pair_multiplicity_like": 1,
+          "resolved_pair_multiplicity_like": 1,
+          "single_bipolar_scar": 1
+        },
+        "pair_like_rows": 2,
+        "row_count": 3,
+        "selector_class_counts": {
+          "compact_balanced_pre_split_body": 2,
+          "extended_pre_split_polarity_neck": 1
+        }
+      },
+      "48B_y3180_northcap30::first": {
+        "observed_post_split_class_counts": {
+          "single_bipolar_scar": 3
+        },
+        "pair_like_rows": 0,
+        "row_count": 3,
+        "selector_class_counts": {
+          "compact_balanced_pre_split_body": 3
+        }
+      },
+      "48B_y3180_northcap30::latest": {
+        "observed_post_split_class_counts": {
+          "local_pair_multiplicity_like": 1,
+          "resolved_pair_multiplicity_like": 2
+        },
+        "pair_like_rows": 3,
+        "row_count": 3,
+        "selector_class_counts": {
+          "compact_balanced_pre_split_body": 1,
+          "extended_pre_split_polarity_neck": 2
+        }
+      },
+      "48B_y3180_northcap30::middle": {
+        "observed_post_split_class_counts": {
+          "local_pair_multiplicity_like": 2,
+          "resolved_pair_multiplicity_like": 1
+        },
+        "pair_like_rows": 3,
+        "row_count": 3,
+        "selector_class_counts": {
+          "compact_balanced_pre_split_body": 1,
+          "extended_pre_split_polarity_neck": 2
+        }
+      }
+    },
+    "by_selector_class": {
+      "compact_balanced_pre_split_body": {
+        "median_peak_delta_magnitude_max": 0.08302147524959075,
+        "median_pre_max_lobe_separation_px": 0.6604197833396475,
+        "observed_post_split_class_counts": {
+          "local_pair_multiplicity_like": 3,
+          "resolved_pair_multiplicity_like": 1,
+          "single_bipolar_scar": 6
+        },
+        "pair_like_rows": 4,
+        "resolved_pair_like_rows": 1,
+        "row_count": 10,
+        "single_bipolar_rows": 6,
+        "unresolved_rows": 0
+      },
+      "extended_pre_split_polarity_neck": {
+        "median_peak_delta_magnitude_max": 0.011880146365154203,
+        "median_pre_max_lobe_separation_px": 35.938206772063324,
+        "observed_post_split_class_counts": {
+          "local_pair_multiplicity_like": 2,
+          "resolved_pair_multiplicity_like": 3
+        },
+        "pair_like_rows": 5,
+        "resolved_pair_like_rows": 3,
+        "row_count": 5,
+        "single_bipolar_rows": 0,
+        "unresolved_rows": 0
+      },
+      "initial_unreadable_split": {
+        "median_peak_delta_magnitude_max": 6.727906976645398,
+        "median_pre_max_lobe_separation_px": 0.0,
+        "observed_post_split_class_counts": {
+          "unresolved_polarity_scar": 3
+        },
+        "pair_like_rows": 0,
+        "resolved_pair_like_rows": 0,
+        "row_count": 3,
+        "single_bipolar_rows": 0,
+        "unresolved_rows": 3
+      }
+    }
+  },
+  "assigned_classes": [
+    "step49g_phase_placement_selector_classifier",
+    "step49g_prepare_phase_load_interaction_selector",
+    "step49g_no_recurrent_polarity_generation_yet",
+    "step49g_initial_unreadable_split_selector",
+    "step49g_extended_pre_split_polarity_neck_candidate",
+    "step49g_compact_balanced_body_ambiguous_selector"
+  ],
+  "claim_boundary": {
+    "classification_only_no_cuda": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_commitment_promotion": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "paper_30_extension_only": true,
+    "post_split_geometry_class_only": true,
+    "selector_classification_only": true
+  },
+  "classification": {
+    "compact_balanced_body_pair_like_rows": 4,
+    "compact_balanced_body_rows": 10,
+    "complete_selector_rule_found": false,
+    "extended_pre_split_polarity_pair_like_rows": 5,
+    "extended_pre_split_polarity_rows": 5,
+    "initial_unreadable_rows": 3,
+    "initial_unreadable_unresolved_rows": 3,
+    "partial_selector_found": true,
+    "recurrent_polarity_generation_observed": false,
+    "result_interpretation": "49G finds a partial selector, not a complete rule. Rows with an extended pre-split polarity/source-sink separation near the split map cleanly to pair-like post-split geometry in this atlas. Rows with no pre-split readback because the split happens at the initial field-dump edge map to unresolved early scars. Compact balanced pre-split body states are ambiguous: they can become single-bipolar scars or pair-like textures depending on prepare phase and load family. The selector is therefore a phase/placement surface, not a single scalar threshold and not an amplitude rule."
+  },
+  "date": "2026-05-25",
+  "intro": "The next object is phase/placement selection in the evolving PDE state.\n\nThis does not mean choosing a better mask or applying more feedback. Step 49F\nshowed that the same geometry, seeds, and split-feedback machinery can produce\ndifferent post-split classes depending on when the split is applied:\n\n  northcap30 first prepare:\n    high-amplitude single_bipolar_scar\n\n  northcap30 middle prepare:\n    local_pair_multiplicity_like\n\n  northcap30 latest prepare:\n    resolved_pair_multiplicity_like\n\nSo the system is not saying \"northcap30 always makes pair multiplication.\" It\nis saying something more specific:\n\n  when the PDE field has evolved into the right phase/state,\n  and the split lands in the right relation to that state,\n  the post-split geometry becomes pair-like.\n\nPhase/placement selection means we need to classify or detect that right moment\nand location from the field itself. Not predict it from wall-clock step alone,\nand not force it by increasing amplitude.\n",
+  "method": {
+    "balanced_threshold": 0.5,
+    "compact_separation_threshold": 4.0,
+    "cuda_dispatched": false,
+    "extended_separation_threshold": 4.0,
+    "mode": "classification_only_phase_placement_selector_from_existing_native_rows",
+    "selector_features": [
+      "pre_split_projection_balance",
+      "pre_split_projection_lobe_separation",
+      "pre_split_source_sink_balance",
+      "pre_split_source_sink_lobe_separation",
+      "pre_split_component_counts",
+      "prepare_timing",
+      "load_family"
+    ],
+    "timings": [
+      "first",
+      "middle",
+      "latest"
+    ]
+  },
+  "next_recommended_step": "Do not promote a complete selector yet. Either add richer pre-split neck/body features for compact states, or introduce explicit split-at-neck geometry as a new observation condition.",
+  "row_selector_classifications": [
+    {
+      "features": {
+        "pre_available": false,
+        "pre_max_balance": 0.0,
+        "pre_max_lobe_separation_px": 0.0,
+        "pre_projection_balance": 0.0,
+        "pre_projection_component_count": 0,
+        "pre_projection_lobe_separation_px": 0.0,
+        "pre_source_sink_balance": 0.0,
+        "pre_source_sink_component_count": 0,
+        "pre_source_sink_lobe_separation_px": 0.0,
+        "pre_total_component_count": 0
+      },
+      "load_id": "48B_y3170_northcap40",
+      "observed_post_split_class": "unresolved_polarity_scar",
+      "pair_like_observed": false,
+      "post_metrics": {
+        "bipolar_transform_candidate": false,
+        "component_count_max": 0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "peak_delta_magnitude_max": 8.753055637165572,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": null,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2704",
+      "seed": 2704,
+      "selector_class": "initial_unreadable_split",
+      "single_bipolar_observed": false,
+      "split_step": 10,
+      "timing": "first",
+      "unresolved_observed": true
+    },
+    {
+      "features": {
+        "pre_available": false,
+        "pre_max_balance": 0.0,
+        "pre_max_lobe_separation_px": 0.0,
+        "pre_projection_balance": 0.0,
+        "pre_projection_component_count": 0,
+        "pre_projection_lobe_separation_px": 0.0,
+        "pre_source_sink_balance": 0.0,
+        "pre_source_sink_component_count": 0,
+        "pre_source_sink_lobe_separation_px": 0.0,
+        "pre_total_component_count": 0
+      },
+      "load_id": "48B_y3170_northcap40",
+      "observed_post_split_class": "unresolved_polarity_scar",
+      "pair_like_observed": false,
+      "post_metrics": {
+        "bipolar_transform_candidate": false,
+        "component_count_max": 0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "peak_delta_magnitude_max": 6.727906976645398,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": null,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2705",
+      "seed": 2705,
+      "selector_class": "initial_unreadable_split",
+      "single_bipolar_observed": false,
+      "split_step": 10,
+      "timing": "first",
+      "unresolved_observed": true
+    },
+    {
+      "features": {
+        "pre_available": false,
+        "pre_max_balance": 0.0,
+        "pre_max_lobe_separation_px": 0.0,
+        "pre_projection_balance": 0.0,
+        "pre_projection_component_count": 0,
+        "pre_projection_lobe_separation_px": 0.0,
+        "pre_source_sink_balance": 0.0,
+        "pre_source_sink_component_count": 0,
+        "pre_source_sink_lobe_separation_px": 0.0,
+        "pre_total_component_count": 0
+      },
+      "load_id": "48B_y3170_northcap40",
+      "observed_post_split_class": "unresolved_polarity_scar",
+      "pair_like_observed": false,
+      "post_metrics": {
+        "bipolar_transform_candidate": false,
+        "component_count_max": 0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "peak_delta_magnitude_max": 6.528258263251965,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": null,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2706",
+      "seed": 2706,
+      "selector_class": "initial_unreadable_split",
+      "single_bipolar_observed": false,
+      "split_step": 10,
+      "timing": "first",
+      "unresolved_observed": true
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.9981420930775131,
+        "pre_max_lobe_separation_px": 2.0703622045974615,
+        "pre_projection_balance": 0.7664179235068448,
+        "pre_projection_component_count": 139,
+        "pre_projection_lobe_separation_px": 2.0703622045974615,
+        "pre_source_sink_balance": 0.9981420930775131,
+        "pre_source_sink_component_count": 153,
+        "pre_source_sink_lobe_separation_px": 0.05546395895473437,
+        "pre_total_component_count": 292
+      },
+      "load_id": "48B_y3180_northcap30",
+      "observed_post_split_class": "single_bipolar_scar",
+      "pair_like_observed": false,
+      "post_metrics": {
+        "bipolar_transform_candidate": true,
+        "component_count_max": 1,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "peak_delta_magnitude_max": 9.336734699783296,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": 50,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2704",
+      "seed": 2704,
+      "selector_class": "compact_balanced_pre_split_body",
+      "single_bipolar_observed": true,
+      "split_step": 70,
+      "timing": "first",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.889416885591414,
+        "pre_max_lobe_separation_px": 2.3456863531350516,
+        "pre_projection_balance": 0.5779702617861677,
+        "pre_projection_component_count": 15,
+        "pre_projection_lobe_separation_px": 2.3456863531350516,
+        "pre_source_sink_balance": 0.889416885591414,
+        "pre_source_sink_component_count": 30,
+        "pre_source_sink_lobe_separation_px": 0.6873081995527228,
+        "pre_total_component_count": 45
+      },
+      "load_id": "48B_y3180_northcap30",
+      "observed_post_split_class": "single_bipolar_scar",
+      "pair_like_observed": false,
+      "post_metrics": {
+        "bipolar_transform_candidate": true,
+        "component_count_max": 0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "peak_delta_magnitude_max": 0.18933187570734844,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": 100,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2705",
+      "seed": 2705,
+      "selector_class": "compact_balanced_pre_split_body",
+      "single_bipolar_observed": true,
+      "split_step": 100,
+      "timing": "first",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.9896162908784271,
+        "pre_max_lobe_separation_px": 0.28766614188438444,
+        "pre_projection_balance": 0.9759975078261833,
+        "pre_projection_component_count": 110,
+        "pre_projection_lobe_separation_px": 0.28766614188438444,
+        "pre_source_sink_balance": 0.9896162908784271,
+        "pre_source_sink_component_count": 66,
+        "pre_source_sink_lobe_separation_px": 0.13757012781058875,
+        "pre_total_component_count": 176
+      },
+      "load_id": "48B_y3180_northcap30",
+      "observed_post_split_class": "single_bipolar_scar",
+      "pair_like_observed": false,
+      "post_metrics": {
+        "bipolar_transform_candidate": true,
+        "component_count_max": 0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "peak_delta_magnitude_max": 6.011709346921036,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": 50,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2706",
+      "seed": 2706,
+      "selector_class": "compact_balanced_pre_split_body",
+      "single_bipolar_observed": true,
+      "split_step": 70,
+      "timing": "first",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.966391785055668,
+        "pre_max_lobe_separation_px": 0.6604197833396475,
+        "pre_projection_balance": 0.8504567110866087,
+        "pre_projection_component_count": 39,
+        "pre_projection_lobe_separation_px": 0.6604197833396475,
+        "pre_source_sink_balance": 0.966391785055668,
+        "pre_source_sink_component_count": 95,
+        "pre_source_sink_lobe_separation_px": 0.22756184899321616,
+        "pre_total_component_count": 134
+      },
+      "load_id": "48B_y3170_northcap40",
+      "observed_post_split_class": "single_bipolar_scar",
+      "pair_like_observed": false,
+      "post_metrics": {
+        "bipolar_transform_candidate": true,
+        "component_count_max": 0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "peak_delta_magnitude_max": 0.04480882025864613,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": 100,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2704",
+      "seed": 2704,
+      "selector_class": "compact_balanced_pre_split_body",
+      "single_bipolar_observed": true,
+      "split_step": 120,
+      "timing": "middle",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.6343874728073707,
+        "pre_max_lobe_separation_px": 44.69194754535242,
+        "pre_projection_balance": 0.01927915044919894,
+        "pre_projection_component_count": 22,
+        "pre_projection_lobe_separation_px": 44.69194754535242,
+        "pre_source_sink_balance": 0.6343874728073707,
+        "pre_source_sink_component_count": 0,
+        "pre_source_sink_lobe_separation_px": 5.938435066715644,
+        "pre_total_component_count": 22
+      },
+      "load_id": "48B_y3170_northcap40",
+      "observed_post_split_class": "resolved_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "post_metrics": {
+        "bipolar_transform_candidate": true,
+        "component_count_max": 18,
+        "local_pair_count_max": 7,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.9525491863411126,
+        "peak_delta_magnitude_max": 0.011880146365154203,
+        "polarity_multiplication_candidate": true
+      },
+      "pre_step": 200,
+      "resolved_pair_like_observed": true,
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2705",
+      "seed": 2705,
+      "selector_class": "extended_pre_split_polarity_neck",
+      "single_bipolar_observed": false,
+      "split_step": 240,
+      "timing": "middle",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.9941223790388863,
+        "pre_max_lobe_separation_px": 0.4126330986064654,
+        "pre_projection_balance": 0.9726047271896093,
+        "pre_projection_component_count": 51,
+        "pre_projection_lobe_separation_px": 0.4126330986064654,
+        "pre_source_sink_balance": 0.9941223790388863,
+        "pre_source_sink_component_count": 121,
+        "pre_source_sink_lobe_separation_px": 0.19139438938594852,
+        "pre_total_component_count": 172
+      },
+      "load_id": "48B_y3170_northcap40",
+      "observed_post_split_class": "local_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "post_metrics": {
+        "bipolar_transform_candidate": false,
+        "component_count_max": 42,
+        "local_pair_count_max": 13,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.6983614997327234,
+        "peak_delta_magnitude_max": 7.489534167661155,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": 50,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2706",
+      "seed": 2706,
+      "selector_class": "compact_balanced_pre_split_body",
+      "single_bipolar_observed": false,
+      "split_step": 70,
+      "timing": "middle",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.9365757079779428,
+        "pre_max_lobe_separation_px": 0.6355308579079152,
+        "pre_projection_balance": 0.9169681749260274,
+        "pre_projection_component_count": 90,
+        "pre_projection_lobe_separation_px": 0.553883165380812,
+        "pre_source_sink_balance": 0.9365757079779428,
+        "pre_source_sink_component_count": 37,
+        "pre_source_sink_lobe_separation_px": 0.6355308579079152,
+        "pre_total_component_count": 127
+      },
+      "load_id": "48B_y3180_northcap30",
+      "observed_post_split_class": "local_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "post_metrics": {
+        "bipolar_transform_candidate": false,
+        "component_count_max": 21,
+        "local_pair_count_max": 10,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.9752630436400256,
+        "peak_delta_magnitude_max": 0.012325008632530846,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": 350,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2704",
+      "seed": 2704,
+      "selector_class": "compact_balanced_pre_split_body",
+      "single_bipolar_observed": false,
+      "split_step": 360,
+      "timing": "middle",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.7855426677770905,
+        "pre_max_lobe_separation_px": 39.28295341204495,
+        "pre_projection_balance": 0.7855426677770905,
+        "pre_projection_component_count": 0,
+        "pre_projection_lobe_separation_px": 38.68901180457651,
+        "pre_source_sink_balance": 0.3970079162649563,
+        "pre_source_sink_component_count": 0,
+        "pre_source_sink_lobe_separation_px": 39.28295341204495,
+        "pre_total_component_count": 0
+      },
+      "load_id": "48B_y3180_northcap30",
+      "observed_post_split_class": "resolved_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "post_metrics": {
+        "bipolar_transform_candidate": true,
+        "component_count_max": 8,
+        "local_pair_count_max": 3,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.7629017630433564,
+        "peak_delta_magnitude_max": 0.012408364869297854,
+        "polarity_multiplication_candidate": true
+      },
+      "pre_step": 150,
+      "resolved_pair_like_observed": true,
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2705",
+      "seed": 2705,
+      "selector_class": "extended_pre_split_polarity_neck",
+      "single_bipolar_observed": false,
+      "split_step": 170,
+      "timing": "middle",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.756046773532512,
+        "pre_max_lobe_separation_px": 35.938206772063324,
+        "pre_projection_balance": 0.7286582469093668,
+        "pre_projection_component_count": 0,
+        "pre_projection_lobe_separation_px": 35.938206772063324,
+        "pre_source_sink_balance": 0.756046773532512,
+        "pre_source_sink_component_count": 0,
+        "pre_source_sink_lobe_separation_px": 7.616246316618837,
+        "pre_total_component_count": 0
+      },
+      "load_id": "48B_y3180_northcap30",
+      "observed_post_split_class": "local_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "post_metrics": {
+        "bipolar_transform_candidate": false,
+        "component_count_max": 32,
+        "local_pair_count_max": 13,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.8392355686501521,
+        "peak_delta_magnitude_max": 0.011331763307539799,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": 150,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2706",
+      "seed": 2706,
+      "selector_class": "extended_pre_split_polarity_neck",
+      "single_bipolar_observed": false,
+      "split_step": 190,
+      "timing": "middle",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.966391785055668,
+        "pre_max_lobe_separation_px": 0.6604197833396475,
+        "pre_projection_balance": 0.8504567110866087,
+        "pre_projection_component_count": 39,
+        "pre_projection_lobe_separation_px": 0.6604197833396475,
+        "pre_source_sink_balance": 0.966391785055668,
+        "pre_source_sink_component_count": 95,
+        "pre_source_sink_lobe_separation_px": 0.22756184899321616,
+        "pre_total_component_count": 134
+      },
+      "load_id": "48B_y3170_northcap40",
+      "observed_post_split_class": "single_bipolar_scar",
+      "pair_like_observed": false,
+      "post_metrics": {
+        "bipolar_transform_candidate": true,
+        "component_count_max": 0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "peak_delta_magnitude_max": 0.04480882025864613,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": 100,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2704",
+      "seed": 2704,
+      "selector_class": "compact_balanced_pre_split_body",
+      "single_bipolar_observed": true,
+      "split_step": 120,
+      "timing": "latest",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.9953749195565187,
+        "pre_max_lobe_separation_px": 2.549602818790643,
+        "pre_projection_balance": 0.9953749195565187,
+        "pre_projection_component_count": 98,
+        "pre_projection_lobe_separation_px": 2.549602818790643,
+        "pre_source_sink_balance": 0.8504596696511963,
+        "pre_source_sink_component_count": 53,
+        "pre_source_sink_lobe_separation_px": 2.3258439869662593,
+        "pre_total_component_count": 151
+      },
+      "load_id": "48B_y3170_northcap40",
+      "observed_post_split_class": "local_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "post_metrics": {
+        "bipolar_transform_candidate": false,
+        "component_count_max": 9,
+        "local_pair_count_max": 4,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.8953023145483476,
+        "peak_delta_magnitude_max": 0.01197297857945516,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": 400,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2705",
+      "seed": 2705,
+      "selector_class": "compact_balanced_pre_split_body",
+      "single_bipolar_observed": false,
+      "split_step": 420,
+      "timing": "latest",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.9945321941404341,
+        "pre_max_lobe_separation_px": 0.5702243701654861,
+        "pre_projection_balance": 0.8836565106442161,
+        "pre_projection_component_count": 69,
+        "pre_projection_lobe_separation_px": 0.5702243701654861,
+        "pre_source_sink_balance": 0.9945321941404341,
+        "pre_source_sink_component_count": 49,
+        "pre_source_sink_lobe_separation_px": 0.35317449488778735,
+        "pre_total_component_count": 118
+      },
+      "load_id": "48B_y3170_northcap40",
+      "observed_post_split_class": "single_bipolar_scar",
+      "pair_like_observed": false,
+      "post_metrics": {
+        "bipolar_transform_candidate": true,
+        "component_count_max": 0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "peak_delta_magnitude_max": 0.12123413024053535,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": 100,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2706",
+      "seed": 2706,
+      "selector_class": "compact_balanced_pre_split_body",
+      "single_bipolar_observed": true,
+      "split_step": 110,
+      "timing": "latest",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.8811666324745986,
+        "pre_max_lobe_separation_px": 3.0454193823983697,
+        "pre_projection_balance": 0.8811666324745986,
+        "pre_projection_component_count": 86,
+        "pre_projection_lobe_separation_px": 1.0989157351182588,
+        "pre_source_sink_balance": 0.8310827271426198,
+        "pre_source_sink_component_count": 40,
+        "pre_source_sink_lobe_separation_px": 3.0454193823983697,
+        "pre_total_component_count": 126
+      },
+      "load_id": "48B_y3180_northcap30",
+      "observed_post_split_class": "resolved_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "post_metrics": {
+        "bipolar_transform_candidate": true,
+        "component_count_max": 26,
+        "local_pair_count_max": 10,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.9008718818799818,
+        "peak_delta_magnitude_max": 0.012302363604814601,
+        "polarity_multiplication_candidate": true
+      },
+      "pre_step": 400,
+      "resolved_pair_like_observed": true,
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2704",
+      "seed": 2704,
+      "selector_class": "compact_balanced_pre_split_body",
+      "single_bipolar_observed": false,
+      "split_step": 430,
+      "timing": "latest",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.9713168017931572,
+        "pre_max_lobe_separation_px": 24.34653203786915,
+        "pre_projection_balance": 0.5001284276919599,
+        "pre_projection_component_count": 4,
+        "pre_projection_lobe_separation_px": 24.34653203786915,
+        "pre_source_sink_balance": 0.9713168017931572,
+        "pre_source_sink_component_count": 15,
+        "pre_source_sink_lobe_separation_px": 3.376703922449078,
+        "pre_total_component_count": 19
+      },
+      "load_id": "48B_y3180_northcap30",
+      "observed_post_split_class": "resolved_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "post_metrics": {
+        "bipolar_transform_candidate": true,
+        "component_count_max": 11,
+        "local_pair_count_max": 3,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 1.0,
+        "peak_delta_magnitude_max": 0.012296673563519175,
+        "polarity_multiplication_candidate": true
+      },
+      "pre_step": 250,
+      "resolved_pair_like_observed": true,
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2705",
+      "seed": 2705,
+      "selector_class": "extended_pre_split_polarity_neck",
+      "single_bipolar_observed": false,
+      "split_step": 250,
+      "timing": "latest",
+      "unresolved_observed": false
+    },
+    {
+      "features": {
+        "pre_available": true,
+        "pre_max_balance": 0.8693438410392348,
+        "pre_max_lobe_separation_px": 9.922529733483811,
+        "pre_projection_balance": 0.7501583704100778,
+        "pre_projection_component_count": 0,
+        "pre_projection_lobe_separation_px": 4.190620642351261,
+        "pre_source_sink_balance": 0.8693438410392348,
+        "pre_source_sink_component_count": 0,
+        "pre_source_sink_lobe_separation_px": 9.922529733483811,
+        "pre_total_component_count": 0
+      },
+      "load_id": "48B_y3180_northcap30",
+      "observed_post_split_class": "local_pair_multiplicity_like",
+      "pair_like_observed": true,
+      "post_metrics": {
+        "bipolar_transform_candidate": false,
+        "component_count_max": 10,
+        "local_pair_count_max": 4,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.8365793464911566,
+        "peak_delta_magnitude_max": 0.011360371782034289,
+        "polarity_multiplication_candidate": false
+      },
+      "pre_step": 200,
+      "resolved_pair_like_observed": false,
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2706",
+      "seed": 2706,
+      "selector_class": "extended_pre_split_polarity_neck",
+      "single_bipolar_observed": false,
+      "split_step": 210,
+      "timing": "latest",
+      "unresolved_observed": false
+    }
+  ],
+  "schema_name": "P30Step49GPhasePlacementSelectorSummary",
+  "schema_version": "1.0.0",
+  "source_step49f_summary": "outputs/p30/step49f-post-split-transformation-atlas-v1/p30_step49f_post_split_transformation_atlas_summary.json",
+  "source_summaries": {
+    "first_pair": "outputs/p30/step49e-prepare-timing-axis-v1/component_pair_classifier/p30_step49e_component_pair_classifier_summary.json",
+    "first_polarity": "outputs/p30/step49e-prepare-timing-axis-v1/resolvable_polarity_probe/p30_step49e_resolvable_polarity_probe_summary.json",
+    "latest_pair": "outputs/p30/step49c-polarity-multiplication-classifier-v1/p30_step49c_polarity_multiplication_classifier_summary.json",
+    "latest_polarity": "outputs/p30/step49b-resolvable-polarity-probe-v1/p30_step49b_resolvable_polarity_probe_summary.json",
+    "middle_pair": "outputs/p30/step49f-post-split-transformation-atlas-v1/middle_component_pair_classifier/p30_step49f_middle_component_pair_classifier_summary.json",
+    "middle_polarity": "outputs/p30/step49f-post-split-transformation-atlas-v1/middle_resolvable_polarity_probe/p30_step49f_middle_resolvable_polarity_probe_summary.json"
+  },
+  "status": "completed_classification_only_no_cuda",
+  "verdict": "step49g_extended_pre_split_polarity_selects_pair_like_unreadable_selects_unresolved_compact_ambiguous_non_promoting"
+}

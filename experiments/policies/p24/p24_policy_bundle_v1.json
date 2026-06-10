@@ -1,0 +1,98 @@
+{
+  "schema_id": "p24_policy_bundle_schema_v1",
+  "policy_id": "p24_policy_bundle_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false,
+    "phase": "p24_search_program"
+  },
+  "policy_ids_manifest": "p24_policy_ids_v1",
+  "purpose": "Integrated P24 contract bundle for campaign execution, interpretation, and educational traceability.",
+  "intent": [
+    "Provide one import point for all P24 contracts.",
+    "Keep execution and educational guidance coupled.",
+    "Reduce runner-level contract drift."
+  ],
+  "educational_notes": {
+    "why_this_exists": "P24 is both a search program and a methodology paper; this bundle keeps both aspects synchronized.",
+    "how_to_use": "Load this bundle in P24 runners, emit referenced ids, and validate all listed contract sections.",
+    "what_not_to_do": "Do not cherry-pick contract sections without recording deviations and version bumps."
+  },
+  "contract_files": {
+    "campaign_contract": "experiments/policies/p24/p24_campaign_contract_v1.json",
+    "phase_taxonomy_contract": "experiments/policies/p24/p24_phase_taxonomy_contract_v1.json",
+    "search_verdict_contract": "experiments/policies/p24/p24_search_verdict_contract_v1.json",
+    "determinism_rerun_contract": "experiments/policies/p24/p24_determinism_rerun_contract_v1.json",
+    "visualization_contract": "experiments/policies/p24/p24_visualization_contract_v1.json",
+    "log_reconstruction_contract": "experiments/policies/p24/p24_log_reconstruction_contract_v1.json",
+    "startup_provenance_contract": "experiments/policies/p24/p24_startup_provenance_contract_v1.json",
+    "orchestrator_interface_map_contract": "experiments/policies/p24/p24_orchestrator_interface_map_v1.json",
+    "negative_result_retention_contract": "experiments/policies/p24/p24_negative_result_retention_contract_v1.json",
+    "stage_gate_contract": "experiments/policies/p24/p24_stage_gate_contract_v1.json",
+    "canonicalization_contract": "experiments/policies/p24/p24_canonicalization_contract_v1.json",
+    "control_comparator_contract": "experiments/policies/p24/p24_control_comparator_contract_v1.json",
+    "search_budget_contract": "experiments/policies/p24/p24_search_budget_contract_v1.json",
+    "window_checkpoint_contract": "experiments/policies/p24/p24_window_checkpoint_contract_v1.json",
+    "redistribution_contract": "experiments/policies/p24/p24_redistribution_contract_v1.json",
+    "plateau_authority_contract": "experiments/policies/p24/p24_plateau_authority_contract_v1.json",
+    "verdict_rederivation_contract": "experiments/policies/p24/p24_verdict_rederivation_contract_v1.json",
+    "stage_f_metric_contract": "experiments/policies/p24/p24_stage_f_metric_contract_v1.json",
+    "runtime_enum_lock_contract": "experiments/policies/p24/p24_runtime_enum_lock_v1.json",
+    "runtime_enum_mapping_contract": "experiments/policies/p24/p24_runtime_enum_mapping_v1.json"
+  },
+  "schema_files": {
+    "campaign_summary_schema": "experiments/schemas/p24/p24_campaign_summary_schema_v1.json",
+    "stage_rows_schema": "experiments/schemas/p24/p24_stage_rows_schema_v1.json",
+    "verdict_rows_schema": "experiments/schemas/p24/p24_verdict_rows_schema_v1.json",
+    "manifest_schema": "experiments/schemas/p24/p24_manifest_schema_v1.json",
+    "candidate_vs_nearby_miss_rows_schema": "experiments/schemas/p24/p24_candidate_vs_nearby_miss_rows_schema_v1.json",
+    "comparator_package_summary_schema": "experiments/schemas/p24/p24_comparator_package_summary_schema_v1.json",
+    "expansion_trace_rows_schema": "experiments/schemas/p24/p24_expansion_trace_rows_schema_v1.json",
+    "branch_summary_schema": "experiments/schemas/p24/p24_branch_summary_schema_v1.json",
+    "window_checkpoint_coverage_report_schema": "experiments/schemas/p24/p24_window_checkpoint_coverage_report_schema_v1.json",
+    "envelope_cell_summary_schema": "experiments/schemas/p24/p24_envelope_cell_summary_schema_v1.json",
+    "campaign_startup_packet_schema": "experiments/schemas/p24/p24_campaign_startup_packet_schema_v1.json",
+    "campaign_preflight_report_schema": "experiments/schemas/p24/p24_campaign_preflight_report_schema_v1.json",
+    "campaign_stage_execution_plan_schema": "experiments/schemas/p24/p24_campaign_stage_execution_plan_schema_v1.json",
+    "campaign_output_completeness_report_schema": "experiments/schemas/p24/p24_campaign_output_completeness_report_schema_v1.json",
+    "visualization_summary_schema": "experiments/schemas/p24/p24_visualization_summary_schema_v1.json",
+    "rejected_regimes_rows_schema": "experiments/schemas/p24/p24_rejected_regimes_rows_schema_v1.json",
+    "redistribution_decision_rows_schema": "experiments/schemas/p24/p24_redistribution_decision_rows_schema_v1.json",
+    "verdict_rederivation_check_report_schema": "experiments/schemas/p24/p24_verdict_rederivation_check_report_schema_v1.json",
+    "governed_campaign_conformance_report_schema": "experiments/schemas/p24/p24_governed_campaign_conformance_report_schema_v1.json"
+  },
+  "example_files": {
+    "stage_minimum_examples": "experiments/configs/p24_stage_row_minimum_examples_v1.json",
+    "verdict_minimum_examples": "experiments/configs/p24_verdict_row_minimum_examples_v1.json",
+    "axis1_prior_registry": "experiments/configs/p24_axis1_prior_registry_v1.json",
+    "comparator_package_example": "experiments/configs/p24_comparator_package_minimum_v1.json",
+    "candidate_vs_nearby_miss_example": "experiments/configs/p24_candidate_vs_nearby_miss_minimum_v1.json",
+    "search_budget_trace_example": "experiments/configs/p24_search_budget_trace_minimum_v1.json",
+    "window_checkpoint_coverage_example": "experiments/configs/p24_window_checkpoint_coverage_minimum_v1.json",
+    "campaign_startup_packet_example": "experiments/configs/p24_campaign_startup_packet_minimum_v1.json",
+    "campaign_preflight_report_example": "experiments/configs/p24_campaign_preflight_report_minimum_v1.json",
+    "campaign_stage_execution_plan_example": "experiments/configs/p24_campaign_stage_execution_plan_minimum_v1.json",
+    "campaign_output_completeness_report_example": "experiments/configs/p24_campaign_output_completeness_report_minimum_v1.json",
+    "visualization_summary_example": "experiments/configs/p24_visualization_summary_minimum_v1.json",
+    "rejected_regimes_example": "experiments/configs/p24_rejected_regimes_minimum_v1.json",
+    "redistribution_decision_rows_example": "experiments/configs/p24_redistribution_decision_rows_minimum_v1.json",
+    "governed_campaign_conformance_report_example": "experiments/configs/p24_governed_campaign_conformance_report_minimum_v1.json"
+  },
+  "integrated_rules": {
+    "authority_precedence": {
+      "p1d_topology_authoritative": true,
+      "p1ev3_projection_diagnostic_only": true,
+      "p1viz_non_override": true
+    },
+    "daughter_separation_truth_gate": {
+      "requires_p1d_separated_class_on_decisive_or_promoted_rows": true,
+      "requires_division_like_audit_status_supported": true
+    },
+    "startup_tier_required": true,
+    "default_startup_tier": "extended",
+    "negative_result_retention_required": true,
+    "verdict_provenance_required": true,
+    "plateau_authority_must_be_unambiguous": true
+  }
+}

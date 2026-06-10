@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_visualization_summary_schema_v1",
+  "title": "p24_visualization_summary_schema_v1",
+  "description": "Schema for P24 visualization non-override summary attestation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "campaign_id",
+    "generated_at_utc",
+    "window_profile_id",
+    "checkpoint_profile_id",
+    "required_panel_labels",
+    "stage_overlay_mode",
+    "panels_generated_count",
+    "panel_manifest_path",
+    "panel_manifest_digest",
+    "disagreement_panel_set_path",
+    "disagreement_panel_count",
+    "visualization_parity_status",
+    "non_override_attestation"
+  ],
+  "properties": {
+    "schema_id": {"type": "string", "const": "p24_visualization_summary_schema_v1"},
+    "policy_id": {"type": "string"},
+    "campaign_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "window_profile_id": {"type": "string"},
+    "checkpoint_profile_id": {"type": "string"},
+    "required_panel_labels": {"type": "array", "items": {"type": "string"}},
+    "stage_overlay_mode": {"type": "string"},
+    "panels_generated_count": {"type": "integer"},
+    "panel_manifest_path": {"type": "string"},
+    "panel_manifest_digest": {"type": "string"},
+    "disagreement_panel_set_path": {"type": "string"},
+    "disagreement_panel_count": {"type": "integer"},
+    "visualization_parity_status": {
+      "type": "string",
+      "enum": [
+        "not_evaluated_single_bundle",
+        "parity_pass",
+        "parity_fail"
+      ]
+    },
+    "non_override_attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "p1d_authoritative",
+        "p1ev3_projection_diagnostic_only",
+        "visual_evidence_non_certifying",
+        "override_block_passed"
+      ],
+      "properties": {
+        "p1d_authoritative": {"type": "boolean"},
+        "p1ev3_projection_diagnostic_only": {"type": "boolean"},
+        "visual_evidence_non_certifying": {"type": "boolean"},
+        "override_block_passed": {"type": "boolean"}
+      }
+    },
+    "notes": {"type": "string"}
+  }
+}

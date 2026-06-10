@@ -1,0 +1,38 @@
+{
+  "schema_id": "p24_window_checkpoint_coverage_minimum_schema_v1",
+  "policy_id": "p24_window_checkpoint_coverage_minimum_v1",
+  "purpose": "Minimum coverage report fixture for canonical windows/checkpoints and cross-envelope comparability.",
+  "intent": [
+    "Pin required coverage fields before runner implementation.",
+    "Support schema validation and window/checkpoint audit checks.",
+    "Ensure campaigns claiming same stages use defensible temporal slices."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Temporal drift can hide behind stage labels; explicit coverage fixtures keep comparisons defensible.",
+    "how_to_use": "Validate this against `p24_window_checkpoint_coverage_report_schema_v1.json` and emit analogous payload per campaign.",
+    "what_not_to_do": "Do not compare campaigns on unreported or non-canonical windows/checkpoints."
+  },
+  "campaign_id": "p24_example_campaign",
+  "window_profile_id": "p24_window_checkpoint_contract_v1",
+  "checkpoint_profile_id": "p24_window_checkpoint_contract_v1",
+  "window_ids_covered": [
+    "growth_window",
+    "maturation_window",
+    "differentiation_window",
+    "bifurcation_onset_window",
+    "redistribution_window",
+    "persistence_window"
+  ],
+  "checkpoint_ids_covered": [
+    "pre_growth",
+    "mature_parent",
+    "pre_bifurcation",
+    "immediate_post_bifurcation",
+    "late_redistribution",
+    "persistence_tail"
+  ],
+  "missing_window_ids": [],
+  "missing_checkpoint_ids": [],
+  "cross_envelope_comparability_passed": true,
+  "coverage_digest": "coverage_digest_example"
+}

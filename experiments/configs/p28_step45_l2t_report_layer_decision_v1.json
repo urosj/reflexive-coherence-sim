@@ -1,0 +1,154 @@
+{
+  "schema_id": "p28_step45_l2t_report_layer_decision_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_45",
+  "generated_at_utc": "2026-05-11T12:00:25Z",
+  "purpose": "Decide whether the Step-44 tensor-refined neutral L2 candidate becomes a narrow optional report layer.",
+  "source_refs": {
+    "step44_l2_tensor_refinement": "experiments/configs/p28_step44_l2_tensor_refinement_summary_v1.json",
+    "l2t_example_report": "experiments/configs/p28_flux_curvature_experience_report_l2t_example_v1.json"
+  },
+  "formalized_layer": {
+    "layer_key": "L2t_readback_tensor_shape_selected_region",
+    "layer_status": "optional_reportable_selected_region",
+    "tensor_stage": "post_K_raw::rb_term",
+    "claim_scope": "selected_region_tensor_shape_only",
+    "active_null_policy": "west_south_same_component_organelle_active_nulls",
+    "features": [
+      "anisotropy",
+      "nonflat_fraction",
+      "tensor_strength",
+      "indefinite_fraction_context"
+    ],
+    "pass_rule": "real anisotropy beats active max by >0.02, real nonflat fraction beats active max by >0.02, and real strength beats active max by >0.003"
+  },
+  "not_formalized": {
+    "L2_curvature_classes": "kept_unavailable_semantic_classes_blocked",
+    "post_K_raw_L2": "kept_supporting_context_only",
+    "post_g_postblend_L2": "blocked_non_promoting"
+  },
+  "emitted_regions": [
+    {
+      "region_id": "east_organelle_pressure_baffle",
+      "source_family": "cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "seed_region_pass_count": 3,
+      "seed_region_count": 3,
+      "anisotropy_delta": 0.026420052317656085,
+      "nonflat_fraction_delta": 0.02590811965811965,
+      "strength_delta": 0.005792139782072076,
+      "indefinite_fraction_delta": 0.001495726495726495
+    },
+    {
+      "region_id": "east_organelle_moderate_membrane",
+      "source_family": "cell_3_stable_withtransit",
+      "envelope": "E2_adaptive_i3_homeostat_off",
+      "seed_region_pass_count": 3,
+      "seed_region_count": 3,
+      "anisotropy_delta": 0.040695245362655286,
+      "nonflat_fraction_delta": 0.05138208894328847,
+      "strength_delta": 0.011179745780719388,
+      "indefinite_fraction_delta": 0.03195824433404532
+    },
+    {
+      "region_id": "east_organelle_pressure_baffle",
+      "source_family": "cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "seed_region_pass_count": 3,
+      "seed_region_count": 3,
+      "anisotropy_delta": 0.026642203845210145,
+      "nonflat_fraction_delta": 0.02616758241758242,
+      "strength_delta": 0.005874867780356092,
+      "indefinite_fraction_delta": 0.012217643467643471
+    },
+    {
+      "region_id": "east_organelle_moderate_membrane",
+      "source_family": "cell_4_stable_withtransit",
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "seed_region_pass_count": 3,
+      "seed_region_count": 3,
+      "anisotropy_delta": 0.0416918231881321,
+      "nonflat_fraction_delta": 0.052608079135366935,
+      "strength_delta": 0.010798240063098902,
+      "indefinite_fraction_delta": 0.015494376044991634
+    }
+  ],
+  "overall_step44_rb_term": {
+    "n": 12,
+    "pass_count": 12,
+    "anisotropy_delta": {
+      "n": 12,
+      "mean": 0.0338623311784134,
+      "min": 0.02630972974514592,
+      "max": 0.0433165500321753
+    },
+    "nonflat_fraction_delta": {
+      "n": 12,
+      "mean": 0.03901646753858937,
+      "min": 0.023214285714285715,
+      "max": 0.05441656466748268
+    },
+    "indefinite_fraction_delta": {
+      "n": 12,
+      "mean": 0.01529149758560173,
+      "min": -0.006227106227106219,
+      "max": 0.03944368445052439
+    },
+    "strength_delta": {
+      "n": 12,
+      "mean": 0.008411248351561615,
+      "min": 0.005755757422916102,
+      "max": 0.01121380910876759
+    },
+    "real_anisotropy": {
+      "n": 12,
+      "mean": 0.19727956270015043,
+      "min": 0.19242361742179195,
+      "max": 0.20250032358044937
+    },
+    "real_nonflat_fraction": {
+      "n": 12,
+      "mean": 0.1872692875599852,
+      "min": 0.1761904761904762,
+      "max": 0.19476744186046513
+    },
+    "real_indefinite_fraction": {
+      "n": 12,
+      "mean": 0.09405454042081947,
+      "min": 0.08095238095238096,
+      "max": 0.11434108527131782
+    },
+    "real_strength": {
+      "n": 12,
+      "mean": 0.037140520148614,
+      "min": 0.03602338141811843,
+      "max": 0.03820308991062153
+    }
+  },
+  "checks": {
+    "step44_candidate_passed": true,
+    "rb_term_all_rows_pass": true,
+    "all_report_regions_pass": true,
+    "post_K_raw_not_promoted": true,
+    "post_g_postblend_not_promoted": true,
+    "semantic_L2_kept_unavailable": true,
+    "example_report_validates": true
+  },
+  "blocked_claims": [
+    "semantic_L2_basin_ridge_saddle_classes",
+    "global_L2_from_selected_tensor_regions",
+    "experience_or_agency_from_L2_tensor_refinement",
+    "spark_or_collapse_from_L2_tensor_refinement",
+    "post_g_postblend_L2_promotion"
+  ],
+  "verdict": {
+    "status": "L2t_readback_tensor_shape_selected_region_formalized",
+    "step45_pass": true,
+    "summary": "Step 45 formalizes a narrow optional L2t selected-region layer over post_K_raw::rb_term tensor-shape features. Semantic L2 curvature classes, global L2, broad post_K_raw L2, and post_g_postblend L2 remain blocked."
+  },
+  "next_step_decision": {
+    "recommended_step": "Step 46 - P28 Ladder Refresh With L2t",
+    "guard": "Refresh the P28 ladder before reopening any semantic L2 or broad L4 work."
+  }
+}

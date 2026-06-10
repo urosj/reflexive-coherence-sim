@@ -1,0 +1,64 @@
+{
+  "schema_name": "P26GFamilyA5PredictionRecord",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26g_step_29e",
+  "record_id": "p26g_family_a5_prediction_record_v1",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "purpose": "Define the 29-E robustness-aware positive redesign using Step-29* field-effect lessons and Step-30-A robustness failure analysis.",
+  "input_artifacts": {
+    "step29d_a4_anchor_validation_ref": "experiments/configs/p26g_family_a4_anchor_validation_campaign_summary_v1.json",
+    "step30_claim_upgrade_summary_ref": "experiments/configs/p26g_claim_upgrade_campaign_summary_v1.json",
+    "step30a_failure_analysis_ref": "experiments/configs/p26g_step30a_robustness_failure_analysis_v1.json"
+  },
+  "boundary": {
+    "positive_lane_only_design": true,
+    "control_leakage_solved_by_this_step": false,
+    "full_step30_pass_possible_from_29e_alone": false,
+    "reason": "The Step-30 control leakage is caused by perturbing the control lane and cannot be removed by changing positive-lane source geometry."
+  },
+  "observed_failure_to_target": {
+    "minus025_positive_underload": {
+      "2701": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "2702": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "2703": {"event": 0.06166666666666667, "action": 0.035, "split": 0.035}
+    },
+    "plus050_positive_margin_reduction": {
+      "2701": {"baseline_action": 0.03333333333333333, "plus050_action": 0.015},
+      "2702": {"baseline_action": 0.02666666666666667, "plus050_action": 0.01},
+      "2703": {"baseline_action": 0.028333333333333332, "plus050_action": 0.011666666666666667}
+    }
+  },
+  "design_rules_from_step29_star": [
+    "Do not add A1-style global/local parent-shell mass; it suppressed all seeds.",
+    "Do not escalate the central bridge beyond A2/A4; A3 over-shifted seed timing.",
+    "Preserve A4 daughter-anchor persistence; it produced the first full same-seed baseline pass.",
+    "Target robustness by widening the positive loading window locally, not by changing detector semantics or runtime gates."
+  ],
+  "candidate_designs": [
+    {
+      "candidate_id": "positive_a5_anchor_loading_window",
+      "base": "positive_a4_anchor_persistence",
+      "intended_change": "slightly broaden daughter support and anchor radii while keeping central separatrix unchanged",
+      "hypothesis": "increase tolerance to -2.5% positive underload without recreating A1 global-mass suppression"
+    },
+    {
+      "candidate_id": "positive_a5_anchor_relief_window",
+      "base": "positive_a4_anchor_persistence",
+      "intended_change": "preserve daughter anchors and slightly increase local relief-band support, with central separatrix unchanged",
+      "hypothesis": "improve plus/minus perturbation action/split persistence through local lateral support rather than central timing shift"
+    }
+  ],
+  "screening_plan": {
+    "screen_type": "positive_only_robustness_screen",
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "success_condition": "nonzero event/action/split for every candidate-positive seed and perturbation",
+    "control_or_holdout_claim": "none; control leakage remains a separate Step-30-A blocker"
+  },
+  "non_claims": [
+    "29-E does not claim Step-30 pass.",
+    "29-E does not change detector thresholds, solver semantics, runtime gates, or Paper-25 authority.",
+    "29-E only tests whether the positive-lane portion of the Step-30 failure can be repaired."
+  ]
+}

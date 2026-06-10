@@ -1,0 +1,123 @@
+{
+  "check_pass_count": 13,
+  "check_total_count": 13,
+  "checks": {
+    "candidate_mechanism_recorded": true,
+    "current_v23_pair_local_flux_target_present": true,
+    "current_v23_restricts_target_action": true,
+    "current_v23_scalar_pair_mode_present": true,
+    "current_v23_two_center_target_absent": true,
+    "declared_property_recorded": true,
+    "no_cuda_dispatched": true,
+    "policy_only_validation_not_supported_for_two_center": true,
+    "sim_v22_exists": true,
+    "sim_v23_exists": true,
+    "source_49zj_policy_loaded": true,
+    "source_49zk_axis_reweighting_class_loaded": true,
+    "source_49zk_loaded": true
+  },
+  "claim_boundary": {
+    "classification_only": true,
+    "cuda_dispatched": false,
+    "design_only": true,
+    "no_abundance_claim": true,
+    "no_basin_object_claim": true,
+    "no_collapse_claim": true,
+    "no_identity_claim": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "no_reproduction_claim": true,
+    "simulator_v22_modified": false,
+    "simulator_v23_modified": false,
+    "summary": "49ZL defines the intended geometry object and mechanism boundary. It does not modify runtime code and does not promote pair multiplication, recurrence, identity, reproduction, abundance, basin objecthood, learning, or collapse."
+  },
+  "date": "2026-05-27",
+  "design_contract": {
+    "candidate_mechanism_layer": {
+      "definition": "A coefficient-map option that keeps the 49ZJ source-specific scalar-pair detector gate but redistributes coupling around two split-local centers rather than around the carrier-scale detected pair axis.",
+      "inherits_from_49zj": {
+        "anchor_surface": "checkpoint_C0",
+        "detector_gate": "source_detected_control_rejected_before_pair_multiplication",
+        "max_components_considered": 16,
+        "min_component_pixels": 512,
+        "source_surface": "checkpoint_C0",
+        "threshold_quantile": 0.985
+      },
+      "mechanism_id": "split_local_two_center_feedback_map",
+      "must_change_from_49zj": {
+        "current_map_class": "carrier_scale_pair_local_flux_coefficient_map",
+        "current_target_action": "pair_local_flux_coefficient_map",
+        "new_map_class": "split_local_two_center_feedback_map",
+        "new_target_action_candidate": "split_local_two_center_flux_coefficient_map"
+      }
+    },
+    "declared_property_layer": {
+      "definition": "After a source-specific split-feedback detector gate, the split-local neck should transform into two local pair centers / two-pole geometry.",
+      "property_id": "neck_to_two_pole_transform",
+      "success_observation": {
+        "carrier_axis_reweighting_alone_is_insufficient": true,
+        "controls_fail_closed": true,
+        "local_pair_multiplication_or_two_center_proxy_positive": true,
+        "source_rows_show_split_local_two_center_geometry": true
+      }
+    },
+    "feasibility_boundary": {
+      "backward_compatibility_requirement": "Additive opt-in only. Existing target_action=pair_local_flux_coefficient_map must remain unchanged, and old policies must keep identical behavior.",
+      "policy_only_supported_now": false,
+      "reason": "Current v23 accepts scalar_pair_feedback_v1, but H4 restricts target_action to pair_local_flux_coefficient_map and no split_local_two_center target is present. A neck-to-two-pole mechanism therefore needs a new backward-compatible opt-in coefficient-map option before CUDA validation.",
+      "v23_runtime_extension_required": true
+    },
+    "next_validation_contract": {
+      "claim_ceiling": "bounded P30 intervention consequence only",
+      "first_gate": "source_detected_control_rejected_before_pair_multiplication",
+      "negative_gate": "premature_controls_fail_closed_no_delta",
+      "rows": "same two source rows and two premature controls from 49ZJ/49ZK",
+      "second_gate": "source_split_local_two_center_geometry_detected",
+      "step": "49ZM",
+      "type": "small_v23_validation_after_opt_in_map_exists"
+    },
+    "schema_name": "P30Step49ZLNeckToTwoPoleInterventionDesignContract",
+    "schema_version": "1.0.0",
+    "step_id": "49ZL",
+    "why_needed_from_49zk": {
+      "control_fail_closed_no_delta_rows": 2,
+      "interpretation": "49ZK shows that detector specificity is not the remaining blocker on the selected panel. The blocker is geometry: current coupling reweights a carrier-scale pair axis instead of producing two split-local pair centers.",
+      "median_carrier_pair_to_daughter_separation_ratio": 71.83139739534377,
+      "median_pair_separation_px": 143.6627947907594,
+      "observed_49zk_class": "source_specific_heterogeneous_pair_axis_reweighting_without_multiplication",
+      "source_local_pair_multiplication_rows": 0,
+      "source_pair_axis_reweighting_rows": 2
+    }
+  },
+  "files": {
+    "sim_v22": "simulations/active/simulation-v22-cuda.py",
+    "sim_v23": "simulations/active/simulation-v23-cuda.py"
+  },
+  "interpretation": "49ZL binds the property and mechanism layers together without conflating them. The declared property is neck_to_two_pole_transform: split-local neck geometry should become two local pair centers. The candidate mechanism is split_local_two_center_feedback_map: a coefficient-map option that preserves the 49ZJ source-specific detector gate but changes the feedback footprint from carrier-axis reweighting to split-local two-center coupling. Current v23 cannot validate this by policy alone because scalar_pair_feedback_v1 is restricted to target_action=pair_local_flux_coefficient_map and no split_local_two_center target exists.",
+  "intro": "Step 49ZL binds two layers that should be done together but kept analytically\nseparate.\n\nThey are not competitive. They are different levels:\n\n  target the neck-to-two-pole transform explicitly\n\nis the declared property/class:\n\n  desired observed class:\n    split-local neck transforms into two local pair centers / two-pole geometry\n\nwhile:\n\n  alter the coefficient map so feedback creates two local pair centers\n\nis the mechanism/intervention candidate:\n\n  implementation lever:\n    change feedback footprint from carrier-axis reweighting\n    to split-local two-center coupling\n\nFor 49ZL, the layers are bound together as:\n\n  Step 49ZL - Neck-to-Two-Pole Geometry Intervention Design\n\n  Goal:\n    stop treating \"more scalar-pair feedback\" as the target.\n    Declare the intended post-gate geometry:\n      neck-to-two-pole transform / local pair-center generation.\n\n  Mechanism:\n    design a coefficient-map variant that still uses the 49ZJ source-specific\n    detector gate, but redistributes coupling into two split-local centers\n    rather than one carrier-scale axis scar.\n\n  First validation gate:\n    controls still fail closed.\n\n  Second validation gate:\n    source rows produce split-local two-center geometry.\n\n  Not yet:\n    recurrent polarity generation\n    reproduction\n    identity\n    basin claim\n\n49ZL records these as two layers:\n\n  declared property:\n    neck_to_two_pole_transform\n\n  candidate mechanism:\n    split_local_two_center_feedback_map\n\nThis step is a design and feasibility classifier. It runs no CUDA and changes\nneither v22 nor v23.\n",
+  "next_recommended_step": "Define 49ZM as a backward-compatible v23 opt-in implementation of split_local_two_center_feedback_map, then run the same 49ZJ selected source/control panel with gates: controls fail closed, source rows detect, and source geometry expresses split-local two-center structure rather than carrier-axis reweighting.",
+  "phase_status": "completed_neck_to_two_pole_design_feasibility_non_promoting",
+  "promotion_status": "non_promoting_p30_diagnostic",
+  "schema_name": "P30Step49ZLNeckToTwoPoleInterventionDesignSummary",
+  "schema_version": "1.0.0",
+  "sha256": {
+    "sim_v22": "eeb660415aed429e69a318e406b61fb3bacda0977cc149f617d5f512d132adb1",
+    "sim_v23": "fa88a2b4e1b7b1d5776953c264fbc0dc59027fe9b684356700ffc4a5695ae603"
+  },
+  "source_49zk_verdict": "step49zk_source_specific_axis_reweighting_classified_without_pair_multiplication_non_promoting",
+  "source_artifacts": {
+    "source_49zj_policy": "outputs/p30/step49zj-min-component-pixels-validation-v1/policies/p23_appendix_c_split_feedback_scalar_pair_policy_p30_step49zj_minpix512_v1.json",
+    "source_49zk_summary": "outputs/p30/step49zk-post-gate-geometry-consequence-classifier-v1/p30_step49zk_post_gate_geometry_consequence_classifier_summary.json"
+  },
+  "step_id": "49ZL",
+  "support_scan": {
+    "current_policy_target_action": "pair_local_flux_coefficient_map",
+    "current_v23_has_pair_local_flux_target": true,
+    "current_v23_has_scalar_pair_mode": true,
+    "current_v23_has_two_center_target": false,
+    "current_v23_restricts_target_action_to_pair_local_flux": true,
+    "feasibility_reason": "Current v23 accepts scalar_pair_feedback_v1, but H4 restricts target_action to pair_local_flux_coefficient_map and no split_local_two_center target is present. A neck-to-two-pole mechanism therefore needs a new backward-compatible opt-in coefficient-map option before CUDA validation.",
+    "policy_only_two_center_supported": false
+  },
+  "verdict": "step49zl_neck_to_two_pole_design_requires_new_v23_opt_in_map_non_promoting"
+}

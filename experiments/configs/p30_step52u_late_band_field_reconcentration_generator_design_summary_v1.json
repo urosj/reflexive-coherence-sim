@@ -1,0 +1,88 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "no_cuda_allowed_next": true,
+    "no_scalar_lift_target": true,
+    "read_only_field_audit_next": true,
+    "reconcentration_ladder_defined": true,
+    "source_52t_late_residual_confirmed": true,
+    "source_52t_loaded": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 52U defines the late-band field re-concentration generator question.\n\n52T showed that the late selector band is not field-empty: it carries a\nstable subthreshold field residual while selector competence is already native.\nThe next move must not become \"raise field_focus_fraction until it passes.\"\nThe reusable pattern is whether a protected same-cadence regime can reform the\nfield/near bridge function after an internal event-band transition.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "candidate_surfaces": [
+      {
+        "question": "Is late residual still concentrated in or near the locked support surface?",
+        "surface_id": "support_mask_localization",
+        "use": "distinguish localized carrier residual from diffuse background decay"
+      },
+      {
+        "question": "Does J/gradC in the near ring point inward, outward, or tangential relative to the support object?",
+        "surface_id": "near_ring_transport_alignment",
+        "use": "distinguish re-concentration precursor from residual leakage"
+      },
+      {
+        "question": "Does residual localization change after the protected 250/300 domain updates?",
+        "surface_id": "domain_update_phase_relation",
+        "use": "test event-band reformation under same cadence"
+      }
+    ],
+    "generator_ladder": [
+      {
+        "definition": "Late selector band contains subthreshold field residual but no CA1-like bridge.",
+        "name": "late_residual_only",
+        "rung": "R0",
+        "status": "observed"
+      },
+      {
+        "definition": "Residual is spatially localized to the relevant support/near field rather than diffuse background.",
+        "name": "localized_residual_carrier",
+        "rung": "R1",
+        "status": "next_analysis_target"
+      },
+      {
+        "definition": "Flux/gradient structure around the residual points toward re-concentration instead of simple leakage.",
+        "name": "transport_aligned_residual",
+        "rung": "R2",
+        "status": "next_analysis_target"
+      },
+      {
+        "definition": "A same-cadence event phase shows residual localization strengthening after the protected domain update.",
+        "name": "event_band_reconcentration_precursor",
+        "rung": "R3",
+        "status": "future"
+      },
+      {
+        "definition": "A CA1-like bridge reforms inside the late selector band without support mass or cadence changes.",
+        "name": "late_band_ca1_reformation_candidate",
+        "rung": "R4",
+        "status": "future"
+      }
+    ],
+    "method_decision": "Before any generator run, audit existing fields to classify whether the late residual is localized, transport-aligned, or merely diffuse decay. Do not optimize the field-focus scalar directly.",
+    "next_step": {
+      "mode": "analysis_only_existing_fields",
+      "purpose": "Classify the late residual as diffuse, localized, or transport-aligned using existing C/J/gradC fields.",
+      "step_id": "52V",
+      "title": "Late-Band Residual Localization and Transport Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning"
+    ],
+    "overall_class": "late_band_field_reconcentration_generator_defined",
+    "source_52t_class": "late_selector_band_subthreshold_field_bridge_residual"
+  },
+  "schema_name": "P30Step52ULateBandFieldReconcentrationGeneratorDesignSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_52t_summary": "outputs/p30/step52t-late-band-ca1-reformation-precursor-audit-v1/p30_step52t_late_band_ca1_reformation_precursor_audit_summary.json"
+  },
+  "verdict": "step52u_late_band_field_reconcentration_generator_defined_non_promoting"
+}

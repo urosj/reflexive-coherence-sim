@@ -1,0 +1,299 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_governed_campaign_conformance_report_schema_v1",
+  "title": "p24_governed_campaign_conformance_report_schema_v1",
+  "description": "Schema for 24B-9 governed-campaign conformance matrix report.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "generated_at_utc",
+    "matrix_root",
+    "runner",
+    "required_case_ids",
+    "case_rows",
+    "deterministic_replay",
+    "checks",
+    "failures"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p24_governed_campaign_conformance_report_v1"
+    },
+    "policy_id": {
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "matrix_root": {
+      "type": "string"
+    },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "script_path",
+        "python_bin",
+        "orchestrator_path"
+      ],
+      "properties": {
+        "script_path": {
+          "type": "string"
+        },
+        "python_bin": {
+          "type": "string"
+        },
+        "orchestrator_path": {
+          "type": "string"
+        }
+      }
+    },
+    "required_case_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "case_rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "case_id",
+          "case_kind",
+          "description",
+          "command",
+          "out_root",
+          "subprocess_exit_code",
+          "preflight_status",
+          "campaign_completion_status",
+          "completion_reason_code",
+          "observed_reason_codes",
+          "expected_failure",
+          "expected_primary_reason_code",
+          "passed",
+          "pass_checks",
+          "evidence_paths"
+        ],
+        "properties": {
+          "case_id": {
+            "type": "string"
+          },
+          "case_kind": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "negative",
+              "replay",
+              "partial",
+              "probe"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "out_root": {
+            "type": "string"
+          },
+          "subprocess_exit_code": {
+            "type": "integer"
+          },
+          "subprocess_stdout_tail": {
+            "type": "string"
+          },
+          "subprocess_stderr_tail": {
+            "type": "string"
+          },
+          "preflight_status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "blocked",
+              ""
+            ]
+          },
+          "campaign_completion_status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "blocked",
+              "partial",
+              "failed_preflight",
+              ""
+            ]
+          },
+          "completion_reason_code": {
+            "type": "string"
+          },
+          "observed_reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expected_failure": {
+            "type": "boolean"
+          },
+          "expected_primary_reason_code": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "pass_checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "check_id",
+                "passed",
+                "detail"
+              ],
+              "properties": {
+                "check_id": {
+                  "type": "string"
+                },
+                "passed": {
+                  "type": "boolean"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "evidence_paths": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "preflight_report",
+              "campaign_summary",
+              "manifest",
+              "stage_execution_plan",
+              "campaign_audit_report"
+            ],
+            "properties": {
+              "preflight_report": {
+                "type": "string"
+              },
+              "campaign_summary": {
+                "type": "string"
+              },
+              "manifest": {
+                "type": "string"
+              },
+              "stage_execution_plan": {
+                "type": "string"
+              },
+              "campaign_audit_report": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "deterministic_replay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "governance_replay",
+        "failure_reason_replay"
+      ],
+      "properties": {
+        "governance_replay": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "left_case_id",
+            "right_case_id",
+            "left_signature",
+            "right_signature",
+            "mismatched_fields",
+            "passed"
+          ],
+          "properties": {
+            "left_case_id": {"type": "string"},
+            "right_case_id": {"type": "string"},
+            "left_signature": {"type": "object"},
+            "right_signature": {"type": "object"},
+            "mismatched_fields": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "passed": {"type": "boolean"}
+          }
+        },
+        "failure_reason_replay": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "left_case_id",
+            "right_case_id",
+            "left_reason_codes",
+            "right_reason_codes",
+            "passed"
+          ],
+          "properties": {
+            "left_case_id": {"type": "string"},
+            "right_case_id": {"type": "string"},
+            "left_reason_codes": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "right_reason_codes": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "passed": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_case_count",
+        "executed_case_count",
+        "passed_case_count",
+        "required_cases_present",
+        "required_cases_passed",
+        "negatives_reason_surface_present",
+        "governance_replay_passed",
+        "failure_reason_replay_passed",
+        "all_case_rows_passed",
+        "all_pass"
+      ],
+      "properties": {
+        "required_case_count": {"type": "integer"},
+        "executed_case_count": {"type": "integer"},
+        "passed_case_count": {"type": "integer"},
+        "required_cases_present": {"type": "boolean"},
+        "required_cases_passed": {"type": "boolean"},
+        "negatives_reason_surface_present": {"type": "boolean"},
+        "governance_replay_passed": {"type": "boolean"},
+        "failure_reason_replay_passed": {"type": "boolean"},
+        "all_case_rows_passed": {"type": "boolean"},
+        "all_pass": {"type": "boolean"}
+      }
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

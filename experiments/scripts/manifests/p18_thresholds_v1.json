@@ -1,0 +1,274 @@
+{
+  "schema_id": "p18_thresholds_v1",
+  "baseline_health": {
+    "R_tail_over_init": {
+      "abs": 0.08,
+      "rel": 0.08
+    },
+    "p2r_tail_over_init": {
+      "abs": 0.08,
+      "rel": 0.08
+    },
+    "J_clamp_hit_fraction": {
+      "abs": 0.01,
+      "rel": 0.25
+    },
+    "dt_adv_fallback_fraction": {
+      "abs": 0.01,
+      "rel": 0.25
+    }
+  },
+  "baseline_health_policies": {
+    "p18_baseline_health_claim_v1": {
+      "mode": "near_unity_reference",
+      "reference": {
+        "R_tail_over_init": 1.0,
+        "p2r_tail_over_init": 1.0,
+        "J_clamp_hit_fraction": 0.0,
+        "dt_adv_fallback_fraction": 0.0
+      }
+    },
+    "p18_baseline_health_claim_512_dx0p1_steps2000_v1": {
+      "mode": "windowed_p2r_band_with_readback_guard",
+      "p2r_window_ratio_metric_key": "p2r_window_tail_over_init",
+      "p2r_window_expected_min": 0.78,
+      "p2r_window_expected_max": 0.9,
+      "window_init_start_step": 50,
+      "window_init_end_step": 250,
+      "window_tail_steps": 200,
+      "rb_guard_metric_key": "rb_gt_grad_pct_last",
+      "rb_guard_expected_max": 0.35,
+      "rb_guard_tail_metric_key": "rb_gt_grad_pct_tail_mean",
+      "rb_guard_tail_expected_max": 0.35,
+      "calibration_envelope": {
+        "nx": 512,
+        "ny": 512,
+        "dx": 0.1,
+        "steps": 2000,
+        "closure_mode": "soft",
+        "nonlocal_mode": "on",
+        "domain_mode": "fixed"
+      },
+      "calibration_seeds": [
+        42,
+        1
+      ],
+      "calibration_observed": {
+        "p2r_window_tail_over_init": [
+          0.836298020941381,
+          0.8384929468770749
+        ],
+        "rb_gt_grad_pct_last": [
+          0.23193359375,
+          0.20751953125
+        ],
+        "rb_gt_grad_pct_tail_mean": [
+          0.22911834716796875,
+          0.21407699584960938
+        ]
+      }
+    },
+    "p18_baseline_health_valid_runtime_v1": {
+      "mode": "validity_clean_runtime",
+      "require_homeostat_validity": true,
+      "validity_value": "valid",
+      "saturation_threshold_when_homeostat_off": 0.0,
+      "saturation_threshold_when_homeostat_on": 0.1,
+      "domain_cap_hit_max": 0.0
+    },
+    "p19_baseline_health_claim_calibrated_v1": {
+      "mode": "validity_clean_runtime",
+      "require_homeostat_validity": true,
+      "validity_value": "valid",
+      "saturation_threshold_when_homeostat_off": 0.0,
+      "saturation_threshold_when_homeostat_on": 0.1,
+      "domain_cap_hit_max": 0.0,
+      "calibration_policy_id": "p19_claim_calibration_policy_v3"
+    }
+  },
+  "baseline_health_runtime_policy": {
+    "mode": "validity_clean_runtime",
+    "require_homeostat_validity": true,
+    "validity_value": "valid",
+    "saturation_threshold_when_homeostat_off": 0.0,
+    "saturation_threshold_when_homeostat_on": 0.1,
+    "domain_cap_hit_max": 0.0
+  },
+  "v19_bucket_valve": {
+    "fallback_invalid_threshold": 0.1,
+    "claim_fail_inputs": [
+      {
+        "metric_key": "J_guard_severity_mean",
+        "source": "native",
+        "warn_only": false
+      },
+      {
+        "metric_key": "J_guard_severity_p95",
+        "source": "native",
+        "warn_only": false
+      },
+      {
+        "metric_key": "dt_adv_fallback_fraction",
+        "source": "native",
+        "warn_only": false
+      },
+      {
+        "metric_key": "C_emergency_fallback_frac",
+        "source": "native",
+        "warn_only": false
+      },
+      {
+        "metric_key": "p2r_tail_over_init",
+        "source": "native",
+        "warn_only": true
+      }
+    ]
+  },
+  "v19_calibration_bundle": {
+    "bundle_id": "v19_claim_calibration_bundle_v5",
+    "policy_id": "p19_claim_calibration_policy_v3",
+    "path": "experiments/policies/calibration/v19/golden/v19_claim_calibration_bundle_v5.json"
+  },
+  "v19_calibration_policies": {
+    "p19_claim_calibration_policy_v1": {
+      "bundle_id": "v19_claim_calibration_bundle_v1",
+      "bucket_valve": {
+        "fallback_invalid_threshold": 0.1,
+        "claim_fail_inputs": [
+          {
+            "metric_key": "J_guard_severity_mean",
+            "source": "native",
+            "warn_only": false
+          },
+          {
+            "metric_key": "J_guard_severity_p95",
+            "source": "native",
+            "warn_only": false
+          },
+          {
+            "metric_key": "dt_adv_fallback_fraction",
+            "source": "native",
+            "warn_only": false
+          },
+          {
+            "metric_key": "C_emergency_fallback_frac",
+            "source": "native",
+            "warn_only": false
+          },
+          {
+            "metric_key": "p2r_tail_over_init",
+            "source": "native",
+            "warn_only": true
+          }
+        ]
+      },
+      "required_runtime_provenance": {
+        "guard_schema_version": "v19_guard_v1",
+        "v_guard_quantile_method": "nearest_rank_kthvalue",
+        "metric_reg_policy_id": "v19_metric_reg_relative_spd_v1",
+        "J_guard_step_witness_stage": "post_J_guard",
+        "v_guard_step_witness_stage": "post_v_guard",
+        "metric_reg_step_witness_stage": "post_closure",
+        "K_reg_step_witness_stage": "post_closure"
+      }
+    },
+    "p19_claim_calibration_policy_v2": {
+      "bundle_id": "v19_claim_calibration_bundle_v3",
+      "bucket_valve": {
+        "fallback_invalid_threshold": 0.1,
+        "claim_fail_inputs": [
+          {
+            "metric_key": "J_guard_severity_mean",
+            "source": "native",
+            "warn_only": false
+          },
+          {
+            "metric_key": "J_guard_severity_p95",
+            "source": "native",
+            "warn_only": false
+          },
+          {
+            "metric_key": "dt_adv_fallback_fraction",
+            "source": "native",
+            "warn_only": false
+          },
+          {
+            "metric_key": "C_emergency_fallback_frac",
+            "source": "native",
+            "warn_only": false
+          },
+          {
+            "metric_key": "p2r_tail_over_init",
+            "source": "native",
+            "warn_only": true
+          }
+        ]
+      },
+      "required_runtime_provenance": {
+        "guard_schema_version": "v19_guard_v1",
+        "v_guard_quantile_method": "nearest_rank_kthvalue",
+        "metric_reg_policy_id": "v19_metric_reg_relative_spd_v1",
+        "J_guard_step_witness_stage": "post_J_guard",
+        "v_guard_step_witness_stage": "post_v_guard",
+        "metric_reg_step_witness_stage": "post_closure",
+        "K_reg_step_witness_stage": "post_closure",
+        "sim_device": "cuda"
+      }
+    },
+    "p19_claim_calibration_policy_v3": {
+      "bundle_id": "v19_claim_calibration_bundle_v5",
+      "bucket_valve": {
+        "fallback_invalid_threshold": 0.1,
+        "claim_fail_inputs": [
+          {
+            "metric_key": "J_guard_severity_mean",
+            "source": "native",
+            "warn_only": false
+          },
+          {
+            "metric_key": "J_guard_severity_p95",
+            "source": "native",
+            "warn_only": false
+          },
+          {
+            "metric_key": "dt_adv_fallback_fraction",
+            "source": "native",
+            "warn_only": false
+          },
+          {
+            "metric_key": "C_emergency_fallback_frac",
+            "source": "native",
+            "warn_only": false
+          },
+          {
+            "metric_key": "p2r_tail_over_init",
+            "source": "native",
+            "warn_only": true
+          }
+        ]
+      },
+      "required_runtime_provenance": {
+        "guard_schema_version": "v19_guard_v1",
+        "v_guard_quantile_method": "nearest_rank_kthvalue",
+        "metric_reg_policy_id": "v19_metric_reg_relative_spd_v1",
+        "J_guard_step_witness_stage": "post_J_guard",
+        "v_guard_step_witness_stage": "post_v_guard",
+        "metric_reg_step_witness_stage": "post_closure",
+        "K_reg_step_witness_stage": "post_closure",
+        "sim_device": "cuda"
+      }
+    }
+  },
+  "operator_regime_shift_max": {
+    "abs": 0.05,
+    "rel": 0.25
+  },
+  "readback_invariance_band": {
+    "abs": 0.03,
+    "rel": 0.1
+  },
+  "seed_robustness": {
+    "min_success_fraction": 0.67,
+    "required_seed_count": 3
+  }
+}

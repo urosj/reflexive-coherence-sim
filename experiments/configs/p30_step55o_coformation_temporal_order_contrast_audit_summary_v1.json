@@ -1,0 +1,971 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "seventeen_rows_loaded": true,
+    "source_55n_expected_class": true,
+    "tm1_tm2_tm4_present": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 55O asks where the coformation relation is lost in time.\n\n55N classified three useful controls:\n\n  TM1 material without turn,\n  TM2 turn without material,\n  TM4 turn/material coformed capture.\n\n55O compares their step70/80/90/100 trajectories. The goal is not to tune a\nthreshold, but to identify the order of events that makes the reusable\nfunction possible. If the decisive relation appears only as a late-window\nalignment between high step90 material and the step80-to-step100 relative\noutward-J turn, then the next CUDA step must be a minimal synchrony test, not\na broad geometry search.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "class_summary": {
+      "TM0_no_turn_material_coformation": {
+        "count": 12,
+        "mean_j_delta_80_100": -0.0013864889230414217,
+        "mean_j_delta_90_100": -0.00028140063235089957,
+        "mean_material_delta_70_90": 2.852880368630091,
+        "mean_material_delta_90_100": -3.610450637837251,
+        "mean_orientation_material_coupling_step90": -0.003448922605915702,
+        "mean_step90_inner_high_mass": 4.409063259760539,
+        "row_ids": [
+          "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2743",
+          "53j_prepare_53J_baseline_context_role_availability_seed2744",
+          "53j_prepare_53J_baseline_context_role_availability_seed2745",
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2747",
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+          "54f_prepare_54F_baseline_early_route_availability_seed2750",
+          "54f_prepare_54F_baseline_early_route_availability_seed2751",
+          "54s_prepare_54S_baseline_inner_near_capture_availability_seed2752",
+          "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753",
+          "54s_prepare_54S_baseline_inner_near_capture_availability_seed2754",
+          "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2752",
+          "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2754"
+        ]
+      },
+      "TM1_material_without_turn": {
+        "count": 1,
+        "mean_j_delta_80_100": 0.0007323992904275656,
+        "mean_j_delta_90_100": 0.0005623605102300644,
+        "mean_material_delta_70_90": 5.799065589904785,
+        "mean_material_delta_90_100": -5.604211091995239,
+        "mean_orientation_material_coupling_step90": 0.005795892650206413,
+        "mean_step90_inner_high_mass": 7.913569450378418,
+        "row_ids": [
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746"
+        ]
+      },
+      "TM2_turn_without_material": {
+        "count": 1,
+        "mean_j_delta_80_100": 0.002595126105006784,
+        "mean_j_delta_90_100": 0.00167432043235749,
+        "mean_material_delta_70_90": 1.7859447002410889,
+        "mean_material_delta_90_100": -1.8426953554153442,
+        "mean_orientation_material_coupling_step90": 0.007653551875387257,
+        "mean_step90_inner_high_mass": 2.949202299118042,
+        "row_ids": [
+          "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2753"
+        ]
+      },
+      "TM4_turn_material_coformed_capture": {
+        "count": 3,
+        "mean_j_delta_80_100": 0.0018173318239860237,
+        "mean_j_delta_90_100": 0.0009173716922911505,
+        "mean_material_delta_70_90": 5.7358875672022505,
+        "mean_material_delta_90_100": -5.573777973651886,
+        "mean_orientation_material_coupling_step90": 0.014478907845224718,
+        "mean_step90_inner_high_mass": 7.941001733144124,
+        "row_ids": [
+          "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741",
+          "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742",
+          "54f_prepare_54F_baseline_early_route_availability_seed2749"
+        ]
+      }
+    },
+    "interpretation": "55O localizes the reusable function to late synchrony. TM1 shows material can be present without enough relative outward-J turn. TM2 shows the turn can be present without enough material. TM4 rows combine both at the step90/80-to-100 window and are the only capture rows. This is a function-level target, not a parameter target.",
+    "next_step": {
+      "mode": "cuda_bounded_probe",
+      "purpose": "Test one material-only control with the turn-biased lip condition, using matched baseline, to see whether synchrony can be converted without a broad panel.",
+      "step_id": "55P",
+      "title": "Minimal Synchrony Conversion Probe"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "late_window_material_turn_synchrony_required",
+    "trajectory_rows": [
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "inner_capture": true,
+        "j_delta_70_80": -0.0024179672909667715,
+        "j_delta_80_100": 0.0017561661661602557,
+        "j_delta_80_90": -0.0011824429966509342,
+        "j_delta_90_100": 0.00293860916281119,
+        "ladder_rung": "N4_domain_release_composition",
+        "material_delta_70_90": 5.064088821411133,
+        "material_delta_90_100": -7.059626281261444,
+        "orientation_material_coupling_step90": 0.012878712946124832,
+        "orientation_value_delta_80_100": 0.0017561661661602557,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741",
+        "seed": 2741,
+        "source_family": "original_11",
+        "step90_inner_high_mass": 7.333425045013428,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.0018983110785484314,
+            "inner_high_mass": 2.269336223602295,
+            "instant_material_j_product": -0.0001908743258747167,
+            "j_outward_high_positive_fraction": 0.5714285714285714,
+            "j_outward_unweighted_mean": -8.411020098719746e-05,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0014744953950867057,
+            "inner_high_mass": 4.4725775718688965,
+            "instant_material_j_product": -0.011190735673591301,
+            "j_outward_high_positive_fraction": 0.5471698113207547,
+            "j_outward_unweighted_mean": -0.002502077491953969,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0013524987734854221,
+            "inner_high_mass": 7.333425045013428,
+            "instant_material_j_product": -0.02702015483000031,
+            "j_outward_high_positive_fraction": 0.49230769230769234,
+            "j_outward_unweighted_mean": -0.0036845204886049032,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.001961743924766779,
+            "inner_high_mass": 0.27379876375198364,
+            "instant_material_j_product": -0.00020422959887092182,
+            "j_outward_high_positive_fraction": 0.375,
+            "j_outward_unweighted_mean": -0.0007459113257937133,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "inner_capture": true,
+        "j_delta_70_80": -0.0007315629627555609,
+        "j_delta_80_100": 0.0017900769598782063,
+        "j_delta_80_90": 0.001032935455441475,
+        "j_delta_90_100": 0.0007571415044367313,
+        "ladder_rung": "N4_domain_release_composition",
+        "material_delta_70_90": 5.803609013557434,
+        "material_delta_90_100": -4.250349283218384,
+        "orientation_material_coupling_step90": 0.01341753139915225,
+        "orientation_value_delta_80_100": 0.0017900769598782063,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742",
+        "seed": 2742,
+        "source_family": "original_11",
+        "step90_inner_high_mass": 7.495505332946777,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.0018766470020636916,
+            "inner_high_mass": 1.6918963193893433,
+            "instant_material_j_product": 0.005294842651241277,
+            "j_outward_high_positive_fraction": 0.48484848484848486,
+            "j_outward_unweighted_mean": 0.0031295313965529203,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.001800317084416747,
+            "inner_high_mass": 3.853699207305908,
+            "instant_material_j_product": 0.009241049052469474,
+            "j_outward_high_positive_fraction": 0.5185185185185185,
+            "j_outward_unweighted_mean": 0.0023979684337973595,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.002110294997692108,
+            "inner_high_mass": 7.495505332946777,
+            "instant_material_j_product": 0.025716358398617523,
+            "j_outward_high_positive_fraction": 0.5061728395061729,
+            "j_outward_unweighted_mean": 0.0034309038892388344,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0023502293042838573,
+            "inner_high_mass": 3.2451560497283936,
+            "instant_material_j_product": 0.013590860845823394,
+            "j_outward_high_positive_fraction": 0.78,
+            "j_outward_unweighted_mean": 0.004188045393675566,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "inner_capture": false,
+        "j_delta_70_80": -0.0005372236482799053,
+        "j_delta_80_100": -0.004906283167656511,
+        "j_delta_80_90": -0.00457563360396307,
+        "j_delta_90_100": -0.00033064956369344145,
+        "ladder_rung": "C0_absent_or_relaxing",
+        "material_delta_70_90": 0.2763080596923828,
+        "material_delta_90_100": -1.5162930488586426,
+        "orientation_material_coupling_step90": -0.00743936306284973,
+        "orientation_value_delta_80_100": -0.004906283167656511,
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2743",
+        "seed": 2743,
+        "source_family": "original_11",
+        "step90_inner_high_mass": 1.5162930488586426,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.0034335528034716845,
+            "inner_high_mass": 1.2399849891662598,
+            "instant_material_j_product": 0.006429059033128182,
+            "j_outward_high_positive_fraction": 0.46153846153846156,
+            "j_outward_unweighted_mean": 0.005184787791222334,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0029670442454516888,
+            "inner_high_mass": 1.725508451461792,
+            "instant_material_j_product": 0.00801941120735794,
+            "j_outward_high_positive_fraction": 0.5161290322580645,
+            "j_outward_unweighted_mean": 0.004647564142942429,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.00252151140011847,
+            "inner_high_mass": 1.5162930488586426,
+            "instant_material_j_product": 0.00010906777625505765,
+            "j_outward_high_positive_fraction": 0.5333333333333333,
+            "j_outward_unweighted_mean": 7.193053897935897e-05,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.002254724269732833,
+            "inner_high_mass": 0.0,
+            "instant_material_j_product": -0.0,
+            "j_outward_high_positive_fraction": 0.0,
+            "j_outward_unweighted_mean": -0.0002587190247140825,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "inner_capture": false,
+        "j_delta_70_80": -0.0017421972006559372,
+        "j_delta_80_100": -0.002527244942029938,
+        "j_delta_80_90": -0.0016338917193934321,
+        "j_delta_90_100": -0.000893353222636506,
+        "ladder_rung": "C0_absent_or_relaxing",
+        "material_delta_70_90": 1.6264917850494385,
+        "material_delta_90_100": -3.509004592895508,
+        "orientation_material_coupling_step90": -0.008868114108954994,
+        "orientation_value_delta_80_100": -0.002527244942029938,
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2744",
+        "seed": 2744,
+        "source_family": "original_11",
+        "step90_inner_high_mass": 3.509004592895508,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.0035265928599983454,
+            "inner_high_mass": 1.8825128078460693,
+            "instant_material_j_product": 0.008434472854808805,
+            "j_outward_high_positive_fraction": 0.4,
+            "j_outward_unweighted_mean": 0.004480433184653521,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0029717853758484125,
+            "inner_high_mass": 2.6837637424468994,
+            "instant_material_j_product": 0.007348778452116123,
+            "j_outward_high_positive_fraction": 0.4634146341463415,
+            "j_outward_unweighted_mean": 0.0027382359839975834,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.002931831171736121,
+            "inner_high_mass": 3.509004592895508,
+            "instant_material_j_product": 0.0038751490966337787,
+            "j_outward_high_positive_fraction": 0.46808510638297873,
+            "j_outward_unweighted_mean": 0.0011043442646041512,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0029940539970993996,
+            "inner_high_mass": 0.0,
+            "instant_material_j_product": 0.0,
+            "j_outward_high_positive_fraction": 0.0,
+            "j_outward_unweighted_mean": 0.0002109910419676453,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "inner_capture": false,
+        "j_delta_70_80": -0.0006123860366642475,
+        "j_delta_80_100": -0.0018858919356716797,
+        "j_delta_80_90": -0.0012724582338705659,
+        "j_delta_90_100": -0.0006134337018011138,
+        "ladder_rung": "N0_support_bias_only",
+        "material_delta_70_90": 5.046101927757263,
+        "material_delta_90_100": -6.966738700866699,
+        "orientation_material_coupling_step90": -0.013138516333896302,
+        "orientation_value_delta_80_100": -0.0018858919356716797,
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745",
+        "seed": 2745,
+        "source_family": "original_11",
+        "step90_inner_high_mass": 6.966738700866699,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.004032503813505173,
+            "inner_high_mass": 1.920636773109436,
+            "instant_material_j_product": 0.0052257490167562926,
+            "j_outward_high_positive_fraction": 0.5161290322580645,
+            "j_outward_unweighted_mean": 0.0027208419051021338,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.003860058495774865,
+            "inner_high_mass": 4.326728343963623,
+            "instant_material_j_product": 0.009122715767966638,
+            "j_outward_high_positive_fraction": 0.5272727272727272,
+            "j_outward_unweighted_mean": 0.0021084558684378862,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.003537585027515888,
+            "inner_high_mass": 6.966738700866699,
+            "instant_material_j_product": 0.005824177074573167,
+            "j_outward_high_positive_fraction": 0.5070422535211268,
+            "j_outward_unweighted_mean": 0.0008359976345673203,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0034641865640878677,
+            "inner_high_mass": 0.0,
+            "instant_material_j_product": 0.0,
+            "j_outward_high_positive_fraction": 0.0,
+            "j_outward_unweighted_mean": 0.00022256393276620656,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM1_material_without_turn",
+        "inner_capture": false,
+        "j_delta_70_80": -0.0012132583651691675,
+        "j_delta_80_100": 0.0007323992904275656,
+        "j_delta_80_90": 0.00017003878019750118,
+        "j_delta_90_100": 0.0005623605102300644,
+        "ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "material_delta_70_90": 5.799065589904785,
+        "material_delta_90_100": -5.604211091995239,
+        "orientation_material_coupling_step90": 0.005795892650206413,
+        "orientation_value_delta_80_100": 0.0007323992904275656,
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+        "seed": 2746,
+        "source_family": "original_11",
+        "step90_inner_high_mass": 7.913569450378418,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.0012069703079760075,
+            "inner_high_mass": 2.114503860473633,
+            "instant_material_j_product": 0.008904429162369887,
+            "j_outward_high_positive_fraction": 0.42857142857142855,
+            "j_outward_unweighted_mean": 0.004211119841784239,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0012579566100612283,
+            "inner_high_mass": 4.53019905090332,
+            "instant_material_j_product": 0.013580909216101222,
+            "j_outward_high_positive_fraction": 0.44642857142857145,
+            "j_outward_unweighted_mean": 0.0029978614766150713,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0014367745025083423,
+            "inner_high_mass": 7.913569450378418,
+            "instant_material_j_product": 0.02506939869415792,
+            "j_outward_high_positive_fraction": 0.4520547945205479,
+            "j_outward_unweighted_mean": 0.0031679002568125725,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0018401029519736767,
+            "inner_high_mass": 2.3093583583831787,
+            "instant_material_j_product": 0.008614508881318761,
+            "j_outward_high_positive_fraction": 0.7435897435897436,
+            "j_outward_unweighted_mean": 0.003730260767042637,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "inner_capture": false,
+        "j_delta_70_80": -0.0014875046908855438,
+        "j_delta_80_100": 0.0003548252861946821,
+        "j_delta_80_90": 0.0002505586016923189,
+        "j_delta_90_100": 0.0001042666845023632,
+        "ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "material_delta_70_90": 4.321075916290283,
+        "material_delta_90_100": -4.126488089561462,
+        "orientation_material_coupling_step90": 0.0021714505130052686,
+        "orientation_value_delta_80_100": 0.0003548252861946821,
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2747",
+        "seed": 2747,
+        "source_family": "original_11",
+        "step90_inner_high_mass": 6.119773864746094,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.001558019663207233,
+            "inner_high_mass": 1.7986979484558105,
+            "instant_material_j_product": 0.008358818639465415,
+            "j_outward_high_positive_fraction": 0.4642857142857143,
+            "j_outward_unweighted_mean": 0.004647149704396725,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.001686357194557786,
+            "inner_high_mass": 3.5067338943481445,
+            "instant_material_j_product": 0.011080034262987759,
+            "j_outward_high_positive_fraction": 0.5,
+            "j_outward_unweighted_mean": 0.003159645013511181,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.002031187294051051,
+            "inner_high_mass": 6.119773864746094,
+            "instant_material_j_product": 0.020869674957785023,
+            "j_outward_high_positive_fraction": 0.5,
+            "j_outward_unweighted_mean": 0.0034102036152035,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0024790361057966948,
+            "inner_high_mass": 1.9932857751846313,
+            "instant_material_j_product": 0.007005343655712565,
+            "j_outward_high_positive_fraction": 0.75,
+            "j_outward_unweighted_mean": 0.003514470299705863,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "inner_capture": false,
+        "j_delta_70_80": 0.0005360296927392483,
+        "j_delta_80_100": 0.0006527812220156193,
+        "j_delta_80_90": -0.00041803671047091484,
+        "j_delta_90_100": 0.0010708179324865341,
+        "ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "material_delta_70_90": 4.597768306732178,
+        "material_delta_90_100": -4.182798385620117,
+        "orientation_material_coupling_step90": 0.004404243143429465,
+        "orientation_value_delta_80_100": 0.0006527812220156193,
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+        "seed": 2748,
+        "source_family": "original_11",
+        "step90_inner_high_mass": 6.746890068054199,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.0014582896837964654,
+            "inner_high_mass": 2.1491217613220215,
+            "instant_material_j_product": 0.01025994738356073,
+            "j_outward_high_positive_fraction": 0.5135135135135135,
+            "j_outward_unweighted_mean": 0.004774018656462431,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0016296009998768568,
+            "inner_high_mass": 4.253868579864502,
+            "instant_material_j_product": 0.02258824783023039,
+            "j_outward_high_positive_fraction": 0.46153846153846156,
+            "j_outward_unweighted_mean": 0.005310048349201679,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.002083130646497011,
+            "inner_high_mass": 6.746890068054199,
+            "instant_material_j_product": 0.03300586473815814,
+            "j_outward_high_positive_fraction": 0.5072463768115942,
+            "j_outward_unweighted_mean": 0.004892011638730764,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.002643551444634795,
+            "inner_high_mass": 2.564091682434082,
+            "instant_material_j_product": 0.015289241707330259,
+            "j_outward_high_positive_fraction": 0.6428571428571429,
+            "j_outward_unweighted_mean": 0.0059628295712172985,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM4_turn_material_coformed_capture",
+        "inner_capture": true,
+        "j_delta_70_80": 0.0033728699199855328,
+        "j_delta_80_100": 0.001905752345919609,
+        "j_delta_80_90": 0.002849387936294079,
+        "j_delta_90_100": -0.0009436355903744698,
+        "ladder_rung": "N4_domain_release_composition",
+        "material_delta_70_90": 6.339964866638184,
+        "material_delta_90_100": -5.41135835647583,
+        "orientation_material_coupling_step90": 0.017140479190397073,
+        "orientation_value_delta_80_100": 0.001905752345919609,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749",
+        "seed": 2749,
+        "source_family": "original_11",
+        "step90_inner_high_mass": 8.994074821472168,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.001660731271840632,
+            "inner_high_mass": 2.6541099548339844,
+            "instant_material_j_product": 0.012784521701254548,
+            "j_outward_high_positive_fraction": 0.5135135135135135,
+            "j_outward_unweighted_mean": 0.004816877190023661,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0015862149884924293,
+            "inner_high_mass": 5.525522232055664,
+            "instant_material_j_product": 0.04525262973126942,
+            "j_outward_high_positive_fraction": 0.4909090909090909,
+            "j_outward_unweighted_mean": 0.008189747110009193,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0012881336733698845,
+            "inner_high_mass": 8.994074821472168,
+            "instant_material_j_product": 0.09928680657078726,
+            "j_outward_high_positive_fraction": 0.5142857142857142,
+            "j_outward_unweighted_mean": 0.011039135046303272,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.001172307995148003,
+            "inner_high_mass": 3.582716464996338,
+            "instant_material_j_product": 0.03616931212311769,
+            "j_outward_high_positive_fraction": 0.65,
+            "j_outward_unweighted_mean": 0.010095499455928802,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "inner_capture": false,
+        "j_delta_70_80": -0.0012538984883576632,
+        "j_delta_80_100": -0.002516385691706091,
+        "j_delta_80_90": -0.0019790534861385822,
+        "j_delta_90_100": -0.0005373322055675089,
+        "ladder_rung": "N0_support_bias_only",
+        "material_delta_70_90": 3.4233373403549194,
+        "material_delta_90_100": -4.183225482702255,
+        "orientation_material_coupling_step90": -0.011229169804977707,
+        "orientation_value_delta_80_100": -0.002516385691706091,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2750",
+        "seed": 2750,
+        "source_family": "original_11",
+        "step90_inner_high_mass": 4.4624199867248535,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.001535576768219471,
+            "inner_high_mass": 1.039082646369934,
+            "instant_material_j_product": 0.003947272052720441,
+            "j_outward_high_positive_fraction": 0.3684210526315789,
+            "j_outward_unweighted_mean": 0.003798804711550474,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0016806117491796613,
+            "inner_high_mass": 2.255697011947632,
+            "instant_material_j_product": 0.005740537363342957,
+            "j_outward_high_positive_fraction": 0.4375,
+            "j_outward_unweighted_mean": 0.002544906223192811,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0017874666955322027,
+            "inner_high_mass": 4.4624199867248535,
+            "instant_material_j_product": 0.0025250725633737536,
+            "j_outward_high_positive_fraction": 0.49019607843137253,
+            "j_outward_unweighted_mean": 0.0005658527370542288,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0019228268647566438,
+            "inner_high_mass": 0.27919450402259827,
+            "instant_material_j_product": 7.962775642895645e-06,
+            "j_outward_high_positive_fraction": 0.8,
+            "j_outward_unweighted_mean": 2.8520531486719847e-05,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "inner_capture": false,
+        "j_delta_70_80": -0.0012018890120089054,
+        "j_delta_80_100": -0.005682571361830924,
+        "j_delta_80_90": -0.004338769358582795,
+        "j_delta_90_100": -0.001343802003248129,
+        "ladder_rung": "C0_absent_or_relaxing",
+        "material_delta_70_90": -0.19805455207824707,
+        "material_delta_90_100": -1.4440906047821045,
+        "orientation_material_coupling_step90": -0.008206147914623886,
+        "orientation_value_delta_80_100": -0.005682571361830924,
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2751",
+        "seed": 2751,
+        "source_family": "original_11",
+        "step90_inner_high_mass": 1.4440906047821045,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.003792582778260112,
+            "inner_high_mass": 1.6421451568603516,
+            "instant_material_j_product": 0.011110395982376176,
+            "j_outward_high_positive_fraction": 0.40625,
+            "j_outward_unweighted_mean": 0.006765781901776791,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0034106005914509296,
+            "inner_high_mass": 2.634721279144287,
+            "instant_material_j_product": 0.014659306991551047,
+            "j_outward_high_positive_fraction": 0.4594594594594595,
+            "j_outward_unweighted_mean": 0.005563892889767885,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0026064414996653795,
+            "inner_high_mass": 1.4440906047821045,
+            "instant_material_j_product": 0.0017691893810818649,
+            "j_outward_high_positive_fraction": 0.28,
+            "j_outward_unweighted_mean": 0.0012251235311850905,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0018967859214171767,
+            "inner_high_mass": 0.0,
+            "instant_material_j_product": -0.0,
+            "j_outward_high_positive_fraction": 0.0,
+            "j_outward_unweighted_mean": -0.0001186784720630385,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "inner_capture": false,
+        "j_delta_70_80": 0.00022773328237235546,
+        "j_delta_80_100": 7.833802374079823e-05,
+        "j_delta_80_90": 0.000179525202838704,
+        "j_delta_90_100": -0.00010118717909790576,
+        "ladder_rung": "N0_support_bias_only",
+        "material_delta_70_90": 3.466110408306122,
+        "material_delta_90_100": -4.376862049102783,
+        "orientation_material_coupling_step90": 0.00034287472311281264,
+        "orientation_value_delta_80_100": 7.833802374079823e-05,
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2752",
+        "seed": 2752,
+        "source_family": "54s_fresh",
+        "step90_inner_high_mass": 4.376862049102783,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.0027133356779813766,
+            "inner_high_mass": 0.9107516407966614,
+            "instant_material_j_product": 0.00014959779492789045,
+            "j_outward_high_positive_fraction": 0.46153846153846156,
+            "j_outward_unweighted_mean": 0.00016425750800408423,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.00259306188672781,
+            "inner_high_mass": 2.342947483062744,
+            "instant_material_j_product": 0.0009184138356962551,
+            "j_outward_high_positive_fraction": 0.5,
+            "j_outward_unweighted_mean": 0.0003919907903764397,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0025717199314385653,
+            "inner_high_mass": 4.376862049102783,
+            "instant_material_j_product": 0.002501446661158646,
+            "j_outward_high_positive_fraction": 0.5192307692307693,
+            "j_outward_unweighted_mean": 0.0005715159932151437,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0029883156530559063,
+            "inner_high_mass": 0.0,
+            "instant_material_j_product": 0.0,
+            "j_outward_high_positive_fraction": 0.0,
+            "j_outward_unweighted_mean": 0.0004703288141172379,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "inner_capture": false,
+        "j_delta_70_80": -0.00031257420778274536,
+        "j_delta_80_100": -0.00017290818504989147,
+        "j_delta_80_90": 0.0003597969189286232,
+        "j_delta_90_100": -0.0005327051039785147,
+        "ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "material_delta_70_90": 3.421274781227112,
+        "material_delta_90_100": -3.655726909637451,
+        "orientation_material_coupling_step90": -0.0008778374007051282,
+        "orientation_value_delta_80_100": -0.00017290818504989147,
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753",
+        "seed": 2753,
+        "source_family": "54s_fresh",
+        "step90_inner_high_mass": 5.07689905166626,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.0012951449025422335,
+            "inner_high_mass": 1.655624270439148,
+            "instant_material_j_product": 0.00705463134209422,
+            "j_outward_high_positive_fraction": 0.41379310344827586,
+            "j_outward_unweighted_mean": 0.004261009860783815,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0016622008988633752,
+            "inner_high_mass": 3.052579879760742,
+            "instant_material_j_product": 0.012052915230881034,
+            "j_outward_high_positive_fraction": 0.4444444444444444,
+            "j_outward_unweighted_mean": 0.00394843565300107,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0022691895719617605,
+            "inner_high_mass": 5.07689905166626,
+            "instant_material_j_product": 0.02187246185878755,
+            "j_outward_high_positive_fraction": 0.48,
+            "j_outward_unweighted_mean": 0.004308232571929693,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0029336712323129177,
+            "inner_high_mass": 1.4211721420288086,
+            "instant_material_j_product": 0.00536567445891678,
+            "j_outward_high_positive_fraction": 0.6785714285714286,
+            "j_outward_unweighted_mean": 0.0037755274679511786,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "inner_capture": false,
+        "j_delta_70_80": -0.0007016283925622702,
+        "j_delta_80_100": 0.0015588481910526752,
+        "j_delta_80_90": 0.0006455869879573584,
+        "j_delta_90_100": 0.0009132612030953169,
+        "ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "material_delta_70_90": 3.183512806892395,
+        "material_delta_90_100": -3.1832598447799683,
+        "orientation_material_coupling_step90": 0.0067690324893121545,
+        "orientation_value_delta_80_100": 0.0015588481910526752,
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2754",
+        "seed": 2754,
+        "source_family": "54s_fresh",
+        "step90_inner_high_mass": 4.342329502105713,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": 0.0016236311057582498,
+            "inner_high_mass": 1.1588166952133179,
+            "instant_material_j_product": 0.003964714435642641,
+            "j_outward_high_positive_fraction": 0.47619047619047616,
+            "j_outward_unweighted_mean": 0.0034213473554700613,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0014827847480773926,
+            "inner_high_mass": 2.3691062927246094,
+            "instant_material_j_product": 0.0064433033094672965,
+            "j_outward_high_positive_fraction": 0.5714285714285714,
+            "j_outward_unweighted_mean": 0.002719718962907791,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0018656218890100718,
+            "inner_high_mass": 4.342329502105713,
+            "instant_material_j_product": 0.014613267314053657,
+            "j_outward_high_positive_fraction": 0.56,
+            "j_outward_unweighted_mean": 0.0033653059508651495,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": 0.0022427751682698727,
+            "inner_high_mass": 1.1590696573257446,
+            "instant_material_j_product": 0.004959157364986144,
+            "j_outward_high_positive_fraction": 0.7916666666666666,
+            "j_outward_unweighted_mean": 0.004278567153960466,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM2_turn_without_material",
+        "inner_capture": false,
+        "j_delta_70_80": -5.347831756807864e-05,
+        "j_delta_80_100": 0.002595126105006784,
+        "j_delta_80_90": 0.0009208056726492941,
+        "j_delta_90_100": 0.00167432043235749,
+        "ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "material_delta_70_90": 1.7859447002410889,
+        "material_delta_90_100": -1.8426953554153442,
+        "orientation_material_coupling_step90": 0.007653551875387257,
+        "orientation_value_delta_80_100": 0.002595126105006784,
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2753",
+        "seed": 2753,
+        "source_family": "55j_design",
+        "step90_inner_high_mass": 2.949202299118042,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": -0.00040247017750516534,
+            "inner_high_mass": 1.1632575988769531,
+            "instant_material_j_product": 0.0002716228191571579,
+            "j_outward_high_positive_fraction": 0.5555555555555556,
+            "j_outward_unweighted_mean": 0.00023350186529569328,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": -0.0004933698219247162,
+            "inner_high_mass": 1.8119465112686157,
+            "instant_material_j_product": 0.0003261930392512505,
+            "j_outward_high_positive_fraction": 0.6521739130434783,
+            "j_outward_unweighted_mean": 0.00018002354772761464,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": -0.0006220538634806871,
+            "inner_high_mass": 2.949202299118042,
+            "instant_material_j_product": 0.003246568067671901,
+            "j_outward_high_positive_fraction": 0.59375,
+            "j_outward_unweighted_mean": 0.0011008292203769088,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": -0.00042904220754280686,
+            "inner_high_mass": 1.1065069437026978,
+            "instant_material_j_product": 0.0030707223605647427,
+            "j_outward_high_positive_fraction": 0.8823529411764706,
+            "j_outward_unweighted_mean": 0.002775149652734399,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "inner_capture": false,
+        "j_delta_70_80": -0.000199786270968616,
+        "j_delta_80_100": -0.0017163808224722743,
+        "j_delta_80_90": -0.0005756636383011937,
+        "j_delta_90_100": -0.0011407171841710806,
+        "ladder_rung": "N0_support_bias_only",
+        "material_delta_70_90": 2.5457512736320496,
+        "material_delta_90_100": -3.1528621315956116,
+        "orientation_material_coupling_step90": -0.005927314162220615,
+        "orientation_value_delta_80_100": -0.0017163808224722743,
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2752",
+        "seed": 2752,
+        "source_family": "55j_design",
+        "step90_inner_high_mass": 3.4533793926239014,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": -0.00094724225345999,
+            "inner_high_mass": 0.9076281189918518,
+            "instant_material_j_product": 0.0014036197471493997,
+            "j_outward_high_positive_fraction": 0.5238095238095238,
+            "j_outward_unweighted_mean": 0.0015464700991287827,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": -0.0010031836573034525,
+            "inner_high_mass": 1.937746286392212,
+            "instant_material_j_product": 0.0026095315869618108,
+            "j_outward_high_positive_fraction": 0.53125,
+            "j_outward_unweighted_mean": 0.0013466838281601667,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": -0.0009846384637057781,
+            "inner_high_mass": 3.4533793926239014,
+            "instant_material_j_product": 0.0026626252349559454,
+            "j_outward_high_positive_fraction": 0.5227272727272727,
+            "j_outward_unweighted_mean": 0.000771020189858973,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": -0.0007747726049274206,
+            "inner_high_mass": 0.3005172610282898,
+            "instant_material_j_product": -0.0001111003281410658,
+            "j_outward_high_positive_fraction": 0.7142857142857143,
+            "j_outward_unweighted_mean": -0.00036969699431210756,
+            "step": 100
+          }
+        ]
+      },
+      {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "inner_capture": false,
+        "j_delta_70_80": 0.000628612469881773,
+        "j_delta_80_100": 0.0001250063069164753,
+        "j_delta_80_90": 9.69795510172844e-05,
+        "j_delta_90_100": 2.8026755899190903e-05,
+        "ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "material_delta_70_90": 2.5248863697052,
+        "material_delta_90_100": -3.028057813644409,
+        "orientation_material_coupling_step90": 0.0006117906483802393,
+        "orientation_value_delta_80_100": 0.0001250063069164753,
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2754",
+        "seed": 2754,
+        "source_family": "55j_design",
+        "step90_inner_high_mass": 4.894078254699707,
+        "trajectory": [
+          {
+            "grad_outward_unweighted_mean": -0.0008166683255694807,
+            "inner_high_mass": 2.369191884994507,
+            "instant_material_j_product": 0.010463227569601719,
+            "j_outward_high_positive_fraction": 0.5142857142857142,
+            "j_outward_unweighted_mean": 0.004416369833052158,
+            "step": 70
+          },
+          {
+            "grad_outward_unweighted_mean": -0.0010037235915660858,
+            "inner_high_mass": 3.266338348388672,
+            "instant_material_j_product": 0.016478619163015296,
+            "j_outward_high_positive_fraction": 0.5909090909090909,
+            "j_outward_unweighted_mean": 0.005044982302933931,
+            "step": 80
+          },
+          {
+            "grad_outward_unweighted_mean": -0.0009946092031896114,
+            "inner_high_mass": 4.894078254699707,
+            "instant_material_j_product": 0.025165163695918036,
+            "j_outward_high_positive_fraction": 0.5769230769230769,
+            "j_outward_unweighted_mean": 0.005141961853951216,
+            "step": 90
+          },
+          {
+            "grad_outward_unweighted_mean": -0.00038395170122385025,
+            "inner_high_mass": 1.8660204410552979,
+            "instant_material_j_product": 0.009647304426003922,
+            "j_outward_high_positive_fraction": 0.8076923076923077,
+            "j_outward_unweighted_mean": 0.005169988609850407,
+            "step": 100
+          }
+        ]
+      }
+    ]
+  },
+  "schema_name": "P30Step55OCoformationTemporalOrderContrastAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_55m_summary": "outputs/p30/step55m-outward-j-turn-formation-driver-audit-v1/p30_step55m_outward_j_turn_formation_driver_audit_summary.json",
+    "source_55n_summary": "outputs/p30/step55n-dynamic-turn-material-coformation-classifier-v1/p30_step55n_dynamic_turn_material_coformation_classifier_summary.json"
+  },
+  "verdict": "step55o_late_window_material_turn_synchrony_required_non_promoting"
+}

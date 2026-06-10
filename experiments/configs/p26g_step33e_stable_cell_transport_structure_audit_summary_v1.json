@@ -1,0 +1,111 @@
+{
+  "schema_id": "p26g_step33e_stable_cell_transport_structure_audit_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "P26G",
+  "step_id": "33-E",
+  "date": "2026-05-10",
+  "purpose": "Record the Paper-24-style artifact-only audit of the stable B8 cell-3-like and B10 cell-4-like retained-control seeds before promoting them as stable seed equivalents.",
+  "empirical_authority": {
+    "primary": [
+      "24F RC system-properties exploration",
+      "24A/24B canonical window/checkpoint discipline",
+      "24H reuse-first discovery discipline"
+    ],
+    "claim_boundary": [
+      "25C claim-language reference",
+      "25D authority order",
+      "25E evidence-class mapping",
+      "25G fixed-substrate projection caution",
+      "25O counterexample preservation"
+    ]
+  },
+  "analysis_script": "experiments/scripts/p26g_analyze_stable_cell_transport_structure.py",
+  "audit_artifacts": {
+    "cell3_b8": "outputs/p26/p26g-step33e-stable-cell-transport-structure-audit-v1/cell3_b8_transport_structure_audit.json",
+    "cell4_b10": "outputs/p26/p26g-step33e-stable-cell-transport-structure-audit-v1/cell4_b10_transport_structure_audit.json"
+  },
+  "runtime_scope": {
+    "analysis_mode": "artifact_only_no_new_simulation",
+    "field_source": "saved simulation-v22-cuda .fields.npz dumps from the 600-step retained-control screens",
+    "window_policy": "early <= 200, mid 201-400, tail > 400; tail maps to the P24 persistence-window minimum of at least 200 observed steps",
+    "claim_lane_allowed": false
+  },
+  "cell3_b8_result": {
+    "landscape_ref": "configs/landscapes/p26g-step33b8-subthreshold-cell3-loop-channels-control-v1.json",
+    "campaign_manifest_ref": "outputs/p26/p26g-step33b8-subthreshold-cell3-loop-channels-control-screen-v1/campaign_manifest.json",
+    "structure_class": "stable_structure_preserved_under_relaxation",
+    "transport_class": "mean_transport_aligned_non_directed",
+    "max_appendix_c_leakage_sum": 0.0,
+    "min_component_tail_to_early_c_mass_ratio": 0.6683382072697234,
+    "max_path_directional_consistency": 0.1255730818750974,
+    "path_findings": [
+      {
+        "path": "subthreshold_channel_nucleus_to_west_organelle",
+        "tail_channel_preference_ratio_mean": 1.2973946327458152,
+        "tail_alignment_abs_cosine_mean": 0.669078939787929
+      },
+      {
+        "path": "subthreshold_channel_nucleus_to_east_organelle",
+        "tail_channel_preference_ratio_mean": 1.066042540800417,
+        "tail_alignment_abs_cosine_mean": 0.6608510565308516
+      },
+      {
+        "path": "subthreshold_channel_east_to_south_organelle",
+        "tail_channel_preference_ratio_mean": 1.2758382035970512,
+        "tail_alignment_abs_cosine_mean": 0.6217429484913565
+      }
+    ],
+    "interpretation": "B8 preserves the authored components through the tail window and shows mean preferential flux alignment along all three authored Cell-3 channel imprints. Directional consistency is low, so this is non-directed channel-aligned relaxation, not a directed loop or active transport claim."
+  },
+  "cell4_b10_result": {
+    "landscape_ref": "configs/landscapes/p26g-step33b10-subthreshold-cell4-hub-branches-control-v1.json",
+    "campaign_manifest_ref": "outputs/p26/p26g-step33b10-subthreshold-cell4-hub-branches-control-screen-v1/campaign_manifest.json",
+    "structure_class": "stable_structure_preserved_under_relaxation",
+    "transport_class": "partial_transport_aligned_mixed_paths",
+    "max_appendix_c_leakage_sum": 0.0,
+    "min_component_tail_to_early_c_mass_ratio": 0.57517740576161,
+    "max_path_directional_consistency": 0.3194190582321966,
+    "path_findings": [
+      {
+        "path": "inherited_cell3_channels",
+        "summary": "The inherited Cell-3 channel imprints remain mean-aligned in the B10 field."
+      },
+      {
+        "path": "subthreshold_branch_nucleus_to_hub",
+        "tail_channel_preference_ratio_mean": 1.1708479676956776,
+        "tail_preference_min": 0.9662295213054706
+      },
+      {
+        "path": "subthreshold_branch_hub_to_west_organelle",
+        "tail_channel_preference_ratio_mean": 1.0928008952271384,
+        "tail_preference_min": 1.0183573507755088
+      },
+      {
+        "path": "subthreshold_branch_hub_to_east_organelle",
+        "tail_channel_preference_ratio_mean": 1.0416315140820056,
+        "tail_preference_min": 0.9764662618874822
+      },
+      {
+        "path": "subthreshold_branch_hub_to_south_organelle",
+        "tail_channel_preference_ratio_mean": 1.184911416824883,
+        "tail_preference_min": 1.1319616555525636
+      }
+    ],
+    "interpretation": "B10 preserves the cell-4-like component structure through the tail window. The hub/branch transport picture is mixed: south and west branches are preferential, nucleus-to-hub and east branch are not robust across all corners. This supports stable cell-4-like geometry with partial branch-aligned relaxation, not active hub routing."
+  },
+  "promotion_boundary": {
+    "promote_as_stable_geometry_seed_equivalents": true,
+    "promote_as_transport_active_seeds": false,
+    "allowed_cell3_wording": "stable cell-3-like retained-control geometry with mean, non-directed flux alignment along authored subthreshold channel imprints",
+    "allowed_cell4_wording": "stable cell-4-like retained-control geometry with pressure-neutral hub and mixed, partial branch-aligned relaxation",
+    "blocked_wording": [
+      "active semantic routing",
+      "directed loop transport",
+      "transfer",
+      "spark",
+      "collapse",
+      "commitment",
+      "graph-equivalent cell-3 or cell-4 behavior"
+    ]
+  }
+}

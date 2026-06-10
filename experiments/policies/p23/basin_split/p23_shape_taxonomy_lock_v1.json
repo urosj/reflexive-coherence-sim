@@ -1,0 +1,48 @@
+{
+  "schema_id": "p23_shape_taxonomy_lock_schema_v1",
+  "policy_id": "p23_shape_taxonomy_lock_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "phase": "p23_pre_p1_lock"
+  },
+  "shape_taxonomy_policy_id": "p23_shape_taxonomy_policy_v1",
+  "authoritative_shape_classes": [
+    "single_basin_compact",
+    "single_basin_rough",
+    "connected_multi_center_basin",
+    "subbasin_cluster_within_single_support",
+    "connected_two_lobe",
+    "necked_preseparation",
+    "two_basin_separated_transient",
+    "two_basin_separated_persistent",
+    "persistent_with_remerge_late"
+  ],
+  "morphology_progression_contract": {
+    "connected_or_necked_classes_require_prerequisite_detector_conditions": true,
+    "direct_jump_to_two_basin_separated_persistent_requires_transient_or_direct_event": true,
+    "direct_separation_event_policy_required": true
+  },
+  "interpretation_constraints": {
+    "below_two_basin_separated_persistent_not_level_c": true,
+    "persistent_with_remerge_late_not_level_c_by_default": true,
+    "shape_labels_non_certifying": true,
+    "level_c_requires_integrated_channels": true
+  },
+  "emission_contract": {
+    "emit_shape_class_per_sampled_step_in_p1_or_later": true,
+    "required_shape_evidence_fields": [
+      "support_component_count",
+      "basin_region_count",
+      "subbasin_count",
+      "non_noise_extremum_count",
+      "representative_points",
+      "area_metrics",
+      "prominence_barrier_metrics",
+      "neck_bridge_metrics",
+      "soft_axis_alignment_metrics",
+      "persistence_counters",
+      "remerge_flags"
+    ]
+  }
+}

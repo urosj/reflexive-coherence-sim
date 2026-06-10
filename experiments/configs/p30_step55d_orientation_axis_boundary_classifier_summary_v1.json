@@ -1,0 +1,56 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "candidate_feature_defined": true,
+    "source_55c_expected_candidate": true,
+    "source_55c_loaded": true,
+    "threshold_defined": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 55D classifies the orientation result from 55C.\n\n55C found a perfect separator in the existing 11-row set:\n\n  delta_80_100__j_outward_unweighted_mean\n\nThat should not be promoted yet. It is a narrow late-window outward-J turn,\nnot a broad proof of native capture. 55D therefore records it as a candidate\nboundary and defines the immediate negative-control backtest using the fresh\n54S rows that failed inner-near capture recurrence.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "candidate_feature": "delta_80_100__j_outward_unweighted_mean",
+    "candidate_threshold": 0.0012442827282939106,
+    "interpretation": "The selected orientation boundary is a late-window outward J turn from step80 to step100. It is a useful local function candidate because it is vectorial and capture-adjacent. It is still non-promoting because it may be a narrow window marker. The next step must backtest it on fresh 54S rows that failed capture recurrence.",
+    "negative_values": [
+      -0.004906283167656511,
+      -0.002527244942029938,
+      -0.0018858919356716797,
+      0.0007323992904275656,
+      0.0003548252861946821,
+      0.0006527812220156193,
+      -0.002516385691706091,
+      -0.005682571361830924
+    ],
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Apply the 55D orientation threshold to the fresh 54S rows and classify whether they reject or falsely pass the orientation boundary.",
+      "step_id": "55E",
+      "title": "Orientation Boundary Fresh-Gate Backtest"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "late_window_outward_j_turn_selects_inner_capture_candidate",
+    "positive_values": [
+      0.0017561661661602557,
+      0.0017900769598782063,
+      0.001905752345919609
+    ]
+  },
+  "schema_name": "P30Step55DOrientationAxisBoundaryClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_55c_summary": "outputs/p30/step55c-existing-inner-near-flux-orientation-audit-v1/p30_step55c_existing_inner_near_flux_orientation_audit_summary.json"
+  },
+  "verdict": "step55d_late_window_outward_j_turn_selects_inner_capture_candidate_non_promoting"
+}

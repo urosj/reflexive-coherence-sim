@@ -1,0 +1,115 @@
+{
+  "schema_id": "p18_parameter_dependencies_v1",
+  "skip_reason_code_enum": [
+    "requires_homeostat_mode",
+    "requires_domain_mode",
+    "requires_nonlocal_mode",
+    "invalid_campaign_kind",
+    "blocked_core_only_readback_lever",
+    "known_unstable_region_requires_opt_in",
+    "unknown_parameter",
+    "unknown_dependency_rule"
+  ],
+  "dependency_rules": [
+    {
+      "rule_id": "dep_nonlocal_strength_requires_nonlocal_mode_on_v1",
+      "knob": "nonlocal_strength",
+      "requires": {
+        "nonlocal_mode": [
+          "on"
+        ]
+      },
+      "skip_reason_code": "requires_nonlocal_mode"
+    },
+    {
+      "rule_id": "dep_nonlocal_kernel_passes_requires_nonlocal_mode_on_v1",
+      "knob": "nonlocal_kernel_passes",
+      "requires": {
+        "nonlocal_mode": [
+          "on"
+        ]
+      },
+      "skip_reason_code": "requires_nonlocal_mode"
+    },
+    {
+      "rule_id": "dep_domain_adapt_strength_requires_domain_mode_adaptive_v1",
+      "knob": "domain_adapt_strength",
+      "requires": {
+        "domain_mode": [
+          "adaptive"
+        ]
+      },
+      "skip_reason_code": "requires_domain_mode"
+    },
+    {
+      "rule_id": "dep_domain_adapt_interval_requires_domain_mode_adaptive_v1",
+      "knob": "domain_adapt_interval",
+      "requires": {
+        "domain_mode": [
+          "adaptive"
+        ]
+      },
+      "skip_reason_code": "requires_domain_mode"
+    },
+    {
+      "rule_id": "dep_homeostat_target_requires_homeostat_mode_enabled_v1",
+      "knob": "homeostat_target",
+      "requires": {
+        "homeostat_mode": [
+          "domain",
+          "balanced",
+          "domain_plus_balanced"
+        ]
+      },
+      "skip_reason_code": "requires_homeostat_mode"
+    },
+    {
+      "rule_id": "dep_homeostat_setpoint_requires_homeostat_mode_enabled_v1",
+      "knob": "homeostat_setpoint",
+      "requires": {
+        "homeostat_mode": [
+          "domain",
+          "balanced",
+          "domain_plus_balanced"
+        ]
+      },
+      "skip_reason_code": "requires_homeostat_mode"
+    },
+    {
+      "rule_id": "dep_homeostat_gain_requires_homeostat_mode_enabled_v1",
+      "knob": "homeostat_gain",
+      "requires": {
+        "homeostat_mode": [
+          "domain",
+          "balanced",
+          "domain_plus_balanced"
+        ]
+      },
+      "skip_reason_code": "requires_homeostat_mode"
+    },
+    {
+      "rule_id": "dep_homeostat_cap_requires_homeostat_mode_enabled_v1",
+      "knob": "homeostat_cap",
+      "requires": {
+        "homeostat_mode": [
+          "domain",
+          "balanced",
+          "domain_plus_balanced"
+        ]
+      },
+      "skip_reason_code": "requires_homeostat_mode"
+    },
+    {
+      "rule_id": "dep_homeostat_ema_gamma_requires_homeostat_mode_enabled_v1",
+      "knob": "homeostat_ema_gamma",
+      "requires": {
+        "homeostat_mode": [
+          "domain",
+          "balanced",
+          "domain_plus_balanced"
+        ]
+      },
+      "skip_reason_code": "requires_homeostat_mode"
+    }
+  ]
+}

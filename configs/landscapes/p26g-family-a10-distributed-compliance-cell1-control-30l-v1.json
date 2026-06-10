@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26G Family A10 Distributed Compliance Cell-1 Control 30L v1",
+    "author": "Paper-26G Step-30L retained-control structural pivot",
+    "date": "2026-05-08",
+    "description": "Distributed-compliance retained-control candidate after Steps 30-J and 30-K showed edge-corner leakage shifting rather than resolving. The design preserves one carrier, one nucleus-like region, and one envelope-like boundary, but replaces the distinct dual sheath/collar mechanism with multiple weak, low-contrast, concentric compliance bands from nucleus to membrane. The goal is bidirectional perturbation resistance without localized support, sharp collar/separatrix formation, route channels, daughter basins, or flux.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "distributed_compliance_cell_carrier",
+      "parent": null,
+      "center": [0.5, 0.5],
+      "radius": 0.338,
+      "coherence": 0.758
+    },
+    {
+      "type": "ridge",
+      "name": "smooth_outer_membrane",
+      "parent": "distributed_compliance_cell_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.338,
+      "outer_radius": 0.382,
+      "interior_coherence": 0.758,
+      "exterior_coherence": 0.20,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.055,
+      "orientation_deg": 24.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "centered_nucleus_role_region",
+      "parent": "distributed_compliance_cell_carrier",
+      "center": [0.498, 0.510],
+      "radius": 0.100,
+      "coherence": 0.835
+    },
+    {
+      "type": "ridge",
+      "name": "low_contrast_nuclear_envelope",
+      "parent": "centered_nucleus_role_region",
+      "ridge_type": "boundary",
+      "inner_radius": 0.100,
+      "outer_radius": 0.142,
+      "interior_coherence": 0.835,
+      "exterior_coherence": 0.790,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.02,
+      "orientation_deg": -12.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "inner_compliance_band",
+      "parent": "centered_nucleus_role_region",
+      "ridge_type": "internal",
+      "inner_radius": 0.142,
+      "outer_radius": 0.190,
+      "interior_coherence": 0.790,
+      "exterior_coherence": 0.765,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.015,
+      "orientation_deg": 6.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "middle_compliance_band",
+      "parent": "centered_nucleus_role_region",
+      "ridge_type": "internal",
+      "inner_radius": 0.190,
+      "outer_radius": 0.248,
+      "interior_coherence": 0.765,
+      "exterior_coherence": 0.742,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.018,
+      "orientation_deg": 18.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "outer_compliance_band",
+      "parent": "centered_nucleus_role_region",
+      "ridge_type": "internal",
+      "inner_radius": 0.248,
+      "outer_radius": 0.316,
+      "interior_coherence": 0.742,
+      "exterior_coherence": 0.720,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.025,
+      "orientation_deg": 31.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "pre_membrane_compliance_sheath",
+      "parent": "distributed_compliance_cell_carrier",
+      "ridge_type": "internal",
+      "inner_radius": 0.316,
+      "outer_radius": 0.360,
+      "interior_coherence": 0.720,
+      "exterior_coherence": 0.690,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.035,
+      "orientation_deg": 38.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    }
+  ]
+}

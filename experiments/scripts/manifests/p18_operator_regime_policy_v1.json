@@ -1,0 +1,20 @@
+{
+  "schema_id": "p18_operator_regime_policy_v1",
+  "operator_regime_policy_id": "p18_operator_regime_policy_v1",
+  "required_metrics": [
+    "J_clamp_hit_fraction",
+    "dt_adv_fallback_fraction"
+  ],
+  "baseline_selection_rule_id": "p18_seed_baseline_selection_v1",
+  "window_policy_id": "rhs_windowing_v1_equal10_over_total_steps",
+  "metric_statistic_id": "tail_mean_equal10_window_means_v1",
+  "tolerance_source": "threshold_bundle.operator_regime_shift_max",
+  "missing_metrics_action": "fail",
+  "require_stability_for_sweep_rows": true,
+  "status_labels": {
+    "stable": "stable",
+    "shifted": "shifted",
+    "missing_metrics": "missing_metrics",
+    "missing_baseline": "missing_baseline"
+  }
+}

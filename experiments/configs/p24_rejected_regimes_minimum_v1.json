@@ -1,0 +1,29 @@
+{
+  "schema_id": "p24_rejected_regimes_minimum_schema_v1",
+  "policy_id": "p24_rejected_regimes_minimum_v1",
+  "purpose": "Minimum rejected-regimes fixture for negative-result retention.",
+  "intent": [
+    "Provide one retained near-miss row with reason codes and evidence root.",
+    "Support early schema validation and contract checks for Step-14."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Methodology papers need retained failures to teach search boundaries.",
+    "how_to_use": "Emit rows with rejection class, reason codes, and expansion context for each retained failure.",
+    "what_not_to_do": "Do not keep anonymous failure rows without evidence roots and search context."
+  },
+  "rows": [
+    {
+      "campaign_id": "p24_example_campaign",
+      "rejection_id": "cell1_execute_near_miss_001",
+      "stage_id": "B_maturation",
+      "ladder_class_at_rejection": "L1_growing_object",
+      "rejection_class": "near_miss_parent_regime",
+      "rejection_reason_codes": ["B_FRAGILE_PARENT_REGIME"],
+      "evidence_root": "outputs/p24/example-near-miss-root",
+      "expansion_wave_id": "wave_001",
+      "branch_status": "active",
+      "search_budget_profile_id": "p24_search_budget_profile_v1",
+      "row_digest": "rejected_row_digest_example"
+    }
+  ]
+}

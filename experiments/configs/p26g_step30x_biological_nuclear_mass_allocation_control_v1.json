@@ -1,0 +1,121 @@
+{
+  "schema_name": "P26GStep30XBiologicalNuclearMassAllocationControl",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30x",
+  "screen_id": "p26g_step30x_biological_nuclear_mass_allocation_control_v1",
+  "generated_at_utc": "2026-05-09T00:00:00Z",
+  "purpose": "Test whether a biology-inspired nucleus/cytoplasm support allocation improves retained-control stability after Step 30W showed that removing the nucleus worsens baseline identity.",
+  "hypothesis": {
+    "basis": "30T was the best balanced nested-cell candidate, but compiled support analysis showed nucleus area near ten percent of cell area while nucleus effective support share was only about 11.25 percent. A biology-inspired heuristic suggests roughly 15 percent nucleus mass/support in about 10 percent nucleus area.",
+    "prediction": "Increasing nucleus effective support share toward 15 percent while preserving 30T's pressure-buffered membrane architecture should improve baseline identity without removing the pressure-buffer benefit.",
+    "risk": "Increasing nucleus weighting may make the nucleus active rather than stabilizing, reopening relief or pressure affordances."
+  },
+  "compiled_support_measurements": {
+    "method": "Effective support computed as sum(max(C0 - 0.19, 0)) inside geometric masks over the compiled 512x512 field.",
+    "step30t": {
+      "nucleus_radius": 0.11,
+      "nucleus_area_share_of_cell": 0.10468047561026847,
+      "nucleus_effective_support_share": 0.11251817643642426
+    },
+    "step30x": {
+      "nucleus_radius": 0.11,
+      "nucleus_area_share_of_cell": 0.10468047561026847,
+      "nucleus_effective_support_share": 0.12403523921966553
+    },
+    "target": {
+      "nucleus_area_share_of_cell": 0.10,
+      "nucleus_effective_support_share": 0.15
+    },
+    "target_note": "The compiled 30X field moved the effective support share toward the 15 percent target without fully reaching it, avoiding an extreme hard-nucleus test."
+  },
+  "inputs": {
+    "step30t_record_ref": "experiments/configs/p26g_step30t_residual_tuned_nuclear_membrane_control_v1.json",
+    "step30w_record_ref": "experiments/configs/p26g_step30w_membrane_only_cell0_control_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-biological-nuclear-mass-allocation-cell1-control-30x-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30x-biological-nuclear-mass-allocation-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30x-biological-nuclear-mass-allocation-screen-v1/campaign_manifest.json"
+  },
+  "design_changes_from_30t": {
+    "preserves_pressure_buffered_nuclear_membrane_architecture": true,
+    "preserves_mild_30t_asymmetry": true,
+    "new_primitives_added": false,
+    "angular_modulation_present": false,
+    "localized_counter_support_present": false,
+    "daughter_channel_flux_primitives_present": false,
+    "nucleus_radius": {"from": 0.11, "to": 0.11},
+    "nucleus_coherence": {"from": 0.836, "to": 0.93},
+    "cell_carrier_coherence": {"from": 0.75, "to": 0.744},
+    "nuclear_membrane_coherence": {"from": [0.836, 0.82], "to": [0.93, 0.808]},
+    "perinuclear_pressure_buffer_coherence": {"from": [0.82, 0.784], "to": [0.808, 0.774]},
+    "cytoplasmic_pressure_damping_shell_coherence": {"from": [0.784, 0.748], "to": [0.774, 0.74]},
+    "outer_cytoplasmic_gradient_coherence": {"from": [0.748, 0.726], "to": [0.74, 0.722]},
+    "outer_pressure_sheath_interior": {"from": 0.72, "to": 0.716}
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 9,
+    "new_cuda_runs_supplemental_corner": 0
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.06, "action": 0.02, "split": 0.02, "fit_ok": 0.5081967213114754, "mu080": 0.4838709677419355},
+      "2702": {"event": 0.06, "action": 0.021666666666666667, "split": 0.021666666666666667, "fit_ok": 0.36065573770491804, "mu080": 0.41935483870967744},
+      "2703": {"event": 0.0033333333333333335, "action": 0.0, "split": 0.0, "fit_ok": 0.5573770491803278, "mu080": 0.3548387096774194}
+    },
+    "baseline": {
+      "2701": {"event": 0.013333333333333334, "action": 0.005, "split": 0.005, "fit_ok": 0.5081967213114754, "mu080": 0.25806451612903225},
+      "2702": {"event": 0.06333333333333334, "action": 0.023333333333333334, "split": 0.023333333333333334, "fit_ok": 0.29508196721311475, "mu080": 0.2903225806451613},
+      "2703": {"event": 0.013333333333333334, "action": 0.008333333333333333, "split": 0.008333333333333333, "fit_ok": 0.32786885245901637, "mu080": 0.3548387096774194}
+    },
+    "plus050": {
+      "2701": {"event": 0.02, "action": 0.011666666666666667, "split": 0.011666666666666667, "fit_ok": 0.5901639344262295, "mu080": 0.3548387096774194},
+      "2702": {"event": 0.02, "action": 0.006666666666666667, "split": 0.006666666666666667, "fit_ok": 0.4426229508196721, "mu080": 0.4838709677419355},
+      "2703": {"event": 0.03333333333333333, "action": 0.02, "split": 0.02, "fit_ok": 0.47540983606557374, "mu080": 0.3225806451612903}
+    }
+  },
+  "comparison_to_prior": {
+    "step30t_baseline_max_split": 0.011666666666666667,
+    "step30x_baseline_max_split": 0.023333333333333334,
+    "step30t_minus025_max_split": 0.01,
+    "step30x_minus025_max_split": 0.021666666666666667,
+    "step30t_plus050_max_split": 0.0016666666666666668,
+    "step30x_plus050_max_split": 0.02,
+    "step30t_max_split": 0.011666666666666667,
+    "step30x_max_split": 0.023333333333333334,
+    "directional_result": "increased_nuclear_support_share_worsened_baseline_relief_and_pressure"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "baseline_improved_vs_30t": false,
+    "relief_improved_vs_30t": false,
+    "plus050_improved_vs_30t": false,
+    "biological_allocation_hypothesis_confirmed": false,
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "biological_nuclear_mass_allocation_rejected_nucleus_overweighting_activates_leakage"
+  },
+  "interpretation": {
+    "primary_finding": "Increasing compiled nucleus effective support share from 11.25 percent to 12.40 percent worsened all gate-relevant maxima relative to 30-T.",
+    "blocking_finding": "Baseline max split increased to 0.023333, -2.5 percent max split increased to 0.021667, and +5 percent max split increased to 0.020000.",
+    "why_it_matters": "The nucleus is necessary for baseline identity, but increasing its support share makes it active rather than merely stabilizing under this PDE/detector envelope.",
+    "design_inference": "The useful nucleus support share for this fixed-substrate PDE control appears closer to 30-T's 11 percent than the biology-inspired 15 percent target. The next lever should not be more nucleus mass; it should be proportion/area or carefully isolated asymmetry.",
+    "program_inference": "Biological analogy is helpful for hypothesis generation, but PDE-RC support allocation is constrained by detector legibility and double-well field mechanics. Naturalistic proportions must be empirically calibrated, not copied directly."
+  },
+  "non_claims": [
+    "Step 30-X does not close Step 30.",
+    "Step 30-X does not justify checking Step 31.",
+    "Step 30-X does not permit replacing the retained control.",
+    "Step 30-X is a retained-control proportioning test, not evidence for claim promotion.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

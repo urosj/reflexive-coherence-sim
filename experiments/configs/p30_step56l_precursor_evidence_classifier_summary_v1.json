@@ -1,0 +1,40 @@
+{
+  "check_pass_count": 3,
+  "check_total_count": 3,
+  "checks": {
+    "analysis_only": true,
+    "source_56j_expected_class": true,
+    "source_56k_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 56L classifies the precursor audit.\n\n56J found a reusable local field-phase classifier:\n\n  material floor at step90\n  + positive local J recovery from step90 to step95.\n\n56K then asked whether this classifier has a clean pre90 or at90 precursor\nacross the full 17-row surface. It does not. That is an important boundary:\nwe can classify the local recovery after it begins, but we do not yet know how\nthe baseline regime generates it before the recovery interval.\n\nThe next move should therefore be interrogation at the step90 release point,\nnot another source-geometry optimization.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "blocked_generator_handle": "pre90_or_at90_local_scalar_precursor",
+    "interpretation": "56L separates classification from generation. We can now classify the coformation boundary cleanly, but the available pre90/at90 local scalar features do not explain how to generate it. The next object should be a bounded step90 interrogation: ask what has to change at the release point for a material-only state to recover outward rather than decay.",
+    "next_step": {
+      "mode": "analysis_first",
+      "purpose": "Define a bounded C-initialized step90 interrogation from the TM1 material-only row, with clear probe markings and no proof claims.",
+      "step_id": "57A",
+      "title": "Step90 Boundary Interrogation Design"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "post90_recovery_reusable_classifier_without_pre90_generator_handle",
+    "retained_classifier": "post90_material_recovery"
+  },
+  "schema_name": "P30Step56LPrecursorEvidenceClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_56j_summary": "outputs/p30/step56j-post90-recovery-evidence-classifier-v1/p30_step56j_post90_recovery_evidence_classifier_summary.json",
+    "source_56k_summary": "outputs/p30/step56k-pre-recovery-precursor-audit-v1/p30_step56k_pre_recovery_precursor_audit_summary.json"
+  },
+  "verdict": "step56l_post90_recovery_reusable_classifier_without_pre90_generator_handle_non_promoting"
+}

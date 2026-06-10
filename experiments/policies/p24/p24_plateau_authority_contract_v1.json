@@ -1,0 +1,46 @@
+{
+  "schema_id": "p24_plateau_authority_contract_schema_v1",
+  "policy_id": "p24_plateau_authority_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Resolve plateau vocabulary authority for P24 when P23 bundle vocabulary and P1e-v3 emissions can diverge.",
+  "intent": [
+    "Prevent ambiguous plateau authority sources during P24 preflight.",
+    "Pin exact P23 policy bundle hash used for authority resolution.",
+    "Document migration path toward explicit bundle-level plateau vocabulary sync."
+  ],
+  "educational_notes": {
+    "why_this_exists": "P1e-v3 emits plateau primitives, while legacy P23 primitive vocabulary may lag. This contract keeps authority explicit and auditable.",
+    "how_to_use": "Load in P24 preflight and fail closed if selected authority source is missing, ambiguous, or hash-mismatched.",
+    "what_not_to_do": "Do not infer plateau authority from ad hoc assumptions or unstated precedence."
+  },
+  "contract": {
+    "allowed_authority_sources": [
+      "p23_policy_bundle_primitive_vocabulary",
+      "p1ev3_emitted_plateau_fields"
+    ],
+    "selected_authority_source": "p1ev3_emitted_plateau_fields",
+    "coexistence_policy": "prefer_override_until_bundle_sync",
+    "p23_policy_bundle_path": "experiments/policies/p23/basin_split/p23_policy_bundle_v1.json",
+    "p23_policy_bundle_hash_sha256": "1440a2d88a009d6cf858c34cad81b081ff63eb5ba6ec40f531bde03a7bc6c0b0",
+    "p1ev3_plateau_fields_authoritative": [
+      "primitive_plateau_count",
+      "primitive_plateau_area",
+      "primitive_plateau_center_count",
+      "plateau_contains_multiple_basins_flag",
+      "plateau_gradient_flatness_score",
+      "relation_supports_plateau_basin_i_basin_j",
+      "plateau_encloses_substructure",
+      "plateau_separator_absent_flag"
+    ],
+    "migration_plan": {
+      "target_state": "p23_policy_bundle_primitive_vocabulary_includes_plateau_elements_and_relations",
+      "owner": "p23_policy_bundle_maintainer",
+      "status": "open",
+      "next_action": "synchronize primitive_composition_contract elements/relations with P1e-v3 plateau vocabulary and bump p23 policy bundle version"
+    }
+  }
+}

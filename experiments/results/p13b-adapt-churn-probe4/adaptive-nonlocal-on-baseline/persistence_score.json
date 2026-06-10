@@ -1,0 +1,45 @@
+{
+  "axis_note": "Identity persistence is a separate axis from field persistence (Paper-13B).",
+  "ids_first": 2,
+  "ids_last": 6,
+  "input_mode": "telemetry",
+  "meta": {
+    "beta_rb": 1.0,
+    "detk_floor": 1e-06,
+    "detk_reg_mode": "abs_clamp",
+    "eig_min": 1e-06,
+    "eig_shift_max": null,
+    "field_metric_downsample": 4,
+    "field_support_q": 0.05,
+    "headless": true,
+    "k_iso_eps": 0.0,
+    "negctrl_lam_scale": 1.0,
+    "record_type": "hook_stream_metadata",
+    "seed": 1,
+    "sim_version": "simulation-v16-cuda",
+    "storage_mode": "memory",
+    "zeta_flux_eff": 0.001
+  },
+  "metrics": {
+    "I_mass_cv": 0.14644456010759493,
+    "I_mass_mean": 4.285,
+    "alive_frac": 1.0,
+    "birth_events_frac": 0.02,
+    "score": 0.8623279726380789,
+    "stable_frac": 1.0,
+    "turnover_mean_abs": 0.020100502512562814,
+    "turnover_norm": 0.0011166945840312675
+  },
+  "n_snapshots": 200,
+  "score_axis": "identity_persistence",
+  "snapshot_dir": null,
+  "sources": {
+    "I_mass": "proxy:n_active",
+    "closure_births": "proxy:positive_delta_ids",
+    "ids": "telemetry:n_active",
+    "mass": "missing:filled_zero"
+  },
+  "steps_first": 1,
+  "steps_last": 200,
+  "telemetry_jsonl": "outputs/p13b-adapt-churn-probe4/adaptive-nonlocal-on-baseline/telemetry.jsonl"
+}

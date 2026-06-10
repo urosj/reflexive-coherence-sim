@@ -1,0 +1,732 @@
+{
+  "schema_name": "P26Step19FixedDetectorSeedRedesignCampaignSummary",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26_step_19",
+  "campaign_manifest_ref": "outputs/p26/step19-routeb-seed-redesign-campaign-v1/campaign_manifest.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "grid": {
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1
+  },
+  "steps": 600,
+  "seeds": [
+    2701,
+    2702,
+    2703
+  ],
+  "lanes": [
+    "control",
+    "positive",
+    "holdout"
+  ],
+  "cuda_devices": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "run_count": 9,
+  "runtime_gate_summary": {
+    "v_guard_claim_gate_enabled": {
+      "all_true": true,
+      "true_count": 9,
+      "count": 9
+    },
+    "appendix_c_event_enabled": {
+      "all_true": true,
+      "true_count": 9,
+      "count": 9
+    },
+    "appendix_c_action_enabled": {
+      "all_true": true,
+      "true_count": 9,
+      "count": 9
+    },
+    "appendix_c_split_enabled": {
+      "all_true": true,
+      "true_count": 9,
+      "count": 9
+    },
+    "normal_form_witness_enabled": {
+      "all_true": true,
+      "true_count": 9,
+      "count": 9
+    }
+  },
+  "acceptance": {
+    "all_runs_pass": true,
+    "same_seed_control_positive_holdout_panel_present": true,
+    "minimum_3_replicates_per_lane_present": true,
+    "v_guard_claim_gate_enabled_all_runs": true,
+    "appendix_c_event_action_split_enabled_all_runs": true,
+    "closure_functional_or_ambiguity_to_selection_proxy_status": "same_seed_descriptor_runtime_separation_proxy_present_audit_pending"
+  },
+  "envelope_status": "present_and_aligned_audit_pending",
+  "runtime_evidence_verdict": {
+    "appendix_c_positive_event_action_or_split_observed": true,
+    "event_positive_fraction_all_zero": false,
+    "action_seedable_fraction_all_zero": false,
+    "split_execution_eligible_fraction_all_zero": false,
+    "dominant_event_reason": "candidate_evidence_observed_audit_pending",
+    "dominant_action_reason": "candidate_evidence_observed_audit_pending",
+    "dominant_split_reason": "candidate_evidence_observed_audit_pending"
+  },
+  "claim_readiness_allowed": false,
+  "claim_readiness_boundary": "The CUDA envelope prerequisites are present and the fixed Appendix-C event/action/split surfaces contain candidate evidence. Step-10 and Step-11 must now test retained-negative discrimination and claim-boundary conditions before any promotion.",
+  "claim_blockers": [
+    "audit_pending_after_fixed_detector_candidate_evidence",
+    "retained_negative_discrimination_review_pending",
+    "step10_step11_claim_readiness_not_rerun"
+  ],
+  "lane_summaries": {
+    "control": {
+      "run_count": 3,
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "status_counts": {
+        "pass": 3
+      },
+      "metrics": {
+        "v_guard_severity_mean": {
+          "count": 3,
+          "mean": 0.024624714619583526,
+          "min": 0.0245687758922577,
+          "max": 0.024664925932884163,
+          "stdev": 4.079804931658204e-05
+        },
+        "v_guard_severity_p95": {
+          "count": 3,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0
+        },
+        "normal_form_authoritative_fit_ok_fraction": {
+          "count": 3,
+          "mean": 0.48087431693989074,
+          "min": 0.4098360655737705,
+          "max": 0.5901639344262295,
+          "stdev": 0.07843005516069575
+        },
+        "normal_form_sigma080_candidate_present_fraction": {
+          "count": 3,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "stdev": 0.0
+        },
+        "normal_form_sigma080_mu_positive_fraction": {
+          "count": 3,
+          "mean": 0.21505376344086022,
+          "min": 0.1935483870967742,
+          "max": 0.25806451612903225,
+          "stdev": 0.030413194889743977
+        },
+        "spark_proxy_active_step_fraction": {
+          "count": 3,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "stdev": 0.0
+        },
+        "spark_proxy_pixels_mean": {
+          "count": 3,
+          "mean": 81.28722222222223,
+          "min": 69.22666666666667,
+          "max": 99.02666666666667,
+          "stdev": 12.811383850811726
+        },
+        "spark_proxy_pixels_p95": {
+          "count": 3,
+          "mean": 307.783333333332,
+          "min": 235.04999999999995,
+          "max": 348.14999999999895,
+          "stdev": 51.533829234353114
+        },
+        "appendix_c_event_positive_fraction": {
+          "count": 3,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0
+        },
+        "appendix_c_event_candidate_fraction": {
+          "count": 3,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0
+        },
+        "appendix_c_action_seedable_action_fraction": {
+          "count": 3,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0
+        },
+        "appendix_c_split_execution_eligible_fraction": {
+          "count": 3,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0
+        },
+        "appendix_c_split_fail_closed_fraction": {
+          "count": 3,
+          "mean": 0.10166666666666667,
+          "min": 0.10166666666666667,
+          "max": 0.10166666666666667,
+          "stdev": 0.0
+        },
+        "appendix_c_split_feedback_active_fraction": {
+          "count": 3,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0
+        }
+      },
+      "appendix_c_counts": {
+        "event_status_counts": {
+          "none": 1800
+        },
+        "event_reason_counts": {
+          "unsampled_step": 1617,
+          "witness_not_positive": 183
+        },
+        "action_status_counts": {
+          "none": 1800
+        },
+        "action_reason_counts": {
+          "fatal_fail_closed": 1800
+        },
+        "split_status_counts": {
+          "none": 1800
+        },
+        "split_reason_counts": {
+          "failure_code_not_allowed_nonpersistent_candidate": 183,
+          "unsampled_step": 1617
+        }
+      }
+    },
+    "holdout": {
+      "run_count": 3,
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "status_counts": {
+        "pass": 3
+      },
+      "metrics": {
+        "v_guard_severity_mean": {
+          "count": 3,
+          "mean": 0.026006904674900928,
+          "min": 0.02597572058439257,
+          "max": 0.026036647558212334,
+          "stdev": 2.489420070815636e-05
+        },
+        "v_guard_severity_p95": {
+          "count": 3,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0
+        },
+        "normal_form_authoritative_fit_ok_fraction": {
+          "count": 3,
+          "mean": 0.3224043715846994,
+          "min": 0.2786885245901639,
+          "max": 0.36065573770491804,
+          "stdev": 0.03368532242059551
+        },
+        "normal_form_sigma080_candidate_present_fraction": {
+          "count": 3,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "stdev": 0.0
+        },
+        "normal_form_sigma080_mu_positive_fraction": {
+          "count": 3,
+          "mean": 0.12903225806451613,
+          "min": 0.12903225806451613,
+          "max": 0.12903225806451613,
+          "stdev": 0.0
+        },
+        "spark_proxy_active_step_fraction": {
+          "count": 3,
+          "mean": 0.9955555555555554,
+          "min": 0.9883333333333333,
+          "max": 1.0,
+          "stdev": 0.005152010275275406
+        },
+        "spark_proxy_pixels_mean": {
+          "count": 3,
+          "mean": 53.16555555555556,
+          "min": 46.81333333333333,
+          "max": 57.28,
+          "stdev": 4.556571431446736
+        },
+        "spark_proxy_pixels_p95": {
+          "count": 3,
+          "mean": 324.4666666666665,
+          "min": 234.19999999999982,
+          "max": 384.04999999999995,
+          "stdev": 64.90945402807074
+        },
+        "appendix_c_event_positive_fraction": {
+          "count": 3,
+          "mean": 0.013333333333333334,
+          "min": 0.01,
+          "max": 0.02,
+          "stdev": 0.004714045207910317
+        },
+        "appendix_c_event_candidate_fraction": {
+          "count": 3,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0
+        },
+        "appendix_c_action_seedable_action_fraction": {
+          "count": 3,
+          "mean": 0.007222222222222223,
+          "min": 0.0033333333333333335,
+          "max": 0.013333333333333334,
+          "stdev": 0.004374448818895451
+        },
+        "appendix_c_split_execution_eligible_fraction": {
+          "count": 3,
+          "mean": 0.007222222222222223,
+          "min": 0.0033333333333333335,
+          "max": 0.013333333333333334,
+          "stdev": 0.004374448818895451
+        },
+        "appendix_c_split_fail_closed_fraction": {
+          "count": 3,
+          "mean": 0.09444444444444444,
+          "min": 0.08833333333333333,
+          "max": 0.09833333333333333,
+          "stdev": 0.004374448818895448
+        },
+        "appendix_c_split_feedback_active_fraction": {
+          "count": 3,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0
+        }
+      },
+      "appendix_c_counts": {
+        "event_status_counts": {
+          "none": 1776,
+          "semantic_event_report_only": 24
+        },
+        "event_reason_counts": {
+          "admissibility_pass_report_only": 24,
+          "unsampled_step": 1617,
+          "witness_not_positive": 159
+        },
+        "action_status_counts": {
+          "bifurcation_seedable_only": 13,
+          "none": 1787
+        },
+        "action_reason_counts": {
+          "action_gate_pass_seedable_ready": 13,
+          "fatal_fail_closed": 1776,
+          "preview_admissibility_required": 11
+        },
+        "split_status_counts": {
+          "execution_eligible": 13,
+          "none": 1787
+        },
+        "split_reason_counts": {
+          "execution_gate_pass_prepare_only": 13,
+          "failure_code_not_allowed_nonpersistent_candidate": 159,
+          "seedable_not_positive": 11,
+          "unsampled_step": 1617
+        }
+      }
+    },
+    "positive": {
+      "run_count": 3,
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "status_counts": {
+        "pass": 3
+      },
+      "metrics": {
+        "v_guard_severity_mean": {
+          "count": 3,
+          "mean": 0.022008671032057874,
+          "min": 0.02194033225377401,
+          "max": 0.022060331304868064,
+          "stdev": 5.038897018524945e-05
+        },
+        "v_guard_severity_p95": {
+          "count": 3,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0
+        },
+        "normal_form_authoritative_fit_ok_fraction": {
+          "count": 3,
+          "mean": 0.5901639344262296,
+          "min": 0.5409836065573771,
+          "max": 0.6229508196721312,
+          "stdev": 0.035413883597857146
+        },
+        "normal_form_sigma080_candidate_present_fraction": {
+          "count": 3,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "stdev": 0.0
+        },
+        "normal_form_sigma080_mu_positive_fraction": {
+          "count": 3,
+          "mean": 0.053763440860215055,
+          "min": 0.0,
+          "max": 0.0967741935483871,
+          "stdev": 0.04023287512660152
+        },
+        "spark_proxy_active_step_fraction": {
+          "count": 3,
+          "mean": 0.895,
+          "min": 0.795,
+          "max": 1.0,
+          "stdev": 0.0837655458208604
+        },
+        "spark_proxy_pixels_mean": {
+          "count": 3,
+          "mean": 65.13388888888889,
+          "min": 58.98833333333334,
+          "max": 75.20833333333333,
+          "stdev": 7.180957500033259
+        },
+        "spark_proxy_pixels_p95": {
+          "count": 3,
+          "mean": 344.8666666666665,
+          "min": 217.19999999999982,
+          "max": 460.0999999999999,
+          "stdev": 99.55247639087419
+        },
+        "appendix_c_event_positive_fraction": {
+          "count": 3,
+          "mean": 0.06333333333333334,
+          "min": 0.0,
+          "max": 0.095,
+          "stdev": 0.04478342947514801
+        },
+        "appendix_c_event_candidate_fraction": {
+          "count": 3,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0
+        },
+        "appendix_c_action_seedable_action_fraction": {
+          "count": 3,
+          "mean": 0.015555555555555557,
+          "min": 0.0,
+          "max": 0.02666666666666667,
+          "stdev": 0.011331154474650634
+        },
+        "appendix_c_split_execution_eligible_fraction": {
+          "count": 3,
+          "mean": 0.015555555555555557,
+          "min": 0.0,
+          "max": 0.02666666666666667,
+          "stdev": 0.011331154474650634
+        },
+        "appendix_c_split_fail_closed_fraction": {
+          "count": 3,
+          "mean": 0.0861111111111111,
+          "min": 0.075,
+          "max": 0.10166666666666667,
+          "stdev": 0.011331154474650634
+        },
+        "appendix_c_split_feedback_active_fraction": {
+          "count": 3,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "stdev": 0.0
+        }
+      },
+      "appendix_c_counts": {
+        "event_status_counts": {
+          "none": 1686,
+          "semantic_event_report_only": 114
+        },
+        "event_reason_counts": {
+          "admissibility_pass_report_only": 114,
+          "unsampled_step": 1617,
+          "witness_not_positive": 69
+        },
+        "action_status_counts": {
+          "bifurcation_seedable_only": 28,
+          "none": 1772
+        },
+        "action_reason_counts": {
+          "action_gate_pass_seedable_ready": 28,
+          "fatal_fail_closed": 1686,
+          "preview_admissibility_required": 86
+        },
+        "split_status_counts": {
+          "execution_eligible": 28,
+          "none": 1772
+        },
+        "split_reason_counts": {
+          "execution_gate_pass_prepare_only": 28,
+          "failure_code_not_allowed_nonpersistent_candidate": 69,
+          "seedable_not_positive": 86,
+          "unsampled_step": 1617
+        }
+      }
+    }
+  },
+  "same_seed_comparisons": [
+    {
+      "seed": 2701,
+      "metric_deltas": {
+        "v_guard_severity_mean": {
+          "positive_minus_control": -0.0027245936791101544,
+          "positive_minus_holdout": -0.004096315304438325,
+          "holdout_minus_control": 0.0013717216253281705
+        },
+        "v_guard_severity_p95": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.0,
+          "holdout_minus_control": 0.0
+        },
+        "normal_form_authoritative_fit_ok_fraction": {
+          "positive_minus_control": -0.0491803278688524,
+          "positive_minus_holdout": 0.21311475409836073,
+          "holdout_minus_control": -0.26229508196721313
+        },
+        "normal_form_sigma080_candidate_present_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.0,
+          "holdout_minus_control": 0.0
+        },
+        "normal_form_sigma080_mu_positive_fraction": {
+          "positive_minus_control": -0.16129032258064516,
+          "positive_minus_holdout": -0.03225806451612903,
+          "holdout_minus_control": -0.12903225806451613
+        },
+        "spark_proxy_active_step_fraction": {
+          "positive_minus_control": -0.10999999999999999,
+          "positive_minus_holdout": -0.09833333333333327,
+          "holdout_minus_control": -0.011666666666666714
+        },
+        "spark_proxy_pixels_mean": {
+          "positive_minus_control": -10.238333333333337,
+          "positive_minus_holdout": 12.175000000000004,
+          "holdout_minus_control": -22.41333333333334
+        },
+        "spark_proxy_pixels_p95": {
+          "positive_minus_control": -130.94999999999914,
+          "positive_minus_holdout": -17.0,
+          "holdout_minus_control": -113.94999999999914
+        },
+        "appendix_c_event_positive_fraction": {
+          "positive_minus_control": 0.095,
+          "positive_minus_holdout": 0.075,
+          "holdout_minus_control": 0.02
+        },
+        "appendix_c_event_candidate_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.0,
+          "holdout_minus_control": 0.0
+        },
+        "appendix_c_action_seedable_action_fraction": {
+          "positive_minus_control": 0.02666666666666667,
+          "positive_minus_holdout": 0.013333333333333334,
+          "holdout_minus_control": 0.013333333333333334
+        },
+        "appendix_c_split_execution_eligible_fraction": {
+          "positive_minus_control": 0.02666666666666667,
+          "positive_minus_holdout": 0.013333333333333334,
+          "holdout_minus_control": 0.013333333333333334
+        },
+        "appendix_c_split_fail_closed_fraction": {
+          "positive_minus_control": -0.026666666666666672,
+          "positive_minus_holdout": -0.013333333333333336,
+          "holdout_minus_control": -0.013333333333333336
+        },
+        "appendix_c_split_feedback_active_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.0,
+          "holdout_minus_control": 0.0
+        }
+      }
+    },
+    {
+      "seed": 2702,
+      "metric_deltas": {
+        "v_guard_severity_mean": {
+          "positive_minus_control": -0.0025084445873896355,
+          "positive_minus_holdout": -0.003915389279524506,
+          "holdout_minus_control": 0.0014069446921348705
+        },
+        "v_guard_severity_p95": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.0,
+          "holdout_minus_control": 0.0
+        },
+        "normal_form_authoritative_fit_ok_fraction": {
+          "positive_minus_control": 0.1639344262295082,
+          "positive_minus_holdout": 0.2459016393442623,
+          "holdout_minus_control": -0.08196721311475408
+        },
+        "normal_form_sigma080_candidate_present_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.0,
+          "holdout_minus_control": 0.0
+        },
+        "normal_form_sigma080_mu_positive_fraction": {
+          "positive_minus_control": -0.1935483870967742,
+          "positive_minus_holdout": -0.12903225806451613,
+          "holdout_minus_control": -0.06451612903225806
+        },
+        "spark_proxy_active_step_fraction": {
+          "positive_minus_control": -0.20499999999999996,
+          "positive_minus_holdout": -0.20333333333333325,
+          "holdout_minus_control": -0.0016666666666667052
+        },
+        "spark_proxy_pixels_mean": {
+          "positive_minus_control": -37.82166666666667,
+          "positive_minus_holdout": 5.801666666666662,
+          "holdout_minus_control": -43.623333333333335
+        },
+        "spark_proxy_pixels_p95": {
+          "positive_minus_control": 17.150000000002592,
+          "positive_minus_holdout": 2.1499999999998636,
+          "holdout_minus_control": 15.000000000002728
+        },
+        "appendix_c_event_positive_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": -0.01,
+          "holdout_minus_control": 0.01
+        },
+        "appendix_c_event_candidate_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.0,
+          "holdout_minus_control": 0.0
+        },
+        "appendix_c_action_seedable_action_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": -0.0033333333333333335,
+          "holdout_minus_control": 0.0033333333333333335
+        },
+        "appendix_c_split_execution_eligible_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": -0.0033333333333333335,
+          "holdout_minus_control": 0.0033333333333333335
+        },
+        "appendix_c_split_fail_closed_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.003333333333333341,
+          "holdout_minus_control": -0.003333333333333341
+        },
+        "appendix_c_split_feedback_active_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.0,
+          "holdout_minus_control": 0.0
+        }
+      }
+    },
+    {
+      "seed": 2703,
+      "metric_deltas": {
+        "v_guard_severity_mean": {
+          "positive_minus_control": -0.002615092496077165,
+          "positive_minus_holdout": -0.003982996344566336,
+          "holdout_minus_control": 0.0013679038484891715
+        },
+        "v_guard_severity_p95": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.0,
+          "holdout_minus_control": 0.0
+        },
+        "normal_form_authoritative_fit_ok_fraction": {
+          "positive_minus_control": 0.21311475409836067,
+          "positive_minus_holdout": 0.34426229508196726,
+          "holdout_minus_control": -0.1311475409836066
+        },
+        "normal_form_sigma080_candidate_present_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.0,
+          "holdout_minus_control": 0.0
+        },
+        "normal_form_sigma080_mu_positive_fraction": {
+          "positive_minus_control": -0.12903225806451613,
+          "positive_minus_holdout": -0.06451612903225806,
+          "holdout_minus_control": -0.06451612903225806
+        },
+        "spark_proxy_active_step_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.0,
+          "holdout_minus_control": 0.0
+        },
+        "spark_proxy_pixels_mean": {
+          "positive_minus_control": -0.4000000000000057,
+          "positive_minus_holdout": 17.928333333333327,
+          "holdout_minus_control": -18.328333333333333
+        },
+        "spark_proxy_pixels_p95": {
+          "positive_minus_control": 225.04999999999995,
+          "positive_minus_holdout": 76.04999999999995,
+          "holdout_minus_control": 149.0
+        },
+        "appendix_c_event_positive_fraction": {
+          "positive_minus_control": 0.095,
+          "positive_minus_holdout": 0.085,
+          "holdout_minus_control": 0.01
+        },
+        "appendix_c_event_candidate_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.0,
+          "holdout_minus_control": 0.0
+        },
+        "appendix_c_action_seedable_action_fraction": {
+          "positive_minus_control": 0.02,
+          "positive_minus_holdout": 0.015,
+          "holdout_minus_control": 0.005
+        },
+        "appendix_c_split_execution_eligible_fraction": {
+          "positive_minus_control": 0.02,
+          "positive_minus_holdout": 0.015,
+          "holdout_minus_control": 0.005
+        },
+        "appendix_c_split_fail_closed_fraction": {
+          "positive_minus_control": -0.020000000000000004,
+          "positive_minus_holdout": -0.015,
+          "holdout_minus_control": -0.0050000000000000044
+        },
+        "appendix_c_split_feedback_active_fraction": {
+          "positive_minus_control": 0.0,
+          "positive_minus_holdout": 0.0,
+          "holdout_minus_control": 0.0
+        }
+      }
+    }
+  ],
+  "non_claims": [
+    "This summary does not itself promote semantic transfer, collapse, commitment, autonomy, or PyGRC-equivalent event wording.",
+    "The same-seed descriptor-runtime separation proxy remains audit-pending until Step-10/Step-11 consume it.",
+    "The simulation uses existing simulation-v22-cuda.py with explicit default-off runtime flags; no new PDE solver is introduced."
+  ]
+}

@@ -1,0 +1,3119 @@
+{
+  "schema_id": "p28_step44_l2_tensor_refinement_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_44",
+  "generated_at_utc": "2026-05-11T11:51:48Z",
+  "purpose": "Test whether selected L2 candidates improve when rerun/consumed with 28C operator tensor metrics.",
+  "source_refs": {
+    "existing_step40_cell4_E1_manifest": "outputs/p28/step40-l4-l3a-target-rerun-v1/campaign_manifest.json",
+    "new_step44_cell3_E2_manifest": "outputs/p28/step44-l2-tensor-candidate-rerun-v1/campaign_manifest.json",
+    "step30_l2_refinement": "experiments/configs/p28_step30_indefinite_class_refinement_summary_v1.json",
+    "step42_l4rb": "experiments/configs/p28_step42_l4rb_report_layer_decision_v1.json"
+  },
+  "candidate_selection": {
+    "selected_alias_envelopes": [
+      "cell_4_stable_withtransit / E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "cell_3_stable_withtransit / E2_adaptive_i3_homeostat_off"
+    ],
+    "selected_regions": [
+      "east_organelle_pressure_baffle",
+      "east_organelle_moderate_membrane"
+    ],
+    "active_null_regions": {
+      "east_organelle_pressure_baffle": [
+        "west_organelle_pressure_baffle",
+        "south_organelle_pressure_baffle"
+      ],
+      "east_organelle_moderate_membrane": [
+        "west_organelle_moderate_membrane",
+        "south_organelle_moderate_membrane"
+      ]
+    },
+    "reason": "intersection of Step-30 L2 partial signal, Step-21 geometry-stable candidates, and Step-42 L4rb tensor support"
+  },
+  "tensor_l2_refined_gate": {
+    "stage_primary": "post_K_raw::rb_term",
+    "neutral_semantics": "tensor-shape fractions only; no basin/ridge/saddle names",
+    "pass_rule": "real anisotropy beats active max by >0.02, real nonflat fraction beats active max by >0.02, and real strength beats active max by >0.003",
+    "active_null_authority": "west/south same-component organelle regions"
+  },
+  "checks": {
+    "new_cuda_panel_completed": true,
+    "existing_step40_tensor_panel_consumed": true,
+    "rb_term_all_rows_pass_tensor_l2_gate": true,
+    "post_K_raw_kept_supporting_context_only": true,
+    "post_g_postblend_not_promoted": true
+  },
+  "by_stage": {
+    "post_K_raw": {
+      "by_alias_id": {
+        "cell_3_stable_withtransit": {
+          "n": 6,
+          "pass_count": 0,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.01031146599105723,
+            "min": 0.0021329581720605263,
+            "max": 0.01661797085572358
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": 0.295649810794273,
+            "min": 0.08380472562701924,
+            "max": 0.4362603537995896
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.034812527638142736,
+            "min": 0.02685993798834784,
+            "max": 0.04079221653587642
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 0.479457253828327,
+            "min": 0.2556029698130579,
+            "max": 0.6299347108738843
+          }
+        },
+        "cell_4_stable_withtransit": {
+          "n": 6,
+          "pass_count": 0,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.008175635388551693,
+            "min": 0.0006935349614756864,
+            "max": 0.015468644922256886
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": 0.17663616422102246,
+            "min": 0.07265190509897876,
+            "max": 0.31154893784797466
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.03200219307284125,
+            "min": 0.026324411297079648,
+            "max": 0.037792169328637576
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 0.34581906920138766,
+            "min": 0.24856876251208276,
+            "max": 0.47268714528493755
+          }
+        }
+      },
+      "by_envelope_id": {
+        "E1_p21e_dt_drop_adaptive_homeostat_i3": {
+          "n": 6,
+          "pass_count": 0,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.008175635388551693,
+            "min": 0.0006935349614756864,
+            "max": 0.015468644922256886
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": 0.17663616422102246,
+            "min": 0.07265190509897876,
+            "max": 0.31154893784797466
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.03200219307284125,
+            "min": 0.026324411297079648,
+            "max": 0.037792169328637576
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 0.34581906920138766,
+            "min": 0.24856876251208276,
+            "max": 0.47268714528493755
+          }
+        },
+        "E2_adaptive_i3_homeostat_off": {
+          "n": 6,
+          "pass_count": 0,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.01031146599105723,
+            "min": 0.0021329581720605263,
+            "max": 0.01661797085572358
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": 0.295649810794273,
+            "min": 0.08380472562701924,
+            "max": 0.4362603537995896
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.034812527638142736,
+            "min": 0.02685993798834784,
+            "max": 0.04079221653587642
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 0.479457253828327,
+            "min": 0.2556029698130579,
+            "max": 0.6299347108738843
+          }
+        }
+      },
+      "by_region_id": {
+        "east_organelle_moderate_membrane": {
+          "n": 6,
+          "pass_count": 0,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.015640107760819987,
+            "min": 0.015150508352827382,
+            "max": 0.01661797085572358
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": 0.33371475956135493,
+            "min": 0.25760832984147475,
+            "max": 0.4362603537995896
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.038600398815268715,
+            "min": 0.036979682281676245,
+            "max": 0.04079221653587642
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 0.5128645613468034,
+            "min": 0.4210237312805585,
+            "max": 0.6299347108738843
+          }
+        },
+        "east_organelle_pressure_baffle": {
+          "n": 6,
+          "pass_count": 0,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.0028469936187889354,
+            "min": 0.0006935349614756864,
+            "max": 0.006168791093368511
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": 0.1385712154539406,
+            "min": 0.07265190509897876,
+            "max": 0.2877857053657127
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.028214321895715277,
+            "min": 0.026324411297079648,
+            "max": 0.03172660389978538
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 0.31241176168291135,
+            "min": 0.24856876251208276,
+            "max": 0.45942095859691046
+          }
+        }
+      },
+      "overall": {
+        "n": 12,
+        "pass_count": 0,
+        "anisotropy_delta": {
+          "n": 12,
+          "mean": 0.009243550689804461,
+          "min": 0.0006935349614756864,
+          "max": 0.01661797085572358
+        },
+        "nonflat_fraction_delta": {
+          "n": 12,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "indefinite_fraction_delta": {
+          "n": 12,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "strength_delta": {
+          "n": 12,
+          "mean": 0.23614298750764773,
+          "min": 0.07265190509897876,
+          "max": 0.4362603537995896
+        },
+        "real_anisotropy": {
+          "n": 12,
+          "mean": 0.033407360355491994,
+          "min": 0.026324411297079648,
+          "max": 0.04079221653587642
+        },
+        "real_nonflat_fraction": {
+          "n": 12,
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "real_indefinite_fraction": {
+          "n": 12,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "real_strength": {
+          "n": 12,
+          "mean": 0.4126381615148573,
+          "min": 0.24856876251208276,
+          "max": 0.6299347108738843
+        }
+      },
+      "stage": "post_K_raw"
+    },
+    "post_K_raw::rb_term": {
+      "by_alias_id": {
+        "cell_3_stable_withtransit": {
+          "n": 6,
+          "pass_count": 6,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.033557648840155684,
+            "min": 0.02630972974514592,
+            "max": 0.04227436467824258
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": 0.03864510430070406,
+            "min": 0.023626373626373626,
+            "max": 0.053447572419420664
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.016726985414885907,
+            "min": -0.006227106227106219,
+            "max": 0.03944368445052439
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": 0.008485942781395731,
+            "min": 0.005755757422916102,
+            "max": 0.01121380910876759
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.19731922589386838,
+            "min": 0.19263478080596766,
+            "max": 0.20245497934611587
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 0.18669250645994837,
+            "min": 0.1761904761904762,
+            "max": 0.1937984496124031
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.09473514211886307,
+            "min": 0.08095238095238096,
+            "max": 0.11434108527131782
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 0.03718968461409091,
+            "min": 0.036172011687949625,
+            "max": 0.03820308991062153
+          }
+        },
+        "cell_4_stable_withtransit": {
+          "n": 6,
+          "pass_count": 6,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.034167013516671126,
+            "min": 0.02650402904744681,
+            "max": 0.0433165500321753
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": 0.039387830776474675,
+            "min": 0.023214285714285715,
+            "max": 0.05441656466748268
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.013856009756317553,
+            "min": 0.004331965344277239,
+            "max": 0.027502279981760136
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": 0.008336553921727498,
+            "min": 0.005825437167022926,
+            "max": 0.01081032995131035
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.19723989950643248,
+            "min": 0.19242361742179195,
+            "max": 0.20250032358044937
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 0.18784606866002215,
+            "min": 0.18095238095238095,
+            "max": 0.19476744186046513
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.09337393872277594,
+            "min": 0.08817829457364341,
+            "max": 0.0998062015503876
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 0.03709135568313709,
+            "min": 0.03602338141811843,
+            "max": 0.03813062856948659
+          }
+        }
+      },
+      "by_envelope_id": {
+        "E1_p21e_dt_drop_adaptive_homeostat_i3": {
+          "n": 6,
+          "pass_count": 6,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.034167013516671126,
+            "min": 0.02650402904744681,
+            "max": 0.0433165500321753
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": 0.039387830776474675,
+            "min": 0.023214285714285715,
+            "max": 0.05441656466748268
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.013856009756317553,
+            "min": 0.004331965344277239,
+            "max": 0.027502279981760136
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": 0.008336553921727498,
+            "min": 0.005825437167022926,
+            "max": 0.01081032995131035
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.19723989950643248,
+            "min": 0.19242361742179195,
+            "max": 0.20250032358044937
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 0.18784606866002215,
+            "min": 0.18095238095238095,
+            "max": 0.19476744186046513
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.09337393872277594,
+            "min": 0.08817829457364341,
+            "max": 0.0998062015503876
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 0.03709135568313709,
+            "min": 0.03602338141811843,
+            "max": 0.03813062856948659
+          }
+        },
+        "E2_adaptive_i3_homeostat_off": {
+          "n": 6,
+          "pass_count": 6,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.033557648840155684,
+            "min": 0.02630972974514592,
+            "max": 0.04227436467824258
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": 0.03864510430070406,
+            "min": 0.023626373626373626,
+            "max": 0.053447572419420664
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.016726985414885907,
+            "min": -0.006227106227106219,
+            "max": 0.03944368445052439
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": 0.008485942781395731,
+            "min": 0.005755757422916102,
+            "max": 0.01121380910876759
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.19731922589386838,
+            "min": 0.19263478080596766,
+            "max": 0.20245497934611587
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 0.18669250645994837,
+            "min": 0.1761904761904762,
+            "max": 0.1937984496124031
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.09473514211886307,
+            "min": 0.08095238095238096,
+            "max": 0.11434108527131782
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 0.03718968461409091,
+            "min": 0.036172011687949625,
+            "max": 0.03820308991062153
+          }
+        }
+      },
+      "by_region_id": {
+        "east_organelle_moderate_membrane": {
+          "n": 6,
+          "pass_count": 6,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.04119353427539369,
+            "min": 0.03982490386850465,
+            "max": 0.0433165500321753
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": 0.0519950840393277,
+            "min": 0.048347613219094254,
+            "max": 0.05441656466748268
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.023726310189518474,
+            "min": 0.004331965344277239,
+            "max": 0.03944368445052439
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": 0.010988992921909144,
+            "min": 0.010776782181472443,
+            "max": 0.01121380910876759
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.20200228120078886,
+            "min": 0.2017362063585068,
+            "max": 0.20250032358044937
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 0.19299095607235142,
+            "min": 0.19089147286821706,
+            "max": 0.19476744186046513
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.09802971576227389,
+            "min": 0.08817829457364341,
+            "max": 0.11434108527131782
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 0.03813543279469589,
+            "min": 0.03808147955246562,
+            "max": 0.03820308991062153
+          }
+        },
+        "east_organelle_pressure_baffle": {
+          "n": 6,
+          "pass_count": 6,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.026531128081433115,
+            "min": 0.02630972974514592,
+            "max": 0.02675448745289491
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": 0.026037851037851032,
+            "min": 0.023214285714285715,
+            "max": 0.028273809523809534
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.0068566849816849825,
+            "min": -0.006227106227106219,
+            "max": 0.0173076923076923
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": 0.005833503781214084,
+            "min": 0.005755757422916102,
+            "max": 0.005912592777186039
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.19255684419951202,
+            "min": 0.19242361742179195,
+            "max": 0.19268612500326296
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 0.18154761904761907,
+            "min": 0.1761904761904762,
+            "max": 0.18452380952380953
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.09007936507936508,
+            "min": 0.08095238095238096,
+            "max": 0.09642857142857143
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 0.036145607502532096,
+            "min": 0.03602338141811843,
+            "max": 0.036242439606829914
+          }
+        }
+      },
+      "overall": {
+        "n": 12,
+        "pass_count": 12,
+        "anisotropy_delta": {
+          "n": 12,
+          "mean": 0.0338623311784134,
+          "min": 0.02630972974514592,
+          "max": 0.0433165500321753
+        },
+        "nonflat_fraction_delta": {
+          "n": 12,
+          "mean": 0.03901646753858937,
+          "min": 0.023214285714285715,
+          "max": 0.05441656466748268
+        },
+        "indefinite_fraction_delta": {
+          "n": 12,
+          "mean": 0.01529149758560173,
+          "min": -0.006227106227106219,
+          "max": 0.03944368445052439
+        },
+        "strength_delta": {
+          "n": 12,
+          "mean": 0.008411248351561615,
+          "min": 0.005755757422916102,
+          "max": 0.01121380910876759
+        },
+        "real_anisotropy": {
+          "n": 12,
+          "mean": 0.19727956270015043,
+          "min": 0.19242361742179195,
+          "max": 0.20250032358044937
+        },
+        "real_nonflat_fraction": {
+          "n": 12,
+          "mean": 0.1872692875599852,
+          "min": 0.1761904761904762,
+          "max": 0.19476744186046513
+        },
+        "real_indefinite_fraction": {
+          "n": 12,
+          "mean": 0.09405454042081947,
+          "min": 0.08095238095238096,
+          "max": 0.11434108527131782
+        },
+        "real_strength": {
+          "n": 12,
+          "mean": 0.037140520148614,
+          "min": 0.03602338141811843,
+          "max": 0.03820308991062153
+        }
+      },
+      "stage": "post_K_raw::rb_term"
+    },
+    "post_g_postblend": {
+      "by_alias_id": {
+        "cell_3_stable_withtransit": {
+          "n": 6,
+          "pass_count": 0,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.002849708494470618,
+            "min": 0.002234839460837362,
+            "max": 0.003569634371102335
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": -0.01735880398671097,
+            "min": -0.025193798449612448,
+            "max": -0.00952380952380949
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": -66.04114865017412,
+            "min": -115.32741766734227,
+            "max": -23.88557469533697
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.011579684417543992,
+            "min": 0.011227679230343205,
+            "max": 0.01200097763720289
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 0.9826411960132889,
+            "min": 0.9748062015503876,
+            "max": 0.9904761904761905
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 145.66402956867793,
+            "min": 97.92741155039153,
+            "max": 190.27542747272645
+          }
+        },
+        "cell_4_stable_withtransit": {
+          "n": 6,
+          "pass_count": 0,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.003087716804497556,
+            "min": 0.001955388929324526,
+            "max": 0.004310701006990429
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": -0.01735880398671097,
+            "min": -0.025193798449612448,
+            "max": -0.00952380952380949
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": -39.18546889616797,
+            "min": -70.14201616254033,
+            "max": -17.299034318993165
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.011725170107531538,
+            "min": 0.011081523468579837,
+            "max": 0.012437978517761338
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 0.9826411960132889,
+            "min": 0.9748062015503876,
+            "max": 0.9904761904761905
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 174.4663251087693,
+            "min": 146.47160551099594,
+            "max": 199.0633838217957
+          }
+        }
+      },
+      "by_envelope_id": {
+        "E1_p21e_dt_drop_adaptive_homeostat_i3": {
+          "n": 6,
+          "pass_count": 0,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.003087716804497556,
+            "min": 0.001955388929324526,
+            "max": 0.004310701006990429
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": -0.01735880398671097,
+            "min": -0.025193798449612448,
+            "max": -0.00952380952380949
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": -39.18546889616797,
+            "min": -70.14201616254033,
+            "max": -17.299034318993165
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.011725170107531538,
+            "min": 0.011081523468579837,
+            "max": 0.012437978517761338
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 0.9826411960132889,
+            "min": 0.9748062015503876,
+            "max": 0.9904761904761905
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 174.4663251087693,
+            "min": 146.47160551099594,
+            "max": 199.0633838217957
+          }
+        },
+        "E2_adaptive_i3_homeostat_off": {
+          "n": 6,
+          "pass_count": 0,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.002849708494470618,
+            "min": 0.002234839460837362,
+            "max": 0.003569634371102335
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": -0.01735880398671097,
+            "min": -0.025193798449612448,
+            "max": -0.00952380952380949
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": -66.04114865017412,
+            "min": -115.32741766734227,
+            "max": -23.88557469533697
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.011579684417543992,
+            "min": 0.011227679230343205,
+            "max": 0.01200097763720289
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 0.9826411960132889,
+            "min": 0.9748062015503876,
+            "max": 0.9904761904761905
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 145.66402956867793,
+            "min": 97.92741155039153,
+            "max": 190.27542747272645
+          }
+        }
+      },
+      "by_region_id": {
+        "east_organelle_moderate_membrane": {
+          "n": 6,
+          "pass_count": 0,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.0038045056692806944,
+            "min": 0.003289904673447329,
+            "max": 0.004310701006990429
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": -0.025193798449612448,
+            "min": -0.025193798449612448,
+            "max": -0.025193798449612448
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": -58.15797775119122,
+            "min": -94.19758260060875,
+            "max": -35.593385624421046
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.012111216273172506,
+            "min": 0.011765507697702772,
+            "max": 0.012437978517761338
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 0.9748062015503877,
+            "min": 0.9748062015503876,
+            "max": 0.9748062015503876
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 150.98446730626517,
+            "min": 117.20264022477066,
+            "max": 167.35046655131205
+          }
+        },
+        "east_organelle_pressure_baffle": {
+          "n": 6,
+          "pass_count": 0,
+          "anisotropy_delta": {
+            "n": 6,
+            "mean": 0.0021329196296874797,
+            "min": 0.001955388929324526,
+            "max": 0.002284127283110929
+          },
+          "nonflat_fraction_delta": {
+            "n": 6,
+            "mean": -0.00952380952380949,
+            "min": -0.00952380952380949,
+            "max": -0.00952380952380949
+          },
+          "indefinite_fraction_delta": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "strength_delta": {
+            "n": 6,
+            "mean": -47.068639795150865,
+            "min": -115.32741766734227,
+            "max": -17.299034318993165
+          },
+          "real_anisotropy": {
+            "n": 6,
+            "mean": 0.011193638251903023,
+            "min": 0.011081523468579837,
+            "max": 0.011301872988961851
+          },
+          "real_nonflat_fraction": {
+            "n": 6,
+            "mean": 0.9904761904761905,
+            "min": 0.9904761904761905,
+            "max": 0.9904761904761905
+          },
+          "real_indefinite_fraction": {
+            "n": 6,
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "real_strength": {
+            "n": 6,
+            "mean": 169.14588737118206,
+            "min": 97.92741155039153,
+            "max": 199.0633838217957
+          }
+        }
+      },
+      "overall": {
+        "n": 12,
+        "pass_count": 0,
+        "anisotropy_delta": {
+          "n": 12,
+          "mean": 0.002968712649484087,
+          "min": 0.001955388929324526,
+          "max": 0.004310701006990429
+        },
+        "nonflat_fraction_delta": {
+          "n": 12,
+          "mean": -0.01735880398671097,
+          "min": -0.025193798449612448,
+          "max": -0.00952380952380949
+        },
+        "indefinite_fraction_delta": {
+          "n": 12,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "strength_delta": {
+          "n": 12,
+          "mean": -52.613308773171035,
+          "min": -115.32741766734227,
+          "max": -17.299034318993165
+        },
+        "real_anisotropy": {
+          "n": 12,
+          "mean": 0.011652427262537764,
+          "min": 0.011081523468579837,
+          "max": 0.012437978517761338
+        },
+        "real_nonflat_fraction": {
+          "n": 12,
+          "mean": 0.9826411960132891,
+          "min": 0.9748062015503876,
+          "max": 0.9904761904761905
+        },
+        "real_indefinite_fraction": {
+          "n": 12,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "real_strength": {
+          "n": 12,
+          "mean": 160.0651773387236,
+          "min": 97.92741155039153,
+          "max": 199.0633838217957
+        }
+      },
+      "stage": "post_g_postblend"
+    }
+  },
+  "runs": [
+    {
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "alias_id": "cell_4_stable_withtransit",
+      "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "seed": 2701,
+      "field_dump": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778497726-457974.fields.npz",
+      "field_dump_sha256": "sha256:6752fe29e3fcf8a7482a91a5af88615f1ed193be7f1ec87cb931cd1be5ef0cb7",
+      "stages": {
+        "post_K_raw": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 1.0,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.0,
+                "nonflat_fraction": 1.0,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.026324411297079648,
+                "strength_mean": 0.2517009317817565
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.022745166174649556,
+                  "strength_mean": 0.16245558299295904
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.02563087633560396,
+                  "strength_mean": 0.1756554995724779
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.0006935349614756864,
+                "nonflat_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "strength": 0.07604543220927862
+              },
+              "passes_tensor_l2_refined_gate": false
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 1.0,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.0,
+                "nonflat_fraction": 1.0,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.037499233696734656,
+                "strength_mean": 0.47268714528493755
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.02203058877447777,
+                  "strength_mean": 0.1611382074369629
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.021599470580227174,
+                  "strength_mean": 0.15483765458572454
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.015468644922256886,
+                "nonflat_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "strength": 0.31154893784797466
+              },
+              "passes_tensor_l2_refined_gate": false
+            }
+          }
+        },
+        "post_K_raw::rb_term": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 0.0880952380952381,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.09642857142857143,
+                "flat_or_weak_fraction": 0.8154761904761905,
+                "nonflat_fraction": 0.18452380952380953,
+                "det_negative_fraction": 0.475,
+                "anisotropy_mean": 0.1924993436233338,
+                "strength_mean": 0.03610362679248916
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 0.08333333333333333,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.07051282051282051,
+                  "flat_or_weak_fraction": 0.8461538461538461,
+                  "nonflat_fraction": 0.15384615384615385,
+                  "det_negative_fraction": 0.40512820512820513,
+                  "anisotropy_mean": 0.16574485617043888,
+                  "strength_mean": 0.03019103401530312
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 0.07291666666666667,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.08333333333333333,
+                  "flat_or_weak_fraction": 0.84375,
+                  "nonflat_fraction": 0.15625,
+                  "det_negative_fraction": 0.35714285714285715,
+                  "anisotropy_mean": 0.16498770301690366,
+                  "strength_mean": 0.030036194025480936
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.02675448745289491,
+                "nonflat_fraction": 0.028273809523809534,
+                "indefinite_fraction": 0.013095238095238104,
+                "strength": 0.005912592777186039
+              },
+              "passes_tensor_l2_refined_gate": true
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 0.10271317829457365,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.08817829457364341,
+                "flat_or_weak_fraction": 0.8091085271317829,
+                "nonflat_fraction": 0.19089147286821706,
+                "det_negative_fraction": 0.47771317829457366,
+                "anisotropy_mean": 0.20250032358044937,
+                "strength_mean": 0.03813062856948659
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 0.08114035087719298,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0581140350877193,
+                  "flat_or_weak_fraction": 0.8607456140350878,
+                  "nonflat_fraction": 0.13925438596491227,
+                  "det_negative_fraction": 0.40350877192982454,
+                  "anisotropy_mean": 0.15918377354827407,
+                  "strength_mean": 0.027353846388014146
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 0.06740196078431372,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.07352941176470588,
+                  "flat_or_weak_fraction": 0.8590686274509803,
+                  "nonflat_fraction": 0.1409313725490196,
+                  "det_negative_fraction": 0.3958333333333333,
+                  "anisotropy_mean": 0.1536310399513221,
+                  "strength_mean": 0.02682493317366712
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.0433165500321753,
+                "nonflat_fraction": 0.049960100319197454,
+                "indefinite_fraction": 0.01464888280893753,
+                "strength": 0.010776782181472443
+              },
+              "passes_tensor_l2_refined_gate": true
+            }
+          }
+        },
+        "post_g_postblend": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 0.9904761904761905,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.009523809523809525,
+                "nonflat_fraction": 0.9904761904761905,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.011093938952809189,
+                "strength_mean": 168.55452691524002
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.009118633507296,
+                  "strength_mean": 219.14584834025098
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.009011263696356997,
+                  "strength_mean": 219.41911697610254
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.001975305445513189,
+                "nonflat_fraction": -0.00952380952380949,
+                "indefinite_fraction": 0.0,
+                "strength": -50.864590060862525
+              },
+              "passes_tensor_l2_refined_gate": false
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 0.9748062015503876,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.025193798449612403,
+                "nonflat_fraction": 0.9748062015503876,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.012437978517761338,
+                "strength_mean": 146.47160551099594
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.0071571073448633785,
+                  "strength_mean": 215.42150775927675
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.008127277510770909,
+                  "strength_mean": 216.61362167353627
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.004310701006990429,
+                "nonflat_fraction": -0.025193798449612448,
+                "indefinite_fraction": 0.0,
+                "strength": -70.14201616254033
+              },
+              "passes_tensor_l2_refined_gate": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "alias_id": "cell_4_stable_withtransit",
+      "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "seed": 2702,
+      "field_dump": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702/telemetry/simulation-v22-cuda-seed-2702-1778497726-457975.fields.npz",
+      "field_dump_sha256": "sha256:328538a7337c482e2a97b1c73f1ebcda0ca3d8a4dfa6e0632f782880bf442b28",
+      "stages": {
+        "post_K_raw": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 1.0,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.0,
+                "nonflat_fraction": 1.0,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.026340348186202362,
+                "strength_mean": 0.24856876251208276
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.0230731316821442,
+                  "strength_mean": 0.16396128649569702
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.025247489526739466,
+                  "strength_mean": 0.175916857413104
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.0010928586594628961,
+                "nonflat_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "strength": 0.07265190509897876
+              },
+              "passes_tensor_l2_refined_gate": false
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 1.0,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.0,
+                "nonflat_fraction": 1.0,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.036979682281676245,
+                "strength_mean": 0.4210237312805585
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.021829173928848863,
+                  "strength_mean": 0.16341540143908373
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.021223677823343664,
+                  "strength_mean": 0.15604396331637882
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.015150508352827382,
+                "nonflat_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "strength": 0.25760832984147475
+              },
+              "passes_tensor_l2_refined_gate": false
+            }
+          }
+        },
+        "post_K_raw::rb_term": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 0.0869047619047619,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.09404761904761905,
+                "flat_or_weak_fraction": 0.819047619047619,
+                "nonflat_fraction": 0.18095238095238095,
+                "det_negative_fraction": 0.4773809523809524,
+                "anisotropy_mean": 0.19242361742179195,
+                "strength_mean": 0.03602338141811843
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 0.07564102564102564,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.07948717948717948,
+                  "flat_or_weak_fraction": 0.8448717948717949,
+                  "nonflat_fraction": 0.15512820512820513,
+                  "det_negative_fraction": 0.4512820512820513,
+                  "anisotropy_mean": 0.16575552238650323,
+                  "strength_mean": 0.030197944251095503
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 0.06994047619047619,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.08779761904761904,
+                  "flat_or_weak_fraction": 0.8422619047619048,
+                  "nonflat_fraction": 0.15773809523809523,
+                  "det_negative_fraction": 0.4017857142857143,
+                  "anisotropy_mean": 0.164987918252161,
+                  "strength_mean": 0.03001223748058482
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.02666809503528872,
+                "nonflat_fraction": 0.023214285714285715,
+                "indefinite_fraction": 0.0062500000000000056,
+                "strength": 0.005825437167022926
+              },
+              "passes_tensor_l2_refined_gate": true
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 0.09496124031007752,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0998062015503876,
+                "flat_or_weak_fraction": 0.8052325581395349,
+                "nonflat_fraction": 0.19476744186046513,
+                "det_negative_fraction": 0.46511627906976744,
+                "anisotropy_mean": 0.20179294473526244,
+                "strength_mean": 0.03811185523511932
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 0.06907894736842106,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0712719298245614,
+                  "flat_or_weak_fraction": 0.8596491228070176,
+                  "nonflat_fraction": 0.14035087719298245,
+                  "det_negative_fraction": 0.4342105263157895,
+                  "anisotropy_mean": 0.16091104876792264,
+                  "strength_mean": 0.02730152528380897
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 0.0661764705882353,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.07230392156862746,
+                  "flat_or_weak_fraction": 0.8615196078431373,
+                  "nonflat_fraction": 0.13848039215686275,
+                  "det_negative_fraction": 0.4338235294117647,
+                  "anisotropy_mean": 0.15408177897688638,
+                  "strength_mean": 0.026811104782928582
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.04088189596733979,
+                "nonflat_fraction": 0.05441656466748268,
+                "indefinite_fraction": 0.027502279981760136,
+                "strength": 0.01081032995131035
+              },
+              "passes_tensor_l2_refined_gate": true
+            }
+          }
+        },
+        "post_g_postblend": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 0.9904761904761905,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.009523809523809525,
+                "nonflat_fraction": 0.9904761904761905,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.011170074158765406,
+                "strength_mean": 198.21818218330495
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.009089935818835068,
+                  "strength_mean": 215.5172165022981
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.009071945542414344,
+                  "strength_mean": 206.33023555686918
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.002080138339930338,
+                "nonflat_fraction": -0.00952380952380949,
+                "indefinite_fraction": 0.0,
+                "strength": -17.299034318993165
+              },
+              "passes_tensor_l2_refined_gate": false
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 0.9748062015503876,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.025193798449612403,
+                "nonflat_fraction": 0.9748062015503876,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.012281933380149858,
+                "strength_mean": 167.139785669967
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.007227932675607602,
+                  "strength_mean": 192.8350196101878
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.008234375865888495,
+                  "strength_mean": 202.73317129438806
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.004047557514261363,
+                "nonflat_fraction": -0.025193798449612448,
+                "indefinite_fraction": 0.0,
+                "strength": -35.593385624421046
+              },
+              "passes_tensor_l2_refined_gate": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "alias_id": "cell_4_stable_withtransit",
+      "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "seed": 2703,
+      "field_dump": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703/telemetry/simulation-v22-cuda-seed-2703-1778497726-457976.fields.npz",
+      "field_dump_sha256": "sha256:6591614d76a0733b27faf034047333d37c5f02c09966fa2b1676b5e5dc28f450",
+      "stages": {
+        "post_K_raw": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 1.0,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.0,
+                "nonflat_fraction": 1.0,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.027077313646717036,
+                "strength_mean": 0.25031882570243735
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.023323473978944274,
+                  "strength_mean": 0.16414824925337734
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.02571888194923857,
+                  "strength_mean": 0.17632262121860917
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.0013584316974784676,
+                "nonflat_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "strength": 0.07399620448382818
+              },
+              "passes_tensor_l2_refined_gate": false
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 1.0,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.0,
+                "nonflat_fraction": 1.0,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.037792169328637576,
+                "strength_mean": 0.4306150186465533
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.02250233559082874,
+                  "strength_mean": 0.16264884280195346
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.02166103385736305,
+                  "strength_mean": 0.15580982891952178
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.015289833737808838,
+                "nonflat_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "strength": 0.26796617584459986
+              },
+              "passes_tensor_l2_refined_gate": false
+            }
+          }
+        },
+        "post_K_raw::rb_term": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 0.09047619047619047,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.09166666666666666,
+                "flat_or_weak_fraction": 0.8178571428571428,
+                "nonflat_fraction": 0.18214285714285713,
+                "det_negative_fraction": 0.45,
+                "anisotropy_mean": 0.19245056987279702,
+                "strength_mean": 0.0360971625311434
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 0.08076923076923077,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.07435897435897436,
+                  "flat_or_weak_fraction": 0.8448717948717949,
+                  "nonflat_fraction": 0.15512820512820513,
+                  "det_negative_fraction": 0.41025641025641024,
+                  "anisotropy_mean": 0.1659465408253502,
+                  "strength_mean": 0.03021058913428409
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 0.08779761904761904,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.06696428571428571,
+                  "flat_or_weak_fraction": 0.8452380952380952,
+                  "nonflat_fraction": 0.15476190476190477,
+                  "det_negative_fraction": 0.46726190476190477,
+                  "anisotropy_mean": 0.16498601742660493,
+                  "strength_mean": 0.03001101993228454
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.02650402904744681,
+                "nonflat_fraction": 0.027014652014652002,
+                "indefinite_fraction": 0.0173076923076923,
+                "strength": 0.005886573396859312
+              },
+              "passes_tensor_l2_refined_gate": true
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 0.10368217054263566,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.09011627906976744,
+                "flat_or_weak_fraction": 0.8062015503875969,
+                "nonflat_fraction": 0.1937984496124031,
+                "det_negative_fraction": 0.4437984496124031,
+                "anisotropy_mean": 0.20177259780496024,
+                "strength_mean": 0.03808147955246562
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 0.06578947368421052,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.07456140350877193,
+                  "flat_or_weak_fraction": 0.8596491228070176,
+                  "nonflat_fraction": 0.14035087719298245,
+                  "det_negative_fraction": 0.4276315789473684,
+                  "anisotropy_mean": 0.16089557424007903,
+                  "strength_mean": 0.02727387149595171
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 0.05269607843137255,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0857843137254902,
+                  "flat_or_weak_fraction": 0.8615196078431373,
+                  "nonflat_fraction": 0.13848039215686275,
+                  "det_negative_fraction": 0.42892156862745096,
+                  "anisotropy_mean": 0.15433960257641352,
+                  "strength_mean": 0.0268182120677125
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.04087702356488121,
+                "nonflat_fraction": 0.053447572419420664,
+                "indefinite_fraction": 0.004331965344277239,
+                "strength": 0.010807608056513915
+              },
+              "passes_tensor_l2_refined_gate": true
+            }
+          }
+        },
+        "post_g_postblend": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 0.9904761904761905,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.009523809523809525,
+                "nonflat_fraction": 0.9904761904761905,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.011081523468579837,
+                "strength_mean": 199.0633838217957
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.009126134539255312,
+                  "strength_mean": 220.22249127648
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.008997565785475661,
+                  "strength_mean": 213.44033872547425
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.001955388929324526,
+                "nonflat_fraction": -0.00952380952380949,
+                "indefinite_fraction": 0.0,
+                "strength": -21.159107454684317
+              },
+              "passes_tensor_l2_refined_gate": false
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 0.9748062015503876,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.025193798449612403,
+                "nonflat_fraction": 0.9748062015503876,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.012285572167123587,
+                "strength_mean": 167.35046655131205
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.007167156413527586,
+                  "strength_mean": 207.4051463068185
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.008128362576158097,
+                  "strength_mean": 194.89990576625374
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.00415720959096549,
+                "nonflat_fraction": -0.025193798449612448,
+                "indefinite_fraction": 0.0,
+                "strength": -40.05467975550644
+              },
+              "passes_tensor_l2_refined_gate": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701",
+      "alias_id": "cell_3_stable_withtransit",
+      "envelope_id": "E2_adaptive_i3_homeostat_off",
+      "seed": 2701,
+      "field_dump": "outputs/p28/step44-l2-tensor-candidate-rerun-v1/cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778499868-470990.fields.npz",
+      "field_dump_sha256": "sha256:c42d1d873e71d2ec8f36eaf6002deece1b54cd8bd7634e1941963fce729256d1",
+      "stages": {
+        "post_K_raw": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 1.0,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.0,
+                "nonflat_fraction": 1.0,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.03095731635615938,
+                "strength_mean": 0.45942095859691046
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.025321929227271854,
+                  "strength_mean": 0.17163525323119774
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.022748186897536604,
+                  "strength_mean": 0.16974018801134363
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.005635387128887524,
+                "nonflat_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "strength": 0.2877857053657127
+              },
+              "passes_tensor_l2_refined_gate": false
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 1.0,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.0,
+                "nonflat_fraction": 1.0,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.039736816402557495,
+                "strength_mean": 0.6299347108738843
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.023577018895773277,
+                  "strength_mean": 0.19367435707429467
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.0204396553237184,
+                  "strength_mean": 0.151195594242044
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.01615979750678422,
+                "nonflat_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "strength": 0.4362603537995896
+              },
+              "passes_tensor_l2_refined_gate": false
+            }
+          }
+        },
+        "post_K_raw::rb_term": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 0.10238095238095238,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.08095238095238096,
+                "flat_or_weak_fraction": 0.8166666666666667,
+                "nonflat_fraction": 0.18333333333333332,
+                "det_negative_fraction": 0.48214285714285715,
+                "anisotropy_mean": 0.19268612500326296,
+                "strength_mean": 0.036172011687949625
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 0.06538461538461539,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.08717948717948718,
+                  "flat_or_weak_fraction": 0.8474358974358974,
+                  "nonflat_fraction": 0.15256410256410258,
+                  "det_negative_fraction": 0.4128205128205128,
+                  "anisotropy_mean": 0.1661804130924732,
+                  "strength_mean": 0.030357260245613683
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 0.0744047619047619,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0818452380952381,
+                  "flat_or_weak_fraction": 0.84375,
+                  "nonflat_fraction": 0.15625,
+                  "det_negative_fraction": 0.3630952380952381,
+                  "anisotropy_mean": 0.16512463332032615,
+                  "strength_mean": 0.030061717899893224
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.026505711910789764,
+                "nonflat_fraction": 0.02708333333333332,
+                "indefinite_fraction": -0.006227106227106219,
+                "strength": 0.005814751442335942
+              },
+              "passes_tensor_l2_refined_gate": true
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 0.07945736434108527,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.11434108527131782,
+                "flat_or_weak_fraction": 0.8062015503875969,
+                "nonflat_fraction": 0.1937984496124031,
+                "det_negative_fraction": 0.47674418604651164,
+                "anisotropy_mean": 0.20245497934611587,
+                "strength_mean": 0.03817835922270986
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 0.06359649122807018,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.07785087719298246,
+                  "flat_or_weak_fraction": 0.8585526315789473,
+                  "nonflat_fraction": 0.14144736842105263,
+                  "det_negative_fraction": 0.43201754385964913,
+                  "anisotropy_mean": 0.16018061466787328,
+                  "strength_mean": 0.026871257634695073
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 0.07598039215686274,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.061274509803921566,
+                  "flat_or_weak_fraction": 0.8627450980392157,
+                  "nonflat_fraction": 0.13725490196078433,
+                  "det_negative_fraction": 0.33088235294117646,
+                  "anisotropy_mean": 0.15417714642285874,
+                  "strength_mean": 0.02696455011394227
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.04227436467824258,
+                "nonflat_fraction": 0.052351081191350485,
+                "indefinite_fraction": 0.03649020807833536,
+                "strength": 0.01121380910876759
+              },
+              "passes_tensor_l2_refined_gate": true
+            }
+          }
+        },
+        "post_g_postblend": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 0.9904761904761905,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.009523809523809525,
+                "nonflat_fraction": 0.9904761904761905,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.011301872988961851,
+                "strength_mean": 160.83639228363367
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.009067033528124489,
+                  "strength_mean": 207.43927562450446
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.008810531960216913,
+                  "strength_mean": 214.71250685731962
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.002234839460837362,
+                "nonflat_fraction": -0.00952380952380949,
+                "indefinite_fraction": 0.0,
+                "strength": -53.87611457368595
+              },
+              "passes_tensor_l2_refined_gate": false
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 0.9748062015503876,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.025193798449612403,
+                "nonflat_fraction": 0.9748062015503876,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.01200097763720289,
+                "strength_mean": 143.94993840237643
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.006997074034758481,
+                  "strength_mean": 202.17063557672336
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.008431343266100556,
+                  "strength_mean": 214.12122619597886
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.003569634371102335,
+                "nonflat_fraction": -0.025193798449612448,
+                "indefinite_fraction": 0.0,
+                "strength": -70.17128779360243
+              },
+              "passes_tensor_l2_refined_gate": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702",
+      "alias_id": "cell_3_stable_withtransit",
+      "envelope_id": "E2_adaptive_i3_homeostat_off",
+      "seed": 2702,
+      "field_dump": "outputs/p28/step44-l2-tensor-candidate-rerun-v1/cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2702/telemetry/simulation-v22-cuda-seed-2702-1778499868-470989.fields.npz",
+      "field_dump_sha256": "sha256:277e9e5725b0d9a66875dee79a123eb0cc655a5b67b8cdd5b14f7574f9f9f0b3",
+      "stages": {
+        "post_K_raw": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 1.0,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.0,
+                "nonflat_fraction": 1.0,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.02685993798834784,
+                "strength_mean": 0.2556029698130579
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.024726979816287315,
+                  "strength_mean": 0.17179824418603867
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.022842541536359263,
+                  "strength_mean": 0.17029526937141093
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.0021329581720605263,
+                "nonflat_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "strength": 0.08380472562701924
+              },
+              "passes_tensor_l2_refined_gate": false
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 1.0,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.0,
+                "nonflat_fraction": 1.0,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.0388022746461299,
+                "strength_mean": 0.5257988303073757
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.023648383456610883,
+                  "strength_mean": 0.19912555495384301
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.02091417178349647,
+                  "strength_mean": 0.15621031896579599
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.015153891189519014,
+                "nonflat_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "strength": 0.32667327535353274
+              },
+              "passes_tensor_l2_refined_gate": false
+            }
+          }
+        },
+        "post_K_raw::rb_term": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 0.09523809523809523,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0869047619047619,
+                "flat_or_weak_fraction": 0.8178571428571428,
+                "nonflat_fraction": 0.18214285714285713,
+                "det_negative_fraction": 0.4869047619047619,
+                "anisotropy_mean": 0.1926466284699187,
+                "strength_mean": 0.036242439606829914
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 0.06538461538461539,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.08974358974358974,
+                  "flat_or_weak_fraction": 0.8448717948717949,
+                  "nonflat_fraction": 0.15512820512820513,
+                  "det_negative_fraction": 0.4794871794871795,
+                  "anisotropy_mean": 0.16620191317288613,
+                  "strength_mean": 0.030436529125865728
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 0.08035714285714286,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.07142857142857142,
+                  "flat_or_weak_fraction": 0.8482142857142857,
+                  "nonflat_fraction": 0.15178571428571427,
+                  "det_negative_fraction": 0.40476190476190477,
+                  "anisotropy_mean": 0.1651271541053113,
+                  "strength_mean": 0.030070512591772392
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.026444715297032573,
+                "nonflat_fraction": 0.027014652014652002,
+                "indefinite_fraction": -0.0028388278388278426,
+                "strength": 0.005805910480964186
+              },
+              "passes_tensor_l2_refined_gate": true
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 0.08527131782945736,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.10562015503875968,
+                "flat_or_weak_fraction": 0.8091085271317829,
+                "nonflat_fraction": 0.19089147286821706,
+                "det_negative_fraction": 0.5087209302325582,
+                "anisotropy_mean": 0.20175663537943833,
+                "strength_mean": 0.038107184277772405
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 0.07675438596491228,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.06578947368421052,
+                  "flat_or_weak_fraction": 0.8574561403508771,
+                  "nonflat_fraction": 0.1425438596491228,
+                  "det_negative_fraction": 0.43640350877192985,
+                  "anisotropy_mean": 0.16193173151093368,
+                  "strength_mean": 0.02683628349692393
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 0.07230392156862746,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0661764705882353,
+                  "flat_or_weak_fraction": 0.8615196078431373,
+                  "nonflat_fraction": 0.13848039215686275,
+                  "det_negative_fraction": 0.39950980392156865,
+                  "anisotropy_mean": 0.15483017101926888,
+                  "strength_mean": 0.02699318612572415
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.03982490386850465,
+                "nonflat_fraction": 0.048347613219094254,
+                "indefinite_fraction": 0.03944368445052439,
+                "strength": 0.011113998152048256
+              },
+              "passes_tensor_l2_refined_gate": true
+            }
+          }
+        },
+        "post_g_postblend": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 0.9904761904761905,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.009523809523809525,
+                "nonflat_fraction": 0.9904761904761905,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.011227679230343205,
+                "strength_mean": 97.92741155039153
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.008959960910934671,
+                  "strength_mean": 197.6523938531689
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.008886992131994875,
+                  "strength_mean": 213.2548292177338
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.0022677183194085345,
+                "nonflat_fraction": -0.00952380952380949,
+                "indefinite_fraction": 0.0,
+                "strength": -115.32741766734227
+              },
+              "passes_tensor_l2_refined_gate": false
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 0.9748062015503876,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.025193798449612403,
+                "nonflat_fraction": 0.9748062015503876,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.011765507697702772,
+                "strength_mean": 117.20264022477066
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.006946187607448568,
+                  "strength_mean": 178.8603009740619
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.008475603024255443,
+                  "strength_mean": 211.40022282537942
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.003289904673447329,
+                "nonflat_fraction": -0.025193798449612448,
+                "indefinite_fraction": 0.0,
+                "strength": -94.19758260060875
+              },
+              "passes_tensor_l2_refined_gate": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "run_id": "cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703",
+      "alias_id": "cell_3_stable_withtransit",
+      "envelope_id": "E2_adaptive_i3_homeostat_off",
+      "seed": 2703,
+      "field_dump": "outputs/p28/step44-l2-tensor-candidate-rerun-v1/cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2703/telemetry/simulation-v22-cuda-seed-2703-1778499868-470991.fields.npz",
+      "field_dump_sha256": "sha256:a41446650b0b72ba81e817943a3d0632c5587b37783c90302b30e3bb0735e4f7",
+      "stages": {
+        "post_K_raw": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 1.0,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.0,
+                "nonflat_fraction": 1.0,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.03172660389978538,
+                "strength_mean": 0.40885812169122276
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.025557812806416867,
+                  "strength_mean": 0.17155207198840453
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.02318471180412883,
+                  "strength_mean": 0.17171480175239667
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.006168791093368511,
+                "nonflat_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "strength": 0.2371433199388261
+              },
+              "passes_tensor_l2_refined_gate": false
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 1.0,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.0,
+                "nonflat_fraction": 1.0,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.04079221653587642,
+                "strength_mean": 0.5971279316875109
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.024174245680152837,
+                  "strength_mean": 0.19489644700655354
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.02043225588137883,
+                  "strength_mean": 0.15624996941500854
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.01661797085572358,
+                "nonflat_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "strength": 0.4022314846809574
+              },
+              "passes_tensor_l2_refined_gate": false
+            }
+          }
+        },
+        "post_K_raw::rb_term": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 0.08571428571428572,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.09047619047619047,
+                "flat_or_weak_fraction": 0.8238095238095238,
+                "nonflat_fraction": 0.1761904761904762,
+                "det_negative_fraction": 0.4297619047619048,
+                "anisotropy_mean": 0.19263478080596766,
+                "strength_mean": 0.03623502297866209
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 0.07564102564102564,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.07692307692307693,
+                  "flat_or_weak_fraction": 0.8474358974358974,
+                  "nonflat_fraction": 0.15256410256410258,
+                  "det_negative_fraction": 0.4115384615384615,
+                  "anisotropy_mean": 0.16632505106082174,
+                  "strength_mean": 0.030479265555745986
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 0.07738095238095238,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0744047619047619,
+                  "flat_or_weak_fraction": 0.8482142857142857,
+                  "nonflat_fraction": 0.15178571428571427,
+                  "det_negative_fraction": 0.48214285714285715,
+                  "anisotropy_mean": 0.1651278401035601,
+                  "strength_mean": 0.030090559628526276
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.02630972974514592,
+                "nonflat_fraction": 0.023626373626373626,
+                "indefinite_fraction": 0.013553113553113547,
+                "strength": 0.005755757422916102
+              },
+              "passes_tensor_l2_refined_gate": true
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 0.10368217054263566,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.09011627906976744,
+                "flat_or_weak_fraction": 0.8062015503875969,
+                "nonflat_fraction": 0.1937984496124031,
+                "det_negative_fraction": 0.43992248062015504,
+                "anisotropy_mean": 0.2017362063585068,
+                "strength_mean": 0.03820308991062153
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 0.07017543859649122,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.07017543859649122,
+                  "flat_or_weak_fraction": 0.8596491228070176,
+                  "nonflat_fraction": 0.14035087719298245,
+                  "det_negative_fraction": 0.3848684210526316,
+                  "anisotropy_mean": 0.16174973881728819,
+                  "strength_mean": 0.02683454807007761
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 0.07352941176470588,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.06372549019607843,
+                  "flat_or_weak_fraction": 0.8627450980392157,
+                  "nonflat_fraction": 0.13725490196078433,
+                  "det_negative_fraction": 0.43995098039215685,
+                  "anisotropy_mean": 0.15515772199607542,
+                  "strength_mean": 0.02699165982927922
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.03998646754121862,
+                "nonflat_fraction": 0.053447572419420664,
+                "indefinite_fraction": 0.01994084047327621,
+                "strength": 0.011211430081342313
+              },
+              "passes_tensor_l2_refined_gate": true
+            }
+          }
+        },
+        "post_g_postblend": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "real": {
+                "positive_definite_fraction": 0.9904761904761905,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.009523809523809525,
+                "nonflat_fraction": 0.9904761904761905,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.011286740711958655,
+                "strength_mean": 190.27542747272645
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.009002613428847726,
+                  "strength_mean": 214.16100216806342
+                },
+                {
+                  "region_id": "south_organelle_pressure_baffle",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.008839822621636302,
+                  "strength_mean": 209.76410090655176
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.002284127283110929,
+                "nonflat_fraction": -0.00952380952380949,
+                "indefinite_fraction": 0.0,
+                "strength": -23.88557469533697
+              },
+              "passes_tensor_l2_refined_gate": false
+            },
+            "east_organelle_moderate_membrane": {
+              "real": {
+                "positive_definite_fraction": 0.9748062015503876,
+                "negative_definite_fraction": 0.0,
+                "indefinite_fraction": 0.0,
+                "flat_or_weak_fraction": 0.025193798449612403,
+                "nonflat_fraction": 0.9748062015503876,
+                "det_negative_fraction": 0.0,
+                "anisotropy_mean": 0.011895328239094588,
+                "strength_mean": 163.79236747816884
+              },
+              "active_nulls": [
+                {
+                  "region_id": "west_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.0069365012261642465,
+                  "strength_mean": 202.58128204863715
+                },
+                {
+                  "region_id": "south_organelle_moderate_membrane",
+                  "positive_definite_fraction": 1.0,
+                  "negative_definite_fraction": 0.0,
+                  "indefinite_fraction": 0.0,
+                  "flat_or_weak_fraction": 0.0,
+                  "nonflat_fraction": 1.0,
+                  "det_negative_fraction": 0.0,
+                  "anisotropy_mean": 0.008443301380177369,
+                  "strength_mean": 192.44550532404682
+                }
+              ],
+              "deltas_vs_active_max": {
+                "anisotropy": 0.003452026858917219,
+                "nonflat_fraction": -0.025193798449612448,
+                "indefinite_fraction": 0.0,
+                "strength": -38.78891457046831
+              },
+              "passes_tensor_l2_refined_gate": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "verdict": {
+    "status": "L2_tensor_refined_selected_region_candidate",
+    "step44_pass": true,
+    "summary": "Selected L2 candidates improve under 28C tensor metrics: post_K_raw::rb_term separates target east organelle regions from active west/south organelle nulls across the selected panels. This supports a narrow tensor-refined neutral L2t candidate, not broad post_K_raw/postblend L2 and not semantic L2 curvature classes."
+  },
+  "blocked_claims": [
+    "semantic_L2_basin_ridge_saddle_classes",
+    "global_L2_from_selected_tensor_regions",
+    "experience_or_agency_from_L2_tensor_refinement",
+    "spark_or_collapse_from_L2_tensor_refinement",
+    "post_g_postblend_L2_promotion"
+  ],
+  "next_step_decision": {
+    "recommended_step": "Step 45 - L2t Optional Tensor-Refined Report Layer Decision",
+    "guard": "Any promotion must be named L2t/tensor-refined neutral L2 and must continue blocking semantic curvature names."
+  }
+}

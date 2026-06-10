@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26G Family A10 Pressure-Lobe Circularized Cell-1 Control 30AC v1",
+    "author": "Paper-26G Step-30AC retained-control pressure-lobe test",
+    "date": "2026-05-09",
+    "description": "Follow-up to Step 30-AB. It preserves the hard inner nuclear membrane plus restored perinuclear buffer, but circularizes the cytoplasmic pressure shell and outer cytoplasmic gradient to test whether the remaining deterministic +5 percent startup blip is caused by an elliptic cytoplasmic lobe near radius 0.29. No daughter basins, route channels, localized counter-support, angular modulation, or explicit flux are authored.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "pressure_lobe_circularized_cell_carrier",
+      "parent": null,
+      "center": [0.5, 0.5],
+      "radius": 0.340,
+      "coherence": 0.750
+    },
+    {
+      "type": "ridge",
+      "name": "compliant_outer_cell_membrane",
+      "parent": "pressure_lobe_circularized_cell_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.340,
+      "outer_radius": 0.384,
+      "interior_coherence": 0.750,
+      "exterior_coherence": 0.190,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.030,
+      "orientation_deg": 18.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "moderate_nuclear_interior",
+      "parent": "pressure_lobe_circularized_cell_carrier",
+      "center": [0.500, 0.503],
+      "radius": 0.110,
+      "coherence": 0.824
+    },
+    {
+      "type": "ridge",
+      "name": "hard_inner_nuclear_membrane",
+      "parent": "moderate_nuclear_interior",
+      "ridge_type": "boundary",
+      "inner_radius": 0.110,
+      "outer_radius": 0.140,
+      "interior_coherence": 0.980,
+      "exterior_coherence": 0.820,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.002,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "restored_perinuclear_pressure_buffer",
+      "parent": "moderate_nuclear_interior",
+      "ridge_type": "internal",
+      "inner_radius": 0.140,
+      "outer_radius": 0.242,
+      "interior_coherence": 0.820,
+      "exterior_coherence": 0.784,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.004,
+      "orientation_deg": 6.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "circularized_cytoplasmic_pressure_shell",
+      "parent": "moderate_nuclear_interior",
+      "ridge_type": "internal",
+      "inner_radius": 0.242,
+      "outer_radius": 0.304,
+      "interior_coherence": 0.784,
+      "exterior_coherence": 0.748,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.000,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "circularized_outer_cytoplasmic_gradient",
+      "parent": "moderate_nuclear_interior",
+      "ridge_type": "internal",
+      "inner_radius": 0.304,
+      "outer_radius": 0.330,
+      "interior_coherence": 0.748,
+      "exterior_coherence": 0.726,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.000,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "outer_pressure_compliance_sheath",
+      "parent": "pressure_lobe_circularized_cell_carrier",
+      "ridge_type": "internal",
+      "inner_radius": 0.330,
+      "outer_radius": 0.366,
+      "interior_coherence": 0.720,
+      "exterior_coherence": 0.690,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.020,
+      "orientation_deg": 30.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    }
+  ]
+}

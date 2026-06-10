@@ -1,0 +1,426 @@
+{
+  "schema_id": "p28_step15_l0_l1d_ladder_synthesis_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_15",
+  "generated_at_utc": "2026-05-10T20:30:08Z",
+  "source_artifacts": {
+    "step7d_ref": "experiments/configs/p28_step7d_l0_diagnostic_boundary_synthesis_v1.json",
+    "step8_ref": "experiments/configs/p28_step8_evidence_inference_labeling_summary_v1.json",
+    "step13_ref": "experiments/configs/p28_step13_curvature_estimator_revision_summary_v1.json",
+    "step14_ref": "experiments/configs/p28_step14_l1d_structure_tensor_diagnostic_summary_v1.json"
+  },
+  "step7d_synthesis_sentence": "P28 L0 flux-gradient alignment is a runtime-pressure-sensitive geometry-use diagnostic whose alignment, tension, and persistence channels can separate under domain-envelope changes.",
+  "step8_current_state_only": true,
+  "ladder_state": {
+    "L0_flux_gradient": "working_bounded_diagnostic",
+    "L1d_structure_tensor_direction_proxy": "working_bounded_direction_diagnostic",
+    "L1_hessian_principal_curvature": "blocked",
+    "L2_curvature_classes": "blocked",
+    "L3_curvature_update": "unavailable",
+    "L4_induced_geometry": "unavailable"
+  },
+  "findings": [
+    {
+      "finding_id": "working_ladder_has_two_bounded_rungs",
+      "status": "frozen_current_state",
+      "summary": "P28 now has L0 flux-gradient diagnostics and L1d structure-tensor direction diagnostics.",
+      "details": {
+        "L0": "runtime-pressure-sensitive flux-gradient geometry-use diagnostic",
+        "L1d": "flux-channel orientation alignment with adjacent-scale tensor stability and anisotropy gates",
+        "blocked": [
+          "Hessian L1 principal-curvature",
+          "L2 curvature classes",
+          "L3 curvature update",
+          "L4 induced geometry"
+        ]
+      }
+    },
+    {
+      "finding_id": "l1d_adds_region_specific_signal_beyond_l0",
+      "status": "positive_bounded_result",
+      "summary": "L1d adds real/null regional signal beyond L0 in a bounded emitted subset.",
+      "details": {
+        "emitted_region_count": 1166,
+        "region_specific_l1d_over_l0_count": 287,
+        "emitted_l1d_alignment_mean": 0.7481124025751409,
+        "adjacent_stability_mean": 0.900940578998661,
+        "anisotropy_confidence_mean": 0.4424663706295933
+      }
+    },
+    {
+      "finding_id": "l1d_does_not_rescue_hessian_curvature_claims",
+      "status": "blocked_claim_preserved",
+      "summary": "Step 13 and Step 14 preserve the Hessian L1/L2 block.",
+      "details": {
+        "step13_verdict": "hessian_L1_L2_blocked_structure_tensor_direction_proxy_feasible",
+        "hessian_conservative_pass_count": 0,
+        "hessian_adjacent_pass_count": 0,
+        "l1d_claim_boundary": "L1d is flux-channel orientation alignment. It is not Hessian principal curvature, not L2 curvature classing, and not evidence for subjective experience, agency, spark, collapse, or transfer."
+      }
+    },
+    {
+      "finding_id": "l1d_does_not_revise_leakage_boundary",
+      "status": "frozen_boundary_preserved",
+      "summary": "L1d adds orientation readback but does not turn leakage into a promoted diagnostic claim.",
+      "details": {
+        "l0_boundary_ref": "localized_l0_does_not_make_leakage_separable",
+        "l1d_stable_vs_leaky": {
+          "left_n": 51,
+          "right_n": 117,
+          "left_l1d_alignment": {
+            "n": 51,
+            "mean": 0.8175695600248684,
+            "std": 0.06802882831622066,
+            "min": 0.721657889153486,
+            "max": 0.9001391760854405
+          },
+          "right_l1d_alignment": {
+            "n": 117,
+            "mean": 0.8417329635343596,
+            "std": 0.05125018026601051,
+            "min": 0.7385169479525542,
+            "max": 0.9202414958227606
+          },
+          "left_region_specific_over_l0_count": 18,
+          "right_region_specific_over_l0_count": 36
+        },
+        "interpretation": "Leaky controls have emitted L1d signal, but stable and leaky controls both show high L1d alignment. This does not establish L1d as a leakage detector."
+      }
+    },
+    {
+      "finding_id": "l1d_transit_support_remains_exploratory",
+      "status": "frozen_boundary_preserved",
+      "summary": "L1d provides some transit-region orientation signal but does not promote transit proof.",
+      "details": {
+        "l0_boundary_ref": "transit_remains_exploratory",
+        "l1d_transit_vs_baseline": {
+          "left_n": 23,
+          "right_n": 195,
+          "left_l1d_alignment": {
+            "n": 23,
+            "mean": 0.7831197056565644,
+            "std": 0.08789554363447767,
+            "min": 0.5965002073244171,
+            "max": 0.9459260348355947
+          },
+          "right_l1d_alignment": {
+            "n": 195,
+            "mean": 0.8116173038264172,
+            "std": 0.08898336728118693,
+            "min": 0.5592875653658638,
+            "max": 0.9598112057345904
+          },
+          "left_region_specific_over_l0_count": 6,
+          "right_region_specific_over_l0_count": 61
+        },
+        "interpretation": "B17/B21 emit L1d in a small sample and some regions exceed L0 real/null signal, but the sample remains too small and region/resolution-limited for transit proof."
+      }
+    },
+    {
+      "finding_id": "envelope_pressure_remains_ladder_context",
+      "status": "context_preserved",
+      "summary": "Runtime envelope remains part of the interpretation context for L0 and L1d.",
+      "details": {
+        "l0_boundary_refs": [
+          "runtime_envelope_is_major_l0_driver",
+          "adaptive_i3_cadence_dominates_homeostasis",
+          "i50_partial_recovery_not_fixed_like"
+        ],
+        "interpretation": "Step 15 does not replace the Step-7C L0 envelope decomposition. L1d should be reported under the same source-region-envelope stratification."
+      }
+    }
+  ],
+  "region_class_summary": {
+    "cytoplasm_support": {
+      "n": 236,
+      "region_specific_over_l0_count": 32,
+      "l1d_alignment": {
+        "n": 236,
+        "mean": 0.7326454042515063,
+        "std": 0.2712678314947535,
+        "min": 0.021661398016325484,
+        "max": 0.957397998323367
+      },
+      "l1d_real_minus_null_delta": {
+        "n": 236,
+        "mean": -0.06953252270738976,
+        "std": 0.23668012861850815,
+        "min": -0.7332176215348284,
+        "max": 0.2270266150131781
+      },
+      "anisotropy_confidence": {
+        "n": 236,
+        "mean": 0.510704601101357,
+        "std": 0.17636922781138928,
+        "min": 0.2859624004400515,
+        "max": 0.9320893347202918
+      }
+    },
+    "membrane_boundary": {
+      "n": 457,
+      "region_specific_over_l0_count": 193,
+      "l1d_alignment": {
+        "n": 457,
+        "mean": 0.7023895984554929,
+        "std": 0.27578538937751174,
+        "min": 3.878854726402149e-09,
+        "max": 0.939025063657632
+      },
+      "l1d_real_minus_null_delta": {
+        "n": 457,
+        "mean": 0.03008057873940367,
+        "std": 0.4271500056326024,
+        "min": -0.8141858194289395,
+        "max": 0.8372062607456475
+      },
+      "anisotropy_confidence": {
+        "n": 457,
+        "mean": 0.5020430355107527,
+        "std": 0.2922434454494934,
+        "min": 0.22243353226768217,
+        "max": 0.9991515081308975
+      }
+    },
+    "nucleus_identity_anchor": {
+      "n": 145,
+      "region_specific_over_l0_count": 22,
+      "l1d_alignment": {
+        "n": 145,
+        "mean": 0.8055306922389083,
+        "std": 0.08553717592283991,
+        "min": 0.5781718815878023,
+        "max": 0.9644717558005931
+      },
+      "l1d_real_minus_null_delta": {
+        "n": 145,
+        "mean": -0.009664604629293519,
+        "std": 0.14897458486573634,
+        "min": -0.2930941064998991,
+        "max": 0.84788798589069
+      },
+      "anisotropy_confidence": {
+        "n": 145,
+        "mean": 0.35952187240049177,
+        "std": 0.12295112464304027,
+        "min": 0.15956013922416035,
+        "max": 0.7634447751779337
+      }
+    },
+    "organelle_baffle": {
+      "n": 212,
+      "region_specific_over_l0_count": 13,
+      "l1d_alignment": {
+        "n": 212,
+        "mean": 0.7803715308444622,
+        "std": 0.12600767395922166,
+        "min": 0.0004413926992761953,
+        "max": 0.9598112057345904
+      },
+      "l1d_real_minus_null_delta": {
+        "n": 212,
+        "mean": 0.47663473739127127,
+        "std": 0.45597252728263876,
+        "min": -0.7586448490452562,
+        "max": 0.9598112057345056
+      },
+      "anisotropy_confidence": {
+        "n": 212,
+        "mean": 0.3690722993564376,
+        "std": 0.13279952307130974,
+        "min": 0.23068747910795995,
+        "max": 0.9925131686202531
+      }
+    },
+    "reserve_shoulder_buffer": {
+      "n": 23,
+      "region_specific_over_l0_count": 4,
+      "l1d_alignment": {
+        "n": 23,
+        "mean": 0.7974227140012495,
+        "std": 0.04048163327147561,
+        "min": 0.7177744011202223,
+        "max": 0.8991324852175716
+      },
+      "l1d_real_minus_null_delta": {
+        "n": 23,
+        "mean": 0.03820262768977247,
+        "std": 0.15195724284234538,
+        "min": -0.22045666599852576,
+        "max": 0.27174627936536666
+      },
+      "anisotropy_confidence": {
+        "n": 23,
+        "mean": 0.4691282322029008,
+        "std": 0.09698222515881383,
+        "min": 0.2976433134680847,
+        "max": 0.658369407839942
+      }
+    },
+    "routing_hub": {
+      "n": 25,
+      "region_specific_over_l0_count": 0,
+      "l1d_alignment": {
+        "n": 25,
+        "mean": 0.8350921944413181,
+        "std": 0.059078594341861544,
+        "min": 0.6902803419220824,
+        "max": 0.9307897993319628
+      },
+      "l1d_real_minus_null_delta": {
+        "n": 25,
+        "mean": 0.3931221106916716,
+        "std": 0.39457929785933593,
+        "min": -0.15397017095530852,
+        "max": 0.8951923558409456
+      },
+      "anisotropy_confidence": {
+        "n": 25,
+        "mean": 0.30635253990925354,
+        "std": 0.05312266812940654,
+        "min": 0.21126241325116632,
+        "max": 0.41420597894883027
+      }
+    },
+    "valley_corridor": {
+      "n": 68,
+      "region_specific_over_l0_count": 23,
+      "l1d_alignment": {
+        "n": 68,
+        "mean": 0.769028047424751,
+        "std": 0.09121712026775762,
+        "min": 0.5545472413735002,
+        "max": 0.9366415049394518
+      },
+      "l1d_real_minus_null_delta": {
+        "n": 68,
+        "mean": 0.5697057256609256,
+        "std": 0.3192036775911557,
+        "min": -0.09277836740038858,
+        "max": 0.9366412576556884
+      },
+      "anisotropy_confidence": {
+        "n": 68,
+        "mean": 0.3141784287794017,
+        "std": 0.07366973846932762,
+        "min": 0.20792506816178985,
+        "max": 0.5717739162274115
+      }
+    }
+  },
+  "envelope_summary": {
+    "E0": {
+      "n": 303,
+      "emitted_count": 139,
+      "l1d_alignment": {
+        "n": 139,
+        "mean": 0.8168916388896625,
+        "std": 0.08931320070061162,
+        "min": 0.5781718815878023,
+        "max": 0.9509276957397632
+      },
+      "anisotropy_confidence": {
+        "n": 139,
+        "mean": 0.4708572650540637,
+        "std": 0.25182519930004366,
+        "min": 0.15956013922416035,
+        "max": 0.9333477359220336
+      },
+      "region_specific_over_l0_count": 27
+    },
+    "E1": {
+      "n": 303,
+      "emitted_count": 146,
+      "l1d_alignment": {
+        "n": 146,
+        "mean": 0.5119161424637199,
+        "std": 0.33577811895103,
+        "min": 3.878854726402149e-09,
+        "max": 0.8698303404399119
+      },
+      "anisotropy_confidence": {
+        "n": 146,
+        "mean": 0.5736698550374082,
+        "std": 0.2617196293298962,
+        "min": 0.1774737343379118,
+        "max": 0.9973197736643158
+      },
+      "region_specific_over_l0_count": 16
+    },
+    "E2": {
+      "n": 303,
+      "emitted_count": 185,
+      "l1d_alignment": {
+        "n": 185,
+        "mean": 0.564740928989654,
+        "std": 0.31510855379090347,
+        "min": 4.0136366067141806e-05,
+        "max": 0.8951923558492191
+      },
+      "anisotropy_confidence": {
+        "n": 185,
+        "mean": 0.5440365538212278,
+        "std": 0.25473512248670394,
+        "min": 0.21126241325116632,
+        "max": 0.9991515081308975
+      },
+      "region_specific_over_l0_count": 46
+    },
+    "E3": {
+      "n": 123,
+      "emitted_count": 58,
+      "l1d_alignment": {
+        "n": 58,
+        "mean": 0.8190484184765455,
+        "std": 0.08863721807820664,
+        "min": 0.5781718815878023,
+        "max": 0.9509276957397632
+      },
+      "anisotropy_confidence": {
+        "n": 58,
+        "mean": 0.45919432679819505,
+        "std": 0.24817069641724498,
+        "min": 0.15969232066783645,
+        "max": 0.9336902228623599
+      },
+      "region_specific_over_l0_count": 9
+    },
+    "E4": {
+      "n": 303,
+      "emitted_count": 155,
+      "l1d_alignment": {
+        "n": 155,
+        "mean": 0.823963632711653,
+        "std": 0.07092171903386221,
+        "min": 0.6708253198493176,
+        "max": 0.9644717558005931
+      },
+      "anisotropy_confidence": {
+        "n": 155,
+        "mean": 0.46884910611055935,
+        "std": 0.2607460955169587,
+        "min": 0.20792506816178985,
+        "max": 0.9463323061315985
+      },
+      "region_specific_over_l0_count": 14
+    }
+  },
+  "verdict": {
+    "status": "L0_L1d_ladder_frozen_current_state",
+    "summary": "P28 has two working bounded diagnostic layers: L0 flux-gradient alignment and L1d structure-tensor direction alignment. L1d adds regional orientation signal beyond L0 in a subset but does not revise the blocked claims around leakage, transit proof, Hessian curvature, experience, or event semantics.",
+    "claim_ceiling": "diagnostic",
+    "next_recommended_step": "Step 16 - decide whether to promote L1d into the formal report schema or continue to L3/L4 feasibility."
+  },
+  "blocked_claims": [
+    "agency",
+    "basin_ridge_saddle_classes_from_l1d",
+    "formal_collapse",
+    "formal_spark",
+    "hessian_principal_curvature_from_l1d",
+    "leakage_detection_from_l0_or_l1d",
+    "pygrc_equivalent_event_semantics",
+    "semantic_transfer",
+    "subjective_experience",
+    "transit_proof_from_l0_or_l1d"
+  ]
+}

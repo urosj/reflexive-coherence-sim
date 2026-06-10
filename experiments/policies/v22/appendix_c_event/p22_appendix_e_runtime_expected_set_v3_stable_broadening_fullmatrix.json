@@ -1,0 +1,38 @@
+{
+  "schema_id": "p22_appendix_e_runtime_expected_set_v1",
+  "policy_id": "p22_appendix_e_runtime_expected_set_v3_stable_broadening_fullmatrix",
+  "version": 3,
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "appendix_e_report_only_event_layer": true
+  },
+  "decision_basis": {
+    "contract_criterion": "appendix_e_admissibility_and_fail_closed",
+    "legacy_exact_match_requirement": "not_required",
+    "rationale": "Accept deterministic stable-only broadening observed in full-matrix CUDA parity rerun (S043) when fail-closed guards remain intact and no interface/blocked/negative leakage is present."
+  },
+  "expected_runtime_status_counts": {
+    "none": 4,
+    "semantic_event_report_only": 4
+  },
+  "expected_runtime_positive_packet_ids": [
+    "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+    "fs0p00-tb0p50-ss0p08-sl0p35::cell4",
+    "fs0p10-tb0p50-ss0p08-sl0p50::cell1",
+    "fs0p10-tb0p50-ss0p08-sl0p50::cell4"
+  ],
+  "required_guards": {
+    "interface_positive_count_must_be_zero": true,
+    "blocked_positive_count_must_be_zero": true,
+    "negative_control_positive_count_must_be_zero": true,
+    "runtime_action_cap_must_remain_emit_only": true
+  },
+  "provenance": {
+    "accepted_after_sessions": [
+      "S042",
+      "S043"
+    ],
+    "expected_root": "outputs/p22/S044-e019-i11-sectione0-runtime-expected-set-2026-03-19-r1"
+  }
+}

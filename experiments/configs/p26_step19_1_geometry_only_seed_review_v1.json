@@ -1,0 +1,87 @@
+{
+  "schema_name": "P26Step19_1GeometryOnlySeedReview",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26_step_19_1",
+  "review_id": "p26_step19_1_geometry_only_seed_review_v1",
+  "seed_family_ref": "experiments/configs/p26_step19_1_geometry_only_seed_family_v1.json",
+  "campaign_manifest_ref": "outputs/p26/step19-1-geometry-only-campaign-v1/campaign_manifest.json",
+  "campaign_summary_ref": "experiments/configs/p26_step19_1_geometry_only_campaign_summary_v1.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "grid": {
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1
+  },
+  "run_count": 9,
+  "replicates_per_lane": 3,
+  "fixed_detector_boundary": {
+    "new_p26_detector_used": false,
+    "appendix_c_event_regime_label": "routeb_legible_split_support",
+    "v_guard_claim_gate_enabled": true,
+    "appendix_c_event_action_split_gates_enabled": true,
+    "geometry_only_change": true
+  },
+  "step19_to_step19_1_comparison": {
+    "positive_seed_changed": false,
+    "holdout_event_positive_fraction_mean_before": 0.013333333333333334,
+    "holdout_event_positive_fraction_mean_after": 0.0022222222222222222,
+    "holdout_action_seedable_fraction_mean_before": 0.007222222222222223,
+    "holdout_action_seedable_fraction_mean_after": 0.0011111111111111111,
+    "holdout_split_eligible_fraction_mean_before": 0.007222222222222223,
+    "holdout_split_eligible_fraction_mean_after": 0.0011111111111111111,
+    "holdout_leakage_reduced": true,
+    "seed_2702_issue_resolved": false
+  },
+  "result": {
+    "campaign_status": "pass",
+    "geometry_only_discrimination_improved": true,
+    "fixed_detector_candidate_evidence_observed": true,
+    "control_event_action_split_positive": false,
+    "positive_lane_candidate_evidence_mean": {
+      "appendix_c_event_positive_fraction": 0.06333333333333334,
+      "appendix_c_action_seedable_action_fraction": 0.015555555555555557,
+      "appendix_c_split_execution_eligible_fraction": 0.015555555555555557
+    },
+    "holdout_lane_candidate_evidence_mean": {
+      "appendix_c_event_positive_fraction": 0.0022222222222222222,
+      "appendix_c_action_seedable_action_fraction": 0.0011111111111111111,
+      "appendix_c_split_execution_eligible_fraction": 0.0011111111111111111
+    },
+    "positive_vs_control": "positive lane remains materially above control on mean fixed-detector event/action/split fractions",
+    "positive_vs_holdout": "positive lane is materially above holdout on mean fractions, but seed 2702 remains non-discriminating on event and tied on action/split",
+    "claim_readiness_allowed": false,
+    "review_status": "discrimination_improved_but_replicate_instability_blocks_promotion"
+  },
+  "same_seed_observations": [
+    {
+      "seed": 2701,
+      "positive_minus_control_event_positive_fraction": 0.095,
+      "positive_minus_holdout_event_positive_fraction": 0.09166666666666667,
+      "positive_minus_control_action_seedable_fraction": 0.02666666666666667,
+      "positive_minus_holdout_action_seedable_fraction": 0.023333333333333334
+    },
+    {
+      "seed": 2702,
+      "positive_minus_control_event_positive_fraction": 0.0,
+      "positive_minus_holdout_event_positive_fraction": -0.0033333333333333335,
+      "positive_minus_control_action_seedable_fraction": 0.0,
+      "positive_minus_holdout_action_seedable_fraction": 0.0
+    },
+    {
+      "seed": 2703,
+      "positive_minus_control_event_positive_fraction": 0.095,
+      "positive_minus_holdout_event_positive_fraction": 0.095,
+      "positive_minus_control_action_seedable_fraction": 0.02,
+      "positive_minus_holdout_action_seedable_fraction": 0.02
+    }
+  ],
+  "blockers": [
+    "replicate_discrimination_not_stable",
+    "seed_2702_not_discriminating_positive_against_holdout",
+    "residual_holdout_leakage_observed",
+    "step10_step11_claim_readiness_not_passed"
+  ],
+  "interpretation": "Step 19.1 supports the geometry-only hypothesis at the retained-negative level: changing only source geometry reduced holdout leakage by roughly an order of magnitude while preserving the Step-19 positive response. It still does not pass claim readiness because replicate-level discrimination remains unstable.",
+  "next_required_action": "Either run a Step-19.2 positive-stability/holdout-cleanup geometry variant, or refresh Step-16 with Step-19.1 as the current improved-but-non-promoting outcome."
+}

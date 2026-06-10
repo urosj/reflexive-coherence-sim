@@ -1,0 +1,91 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "baseline_and_design_rows_compared": true,
+    "design_probe_non_promoting": true,
+    "source_55j_completed": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 55K classifies the 55J design probe.\n\n55J tested a tempting design: move a small amount of shoulder material into an\ninterface lip while preserving total mass. The result did not move the fresh\nrows beyond the 54S N-rungs. That matters: material placement alone is not the\nmissing generator.\n\nThe detailed row values are still useful. The lip can soften the negative row\nand raise weak inner lift, but it does not create the oriented-material\ncoupling floor needed for N4.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "baseline_ladder_counts": {
+      "N0_support_bias_only": 1,
+      "N1_weak_or_subthreshold_inner_near_lift": 2
+    },
+    "design_ladder_counts": {
+      "N0_support_bias_only": 1,
+      "N1_weak_or_subthreshold_inner_near_lift": 2
+    },
+    "design_om_counts": {
+      "OM1_weak_orientation_or_material": 3
+    },
+    "interpretation": "The interface lip supplies some weak lift, but it does not create the maturity transition. The missing function is not material placement alone. The next object should be the dynamic outward-J turn / phase relation that converts available material into oriented material coupling.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Reframe the retained generator after material-lip design fails: classify the missing function as dynamic outward-J turn formation under material substrate, not material substrate alone.",
+      "step_id": "55L",
+      "title": "Outward-J Turn Formation Reframe"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "interface_lip_adds_weak_lift_without_maturity_transition",
+    "seed_comparisons": [
+      {
+        "baseline_inner_delta": -0.013225682079792023,
+        "baseline_rung": "N0_support_bias_only",
+        "baseline_support_delta": 0.1118554174900055,
+        "design_coupling": -0.005927314162220615,
+        "design_inner_delta": -0.0046804603189229965,
+        "design_om_class": "OM1_weak_orientation_or_material",
+        "design_orientation_value": -0.0017163808224722743,
+        "design_rung": "N0_support_bias_only",
+        "design_support_delta": 0.027072161436080933,
+        "inner_delta_lift": 0.008545221760869026,
+        "seed": 2752
+      },
+      {
+        "baseline_inner_delta": 0.00042040273547172546,
+        "baseline_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "baseline_support_delta": 0.04110695421695709,
+        "design_coupling": 0.007653551875387257,
+        "design_inner_delta": 0.002485673874616623,
+        "design_om_class": "OM1_weak_orientation_or_material",
+        "design_orientation_value": 0.002595126105006784,
+        "design_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "design_support_delta": 0.03820338845252991,
+        "inner_delta_lift": 0.0020652711391448975,
+        "seed": 2753
+      },
+      {
+        "baseline_inner_delta": 0.001623060554265976,
+        "baseline_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "baseline_support_delta": 0.03955094516277313,
+        "design_coupling": 0.0006117906483802393,
+        "design_inner_delta": 0.004871789366006851,
+        "design_om_class": "OM1_weak_orientation_or_material",
+        "design_orientation_value": 0.0001250063069164753,
+        "design_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "design_support_delta": 0.06649062037467957,
+        "inner_delta_lift": 0.0032487288117408752,
+        "seed": 2754
+      }
+    ]
+  },
+  "schema_name": "P30Step55KInterfaceCaptureLipProbeClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_54s_summary": "outputs/p30/step54s-inner-near-capture-availability-gate-v1/p30_step54s_inner_near_capture_availability_gate_summary.json",
+    "source_55j_summary": "outputs/p30/step55j-interface-capture-lip-design-probe-v1/p30_step55j_interface_capture_lip_design_probe_summary.json"
+  },
+  "verdict": "step55k_interface_lip_adds_weak_lift_without_maturity_transition_non_promoting"
+}

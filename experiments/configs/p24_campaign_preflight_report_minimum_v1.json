@@ -1,0 +1,76 @@
+{
+  "schema_id": "p24_campaign_preflight_report_minimum_schema_v1",
+  "policy_id": "p24_campaign_preflight_report_minimum_v1",
+  "purpose": "Minimum fixture for orchestrator preflight report payload shape before stage routing.",
+  "intent": [
+    "Provide one schema-valid blocked preflight example.",
+    "Keep fail-closed campaign bootstrap behavior explicit and testable."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Preflight is where most reproducibility drift is caught; a minimum fixture prevents ad hoc omissions.",
+    "how_to_use": "Validate this fixture against p24_campaign_preflight_report_schema_v1 before wiring orchestrator outputs.",
+    "what_not_to_do": "Do not treat preflight warnings/errors as free-text notes without reason-code surfaces."
+  },
+  "report": {
+    "schema_id": "p24_campaign_preflight_report_v1",
+    "policy_id": "p24_campaign_contract_v1",
+    "campaign_id": "p24_example_campaign",
+    "generated_at_utc": "2026-04-01T00:00:00Z",
+    "mode": "campaign",
+    "requested_stage_depth": "F",
+    "preflight_status": "blocked",
+    "campaign_completion_status": "failed_preflight",
+    "completion_reason_code": "FAILED_PREFLIGHT",
+    "authoritativeness": "authoritative_campaign",
+    "campaign_conversion_required": false,
+    "stage_routing_executed": false,
+    "skeleton_scope_only": true,
+    "reached_stage_sequence": [],
+    "highest_reached_stage_id": "",
+    "runner_byproduct_stage_ids": [],
+    "runner_byproduct_non_authoritative_for_campaign_scope": true,
+    "default_resolution_source": "pinned_repository_canonical_only",
+    "resolved_paths": {
+      "startup_packet_path": "experiments/configs/p24_stage_ab_startup_packet_s202_bothcells_adapt3_v1.json",
+      "policy_bundle_path": "experiments/policies/p24/p24_policy_bundle_v1.json",
+      "policy_ids_path": "experiments/policies/p24/p24_policy_ids_v1.json",
+      "campaign_contract_path": "experiments/policies/p24/p24_campaign_contract_v1.json",
+      "prior_registry_path": "experiments/configs/p24_axis1_prior_registry_v1.json",
+      "search_budget_contract_path": "experiments/policies/p24/p24_search_budget_contract_v1.json",
+      "stage_gate_contract_path": "experiments/policies/p24/p24_stage_gate_contract_v1.json",
+      "control_comparator_contract_path": "experiments/policies/p24/p24_control_comparator_contract_v1.json",
+      "window_checkpoint_contract_path": "experiments/policies/p24/p24_window_checkpoint_contract_v1.json",
+      "canonicalization_contract_path": "experiments/policies/p24/p24_canonicalization_contract_v1.json",
+      "search_budget_governor_path": "experiments/scripts/p24_search_budget_governor.py"
+    },
+    "check_rows": [
+      {
+        "check_id": "startup_packet_present",
+        "category": "startup",
+        "passed": true,
+        "severity": "info",
+        "detail": "startup packet path resolved",
+        "evidence_ref": "startup_packet_path"
+      },
+      {
+        "check_id": "selected_prior_band_exists",
+        "category": "prior_band",
+        "passed": false,
+        "severity": "error",
+        "detail": "selected prior band not found in registry",
+        "evidence_ref": "selected_prior_band"
+      }
+    ],
+    "reason_codes": [
+      "SELECTED_PRIOR_BAND_NOT_IN_REGISTRY"
+    ],
+    "errors": [
+      "selected prior band missing"
+    ],
+    "warnings": [],
+    "all_pass": false,
+    "blocked_state_minimal_pack_required": true,
+    "blocked_state_minimal_pack_emitted": true,
+    "notes": "minimum blocked preflight fixture"
+  }
+}

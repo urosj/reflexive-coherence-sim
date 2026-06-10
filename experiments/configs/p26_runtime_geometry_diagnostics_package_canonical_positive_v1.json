@@ -1,0 +1,122 @@
+{
+  "claim_readiness_blockers": [],
+  "compiled_field_adequacy_report_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_positive_v1.json",
+  "compiled_field_adequacy_report_schema_id": "p26_compiled_field_adequacy_report_v1",
+  "compiled_field_adequacy_report_schema_version": "1.0.0",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "diagnostic_package_version": "1.0.0",
+  "diagnostics": {
+    "basin_compatibility": {
+      "anchor_metadata": {
+        "anchor_id": "corridor_compatibility_table",
+        "anchor_kind": "declared_basin_graph",
+        "realization_method": "declared_valley_corridor_inventory"
+      },
+      "artifact_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_positive_v1.json#/reports/compatibility_hints_report",
+      "comparator_linked": true,
+      "diagnostic_type": "bounded_proxy",
+      "evidence_class": "compile_attached_proxy",
+      "interpretation_boundary": "Declared corridor compatibility reflects authored geometry and does not by itself prove runtime transfer.",
+      "scope_linked": true,
+      "status": "available",
+      "summary": {
+        "declared_corridors_count": 2,
+        "isolated_basins_count": 3
+      }
+    },
+    "curvature_soft_mode": {
+      "anchor_metadata": {
+        "anchor_id": "xi_hotspot_vs_ridge",
+        "anchor_kind": "ridge_overlap_proxy",
+        "realization_method": "quantile_hotspot_overlap"
+      },
+      "artifact_ref": "experiments/configs/p26_k_terms_summary_canonical_positive_v1.json#/xi",
+      "comparator_linked": true,
+      "diagnostic_type": "bounded_proxy",
+      "evidence_class": "offline_proxy",
+      "interpretation_boundary": "Xi-map RMS and ridge overlap are curvature-like diagnostics, not a final Hessian object.",
+      "scope_linked": true,
+      "status": "available",
+      "summary": {
+        "hotspot_threshold": 0.01052109245210886,
+        "proxy_source": "xi_grad_sq_hotspot",
+        "ridge_overlap": 0.6240474174428451,
+        "rms": 0.007068291974198665
+      }
+    },
+    "effective_measure": {
+      "anchor_metadata": {
+        "anchor_id": "thresholded_c0_support",
+        "anchor_kind": "global_support",
+        "realization_method": "area_where_c0_exceeds_threshold"
+      },
+      "artifact_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_positive_v1.json#/reports/effective_measure_proxy_report",
+      "comparator_linked": true,
+      "diagnostic_type": "bounded_proxy",
+      "evidence_class": "compile_attached_proxy",
+      "interpretation_boundary": "Thresholded support area is a bounded proxy and not a closure witness by itself.",
+      "scope_linked": true,
+      "status": "available",
+      "summary": {
+        "area_fraction": 0.05889892578125,
+        "c0_max": 0.6368402242660522,
+        "c0_mean": 0.21370174805633724,
+        "threshold": 0.5
+      }
+    },
+    "readback_flux": {
+      "anchor_metadata": {
+        "anchor_id": "simulation_v22_dCdt_flux_rms",
+        "anchor_kind": "runtime_flux_readback",
+        "realization_method": "hook_stream_post_divergence_flux_rms"
+      },
+      "artifact_ref": "experiments/configs/p26_canonical_positive_runtime_telemetry_evidence_v1.json#/readback_flux_summary",
+      "comparator_linked": true,
+      "diagnostic_type": "direct_measurement",
+      "evidence_class": "direct_runtime_measurement",
+      "interpretation_boundary": "Runtime hook-stream flux/readback telemetry is direct runtime measurement; it does not by itself prove semantic transfer.",
+      "scope_linked": true,
+      "status": "available",
+      "summary": {
+        "available": true,
+        "placeholder_reason": null,
+        "proxy_source": "simulation_v22_hook_stream_post_divergence_dCdt_flux_rms",
+        "rms": 0.9730210520544157
+      }
+    },
+    "transition_window_summary": {
+      "anchor_metadata": {
+        "anchor_id": "runtime_transition_window",
+        "anchor_kind": "event_window",
+        "realization_method": "declared_runtime_window_artifact"
+      },
+      "artifact_ref": "experiments/configs/p26_canonical_positive_transition_window_summary_v1.json",
+      "comparator_linked": true,
+      "diagnostic_type": "direct_measurement",
+      "evidence_class": "direct_runtime_measurement",
+      "interpretation_boundary": "Transition-window summaries are direct runtime measurements but still require later claim-control review.",
+      "scope_linked": true,
+      "status": "available",
+      "summary": {
+        "measurement_source": "experiments/configs/p26_canonical_positive_runtime_telemetry_evidence_v1.json#/transition_window",
+        "placeholder_reason": null,
+        "window_count": 1
+      }
+    }
+  },
+  "generated_at_utc": "2026-05-04T09:25:19+00:00",
+  "lane_id": "p26_spindle_transfer_mediation_lane",
+  "package_status": "pass",
+  "paper_id": "paper_26",
+  "provenance": {
+    "declared_lane_role": "boundary",
+    "lowering_lane": "pde_native",
+    "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+    "semantic_authority": "direct_source",
+    "source_bundle_id": "p26_canonical_source_bundle_v1",
+    "source_semantics_mode": "compact_kernel",
+    "translation_mode": "lossless_source_normalization"
+  },
+  "schema_id": "p26_runtime_geometry_diagnostics_package_v1",
+  "schema_version": "1.0.0"
+}

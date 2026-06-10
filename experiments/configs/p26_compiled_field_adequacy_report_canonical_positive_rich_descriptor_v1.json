@@ -1,0 +1,318 @@
+{
+  "compile_seconds": 0.003781636001804145,
+  "compile_timestamp_utc": "2026-05-04T10:40:56+00:00",
+  "compiler_version": "0.3.0",
+  "declared_lane_role": "boundary",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "dx": 0.1,
+  "emitted_artifacts": [
+    "basin_assignment_seed_report",
+    "compatibility_hints_report",
+    "effective_measure_proxy_report",
+    "geometry_summary_report",
+    "rich_region_descriptor_report"
+  ],
+  "init_field_path": "outputs/p26/rich-descriptor-positive/init_field.npz",
+  "init_field_sha256": "3b96fb271f736734bb096b8a591edbcf9c0a188f5c6342107095491a6d8d4615",
+  "interpretation_cautions": [
+    "explicit_enrichment_not_direct_source"
+  ],
+  "lowering_lane": "pde_native",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "nx": 128,
+  "ny": 128,
+  "paper_id": "paper_26",
+  "reports": {
+    "basin_assignment_seed_report": {
+      "basin_label_by_name": {
+        "carrier_support": 1,
+        "left_reservoir": 2,
+        "lower_shell": 5,
+        "right_reservoir": 3,
+        "spindle_core": 6,
+        "upper_shell": 4
+      },
+      "basin_pixel_counts": {
+        "carrier_support": 9224,
+        "left_reservoir": 364,
+        "lower_shell": 254,
+        "right_reservoir": 364,
+        "spindle_core": 732,
+        "upper_shell": 254
+      },
+      "nonzero_label_count": 11192
+    },
+    "compatibility_hints_report": {
+      "declared_corridors": [
+        {
+          "from": "left_reservoir",
+          "name": "left_inlet",
+          "status": "corridor_linked",
+          "to": "spindle_core"
+        },
+        {
+          "from": "spindle_core",
+          "name": "right_outlet",
+          "status": "corridor_linked",
+          "to": "right_reservoir"
+        }
+      ],
+      "isolated_basins": [
+        "carrier_support",
+        "lower_shell",
+        "upper_shell"
+      ]
+    },
+    "effective_measure_proxy_report": {
+      "area_fraction": 0.05889892578125,
+      "area_pixels": 965,
+      "c0_max": 0.6368402242660522,
+      "c0_mean": 0.21370174805633724,
+      "threshold": 0.5
+    },
+    "geometry_summary_report": {
+      "composition_mode": "blend",
+      "distance_mode": "euclidean",
+      "primitive_pixel_counts": {
+        "carrier_boundary": 968,
+        "carrier_support": 11192,
+        "left_inlet": 168,
+        "left_reservoir": 364,
+        "lower_clamp": 948,
+        "lower_shell": 254,
+        "right_outlet": 168,
+        "right_reservoir": 364,
+        "spindle_core": 732,
+        "spindle_guard": 506,
+        "upper_clamp": 948,
+        "upper_shell": 254
+      },
+      "primitive_type_counts": {
+        "basin": 6,
+        "ridge": 4,
+        "valley": 2
+      },
+      "ridge_asymmetry_primitive_names": [
+        "lower_clamp",
+        "spindle_guard",
+        "upper_clamp"
+      ]
+    },
+    "rich_region_descriptor_report": {
+      "authorability_outcome": "existing_structure_sufficient",
+      "basin_descriptor_count": 5,
+      "compatibility_descriptor_count": 1,
+      "descriptor_bundle_id": "p26_rich_region_descriptor_canonical_positive_v1",
+      "descriptor_ids": [
+        "positive_east_west_mediation_corridor",
+        "positive_left_core_right_compatibility",
+        "positive_left_inlet_role",
+        "positive_left_reservoir",
+        "positive_lower_clamp_role",
+        "positive_lower_shell",
+        "positive_right_outlet_role",
+        "positive_right_reservoir",
+        "positive_spindle_core",
+        "positive_upper_clamp_role",
+        "positive_upper_shell"
+      ],
+      "descriptor_ref": "experiments/configs/p26_rich_region_descriptor_canonical_positive_v1.json",
+      "descriptor_region_proxies": [
+        {
+          "descriptor_id": "positive_left_inlet_role",
+          "descriptor_kind": "region_role",
+          "expected_diagnostics": [
+            "left_inlet_flux"
+          ],
+          "landscape_primitive_ref": "left_inlet",
+          "landscape_primitive_type": "valley",
+          "non_claims": [
+            "inlet role does not assert measured inflow"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "inlet",
+          "support_fraction": 0.01025390625,
+          "support_pixels": 168
+        },
+        {
+          "descriptor_id": "positive_left_reservoir",
+          "descriptor_kind": "basin_descriptor",
+          "expected_diagnostics": [
+            "effective_support_by_region",
+            "left_inlet_flux"
+          ],
+          "landscape_primitive_ref": "left_reservoir",
+          "landscape_primitive_type": "basin",
+          "non_claims": [
+            "reservoir role does not assert measured transfer"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "reservoir",
+          "support_fraction": 0.022216796875,
+          "support_pixels": 364
+        },
+        {
+          "descriptor_id": "positive_lower_clamp_role",
+          "descriptor_kind": "region_role",
+          "expected_diagnostics": [
+            "lower_clamp_overlap"
+          ],
+          "landscape_primitive_ref": "lower_clamp",
+          "landscape_primitive_type": "ridge",
+          "non_claims": [
+            "clamp role does not assert closure"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "lower_clamp",
+          "support_fraction": 0.057861328125,
+          "support_pixels": 948
+        },
+        {
+          "descriptor_id": "positive_lower_shell",
+          "descriptor_kind": "basin_descriptor",
+          "expected_diagnostics": [
+            "lower_clamp_overlap"
+          ],
+          "landscape_primitive_ref": "lower_shell",
+          "landscape_primitive_type": "basin",
+          "non_claims": [
+            "support shell is not a semantic target"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "support_shell",
+          "support_fraction": 0.0155029296875,
+          "support_pixels": 254
+        },
+        {
+          "descriptor_id": "positive_right_outlet_role",
+          "descriptor_kind": "region_role",
+          "expected_diagnostics": [
+            "right_outlet_flux"
+          ],
+          "landscape_primitive_ref": "right_outlet",
+          "landscape_primitive_type": "valley",
+          "non_claims": [
+            "outlet role does not assert measured outflow"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "outlet",
+          "support_fraction": 0.01025390625,
+          "support_pixels": 168
+        },
+        {
+          "descriptor_id": "positive_right_reservoir",
+          "descriptor_kind": "basin_descriptor",
+          "expected_diagnostics": [
+            "effective_support_by_region",
+            "right_outlet_flux"
+          ],
+          "landscape_primitive_ref": "right_reservoir",
+          "landscape_primitive_type": "basin",
+          "non_claims": [
+            "target role does not assert transfer success"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "reservoir",
+          "support_fraction": 0.022216796875,
+          "support_pixels": 364
+        },
+        {
+          "descriptor_id": "positive_spindle_core",
+          "descriptor_kind": "basin_descriptor",
+          "expected_diagnostics": [
+            "core_curvature_proxy",
+            "readback_flux_by_corridor"
+          ],
+          "landscape_primitive_ref": "spindle_core",
+          "landscape_primitive_type": "basin",
+          "non_claims": [
+            "routing core role is not a solved continuation event"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "routing_core",
+          "support_fraction": 0.044677734375,
+          "support_pixels": 732
+        },
+        {
+          "descriptor_id": "positive_upper_clamp_role",
+          "descriptor_kind": "region_role",
+          "expected_diagnostics": [
+            "upper_clamp_overlap"
+          ],
+          "landscape_primitive_ref": "upper_clamp",
+          "landscape_primitive_type": "ridge",
+          "non_claims": [
+            "clamp role does not assert closure"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "upper_clamp",
+          "support_fraction": 0.057861328125,
+          "support_pixels": 948
+        },
+        {
+          "descriptor_id": "positive_upper_shell",
+          "descriptor_kind": "basin_descriptor",
+          "expected_diagnostics": [
+            "upper_clamp_overlap"
+          ],
+          "landscape_primitive_ref": "upper_shell",
+          "landscape_primitive_type": "basin",
+          "non_claims": [
+            "support shell is not a semantic target"
+          ],
+          "proxy_status": "computed_from_compiled_primitive_support",
+          "role": "support_shell",
+          "support_fraction": 0.0155029296875,
+          "support_pixels": 254
+        }
+      ],
+      "descriptor_status": "defined_not_authoritative",
+      "expected_diagnostics": [
+        "basin_compatibility_proxy",
+        "core_curvature_proxy",
+        "core_readback_flux",
+        "effective_support_by_region",
+        "left_inlet_flux",
+        "lower_clamp_overlap",
+        "readback_flux_by_corridor",
+        "right_outlet_flux",
+        "upper_clamp_overlap"
+      ],
+      "lowering_status": "descriptor_attached_precondition_only",
+      "non_claims": [
+        "clamp role does not assert closure",
+        "corridor role does not assert solved flux or transfer success",
+        "corridor-connected source structure does not prove semantic transfer or continuation",
+        "descriptor roles are source preconditions, not evidence of semantic transfer",
+        "high-flux relaxation windows remain runtime observations requiring audit",
+        "inlet role does not assert measured inflow",
+        "outlet role does not assert measured outflow",
+        "reservoir role does not assert measured transfer",
+        "routing core role is not a solved continuation event",
+        "support shell is not a semantic target",
+        "target role does not assert transfer success"
+      ],
+      "region_role_count": 4,
+      "source_authority": false,
+      "transport_corridor_descriptor_count": 1
+    }
+  },
+  "representation_adequacy_version": "1.0.0",
+  "requested_artifacts": [
+    "basin_assignment_seed_report",
+    "compatibility_hints_report",
+    "effective_measure_proxy_report",
+    "geometry_summary_report",
+    "rich_region_descriptor_report"
+  ],
+  "required_diagnostic_channels_emitted": true,
+  "schema_id": "p26_compiled_field_adequacy_report_v1",
+  "schema_version": "1.0.0",
+  "semantic_authority": "explicit_enrichment",
+  "source_adequacy_contract_ref": "experiments/configs/p26_source_adequacy_contract_canonical_bundle_v1.json",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "source_semantics_mode": "kernel_plus_pde_extension",
+  "spec_path": "configs/landscapes/p26-spindle-transfer-mediation.json",
+  "spec_sha256": "3a822518b878a327d2b270ea18df889a5bb493e4c64acf85b58a730b05232332",
+  "translation_mode": "explicit_enrichment"
+}

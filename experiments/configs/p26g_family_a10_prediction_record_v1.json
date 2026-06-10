@@ -1,0 +1,69 @@
+{
+  "schema_name": "P26GFamilyA10PredictionRecord",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_29j",
+  "record_id": "p26g_family_a10_prediction_record_v1",
+  "purpose": "Define the A10 basin-ecology candidate from the A9 near miss using a phenomenology-first interpretation of daughter robustness.",
+  "derivation_inputs": {
+    "a9_probe_summary_ref": "experiments/configs/p26g_family_a9_seed2703_probe_summary_v1.json",
+    "a9_full_screen_summary_ref": "experiments/configs/p26g_family_a9_positive_robustness_screen_summary_v1.json",
+    "a8_static_review_ref": "experiments/configs/p26g_family_a8_static_review_v1.json"
+  },
+  "observed_pressure": {
+    "a9_success": "A9 repaired seed 2703 across -2.5%, baseline, and +5%, supporting the counterpart-buffer hypothesis.",
+    "a9_failure": "A9 full positive-only screen failed -2.5% seed 2701 with event/action/split all zero.",
+    "phenomenological_inference": "The daughter should be modeled less as a point anchor plus corridor and more as a local basin ecology: identity anchor, inner action buffer, off-axis counterpart support, and outer reserve shoulders."
+  },
+  "candidate": {
+    "candidate_id": "a10_basin_ecology",
+    "source_ref": "configs/landscapes/p26g-family-a10-basin-ecology-routeb-positive-v1.json",
+    "parent": "a9_counterpart_buffered_relief",
+    "kept_from_a9": [
+      "A5 relief bands",
+      "softened inner daughter buffers",
+      "off-axis counterpart buffers",
+      "A4/A5 central soft separatrix",
+      "A4/A5 daughter anchors"
+    ],
+    "added_outer_reserve_shoulders": [
+      {
+        "name": "left_upper_outer_reserve_shoulder",
+        "center": [0.294, 0.43],
+        "radius": 0.026,
+        "coherence": 0.935
+      },
+      {
+        "name": "left_lower_outer_reserve_shoulder",
+        "center": [0.294, 0.57],
+        "radius": 0.026,
+        "coherence": 0.935
+      },
+      {
+        "name": "right_upper_outer_reserve_shoulder",
+        "center": [0.706, 0.43],
+        "radius": 0.026,
+        "coherence": 0.935
+      },
+      {
+        "name": "right_lower_outer_reserve_shoulder",
+        "center": [0.706, 0.57],
+        "radius": 0.026,
+        "coherence": 0.935
+      }
+    ],
+    "semantic_boundary": "Outer reserve shoulders are local reserve support inside the two daughter regions; they are not additional daughter identities or third/fourth event targets."
+  },
+  "prediction": {
+    "primary_expected_effect": "Restore -2.5% seed-2701 event/action/split by giving each daughter an outer reserve shoulder while preserving the A9 seed-2703 counterpart-buffer improvement.",
+    "probe_seed": 2701,
+    "probe_acceptance": "For seed 2701, all three perturbations (-2.5%, baseline, +5%) should have nonzero event/action/split fractions at 600 steps.",
+    "failure_risk": "Outer reserve shoulders may overload or fragment baseline/positive-loading behavior; a pass on seed 2701 still requires full all-seed screening."
+  },
+  "scope_boundary": {
+    "positive_lane_only_initial_probe": true,
+    "detector_or_solver_changed": false,
+    "claim_upgrade_allowed": false,
+    "step30_pass_claimable_from_29j_alone": false
+  }
+}

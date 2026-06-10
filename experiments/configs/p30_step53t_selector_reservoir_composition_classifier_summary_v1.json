@@ -1,0 +1,132 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "composition_rows_classified": true,
+    "source_53s_expected_class": true,
+    "source_53s_loaded": true,
+    "thresholds_defined": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 53T classifies the selector-reservoir composition.\n\n53S showed that release rows are not selected by near-carrier presence alone.\nThey are selected by near-carrier presence plus a stronger pre-domain support\nreservoir. Support alone is also insufficient, because late-without-release\nrows can carry support without near-carrier coupling. The candidate is a\ncomposition, not a single scalar.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "composition_rows": [
+      {
+        "composition_class": "near_and_reservoir_release_row",
+        "has_near": true,
+        "has_reservoir": true,
+        "label": "selector_plus_release",
+        "near_threshold": 0.02452361283940263,
+        "reservoir_threshold": 0.45672936737537384,
+        "seed": 2741,
+        "step120_support_fraction": 0.5177980661392212,
+        "step140_near_fraction": 0.0644281804561615
+      },
+      {
+        "composition_class": "near_and_reservoir_release_row",
+        "has_near": true,
+        "has_reservoir": true,
+        "label": "selector_plus_release",
+        "near_threshold": 0.02452361283940263,
+        "reservoir_threshold": 0.45672936737537384,
+        "seed": 2742,
+        "step120_support_fraction": 0.5209908485412598,
+        "step140_near_fraction": 0.04825548455119133
+      },
+      {
+        "composition_class": "neither_near_nor_reservoir",
+        "has_near": false,
+        "has_reservoir": false,
+        "label": "non_release",
+        "near_threshold": 0.02452361283940263,
+        "reservoir_threshold": 0.45672936737537384,
+        "seed": 2743,
+        "step120_support_fraction": 0.024571871384978294,
+        "step140_near_fraction": 0.0
+      },
+      {
+        "composition_class": "neither_near_nor_reservoir",
+        "has_near": false,
+        "has_reservoir": false,
+        "label": "non_release",
+        "near_threshold": 0.02452361283940263,
+        "reservoir_threshold": 0.45672936737537384,
+        "seed": 2744,
+        "step120_support_fraction": 0.1850135326385498,
+        "step140_near_fraction": 0.0
+      },
+      {
+        "composition_class": "reservoir_without_near",
+        "has_near": false,
+        "has_reservoir": true,
+        "label": "late_without_release",
+        "near_threshold": 0.02452361283940263,
+        "reservoir_threshold": 0.45672936737537384,
+        "seed": 2745,
+        "step120_support_fraction": 0.566620409488678,
+        "step140_near_fraction": 0.0007917411276139319
+      },
+      {
+        "composition_class": "near_without_reservoir",
+        "has_near": true,
+        "has_reservoir": false,
+        "label": "selector_without_release",
+        "near_threshold": 0.02452361283940263,
+        "reservoir_threshold": 0.45672936737537384,
+        "seed": 2746,
+        "step120_support_fraction": 0.3956606686115265,
+        "step140_near_fraction": 0.027506772428750992
+      },
+      {
+        "composition_class": "neither_near_nor_reservoir",
+        "has_near": false,
+        "has_reservoir": false,
+        "label": "late_without_release",
+        "near_threshold": 0.02452361283940263,
+        "reservoir_threshold": 0.45672936737537384,
+        "seed": 2747,
+        "step120_support_fraction": 0.44580668210983276,
+        "step140_near_fraction": 0.014677976258099079
+      },
+      {
+        "composition_class": "near_without_reservoir",
+        "has_near": true,
+        "has_reservoir": false,
+        "label": "selector_without_release",
+        "near_threshold": 0.02452361283940263,
+        "reservoir_threshold": 0.45672936737537384,
+        "seed": 2748,
+        "step120_support_fraction": 0.3705492317676544,
+        "step140_near_fraction": 0.03333497419953346
+      }
+    ],
+    "interpretation": "The release condition is a two-component composition. Near-carrier presence supplies the selector; the support reservoir supplies releasable body. Rows with one component but not the other do not produce the strict transport-release boundary.",
+    "near_threshold": 0.02452361283940263,
+    "next_step": {
+      "mode": "analysis_only_first",
+      "purpose": "Decide whether the selector-reservoir composition is available enough to pursue as native generator evidence, or whether Step 53 should close as a rare composition diagnostic.",
+      "step_id": "53U",
+      "title": "Composition Availability and Naturalization Boundary"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "selector_reservoir_composition_selects_release_small_n",
+    "reservoir_threshold": 0.45672936737537384
+  },
+  "schema_name": "P30Step53TSelectorReservoirCompositionClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53p_summary": "outputs/p30/step53p-pre-domain-near-carrier-availability-gate-v1/p30_step53p_pre_domain_near_carrier_availability_gate_summary.json",
+    "source_53s_summary": "outputs/p30/step53s-domain-release-precursor-audit-v1/p30_step53s_domain_release_precursor_audit_summary.json"
+  },
+  "verdict": "step53t_selector_reservoir_composition_selects_release_small_n_non_promoting"
+}

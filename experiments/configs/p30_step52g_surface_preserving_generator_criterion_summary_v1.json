@@ -1,0 +1,101 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "current_generator_rejected_before_panel": true,
+    "existing_ca1_precursor_acknowledged": true,
+    "no_next_cuda_without_preservation_gate": true,
+    "source_52b_loaded": true,
+    "source_52e_loaded": true,
+    "source_52f_loaded": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 52G defines the criterion that prevents Step 52 from becoming another\nlocal optimization branch.\n\n52B found an existing CA1 precursor: a baseline bridge where split-neighborhood\nfield support and selector score are both present but not yet a CA2 aligned\ncandidate. 52E then tested one fixed body-retention generator. 52F showed that\nthe generator did not preserve the component surface; it ejected the classified\nsurface into an early field-rich, selector-weak state.\n\nTherefore the next method object is not \"tune retention until it passes.\" A\ncandidate generator must first preserve the surface whose function it claims to\nnaturalize. Only then can a later CUDA step ask whether it lifts that surface.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "component_availability_context": {
+      "baseline_ca1_cells_in_52e": 1,
+      "existing_highest_rung": "CA1_two_component_coavailability",
+      "retention_ca1_cells_in_52e": 0,
+      "retention_ca2_cells_in_52e": 0
+    },
+    "current_generator_class": "SP0_surface_ejecting_support",
+    "method_decision": "Do not run a broader phase-retention CUDA panel. The current generator is SP0. The next step must either define a different surface-preserving generator or return to existing rows to identify what naturally preserved CA1 before it was perturbed.",
+    "next_step": {
+      "mode": "analysis_only_generator_reframing",
+      "purpose": "Use the SP ladder to define a generator that preserves the existing bridge before attempting lift.",
+      "step_id": "52H",
+      "title": "CA1-Preserving Generator Reframing"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning"
+    ],
+    "overall_class": "surface_preserving_generator_criterion_defined_current_retention_rejected",
+    "surface_preservation_criterion": [
+      {
+        "criterion_id": "preserve_existing_ca1_bridge",
+        "current_52e_status": "failed",
+        "definition": "The generator must retain the existing CA1 bridge cell or an explicitly equivalent near-field/selector bridge."
+      },
+      {
+        "criterion_id": "preserve_mature_selector_surface",
+        "current_52e_status": "failed",
+        "definition": "The classified surface must remain present in the mature/non-resolved selector window rather than being compressed into an early field dump."
+      },
+      {
+        "criterion_id": "add_before_optimize",
+        "current_52e_status": "failed",
+        "definition": "A lift is meaningful only if it adds CA2 or alignment while preserving CA1; losing CA1 and adding early field focus is not progress."
+      },
+      {
+        "criterion_id": "no_probe_or_feedback_substitution",
+        "current_52e_status": "passed",
+        "definition": "The generator must remain a native prepare-regime change, not a local C/polarity probe, split feedback, or post-split delta."
+      },
+      {
+        "criterion_id": "fixed_small_validation_before_panel",
+        "current_52e_status": "passed",
+        "definition": "Only a fixed small contrast is allowed until the preservation criterion passes; no broad CUDA panel is justified."
+      }
+    ],
+    "surface_preservation_ladder": [
+      {
+        "definition": "Support changes the classified surface before the intended component can mature.",
+        "name": "surface_ejecting_support",
+        "rung": "SP0"
+      },
+      {
+        "definition": "Support preserves the existing bridge/surface but does not lift it.",
+        "name": "surface_preserving_support",
+        "rung": "SP1"
+      },
+      {
+        "definition": "Support preserves CA1 and adds a missing component in the same phase window.",
+        "name": "surface_lifting_support",
+        "rung": "SP2"
+      },
+      {
+        "definition": "Support preserves the surface and produces a CA2/CA3 candidate without explicit probe support.",
+        "name": "aligned_component_availability_candidate",
+        "rung": "SP3"
+      },
+      {
+        "definition": "The regime repeatedly regenerates the preserved/lifted surface across independent starts.",
+        "name": "recurrent_surface_generation",
+        "rung": "SP4"
+      }
+    ]
+  },
+  "schema_name": "P30Step52GSurfacePreservingGeneratorCriterionSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_52b_summary": "outputs/p30/step52b-existing-component-retention-acceleration-audit-v1/p30_step52b_existing_component_retention_acceleration_audit_summary.json",
+    "source_52e_summary": "outputs/p30/step52e-fixed-phase-retention-contrast-v1/p30_step52e_fixed_phase_retention_contrast_summary.json",
+    "source_52f_summary": "outputs/p30/step52f-fixed-contrast-outcome-classifier-v1/p30_step52f_fixed_contrast_outcome_classifier_summary.json"
+  },
+  "verdict": "step52g_surface_preserving_generator_criterion_defined_current_retention_rejected_non_promoting"
+}

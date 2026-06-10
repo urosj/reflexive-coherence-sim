@@ -1,0 +1,115 @@
+{
+  "schema_id": "p23_import_plan_v1",
+  "plan_id": "p23_import_plan_v1_example",
+  "scope": {
+    "lane": "explore_only",
+    "non_promotion": true,
+    "request_claim_lane": false,
+    "phase": "p23_p0_baseline_import_lock"
+  },
+  "required_decisive_roots": [
+    "outputs/p22/S141-e080-i17-appendixje-j7-conservation-observer-2026-03-23-r2",
+    "outputs/p22/S150-e083-i17-appendixje-j7-conservation-observer-1000steps-2026-03-24-r1",
+    "outputs/p22/S151-e083-i17-appendixje-j-identity-impact-1000steps-2026-03-24-r1",
+    "outputs/p22/S152-e083-i17-appendixje-readback-split-vs-nosplit-1000steps-2026-03-24-r1"
+  ],
+  "required_coverage_tags": [
+    "strong_split_feedback_lane",
+    "stability_long_horizon_lane",
+    "identity_impact_sidecar",
+    "readback_sidecar",
+    "geometry_change_no_identity_path"
+  ],
+  "imports": [
+    {
+      "row_id": "s141_cell1_execute_r1",
+      "source_root": "outputs/p22/S141-e080-i17-appendixje-j7-conservation-observer-2026-03-23-r2",
+      "source_paper_stage": "paper22_appendix_j7",
+      "eligible_for_p23_import": true,
+      "source_summary_relpath": "reports/p22_j7_conservation_observer_closure_summary_v1.json",
+      "source_rows_relpath": "reports/p22_j7_conservation_observer_closure_rows_v1.json",
+      "source_case_name": "execute_cell1_r1_700",
+      "source_row_name": "execute_cell1_r1_700",
+      "authoritative_case": true,
+      "non_authoritative_probe_case": false,
+      "coverage_tags": [
+        "strong_split_feedback_lane",
+        "identity_impact_sidecar",
+        "readback_sidecar",
+        "geometry_change_no_identity_path"
+      ],
+      "replay_horizon_steps": 700,
+      "imported_witness_surfaces_available": true,
+      "imported_activation_metadata_available": true,
+      "imported_sidecars": [
+        {
+          "kind": "identity_impact",
+          "path": "outputs/p22/S151-e083-i17-appendixje-j-identity-impact-1000steps-2026-03-24-r1/reports/p22_j_identity_impact_summary_v1.json",
+          "required": true
+        },
+        {
+          "kind": "readback_split_vs_nosplit",
+          "path": "outputs/p22/S152-e083-i17-appendixje-readback-split-vs-nosplit-1000steps-2026-03-24-r1/reports/p22_j_readback_split_vs_nosplit_analysis_summary_v1.json",
+          "required": true
+        }
+      ]
+    },
+    {
+      "row_id": "s141_cell4_execute_r1",
+      "source_root": "outputs/p22/S141-e080-i17-appendixje-j7-conservation-observer-2026-03-23-r2",
+      "source_paper_stage": "paper22_appendix_j7",
+      "eligible_for_p23_import": true,
+      "source_summary_relpath": "reports/p22_j7_conservation_observer_closure_summary_v1.json",
+      "source_rows_relpath": "reports/p22_j7_conservation_observer_closure_rows_v1.json",
+      "source_case_name": "execute_cell4_r1_700",
+      "source_row_name": "execute_cell4_r1_700",
+      "authoritative_case": true,
+      "non_authoritative_probe_case": false,
+      "coverage_tags": [
+        "strong_split_feedback_lane"
+      ],
+      "replay_horizon_steps": 700,
+      "imported_witness_surfaces_available": true,
+      "imported_activation_metadata_available": true,
+      "imported_sidecars": []
+    },
+    {
+      "row_id": "s150_cell1_prepare",
+      "source_root": "outputs/p22/S150-e083-i17-appendixje-j7-conservation-observer-1000steps-2026-03-24-r1",
+      "source_paper_stage": "paper22_appendix_j7_prepare_control",
+      "eligible_for_p23_import": true,
+      "source_summary_relpath": "reports/p22_j7_conservation_observer_closure_summary_v1.json",
+      "source_rows_relpath": "reports/p22_j7_conservation_observer_closure_rows_v1.json",
+      "source_case_name": "prepare_cell1_700",
+      "source_row_name": "prepare_cell1_700",
+      "authoritative_case": true,
+      "non_authoritative_probe_case": false,
+      "coverage_tags": [
+        "stability_long_horizon_lane"
+      ],
+      "replay_horizon_steps": 1000,
+      "imported_witness_surfaces_available": true,
+      "imported_activation_metadata_available": true,
+      "imported_sidecars": []
+    },
+    {
+      "row_id": "s150_negative_control_execute",
+      "source_root": "outputs/p22/S150-e083-i17-appendixje-j7-conservation-observer-1000steps-2026-03-24-r1",
+      "source_paper_stage": "paper22_appendix_j7_negative_control",
+      "eligible_for_p23_import": true,
+      "source_summary_relpath": "reports/p22_j7_conservation_observer_closure_summary_v1.json",
+      "source_rows_relpath": "reports/p22_j7_conservation_observer_closure_rows_v1.json",
+      "source_case_name": "execute_negative_control_long_700",
+      "source_row_name": "execute_negative_control_long_700",
+      "authoritative_case": false,
+      "non_authoritative_probe_case": true,
+      "coverage_tags": [
+        "negative_control_lane"
+      ],
+      "replay_horizon_steps": 1000,
+      "imported_witness_surfaces_available": true,
+      "imported_activation_metadata_available": true,
+      "imported_sidecars": []
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "aggregate": {
+    "boundary_class_counts": {
+      "control_no_source_pair_relation": 2,
+      "earliest_observed_loss_at_candidate_time_c_restart_readback": 2
+    },
+    "claim_boundary": "Step 49ZA can locate the earliest observed loss in recorded metrics, but it cannot separate exported-checkpoint representation from immediate C-restart dynamics without a checkpoint-local pair audit.",
+    "control_rows_without_source_pair_relation": 2,
+    "row_count": 4,
+    "selection_role_counts": {
+      "lineage_aware_inherited_selector_like_candidate": 2,
+      "premature_lineage_early_polarity_control": 2
+    },
+    "source_pair_boundary_class_counts": {
+      "earliest_observed_loss_at_candidate_time_c_restart_readback": 2
+    },
+    "source_pair_c_restart_principal_lobe_separation_median": 1.7087259929431002,
+    "source_pair_relation_rows": 2,
+    "source_pair_rows_with_c_restart_pair_readable_proxy": 0,
+    "source_pair_rows_with_no_feedback_execute_reached": 2,
+    "source_pair_rows_with_split_feedback_pair_relation": 0,
+    "source_pair_rows_with_split_feedback_single_bipolar": 2,
+    "stage_relation_counts": {
+      "candidate_time_c_restart_49x": {
+        "early_polarity_without_pair_relation_readback": 4
+      },
+      "second_generation_no_feedback_execute_49y": {
+        "execute_event_reached_geometry_unclassified": 4
+      },
+      "source_feedback_49r": {
+        "no_source_pair_relation": 2,
+        "pair_relation_observed": 2
+      },
+      "split_feedback_readback_49y_49z": {
+        "pair_relation_absent_single_bipolar_scar": 2,
+        "pair_relation_absent_unresolved_scar": 2
+      }
+    }
+  },
+  "claim_boundary": {
+    "classification_only": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_native_recurrent_execute_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "paper_30_extension_only": true,
+    "simulator_v22_unchanged": true,
+    "summary": "P30 diagnostic only; classification-only source-to-staged boundary audit. No CUDA, no v22 modification, no native recurrent execution, no recurrent polarity generation, no identity, abundance, basin, learning, collapse, or reproduction claim is promoted."
+  },
+  "classification": {
+    "checkpoint_local_pair_audit_needed": true,
+    "earliest_observed_loss_boundary": "earliest_observed_loss_at_staged_c_restart_readback",
+    "recurrent_polarity_generation_observed": false,
+    "result_interpretation": "Step 49ZA compares the matched 49R -> 49X -> 49Y/49Z chain. 2 source rows carried pair-like geometry before staged C restart. 0 / 2 of those source-pair rows had a pair-readable proxy in the immediate candidate-time C restart/readback classifier. 2 / 2 reached the second-generation no-feedback execute event, but that leg has telemetry only and no independent endpoint pair-geometry classifier. 0 / 2 recovered pair-like geometry under split-feedback readback; 2 / 2 became single-bipolar scars instead. Under the current recorded metrics, the earliest observed loss of the source pair relation is therefore the candidate-time C restart/readback boundary. The stronger boundary is not 'the checkpoint contains no pair relation'; it is 'the first readable staged row after C-only restart no longer presents the pair relation to the current classifier.'",
+    "source_pair_relation_preserved_to_c_restart_readback": false,
+    "source_pair_relation_recovered_at_split_feedback": false
+  },
+  "date": "2026-05-26",
+  "intro": "Step 49ZA follows from 49Z.\n\n49Z showed that the 49Y staged execute result is a lineage-linked scar-class\nsplit, not pair multiplication:\n\n  source pair-like mature lineage\n  -> staged C execute\n  -> resolved single-bipolar scar\n\n  premature early polarity\n  -> staged C execute\n  -> unresolved polarity scar\n\nStep 49ZA asks where the source pair relation is lost. It compares matched\nartifacts across the available chain:\n\n  source feedback geometry from 49R,\n  candidate-time C restart/readback from 49V/49X,\n  second-generation no-feedback execute telemetry from 49Y,\n  split-feedback geometry readback from 49Y/49Z.\n\nThis is classification-only. It does not run CUDA and does not change\nsimulation-v22-cuda.py. It can locate the earliest observed loss boundary under\nthe current recorded metrics; it cannot prove absence inside the exported C\ncheckpoint unless a checkpoint-local pair audit is added later.\n",
+  "method": {
+    "cuda_dispatched": false,
+    "mode": "classification_only_source_to_staged_pair_relation_boundary",
+    "resolved_separation_threshold": 4.0,
+    "simulator_v22_modified": false,
+    "source_steps": [
+      "49R",
+      "49V",
+      "49X",
+      "49Y",
+      "49Z"
+    ]
+  },
+  "next_recommended_step": "If a stronger boundary is needed, run a checkpoint-local or no-feedback endpoint pair audit: classify the exported candidate-time C checkpoint and the matched no-feedback execute endpoint with the same local-pair geometry classifier. Otherwise treat the pair relation as lost at the staged C restart readback boundary under current metrics and redesign the staged object around preserving or regenerating pair structure.",
+  "post_result_classification": {
+    "automatic_classification_layer": {
+      "class": "automatic_post_result_classification_layer",
+      "integrated": true
+    },
+    "c_restart_boundary": {
+      "c_restart_pair_readable_rows": 0,
+      "class": "pair_relation_not_readable_at_c_restart",
+      "source_pair_rows": 2
+    },
+    "claim_boundary": {
+      "class": "checkpoint_local_pair_audit_needed_for_stronger_boundary",
+      "native_recurrent_execute_promoted": false,
+      "recurrent_polarity_generation_promoted": false
+    },
+    "execute_boundary": {
+      "class": "execute_event_reached_geometry_unclassified",
+      "source_pair_execute_rows": 2
+    },
+    "loss_boundary": {
+      "class": "earliest_observed_loss_at_staged_c_restart_readback"
+    },
+    "source_pair_relation": {
+      "class": "source_pair_relation_observed",
+      "rows": 2
+    },
+    "split_feedback_boundary": {
+      "class": "split_feedback_does_not_recover_pair_relation",
+      "source_pair_rows": 2,
+      "split_feedback_pair_rows": 0,
+      "split_feedback_single_bipolar_rows": 2
+    }
+  },
+  "schema_name": "P30Step49ZAPairRelationLossBoundaryClassifierSummary",
+  "schema_version": "1.0.0",
+  "sources": {
+    "source_49r_outcomes": "outputs/p30/step49r-reproduction-selector-availability-expansion-v1/p30_step49r_reproduction_selector_availability_expansion_outcome_rows.jsonl",
+    "source_49v_g2_manifest": "outputs/p30/step49v-candidate-time-c-staging-audit-v1/generation2_candidate_time_prepare/p30_step49v_generation2_candidate_time_prepare_manifest.json",
+    "source_49x_rows": "outputs/p30/step49x-early-polarity-c-restart-classifier-v1/p30_step49x_early_polarity_c_restart_classifier_classified_rows.jsonl",
+    "source_49y_no_feedback": "outputs/p30/step49y-lineage-aware-second-generation-execute-validation-v1/no_feedback_execute/p30_step49y_no_feedback_execute_row_execute_audit.jsonl",
+    "source_49z_rows": "outputs/p30/step49z-scar-class-split-classifier-v1/p30_step49z_scar_class_split_classifier_classified_rows.jsonl"
+  },
+  "status": "completed_classification_only_no_cuda",
+  "verdict": "step49za_pair_relation_earliest_observed_loss_at_staged_c_restart_readback_non_promoting"
+}

@@ -1,0 +1,236 @@
+{
+  "schema_id": "p26_rich_region_descriptor_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "descriptor_bundle_id": "p26g_family_a_rich_region_descriptor_positive_v1",
+  "landscape_ref": {
+    "landscape_id": "p26g_family_a_routeb_stabilized_positive",
+    "landscape_path": "configs/landscapes/p26g-family-a-routeb-stabilized-positive-v1.json",
+    "landscape_sha256": "6caaa2658de4b8a0ff7b0102532aeed23129d34fe536cc499947bcfe61a79247"
+  },
+  "source_bundle_id": "p26g_claim_upgrade_family_a_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26g_family_a_same_seed_comparator_bundle_v1",
+  "authorability_gate": {
+    "authorability_check_ref": "experiments/configs/p26_authorability_check_canonical_bundle_v1.json",
+    "authorability_check_schema_id": "p26_authorability_check_v1",
+    "authorability_check_schema_version": "1.0.0",
+    "authorability_outcome": "existing_structure_sufficient",
+    "promotion_allowed": false,
+    "source_authority": false
+  },
+  "descriptor_status": "defined_not_authoritative",
+  "translation_contract": {
+    "source_semantics_mode": "kernel_plus_pde_extension",
+    "translation_mode": "explicit_enrichment",
+    "lowering_lane": "pde_native",
+    "semantic_authority": "explicit_enrichment",
+    "descriptor_lowering_required": true,
+    "fail_closed": true
+  },
+  "forbidden_source_payloads": {
+    "solved_gradients": false,
+    "solved_hessians": false,
+    "solved_fluxes": false,
+    "runtime_event_counts": false,
+    "evolved_basin_assignments": false,
+    "event_success_labels": false
+  },
+  "bundle_non_claims": [
+    "Family A descriptors describe authored source geometry and initialized support expectations only.",
+    "Descriptors do not claim collapse, transfer, spark, or graph-equivalent semantics."
+  ],
+  "basin_descriptors": [
+    {
+      "descriptor_id": "family_a_parent_shell",
+      "landscape_primitive_ref": "parent_spindle_shell",
+      "basin_role": "support_shell",
+      "claim_relevance": "descriptive",
+      "compatibility_class": "routeb_parent_shell",
+      "confinement_intent": {
+        "axis_roles": ["east_west", "north_south"],
+        "open_axes": ["east_west"],
+        "constrained_axes": ["north_south"],
+        "support_bias": "routeb_parent_support",
+        "barrier_bias": "vertical_confinement_shell",
+        "qualitative_strength": "moderate"
+      },
+      "curvature_intent": {
+        "class": "stable_interior",
+        "weak_axis_role": "east_west",
+        "stable_axis_roles": ["north_south"],
+        "ordering": "parent shell supports daughter occupancy while retaining north/south confinement"
+      },
+      "transport_affordances": ["support_context"],
+      "expected_diagnostics": ["effective_support_by_region", "daughter_support_occupancy"],
+      "non_claims": ["parent shell support is not a continuation event"]
+    },
+    {
+      "descriptor_id": "family_a_left_daughter",
+      "landscape_primitive_ref": "left_daughter_support",
+      "basin_role": "branch_candidate",
+      "claim_relevance": "candidate_continuation_support",
+      "compatibility_class": "routeb_daughter_pair",
+      "confinement_intent": {
+        "axis_roles": ["east_west", "north_south"],
+        "open_axes": ["east_west"],
+        "constrained_axes": ["north_south"],
+        "support_bias": "left_daughter_occupancy",
+        "barrier_bias": "north_south_shell",
+        "qualitative_strength": "strong"
+      },
+      "curvature_intent": {
+        "class": "stable_interior",
+        "weak_axis_role": "east_west",
+        "stable_axis_roles": ["north_south"],
+        "ordering": "daughter support remains stable relative to central separatrix"
+      },
+      "transport_affordances": ["candidate_branch", "left_anchor_support"],
+      "expected_diagnostics": ["effective_support_by_region", "left_daughter_occupancy"],
+      "non_claims": ["daughter support is not formal branch semantics"]
+    },
+    {
+      "descriptor_id": "family_a_right_daughter",
+      "landscape_primitive_ref": "right_daughter_support",
+      "basin_role": "branch_candidate",
+      "claim_relevance": "candidate_continuation_support",
+      "compatibility_class": "routeb_daughter_pair",
+      "confinement_intent": {
+        "axis_roles": ["east_west", "north_south"],
+        "open_axes": ["east_west"],
+        "constrained_axes": ["north_south"],
+        "support_bias": "right_daughter_occupancy",
+        "barrier_bias": "north_south_shell",
+        "qualitative_strength": "strong"
+      },
+      "curvature_intent": {
+        "class": "stable_interior",
+        "weak_axis_role": "east_west",
+        "stable_axis_roles": ["north_south"],
+        "ordering": "daughter support remains stable relative to central separatrix"
+      },
+      "transport_affordances": ["candidate_branch", "right_anchor_support"],
+      "expected_diagnostics": ["effective_support_by_region", "right_daughter_occupancy"],
+      "non_claims": ["daughter support is not formal branch semantics"]
+    },
+    {
+      "descriptor_id": "family_a_left_anchor",
+      "landscape_primitive_ref": "left_daughter_anchor",
+      "basin_role": "candidate_target",
+      "claim_relevance": "candidate_continuation_support",
+      "compatibility_class": "routeb_anchor_pair",
+      "confinement_intent": {
+        "axis_roles": ["east_west", "north_south"],
+        "open_axes": ["east_west"],
+        "constrained_axes": ["north_south"],
+        "support_bias": "left_anchor_loading",
+        "barrier_bias": "daughter_boundary",
+        "qualitative_strength": "strong"
+      },
+      "curvature_intent": {
+        "class": "stable_interior",
+        "weak_axis_role": "east_west",
+        "stable_axis_roles": ["north_south"],
+        "ordering": "anchor is a loading support, not a solved target"
+      },
+      "transport_affordances": ["readback_anchor"],
+      "expected_diagnostics": ["left_anchor_occupancy"],
+      "non_claims": ["anchor occupancy is not commitment"]
+    },
+    {
+      "descriptor_id": "family_a_right_anchor",
+      "landscape_primitive_ref": "right_daughter_anchor",
+      "basin_role": "candidate_target",
+      "claim_relevance": "candidate_continuation_support",
+      "compatibility_class": "routeb_anchor_pair",
+      "confinement_intent": {
+        "axis_roles": ["east_west", "north_south"],
+        "open_axes": ["east_west"],
+        "constrained_axes": ["north_south"],
+        "support_bias": "right_anchor_loading",
+        "barrier_bias": "daughter_boundary",
+        "qualitative_strength": "strong"
+      },
+      "curvature_intent": {
+        "class": "stable_interior",
+        "weak_axis_role": "east_west",
+        "stable_axis_roles": ["north_south"],
+        "ordering": "anchor is a loading support, not a solved target"
+      },
+      "transport_affordances": ["readback_anchor"],
+      "expected_diagnostics": ["right_anchor_occupancy"],
+      "non_claims": ["anchor occupancy is not commitment"]
+    }
+  ],
+  "region_roles": [
+    {
+      "role_id": "family_a_central_separatrix_role",
+      "landscape_primitive_ref": "central_soft_separatrix",
+      "region_kind": "separatrix_band",
+      "region_role": "separatrix",
+      "attachment_refs": ["family_a_left_daughter", "family_a_right_daughter"],
+      "transport_role": "soft_separator",
+      "interface_role": "left_right_daughter_interface",
+      "expected_diagnostics": ["central_separatrix_occupancy", "readback_flux_by_corridor"],
+      "non_claims": ["soft separatrix does not assert split execution"]
+    },
+    {
+      "role_id": "family_a_upper_relief_role",
+      "landscape_primitive_ref": "upper_relief_band",
+      "region_kind": "valley_corridor",
+      "region_role": "weak_bridge",
+      "attachment_refs": ["family_a_left_daughter", "family_a_right_daughter"],
+      "transport_role": "upper_relief",
+      "interface_role": "north_relief_band",
+      "expected_diagnostics": ["upper_relief_overlap"],
+      "non_claims": ["relief band does not assert transfer"]
+    },
+    {
+      "role_id": "family_a_lower_relief_role",
+      "landscape_primitive_ref": "lower_relief_band",
+      "region_kind": "valley_corridor",
+      "region_role": "weak_bridge",
+      "attachment_refs": ["family_a_left_daughter", "family_a_right_daughter"],
+      "transport_role": "lower_relief",
+      "interface_role": "south_relief_band",
+      "expected_diagnostics": ["lower_relief_overlap"],
+      "non_claims": ["relief band does not assert transfer"]
+    },
+    {
+      "role_id": "family_a_vertical_confinement_role",
+      "landscape_primitive_ref": "vertical_confinement_shell",
+      "region_kind": "ridge_sector",
+      "region_role": "pressure_boundary",
+      "attachment_refs": ["family_a_parent_shell"],
+      "transport_role": "guard",
+      "interface_role": "north_south_confinement",
+      "expected_diagnostics": ["confinement_shell_overlap"],
+      "non_claims": ["confinement is not a Paper-25 closure gate"]
+    }
+  ],
+  "transport_corridor_descriptors": [
+    {
+      "corridor_id": "family_a_routeb_soft_separatrix_corridor",
+      "source_region_ref": "family_a_left_daughter",
+      "target_region_ref": "family_a_right_daughter",
+      "corridor_role": "soft_separatrix_coupling",
+      "allowed_directionality": "bidirectional_source_geometry",
+      "permissive_axes": ["east_west"],
+      "constrained_axes": ["north_south"],
+      "attachment_mode": "daughter_separatrix_daughter",
+      "expected_flux_diagnostics": ["readback_flux_by_corridor", "central_separatrix_occupancy"],
+      "non_claims": ["corridor role does not assert measured continuation"]
+    }
+  ],
+  "compatibility_descriptors": [
+    {
+      "compatibility_id": "family_a_left_right_daughter_compatibility",
+      "source_basin_ref": "family_a_left_daughter",
+      "target_basin_ref": "family_a_right_daughter",
+      "compatibility_relation": "separatrix_separated",
+      "separating_region_refs": ["family_a_central_separatrix_role", "family_a_vertical_confinement_role"],
+      "expected_diagnostic_refs": ["basin_compatibility_proxy", "daughter_support_occupancy"],
+      "blocked_inference": "two-daughter source compatibility does not prove collapse, split, commitment, or semantic transfer"
+    }
+  ]
+}

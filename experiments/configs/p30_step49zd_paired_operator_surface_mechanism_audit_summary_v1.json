@@ -1,0 +1,237 @@
+{
+  "aggregate": {
+    "control_rows": 2,
+    "feedback_digest_rows": 4,
+    "operator_surface_class_counts": {
+      "control_vector_proxy_non_specific_under_same_feedback_surface": 2,
+      "source_pair_proxy_reinterpreted_by_scalar_restart_and_flux_feedback_surfaces": 2
+    },
+    "row_count": 4,
+    "source_pair_rows": 2,
+    "unique_coefficient_map_digest_count": 1,
+    "unique_daughter_footprint_digest_count": 4,
+    "unique_owner_mask_digest_count": 4
+  },
+  "claim_boundary": {
+    "classification_only": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_native_recurrent_execute_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "paper_30_extension_only": true,
+    "simulator_v22_unchanged": true,
+    "summary": "P30 diagnostic only; classification-only implementation and telemetry mechanism audit. No CUDA, no v22 modification, no native recurrent execution, no recurrent polarity generation, no identity, abundance, basin, learning, collapse, or reproduction claim is promoted."
+  },
+  "classification": {
+    "c_restart_channel_class": "c_initialized_scalar_only_restart_recomputes_operator_state",
+    "paired_operator_surface_class": "operator_surface_mismatch_explains_dual_boundary_reinterpretation",
+    "recurrent_polarity_generation_observed": false,
+    "result_interpretation": "49ZD explains why the two 49ZC observations are compatible. The staged C-restart channel is scalar-C initialized: the 49Y execute commands restore C0, turn flux hints off, and v22 initializes the metric/operator path again from that scalar C field. 4 / 4 no-feedback execute rows use --init-field-key C0. So the checkpoint can contain a scalar pair proxy without restoring the source delta-J pair relation as an operational object. The split-feedback channel then acts on a different representation: v22 builds a bounded coefficient map and multiplies Jx/Jy by it. The 49Y feedback hooks show 1 unique coefficient-map digest(s) across 4 rows, while owner/footprint digests can vary by row. That makes the existing split-feedback layer a global hashed flux-coefficient coupling, not a scalar-pair-targeted coupling. All 2 source rows therefore fit the same mechanism class: scalar pair proxy survives checkpoint storage, is re-read as early polarity at C restart, and becomes scar resolution under the current feedback coupling rather than pair preservation or multiplication.",
+    "split_feedback_channel_class": "global_hashed_flux_coefficient_feedback_not_scalar_pair_targeted"
+  },
+  "date": "2026-05-26",
+  "implementation_evidence": {
+    "c_restart_command_audit": {
+      "init_field_key_c0_count": 4,
+      "init_field_keys": [
+        "C0"
+      ],
+      "init_fields": [
+        "outputs/p30/step49v-candidate-time-c-staging-audit-v1/generation1_candidate_time_export/49v_candidate_time_export_49v_src02_49R_y3180_northcap46_seed2731_cand280_ba5ca695/native_c_checkpoints/v22-v22-seed-2731-nx-512-ny-512-steps-600/p29c-native-C-source-adaptive-homeostat-domain-nonlocal-on-closure-soft-seed2731-step280-declared_checkpoint-eeb66041.npz",
+        "outputs/p30/step49v-candidate-time-c-staging-audit-v1/generation1_candidate_time_export/49v_candidate_time_export_49v_src04_49R_y3180_northcap50_seed2733_cand210_8144242c/native_c_checkpoints/v22-v22-seed-2733-nx-512-ny-512-steps-600/p29c-native-C-source-adaptive-homeostat-domain-nonlocal-on-closure-soft-seed2733-step210-declared_checkpoint-eeb66041.npz",
+        "outputs/p30/step49v-candidate-time-c-staging-audit-v1/generation1_candidate_time_export/49v_candidate_time_export_49v_src05_49R_y3185_northcap50_seed2731_cand90_97fd7e8c/native_c_checkpoints/v22-v22-seed-2731-nx-512-ny-512-steps-600/p29c-native-C-source-adaptive-homeostat-domain-nonlocal-on-closure-soft-seed2731-step90-declared_checkpoint-eeb66041.npz"
+      ],
+      "init_flux_hints_off_count": 4,
+      "init_flux_hints_values": [
+        "off"
+      ],
+      "init_mode_field_count": 4,
+      "row_count": 4
+    },
+    "feedback_hook_digest_audit": {
+      "row_count": 4,
+      "unique_coefficient_map_digest_count": 1,
+      "unique_coefficient_map_digests": [
+        "e1c5f375fc7a19918e06e0a205194fef12051cb904715d9f7a96434a5d0c1650"
+      ],
+      "unique_daughter_footprint_digest_count": 4,
+      "unique_daughter_footprint_digests": [
+        "0018506ec4137105a01b5679763b987b3f253c22efb1f4ea4cb5f45709dd6fc8",
+        "618766d748eb0818099ec256d2ab937d15ba78a7d0245b8ce64cc658588a5e0f",
+        "6c927e71731b1419c2a9ae34d2c3d7002c19b61312923a2b179c338a425c0c16",
+        "c9d7fa62121c115ce3b3229e9a9580852daf7b2fdc8fa5cf72058d9da7a69807"
+      ],
+      "unique_owner_mask_digest_count": 4,
+      "unique_owner_mask_digests": [
+        "1554eb143cc89f5e71ca7547769a9dbcd6a5d248fa11af3f8e88779b6924c349",
+        "9a57533c803af278c4cd4bebbf39b169e0826131efcfbef7f56cdbe11ba8ec2f",
+        "dd915e370f04d7880c195d1515359a08f7c7629d00cfd05d4f7bb1ef2d3f70b2",
+        "ea4aff9221e48071e2569f24bb38dd8e63f63dd331f0ad443383b01df6de9b00"
+      ]
+    },
+    "sim_v22_pattern_evidence": {
+      "coefficient_map_basis": {
+        "hit_count": 1,
+        "hits": [
+          {
+            "line": 7169,
+            "text": "coefficient_map_basis = {"
+          }
+        ],
+        "pattern": "coefficient_map_basis = {",
+        "present": true
+      },
+      "compiled_field_loader": {
+        "hit_count": 1,
+        "hits": [
+          {
+            "line": 4683,
+            "text": "C, init_provenance, init_hints = load_compiled_init_field("
+          }
+        ],
+        "pattern": "load_compiled_init_field(",
+        "present": true
+      },
+      "feedback_coeff_neck": {
+        "hit_count": 1,
+        "hits": [
+          {
+            "line": 5912,
+            "text": "coeff = torch.clamp(1.0 - beta * neck_overlap, min=max(1e-6, 1.0 - beta), max=1.0)"
+          }
+        ],
+        "pattern": "coeff = torch.clamp(1.0 - beta * neck_overlap",
+        "present": true
+      },
+      "feedback_digest_seed": {
+        "hit_count": 1,
+        "hits": [
+          {
+            "line": 5954,
+            "text": "seed_digest=(coefficient_map_digest or owner_mask_digest or daughter_footprint_digest or packet_id),"
+          }
+        ],
+        "pattern": "seed_digest=(coefficient_map_digest or owner_mask_digest",
+        "present": true
+      },
+      "feedback_jx_multiplier": {
+        "hit_count": 1,
+        "hits": [
+          {
+            "line": 4124,
+            "text": "Jx = Jx * coeff_map_t"
+          }
+        ],
+        "pattern": "Jx = Jx * coeff_map_t",
+        "present": true
+      },
+      "feedback_jy_multiplier": {
+        "hit_count": 1,
+        "hits": [
+          {
+            "line": 4125,
+            "text": "Jy = Jy * coeff_map_t"
+          }
+        ],
+        "pattern": "Jy = Jy * coeff_map_t",
+        "present": true
+      },
+      "feedback_map_builder": {
+        "hit_count": 1,
+        "hits": [
+          {
+            "line": 5877,
+            "text": "def _build_split_feedback_maps("
+          }
+        ],
+        "pattern": "def _build_split_feedback_maps(",
+        "present": true
+      },
+      "metric_reinitialized_flat": {
+        "hit_count": 1,
+        "hits": [
+          {
+            "line": 4739,
+            "text": "g_xx = torch.ones_like(C)"
+          }
+        ],
+        "pattern": "g_xx = torch.ones_like(C)",
+        "present": true
+      },
+      "structured_mass_from_c0": {
+        "hit_count": 1,
+        "hits": [
+          {
+            "line": 4748,
+            "text": "structured_C0 = torch.clamp(C - coherence_bg_floor, min=0.0)"
+          }
+        ],
+        "pattern": "structured_C0 = torch.clamp(C - coherence_bg_floor",
+        "present": true
+      }
+    }
+  },
+  "intro": "Step 49ZD follows directly from 49ZC.\n\n49ZC classified a complementary dual-boundary reinterpretation:\n\n  checkpoint scalar C pair proxy\n  -> staged C-restart early polarity without pair-readable relation\n\n  no-feedback endpoint pair proxy\n  -> split-feedback single-bipolar scar\n\nThe next question is not which boundary to choose. It is what v22 mechanism\nmakes these two observations compatible.\n\n49ZD audits the paired operator surfaces together:\n\n  C-restart/readback surface:\n    What state is actually restored when a candidate-time checkpoint is used as\n    a staged generation-2 init?\n\n  split-feedback surface:\n    What object does the existing split-feedback coupling actually act on?\n\nThis is classification-only. It reads existing 49Y/49ZC artifacts and the\nv22 implementation. It does not run CUDA and does not modify\nsimulation-v22-cuda.py.\n",
+  "method": {
+    "cuda_dispatched": false,
+    "mode": "classification_only_paired_operator_surface_mechanism_audit",
+    "sim_v22": "simulations/active/simulation-v22-cuda.py",
+    "simulator_v22_modified": false,
+    "source_steps": [
+      "49Y",
+      "49ZC"
+    ]
+  },
+  "next_recommended_step": "If staying inside unchanged v22, the next executable probe should vary only existing feedback/readback knobs (for example feedback beta or activation timing) and classify whether scar resolution changes; it cannot make feedback target the scalar pair object. If the goal is scalar-pair-preserving feedback, that is a new explicit coupling layer, not a parameter setting of current v22.",
+  "post_result_classification": {
+    "automatic_classification_layer": {
+      "class": "automatic_post_result_classification_layer",
+      "integrated": true
+    },
+    "c_restart_channel": {
+      "all_rows_use_init_field_key_c0": 4,
+      "all_rows_use_init_flux_hints_off": 4,
+      "all_rows_use_init_mode_field": 4,
+      "class": "c_initialized_scalar_only_restart_recomputes_operator_state",
+      "row_count": 4
+    },
+    "claim_boundary": {
+      "class": "mechanism_audit_not_recurrent_polarity_generation",
+      "native_recurrent_execute_promoted": false,
+      "recurrent_polarity_generation_promoted": false,
+      "v22_modified": false
+    },
+    "paired_operator_surface": {
+      "class": "operator_surface_mismatch_explains_dual_boundary_reinterpretation",
+      "control_rows": 2,
+      "control_vector_proxy_non_specific_rows": 2,
+      "source_pair_rows": 2,
+      "source_reinterpreted_rows": 2
+    },
+    "split_feedback_channel": {
+      "class": "global_hashed_flux_coefficient_feedback_not_scalar_pair_targeted",
+      "coefficient_digest_shared": true,
+      "feedback_flux_coefficients_present": true,
+      "owner_or_footprint_digest_varies": true,
+      "unique_coefficient_map_digest_count": 1,
+      "unique_daughter_footprint_digest_count": 4,
+      "unique_owner_mask_digest_count": 4
+    }
+  },
+  "schema_name": "P30Step49ZDOperatorSurfaceMechanismAuditSummary",
+  "schema_version": "1.0.0",
+  "source_49y_feedback_verdict": "step49y_split_feedback_couples_into_geometry_non_promoting",
+  "source_49zc_verdict": "step49zc_complementary_dual_boundary_reinterpretation_observed_checkpoint_scalar_pair_proxy_reinterpreted_at_c_restart_readback_and_no_feedback_pair_proxy_reinterpreted_by_split_feedback_as_single_bipolar_scar_scalar_checkpoint_and_scar_resolution_source_specific_vector_proxies_control_competitive_non_promoting",
+  "sources": {
+    "source_49y_feedback_manifest": "outputs/p30/step49y-lineage-aware-second-generation-execute-validation-v1/feedback_execute/p30_step49y_feedback_execute_manifest.json",
+    "source_49y_feedback_summary": "outputs/p30/step49y-lineage-aware-second-generation-execute-validation-v1/feedback_execute/p30_step49y_feedback_execute_summary.json",
+    "source_49y_no_feedback_manifest": "outputs/p30/step49y-lineage-aware-second-generation-execute-validation-v1/no_feedback_execute/p30_step49y_no_feedback_execute_manifest.json",
+    "source_49zc_rows": "outputs/p30/step49zc-dual-boundary-complementarity-classifier-v1/p30_step49zc_dual_boundary_complementarity_classifier_classified_rows.jsonl",
+    "source_49zc_summary": "outputs/p30/step49zc-dual-boundary-complementarity-classifier-v1/p30_step49zc_dual_boundary_complementarity_classifier_summary.json"
+  },
+  "status": "completed_classification_only_no_cuda",
+  "verdict": "step49zd_operator_surface_mismatch_explains_dual_boundary_reinterpretation_c_initialized_scalar_only_restart_recomputes_operator_state_and_global_hashed_flux_coefficient_feedback_not_scalar_pair_targeted_non_promoting"
+}

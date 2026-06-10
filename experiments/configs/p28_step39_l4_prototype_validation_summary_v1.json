@@ -1,0 +1,523 @@
+{
+  "schema_id": "p28_step39_l4_prototype_validation_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_39",
+  "generated_at_utc": "2026-05-11T10:59:01Z",
+  "purpose": "Validate and regionalize the Step-38 non-promoting L4 prototype against first-pass controls.",
+  "source_refs": {
+    "step38_l4_analyzer_prototype": "experiments/configs/p28_step38_l4_analyzer_prototype_summary_v1.json",
+    "p28c_operator_tensor_smoke": "experiments/configs/p28c_operator_tensor_dump_smoke_v1.json",
+    "field_dump": "outputs/p28c/step8-default-on-tensor-telemetry-smoke-v1/default-on-telemetry/simulation-v22-cuda-seed-2803-1778495304-440125.fields.npz"
+  },
+  "input_hashes": {
+    "field_dump": "sha256:c934076ae637e50ed0c5071079b5355f6b452c0dc36a90d2c5d7a32ef675a3cd",
+    "step38_l4_analyzer_prototype": "sha256:ba1a555b27d267dc741c0e64c57eabb528b77b093a9ccdb59831ce75784a720f"
+  },
+  "validation_policy": {
+    "controls": [
+      "rotated_flux",
+      "spatial_roll_flux",
+      "step_roll_flux",
+      "sign_flip_invariance"
+    ],
+    "regions": [
+      "whole_field",
+      "high_flux_support_q75",
+      "high_tensor_anisotropy_q75",
+      "high_tensor_norm_q75",
+      "quadrants"
+    ],
+    "pass_rule": "real alignment must exceed the maximum null alignment by > 0.02",
+    "replication_status": "blocked_single_28c_smoke_dump_only"
+  },
+  "checks": {
+    "step38_prototype_available": true,
+    "post_K_raw_validated_regions_present": true,
+    "rb_term_validated_regions_present": true,
+    "post_g_postblend_not_promoted_by_controls": true,
+    "sign_flip_invariance_holds": true,
+    "report_layer_not_promoted": true,
+    "single_dump_replication_blocked": true
+  },
+  "stage_validation": {
+    "post_K_raw": {
+      "stage": "post_K_raw",
+      "tensor_field_keys": [
+        "post_K_raw__K_raw_xx_field",
+        "post_K_raw__K_raw_xy_field",
+        "post_K_raw__K_raw_yy_field"
+      ],
+      "common_steps": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "region_count": 8,
+      "passing_region_count": 1,
+      "regions": {
+        "whole_field": {
+          "region_id": "whole_field",
+          "mask_area_pixels": 256,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.7622642022334964,
+          "null_alignment_means": {
+            "rotated_flux": 0.6370212125450071,
+            "spatial_roll_flux": 0.7011633310697486,
+            "step_roll_flux": 0.7470860391454606
+          },
+          "max_null_alignment_mean": 0.7470860391454606,
+          "real_minus_max_null_delta": 0.015178163088035879,
+          "real_minus_rotated_null_delta": 0.12524298968848935,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        },
+        "high_flux_support_q75": {
+          "region_id": "high_flux_support_q75",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.764099152148158,
+          "null_alignment_means": {
+            "rotated_flux": 0.6335365073793326,
+            "spatial_roll_flux": 0.6995761277690593,
+            "step_roll_flux": 0.7494158024391275
+          },
+          "max_null_alignment_mean": 0.7494158024391275,
+          "real_minus_max_null_delta": 0.014683349709030513,
+          "real_minus_rotated_null_delta": 0.1305626447688254,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        },
+        "high_tensor_anisotropy_q75": {
+          "region_id": "high_tensor_anisotropy_q75",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.8038891866196263,
+          "null_alignment_means": {
+            "rotated_flux": 0.5703697158820923,
+            "spatial_roll_flux": 0.6765839787071671,
+            "step_roll_flux": 0.782288807000247
+          },
+          "max_null_alignment_mean": 0.782288807000247,
+          "real_minus_max_null_delta": 0.021600379619379217,
+          "real_minus_rotated_null_delta": 0.23351947073753399,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": true
+        },
+        "high_tensor_norm_q75": {
+          "region_id": "high_tensor_norm_q75",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.7468290935573211,
+          "null_alignment_means": {
+            "rotated_flux": 0.6550626355071307,
+            "spatial_roll_flux": 0.6964556252586673,
+            "step_roll_flux": 0.7347420377166654
+          },
+          "max_null_alignment_mean": 0.7347420377166654,
+          "real_minus_max_null_delta": 0.012087055840655725,
+          "real_minus_rotated_null_delta": 0.09176645805019035,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        },
+        "northwest_quadrant": {
+          "region_id": "northwest_quadrant",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.7556782458741244,
+          "null_alignment_means": {
+            "rotated_flux": 0.6416468860920097,
+            "spatial_roll_flux": 0.7107581971769943,
+            "step_roll_flux": 0.7377451967882316
+          },
+          "max_null_alignment_mean": 0.7377451967882316,
+          "real_minus_max_null_delta": 0.01793304908589277,
+          "real_minus_rotated_null_delta": 0.11403135978211465,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        },
+        "northeast_quadrant": {
+          "region_id": "northeast_quadrant",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.7553073580264632,
+          "null_alignment_means": {
+            "rotated_flux": 0.6464689995935048,
+            "spatial_roll_flux": 0.6967017389662221,
+            "step_roll_flux": 0.7418427533935436
+          },
+          "max_null_alignment_mean": 0.7418427533935436,
+          "real_minus_max_null_delta": 0.013464604632919652,
+          "real_minus_rotated_null_delta": 0.10883835843295842,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        },
+        "southwest_quadrant": {
+          "region_id": "southwest_quadrant",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.7768115776417507,
+          "null_alignment_means": {
+            "rotated_flux": 0.6160243261730092,
+            "spatial_roll_flux": 0.6879376453641306,
+            "step_roll_flux": 0.7592279516575343
+          },
+          "max_null_alignment_mean": 0.7592279516575343,
+          "real_minus_max_null_delta": 0.017583625984216367,
+          "real_minus_rotated_null_delta": 0.1607872514687415,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        },
+        "southeast_quadrant": {
+          "region_id": "southeast_quadrant",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.7613352595338169,
+          "null_alignment_means": {
+            "rotated_flux": 0.6438655503263637,
+            "spatial_roll_flux": 0.7091619557411136,
+            "step_roll_flux": 0.7496153266631664
+          },
+          "max_null_alignment_mean": 0.7496153266631664,
+          "real_minus_max_null_delta": 0.011719932870650429,
+          "real_minus_rotated_null_delta": 0.11746970920745314,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        }
+      }
+    },
+    "post_g_postblend": {
+      "stage": "post_g_postblend",
+      "tensor_field_keys": [
+        "post_g_postblend__g_xx_field",
+        "post_g_postblend__g_xy_field",
+        "post_g_postblend__g_yy_field"
+      ],
+      "common_steps": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "region_count": 8,
+      "passing_region_count": 0,
+      "regions": {
+        "whole_field": {
+          "region_id": "whole_field",
+          "mask_area_pixels": 256,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.7040941419485055,
+          "null_alignment_means": {
+            "rotated_flux": 0.7100763899965906,
+            "spatial_roll_flux": 0.7069606508615853,
+            "step_roll_flux": 0.704370204728664
+          },
+          "max_null_alignment_mean": 0.7100763899965906,
+          "real_minus_max_null_delta": -0.005982248048085115,
+          "real_minus_rotated_null_delta": -0.005982248048085115,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        },
+        "high_flux_support_q75": {
+          "region_id": "high_flux_support_q75",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.7038208450250407,
+          "null_alignment_means": {
+            "rotated_flux": 0.7103438776951814,
+            "spatial_roll_flux": 0.7068927381494626,
+            "step_roll_flux": 0.7041445955789329
+          },
+          "max_null_alignment_mean": 0.7103438776951814,
+          "real_minus_max_null_delta": -0.006523032670140649,
+          "real_minus_rotated_null_delta": -0.006523032670140649,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        },
+        "high_tensor_anisotropy_q75": {
+          "region_id": "high_tensor_anisotropy_q75",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.701068992982585,
+          "null_alignment_means": {
+            "rotated_flux": 0.7130140912341096,
+            "spatial_roll_flux": 0.7069075680653498,
+            "step_roll_flux": 0.7011392518307272
+          },
+          "max_null_alignment_mean": 0.7130140912341096,
+          "real_minus_max_null_delta": -0.011945098251524677,
+          "real_minus_rotated_null_delta": -0.011945098251524677,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        },
+        "high_tensor_norm_q75": {
+          "region_id": "high_tensor_norm_q75",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.7023300479523488,
+          "null_alignment_means": {
+            "rotated_flux": 0.711794313325329,
+            "spatial_roll_flux": 0.7066564201546961,
+            "step_roll_flux": 0.7029204951467886
+          },
+          "max_null_alignment_mean": 0.711794313325329,
+          "real_minus_max_null_delta": -0.009464265372980285,
+          "real_minus_rotated_null_delta": -0.009464265372980285,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        },
+        "northwest_quadrant": {
+          "region_id": "northwest_quadrant",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.7046154852576546,
+          "null_alignment_means": {
+            "rotated_flux": 0.709554382201398,
+            "spatial_roll_flux": 0.7062750420223898,
+            "step_roll_flux": 0.7046972374233337
+          },
+          "max_null_alignment_mean": 0.709554382201398,
+          "real_minus_max_null_delta": -0.004938896943743387,
+          "real_minus_rotated_null_delta": -0.004938896943743387,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        },
+        "northeast_quadrant": {
+          "region_id": "northeast_quadrant",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.7047513370768044,
+          "null_alignment_means": {
+            "rotated_flux": 0.7094361311456858,
+            "spatial_roll_flux": 0.7072792200088074,
+            "step_roll_flux": 0.705039252913445
+          },
+          "max_null_alignment_mean": 0.7094361311456858,
+          "real_minus_max_null_delta": -0.004684794068881448,
+          "real_minus_rotated_null_delta": -0.004684794068881448,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        },
+        "southwest_quadrant": {
+          "region_id": "southwest_quadrant",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.7027438283925846,
+          "null_alignment_means": {
+            "rotated_flux": 0.7113884598102799,
+            "spatial_roll_flux": 0.7076094879152947,
+            "step_roll_flux": 0.7031723645905452
+          },
+          "max_null_alignment_mean": 0.7113884598102799,
+          "real_minus_max_null_delta": -0.008644631417695225,
+          "real_minus_rotated_null_delta": -0.008644631417695225,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        },
+        "southeast_quadrant": {
+          "region_id": "southeast_quadrant",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.7042594568414049,
+          "null_alignment_means": {
+            "rotated_flux": 0.7099329592291077,
+            "spatial_roll_flux": 0.706684810277198,
+            "step_roll_flux": 0.7045670934678749
+          },
+          "max_null_alignment_mean": 0.7099329592291077,
+          "real_minus_max_null_delta": -0.005673502387702811,
+          "real_minus_rotated_null_delta": -0.005673502387702811,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": false
+        }
+      }
+    },
+    "post_K_raw__rb_term": {
+      "stage": "post_K_raw__rb_term",
+      "tensor_field_keys": [
+        "post_K_raw__rb_term_xx_field",
+        "post_K_raw__rb_term_xy_field",
+        "post_K_raw__rb_term_yy_field"
+      ],
+      "common_steps": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "region_count": 8,
+      "passing_region_count": 8,
+      "regions": {
+        "whole_field": {
+          "region_id": "whole_field",
+          "mask_area_pixels": 256,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.8528724446580795,
+          "null_alignment_means": {
+            "rotated_flux": 0.14712755542371572,
+            "spatial_roll_flux": 0.5215087362336304,
+            "step_roll_flux": 0.7566543050647254
+          },
+          "max_null_alignment_mean": 0.7566543050647254,
+          "real_minus_max_null_delta": 0.09621813959335412,
+          "real_minus_rotated_null_delta": 0.7057448892343638,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": true
+        },
+        "high_flux_support_q75": {
+          "region_id": "high_flux_support_q75",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.8330705929380048,
+          "null_alignment_means": {
+            "rotated_flux": 0.16692940610758816,
+            "spatial_roll_flux": 0.49496105420613085,
+            "step_roll_flux": 0.7404717841317414
+          },
+          "max_null_alignment_mean": 0.7404717841317414,
+          "real_minus_max_null_delta": 0.09259880880626337,
+          "real_minus_rotated_null_delta": 0.6661411868304166,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": true
+        },
+        "high_tensor_anisotropy_q75": {
+          "region_id": "high_tensor_anisotropy_q75",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.8330021861753782,
+          "null_alignment_means": {
+            "rotated_flux": 0.16699781012057152,
+            "spatial_roll_flux": 0.5388931773899366,
+            "step_roll_flux": 0.7217427007920418
+          },
+          "max_null_alignment_mean": 0.7217427007920418,
+          "real_minus_max_null_delta": 0.11125948538333641,
+          "real_minus_rotated_null_delta": 0.6660043760548067,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": true
+        },
+        "high_tensor_norm_q75": {
+          "region_id": "high_tensor_norm_q75",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.8302579618397675,
+          "null_alignment_means": {
+            "rotated_flux": 0.16974203882059524,
+            "spatial_roll_flux": 0.5479331003751758,
+            "step_roll_flux": 0.7120588661810988
+          },
+          "max_null_alignment_mean": 0.7120588661810988,
+          "real_minus_max_null_delta": 0.1181990956586687,
+          "real_minus_rotated_null_delta": 0.6605159230191723,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": true
+        },
+        "northwest_quadrant": {
+          "region_id": "northwest_quadrant",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.8148907524005166,
+          "null_alignment_means": {
+            "rotated_flux": 0.18510924805279605,
+            "spatial_roll_flux": 0.5525115227093783,
+            "step_roll_flux": 0.6984534593878897
+          },
+          "max_null_alignment_mean": 0.6984534593878897,
+          "real_minus_max_null_delta": 0.11643729301262684,
+          "real_minus_rotated_null_delta": 0.6297815043477205,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": true
+        },
+        "northeast_quadrant": {
+          "region_id": "northeast_quadrant",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.8586989004147,
+          "null_alignment_means": {
+            "rotated_flux": 0.14130109964902424,
+            "spatial_roll_flux": 0.5203938504144432,
+            "step_roll_flux": 0.769259548454032
+          },
+          "max_null_alignment_mean": 0.769259548454032,
+          "real_minus_max_null_delta": 0.08943935196066799,
+          "real_minus_rotated_null_delta": 0.7173978007656757,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": true
+        },
+        "southwest_quadrant": {
+          "region_id": "southwest_quadrant",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.8490907372272651,
+          "null_alignment_means": {
+            "rotated_flux": 0.15090926325542678,
+            "spatial_roll_flux": 0.5028369811460189,
+            "step_roll_flux": 0.7494698541997198
+          },
+          "max_null_alignment_mean": 0.7494698541997198,
+          "real_minus_max_null_delta": 0.09962088302754535,
+          "real_minus_rotated_null_delta": 0.6981814739718384,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": true
+        },
+        "southeast_quadrant": {
+          "region_id": "southeast_quadrant",
+          "mask_area_pixels": 64,
+          "finite_fraction": 1.0,
+          "real_alignment_mean": 0.8890365547070507,
+          "null_alignment_means": {
+            "rotated_flux": 0.1109634446191038,
+            "spatial_roll_flux": 0.5100533627651065,
+            "step_roll_flux": 0.8097798756513276
+          },
+          "max_null_alignment_mean": 0.8097798756513276,
+          "real_minus_max_null_delta": 0.07925667905572309,
+          "real_minus_rotated_null_delta": 0.7780731100879469,
+          "sign_flip_invariance_error": 0.0,
+          "passes_first_controls": true
+        }
+      }
+    }
+  },
+  "validated_findings": {
+    "post_K_raw": {
+      "passing_region_count": 1,
+      "whole_field_delta_vs_max_null": 0.015178163088035879,
+      "status": "stage_specific_first_controls_positive"
+    },
+    "post_K_raw__rb_term": {
+      "passing_region_count": 8,
+      "whole_field_delta_vs_max_null": 0.09621813959335412,
+      "status": "candidate_directional_contribution_survives_first_controls"
+    },
+    "post_g_postblend": {
+      "passing_region_count": 0,
+      "whole_field_delta_vs_max_null": -0.005982248048085115,
+      "status": "not_promoted_metric_stage_weak_or_null_competitive"
+    }
+  },
+  "prototype_interpretation": {
+    "allowed": [
+      "post_K_raw has first-pass stage-specific L4 prototype signal in this smoke dump",
+      "rb_term remains a candidate directional contribution under first-pass controls",
+      "post_g_postblend should remain separate and not be treated as equivalent to post_K_raw"
+    ],
+    "not_allowed": [
+      "formal_L4_report_layer",
+      "replicated_L4_from_single_dump",
+      "regional_L4_claim_for_authored_L1r_regions",
+      "experience_or_agency_claim",
+      "semantic_event_claim"
+    ]
+  },
+  "verdict": {
+    "status": "L4_stage_specific_signal_survives_first_controls_prototype_only",
+    "step39_pass": true,
+    "summary": "The Step-38 post_K_raw signal survives first-pass null controls in selected derived regions, and rb_term remains the strongest candidate contribution. The result remains prototype-only because it uses a single smoke dump and non-authored derived regions."
+  },
+  "next_step_decision": {
+    "recommended_step": "Step 40 - L4 Replication Run Design or Return to L2",
+    "guard": "Do not formalize L4 until replicated tensor dumps and authored/landscape regional masks are available."
+  }
+}

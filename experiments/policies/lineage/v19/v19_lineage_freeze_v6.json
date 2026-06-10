@@ -1,0 +1,39 @@
+{
+  "child_runtime": {
+    "guard_schema_version": "v19_guard_v1",
+    "j_guard_mode_default": "hard_radial",
+    "k_reg_policy_id": "v19_k_reg_relative_spd_v1",
+    "metric_reg_policy_id": "v19_metric_reg_relative_spd_v1",
+    "semantic_state": "section4_cuda_sanity_contract_closure",
+    "sim_script": "simulations/active/simulation-v19-cuda.py",
+    "sim_script_sha256": "bc424b5dc5bfc0b5698eeaf4de106a81b027e1b531ce59ab4b136ffa16f75ef2",
+    "v_guard_claim_gate_enabled": false,
+    "v_guard_mode": "adaptive_radial_p95",
+    "v_guard_quantile_method": "nearest_rank_kthvalue"
+  },
+  "freeze_date": "2026-03-02",
+  "freeze_status": "active",
+  "notes": [
+    "v1-v5 remain historical lineage witnesses.",
+    "v6 resyncs lineage freeze after Section-4 CUDA sanity telemetry/identity contract closure.",
+    "No simulator-family change; simulator remains v19."
+  ],
+  "parent": {
+    "sim_family": "v18",
+    "sim_script": "simulations/active/simulation-v18-cuda.py",
+    "sim_script_sha256": "ec4400da24f10111f2903508073d7681faf4c07aa451c00783fa3d6edc33d42f"
+  },
+  "schema_id": "v19_lineage_freeze_v6",
+  "semantic_deltas": [
+    "v19 family continues from v18 lineage",
+    "section1-step1: J guard changed to hard radial with native severity aggregates",
+    "section1-step2: C emergency fallback telemetry + fallback witness wired",
+    "section1-step3: velocity guard changed to adaptive radial semantics with native severity aggregates",
+    "section1-step4: C primary path enforces non-negativity only; fixed C_max cap removed from primary dynamics",
+    "section1-step5: metric and K regularization moved to relative scale-aware SPD semantics with explicit fallback accounting",
+    "section3-s14: calibration policy-bundle binding and semantic mismatch hardening",
+    "section4-s17: native dt fallback aggregate and simulator identity fields emitted in run_summary"
+  ],
+  "sim_family": "v19",
+  "sim_version": "v19"
+}

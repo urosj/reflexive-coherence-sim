@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26 Step19 RouteB Spindle Guarded Holdout v1",
+    "author": "Paper-26 Step-19 seed redesign",
+    "date": "2026-05-04",
+    "description": "Matched retained negative for the Step-19 fixed-detector seed redesign. It preserves gross spindle mass and confinement but replaces the two-daughter support geometry with a guarded single-core structure.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "overwrite",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "carrier_support",
+      "parent": null,
+      "center": [0.5, 0.5],
+      "radius": 0.49,
+      "coherence": 0.34
+    },
+    {
+      "type": "ridge",
+      "name": "outer_boundary",
+      "parent": "carrier_support",
+      "ridge_type": "boundary",
+      "inner_radius": 0.49,
+      "outer_radius": 0.5,
+      "interior_coherence": 0.34,
+      "exterior_coherence": 0.08
+    },
+    {
+      "type": "basin",
+      "name": "parent_spindle_shell",
+      "parent": "carrier_support",
+      "center": [0.5, 0.5],
+      "radius": 0.245,
+      "coherence": 0.58
+    },
+    {
+      "type": "ridge",
+      "name": "vertical_confinement_shell",
+      "parent": "parent_spindle_shell",
+      "ridge_type": "internal",
+      "inner_radius": 0.245,
+      "outer_radius": 0.315,
+      "interior_coherence": 0.58,
+      "exterior_coherence": 0.22,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 2.65,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.22,
+      "angular_modulation_phase_deg": 90.0
+    },
+    {
+      "type": "basin",
+      "name": "single_guarded_core",
+      "parent": "parent_spindle_shell",
+      "center": [0.5, 0.5],
+      "radius": 0.13,
+      "coherence": 0.88
+    },
+    {
+      "type": "ridge",
+      "name": "core_guard_ring",
+      "parent": "single_guarded_core",
+      "ridge_type": "internal",
+      "inner_radius": 0.13,
+      "outer_radius": 0.19,
+      "interior_coherence": 0.88,
+      "exterior_coherence": 0.62,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.35,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.12,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "left_reservoir",
+      "parent": "carrier_support",
+      "center": [0.17, 0.5],
+      "radius": 0.07,
+      "coherence": 0.48
+    },
+    {
+      "type": "basin",
+      "name": "right_reservoir",
+      "parent": "carrier_support",
+      "center": [0.83, 0.5],
+      "radius": 0.07,
+      "coherence": 0.48
+    },
+    {
+      "type": "valley",
+      "name": "left_center_decoupler",
+      "from": "left_reservoir",
+      "to": "single_guarded_core",
+      "path_type": "straight",
+      "width": 0.022,
+      "coherence": 0.2
+    },
+    {
+      "type": "valley",
+      "name": "right_center_decoupler",
+      "from": "single_guarded_core",
+      "to": "right_reservoir",
+      "path_type": "straight",
+      "width": 0.022,
+      "coherence": 0.2
+    },
+    {
+      "type": "basin",
+      "name": "central_anchor",
+      "parent": "single_guarded_core",
+      "center": [0.5, 0.5],
+      "radius": 0.06,
+      "coherence": 0.96
+    }
+  ]
+}

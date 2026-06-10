@@ -1,0 +1,58 @@
+{
+  "schema_id": "p22_appendix_c_action_semantic_layering_lock_schema_v1",
+  "policy_id": "p22_appendix_c_action_semantic_layering_lock_v1",
+  "version": 1,
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "runtime_split_operator_in_scope": false,
+    "phase": "appendix_fa_semantic_layering_lock"
+  },
+  "semantic_layers": {
+    "witness_policy_ids": [
+      "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1"
+    ],
+    "event_policy_id": "p22_appendix_c_event_policy_report_only_v1",
+    "event_status_semantics_source": "appendix_e_policy_locked",
+    "action_policy_id": "p22_appendix_c_action_policy_bifurcation_preview_v1",
+    "action_status_ladder": [
+      "none",
+      "candidate",
+      "bifurcation_preview_only"
+    ],
+    "action_runtime_ladder": [
+      "none",
+      "emit_only",
+      "bifurcation_preview_only"
+    ]
+  },
+  "event_action_separation": {
+    "event_status_mutated_by_action_layer": false,
+    "action_layer_may_depend_on_event_layer": true,
+    "action_layer_may_redefine_event_layer": false
+  },
+  "mechanical_neutrality": {
+    "pde_evolution_mutation_allowed": false,
+    "support_mutation_allowed": false,
+    "preview_fields_additive_only": true
+  },
+  "current_stage_caps": {
+    "max_action_status": "bifurcation_preview_only",
+    "max_action_runtime": "bifurcation_preview_only",
+    "prohibited_runtime_actions": [
+      "seed_daughters",
+      "mutate_support",
+      "execute_split"
+    ]
+  },
+  "non_override": {
+    "carryforward_surfaces_non_override": true,
+    "shadow_partition_override_allowed": false,
+    "split_block_taxonomy_override_allowed": false,
+    "claim_lane_override_allowed": false
+  },
+  "notes": {
+    "intent": "Semantic layering lock only. No runtime behavior change.",
+    "w0_dependency": "Action policy lock artifact (W0) must be implemented separately."
+  }
+}

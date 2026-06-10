@@ -1,0 +1,49 @@
+{
+  "schema_id": "p22_appendix_c_event_policy_v1",
+  "policy_id": "p22_appendix_c_event_policy_report_only_v1",
+  "version": 1,
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "runtime_split_operator_in_scope": false,
+    "report_only_event_layer": true
+  },
+  "policy_contract": {
+    "allowed_witness_policy_ids": [
+      "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1"
+    ],
+    "allowed_statuses": [
+      "none",
+      "candidate",
+      "semantic_event_report_only",
+      "semantic_event_seedable_preview"
+    ],
+    "status_cap": "semantic_event_report_only",
+    "allowed_runtime_actions": [
+      "none",
+      "emit_only",
+      "seedable_preview_only"
+    ],
+    "runtime_action_cap": "emit_only",
+    "primary_daughter_target_kind": "later_daughter_support_centroids",
+    "secondary_target_kind": "local_extrema_supplemental_only",
+    "secondary_cannot_override_primary": true
+  },
+  "admissibility": {
+    "require_witness_positive": true,
+    "require_routeb_support": true,
+    "require_window_stability_support": true,
+    "require_topology_compatibility": true,
+    "require_primary_target_admissible": true,
+    "exclude_interface_replacement_regime": true,
+    "exclude_blocked_partial_regime": true,
+    "negative_controls_must_remain_negative": true,
+    "failure_taxonomy_fail_closed": true
+  },
+  "non_override": {
+    "event_layer_additive_only": true,
+    "shadow_partition_override_allowed": false,
+    "split_block_taxonomy_override_allowed": false,
+    "claim_lane_override_allowed": false
+  }
+}

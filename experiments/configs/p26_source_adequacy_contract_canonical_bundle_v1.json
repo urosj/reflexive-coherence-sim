@@ -1,0 +1,90 @@
+{
+  "schema_id": "p26_source_adequacy_contract_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "generated_at_utc": "2026-04-22T00:00:00Z",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "intended_claim_ceiling": "candidate_continuation_support",
+  "source_adequacy_status": "pass",
+  "scope": {
+    "family": "pde_rc",
+    "anchor": "cell-1",
+    "tuple_id": "canonical_p26_spindle_bundle",
+    "policy_readback_condition_id": "baseline_readback_policy_v1"
+  },
+  "claim_requirements": {
+    "requires_multi_basin_context": true,
+    "requires_declared_comparator": true,
+    "requires_declared_holdout": true
+  },
+  "landscapes": [
+    {
+      "landscape_id": "cell_1_control",
+      "path": "configs/landscapes/cell-1.json",
+      "schema_name": "LandscapeSpec",
+      "schema_version": "1.0.0",
+      "role": "control",
+      "declared_scope_attached": true,
+      "source_semantics_mode": "compact_kernel",
+      "pde_extension_field_names": [],
+      "primitive_counts": {
+        "basin": 2,
+        "ridge": 2,
+        "valley": 0
+      }
+    },
+    {
+      "landscape_id": "p26_spindle_transfer_mediation",
+      "path": "configs/landscapes/p26-spindle-transfer-mediation.json",
+      "schema_name": "LandscapeSpec",
+      "schema_version": "2.0.0",
+      "role": "boundary",
+      "declared_scope_attached": true,
+      "source_semantics_mode": "compact_kernel",
+      "pde_extension_field_names": [],
+      "primitive_counts": {
+        "basin": 6,
+        "ridge": 4,
+        "valley": 2
+      }
+    },
+    {
+      "landscape_id": "p26_spindle_center_coupling_blocked",
+      "path": "configs/landscapes/p26-spindle-center-coupling-blocked.json",
+      "schema_name": "LandscapeSpec",
+      "schema_version": "2.0.0",
+      "role": "holdout",
+      "declared_scope_attached": true,
+      "source_semantics_mode": "compact_kernel",
+      "pde_extension_field_names": [],
+      "primitive_counts": {
+        "basin": 6,
+        "ridge": 4,
+        "valley": 2
+      }
+    }
+  ],
+  "comparator_set": {
+    "landscape_ids": [
+      "p26_spindle_transfer_mediation",
+      "p26_spindle_center_coupling_blocked"
+    ],
+    "matched_policy_readback_conditions": true
+  },
+  "source_semantics_boundary": {
+    "portable_kernel_meaning_explicit": true,
+    "pde_extension_meaning_explicit": false,
+    "runtime_only_diagnostics_excluded_from_source_truth": true,
+    "existing_basin_ridge_valley_sufficient": true,
+    "richer_source_semantics_required": false
+  },
+  "richer_field_proposals": [],
+  "forbidden_source_imports_present": [],
+  "pass_predicates_satisfied": [
+    "declared control, boundary, and holdout lanes are present",
+    "matched policy/readback condition is fixed across the canonical bundle",
+    "current basin/ridge/valley primitives remain sufficient for the first spindle analogue"
+  ],
+  "fail_predicates_triggered": [],
+  "reason_codes": []
+}

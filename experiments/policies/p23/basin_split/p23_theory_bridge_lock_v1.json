@@ -1,0 +1,31 @@
+{
+  "schema_id": "p23_theory_bridge_lock_schema_v1",
+  "policy_id": "p23_theory_bridge_lock_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "phase": "p23_pre_p1_lock"
+  },
+  "estimator_contract": {
+    "x_s_selector_policy_id": "p23_xs_selector_policy_v1",
+    "hessian_surface_id": "p23_hessian_surface_effective_support_q_v1",
+    "hessian_neighborhood_policy_id": "p23_hessian_neighborhood_policy_v1",
+    "soft_direction_estimator_policy_id": "p23_soft_direction_estimator_policy_v1",
+    "normal_form_fit_policy_id": "p23_normal_form_fit_policy_v1",
+    "daughter_prediction_policy_id": "p23_daughter_prediction_policy_v1"
+  },
+  "observed_daughter_contract": {
+    "observed_daughter_representative_policy_id": "p23_representative_point_policy_v1",
+    "localization_error_policy_id": "p23_localization_error_policy_v1",
+    "persistence_remerge_policy_id": "p23_bridge_persistence_remerge_policy_v1",
+    "use_same_canonical_representative_policy_as_p1_p4": true
+  },
+  "determinism_contract": {
+    "deterministic_reproduction_required": true,
+    "matched_rerun_required": true
+  },
+  "diagnostic_boundary": {
+    "bridge_layer_diagnostic_only": true,
+    "runtime_mutation_gate_forbidden": true
+  }
+}

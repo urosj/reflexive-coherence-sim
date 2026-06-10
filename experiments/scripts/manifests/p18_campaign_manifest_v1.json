@@ -1,0 +1,41 @@
+{
+  "schema_id": "p18_campaign_manifest_v1",
+  "required_top_level_keys": [
+    "schema_id",
+    "campaign_id",
+    "campaign_kind",
+    "analysis_bundle",
+    "envelope",
+    "acceptance",
+    "threshold_bundle",
+    "policy_bundle",
+    "discretization",
+    "fixed_knobs",
+    "baseline",
+    "sweep",
+    "promotion",
+    "boundary_probe",
+    "crosspaper",
+    "tolerances"
+  ],
+  "optional_top_level_keys": [
+    "baseline_health_policy_id"
+  ],
+  "baseline_health_policy_id_enum": [
+    "p18_baseline_health_claim_v1",
+    "p18_baseline_health_valid_runtime_v1",
+    "p18_baseline_health_claim_512_dx0p1_steps2000_v1"
+  ],
+  "campaign_kind_enum": [
+    "core_only",
+    "domain_only",
+    "homeostat_only",
+    "mixed"
+  ],
+  "notes": {
+    "seed_policy": "seed_independent_envelope_v1",
+    "lock_identity": "bundle_content_hash_in_manifest_hash_v1",
+    "ranking_rule_single_source": "acceptance.rule_id must match promotion.ranking_rule_id",
+    "baseline_health_policy_default": "p18_baseline_health_claim_v1"
+  }
+}

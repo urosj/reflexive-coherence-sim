@@ -1,0 +1,140 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_representation_adequacy_optin_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_representation_adequacy_optin_v1",
+  "description": "Compile-side opt-in contract for Paper-26 representation adequacy sidecars.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "representation_adequacy_version",
+    "diagnostic_pack_version",
+    "declared_lane_role",
+    "matched_comparator_bundle_id",
+    "source_bundle_id",
+    "source_adequacy_contract_ref",
+    "source_semantics_mode",
+    "translation_mode",
+    "lowering_lane",
+    "semantic_authority",
+    "requested_artifacts",
+    "proxy_settings",
+    "fail_closed"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p26_representation_adequacy_optin_v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "paper_id": {
+      "type": "string",
+      "const": "paper_26"
+    },
+    "representation_adequacy_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "diagnostic_pack_version": {
+      "type": "string",
+      "pattern": "^p26_diag_pack_v[0-9]+$"
+    },
+    "declared_lane_role": {
+      "type": "string",
+      "enum": [
+        "control",
+        "boundary",
+        "holdout"
+      ]
+    },
+    "matched_comparator_bundle_id": {
+      "type": "string"
+    },
+    "source_bundle_id": {
+      "type": "string"
+    },
+    "source_adequacy_contract_ref": {
+      "type": "string"
+    },
+    "source_semantics_mode": {
+      "type": "string",
+      "enum": [
+        "compact_kernel",
+        "kernel_plus_pde_extension"
+      ]
+    },
+    "translation_mode": {
+      "type": "string",
+      "enum": [
+        "lossless_source_normalization",
+        "direct_translation",
+        "explicit_enrichment"
+      ]
+    },
+    "lowering_lane": {
+      "type": "string",
+      "enum": [
+        "pde_native",
+        "compatibility",
+        "mixed"
+      ]
+    },
+    "semantic_authority": {
+      "type": "string",
+      "enum": [
+        "direct_source",
+        "explicit_enrichment",
+        "runtime_only"
+      ]
+    },
+    "requested_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "basin_assignment_seed_report",
+          "compatibility_hints_report",
+          "effective_measure_proxy_report",
+          "geometry_summary_report",
+          "rich_region_descriptor_report"
+        ]
+      }
+    },
+    "rich_region_descriptor_ref": {
+      "type": "string"
+    },
+    "rich_region_descriptor_schema_id": {
+      "type": "string",
+      "const": "p26_rich_region_descriptor_v1"
+    },
+    "rich_region_descriptor_schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "proxy_settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effective_support_threshold"
+      ],
+      "properties": {
+        "effective_support_threshold": {
+          "type": "number",
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    "fail_closed": {
+      "type": "boolean"
+    }
+  }
+}

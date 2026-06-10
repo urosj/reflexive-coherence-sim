@@ -1,0 +1,110 @@
+{
+  "schema_name": "P26GStep30JPredictionDrivenDualBufferTuning",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30j",
+  "screen_id": "p26g_step30j_prediction_driven_dual_buffer_tuning_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Test whether the 30-I dual-buffer architecture can be tuned predictively by smoothing outer-sheath detector salience, preserving inner tightening, and reducing nucleus/membrane seed sensitivity.",
+  "prediction": {
+    "basis": "30-H suppressed +5 percent leakage but failed under relief; 30-I reduced relief and baseline extremes but reopened +5 percent leakage. Therefore tune the 30-I architecture toward 30-H on the outer sheath while keeping 30-I's inner collar.",
+    "expected_plus050": "Move back toward 30-H by reducing outer sheath detector salience.",
+    "expected_minus025": "Remain better than 30-H because the inner tightening collar remains.",
+    "expected_baseline": "Improve if seed-sensitive separatrix formation was driven by nucleus offset and membrane modulation."
+  },
+  "inputs": {
+    "step30h_record_ref": "experiments/configs/p26g_step30h_shock_absorbing_cell1_control_v1.json",
+    "step30i_record_ref": "experiments/configs/p26g_step30i_dual_buffer_cell1_control_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-grcv3-dual-buffer-cell1-control-30j-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30j-dual-buffer-tuning-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30j-dual-buffer-tuning-screen-v1/campaign_manifest.json",
+    "supplemental_corner_manifest_ref": "outputs/p26/p26g-step30j-dual-buffer-tuning-screen-plus050-seed2703-v1/campaign_manifest.json"
+  },
+  "design_changes_from_30i": {
+    "new_primitives_added": false,
+    "nucleus_center": {"from": [0.493, 0.519], "to": [0.496, 0.514]},
+    "membrane_anisotropy": {"from": 1.10, "to": 1.07},
+    "membrane_angular_modulation": {"from": 0.035, "to": 0.02},
+    "outer_sheath_coherence": {"from": [0.70, 0.30], "to": [0.675, 0.32]},
+    "outer_sheath_anisotropy": {"from": 1.04, "to": 1.02},
+    "outer_sheath_angular_modulation": {"from": 0.018, "to": 0.0},
+    "nuclear_envelope_exterior_coherence": {"from": 0.755, "to": 0.765},
+    "nuclear_envelope_angular_modulation": {"from": 0.012, "to": 0.006},
+    "collar_radii": {"from": [0.158, 0.224], "to": [0.150, 0.235]},
+    "collar_coherence": {"from": [0.775, 0.720], "to": [0.765, 0.725]},
+    "collar_anisotropy": {"from": 1.03, "to": 1.01},
+    "collar_angular_modulation": {"from": 0.008, "to": 0.0}
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 8,
+    "new_cuda_runs_supplemental_corner": 1
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.095, "action": 0.051666666666666666, "split": 0.051666666666666666, "fit_ok": 0.5245901639344263, "mu080": 0.6129032258064516},
+      "2702": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.5409836065573771, "mu080": 0.3870967741935484},
+      "2703": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.6229508196721312, "mu080": 0.41935483870967744}
+    },
+    "baseline": {
+      "2701": {"event": 0.006666666666666667, "action": 0.0033333333333333335, "split": 0.0033333333333333335, "fit_ok": 0.4262295081967213, "mu080": 0.5483870967741935},
+      "2702": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.5573770491803278, "mu080": 0.5806451612903226},
+      "2703": {"event": 0.04, "action": 0.016666666666666666, "split": 0.016666666666666666, "fit_ok": 0.3114754098360656, "mu080": 0.3870967741935484}
+    },
+    "plus050": {
+      "2701": {"event": 0.0033333333333333335, "action": 0.0, "split": 0.0, "fit_ok": 0.4918032786885246, "mu080": 0.3225806451612903},
+      "2702": {"event": 0.0033333333333333335, "action": 0.0016666666666666668, "split": 0.0016666666666666668, "fit_ok": 0.6065573770491803, "mu080": 0.3548387096774194},
+      "2703": {"event": 0.016666666666666666, "action": 0.008333333333333333, "split": 0.008333333333333333, "fit_ok": 0.4918032786885246, "mu080": 0.7096774193548387}
+    }
+  },
+  "prediction_review": {
+    "plus050_prediction": "mostly_confirmed",
+    "plus050_evidence": "Max split is 0.008333, improved from 30-I max split 0.016667 and much closer to 30-H max split 0.001667.",
+    "minus025_prediction": "partially_failed",
+    "minus025_evidence": "Two seeds are clean, but seed 2701 leaks strongly with split 0.051667. Peak is better than 30-H 0.066667 but worse than 30-I 0.035000.",
+    "baseline_prediction": "mostly_confirmed_but_not_gate_passing",
+    "baseline_evidence": "Baseline max split improves from 30-I 0.028333 to 0.016667, but seed 2703 remains nonzero.",
+    "overall_prediction_status": "regime_level_prediction_improved_but_seed_corner_brittleness_remains"
+  },
+  "comparison_to_prior_controls": {
+    "step30i_minus025_max_split": 0.035,
+    "step30j_minus025_max_split": 0.051666666666666666,
+    "step30i_baseline_max_split": 0.028333333333333332,
+    "step30j_baseline_max_split": 0.016666666666666666,
+    "step30i_plus050_max_split": 0.016666666666666666,
+    "step30j_plus050_max_split": 0.008333333333333333,
+    "directional_result": "outer_sheath_smoothing_improved_positive_loading_and_baseline_but_created_seed2701_negative_loading_brittleness"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": false,
+    "plus050_improved_vs_30i": true,
+    "baseline_improved_vs_30i_peak": true,
+    "minus025_regressed_vs_30i_peak": true,
+    "strict_retained_control_pass": false,
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "prediction_partly_confirmed_but_seed2701_negative_loading_brittleness_blocks_control"
+  },
+  "interpretation": {
+    "primary_finding": "30-J shows predictive progress: smoothing the outer sheath and membrane improved +5 percent and baseline behavior as expected.",
+    "blocking_finding": "The design still fails because -2.5 percent seed 2701 became strongly split-proxy legible.",
+    "why_it_matters": "The control-engineering model is now predictive at the regime level but not yet robust across seed corners. This is no longer random search; it is a constrained nonlinear tuning problem with seed-specific brittleness.",
+    "design_inference": "The next tuning should preserve the 30-J sheath/membrane changes but target the seed-2701 negative-relief corner specifically, likely by slightly restoring inner-collar cohesion or reducing recentring so relief does not open a one-sided separatrix.",
+    "nonlinear_caution": "Improving the positive and baseline regimes can worsen a single relief seed, so robustness must be evaluated by corner, not by average or peak-event trend alone."
+  },
+  "non_claims": [
+    "Step 30-J does not close Step 30.",
+    "Step 30-J does not justify checking Step 31.",
+    "Step 30-J does not permit replacing the retained control.",
+    "Step 30-J is evidence about retained-control prediction and tuning, not evidence for claim promotion.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

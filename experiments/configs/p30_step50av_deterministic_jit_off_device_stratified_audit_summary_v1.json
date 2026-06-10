@@ -1,0 +1,280 @@
+{
+  "checks": {
+    "device_classified": true,
+    "field_rows_analyzed": true,
+    "fixed_c0_hashes_match": true,
+    "fixed_packet_id_only": true,
+    "no_local_c_polarity_probe": true,
+    "no_split_feedback_enabled": true,
+    "one_or_more_rows_per_requested_device": true,
+    "prepare_runs_passed": true,
+    "runtime_control_logged": true,
+    "source_50ap_loaded": true,
+    "source_50aq_loaded": true,
+    "v22_unchanged": true,
+    "v23_unchanged": true
+  },
+  "classified_rows": "outputs/p30/step50av-deterministic-jit-off-device-stratified-audit-v1/p30_step50av_deterministic_jit_off_device_stratified_audit_classified_rows.jsonl",
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "branch_class_counts_by_device": {
+      "near_selector_branch_absent": 2,
+      "near_selector_branch_reproduced": 2
+    },
+    "branch_class_counts_by_model": {
+      "near_selector_branch_absent": 1,
+      "near_selector_branch_reproduced": 1
+    },
+    "by_device": {
+      "0": {
+        "best_focus_score": 2.5814243429381336,
+        "best_selector_score": 0.4314568936567406,
+        "branch_class": "near_selector_branch_reproduced",
+        "branch_counts": {
+          "near_selector_branch_reproduced": 1
+        },
+        "cuda_device": "0",
+        "gpu_bus_id": "00000000:09:00.0",
+        "gpu_model": "NVIDIA GeForce RTX 5060 Ti",
+        "gpu_uuid": "GPU-0659bc37-b317-5a8a-fc34-ffab8fa6b021",
+        "high_focus_rows": 0,
+        "numeric_near_rows": 1,
+        "row_count": 1,
+        "row_ids": [
+          "50ar_prepare_dev0_rep01_exactC0_seed2741"
+        ],
+        "selector_pool_rows": 10,
+        "strict_selector_rows": 5
+      },
+      "1": {
+        "best_focus_score": 2.5814243429381336,
+        "best_selector_score": 0.4314568936567406,
+        "branch_class": "near_selector_branch_reproduced",
+        "branch_counts": {
+          "near_selector_branch_reproduced": 1
+        },
+        "cuda_device": "1",
+        "gpu_bus_id": "00000000:0A:00.0",
+        "gpu_model": "NVIDIA GeForce RTX 5060 Ti",
+        "gpu_uuid": "GPU-5062de37-ee80-1b89-ee35-50f4df450755",
+        "high_focus_rows": 0,
+        "numeric_near_rows": 1,
+        "row_count": 1,
+        "row_ids": [
+          "50ar_prepare_dev1_rep01_exactC0_seed2741"
+        ],
+        "selector_pool_rows": 10,
+        "strict_selector_rows": 5
+      },
+      "2": {
+        "best_focus_score": 2.1351441990270943,
+        "best_selector_score": 0.01626240055919729,
+        "branch_class": "near_selector_branch_absent",
+        "branch_counts": {
+          "near_selector_branch_absent": 1
+        },
+        "cuda_device": "2",
+        "gpu_bus_id": "00000000:42:00.0",
+        "gpu_model": "NVIDIA GeForce RTX 3060",
+        "gpu_uuid": "GPU-73f36b68-c37d-71a9-639c-f9390f3d2deb",
+        "high_focus_rows": 0,
+        "numeric_near_rows": 0,
+        "row_count": 1,
+        "row_ids": [
+          "50ar_prepare_dev2_rep01_exactC0_seed2741"
+        ],
+        "selector_pool_rows": 0,
+        "strict_selector_rows": 0
+      },
+      "3": {
+        "best_focus_score": 2.1351441990270943,
+        "best_selector_score": 0.01626240055919729,
+        "branch_class": "near_selector_branch_absent",
+        "branch_counts": {
+          "near_selector_branch_absent": 1
+        },
+        "cuda_device": "3",
+        "gpu_bus_id": "00000000:43:00.0",
+        "gpu_model": "NVIDIA GeForce RTX 3060",
+        "gpu_uuid": "GPU-170acf39-9399-0042-2146-180a809ecd15",
+        "high_focus_rows": 0,
+        "numeric_near_rows": 0,
+        "row_count": 1,
+        "row_ids": [
+          "50ar_prepare_dev3_rep01_exactC0_seed2741"
+        ],
+        "selector_pool_rows": 0,
+        "strict_selector_rows": 0
+      }
+    },
+    "by_model": {
+      "NVIDIA GeForce RTX 3060": {
+        "best_focus_score": 2.1351441990270943,
+        "best_selector_score": 0.01626240055919729,
+        "branch_class": "near_selector_branch_absent",
+        "branch_counts": {
+          "near_selector_branch_absent": 2
+        },
+        "cuda_devices": [
+          "2",
+          "3"
+        ],
+        "gpu_model": "NVIDIA GeForce RTX 3060",
+        "high_focus_rows": 0,
+        "numeric_near_rows": 0,
+        "row_count": 2,
+        "row_ids": [
+          "50ar_prepare_dev2_rep01_exactC0_seed2741",
+          "50ar_prepare_dev3_rep01_exactC0_seed2741"
+        ],
+        "selector_pool_rows": 0,
+        "strict_selector_rows": 0
+      },
+      "NVIDIA GeForce RTX 5060 Ti": {
+        "best_focus_score": 2.5814243429381336,
+        "best_selector_score": 0.4314568936567406,
+        "branch_class": "near_selector_branch_reproduced",
+        "branch_counts": {
+          "near_selector_branch_reproduced": 2
+        },
+        "cuda_devices": [
+          "0",
+          "1"
+        ],
+        "gpu_model": "NVIDIA GeForce RTX 5060 Ti",
+        "high_focus_rows": 0,
+        "numeric_near_rows": 2,
+        "row_count": 2,
+        "row_ids": [
+          "50ar_prepare_dev0_rep01_exactC0_seed2741",
+          "50ar_prepare_dev1_rep01_exactC0_seed2741"
+        ],
+        "selector_pool_rows": 20,
+        "strict_selector_rows": 10
+      }
+    },
+    "fixed_packet_id": "p30_step50ar::exact_c0_anchor_fixed_packet::seed2741",
+    "next_step": "classify_runtime_stratum_policy_before_geometry_continuation",
+    "overall_class": "gpu_model_stratified_fixed_c0_near_surface",
+    "per_device_repeatability_stable": true,
+    "per_model_repeatability_stable": true,
+    "run_rows": [
+      {
+        "aligned_rows": 0,
+        "assigned_cuda_device": "0",
+        "best_focus_score": 2.5814243429381336,
+        "best_selector_score": 0.4314568936567406,
+        "branch_class": "near_selector_branch_reproduced",
+        "catalog_rows": 13,
+        "cuda_visible_devices": "0",
+        "device_repeat_index": 1,
+        "gpu_bus_id": "00000000:09:00.0",
+        "gpu_model": "NVIDIA GeForce RTX 5060 Ti",
+        "gpu_uuid": "GPU-0659bc37-b317-5a8a-fc34-ffab8fa6b021",
+        "high_focus_rows": 0,
+        "init_field_sha256": "24811e26d06da2bbc521952ef08297d753a1bc1bbe943f79fad0e7913b9d6847",
+        "load_id": "50AR_exactC0_fixed_anchor",
+        "numeric_near_rows": 1,
+        "packet_id": "p30_step50ar::exact_c0_anchor_fixed_packet::seed2741",
+        "row_id": "50ar_prepare_dev0_rep01_exactC0_seed2741",
+        "runtime_control_seen_in_log": true,
+        "seed": 2741,
+        "selector_pool_rows": 10,
+        "status": "pass",
+        "strict_selector_rows": 5
+      },
+      {
+        "aligned_rows": 0,
+        "assigned_cuda_device": "1",
+        "best_focus_score": 2.5814243429381336,
+        "best_selector_score": 0.4314568936567406,
+        "branch_class": "near_selector_branch_reproduced",
+        "catalog_rows": 13,
+        "cuda_visible_devices": "1",
+        "device_repeat_index": 1,
+        "gpu_bus_id": "00000000:0A:00.0",
+        "gpu_model": "NVIDIA GeForce RTX 5060 Ti",
+        "gpu_uuid": "GPU-5062de37-ee80-1b89-ee35-50f4df450755",
+        "high_focus_rows": 0,
+        "init_field_sha256": "24811e26d06da2bbc521952ef08297d753a1bc1bbe943f79fad0e7913b9d6847",
+        "load_id": "50AR_exactC0_fixed_anchor",
+        "numeric_near_rows": 1,
+        "packet_id": "p30_step50ar::exact_c0_anchor_fixed_packet::seed2741",
+        "row_id": "50ar_prepare_dev1_rep01_exactC0_seed2741",
+        "runtime_control_seen_in_log": true,
+        "seed": 2741,
+        "selector_pool_rows": 10,
+        "status": "pass",
+        "strict_selector_rows": 5
+      },
+      {
+        "aligned_rows": 0,
+        "assigned_cuda_device": "2",
+        "best_focus_score": 2.1351441990270943,
+        "best_selector_score": 0.01626240055919729,
+        "branch_class": "near_selector_branch_absent",
+        "catalog_rows": 4,
+        "cuda_visible_devices": "2",
+        "device_repeat_index": 1,
+        "gpu_bus_id": "00000000:42:00.0",
+        "gpu_model": "NVIDIA GeForce RTX 3060",
+        "gpu_uuid": "GPU-73f36b68-c37d-71a9-639c-f9390f3d2deb",
+        "high_focus_rows": 0,
+        "init_field_sha256": "24811e26d06da2bbc521952ef08297d753a1bc1bbe943f79fad0e7913b9d6847",
+        "load_id": "50AR_exactC0_fixed_anchor",
+        "numeric_near_rows": 0,
+        "packet_id": "p30_step50ar::exact_c0_anchor_fixed_packet::seed2741",
+        "row_id": "50ar_prepare_dev2_rep01_exactC0_seed2741",
+        "runtime_control_seen_in_log": true,
+        "seed": 2741,
+        "selector_pool_rows": 0,
+        "status": "pass",
+        "strict_selector_rows": 0
+      },
+      {
+        "aligned_rows": 0,
+        "assigned_cuda_device": "3",
+        "best_focus_score": 2.1351441990270943,
+        "best_selector_score": 0.01626240055919729,
+        "branch_class": "near_selector_branch_absent",
+        "catalog_rows": 4,
+        "cuda_visible_devices": "3",
+        "device_repeat_index": 1,
+        "gpu_bus_id": "00000000:43:00.0",
+        "gpu_model": "NVIDIA GeForce RTX 3060",
+        "gpu_uuid": "GPU-170acf39-9399-0042-2146-180a809ecd15",
+        "high_focus_rows": 0,
+        "init_field_sha256": "24811e26d06da2bbc521952ef08297d753a1bc1bbe943f79fad0e7913b9d6847",
+        "load_id": "50AR_exactC0_fixed_anchor",
+        "numeric_near_rows": 0,
+        "packet_id": "p30_step50ar::exact_c0_anchor_fixed_packet::seed2741",
+        "row_id": "50ar_prepare_dev3_rep01_exactC0_seed2741",
+        "runtime_control_seen_in_log": true,
+        "seed": 2741,
+        "selector_pool_rows": 0,
+        "status": "pass",
+        "strict_selector_rows": 0
+      }
+    ],
+    "verdict": "step50av_gpu_model_stratified_fixed_c0_near_surface_non_promoting"
+  },
+  "report": "outputs/p30/step50av-deterministic-jit-off-device-stratified-audit-v1/p30_step50av_deterministic_jit_off_device_stratified_audit_report.md",
+  "schema_name": "P30Step50ARDeviceStratifiedExactC0RepeatabilityAuditConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step50av-deterministic-jit-off-device-stratified-audit-v1/p30_step50av_deterministic_jit_off_device_stratified_audit_summary.json",
+  "support_contract": {
+    "exact_c0_replicates_passed": true,
+    "init_field_sha256_values": [
+      "24811e26d06da2bbc521952ef08297d753a1bc1bbe943f79fad0e7913b9d6847"
+    ],
+    "max_allowed_shoulder_to_core_per_cell_load_ratio": 2.0,
+    "max_shoulder_cells": 799,
+    "max_shoulder_to_core_per_cell_load_ratio": 1.0063214388049802,
+    "min_required_shoulder_cells": 256,
+    "min_shoulder_cells": 799,
+    "ring6_s004_bridge_passed": true,
+    "unique_init_field_sha256_count": 1,
+    "variant_count": 1
+  },
+  "verdict": "step50av_gpu_model_stratified_fixed_c0_near_surface_non_promoting"
+}

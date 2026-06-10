@@ -1,0 +1,124 @@
+{
+  "assigned_classes": [
+    "step49e_prepare_timing_axis_probe",
+    "step49e_no_recurrent_polarity_generation_yet",
+    "step49e_first_prepare_execute_feedback_path_reached",
+    "step49e_pair_multiplicity_prepare_timing_sensitive",
+    "step49e_first_prepare_single_bipolar_scar",
+    "step49e_high_amplitude_not_pair_generating"
+  ],
+  "claim_boundary": {
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_commitment_promotion": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "paper_30_extension_only": true,
+    "post_split_geometry_class_only": true
+  },
+  "classification": {
+    "first_prepare_execute_path_reached": true,
+    "first_prepare_feedback_path_reached": true,
+    "first_prepare_higher_amplitude_than_latest": true,
+    "first_prepare_pair_multiplicity_observed": false,
+    "first_prepare_resolved_single_bipolar_observed": true,
+    "latest_prepare_pair_multiplicity_observed": true,
+    "pair_multiplicity_prepare_timing_sensitive": true,
+    "recurrent_polarity_generation_observed": false,
+    "result_interpretation": "First-prepare execution preserves the split-feedback path and makes northcap30 strongly bipolar in 3 / 3 rows, but it eliminates the local polarity-pair multiplicity observed in the latest-prepare 49C source rows. The first-prepare delta is much larger, so the missing pair object is not explained by weak signal. The observed class is prepare-state / split-placement sensitive: pair multiplicity depends on when the split is applied in the evolving PDE state, not simply on more feedback duration, more amplitude, or the broad northcap30 mask."
+  },
+  "date": "2026-05-25",
+  "intro": "Step 49E tests the prepare-timing / split-placement axis directly.\n\n49C found northcap30 local polarity-pair multiplicity when the execute split\nused the latest available prepare hash from the original Step 48B surface.\n49D showed that fresh northcap30 seeds reproduced the split-feedback path and\nsingle-bipolar scars, but did not reproduce pair multiplicity.\n\n49E therefore does not redesign geometry yet. It returns to the original\npaired Step 48B surface and changes only the prepare-hash selection:\n\n  latest prepare:\n    the 49C source condition\n\n  first prepare:\n    the 49E timing-axis condition\n\nThis asks whether the pair-multiplicity class belongs to the broad northcap30\nshape/seed surface, or whether it depends on the state of the PDE at the\nselected split time. If first prepare keeps pair multiplicity, the class is less\ntiming-sensitive. If first prepare collapses to a single scar or unresolved\npolarity, the observed 49C pair object is prepare-state / split-placement\nsensitive and should not be treated as a generic northcap30 property.\n",
+  "key_evidence": {
+    "first_prepare_comparator": {
+      "bipolar_transform_candidate_rows": 0,
+      "executed_seed_count": 3,
+      "load_id": "48B_y3170_northcap40",
+      "local_pair_multiplicity_rows": 0,
+      "peak_delta_magnitude_max": 8.753055637165572,
+      "selected_prepare_steps": [
+        10,
+        10,
+        10
+      ],
+      "unresolved_scar_rows": 3
+    },
+    "first_prepare_primary": {
+      "bipolar_transform_candidate_rows": 3,
+      "executed_seed_count": 3,
+      "feedback_core_seed_count": 3,
+      "field_delta_seed_count": 3,
+      "load_id": "48B_y3180_northcap30",
+      "local_pair_multiplicity_rows": 0,
+      "peak_delta_magnitude_max": 9.336734699783296,
+      "polarity_multiplication_candidate_rows": 0,
+      "resolved_local_pair_multiplicity_rows": 0,
+      "resolved_single_bipolar_rows": 3,
+      "selected_prepare_steps": [
+        70,
+        100,
+        70
+      ]
+    },
+    "fresh_seed_49d_reference": {
+      "bipolar_transform_candidate_rows": 2,
+      "feedback_core_seed_count": 3,
+      "field_delta_seed_count": 3,
+      "late_prepare_count": 0,
+      "local_pair_multiplicity_rows": 0,
+      "no_feedback_execute_seed_count": 3,
+      "peak_delta_magnitude_max": 0.040793072741641984,
+      "polarity_multiplication_candidate_rows": 0,
+      "prepare_seed_count": 3,
+      "prepare_step_count": 14,
+      "resolved_local_pair_multiplicity_rows": 0,
+      "resolved_single_bipolar_rows": 2,
+      "unresolved_scar_rows": 1
+    },
+    "latest_prepare_comparator": {
+      "load_id": "48B_y3170_northcap40",
+      "local_pair_multiplicity_rows": 1,
+      "resolved_single_bipolar_rows": 2,
+      "selected_prepare_steps": [
+        120,
+        420,
+        110
+      ]
+    },
+    "latest_prepare_source": {
+      "load_id": "48B_y3180_northcap30",
+      "local_pair_multiplicity_rows": 3,
+      "peak_delta_magnitude_max": 0.012302363604814601,
+      "resolved_local_pair_multiplicity_rows": 2,
+      "resolved_single_bipolar_rows": 0,
+      "selected_prepare_steps": [
+        430,
+        250,
+        210
+      ]
+    }
+  },
+  "method": {
+    "changed_axis": "prepare_hash_strategy_first_instead_of_latest",
+    "field_downsample": 1,
+    "field_interval": 50,
+    "fresh_seed_replication": false,
+    "geometry_redesign": false,
+    "matched_no_feedback_controls": true,
+    "mode": "prepare_timing_axis_test"
+  },
+  "next_recommended_step": "Do not search for more amplitude. The next step should either target the later prepare-state axis explicitly or redesign toward an explicit split-at-neck / bipolar-neck geometry.",
+  "schema_name": "P30Step49EPrepareTimingAxisSummary",
+  "schema_version": "1.0.0",
+  "source_first_feedback_summary": "outputs/p30/step49e-prepare-timing-axis-v1/feedback_execute/p30_step49e_feedback_first_prepare_summary.json",
+  "source_first_no_feedback_summary": "outputs/p30/step49e-prepare-timing-axis-v1/no_feedback_execute/p30_step49e_no_feedback_first_prepare_summary.json",
+  "source_first_pair_summary": "outputs/p30/step49e-prepare-timing-axis-v1/component_pair_classifier/p30_step49e_component_pair_classifier_summary.json",
+  "source_first_polarity_summary": "outputs/p30/step49e-prepare-timing-axis-v1/resolvable_polarity_probe/p30_step49e_resolvable_polarity_probe_summary.json",
+  "source_latest_no_feedback_summary": "outputs/p30/step49b-resolvable-polarity-probe-v1/no_feedback_execute/p30_step49b_no_feedback_execute_summary.json",
+  "source_latest_pair_summary": "outputs/p30/step49c-polarity-multiplication-classifier-v1/p30_step49c_polarity_multiplication_classifier_summary.json",
+  "source_step49d_summary": "outputs/p30/step49d-polarity-pair-family-replication-v1/p30_step49d_replication_summary.json",
+  "status": "completed_prepare_timing_axis_test",
+  "verdict": "step49e_prepare_timing_sensitive_pair_multiplicity_first_prepare_single_bipolar_scar_non_promoting"
+}

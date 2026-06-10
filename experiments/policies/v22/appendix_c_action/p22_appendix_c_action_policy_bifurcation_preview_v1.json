@@ -1,0 +1,96 @@
+{
+  "schema_id": "p22_appendix_c_action_policy_v1",
+  "policy_id": "p22_appendix_c_action_policy_bifurcation_preview_v1",
+  "version": 1,
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "runtime_split_operator_in_scope": false,
+    "action_layer_kind": "bounded_preview_only"
+  },
+  "lineage": {
+    "semantic_layering_lock_policy_id": "p22_appendix_c_action_semantic_layering_lock_v1",
+    "event_policy_id_lineage": [
+      "p22_appendix_c_event_policy_report_only_v1"
+    ],
+    "stable_runtime_lineage_policy_id": "p22_appendix_e_runtime_expected_set_v3_stable_broadening_fullmatrix",
+    "stable_runtime_lineage_root": "outputs/p22/S044-e019-i11-sectione0-runtime-expected-set-2026-03-19-r1"
+  },
+  "policy_contract": {
+    "allowed_witness_policy_ids": [
+      "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1"
+    ],
+    "allowed_event_policy_ids": [
+      "p22_appendix_c_event_policy_report_only_v1"
+    ],
+    "admissible_tranche": {
+      "stable_trusted_anchors_only": true,
+      "allowed_packet_ids": [
+        "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+        "fs0p00-tb0p50-ss0p08-sl0p35::cell4",
+        "fs0p10-tb0p50-ss0p08-sl0p50::cell1",
+        "fs0p10-tb0p50-ss0p08-sl0p50::cell4"
+      ]
+    },
+    "prohibited_tranches": [
+      "interface_replacement",
+      "blocked_partial",
+      "negative_control"
+    ],
+    "negative_control_hard_fail": true,
+    "action_status_ladder": [
+      "none",
+      "candidate",
+      "bifurcation_preview_only"
+    ],
+    "allowed_runtime_actions": [
+      "none",
+      "emit_only",
+      "bifurcation_preview_only"
+    ],
+    "max_runtime_action": "bifurcation_preview_only",
+    "prohibited_runtime_actions": [
+      "seed_daughters",
+      "mutate_support",
+      "execute_split"
+    ],
+    "failure_uncertainty_admissibility": {
+      "allowed_codes": [
+        "none"
+      ],
+      "disallowed_codes_fail_closed": true
+    },
+    "packet_level_action_admissibility": {
+      "packet_reducer_policy": "p22_appendix_c_action_packet_reducer_policy_v1",
+      "packet_must_be_in_allowed_packet_ids": true,
+      "packet_level_preview_required": true
+    },
+    "baseline_comparison_contract": {
+      "matched_non_preview_baseline_required": true,
+      "baseline_diff_must_be_additive_action_fields_only": true
+    },
+    "current_stage_expectation": {
+      "positive_action_runtime_value": "bifurcation_preview_only",
+      "event_only_fallback_allowed": true
+    },
+    "primary_daughter_target_kind": "later_daughter_support_centroids",
+    "secondary_target_kind": "local_extrema_supplemental_only",
+    "secondary_cannot_override_primary": true
+  },
+  "event_action_separation": {
+    "event_status_mutated_by_action_layer": false,
+    "action_layer_may_depend_on_event_layer": true,
+    "action_layer_may_redefine_event_layer": false
+  },
+  "mechanical_neutrality": {
+    "pde_evolution_mutation_allowed": false,
+    "support_mutation_allowed": false,
+    "preview_fields_additive_only": true
+  },
+  "non_override": {
+    "event_layer_override_allowed": false,
+    "shadow_partition_override_allowed": false,
+    "split_block_taxonomy_override_allowed": false,
+    "claim_lane_override_allowed": false
+  }
+}

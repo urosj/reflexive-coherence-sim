@@ -1,0 +1,38 @@
+{
+  "schema_id": "p24_visualization_summary_minimum_schema_v1",
+  "policy_id": "p24_visualization_summary_minimum_v1",
+  "purpose": "Minimum visualization-summary fixture with non-override attestation.",
+  "intent": [
+    "Pin required non-override fields before full panel generation.",
+    "Provide a schema-validation fixture for campaign visualization summaries."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Visualization can outrun authority ordering unless non-override attestations are explicit.",
+    "how_to_use": "Emit this payload shape even when no panels are generated in minimal stage runners.",
+    "what_not_to_do": "Do not infer certification from visual appearance without authoritative gate evidence."
+  },
+  "summary": {
+    "campaign_id": "p24_example_campaign",
+    "window_profile_id": "p24_window_checkpoint_contract_v1",
+    "checkpoint_profile_id": "p24_window_checkpoint_contract_v1",
+    "required_panel_labels": [
+      "P1d=<taxonomy_shape_class>",
+      "P1e-v3=<taxonomy_shape_class_v3_projection>",
+      "cmp=agreement|disagree"
+    ],
+    "stage_overlay_mode": "diagnostic_only",
+    "panels_generated_count": 6,
+    "panel_manifest_path": "figures/p24_visualization_panels/p24_visualization_panel_manifest_v1.json",
+    "panel_manifest_digest": "panel_manifest_digest_example",
+    "disagreement_panel_set_path": "figures/p24_visualization_panels/p24_visualization_disagreement_panels_v1.json",
+    "disagreement_panel_count": 1,
+    "visualization_parity_status": "not_evaluated_single_bundle",
+    "non_override_attestation": {
+      "p1d_authoritative": true,
+      "p1ev3_projection_diagnostic_only": true,
+      "visual_evidence_non_certifying": true,
+      "override_block_passed": true
+    },
+    "notes": "minimal stage-runner visualization summary fixture"
+  }
+}

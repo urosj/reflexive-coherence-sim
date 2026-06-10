@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "artifact_dirs_present": true,
+    "context_not_promoted_from_keyword_hits": true,
+    "next_step_no_cuda": true,
+    "some_role_and_load_metadata_present": true,
+    "source_51k_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "class": "context_metadata_partially_available_not_normalized_for_contextual_extractor",
+    "contextual_extractor_runnable_now": false,
+    "full_context_dirs": 0,
+    "missing_schema": "normalized_context_sidecar",
+    "next_step": {
+      "cuda_gate": "No CUDA until the sidecar schema says which context fields can be reconstructed from existing artifacts and which require future capture.",
+      "mode": "analysis_only",
+      "purpose": "Define a normalized sidecar schema that can reconstruct target/null/load/time context from existing summaries and future runs.",
+      "step_id": "51M",
+      "title": "Context Sidecar Reconstruction Design"
+    }
+  },
+  "report": "outputs/p30/step51l-context-metadata-availability-audit-v1/p30_step51l_context_metadata_availability_audit_report.md",
+  "schema_name": "P30Step51LContextMetadataAvailabilityAuditConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51l-context-metadata-availability-audit-v1/p30_step51l_context_metadata_availability_audit_summary.json",
+  "verdict": "step51l_context_metadata_partially_available_not_normalized_non_promoting"
+}

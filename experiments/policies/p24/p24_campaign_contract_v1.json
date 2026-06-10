@@ -1,0 +1,392 @@
+{
+  "schema_id": "p24_campaign_contract_schema_v1",
+  "policy_id": "p24_campaign_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Define what a valid P24 campaign is before any search execution begins.",
+  "intent": [
+    "Keep campaigns stage-disciplined and reproducible.",
+    "Require explicit startup package lineage.",
+    "Prevent implicit promotions from exploratory outputs."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Most search drift starts before stage A. This contract teaches contributors how to declare a campaign correctly.",
+    "how_to_use": "Validate startup packet and tier choice against this contract in campaign preflight.",
+    "what_not_to_do": "Do not start campaigns from ad hoc roots or undocumented tier mixes."
+  },
+  "contract": {
+    "startup_tiers": [
+      "core",
+      "closure",
+      "extended"
+    ],
+    "default_startup_tier": "extended",
+    "required_startup_packet_fields": [
+      "inherited_root_ids",
+      "upstream_summary_paths",
+      "upstream_summary_hashes",
+      "selected_cells",
+      "selected_envelopes",
+      "selected_tier",
+      "selected_prior_band",
+      "selected_prior_registry_policy_id",
+      "selected_prior_source_ids",
+      "selected_comparator_package",
+      "selected_comparator_package_id",
+      "selected_window_profile",
+      "selected_checkpoint_profile",
+      "selected_canonicalization_profile_id",
+      "selected_search_budget_profile_id",
+      "campaign_horizon_steps",
+      "allow_probe_split_diagnostics",
+      "policy_bundle_hash"
+    ],
+    "tier_specific_upstream_requirements": {
+      "core": {
+        "required_root_substrings_any": [
+          "outputs/p22/",
+          "outputs/p23/"
+        ],
+        "required_root_substrings_all": [
+          "S22",
+          "p1d-taxonomy-readout"
+        ],
+        "required_summary_path_substrings_all": [
+          "/reports/"
+        ]
+      },
+      "closure": {
+        "required_root_substrings_any": [
+          "outputs/p22/",
+          "outputs/p23/"
+        ],
+        "required_root_substrings_all": [
+          "S22",
+          "p1d-taxonomy-readout",
+          "p4-persistence-remerge"
+        ],
+        "required_summary_path_substrings_all": [
+          "/reports/"
+        ]
+      },
+      "extended": {
+        "required_root_substrings_any": [
+          "outputs/p22/",
+          "outputs/p23/"
+        ],
+        "required_root_substrings_all": [
+          "S22",
+          "p1d-taxonomy-readout",
+          "p1e-v3-primitive-composition-observer",
+          "p1f-a-reinforcement-observer",
+          "p1f-b-reinforcement-regime"
+        ],
+        "required_summary_path_substrings_all": [
+          "/reports/"
+        ]
+      }
+    },
+    "required_contract_policy_ids": [
+      "p24_startup_provenance_contract_v1",
+      "p24_negative_result_retention_contract_v1",
+      "p24_stage_gate_contract_v1",
+      "p24_canonicalization_contract_v1",
+      "p24_control_comparator_contract_v1",
+      "p24_search_budget_contract_v1",
+      "p24_window_checkpoint_contract_v1",
+      "p24_redistribution_contract_v1",
+      "p24_plateau_authority_contract_v1",
+      "p24_verdict_rederivation_contract_v1",
+      "p24_runtime_enum_lock_v1",
+      "p24_runtime_enum_mapping_v1",
+      "p24_search_verdict_contract_v1"
+    ],
+    "required_comparator_package_fields": [
+      "comparator_families_present",
+      "split_neutral_baseline_root",
+      "prior_band_neighbor_failure_roots",
+      "adapt_pairing_mode",
+      "candidate_vs_nearby_miss_rows_path",
+      "minimum_required_set_satisfied",
+      "parity_checks"
+    ],
+    "preflight_parity_requirements": {
+      "all_stage_required_fields_have_bindings": true,
+      "window_and_checkpoint_ids_synced_with_window_contract": true,
+      "window_checkpoint_coverage_report_required": true,
+      "cross_envelope_window_checkpoint_comparability_required": true,
+      "selected_prior_band_exists_in_registry": true,
+      "selected_prior_source_ids_match_registry_band": true,
+      "startup_fact_continuity_required": true,
+      "redistribution_classes_synced_with_redistribution_contract": true,
+      "campaign_horizon_satisfies_stage_window_minimums": true,
+      "minimum_comparator_set_satisfied_for_interesting_candidate": true,
+      "search_budget_profile_loaded": true,
+      "search_budget_stop_force_rule_enforced": true,
+      "stage_and_verdict_schema_presence_required": true,
+      "partial_run_fail_closed_schema_support_required": true,
+      "plateau_authority_source_unambiguous_required": true,
+      "deterministic_verdict_rederivation_check_required": true
+    },
+    "stage_order": [
+      "A_growth",
+      "B_maturation",
+      "C_differentiation",
+      "D_bifurcation_activation",
+      "E_redistribution_outcome",
+      "F_strong_persistence_autonomy"
+    ],
+    "field_emission_ownership": {
+      "owner_uniqueness_required": true,
+      "startup_preflight_owner_id": "p24_startup_preflight_v1",
+      "stage_runner_owner_id": "p24_stage_runner_spine_v1",
+      "verdict_deriver_owner_id": "p24_verdict_deriver_v1",
+      "owned_fields": {
+        "p24_startup_preflight_v1": [
+          "selected_tier",
+          "selected_prior_registry_policy_id",
+          "selected_prior_band",
+          "selected_comparator_package_id",
+          "selected_window_profile",
+          "selected_checkpoint_profile",
+          "policy_bundle_hash"
+        ],
+        "p24_stage_runner_spine_v1": [
+          "prior_source_ids",
+          "inside_prior_band_flag",
+          "expansion_step_index",
+          "prior_band_exit_reason_code",
+          "window_id",
+          "checkpoint_id",
+          "comparator_package_id",
+          "comparator_family_ids_present",
+          "comparator_match_group_id",
+          "comparator_delta_ref"
+        ],
+        "p24_verdict_deriver_v1": [
+          "truth_gate_helper_rule_id",
+          "truth_gate_evaluation",
+          "downgrade_precedence_rule_id",
+          "downgrade_reason_codes"
+        ]
+      },
+      "ownership_class_enum": [
+        "campaign_owned",
+        "branch_owned",
+        "stage_owned",
+        "derived_packaging_only",
+        "verbatim_pass_through"
+      ],
+      "field_must_have_exactly_one_ownership_class": true
+    },
+    "required_stage_row_fields": [
+      "campaign_id",
+      "stage_id",
+      "startup_context",
+      "window_id",
+      "checkpoint_id",
+      "triggered_pass_rule_ids",
+      "triggered_downgrade_rule_ids",
+      "triggered_insufficient_evidence_rule_ids",
+      "triggered_reason_codes",
+      "required_upstream_fields_present_flag",
+      "rerun_stability_check_passed_flag",
+      "canonicalization_profile_id",
+      "comparator_package_id",
+      "comparator_family_ids_present",
+      "comparator_match_group_id",
+      "comparator_delta_ref",
+      "comparator_minimum_set_satisfied_flag",
+      "expansion_wave_id",
+      "expansion_step_index",
+      "expansion_action",
+      "branch_status",
+      "search_budget_profile_id",
+      "inside_prior_band_flag",
+      "prior_band_exit_reason_code",
+      "prior_source_ids",
+      "stage_input_provenance",
+      "stage_row_digest",
+      "stage_status"
+    ],
+    "required_verdict_row_fields": [
+      "campaign_id",
+      "verdict_unit_id",
+      "startup_context",
+      "ladder_class",
+      "window_id",
+      "checkpoint_id",
+      "authoritative_source_fields",
+      "runtime_enum_values",
+      "mapping_table_hash_or_none",
+      "verdict_derivation_rule_id",
+      "truth_gate_helper_rule_id",
+      "truth_gate_evaluation",
+      "downgrade_precedence_rule_id",
+      "downgrade_reason_codes",
+      "downgrade_chain",
+      "rederivation_metadata",
+      "policy_ids",
+      "comparator_package_id",
+      "comparator_family_ids_present",
+      "comparator_minimum_set_satisfied_flag",
+      "comparator_interpretation_delta_note",
+      "expansion_wave_id",
+      "expansion_step_index",
+      "branch_status",
+      "search_budget_profile_id",
+      "inside_prior_band_flag",
+      "prior_band_exit_reason_code",
+      "prior_source_ids",
+      "verdict_row_digest"
+    ],
+    "promotion_restrictions": {
+      "explore_only": true,
+      "level_c_promotion_forbidden": true,
+      "visualization_non_override": true
+    },
+    "partial_run_fail_closed_contract": {
+      "enabled": true,
+      "campaign_status_enum": [
+        "completed",
+        "blocked",
+        "partial",
+        "failed_preflight"
+      ],
+      "partial_or_failed_requires_reason_codes": true,
+      "partial_run_must_not_set_all_pass_true": true,
+      "partial_run_requires_manifest_completion_status": true
+    },
+    "runner_preimplementation_examples": {
+      "stage_minimum_examples_path": "experiments/configs/p24_stage_row_minimum_examples_v1.json",
+      "verdict_minimum_examples_path": "experiments/configs/p24_verdict_row_minimum_examples_v1.json",
+      "comparator_package_example_path": "experiments/configs/p24_comparator_package_minimum_v1.json",
+      "candidate_vs_nearby_miss_example_path": "experiments/configs/p24_candidate_vs_nearby_miss_minimum_v1.json",
+      "search_budget_trace_example_path": "experiments/configs/p24_search_budget_trace_minimum_v1.json",
+      "required_before_runner_coding": true
+    },
+    "required_campaign_outputs": [
+      "p24_campaign_startup_packet_v1.json",
+      "p24_campaign_summary_v1.json",
+      "p24_stage_rows_v1.jsonl",
+      "p24_verdict_rows_v1.jsonl",
+      "p24_candidate_vs_nearby_miss_rows_v1.jsonl",
+      "p24_comparator_package_summary_v1.json",
+      "p24_expansion_trace_rows_v1.jsonl",
+      "p24_branch_summary_v1.json",
+      "p24_window_checkpoint_coverage_report_v1.json",
+      "p24_envelope_cell_summary_v1.json",
+      "p24_visualization_summary_v1.json",
+      "p24_redistribution_decision_rows_v1.jsonl",
+      "p24_rejected_regimes_v1.jsonl",
+      "p24_verdict_rederivation_check_report_v1.json",
+      "p24_manifest_v1.json",
+      "file_hashes.sha256"
+    ],
+    "decision_authority_vs_evidence_authority": {
+      "principle": "decision_authority_may_consume_truth_surfaces_but_must_not_redefine_them",
+      "decision_authority_fields": [
+        "preflight_status",
+        "campaign_completion_status",
+        "stage_routing_eligibility",
+        "expansion_action",
+        "branch_status"
+      ],
+      "evidence_authority_fields": [
+        "taxonomy_shape_class",
+        "redistribution_class",
+        "persistence_class",
+        "activation_semantic_status"
+      ],
+      "orchestrator_evidence_mutation_forbidden": true
+    },
+    "preflight_scientific_noninterference": {
+      "scientifically_blind_required": true,
+      "preflight_rejects_malformed_not_scientifically_weak": true,
+      "forbidden_preflight_fields": [
+        "scientific_priority_score",
+        "topology_interest_score",
+        "redistribution_strength_score",
+        "autonomy_likelihood"
+      ]
+    },
+    "illegal_state_combinations": [
+      {
+        "id": "illegal_blocked_with_deepen",
+        "if_all_true": [
+          "branch_status=blocked",
+          "expansion_action=deepen_current_band"
+        ],
+        "enforcement": "fail_closed"
+      },
+      {
+        "id": "illegal_campaign_completed_with_incomplete_pack",
+        "if_all_true": [
+          "campaign_completion_status=completed",
+          "canonical_output_pack_complete=false"
+        ],
+        "enforcement": "fail_closed"
+      },
+      {
+        "id": "illegal_probe_authoritative_verdict",
+        "if_all_true": [
+          "mode=probe",
+          "authoritative_campaign_verdict_emitted=true"
+        ],
+        "enforcement": "fail_closed"
+      }
+    ],
+    "routing_eligibility_vs_recommendation": {
+      "eligibility_is_gate_not_scientific_confidence": true,
+      "eligibility_fields": [
+        "stage_eligibility_plan[].eligible",
+        "stage_eligibility_plan[].blocked_reason_codes"
+      ],
+      "recommendation_fields": [
+        "expansion_action",
+        "branch_status",
+        "stop_trigger_reason_codes"
+      ],
+      "scientific_confidence_fields_forbidden": true
+    },
+    "probe_campaign_separation": {
+      "probe_namespace_prefix": "probe::",
+      "campaign_namespace_forbids_probe_prefix": true,
+      "probe_mode_requires_conversion_marker": true,
+      "probe_artifacts_rejected_by_campaign_pack_without_conversion": true
+    },
+    "terminal_outcome_minimum_artifact_pack": {
+      "blocked": [
+        "p24_campaign_startup_packet_v1.json",
+        "p24_campaign_preflight_report_v1.json",
+        "p24_campaign_summary_v1.json",
+        "p24_manifest_v1.json",
+        "file_hashes.sha256"
+      ],
+      "exhausted": [
+        "p24_expansion_trace_rows_v1.jsonl",
+        "p24_branch_summary_v1.json",
+        "p24_campaign_summary_v1.json",
+        "p24_manifest_v1.json",
+        "file_hashes.sha256"
+      ],
+      "frozen": [
+        "p24_expansion_trace_rows_v1.jsonl",
+        "p24_branch_summary_v1.json",
+        "p24_campaign_summary_v1.json",
+        "p24_manifest_v1.json",
+        "file_hashes.sha256"
+      ],
+      "closed": [
+        "p24_stage_rows_v1.jsonl",
+        "p24_verdict_rows_v1.jsonl",
+        "p24_campaign_summary_v1.json",
+        "p24_manifest_v1.json",
+        "file_hashes.sha256"
+      ]
+    }
+  }
+}

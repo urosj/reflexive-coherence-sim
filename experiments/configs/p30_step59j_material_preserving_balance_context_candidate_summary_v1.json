@@ -1,0 +1,131 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "analysis_only_design": true,
+    "balance_without_material_controls_present": true,
+    "material_without_balance_anchor_rows_present": true,
+    "positive_reference_rows_present": true,
+    "source_59c_expected_class": true,
+    "source_59i_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 59J defines the first concrete candidate after the withdrawn-lip\nclassification.\n\n59F/59G showed that moving shoulder material into an interface lip produces a\nbalance-context surface but drains the material side of the relation. 59I\ntherefore blocked a lip-dose sweep and required the next candidate to preserve\nmaterial supply while adding balance context.\n\n59J keeps that boundary strict. The candidate is not a larger support mask and\nnot another shoulder-transfer fraction:\n\n  preserve the 53F/53P material anchor,\n  add the same small lip-context mass scale used by 59F,\n  fund that context from a far ambient reservoir,\n  leave the material core and shoulder untouched.\n\nThis tests the missing function, not the failed surface: can balance context\nbe introduced without paying for it by weakening material supply?\n",
+  "phase_status": "completed_analysis_only_candidate_design",
+  "post_result_classification": {
+    "candidate": {
+      "blocked_interpretations": [
+        "support generator promoted",
+        "naturalization",
+        "abundance",
+        "identity",
+        "learning",
+        "support mass increase",
+        "lip dose optimization",
+        "single-route optimization"
+      ],
+      "candidate_id": "59J_external_funded_context_lip_on_material_anchor",
+      "candidate_status": "specified_not_run",
+      "candidate_title": "External-Funded Context Lip on Material Anchor",
+      "future_cuda_contract": {
+        "classification_after_run": [
+          "material supply preserved?",
+          "balance margin nonnegative?",
+          "post90 material recovery?",
+          "route class observed, not forced",
+          "comparison to 53P material-only rows and 59F balance-only rows"
+        ],
+        "expected_controls": {
+          "balance_without_material_controls": [
+            "54s_prepare_54S_baseline_inner_near_capture_availability_seed2752",
+            "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753",
+            "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2753",
+            "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2754"
+          ],
+          "material_without_balance_baseline": [
+            "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+            "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+          ],
+          "positive_references": [
+            "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741",
+            "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742",
+            "54f_prepare_54F_baseline_early_route_availability_seed2749"
+          ]
+        },
+        "mode": "bounded_cuda_single_candidate",
+        "promotion_gate": "none; diagnostic/naturalization-boundary evidence only",
+        "row_count": 3,
+        "seeds": [
+          2746,
+          2747,
+          2748
+        ],
+        "step_id": "59K",
+        "title": "External-Funded Context Lip CUDA Gate"
+      },
+      "geometry_operation": {
+        "balance_context_lip_radius": 4,
+        "balance_context_region": "thin interface lip around the 53F union mask",
+        "base_c0": "53F baseline exact C0 source field",
+        "context_mass_scale": "same as 59F: 0.10 * baseline shoulder component mass",
+        "excluded_from_funding": [
+          "core material mask",
+          "shoulder material mask",
+          "union material-supply mask",
+          "inner near-carrier band"
+        ],
+        "funding_region": "far ambient reservoir annulus around the same union mask",
+        "funding_region_definition_for_implementation": "dilate(union, 60) & ~dilate(union, 40)",
+        "mass_policy": "mass_neutral_external_funding_no_total_support_increase",
+        "material_supply_region": "53F union/core/shoulder masks preserved unchanged",
+        "reason": "Keep the context amount fixed from the failed withdrawn-lip test and change only the funding source, so the next run tests material preservation rather than lip dose."
+      },
+      "starting_anchor": {
+        "geometry_family": "53F_baseline_exact_c0_ring6_cap30",
+        "material_anchor_rows": [
+          {
+            "balance_margin": -0.0013745578471571207,
+            "mass85": 7.540139198303223,
+            "route_class": "material_led_against_ambient_drag",
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+            "seed": 2746
+          },
+          {
+            "balance_margin": -9.955791756510735e-05,
+            "mass85": 6.721659183502197,
+            "route_class": "material_led_against_ambient_drag",
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+            "seed": 2748
+          }
+        ],
+        "reason": "53P contains material-available rows that miss balance. This is the right anchor because the missing function is balance context, not more material.",
+        "sentinel_control_seed": 2747
+      }
+    },
+    "interpretation": "59J defines a candidate that changes the funding source, not the balance-context dose. This preserves the Step 59 method: use the lip family as a balance control, start from material-available rows, and ask whether balance context can be added without draining the material floor.",
+    "next_step": {
+      "mode": "bounded_cuda_single_candidate",
+      "purpose": "Implement and run the single 59J candidate, then classify it against the Step 59 material/balance ladder. Do not expand to a parameter sweep unless the class appears.",
+      "step_id": "59K",
+      "title": "External-Funded Context Lip CUDA Gate"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "support mass increase",
+      "lip dose optimization",
+      "single-route optimization"
+    ],
+    "overall_class": "material_preserving_balance_context_candidate_defined_not_run"
+  },
+  "schema_name": "P30Step59JMaterialPreservingBalanceContextCandidateSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_59c_summary": "outputs/p30/step59c-balance-failure-mode-decomposition-v1/p30_step59c_balance_failure_mode_decomposition_summary.json",
+    "source_59i_summary": "outputs/p30/step59i-material-supply-preserving-balance-design-v1/p30_step59i_material_supply_preserving_balance_design_summary.json"
+  },
+  "verdict": "step59j_material_preserving_balance_context_candidate_defined_not_run_non_promoting"
+}

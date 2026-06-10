@@ -1,0 +1,224 @@
+{
+  "schema_id": "p28_flux_curvature_experience_report_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "report_id": "p28_minimum_l0_report_v1",
+  "generated_at_utc": "2026-05-10T00:00:00Z",
+  "source_run": {
+    "run_id": "plus000-control-seed-2701",
+    "campaign_ref": "outputs/p26/p26g-step30ac-pressure-lobe-circularized-screen-v1",
+    "field_dump_ref": "outputs/p26/p26g-step30ac-pressure-lobe-circularized-screen-v1/plus000-control-seed-2701/telemetry/simulation-v22-cuda-seed-2701-1778336043-90788.fields.npz",
+    "telemetry_jsonl_ref": "outputs/p26/p26g-step30ac-pressure-lobe-circularized-screen-v1/plus000-control-seed-2701/telemetry/simulation-v22-cuda-seed-2701-1778336043-90788.jsonl",
+    "lane_id": "control",
+    "seed": 2701,
+    "perturbation": 0.0,
+    "steps": 600
+  },
+  "source_landscape": {
+    "landscape_ref": "configs/landscapes/p26g-family-a10-pressure-lobe-circularized-cell1-control-30ac-v1.json",
+    "landscape_schema_version": "2.0.0",
+    "mask_policy_ref": "experiments/configs/p28_region_mask_policy_v1.json"
+  },
+  "runtime_envelope": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "runtime_family": "simulation-v22-cuda",
+    "telemetry_grid_shape": [
+      128,
+      128
+    ],
+    "source_grid_shape": [
+      512,
+      512
+    ],
+    "field_downsample": 4,
+    "field_interval": 10
+  },
+  "detector_scope": {
+    "detector_surface": "Paper-28 L0 retrospective flux-gradient diagnostic",
+    "claim_gate_status": "diagnostic_only",
+    "non_promoting": true
+  },
+  "metric_layers": {
+    "L0_flux_gradient": {
+      "status": "emitted",
+      "reason_codes": []
+    },
+    "L1d_structure_tensor_direction_proxy": {
+      "status": "unavailable",
+      "reason_codes": [
+        "structure_tensor_direction_not_run"
+      ]
+    },
+    "L1r_true_hessian_direction_geometry_qualified_region": {
+      "status": "unavailable",
+      "reason_codes": [
+        "selected_region_geometry_qualified_active_null_layer_not_run"
+      ]
+    },
+    "L3a_targeted_update_correlation_cell4_E1": {
+      "status": "unavailable",
+      "reason_codes": [
+        "targeted_l3a_step34_layer_not_run"
+      ]
+    },
+    "L1_principal_curvature": {
+      "status": "unavailable",
+      "reason_codes": [
+        "hessian_stability_not_run"
+      ]
+    },
+    "L2_curvature_classes": {
+      "status": "unavailable",
+      "reason_codes": [
+        "hessian_stability_not_run",
+        "C_energy_convention_not_calibrated"
+      ]
+    },
+    "L3_curvature_update": {
+      "status": "unavailable",
+      "reason_codes": [
+        "curvature_update_not_implemented"
+      ]
+    },
+    "L4_induced_geometry": {
+      "status": "unavailable",
+      "reason_codes": [
+        "operator_alignment_contract_not_implemented"
+      ]
+    }
+  },
+  "analysis_provenance": {
+    "analyzer_version": "p28_contract_fixture_v1",
+    "input_artifact_hashes": {
+      "field_dump_ref": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "telemetry_jsonl_ref": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "landscape_ref": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "snapshot_cadence": 10,
+    "sampled_step_ids": [
+      10,
+      20,
+      30
+    ],
+    "gradient_method": "stored_post_gradC",
+    "hessian_method": "not_run",
+    "hessian_stability_status": "not_run",
+    "flux_source": "stored",
+    "flux_field_keys": [
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field"
+    ],
+    "gradient_field_keys": [
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "C_field_key": "post_core_pre_closure__C_field",
+    "stored_step_intersection": [
+      10,
+      20,
+      30
+    ],
+    "compatible_alignment_sign": -1,
+    "sign_calibration_ref": "experiments/configs/p28_flux_reconstruction_sign_policy_v1.json",
+    "duplicate_J_step_policy": "first_post_J_postclamp_occurrence_per_step",
+    "raw_alignment_formula": "A_raw = (J_C dot grad C) / (|J_C| |grad C| + eps)",
+    "compatible_alignment_formula": "A_compatible = -A_raw",
+    "boundary_condition": "stored_runtime_telemetry_grid",
+    "curvature_thresholds": {},
+    "unavailable_layers": [
+      "L1d",
+      "L1r",
+      "L3a",
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "eps": 1e-08,
+    "thresholds": {
+      "minimum_reportable_mask_area_pixels": 16,
+      "minimum_component_width_pixels_for_component_claim": 2.0
+    },
+    "null_mask_policy": "required_for_region_specific_signal"
+  },
+  "regions": [
+    {
+      "region_id": "whole_field",
+      "region_class": "whole_field",
+      "source_primitive_refs": [],
+      "mask_source": "whole_field",
+      "mask_projection_method": "telemetry_grid_identity",
+      "mask_comparability_class": "whole_field_only",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 16384,
+      "min_component_width_pixels": null,
+      "resolution_label": "whole_field",
+      "resolution_claim_ceiling": "whole_field_only",
+      "alignment_mean": 0.992036759853363,
+      "alignment_std": 0.05,
+      "tension_fraction": 0.0016665458679199,
+      "persistence_fraction": 1.0,
+      "use_integral": 123.0,
+      "occupancy_integral": 456.0,
+      "principal_curvature_alignment_mean": null,
+      "l1d_tensor_direction_alignment_mean": null,
+      "l1d_adjacent_scale_stability_mean": null,
+      "l1d_long_scale_stability_mean": null,
+      "l1d_anisotropy_confidence_mean": null,
+      "l1d_real_null_delta": null,
+      "l1d_added_value_over_l0": false,
+      "l1d_emission_status": "unavailable",
+      "l1d_reason_codes": [
+        "structure_tensor_direction_not_run"
+      ],
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        10,
+        20,
+        30
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "not_applicable",
+          "status": "not_applicable",
+          "alignment_mean": null,
+          "tension_fraction": null,
+          "use_integral": null,
+          "occupancy_integral": null,
+          "l1d_tensor_direction_alignment_mean": null,
+          "interpretation": "Whole-field region has no spatially shifted null mask."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Fixture-level L0 whole-field diagnostic only; regional mechanism claims are blocked.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      }
+    }
+  ],
+  "claim_ceiling": "diagnostic",
+  "blocked_claims": [
+    "subjective_experience",
+    "agency",
+    "semantic_transfer",
+    "formal_collapse",
+    "formal_spark",
+    "pygrc_equivalent_event_semantics",
+    "hessian_principal_curvature_from_l1d",
+    "basin_ridge_saddle_classes_from_l1d",
+    "global_true_l1_from_selected_region_l1r",
+    "persistent_experience_from_l1r_direction_only",
+    "region_specific_signal_without_null_mask"
+  ],
+  "report_status": "diagnostic_complete"
+}

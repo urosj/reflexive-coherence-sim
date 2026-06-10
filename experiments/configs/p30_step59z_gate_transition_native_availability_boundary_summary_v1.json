@@ -1,0 +1,135 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "analysis_only": true,
+    "historical_specificity_present": true,
+    "next_cuda_forbids_direct_feature_repair": true,
+    "next_cuda_is_small_fresh_seed_availability_panel": true,
+    "selector_present": true,
+    "source_59y_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 59Z converts the 59Y reusable selector into a native-availability\nboundary.\n\nThe selector is now historically meaningful:\n\n  mass_floor_crossing_with_margin_retention_and_gate_opposition\n\nBut naturalization is not proven by naming the selector. The next question is\nwhether the PDE regime can make that transition available more often without\nthe observer directly forcing mass, margin, or opposition.\n\n59Z is a design/classification step. It defines what the next CUDA may and may\nnot do so that the arc does not collapse back into local proxy optimization.\n",
+  "phase_status": "completed_analysis_only_native_availability_boundary",
+  "post_result_classification": {
+    "boundary": {
+      "allowed_next_cuda": [
+        "fresh seeds in already declared compatible families",
+        "same selector thresholds fixed from 59X/59Y",
+        "same no-repair classification applied immediately after run",
+        "row-family comparison focused on selector availability rate"
+      ],
+      "availability_ladder": [
+        {
+          "meaning": "The transition class is defined but not yet shown reusable.",
+          "rung": "A0_named_selector",
+          "status": "complete_by_59x"
+        },
+        {
+          "meaning": "The selector recovers historical E3 rows and rejects controls.",
+          "rung": "A1_historical_specificity",
+          "status": "complete_by_59y"
+        },
+        {
+          "meaning": "Fresh independent rows in the same declared regime produce the selector without direct repair.",
+          "rung": "A2_fresh_seed_availability",
+          "status": "next_cuda_boundary"
+        },
+        {
+          "meaning": "The selector appears in more than one compatible row family, not one seed pocket.",
+          "rung": "A3_family_plural_availability",
+          "status": "future"
+        },
+        {
+          "meaning": "A declared regime condition increases selector availability without forcing selector parts.",
+          "rung": "A4_regime_assisted_availability",
+          "status": "future"
+        },
+        {
+          "meaning": "The regime commonly produces selector candidates across seeds and families.",
+          "rung": "A5_abundant_native_availability",
+          "status": "future"
+        }
+      ],
+      "current_archive_rate": 0.17647058823529413,
+      "current_archive_rate_text": "3 / 17",
+      "forbidden_next_cuda": [
+        "add material mass directly to make mass_floor_crossing pass",
+        "add or clamp edge margin directly",
+        "force material/ambient opposition directly",
+        "tune thresholds after output",
+        "optimize one seed pocket until it passes",
+        "claim naturalization from one selected row"
+      ],
+      "minimal_next_test": {
+        "failure_result": "selector remains rare or absent under fresh seeds; demote availability and search for broader regime condition",
+        "minimum_useful_result": "at least two independent selector passes with controls classified by missing transition part",
+        "mode": "bounded_cuda_then_immediate_classifier",
+        "primary_measure": "selector_pass_count / fresh_rows",
+        "row_plan": [
+          {
+            "family": "53F_baseline_exact_c0_ring6_cap30",
+            "fresh_seed_count": 3,
+            "reason": "historically selected family"
+          },
+          {
+            "family": "54F_baseline_early_route_availability",
+            "fresh_seed_count": 3,
+            "reason": "historically selected family"
+          }
+        ],
+        "step_id": "59ZA",
+        "title": "Fresh-Seed Gate-Transition Availability Panel"
+      },
+      "native_availability_object": "gate_transition_selector_availability",
+      "selector": {
+        "definition": [
+          "mass_floor_pass is false at pre_step and true at gate_step",
+          "edge_margin_pass is true at both pre_step and gate_step",
+          "opposed_components is true at gate_step"
+        ],
+        "gate_step": 85,
+        "name": "mass_floor_crossing_with_margin_retention_and_gate_opposition",
+        "pre_step": 80
+      }
+    },
+    "interpretation": "Naturalization now means increasing endogenous availability of the transition selector, not repairing its individual features. The next CUDA must therefore test fresh-seed selector frequency under fixed classification, with direct mass, margin, and opposition forcing forbidden.",
+    "next_step": {
+      "failure_result": "selector remains rare or absent under fresh seeds; demote availability and search for broader regime condition",
+      "minimum_useful_result": "at least two independent selector passes with controls classified by missing transition part",
+      "mode": "bounded_cuda_then_immediate_classifier",
+      "primary_measure": "selector_pass_count / fresh_rows",
+      "row_plan": [
+        {
+          "family": "53F_baseline_exact_c0_ring6_cap30",
+          "fresh_seed_count": 3,
+          "reason": "historically selected family"
+        },
+        {
+          "family": "54F_baseline_early_route_availability",
+          "fresh_seed_count": 3,
+          "reason": "historically selected family"
+        }
+      ],
+      "step_id": "59ZA",
+      "title": "Fresh-Seed Gate-Transition Availability Panel"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "native_availability_requires_fresh_selector_frequency_not_feature_repair"
+  },
+  "schema_name": "P30Step59ZGateTransitionNativeAvailabilityBoundarySummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_59y": "outputs/p30/step59y-historical-gate-transition-selector-search-v1/p30_step59y_historical_gate_transition_selector_search_summary.json"
+  },
+  "verdict": "step59z_native_availability_boundary_defined_non_promoting"
+}

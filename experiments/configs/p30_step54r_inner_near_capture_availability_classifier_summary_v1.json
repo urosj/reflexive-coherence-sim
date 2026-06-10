@@ -1,0 +1,166 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "availability_decision_completed": true,
+    "capture_threshold_defined": true,
+    "ladder_rows_classified": true,
+    "source_54q_expected_design": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 54R classifies existing rows against the inner-near capture ladder.\n\n54Q defined the object. 54R decides whether the object is worth a bounded CUDA\navailability gate. The criterion is not \"can we make the threshold pass.\" The\ncriterion is:\n\n  does route-selecting inner-near capture exist,\n  is it specific to route/release in the current evidence,\n  and is the missing problem availability rather than ambiguity?\n\nIf yes, the next CUDA step can be a small fixed-seed availability gate with no\ngeometry or support tuning.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "capture_threshold": 0.01323484443128109,
+    "false_capture_seeds": [],
+    "interpretation": "Existing rows place inner-near capture at the N4 release rung without false N2 captures. The remaining issue is availability. A small fixed-seed CUDA gate is justified only as an availability test for this object, with no geometry, support, or threshold tuning.",
+    "ladder_counts": {
+      "C0_absent_or_relaxing": 3,
+      "N0_support_bias_only": 2,
+      "N1_weak_or_subthreshold_inner_near_lift": 3,
+      "N4_domain_release_composition": 3
+    },
+    "ladder_rows": [
+      {
+        "capture_threshold": 0.01323484443128109,
+        "flex_route_available": true,
+        "inner_capture": true,
+        "inner_near_delta_70_100": 0.017861824482679367,
+        "ladder_rung": "N4_domain_release_composition",
+        "seed": 2741,
+        "strict_domain_release": true,
+        "support_delta_70_100": 0.09278970956802368
+      },
+      {
+        "capture_threshold": 0.01323484443128109,
+        "flex_route_available": true,
+        "inner_capture": true,
+        "inner_near_delta_70_100": 0.021393513306975365,
+        "ladder_rung": "N4_domain_release_composition",
+        "seed": 2742,
+        "strict_domain_release": true,
+        "support_delta_70_100": 0.10614567995071411
+      },
+      {
+        "capture_threshold": 0.01323484443128109,
+        "flex_route_available": false,
+        "inner_capture": false,
+        "inner_near_delta_70_100": -0.016878973692655563,
+        "ladder_rung": "C0_absent_or_relaxing",
+        "seed": 2743,
+        "strict_domain_release": false,
+        "support_delta_70_100": -0.18614672869443893
+      },
+      {
+        "capture_threshold": 0.01323484443128109,
+        "flex_route_available": false,
+        "inner_capture": false,
+        "inner_near_delta_70_100": -0.022976770997047424,
+        "ladder_rung": "C0_absent_or_relaxing",
+        "seed": 2744,
+        "strict_domain_release": false,
+        "support_delta_70_100": -0.04171916842460632
+      },
+      {
+        "capture_threshold": 0.01323484443128109,
+        "flex_route_available": false,
+        "inner_capture": false,
+        "inner_near_delta_70_100": -0.02933843620121479,
+        "ladder_rung": "N0_support_bias_only",
+        "seed": 2745,
+        "strict_domain_release": false,
+        "support_delta_70_100": 0.14221960306167603
+      },
+      {
+        "capture_threshold": 0.01323484443128109,
+        "flex_route_available": false,
+        "inner_capture": false,
+        "inner_near_delta_70_100": 0.0068587493151426315,
+        "ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "seed": 2746,
+        "strict_domain_release": false,
+        "support_delta_70_100": 0.05036017298698425
+      },
+      {
+        "capture_threshold": 0.01323484443128109,
+        "flex_route_available": false,
+        "inner_capture": false,
+        "inner_near_delta_70_100": 0.006159700453281403,
+        "ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "seed": 2747,
+        "strict_domain_release": false,
+        "support_delta_70_100": 0.08251813054084778
+      },
+      {
+        "capture_threshold": 0.01323484443128109,
+        "flex_route_available": false,
+        "inner_capture": false,
+        "inner_near_delta_70_100": 0.008607864379882812,
+        "ladder_rung": "N1_weak_or_subthreshold_inner_near_lift",
+        "seed": 2748,
+        "strict_domain_release": false,
+        "support_delta_70_100": 0.06418375670909882
+      },
+      {
+        "capture_threshold": 0.01323484443128109,
+        "flex_route_available": true,
+        "inner_capture": true,
+        "inner_near_delta_70_100": 0.02579306997358799,
+        "ladder_rung": "N4_domain_release_composition",
+        "seed": 2749,
+        "strict_domain_release": true,
+        "support_delta_70_100": 0.17742708325386047
+      },
+      {
+        "capture_threshold": 0.01323484443128109,
+        "flex_route_available": false,
+        "inner_capture": false,
+        "inner_near_delta_70_100": -0.006023754365742207,
+        "ladder_rung": "N0_support_bias_only",
+        "seed": 2750,
+        "strict_domain_release": false,
+        "support_delta_70_100": 0.055249810218811035
+      },
+      {
+        "capture_threshold": 0.01323484443128109,
+        "flex_route_available": false,
+        "inner_capture": false,
+        "inner_near_delta_70_100": -0.022161655128002167,
+        "ladder_rung": "C0_absent_or_relaxing",
+        "seed": 2751,
+        "strict_domain_release": false,
+        "support_delta_70_100": -0.11104666441679001
+      }
+    ],
+    "n4_release_seeds": [
+      2741,
+      2742,
+      2749
+    ],
+    "next_step": {
+      "mode": "bounded_cuda_fixed_availability_gate",
+      "purpose": "Run a small fixed-seed CUDA gate to estimate recurrence of inner-near capture under the same baseline regime, then classify directly against the N ladder.",
+      "step_id": "54S",
+      "title": "Inner-Near Capture Fixed Availability Gate"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "inner_near_capture_specific_low_availability_cuda_gate_justified"
+  },
+  "schema_name": "P30Step54RInnerNearCaptureAvailabilityClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_54o_summary": "outputs/p30/step54o-banded-near-lift-transport-audit-v1/p30_step54o_banded_near_lift_transport_audit_summary.json",
+    "source_54p_summary": "outputs/p30/step54p-transport-shape-boundary-classifier-v1/p30_step54p_transport_shape_boundary_classifier_summary.json",
+    "source_54q_summary": "outputs/p30/step54q-inner-near-capture-generator-design-v1/p30_step54q_inner_near_capture_generator_design_summary.json"
+  },
+  "verdict": "step54r_inner_near_capture_specific_low_availability_cuda_gate_justified_non_promoting"
+}

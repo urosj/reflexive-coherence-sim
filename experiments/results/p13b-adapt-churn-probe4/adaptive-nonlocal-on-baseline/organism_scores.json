@@ -1,0 +1,160 @@
+{
+  "classifier_block": {
+    "confidence": 0.99999999975,
+    "details": {
+      "confidence": 0.99999999975,
+      "features": {
+        "corr_RM_Rg_full": -0.5740751796684583,
+        "corr_RM_Rg_tail": NaN,
+        "delta_Hn_full": -0.021386396061198187,
+        "delta_Hn_tail": -0.0033238931948229578,
+        "delta_RM_full": 0.0,
+        "delta_RM_tail": 0.0,
+        "delta_Rg_full": -8.464063520586429,
+        "delta_Rg_tail": -1.366248026692059,
+        "delta_p2r_full": 2.487801084936873,
+        "delta_p2r_tail": 1.5999610098462806,
+        "mask_churn_fullrun_mean": 0.0008205127137863869,
+        "mask_churn_max": 0.016063995837669095,
+        "mask_churn_tail_median": 0.0,
+        "slope_Hn_full": -0.00022398877658637547,
+        "slope_Hn_tail": -0.0001332163265585869,
+        "slope_RM_full": 1.5133485839182662e-05,
+        "slope_RM_tail": 0.0,
+        "slope_Rg_full": -0.08528515266272073,
+        "slope_Rg_tail": -0.054595487984753,
+        "slope_p2r_full": 0.029204958838930904,
+        "slope_p2r_tail": 0.06270401685536282
+      },
+      "fp_mask_available": true,
+      "fp_mask_evidence_source": "telemetry",
+      "fp_mask_is_synthetic": false,
+      "fp_mode_evidence_missing": [],
+      "margins": {
+        "domain_corr": NaN,
+        "domain_rg": 1.356248026692059,
+        "domain_rm": -0.001,
+        "internal_hn": 0.0023238931948229577,
+        "internal_p2r": 1.4999610098462806,
+        "internal_rg": 1.356248026692059,
+        "internal_rm_flat": 0.001,
+        "mixed_rg": 1.356248026692059,
+        "mixed_rm": -0.001,
+        "mixed_shape": 1.4999610098462806
+      },
+      "mode": "internal_implosion",
+      "mode_scores": {
+        "domain_contractile": 0.3333333333333333,
+        "internal_implosion": 0.99999999975,
+        "mixed": 0.6666666666666666
+      },
+      "paths": {
+        "artifact_dir": "outputs/p13b-adapt-churn-probe4/adaptive-nonlocal-on-baseline",
+        "classifier_json": "outputs/p13b-adapt-churn-probe4/adaptive-nonlocal-on-baseline/classifier.json",
+        "field_scores_json": "outputs/p13b-adapt-churn-probe4/adaptive-nonlocal-on-baseline/field_scores.json",
+        "field_series_npz": "outputs/p13b-adapt-churn-probe4/adaptive-nonlocal-on-baseline/field_series.npz"
+      },
+      "tail_fraction": 0.25,
+      "thresholds": {
+        "corr_min": 0.6,
+        "delta_hn_thr": 0.001,
+        "delta_p2r_thr": 0.1,
+        "delta_rg_thr": 0.01,
+        "delta_rm_thr": 0.001
+      },
+      "undetermined_reason": []
+    },
+    "mode": "internal_implosion"
+  },
+  "components": {
+    "Aq_tail_cv": 0.0,
+    "Aq_tail_median": 0.0500030517578125,
+    "Hn_shortfall": 0.0,
+    "Hn_tail_median": 0.8966810230820081,
+    "Rg_tail_cv": 0.03021327725182858,
+    "Rg_tail_median": 25.963797627748324,
+    "S_edge": 0.6593333491722293,
+    "S_field": 0.7998191380201292,
+    "S_morph": 0.9702385816619129,
+    "cortexJ_tail_median": 0.8314308822154999,
+    "edge_metric_value": 1.1650812029838562,
+    "edge_source": "ring_tail_median",
+    "ring_tail_median": 1.1650812029838562
+  },
+  "decision_org": "Pass",
+  "field_block": {
+    "metrics_full": {
+      "Aq_median": 0.0500030517578125,
+      "Hn_median": 0.9094784058869891,
+      "R_M_median": 0.5509663901833558,
+      "Rg_median": 30.96629390266245,
+      "cortexJ_median": 0.89495450258255,
+      "mask_churn_median": 0.0,
+      "p2r_median": 5.617152872004148,
+      "perimeter_median": 0.02081298828125,
+      "ring_median": 1.1539186835289001
+    },
+    "metrics_tail": {
+      "Aq_median": 0.0500030517578125,
+      "Hn_median": 0.8966810230820081,
+      "R_M_median": 0.5509663901833558,
+      "Rg_median": 25.963797627748324,
+      "cortexJ_median": 0.8314308822154999,
+      "mask_churn_median": 0.0,
+      "p2r_median": 8.804203121697824,
+      "perimeter_median": 0.0099945068359375,
+      "ring_median": 1.1650812029838562
+    },
+    "n_frames": 40,
+    "primary_field_key": "post_core_pre_closure__C_field",
+    "source_field": "C_direct"
+  },
+  "hard_gate_pass": true,
+  "identity_block": {
+    "input_mode": "telemetry",
+    "metrics": {
+      "I_mass_cv": 0.14644456010759493,
+      "I_mass_mean": 4.285,
+      "alive_frac": 1.0,
+      "birth_events_frac": 0.02,
+      "score": 0.8623279726380789,
+      "stable_frac": 1.0,
+      "turnover_mean_abs": 0.020100502512562814,
+      "turnover_norm": 0.0011166945840312675
+    },
+    "n_snapshots": 200,
+    "steps_first": 1,
+    "steps_last": 200
+  },
+  "margins": {
+    "margin_Aq_gate": 0.0200030517578125,
+    "margin_Rg_gate": 17.963797627748324,
+    "margin_score_org": 0.6897064157660338
+  },
+  "paths": {
+    "artifact_dir": "outputs/p13b-adapt-churn-probe4/adaptive-nonlocal-on-baseline",
+    "classifier_json": "outputs/p13b-adapt-churn-probe4/adaptive-nonlocal-on-baseline/classifier.json",
+    "field_scores_json": "outputs/p13b-adapt-churn-probe4/adaptive-nonlocal-on-baseline/field_scores.json",
+    "field_series_npz": "outputs/p13b-adapt-churn-probe4/adaptive-nonlocal-on-baseline/field_series.npz",
+    "organism_report_md": "outputs/p13b-adapt-churn-probe4/adaptive-nonlocal-on-baseline/organism_report.md",
+    "organism_scores_json": "outputs/p13b-adapt-churn-probe4/adaptive-nonlocal-on-baseline/organism_scores.json",
+    "persistence_json": "outputs/p13b-adapt-churn-probe4/adaptive-nonlocal-on-baseline/persistence_score.json"
+  },
+  "schema_name": "OrganismPersistenceScore",
+  "schema_version": "13B.1.0",
+  "score_field": 0.7998191380201292,
+  "score_id": 0.8623279726380789,
+  "score_org": 0.6897064157660338,
+  "thresholds": {
+    "Aq_min": 0.03,
+    "Rg_min": 8.0,
+    "edge_center": 1.0,
+    "edge_scale": 0.25,
+    "h_target": 0.8,
+    "k_aq": 2.0,
+    "k_h": 4.0,
+    "k_rg": 1.0,
+    "score_org_min": 0.0,
+    "tail_fraction": 0.25
+  }
+}

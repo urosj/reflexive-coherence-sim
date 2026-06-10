@@ -1,0 +1,100 @@
+{
+  "schema_name": "P26GStep30NDistributedComplianceIdentityCompromise",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30n",
+  "screen_id": "p26g_step30n_distributed_compliance_identity_compromise_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Test a compromise between Step-30L distributed compliance and Step-30M central identity lock by restoring outer compliance while retaining an intermediate central identity lock.",
+  "hypothesis": {
+    "basis": "30-M improved relief leakage but reopened +5 percent pressure leakage; 30-L controlled +5 percent better but had broader relief leakage.",
+    "prediction": "Intermediate central identity plus restored outer compliance should improve +5 percent relative to 30-M while preserving some of 30-M's relief improvement.",
+    "risk": "Restoring too much outer compliance or weakening central identity may return to 30-L-like relief leakage."
+  },
+  "inputs": {
+    "step30l_record_ref": "experiments/configs/p26g_step30l_distributed_compliance_cell1_control_v1.json",
+    "step30m_record_ref": "experiments/configs/p26g_step30m_distributed_compliance_central_identity_lock_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-distributed-compliance-cell1-control-30n-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30n-identity-compliance-compromise-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30n-identity-compliance-compromise-screen-v1/campaign_manifest.json",
+    "supplemental_corner_manifest_ref": "outputs/p26/p26g-step30n-identity-compliance-compromise-screen-plus050-seed2703-v1/campaign_manifest.json"
+  },
+  "design_changes_from_30m": {
+    "preserves_distributed_compliance": true,
+    "new_primitives_added": false,
+    "angular_modulation_present": false,
+    "localized_counter_support_present": false,
+    "nucleus_coherence": {"from": 0.855, "to": 0.848},
+    "nuclear_envelope_coherence": {"from": [0.855, 0.805], "to": [0.848, 0.800]},
+    "inner_band_coherence": {"from": [0.805, 0.775], "to": [0.800, 0.772]},
+    "carrier_coherence": {"from": 0.745, "to": 0.752},
+    "pre_membrane_sheath_coherence": {"from": [0.705, 0.675], "to": [0.715, 0.685]},
+    "outer_membrane_exterior": {"from": 0.16, "to": 0.19}
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 8,
+    "new_cuda_runs_supplemental_corner": 1
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.056666666666666664, "action": 0.03333333333333333, "split": 0.03333333333333333, "fit_ok": 0.6721311475409836, "mu080": 0.3548387096774194},
+      "2702": {"event": 0.07, "action": 0.02666666666666667, "split": 0.02666666666666667, "fit_ok": 0.5573770491803278, "mu080": 0.3870967741935484},
+      "2703": {"event": 0.03666666666666667, "action": 0.021666666666666667, "split": 0.021666666666666667, "fit_ok": 0.7377049180327869, "mu080": 0.3870967741935484}
+    },
+    "baseline": {
+      "2701": {"event": 0.023333333333333334, "action": 0.006666666666666667, "split": 0.006666666666666667, "fit_ok": 0.4918032786885246, "mu080": 0.1935483870967742},
+      "2702": {"event": 0.02, "action": 0.01, "split": 0.01, "fit_ok": 0.4426229508196721, "mu080": 0.1935483870967742},
+      "2703": {"event": 0.023333333333333334, "action": 0.01, "split": 0.01, "fit_ok": 0.47540983606557374, "mu080": 0.1935483870967742}
+    },
+    "plus050": {
+      "2701": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.7704918032786885, "mu080": 0.16129032258064516},
+      "2702": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.6721311475409836, "mu080": 0.3225806451612903},
+      "2703": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.6721311475409836, "mu080": 0.12903225806451613}
+    }
+  },
+  "comparison_to_prior": {
+    "step30l_minus025_max_split": 0.03333333333333333,
+    "step30m_minus025_max_split": 0.013333333333333334,
+    "step30n_minus025_max_split": 0.03333333333333333,
+    "step30l_baseline_max_split": 0.011666666666666667,
+    "step30m_baseline_max_split": 0.015,
+    "step30n_baseline_max_split": 0.01,
+    "step30l_plus050_max_split": 0.005,
+    "step30m_plus050_max_split": 0.021666666666666667,
+    "step30n_plus050_max_split": 0.0,
+    "directional_result": "outer_compliance_restoration_fully_fixed_positive_loading_but_lost_central_identity_relief_gain"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": true,
+    "strict_retained_control_pass": false,
+    "plus050_improved_vs_30m": true,
+    "relief_regressed_vs_30m": true,
+    "baseline_improved_vs_30m": true,
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "identity_compliance_compromise_rejected_positive_loading_fixed_relief_regressed"
+  },
+  "interpretation": {
+    "primary_finding": "Restoring outer compliance completely fixed +5 percent pressure loading across all three seeds.",
+    "blocking_finding": "The intermediate central identity lock was too weak to preserve 30-M's relief gains; -2.5 percent leakage returned to approximately 30-L levels.",
+    "why_it_matters": "The structural balance model is confirmed: outer compliance controls positive loading, while central identity controls relief. The challenge is not discovering the knobs, but satisfying both simultaneously.",
+    "design_inference": "A future candidate would need 30-N's outer compliance with 30-M's central identity, but without the 30-M outer-permissiveness reduction that reopened +5 percent. This suggests decoupling central identity from outer containment rather than moving both together.",
+    "program_inference": "The retained-control loop has identified separable structural functions: pressure absorption, relief contraction, and baseline inertness. The remaining problem is coupling them without creating detector-legible support."
+  },
+  "non_claims": [
+    "Step 30-N does not close Step 30.",
+    "Step 30-N does not justify checking Step 31.",
+    "Step 30-N does not permit replacing the retained control.",
+    "Step 30-N is evidence about retained-control structural balance, not evidence for claim promotion.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

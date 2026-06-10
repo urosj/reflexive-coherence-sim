@@ -1,0 +1,28 @@
+{
+  "schema_id": "level_b_split_config_v1",
+  "config_id": "v21_level_b_split_config_default_explore_v1",
+  "paper": "paper21",
+  "lane": "explore_only",
+  "level": "B",
+  "target": 1,
+  "non_promotion": true,
+  "operational_definition": "Level-B effective split requires persistent two-side organization with timeshift-falsified routeb informativeness and identity-mediated support; front instability alone is insufficient and fail-closed.",
+  "criteria": {
+    "min_informative_pair_count": 4,
+    "require_cell1_routeb_informative": true,
+    "require_cell4_routeb_informative": true,
+    "require_timeshift_falsification_pass": true,
+    "require_routeb_local_window_stability_pass": true,
+    "min_identity_proxy_band_ratio_mean": 1.0,
+    "min_identity_births_step_total": 1.0,
+    "front_instability_proxy_active_step_fraction_threshold": 0.5
+  },
+  "non_goals": [
+    "No Level-C spark or basin-birth certification is implied.",
+    "No attractor-count claim is implied."
+  ],
+  "fail_closed_rules": {
+    "missing_or_ambiguous_config_must_fail_closed": true,
+    "front_instability_alone_must_not_be_labeled_effective_split": true
+  }
+}

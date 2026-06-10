@@ -1,0 +1,60 @@
+{
+  "schema_id": "p18_thresholds_micro_v1",
+  "baseline_health": {
+    "J_clamp_hit_fraction": {
+      "abs": 0.01,
+      "rel": 0.25
+    },
+    "R_tail_over_init": {
+      "abs": 0.2,
+      "rel": 0.08
+    },
+    "dt_adv_fallback_fraction": {
+      "abs": 0.01,
+      "rel": 0.25
+    },
+    "p2r_tail_over_init": {
+      "abs": 0.4,
+      "rel": 0.4
+    }
+  },
+  "baseline_health_policies": {
+    "p18_baseline_health_claim_v1": {
+      "mode": "near_unity_reference",
+      "reference": {
+        "R_tail_over_init": 1.0,
+        "p2r_tail_over_init": 1.0,
+        "J_clamp_hit_fraction": 0.0,
+        "dt_adv_fallback_fraction": 0.0
+      }
+    },
+    "p18_baseline_health_valid_runtime_v1": {
+      "mode": "validity_clean_runtime",
+      "require_homeostat_validity": true,
+      "validity_value": "valid",
+      "saturation_threshold_when_homeostat_off": 0.0,
+      "saturation_threshold_when_homeostat_on": 0.1,
+      "domain_cap_hit_max": 0.0
+    }
+  },
+  "baseline_health_runtime_policy": {
+    "mode": "validity_clean_runtime",
+    "require_homeostat_validity": true,
+    "validity_value": "valid",
+    "saturation_threshold_when_homeostat_off": 0.0,
+    "saturation_threshold_when_homeostat_on": 0.1,
+    "domain_cap_hit_max": 0.0
+  },
+  "operator_regime_shift_max": {
+    "abs": 0.05,
+    "rel": 0.25
+  },
+  "readback_invariance_band": {
+    "abs": 0.03,
+    "rel": 0.1
+  },
+  "seed_robustness": {
+    "min_success_fraction": 0.66,
+    "required_seed_count": 3
+  }
+}

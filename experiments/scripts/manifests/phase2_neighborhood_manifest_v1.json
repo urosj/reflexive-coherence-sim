@@ -1,0 +1,81 @@
+{
+  "manifest_id": "phase2_neighborhood_manifest_v1",
+  "paper": "17",
+  "lane": "v17-v2",
+  "created_utc_date": "2026-02-24",
+  "source_step1_report": "outputs/v17-v2-iter5-phase2-step1/20260224-153627/phase2_step1_report.json",
+  "candidate_case_manifest": "experiments/scripts/manifests/v17_iter5_p13p14_phase2_neighborhood_cases_v1.json",
+  "conditions": [
+    {
+      "cell_id": "cell-4",
+      "init_field": "outputs/landscapes/cell-4-nx512/init_field.npz"
+    },
+    {
+      "cell_id": "cell-1",
+      "init_field": "outputs/landscapes/cell-1-nx512/init_field.npz"
+    }
+  ],
+  "fixed_runtime": {
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1,
+    "snapshot_interval": 50,
+    "field_interval": 1,
+    "field_downsample": 2,
+    "storage_mode": "memory",
+    "beta_star": 1.0,
+    "beta_delta": 0.1,
+    "ocr_mask_q": 5.0,
+    "homeostat_value_a_active": 0.15
+  },
+  "strict_clean_requirements": {
+    "frg_envelope_clean": true,
+    "homeostat_envelope_clean": true,
+    "homeostat_validity": "valid",
+    "max_homeostat_saturation_fraction": 0.1,
+    "max_domain_cap_hit_fraction": 0.0
+  },
+  "stage1": {
+    "steps": 120,
+    "seed": 1,
+    "selection_rule": {
+      "policy_id": "phase2_stage1_select_ruleB_v1",
+      "delta_score_org_min": -0.05,
+      "delta_readback_score_gt": 0.05,
+      "require_all_cells": true
+    },
+    "max_promoted_cases": 2,
+    "fallback_policy_id": "phase2_stage1_fallback_best_dscore_with_readback_v1"
+  },
+  "stage2": {
+    "steps": 600,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "ruleA": {
+      "policy_id": "phase2_p13p14_joint_v1_ruleA",
+      "delta_score_org_min": 0.0,
+      "delta_readback_score_gt": 0.05
+    },
+    "ruleB": {
+      "policy_id": "phase2_p13p14_joint_v1_ruleB",
+      "delta_score_org_min": -0.05,
+      "delta_readback_score_gt": 0.05
+    }
+  },
+  "checkpoint_diagnostic": {
+    "enabled": true,
+    "policy_id": "phase2_checkpoint_curve_v1",
+    "seed": 1,
+    "steps": [
+      120,
+      240,
+      360,
+      480,
+      600
+    ],
+    "max_cases": 1
+  }
+}

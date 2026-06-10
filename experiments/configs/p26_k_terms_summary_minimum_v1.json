@@ -1,0 +1,37 @@
+{
+  "schema_name": "LandscapeKTermDiagnostics",
+  "schema_version": "1.0.0",
+  "created_utc": "2026-04-22T00:00:00Z",
+  "init_field_path": "outputs/p26/minimum/init_field.npz",
+  "spec_path": "configs/landscapes/cell-3.json",
+  "spec_sha256": "fixture-spec-sha256",
+  "maps_path": "outputs/p26/minimum/k_terms_maps.npz",
+  "hotspot_quantile": 0.93,
+  "xi_overlap_min": 0.8,
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.0,
+    "zeta_C": 1.0
+  },
+  "lambda": {
+    "rms": 0.38,
+    "hotspot_threshold": 0.21,
+    "hotspot_fraction": 0.07
+  },
+  "xi": {
+    "rms": 0.41,
+    "hotspot_threshold": 0.12,
+    "hotspot_fraction": 0.07,
+    "ridge_mask_present": true,
+    "hotspot_overlap_with_ridge": 0.83,
+    "ridge_recall": 0.78,
+    "ridge_jaccard": 0.64,
+    "overlap_gate_pass": true
+  },
+  "zeta": {
+    "available": true,
+    "rms": 0.09,
+    "hotspot_threshold": 0.04,
+    "hotspot_fraction": 0.07
+  }
+}

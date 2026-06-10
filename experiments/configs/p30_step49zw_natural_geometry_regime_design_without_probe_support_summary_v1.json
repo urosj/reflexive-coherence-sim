@@ -1,0 +1,160 @@
+{
+  "check_pass_count": 8,
+  "check_total_count": 8,
+  "checks": {
+    "first_cuda_candidate_no_probe": true,
+    "local_c_probe_disallowed": true,
+    "post_split_explicit_c_delta_disallowed": true,
+    "source_49zv_closed_probe_ladder": true,
+    "source_49zv_further_pivots_calibration_only": true,
+    "source_49zv_loaded": true,
+    "v22_exists": true,
+    "v23_exists": true
+  },
+  "claim_boundary": {
+    "cuda_run": false,
+    "design_only": true,
+    "native_rc_evidence": false,
+    "no_abundance_claim": true,
+    "no_agency_claim": true,
+    "no_basin_object_claim": true,
+    "no_collapse_claim": true,
+    "no_identity_claim": true,
+    "no_learning_claim": true,
+    "no_no_probe_naturalization_claim_yet": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "no_reproduction_claim": true,
+    "probe_support_disallowed_for_naturalization_evidence": true
+  },
+  "date": "2026-05-27",
+  "design_contract": {
+    "allowed_surfaces": [
+      "authored_initial_geometry_or_load",
+      "ordinary_pde_evolution",
+      "native_C_checkpoint_export_readback",
+      "operator_flux_geometry_diagnostics",
+      "post_run_classification"
+    ],
+    "branch_decision": "start_natural_geometry_regime_design_branch",
+    "branch_id": "natural_geometry_regime_design_without_explicit_probe_support",
+    "classification_ladder": [
+      {
+        "definition": "No checkpoint-local scalar-pair susceptibility emerges without probe support.",
+        "name": "no_probe_precondition_absent",
+        "rung": "N0"
+      },
+      {
+        "definition": "A checkpoint-local scalar-pair susceptibility emerges before any split/probe feedback.",
+        "name": "no_probe_precondition_present",
+        "rung": "N1"
+      },
+      {
+        "definition": "Post-split geometry changes without explicit local C/polarity probe support.",
+        "name": "no_probe_post_split_difference",
+        "rung": "N2"
+      },
+      {
+        "definition": "The post-split no-probe difference classifies as local-pair-like rather than scar/no-pair.",
+        "name": "no_probe_pair_like_expression",
+        "rung": "N3"
+      },
+      {
+        "definition": "The no-probe expression beats local, active, and premature controls.",
+        "name": "no_probe_null_competitive_specificity",
+        "rung": "N4"
+      },
+      {
+        "definition": "The class repeats across seeds or nearby geometry/regime variants.",
+        "name": "no_probe_seed_or_regime_reproducibility",
+        "rung": "N5"
+      },
+      {
+        "definition": "The regime creates repeated independent susceptibility/expression events without explicit probe support.",
+        "name": "natural_recurrent_polarity_candidate",
+        "rung": "N6"
+      }
+    ],
+    "disallowed_as_naturalization_evidence": [
+      "local_c_polarity_probe_v1",
+      "post_split_explicit_C_delta",
+      "probe_only_support_lobes",
+      "scalar_pair_feedback_target_action_as_proof_of_natural_geometry",
+      "any intervention whose telemetry authority is probe_only"
+    ],
+    "first_cuda_step_candidate": {
+      "claim_ceiling": "P30 diagnostic only until no-probe specificity and reproducibility are shown.",
+      "must_not_use": [
+        "local_c_polarity_probe_v1",
+        "post_split_explicit_C_delta",
+        "probe_only authority"
+      ],
+      "name": "No-Probe Natural Susceptibility Geometry Pilot",
+      "purpose": "Run a small no-probe panel that cultivates pre-split two-pole/neck carrier geometry and classifies what actually emerges.",
+      "step_id": "49ZX",
+      "success_floor": [
+        "checkpoint scalar-pair susceptibility appears without probe",
+        "post-split geometry has a non-scar difference class",
+        "controls remain no-pair/scar"
+      ]
+    },
+    "first_design_axes": [
+      {
+        "axis": "pre_split_geometry",
+        "parameters_to_vary": [
+          "two_pole_spacing",
+          "neck_width",
+          "carrier_body_radius",
+          "pole_balance",
+          "saddle_depth_or_neck_contrast"
+        ],
+        "question": "Can authored initial geometry cultivate a checkpoint scalar-pair susceptibility without post-split probe support?"
+      },
+      {
+        "axis": "regime",
+        "parameters_to_vary": [
+          "background_coherence",
+          "foreground_delta",
+          "adaptive_envelope_speed",
+          "support_mass",
+          "resolution"
+        ],
+        "question": "Which PDE operating regime lets the susceptibility survive as a self-organized geometry rather than injected support?"
+      },
+      {
+        "axis": "timing",
+        "parameters_to_vary": [
+          "checkpoint_step",
+          "split_prepare_step",
+          "low_delta_maturity_window",
+          "carrier_body_peak_phase"
+        ],
+        "question": "At what maturity window does a no-probe geometry become eligible for post-split expression?"
+      },
+      {
+        "axis": "controls",
+        "parameters_to_vary": [
+          "east_shifted_same_shape_null",
+          "active_null_body",
+          "premature_prepare_control",
+          "same_mass_scrambled_geometry"
+        ],
+        "question": "Do local nulls and premature controls fail in the same no-probe regime?"
+      }
+    ]
+  },
+  "interpretation": "49ZW accepts the 49ZV closure and moves away from more detection/probe calibration. The next understanding-bearing branch is to cultivate, by geometry and PDE regime alone, the precondition that the probe exposed: a checkpoint-local source susceptibility capable of post-split pair-like expression. This branch must distinguish authored pre-split geometry from post-split probe support. Authored geometry is allowed; explicit local C/polarity probe support is not evidence for naturalization.",
+  "intro": "Step 49ZW follows the 49ZV closure by changing the kind of question.\n\n49ZV says the local C/polarity probe ladder is complete enough for its current\nP30 class. More amplitude/support pivots would calibrate the probe edge, not\nadd much understanding.\n\nThe next understanding-bearing question is therefore not:\n\n  Can another probe setting still work?\n\nIt is:\n\n  Can the PDE regime naturally create the geometric preconditions that the\n  probe exposed, without explicit local C/polarity probe support?\n\n49ZW is a design-only step. It defines the next branch and its admissibility\nrules before any CUDA is run. The branch may use authored initial geometry,\nordinary PDE evolution, checkpoint export/readback, and classification. It may\nnot use the local_c_polarity_probe_v1 surface or any post-split explicit C\ndelta as evidence for natural geometry.\n",
+  "phase_status": "completed_natural_geometry_regime_design_without_probe_support",
+  "promotion_status": "non_promoting_design_only",
+  "schema_name": "P30Step49ZWNaturalGeometryRegimeDesignWithoutProbeSupportSummary",
+  "schema_version": "1.0.0",
+  "sha256": {
+    "sim_v22": "eeb660415aed429e69a318e406b61fb3bacda0977cc149f617d5f512d132adb1",
+    "sim_v23": "24e1b8a73b83006ce92650aee8940349f2665d09545b00e31e4faf3bc5a77b8f"
+  },
+  "source_artifacts": {
+    "source_49zv_summary": "outputs/p30/step49zv-probe-ladder-closure-evidence-sufficiency-v1/p30_step49zv_probe_ladder_closure_evidence_sufficiency_summary.json"
+  },
+  "step_id": "49ZW",
+  "verdict": "step49zw_natural_geometry_regime_design_branch_defined_non_promoting"
+}

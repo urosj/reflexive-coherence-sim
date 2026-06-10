@@ -1,0 +1,1270 @@
+{
+  "by_control": {
+    "local_null": {
+      "endpoint_counts": {
+        "background_body_split_preserved": 4
+      },
+      "gate_pass_count": 2,
+      "mean_combined_score": 0.5133455496440354,
+      "row_count": 4,
+      "rows": [
+        {
+          "analysis_status": "emitted",
+          "body_lineage_score": 0.6132567622646257,
+          "combined_peak_body_lineage_score": 0.612355854862058,
+          "control_kind": "local_null",
+          "endpoint_body_transition_class": "background_body_split_preserved",
+          "local_null_placement": "east",
+          "pass_reasons": [],
+          "peak_lineage_score": 0.6114549474594904,
+          "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_east",
+          "status": "pass",
+          "step37d_gate_pass": true
+        },
+        {
+          "analysis_status": "emitted",
+          "body_lineage_score": 0.46626814224808827,
+          "combined_peak_body_lineage_score": 0.338456100239888,
+          "control_kind": "local_null",
+          "endpoint_body_transition_class": "background_body_split_preserved",
+          "local_null_placement": "north",
+          "pass_reasons": [
+            "peak_body_not_coupled",
+            "peak_lineage_not_stable",
+            "peak_lineage_below_threshold",
+            "body_lineage_below_threshold"
+          ],
+          "peak_lineage_score": 0.2106440582316877,
+          "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_north",
+          "status": "pass",
+          "step37d_gate_pass": false
+        },
+        {
+          "analysis_status": "emitted",
+          "body_lineage_score": 0.6180266372536973,
+          "combined_peak_body_lineage_score": 0.5842175030881382,
+          "control_kind": "local_null",
+          "endpoint_body_transition_class": "background_body_split_preserved",
+          "local_null_placement": "south",
+          "pass_reasons": [],
+          "peak_lineage_score": 0.5504083689225792,
+          "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_south",
+          "status": "pass",
+          "step37d_gate_pass": true
+        },
+        {
+          "analysis_status": "emitted",
+          "body_lineage_score": 0.5622945859727304,
+          "combined_peak_body_lineage_score": 0.5183527403860574,
+          "control_kind": "local_null",
+          "endpoint_body_transition_class": "background_body_split_preserved",
+          "local_null_placement": "west",
+          "pass_reasons": [
+            "peak_lineage_below_threshold",
+            "body_lineage_below_threshold"
+          ],
+          "peak_lineage_score": 0.4744108947993843,
+          "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_west",
+          "status": "pass",
+          "step37d_gate_pass": false
+        }
+      ]
+    },
+    "target": {
+      "endpoint_counts": {
+        "background_body_split_preserved": 1
+      },
+      "gate_pass_count": 1,
+      "mean_combined_score": 0.6100928513106956,
+      "row_count": 1,
+      "rows": [
+        {
+          "analysis_status": "emitted",
+          "body_lineage_score": 0.6008207707216421,
+          "combined_peak_body_lineage_score": 0.6100928513106956,
+          "control_kind": "target",
+          "endpoint_body_transition_class": "background_body_split_preserved",
+          "local_null_placement": null,
+          "pass_reasons": [],
+          "peak_lineage_score": 0.6193649318997492,
+          "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_target",
+          "status": "pass",
+          "step37d_gate_pass": true
+        }
+      ]
+    }
+  },
+  "claim_boundary": {
+    "C_initialized_replay_only": true,
+    "no_candidate_learning_claim": true,
+    "no_landscape_readiness_claim": true,
+    "no_p29_G_rung_evidence": true,
+    "not_active_null_audit": true,
+    "paper_30_ecology_only": true,
+    "single_seed_local_null_audit": true
+  },
+  "declared_scope": {
+    "background": 0.45,
+    "candidate_source": "Step37C baffle_radius_minus_05pct authored_mask_load",
+    "foreground_background_ratio": 0.1,
+    "geometry_id": "baffle_radius_minus_05pct",
+    "method": "local_null_audit_for_property_driven_geometry_search",
+    "paper": "P30",
+    "profile": "authored_mask_load",
+    "property": "peak_body_carrier_preservation_under_bounded_perturbation",
+    "regime": "E4 adaptive slow design substrate",
+    "seed": 2701
+  },
+  "next_gate": {
+    "if_failed_return_to_geometry_or_control_design": true,
+    "step37B_multi_seed_allowed_if_local_null_passes": false
+  },
+  "rows": [
+    {
+      "alias": "cell_4_stable_withtransit",
+      "analysis_status": "emitted",
+      "background": 0.45,
+      "body_lineage": {
+        "available": true,
+        "centroid_shift_px": 2.1943820649053274,
+        "jaccard": 0.7765726681127982,
+        "lineage_score": 0.6132567622646257,
+        "mass_ratio_p1_over_p0": 0.10236490150868886,
+        "stable": true
+      },
+      "combined_peak_body_lineage_score": 0.612355854862058,
+      "command": [
+        "venv/bin/python",
+        "experiments/scripts/p29_run_step7_replay_harness.py",
+        "--out-root",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_east/p29_harness",
+        "--alias",
+        "cell_4_stable_withtransit",
+        "--envelope",
+        "E4_p21e_adaptive_homeostat_i50_counterexample",
+        "--initial-field-override",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_east/init/init_field.npz",
+        "--initial-state-role",
+        "E4_design_substrate_step37d_local_null_audit",
+        "--target-region",
+        "east_organelle_pressure_baffle",
+        "--perturb-mask-npz",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_east/init/masks.npz",
+        "--perturb-mask-key",
+        "perturb_mask",
+        "--pulse-profile",
+        "uniform_region_load",
+        "--pulse-fraction",
+        "0.01",
+        "--fixed-pulse-mass",
+        "5.024248962402344",
+        "--seeds",
+        "2701",
+        "--headless-steps",
+        "600",
+        "--cuda-devices",
+        "1",
+        "--max-workers",
+        "1",
+        "--field-interval",
+        "50",
+        "--field-downsample",
+        "4",
+        "--allow-overwrite",
+        "--execute"
+      ],
+      "control_kind": "local_null",
+      "cuda_device": "1",
+      "envelope": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "envelope_regime": "adaptive_slow_design",
+      "external_pulse_profile_key": null,
+      "external_pulse_profile_npz": null,
+      "fixed_pulse_mass": 5.024248962402344,
+      "geometry_id": "baffle_radius_minus_05pct",
+      "harness_manifest": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_east/p29_harness/p29_step7_replay_harness_manifest_v1.json",
+      "harness_out_root": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_east/p29_harness",
+      "harness_pulse_profile": "uniform_region_load",
+      "init_field": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_east/init/init_field.npz",
+      "init_sidecar": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_east/init/init_field.json",
+      "initial_state_role": "E4_design_substrate_step37d_local_null_audit",
+      "local_null_placement": "east",
+      "log_path": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_east/p29_harness.log",
+      "p0_relation": {
+        "body": {
+          "area": 819,
+          "centroid_xy": [
+            78.67620448759439,
+            53.728060709564694
+          ],
+          "component_id": "p0_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 204.5981194227934,
+          "mean_C": 0.24981455362978436,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.08180708180708181,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            80.75584090717071,
+            53.81308092160491
+          ],
+          "component_id": "p0_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 87.42943346500397,
+          "mean_C": 0.5331063016158778,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.40853658536585363,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20024420024420025,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 2.081373602716141,
+        "peak_mass_fraction_of_body": 0.4273227618692561,
+        "relation_available": true,
+        "stage": "p0"
+      },
+      "p1_relation": {
+        "body": {
+          "area": 819,
+          "centroid_xy": [
+            80.07327069221047,
+            55.42025415793216
+          ],
+          "component_id": "p1_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 20.943666343577206,
+          "mean_C": 0.025572242177749945,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.08180708180708181,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            80.89641042321634,
+            55.403195852735294
+          ],
+          "component_id": "p1_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 10.612532548606396,
+          "mean_C": 0.0647105643207707,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.4024390243902439,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20024420024420025,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 0.8233164656051768,
+        "peak_mass_fraction_of_body": 0.5067179917073564,
+        "relation_available": true,
+        "stage": "p1"
+      },
+      "peak_body_coupled": true,
+      "peak_lineage": {
+        "available": true,
+        "centroid_shift_px": 1.5963161601152502,
+        "jaccard": 0.7540106951871658,
+        "lineage_score": 0.6114549474594904,
+        "mass_ratio_p1_over_p0": 0.1213839793764002,
+        "stable": true
+      },
+      "perturb_mask_key": "perturb_mask",
+      "perturb_mask_npz": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_east/init/masks.npz",
+      "profile_control": "same_shape_shifted_local_null_load",
+      "profile_under_test": "authored_mask_load",
+      "pulse_fraction": 0.01,
+      "pulse_fraction_under_test": 0.01,
+      "pulse_profile": "uniform_region_load",
+      "ratio": 0.1,
+      "relation_class": "persistent_target_peak_on_background_body",
+      "returncode": 0,
+      "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_east",
+      "seed": 2701,
+      "status": "pass",
+      "step37a_audit": {
+        "body_lineage_score": 0.6132567622646257,
+        "body_stable": true,
+        "combined_peak_body_lineage_score": 0.612355854862058,
+        "deltas": {
+          "body_mass_ratio_p1_over_p0": 0.10236490150868886,
+          "body_target_overlap_p1_minus_p0": 0.0,
+          "peak_body_centroid_distance_p1_minus_p0": -1.2580571371109643,
+          "peak_mass_fraction_of_body_p1_minus_p0": 0.07939522983810032,
+          "peak_mass_ratio_p1_over_p0": 0.1213839793764002,
+          "peak_target_overlap_p1_minus_p0": -0.006097560975609706
+        },
+        "endpoint_body_transition_class": "background_body_split_preserved",
+        "p0_endpoint": {
+          "body_area": 819,
+          "body_label": "background_or_unmapped_carrier",
+          "body_mass": 204.5981194227934,
+          "body_target_overlap": 0.08180708180708181,
+          "peak_area": 164,
+          "peak_area_fraction_of_body": 0.20024420024420025,
+          "peak_body_centroid_distance_px": 2.081373602716141,
+          "peak_label": "authored_target_carrier",
+          "peak_mass": 87.42943346500397,
+          "peak_mass_fraction_of_body": 0.4273227618692561,
+          "peak_target_overlap": 0.40853658536585363
+        },
+        "p1_endpoint": {
+          "body_area": 819,
+          "body_label": "background_or_unmapped_carrier",
+          "body_mass": 20.943666343577206,
+          "body_target_overlap": 0.08180708180708181,
+          "peak_area": 164,
+          "peak_area_fraction_of_body": 0.20024420024420025,
+          "peak_body_centroid_distance_px": 0.8233164656051768,
+          "peak_label": "authored_target_carrier",
+          "peak_mass": 10.612532548606396,
+          "peak_mass_fraction_of_body": 0.5067179917073564,
+          "peak_target_overlap": 0.4024390243902439
+        },
+        "peak_body_coupled": true,
+        "peak_lineage_score": 0.6114549474594904,
+        "peak_stable": true,
+        "profile_under_test": "authored_mask_load",
+        "relation_class_from_step33": "persistent_target_peak_on_background_body",
+        "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_east",
+        "seed": 2701
+      },
+      "step37a_pass": true,
+      "step37a_pass_reasons": [],
+      "step37d_gate_pass": true,
+      "target_region": "east_organelle_pressure_baffle",
+      "variant_landscape": "outputs/p30/step37d-local-null-audit-v1/landscapes/baffle_radius_minus_05pct.json",
+      "wall_seconds": 757.973
+    },
+    {
+      "alias": "cell_4_stable_withtransit",
+      "analysis_status": "emitted",
+      "background": 0.45,
+      "body_lineage": {
+        "available": true,
+        "centroid_shift_px": 2.3002377199770776,
+        "jaccard": 0.5127952755905512,
+        "lineage_score": 0.46626814224808827,
+        "mass_ratio_p1_over_p0": 0.09840817679321863,
+        "stable": true
+      },
+      "combined_peak_body_lineage_score": 0.338456100239888,
+      "command": [
+        "venv/bin/python",
+        "experiments/scripts/p29_run_step7_replay_harness.py",
+        "--out-root",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_north/p29_harness",
+        "--alias",
+        "cell_4_stable_withtransit",
+        "--envelope",
+        "E4_p21e_adaptive_homeostat_i50_counterexample",
+        "--initial-field-override",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_north/init/init_field.npz",
+        "--initial-state-role",
+        "E4_design_substrate_step37d_local_null_audit",
+        "--target-region",
+        "east_organelle_pressure_baffle",
+        "--perturb-mask-npz",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_north/init/masks.npz",
+        "--perturb-mask-key",
+        "perturb_mask",
+        "--pulse-profile",
+        "uniform_region_load",
+        "--pulse-fraction",
+        "0.01",
+        "--fixed-pulse-mass",
+        "5.024248962402344",
+        "--seeds",
+        "2701",
+        "--headless-steps",
+        "600",
+        "--cuda-devices",
+        "3",
+        "--max-workers",
+        "1",
+        "--field-interval",
+        "50",
+        "--field-downsample",
+        "4",
+        "--allow-overwrite",
+        "--execute"
+      ],
+      "control_kind": "local_null",
+      "cuda_device": "3",
+      "envelope": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "envelope_regime": "adaptive_slow_design",
+      "external_pulse_profile_key": null,
+      "external_pulse_profile_npz": null,
+      "fixed_pulse_mass": 5.024248962402344,
+      "geometry_id": "baffle_radius_minus_05pct",
+      "harness_manifest": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_north/p29_harness/p29_step7_replay_harness_manifest_v1.json",
+      "harness_out_root": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_north/p29_harness",
+      "harness_pulse_profile": "uniform_region_load",
+      "init_field": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_north/init/init_field.npz",
+      "init_sidecar": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_north/init/init_field.json",
+      "initial_state_role": "E4_design_substrate_step37d_local_null_audit",
+      "local_null_placement": "north",
+      "log_path": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_north/p29_harness.log",
+      "p0_relation": {
+        "body": {
+          "area": 757,
+          "centroid_xy": [
+            79.97075932611807,
+            53.36193674077009
+          ],
+          "component_id": "p0_body_c001",
+          "label": "background_or_unmapped_carrier",
+          "mass": 160.81359326839447,
+          "mean_C": 0.21243539401373113,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.08850726552179657,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            78.6424443034468,
+            51.652966856338544
+          ],
+          "component_id": "p0_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 59.851202607154846,
+          "mean_C": 0.3649463573607003,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.4024390243902439,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.2166446499339498,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 2.1644858200847996,
+        "peak_mass_fraction_of_body": 0.3721775093182854,
+        "relation_available": true,
+        "stage": "p0"
+      },
+      "p1_relation": {
+        "body": {
+          "area": 780,
+          "centroid_xy": [
+            77.67274360731645,
+            53.463017523048464
+          ],
+          "component_id": "p1_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 15.825372517108917,
+          "mean_C": 0.02028893912449861,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.0858974358974359,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 110,
+          "centroid_xy": [
+            75.76086709884541,
+            60.10382339859495
+          ],
+          "component_id": "p1_peak_c001",
+          "label": "background_or_unmapped_carrier",
+          "mass": 3.6282905638217926,
+          "mean_C": 0.032984459671107205,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.03636363636363636,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.14102564102564102,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 6.9105408225649105,
+        "peak_mass_fraction_of_body": 0.22927046803474757,
+        "relation_available": true,
+        "stage": "p1"
+      },
+      "peak_body_coupled": false,
+      "peak_lineage": {
+        "available": true,
+        "centroid_shift_px": 8.928631669179559,
+        "jaccard": 0.15611814345991562,
+        "lineage_score": 0.2106440582316877,
+        "mass_ratio_p1_over_p0": 0.06062184894824574,
+        "stable": false
+      },
+      "perturb_mask_key": "perturb_mask",
+      "perturb_mask_npz": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_north/init/masks.npz",
+      "profile_control": "same_shape_shifted_local_null_load",
+      "profile_under_test": "authored_mask_load",
+      "pulse_fraction": 0.01,
+      "pulse_fraction_under_test": 0.01,
+      "pulse_profile": "uniform_region_load",
+      "ratio": 0.1,
+      "relation_class": "target_peak_on_background_body_stage_changed",
+      "returncode": 0,
+      "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_north",
+      "seed": 2701,
+      "status": "pass",
+      "step37a_audit": {
+        "body_lineage_score": 0.46626814224808827,
+        "body_stable": true,
+        "combined_peak_body_lineage_score": 0.338456100239888,
+        "deltas": {
+          "body_mass_ratio_p1_over_p0": 0.09840817679321863,
+          "body_target_overlap_p1_minus_p0": -0.0026098296243606683,
+          "peak_body_centroid_distance_p1_minus_p0": 4.7460550024801105,
+          "peak_mass_fraction_of_body_p1_minus_p0": -0.14290704128353784,
+          "peak_mass_ratio_p1_over_p0": 0.06062184894824574,
+          "peak_target_overlap_p1_minus_p0": -0.36607538802660755
+        },
+        "endpoint_body_transition_class": "background_body_split_preserved",
+        "p0_endpoint": {
+          "body_area": 757,
+          "body_label": "background_or_unmapped_carrier",
+          "body_mass": 160.81359326839447,
+          "body_target_overlap": 0.08850726552179657,
+          "peak_area": 164,
+          "peak_area_fraction_of_body": 0.2166446499339498,
+          "peak_body_centroid_distance_px": 2.1644858200847996,
+          "peak_label": "authored_target_carrier",
+          "peak_mass": 59.851202607154846,
+          "peak_mass_fraction_of_body": 0.3721775093182854,
+          "peak_target_overlap": 0.4024390243902439
+        },
+        "p1_endpoint": {
+          "body_area": 780,
+          "body_label": "background_or_unmapped_carrier",
+          "body_mass": 15.825372517108917,
+          "body_target_overlap": 0.0858974358974359,
+          "peak_area": 110,
+          "peak_area_fraction_of_body": 0.14102564102564102,
+          "peak_body_centroid_distance_px": 6.9105408225649105,
+          "peak_label": "background_or_unmapped_carrier",
+          "peak_mass": 3.6282905638217926,
+          "peak_mass_fraction_of_body": 0.22927046803474757,
+          "peak_target_overlap": 0.03636363636363636
+        },
+        "peak_body_coupled": false,
+        "peak_lineage_score": 0.2106440582316877,
+        "peak_stable": false,
+        "profile_under_test": "authored_mask_load",
+        "relation_class_from_step33": "target_peak_on_background_body_stage_changed",
+        "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_north",
+        "seed": 2701
+      },
+      "step37a_pass": false,
+      "step37a_pass_reasons": [
+        "peak_body_not_coupled",
+        "peak_lineage_not_stable",
+        "peak_lineage_below_threshold",
+        "body_lineage_below_threshold"
+      ],
+      "step37d_gate_pass": false,
+      "target_region": "east_organelle_pressure_baffle",
+      "variant_landscape": "outputs/p30/step37d-local-null-audit-v1/landscapes/baffle_radius_minus_05pct.json",
+      "wall_seconds": 746.988
+    },
+    {
+      "alias": "cell_4_stable_withtransit",
+      "analysis_status": "emitted",
+      "background": 0.45,
+      "body_lineage": {
+        "available": true,
+        "centroid_shift_px": 1.8735963207890327,
+        "jaccard": 0.7757009345794392,
+        "lineage_score": 0.6180266372536973,
+        "mass_ratio_p1_over_p0": 0.11040389697471228,
+        "stable": true
+      },
+      "combined_peak_body_lineage_score": 0.5842175030881382,
+      "command": [
+        "venv/bin/python",
+        "experiments/scripts/p29_run_step7_replay_harness.py",
+        "--out-root",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_south/p29_harness",
+        "--alias",
+        "cell_4_stable_withtransit",
+        "--envelope",
+        "E4_p21e_adaptive_homeostat_i50_counterexample",
+        "--initial-field-override",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_south/init/init_field.npz",
+        "--initial-state-role",
+        "E4_design_substrate_step37d_local_null_audit",
+        "--target-region",
+        "east_organelle_pressure_baffle",
+        "--perturb-mask-npz",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_south/init/masks.npz",
+        "--perturb-mask-key",
+        "perturb_mask",
+        "--pulse-profile",
+        "uniform_region_load",
+        "--pulse-fraction",
+        "0.01",
+        "--fixed-pulse-mass",
+        "5.024248962402344",
+        "--seeds",
+        "2701",
+        "--headless-steps",
+        "600",
+        "--cuda-devices",
+        "0",
+        "--max-workers",
+        "1",
+        "--field-interval",
+        "50",
+        "--field-downsample",
+        "4",
+        "--allow-overwrite",
+        "--execute"
+      ],
+      "control_kind": "local_null",
+      "cuda_device": "0",
+      "envelope": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "envelope_regime": "adaptive_slow_design",
+      "external_pulse_profile_key": null,
+      "external_pulse_profile_npz": null,
+      "fixed_pulse_mass": 5.024248962402344,
+      "geometry_id": "baffle_radius_minus_05pct",
+      "harness_manifest": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_south/p29_harness/p29_step7_replay_harness_manifest_v1.json",
+      "harness_out_root": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_south/p29_harness",
+      "harness_pulse_profile": "uniform_region_load",
+      "init_field": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_south/init/init_field.npz",
+      "init_sidecar": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_south/init/init_field.json",
+      "initial_state_role": "E4_design_substrate_step37d_local_null_audit",
+      "local_null_placement": "south",
+      "log_path": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_south/p29_harness.log",
+      "p0_relation": {
+        "body": {
+          "area": 738,
+          "centroid_xy": [
+            79.81368693237711,
+            54.03527022495156
+          ],
+          "component_id": "p0_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 169.40328791737556,
+          "mean_C": 0.22954375056554954,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.09078590785907859,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            81.22228452507075,
+            54.185536559997836
+          ],
+          "component_id": "p0_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 73.8376579284668,
+          "mean_C": 0.4502296215150414,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.4024390243902439,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.2222222222222222,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 1.4165899722892834,
+        "peak_mass_fraction_of_body": 0.4358690957903971,
+        "relation_available": true,
+        "stage": "p0"
+      },
+      "p1_relation": {
+        "body": {
+          "area": 782,
+          "centroid_xy": [
+            80.6511719171212,
+            55.711272036884466
+          ],
+          "component_id": "p1_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 18.702783146407455,
+          "mean_C": 0.02391660248901209,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.08567774936061381,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            81.156532944988,
+            56.26543375034561
+          ],
+          "component_id": "p1_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 8.352831479161978,
+          "mean_C": 0.05093189926318279,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.34146341463414637,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20971867007672634,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 0.749989982034943,
+        "peak_mass_fraction_of_body": 0.44660901074321874,
+        "relation_available": true,
+        "stage": "p1"
+      },
+      "peak_body_coupled": true,
+      "peak_lineage": {
+        "available": true,
+        "centroid_shift_px": 2.080936229849424,
+        "jaccard": 0.6565656565656566,
+        "lineage_score": 0.5504083689225792,
+        "mass_ratio_p1_over_p0": 0.11312427443533109,
+        "stable": true
+      },
+      "perturb_mask_key": "perturb_mask",
+      "perturb_mask_npz": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_south/init/masks.npz",
+      "profile_control": "same_shape_shifted_local_null_load",
+      "profile_under_test": "authored_mask_load",
+      "pulse_fraction": 0.01,
+      "pulse_fraction_under_test": 0.01,
+      "pulse_profile": "uniform_region_load",
+      "ratio": 0.1,
+      "relation_class": "persistent_target_peak_on_background_body",
+      "returncode": 0,
+      "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_south",
+      "seed": 2701,
+      "status": "pass",
+      "step37a_audit": {
+        "body_lineage_score": 0.6180266372536973,
+        "body_stable": true,
+        "combined_peak_body_lineage_score": 0.5842175030881382,
+        "deltas": {
+          "body_mass_ratio_p1_over_p0": 0.11040389697471228,
+          "body_target_overlap_p1_minus_p0": -0.005108158498464771,
+          "peak_body_centroid_distance_p1_minus_p0": -0.6665999902543404,
+          "peak_mass_fraction_of_body_p1_minus_p0": 0.010739914952821616,
+          "peak_mass_ratio_p1_over_p0": 0.11312427443533109,
+          "peak_target_overlap_p1_minus_p0": -0.06097560975609756
+        },
+        "endpoint_body_transition_class": "background_body_split_preserved",
+        "p0_endpoint": {
+          "body_area": 738,
+          "body_label": "background_or_unmapped_carrier",
+          "body_mass": 169.40328791737556,
+          "body_target_overlap": 0.09078590785907859,
+          "peak_area": 164,
+          "peak_area_fraction_of_body": 0.2222222222222222,
+          "peak_body_centroid_distance_px": 1.4165899722892834,
+          "peak_label": "authored_target_carrier",
+          "peak_mass": 73.8376579284668,
+          "peak_mass_fraction_of_body": 0.4358690957903971,
+          "peak_target_overlap": 0.4024390243902439
+        },
+        "p1_endpoint": {
+          "body_area": 782,
+          "body_label": "background_or_unmapped_carrier",
+          "body_mass": 18.702783146407455,
+          "body_target_overlap": 0.08567774936061381,
+          "peak_area": 164,
+          "peak_area_fraction_of_body": 0.20971867007672634,
+          "peak_body_centroid_distance_px": 0.749989982034943,
+          "peak_label": "authored_target_carrier",
+          "peak_mass": 8.352831479161978,
+          "peak_mass_fraction_of_body": 0.44660901074321874,
+          "peak_target_overlap": 0.34146341463414637
+        },
+        "peak_body_coupled": true,
+        "peak_lineage_score": 0.5504083689225792,
+        "peak_stable": true,
+        "profile_under_test": "authored_mask_load",
+        "relation_class_from_step33": "persistent_target_peak_on_background_body",
+        "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_south",
+        "seed": 2701
+      },
+      "step37a_pass": true,
+      "step37a_pass_reasons": [],
+      "step37d_gate_pass": true,
+      "target_region": "east_organelle_pressure_baffle",
+      "variant_landscape": "outputs/p30/step37d-local-null-audit-v1/landscapes/baffle_radius_minus_05pct.json",
+      "wall_seconds": 736.404
+    },
+    {
+      "alias": "cell_4_stable_withtransit",
+      "analysis_status": "emitted",
+      "background": 0.45,
+      "body_lineage": {
+        "available": true,
+        "centroid_shift_px": 3.2644058341961215,
+        "jaccard": 0.7059447983014862,
+        "lineage_score": 0.5622945859727304,
+        "mass_ratio_p1_over_p0": 0.1007785370671345,
+        "stable": true
+      },
+      "combined_peak_body_lineage_score": 0.5183527403860574,
+      "command": [
+        "venv/bin/python",
+        "experiments/scripts/p29_run_step7_replay_harness.py",
+        "--out-root",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_west/p29_harness",
+        "--alias",
+        "cell_4_stable_withtransit",
+        "--envelope",
+        "E4_p21e_adaptive_homeostat_i50_counterexample",
+        "--initial-field-override",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_west/init/init_field.npz",
+        "--initial-state-role",
+        "E4_design_substrate_step37d_local_null_audit",
+        "--target-region",
+        "east_organelle_pressure_baffle",
+        "--perturb-mask-npz",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_west/init/masks.npz",
+        "--perturb-mask-key",
+        "perturb_mask",
+        "--pulse-profile",
+        "uniform_region_load",
+        "--pulse-fraction",
+        "0.01",
+        "--fixed-pulse-mass",
+        "5.024248962402344",
+        "--seeds",
+        "2701",
+        "--headless-steps",
+        "600",
+        "--cuda-devices",
+        "2",
+        "--max-workers",
+        "1",
+        "--field-interval",
+        "50",
+        "--field-downsample",
+        "4",
+        "--allow-overwrite",
+        "--execute"
+      ],
+      "control_kind": "local_null",
+      "cuda_device": "2",
+      "envelope": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "envelope_regime": "adaptive_slow_design",
+      "external_pulse_profile_key": null,
+      "external_pulse_profile_npz": null,
+      "fixed_pulse_mass": 5.024248962402344,
+      "geometry_id": "baffle_radius_minus_05pct",
+      "harness_manifest": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_west/p29_harness/p29_step7_replay_harness_manifest_v1.json",
+      "harness_out_root": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_west/p29_harness",
+      "harness_pulse_profile": "uniform_region_load",
+      "init_field": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_west/init/init_field.npz",
+      "init_sidecar": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_west/init/init_field.json",
+      "initial_state_role": "E4_design_substrate_step37d_local_null_audit",
+      "local_null_placement": "west",
+      "log_path": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_west/p29_harness.log",
+      "p0_relation": {
+        "body": {
+          "area": 819,
+          "centroid_xy": [
+            75.89749975055518,
+            54.62477218531698
+          ],
+          "component_id": "p0_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 206.10303338617086,
+          "mean_C": 0.25165205541657004,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.08180708180708181,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            75.80102297469688,
+            55.82621015949246
+          ],
+          "component_id": "p0_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 83.40475651621819,
+          "mean_C": 0.5085655885135255,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.3902439024390244,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20024420024420025,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 1.205305344745017,
+        "peak_mass_fraction_of_body": 0.4046750557035445,
+        "relation_available": true,
+        "stage": "p0"
+      },
+      "p1_relation": {
+        "body": {
+          "area": 788,
+          "centroid_xy": [
+            72.85261087630596,
+            55.80163122267318
+          ],
+          "component_id": "p1_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 20.77076218975708,
+          "mean_C": 0.026358835266189186,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.0850253807106599,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            72.75180719830459,
+            55.91634492068979
+          ],
+          "component_id": "p1_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 9.00766484811902,
+          "mean_C": 0.05492478565926232,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.14634146341463414,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20812182741116753,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 0.15271088373540828,
+        "peak_mass_fraction_of_body": 0.43367040486174707,
+        "relation_available": true,
+        "stage": "p1"
+      },
+      "peak_body_coupled": true,
+      "peak_lineage": {
+        "available": true,
+        "centroid_shift_px": 3.0505476764305324,
+        "jaccard": 0.539906103286385,
+        "lineage_score": 0.4744108947993843,
+        "mass_ratio_p1_over_p0": 0.10799941423445635,
+        "stable": true
+      },
+      "perturb_mask_key": "perturb_mask",
+      "perturb_mask_npz": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_west/init/masks.npz",
+      "profile_control": "same_shape_shifted_local_null_load",
+      "profile_under_test": "authored_mask_load",
+      "pulse_fraction": 0.01,
+      "pulse_fraction_under_test": 0.01,
+      "pulse_profile": "uniform_region_load",
+      "ratio": 0.1,
+      "relation_class": "persistent_target_peak_on_background_body",
+      "returncode": 0,
+      "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_west",
+      "seed": 2701,
+      "status": "pass",
+      "step37a_audit": {
+        "body_lineage_score": 0.5622945859727304,
+        "body_stable": true,
+        "combined_peak_body_lineage_score": 0.5183527403860574,
+        "deltas": {
+          "body_mass_ratio_p1_over_p0": 0.1007785370671345,
+          "body_target_overlap_p1_minus_p0": 0.0032182989035780957,
+          "peak_body_centroid_distance_p1_minus_p0": -1.0525944610096087,
+          "peak_mass_fraction_of_body_p1_minus_p0": 0.028995349158202566,
+          "peak_mass_ratio_p1_over_p0": 0.10799941423445635,
+          "peak_target_overlap_p1_minus_p0": -0.24390243902439027
+        },
+        "endpoint_body_transition_class": "background_body_split_preserved",
+        "p0_endpoint": {
+          "body_area": 819,
+          "body_label": "background_or_unmapped_carrier",
+          "body_mass": 206.10303338617086,
+          "body_target_overlap": 0.08180708180708181,
+          "peak_area": 164,
+          "peak_area_fraction_of_body": 0.20024420024420025,
+          "peak_body_centroid_distance_px": 1.205305344745017,
+          "peak_label": "authored_target_carrier",
+          "peak_mass": 83.40475651621819,
+          "peak_mass_fraction_of_body": 0.4046750557035445,
+          "peak_target_overlap": 0.3902439024390244
+        },
+        "p1_endpoint": {
+          "body_area": 788,
+          "body_label": "background_or_unmapped_carrier",
+          "body_mass": 20.77076218975708,
+          "body_target_overlap": 0.0850253807106599,
+          "peak_area": 164,
+          "peak_area_fraction_of_body": 0.20812182741116753,
+          "peak_body_centroid_distance_px": 0.15271088373540828,
+          "peak_label": "authored_target_carrier",
+          "peak_mass": 9.00766484811902,
+          "peak_mass_fraction_of_body": 0.43367040486174707,
+          "peak_target_overlap": 0.14634146341463414
+        },
+        "peak_body_coupled": true,
+        "peak_lineage_score": 0.4744108947993843,
+        "peak_stable": true,
+        "profile_under_test": "authored_mask_load",
+        "relation_class_from_step33": "persistent_target_peak_on_background_body",
+        "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_local_null_west",
+        "seed": 2701
+      },
+      "step37a_pass": false,
+      "step37a_pass_reasons": [
+        "peak_lineage_below_threshold",
+        "body_lineage_below_threshold"
+      ],
+      "step37d_gate_pass": false,
+      "target_region": "east_organelle_pressure_baffle",
+      "variant_landscape": "outputs/p30/step37d-local-null-audit-v1/landscapes/baffle_radius_minus_05pct.json",
+      "wall_seconds": 766.541
+    },
+    {
+      "alias": "cell_4_stable_withtransit",
+      "analysis_status": "emitted",
+      "background": 0.45,
+      "body_lineage": {
+        "available": true,
+        "centroid_shift_px": 2.671410462679052,
+        "jaccard": 0.7650862068965517,
+        "lineage_score": 0.6008207707216421,
+        "mass_ratio_p1_over_p0": 0.098639416972834,
+        "stable": true
+      },
+      "combined_peak_body_lineage_score": 0.6100928513106956,
+      "command": [
+        "venv/bin/python",
+        "experiments/scripts/p29_run_step7_replay_harness.py",
+        "--out-root",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_target/p29_harness",
+        "--alias",
+        "cell_4_stable_withtransit",
+        "--envelope",
+        "E4_p21e_adaptive_homeostat_i50_counterexample",
+        "--initial-field-override",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_target/init/init_field.npz",
+        "--initial-state-role",
+        "E4_design_substrate_step37d_local_null_audit",
+        "--target-region",
+        "east_organelle_pressure_baffle",
+        "--perturb-mask-npz",
+        "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_target/init/masks.npz",
+        "--perturb-mask-key",
+        "perturb_mask",
+        "--pulse-profile",
+        "uniform_region_load",
+        "--pulse-fraction",
+        "0.01",
+        "--fixed-pulse-mass",
+        "5.024248962402344",
+        "--seeds",
+        "2701",
+        "--headless-steps",
+        "600",
+        "--cuda-devices",
+        "0",
+        "--max-workers",
+        "1",
+        "--field-interval",
+        "50",
+        "--field-downsample",
+        "4",
+        "--allow-overwrite",
+        "--execute"
+      ],
+      "control_kind": "target",
+      "cuda_device": "0",
+      "envelope": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "envelope_regime": "adaptive_slow_design",
+      "external_pulse_profile_key": null,
+      "external_pulse_profile_npz": null,
+      "fixed_pulse_mass": 5.024248962402344,
+      "geometry_id": "baffle_radius_minus_05pct",
+      "harness_manifest": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_target/p29_harness/p29_step7_replay_harness_manifest_v1.json",
+      "harness_out_root": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_target/p29_harness",
+      "harness_pulse_profile": "uniform_region_load",
+      "init_field": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_target/init/init_field.npz",
+      "init_sidecar": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_target/init/init_field.json",
+      "initial_state_role": "E4_design_substrate_step37d_local_null_audit",
+      "local_null_placement": null,
+      "log_path": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_target/p29_harness.log",
+      "p0_relation": {
+        "body": {
+          "area": 819,
+          "centroid_xy": [
+            81.40810608359271,
+            57.322856893091135
+          ],
+          "component_id": "p0_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 216.1904202774167,
+          "mean_C": 0.2639687671274929,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.08180708180708181,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            81.48675307066594,
+            54.32519961495963
+          ],
+          "component_id": "p0_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 98.48670357465744,
+          "mean_C": 0.6005286803332771,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.39634146341463417,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20024420024420025,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 2.9986887977431875,
+        "peak_mass_fraction_of_body": 0.4555553546187605,
+        "relation_available": true,
+        "stage": "p0"
+      },
+      "p1_relation": {
+        "body": {
+          "area": 819,
+          "centroid_xy": [
+            81.75229979131304,
+            54.67371277627211
+          ],
+          "component_id": "p1_body_c000",
+          "label": "background_or_unmapped_carrier",
+          "mass": 21.324897011276335,
+          "mean_C": 0.026037725288493692,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.08180708180708181,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak": {
+          "area": 164,
+          "centroid_xy": [
+            81.69859004664012,
+            53.473424402786236
+          ],
+          "component_id": "p1_peak_c000",
+          "label": "authored_target_carrier",
+          "mass": 10.80833512544632,
+          "mean_C": 0.06590448247223366,
+          "region_overlaps": {
+            "east_organelle_pressure_baffle": 0.40853658536585363,
+            "south_organelle_pressure_baffle": 0.0,
+            "west_organelle_pressure_baffle": 0.0
+          }
+        },
+        "peak_area_fraction_of_body": 0.20024420024420025,
+        "peak_body_area_fraction": 1.0,
+        "peak_body_centroid_distance_px": 1.2014894573812116,
+        "peak_mass_fraction_of_body": 0.5068411406503398,
+        "relation_available": true,
+        "stage": "p1"
+      },
+      "peak_body_coupled": true,
+      "peak_lineage": {
+        "available": true,
+        "centroid_shift_px": 0.8777220040895151,
+        "jaccard": 0.7540106951871658,
+        "lineage_score": 0.6193649318997492,
+        "mass_ratio_p1_over_p0": 0.10974410487049255,
+        "stable": true
+      },
+      "perturb_mask_key": "perturb_mask",
+      "perturb_mask_npz": "outputs/p30/step37d-local-null-audit-v1/37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_target/init/masks.npz",
+      "profile_control": "target_authored_load",
+      "profile_under_test": "authored_mask_load",
+      "pulse_fraction": 0.01,
+      "pulse_fraction_under_test": 0.01,
+      "pulse_profile": "uniform_region_load",
+      "ratio": 0.1,
+      "relation_class": "persistent_target_peak_on_background_body",
+      "returncode": 0,
+      "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_target",
+      "seed": 2701,
+      "status": "pass",
+      "step37a_audit": {
+        "body_lineage_score": 0.6008207707216421,
+        "body_stable": true,
+        "combined_peak_body_lineage_score": 0.6100928513106956,
+        "deltas": {
+          "body_mass_ratio_p1_over_p0": 0.098639416972834,
+          "body_target_overlap_p1_minus_p0": 0.0,
+          "peak_body_centroid_distance_p1_minus_p0": -1.797199340361976,
+          "peak_mass_fraction_of_body_p1_minus_p0": 0.051285786031579295,
+          "peak_mass_ratio_p1_over_p0": 0.10974410487049255,
+          "peak_target_overlap_p1_minus_p0": 0.012195121951219468
+        },
+        "endpoint_body_transition_class": "background_body_split_preserved",
+        "p0_endpoint": {
+          "body_area": 819,
+          "body_label": "background_or_unmapped_carrier",
+          "body_mass": 216.1904202774167,
+          "body_target_overlap": 0.08180708180708181,
+          "peak_area": 164,
+          "peak_area_fraction_of_body": 0.20024420024420025,
+          "peak_body_centroid_distance_px": 2.9986887977431875,
+          "peak_label": "authored_target_carrier",
+          "peak_mass": 98.48670357465744,
+          "peak_mass_fraction_of_body": 0.4555553546187605,
+          "peak_target_overlap": 0.39634146341463417
+        },
+        "p1_endpoint": {
+          "body_area": 819,
+          "body_label": "background_or_unmapped_carrier",
+          "body_mass": 21.324897011276335,
+          "body_target_overlap": 0.08180708180708181,
+          "peak_area": 164,
+          "peak_area_fraction_of_body": 0.20024420024420025,
+          "peak_body_centroid_distance_px": 1.2014894573812116,
+          "peak_label": "authored_target_carrier",
+          "peak_mass": 10.80833512544632,
+          "peak_mass_fraction_of_body": 0.5068411406503398,
+          "peak_target_overlap": 0.40853658536585363
+        },
+        "peak_body_coupled": true,
+        "peak_lineage_score": 0.6193649318997492,
+        "peak_stable": true,
+        "profile_under_test": "authored_mask_load",
+        "relation_class_from_step33": "persistent_target_peak_on_background_body",
+        "row_id": "37d_seed2701_e4_bg0p45_baffle_radius_minus_05pct_authored_mask_load_target",
+        "seed": 2701
+      },
+      "step37a_pass": true,
+      "step37a_pass_reasons": [],
+      "step37d_gate_pass": true,
+      "target_region": "east_organelle_pressure_baffle",
+      "variant_landscape": "outputs/p30/step37d-local-null-audit-v1/landscapes/baffle_radius_minus_05pct.json",
+      "wall_seconds": 759.917
+    }
+  ],
+  "schema_name": "P30Step37DLocalNullAudit",
+  "schema_version": "1.0.0",
+  "source_manifest": "outputs/p30/step37d-local-null-audit-v1/p30_step37d_local_null_audit_manifest.json",
+  "step36_contract": "experiments/configs/p30_step36_property_driven_geometry_search_contract_v1.json",
+  "target_specificity_gate": {
+    "local_null_margin_pass": false,
+    "local_null_margin_threshold": 0.05,
+    "max_local_null_score": 0.612355854862058,
+    "target_minus_max_local_null": -0.0022630035513624414,
+    "target_score": 0.6100928513106956,
+    "target_step37_gate_pass": true
+  },
+  "verdict": "local_null_audit_fails_null_competitive_non_promoting"
+}

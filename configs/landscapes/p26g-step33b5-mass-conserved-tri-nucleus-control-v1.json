@@ -1,0 +1,218 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26G Step 33B5 Mass-Conserved Tri-Nucleus Control v1",
+    "author": "Paper-26G Step-33B tri-nucleus ablation",
+    "date": "2026-05-10",
+    "description": "Follow-up to B1-B4. B1 conserved the 30AC core area but made the three nuclei equal, which produced multiplicity leakage. B2/B4 broke equality but under-spent the 30AC nuclear mass budget. B5 conserves the 30AC nucleus budget more explicitly by splitting the single 30AC core into three unequal mass-area shares while scaling hard nuclear membranes and pressure buffers from the original 30AC ratios. No organelles, valleys, routes, or junctions are authored.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "mass_conserved_tri_nucleus_cell_carrier",
+      "parent": null,
+      "center": [0.5, 0.5],
+      "radius": 0.35,
+      "coherence": 0.748
+    },
+    {
+      "type": "ridge",
+      "name": "mass_conserved_tri_nucleus_outer_cell_membrane",
+      "parent": "mass_conserved_tri_nucleus_cell_carrier",
+      "ridge_type": "boundary",
+      "inner_radius": 0.35,
+      "outer_radius": 0.392,
+      "interior_coherence": 0.748,
+      "exterior_coherence": 0.19,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.02,
+      "orientation_deg": 18.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "primary_mass_share_nucleus",
+      "parent": "mass_conserved_tri_nucleus_cell_carrier",
+      "center": [0.485, 0.505],
+      "radius": 0.0778,
+      "coherence": 0.824
+    },
+    {
+      "type": "ridge",
+      "name": "primary_mass_share_hard_membrane",
+      "parent": "primary_mass_share_nucleus",
+      "ridge_type": "boundary",
+      "inner_radius": 0.0778,
+      "outer_radius": 0.0990,
+      "interior_coherence": 0.98,
+      "exterior_coherence": 0.82,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.002,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "primary_mass_share_pressure_buffer",
+      "parent": "primary_mass_share_nucleus",
+      "ridge_type": "internal",
+      "inner_radius": 0.0990,
+      "outer_radius": 0.1712,
+      "interior_coherence": 0.82,
+      "exterior_coherence": 0.784,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.003,
+      "orientation_deg": 5.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "secondary_mass_share_nucleus",
+      "parent": "mass_conserved_tri_nucleus_cell_carrier",
+      "center": [0.620, 0.455],
+      "radius": 0.0602,
+      "coherence": 0.824
+    },
+    {
+      "type": "ridge",
+      "name": "secondary_mass_share_hard_membrane",
+      "parent": "secondary_mass_share_nucleus",
+      "ridge_type": "boundary",
+      "inner_radius": 0.0602,
+      "outer_radius": 0.0766,
+      "interior_coherence": 0.98,
+      "exterior_coherence": 0.82,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.003,
+      "orientation_deg": -8.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "secondary_mass_share_pressure_buffer",
+      "parent": "secondary_mass_share_nucleus",
+      "ridge_type": "internal",
+      "inner_radius": 0.0766,
+      "outer_radius": 0.1325,
+      "interior_coherence": 0.82,
+      "exterior_coherence": 0.784,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.003,
+      "orientation_deg": -12.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "basin",
+      "name": "tertiary_mass_share_nucleus",
+      "parent": "mass_conserved_tri_nucleus_cell_carrier",
+      "center": [0.430, 0.630],
+      "radius": 0.0492,
+      "coherence": 0.824
+    },
+    {
+      "type": "ridge",
+      "name": "tertiary_mass_share_hard_membrane",
+      "parent": "tertiary_mass_share_nucleus",
+      "ridge_type": "boundary",
+      "inner_radius": 0.0492,
+      "outer_radius": 0.0626,
+      "interior_coherence": 0.98,
+      "exterior_coherence": 0.82,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.004,
+      "orientation_deg": 22.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "tertiary_mass_share_pressure_buffer",
+      "parent": "tertiary_mass_share_nucleus",
+      "ridge_type": "internal",
+      "inner_radius": 0.0626,
+      "outer_radius": 0.1082,
+      "interior_coherence": 0.82,
+      "exterior_coherence": 0.784,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.004,
+      "orientation_deg": 30.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "mass_conserved_shared_cytoplasmic_pressure_shell",
+      "parent": "mass_conserved_tri_nucleus_cell_carrier",
+      "ridge_type": "internal",
+      "inner_radius": 0.225,
+      "outer_radius": 0.315,
+      "interior_coherence": 0.78,
+      "exterior_coherence": 0.746,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.0,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    },
+    {
+      "type": "ridge",
+      "name": "mass_conserved_outer_pressure_compliance_sheath",
+      "parent": "mass_conserved_tri_nucleus_cell_carrier",
+      "ridge_type": "internal",
+      "inner_radius": 0.315,
+      "outer_radius": 0.366,
+      "interior_coherence": 0.72,
+      "exterior_coherence": 0.69,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 1.015,
+      "orientation_deg": 30.0,
+      "angular_modulation_amplitude": 0.0,
+      "angular_modulation_phase_deg": 0.0
+    }
+  ]
+}

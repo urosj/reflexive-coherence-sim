@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "artifacts_loaded": true,
+    "missing_object_named": true,
+    "next_step_analysis_only": true,
+    "no_a2_promotion": true,
+    "source_51e_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "a2_eligible_artifact_count": 0,
+    "best_existing_surface": "row_pool_without_object_pool_measurement",
+    "class": "existing_artifacts_do_not_reach_a2_support_pool_surface",
+    "loaded_artifact_count": 5,
+    "missing_object": "object_level_support_pool_extractor",
+    "next_step": {
+      "cuda_gate": "No CUDA until the extractor states how it will count spatially distinct support objects without tuning detector thresholds to pass.",
+      "mode": "analysis_only",
+      "purpose": "Define the minimum object-level extractor needed to measure A2 support-pool availability from field dumps or future runs.",
+      "step_id": "51G",
+      "title": "Support Object Extractor Requirements"
+    }
+  },
+  "report": "outputs/p30/step51f-existing-artifact-support-pool-surface-inventory-v1/p30_step51f_existing_artifact_support_pool_surface_inventory_report.md",
+  "schema_name": "P30Step51FExistingArtifactSupportPoolSurfaceInventoryConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51f-existing-artifact-support-pool-surface-inventory-v1/p30_step51f_existing_artifact_support_pool_surface_inventory_summary.json",
+  "verdict": "step51f_existing_artifacts_do_not_reach_a2_support_pool_surface_non_promoting"
+}

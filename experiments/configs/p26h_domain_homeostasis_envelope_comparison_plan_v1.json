@@ -1,0 +1,232 @@
+{
+  "schema_name": "P26HDomainHomeostasisEnvelopeComparisonPlan",
+  "schema_version": "1.0.0",
+  "plan_id": "p26h_domain_homeostasis_envelope_comparison_plan_v1",
+  "paper_id": "paper_26",
+  "paper_ref": "experiments/papers/26H-DomainHomeostasisEnvelopeComparisonForP26GStableCells.md",
+  "generated_at_utc": "2026-05-10T00:00:00Z",
+  "purpose": "Compare P26G promoted stable cell aliases across fixed, adaptive-domain, homeostasis, and 21E dt-drop envelopes without changing source geometry, detectors, or solver semantics.",
+  "source_inputs": {
+    "p26g_alias_manifest_ref": "experiments/configs/p26g_promoted_stable_cell_alias_manifest_v1.json",
+    "p26g_results_ref": "experiments/papers/26G-ClaimUpgradeSeedFamiliesForPDE-RC.md",
+    "p26g_tutorial_ref": "experiments/papers/26G-FunctionalGeometryTutorialFromAbstractCellsToStablePDECells.md",
+    "p21e_envelope_ref": "experiments/papers/21E-PehnomenonolgyExperiments.md",
+    "p21d_envelope_execution_log_ref": "experiments/papers/21D-Sparks-ExperimentationLog.md"
+  },
+  "runtime_surface": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1,
+    "steps": 600,
+    "storage_mode": "disk",
+    "snapshot_interval": 200,
+    "v_guard_claim_gate_enabled": true,
+    "appendix_c_event_enabled": true,
+    "appendix_c_action_enabled": true,
+    "appendix_c_split_enabled": true,
+    "normal_form_witness_enabled": true,
+    "detector_or_threshold_changes_allowed": false,
+    "solver_changes_allowed": false,
+    "source_geometry_changes_allowed": false,
+    "paper25_gate_relaxation_allowed": false
+  },
+  "promoted_aliases_under_test": [
+    {
+      "alias_id": "cell_1_stable",
+      "landscape_ref": "configs/landscapes/cell-1-stable.json",
+      "source_step": "30-AC",
+      "stage_a_include": true,
+      "stage_b_seed_expansion_allowed": true
+    },
+    {
+      "alias_id": "cell_2_stable",
+      "landscape_ref": "configs/landscapes/cell-2-stable.json",
+      "source_step": "B6",
+      "stage_a_include": true,
+      "stage_b_seed_expansion_allowed": true
+    },
+    {
+      "alias_id": "cell_3_stable",
+      "landscape_ref": "configs/landscapes/cell-3-stable.json",
+      "source_step": "B8",
+      "stage_a_include": true,
+      "stage_b_seed_expansion_allowed": true
+    },
+    {
+      "alias_id": "cell_4_stable",
+      "landscape_ref": "configs/landscapes/cell-4-stable.json",
+      "source_step": "B10",
+      "stage_a_include": true,
+      "stage_b_seed_expansion_allowed": true
+    },
+    {
+      "alias_id": "cell_3_stable_withtransit",
+      "landscape_ref": "configs/landscapes/cell-3-stable-withtransit.json",
+      "source_step": "B17",
+      "stage_a_include": true,
+      "stage_b_seed_expansion_allowed": true
+    },
+    {
+      "alias_id": "cell_4_stable_withtransit",
+      "landscape_ref": "configs/landscapes/cell-4-stable-withtransit.json",
+      "source_step": "B21",
+      "stage_a_include": true,
+      "stage_b_seed_expansion_allowed": true
+    }
+  ],
+  "envelopes": [
+    {
+      "envelope_id": "E0_p26g_fixed_baseline",
+      "role": "fixed_domain_replay_reference",
+      "cli_args": {
+        "closure_mode": "soft",
+        "nonlocal_mode": "on",
+        "domain_mode": "fixed",
+        "homeostat_mode": "off"
+      },
+      "expected_interpretation": "P26G fixed-envelope stability and transit-signal reference."
+    },
+    {
+      "envelope_id": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "role": "known_21e_dt_drop_transfer_envelope",
+      "cli_args": {
+        "closure_mode": "soft",
+        "nonlocal_mode": "on",
+        "domain_mode": "adaptive",
+        "domain_adapt_strength": 0.30,
+        "domain_adapt_interval": 3,
+        "homeostat_mode": "domain",
+        "homeostat_target": "A_active",
+        "homeostat_setpoint": "VALUE",
+        "homeostat_gain": 0.0005,
+        "homeostat_cap": 0.02,
+        "homeostat_ema_gamma": 0.02,
+        "homeostat_source_balance": "global",
+        "homeostat_source_shape": "mask_high"
+      },
+      "expected_interpretation": "Transfer the 21E dt-drop envelope to P26G stable cells."
+    },
+    {
+      "envelope_id": "E2_adaptive_i3_homeostat_off",
+      "role": "adaptive_domain_without_homeostasis_isolation",
+      "cli_args": {
+        "closure_mode": "soft",
+        "nonlocal_mode": "on",
+        "domain_mode": "adaptive",
+        "domain_adapt_strength": 0.30,
+        "domain_adapt_interval": 3,
+        "homeostat_mode": "off"
+      },
+      "expected_interpretation": "Isolate fast adaptive-domain cadence from homeostat source behavior."
+    },
+    {
+      "envelope_id": "E3_fixed_domain_homeostat_on",
+      "role": "homeostasis_without_adaptive_domain_isolation",
+      "cli_args": {
+        "closure_mode": "soft",
+        "nonlocal_mode": "on",
+        "domain_mode": "fixed",
+        "homeostat_mode": "domain",
+        "homeostat_target": "A_active",
+        "homeostat_setpoint": "VALUE",
+        "homeostat_gain": 0.0005,
+        "homeostat_cap": 0.02,
+        "homeostat_ema_gamma": 0.02,
+        "homeostat_source_balance": "global",
+        "homeostat_source_shape": "mask_high"
+      },
+      "expected_interpretation": "Isolate homeostat source effects from adaptive-domain cadence."
+    },
+    {
+      "envelope_id": "E4_p21e_adaptive_homeostat_i50_counterexample",
+      "role": "slow_cadence_counterexample",
+      "cli_args": {
+        "closure_mode": "soft",
+        "nonlocal_mode": "on",
+        "domain_mode": "adaptive",
+        "domain_adapt_strength": 0.30,
+        "domain_adapt_interval": 50,
+        "homeostat_mode": "domain",
+        "homeostat_target": "A_active",
+        "homeostat_setpoint": "VALUE",
+        "homeostat_gain": 0.0005,
+        "homeostat_cap": 0.02,
+        "homeostat_ema_gamma": 0.02,
+        "homeostat_source_balance": "global",
+        "homeostat_source_shape": "mask_high"
+      },
+      "expected_interpretation": "Test whether the fast-cadence dt-drop behavior disappears when interval is 50."
+    }
+  ],
+  "stage_a": {
+    "seed": 2701,
+    "run_count": 30,
+    "matrix": "six_aliases_by_five_envelopes",
+    "promotion_required_surfaces": [
+      "runtime_completed",
+      "hook_stream_contains_post_core_pre_closure_dt",
+      "appendix_c_leakage_status_recorded",
+      "dt_drop_candidate_or_explicit_no_dt_drop_recorded",
+      "transport_surface_recorded_for_channel_or_hub_aliases",
+      "claim_boundary_non_promoting"
+    ]
+  },
+  "stage_b": {
+    "seeds": [
+      2701,
+      2702,
+      2703
+    ],
+    "promotion_policy": "Only selected alias/envelope pairs from Stage A are expanded to three-seed runs.",
+    "required_reason_codes": [
+      "dt_drop_candidate",
+      "stability_preserved_under_envelope",
+      "transit_signal_strengthened_non_promoting",
+      "leakage_induced_but_interpretable",
+      "slow_cadence_counterexample_confirmed"
+    ]
+  },
+  "metrics": {
+    "stability_surface": [
+      "appendix_c_event_positive_fraction",
+      "appendix_c_action_seedable_action_fraction",
+      "appendix_c_split_execution_eligible_fraction",
+      "first_leakage_step",
+      "tail_window_component_support"
+    ],
+    "dt_drop_surface": [
+      "post_core_pre_closure_dt",
+      "first_dip_step",
+      "dip_magnitude",
+      "candidate_dip_window",
+      "control_window",
+      "shift_window",
+      "local_window_stability"
+    ],
+    "spark_proxy_surface": [
+      "normal_form_witness_summary",
+      "spark_proxy_occupancy_if_available",
+      "spark_proxy_interface_metrics_if_available",
+      "non_promoting_semantics"
+    ],
+    "transport_surface": [
+      "localized_channel_flux_alignment",
+      "signed_tail_flux",
+      "directional_consistency",
+      "hub_branch_sign_consistency"
+    ]
+  },
+  "claim_boundary": {
+    "status": "non_promoting_envelope_sensitivity_evidence",
+    "forbidden_claims": [
+      "formal_spark",
+      "collapse",
+      "commitment",
+      "semantic_transfer",
+      "graph_equivalent_routing",
+      "pygrc_equivalent_event_semantics"
+    ]
+  },
+  "plan_status": "ready_for_step_34_runner_and_stage_a_execution"
+}

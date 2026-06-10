@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_startup_parity_report_schema_v1",
+  "title": "p24_startup_parity_report_schema_v1",
+  "description": "Schema for startup replay/parity validation output before stage runner execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "campaign_id",
+    "generated_at_utc",
+    "selected_tier",
+    "startup_packet_hash",
+    "startup_parity_rows",
+    "tier_requirement_checks",
+    "preflight_errors",
+    "preflight_warnings",
+    "all_pass"
+  ],
+  "properties": {
+    "schema_id": {"type": "string", "const": "p24_startup_parity_report_v1"},
+    "policy_id": {"type": "string"},
+    "campaign_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "selected_tier": {"type": "string"},
+    "startup_packet_hash": {"type": "string"},
+    "startup_parity_rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "root_id",
+          "summary_path",
+          "summary_exists",
+          "hash_expected",
+          "hash_actual",
+          "hash_match",
+          "all_pass_declared",
+          "all_pass_ok"
+        ],
+        "properties": {
+          "root_id": {"type": "string"},
+          "summary_path": {"type": "string"},
+          "summary_exists": {"type": "boolean"},
+          "hash_expected": {"type": "string"},
+          "hash_actual": {"type": "string"},
+          "hash_match": {"type": "boolean"},
+          "all_pass_declared": {"type": "boolean"},
+          "all_pass_ok": {"type": "boolean"}
+        }
+      }
+    },
+    "tier_requirement_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_id", "passed", "details"],
+        "properties": {
+          "check_id": {"type": "string"},
+          "passed": {"type": "boolean"},
+          "details": {"type": "string"}
+        }
+      }
+    },
+    "preflight_errors": {"type": "array", "items": {"type": "string"}},
+    "preflight_warnings": {"type": "array", "items": {"type": "string"}},
+    "all_pass": {"type": "boolean"}
+  }
+}

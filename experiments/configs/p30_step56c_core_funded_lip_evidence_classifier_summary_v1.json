@@ -1,0 +1,68 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "rows_loaded": true,
+    "source_55p_expected_class": true,
+    "source_56b_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 56C classifies the donor-surface contrast.\n\nThe shoulder-funded lip from 55P produced turn while spending material. The\ncore-funded lip from 56B preserved the shoulder but lost both the turn and the\nmaterial/capture route. Therefore the lip is not an independent static\ngenerator of material-retaining turn formation.\n\nThis closes a possible local-minimum path: do not tune lip dose or donor\nplacement next. The observed TM4 rows were produced by live phase/event\ndynamics in the baseline regime, so the next useful object is event-phase\ncoupling around the late material/turn window.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "comparison": {
+      "core_funded_lip": {
+        "coformation_class": "TM0_no_turn_material_coformation",
+        "inner_near_delta_70_100": -0.012852550949901342,
+        "ladder_rung": "C0_absent_or_relaxing",
+        "om_class": "OM1_weak_orientation_or_material",
+        "orientation_material_coupling_step90": 0.003844376735027577,
+        "orientation_value": 0.0009892070665955544,
+        "row_id": "56b_prepare_56B_core_funded_lip_shoulder_preserved_seed2746",
+        "step90_inner_high_mass": 3.886321544647217,
+        "support_delta_70_100": -0.022724032402038574
+      },
+      "material_change_core_minus_shoulder": -0.6150035858154297,
+      "orientation_change_core_minus_shoulder": -0.0014131199714029208,
+      "shoulder_funded_lip": {
+        "coformation_class": "TM2_turn_without_material",
+        "inner_near_delta_70_100": -0.002108590677380562,
+        "ladder_rung": "N0_support_bias_only",
+        "om_class": "OM2_oriented_material_coupling_candidate",
+        "orientation_material_coupling_step90": 0.01081365506773243,
+        "orientation_value": 0.002402327037998475,
+        "row_id": "55p_prepare_55P_minimal_synchrony_conversion_lip_seed2746",
+        "step90_inner_high_mass": 4.5013251304626465,
+        "support_delta_70_100": 0.054615482687950134
+      },
+      "support_delta_change_core_minus_shoulder": -0.07733951508998871
+    },
+    "demoted_design_family": "static_inner_lip_rebalance",
+    "interpretation": "56C demotes lip tuning as the next path. The two lip probes show a tradeoff surface, not a generator: shoulder funding makes turn by spending material, while core funding loses the route. The natural TM4 rows must therefore be inspected as live phase/event outcomes rather than static source-shape products.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Compare hook/event timing in TM1/TM2/TM4 rows around the late material/turn window.",
+      "step_id": "56D",
+      "title": "Event-Phase Coupling Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "lip_family_demoted_static_geometry_not_material_retaining_turn_generator",
+    "retained_missing_object": "live_event_phase_material_retaining_turn_coupling"
+  },
+  "schema_name": "P30Step56CCoreFundedLipEvidenceClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_55p_summary": "outputs/p30/step55p-minimal-synchrony-conversion-probe-v1/p30_step55p_minimal_synchrony_conversion_probe_summary.json",
+    "source_56b_summary": "outputs/p30/step56b-core-funded-lip-synchrony-conversion-probe-v1/p30_step56b_core_funded_lip_synchrony_conversion_probe_summary.json"
+  },
+  "verdict": "step56c_lip_family_demoted_static_geometry_not_material_retaining_turn_generator_non_promoting"
+}

@@ -1,0 +1,132 @@
+{
+  "schema_id": "p26_landscape_adequacy_certificate_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "generated_at_utc": "2026-05-04T09:10:00Z",
+  "lane_id": "p26_spindle_center_coupling_blocked_lane",
+  "scope": {
+    "family": "pde_rc",
+    "anchor": "p26-spindle-center-coupling-blocked",
+    "tuple_id": "canonical_p26_spindle_bundle",
+    "policy_readback_condition_id": "baseline_readback_policy_v1",
+    "lane_role": "holdout"
+  },
+  "intended_claim_ceiling": "candidate_continuation_support",
+  "certificate_status": "incomplete_artifacts",
+  "authorability_status": "existing_structure_sufficient",
+  "certificate_reason_codes": [
+    "incomplete_required_artifacts",
+    "claim_downgrade_required"
+  ],
+  "provenance": {
+    "adequacy_schema_version": "p26_landscape_adequacy_certificate_v1",
+    "diagnostic_pack_version": "p26_diag_pack_v1",
+    "declared_lane_role": "holdout",
+    "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+    "source_semantics_mode": "compact_kernel",
+    "translation_mode": "lossless_source_normalization",
+    "lowering_lane": "pde_native",
+    "semantic_authority": "direct_source"
+  },
+  "surfaces": {
+    "source_adequacy": {
+      "surface_status": "pass",
+      "declared_family_present": true,
+      "declared_anchor_present": true,
+      "declared_comparator_set_present": true,
+      "declared_policy_conditions_present": true,
+      "declared_landscape_roles_present": true,
+      "source_structure_sufficient_for_claim": true,
+      "source_semantics_authority_tagged": true,
+      "source_adequacy_contract_ref": "experiments/configs/p26_source_adequacy_contract_canonical_bundle_v1.json",
+      "source_adequacy_contract_schema_id": "p26_source_adequacy_contract_v1",
+      "source_adequacy_contract_schema_version": "1.0.0",
+      "source_adequacy_contract_bundle_id": "p26_canonical_source_bundle_v1",
+      "source_adequacy_contract_status": "pass",
+      "authorability_check_required": true,
+      "authorability_check_completed": true,
+      "pass_predicates_satisfied": [
+        "canonical spindle source scope present",
+        "holdout lane role declared",
+        "authorability check concluded existing basin/ridge/valley structure is sufficient"
+      ],
+      "fail_predicates_triggered": [],
+      "reason_codes": []
+    },
+    "compiled_field_adequacy": {
+      "surface_status": "pass",
+      "c0_generated_reproducibly": true,
+      "compiler_provenance_recorded": true,
+      "translation_mode_recorded": true,
+      "lowering_lane_recorded": true,
+      "semantic_authority_recorded": true,
+      "required_diagnostic_channels_emitted": true,
+      "pass_predicates_satisfied": [
+        "compiled field emitted",
+        "compiler provenance present",
+        "P26 compiled-field sidecar emitted"
+      ],
+      "fail_predicates_triggered": [],
+      "reason_codes": []
+    },
+    "geometry_bearing_diagnostics": {
+      "surface_status": "pass",
+      "effective_measure_present": true,
+      "basin_assignment_or_compatibility_present": true,
+      "curvature_or_soft_mode_present": true,
+      "readback_or_flux_present": true,
+      "counterexample_lane_linkage_present": true,
+      "matched_comparator_linkage_present": true,
+      "pass_predicates_satisfied": [
+        "effective-measure proxy present",
+        "basin compatibility hints present",
+        "curvature/soft-mode proxy present",
+        "runtime-aligned readback/flux diagnostic present"
+      ],
+      "fail_predicates_triggered": [],
+      "reason_codes": []
+    },
+    "dynamic_observability": {
+      "surface_status": "pass",
+      "time_resolved_field_dumps_present": true,
+      "transition_windows_present": true,
+      "selected_nonselected_trajectories_present": true,
+      "matched_diagnostic_envelope_present": true,
+      "pass_predicates_satisfied": [
+        "time-resolved field dump manifest attached",
+        "runtime transition window attached",
+        "retained positive/holdout trajectory comparison attached",
+        "matched diagnostic envelope declared"
+      ],
+      "fail_predicates_triggered": [],
+      "reason_codes": []
+    },
+    "representation_boundary_annotation": {
+      "surface_status": "pass",
+      "fixed_substrate_caution_attached": true,
+      "amplitude_not_silently_overread": true,
+      "explicit_enrichment_not_silently_treated_as_direct_source": true,
+      "pass_predicates_satisfied": [
+        "boundary cautions attached",
+        "lossless source normalization retained"
+      ],
+      "fail_predicates_triggered": [],
+      "reason_codes": []
+    },
+    "claim_control_compatibility": {
+      "surface_status": "downgrade_required",
+      "paper25_language_ladder_applied": true,
+      "counterexamples_retained": true,
+      "claim_downgraded_if_observability_failed": true,
+      "pass_predicates_satisfied": [
+        "claim language downgraded while runtime observability is incomplete"
+      ],
+      "fail_predicates_triggered": [
+        "candidate-continuation support remains blocked"
+      ],
+      "reason_codes": [
+        "claim_not_downgraded_when_required"
+      ]
+    }
+  }
+}

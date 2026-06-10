@@ -1,0 +1,81 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "domain_update_marked_periodic": true,
+    "late_closure_birth_available": true,
+    "no_cuda_run_required": true,
+    "source_53a_loaded": true,
+    "source_53b_loaded": true,
+    "split_onset_discriminant_passed": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 53C reframes the first Step 53 observations.\n\n53A found two candidate event surfaces. 53B showed that split-eligibility\nonset is the first single event-local discriminant, while domain/homeostat\nupdate is stronger but periodic and therefore cannot be the generator by\nitself. The result is not a reason to optimize split onset as a proxy. It is a\nreason to compose event roles: split onset marks entry into an eligible band,\ndomain update provides protected cadence/reset context, and later closure\nbirths may mark downstream identity/event recoupling rather than the generator.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "interpretation": "The first useful Step 53 object is composite: split onset selects entry, domain cadence sets protected event timing, and closure births may be downstream recoupling markers.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Compare the three split-onset windows at 70, 150, and 260 to classify which onset role is actually relevant to CA1/late-band coupled-context generation.",
+      "step_id": "53D",
+      "title": "Role-Resolved Split-Onset Window Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "split_onset_discriminant_with_domain_cadence_context",
+    "role_model": [
+      {
+        "meaning": "Marks entry into split-eligible event bands; needs role resolution across 70, 150, and 260.",
+        "role": "entry_surface",
+        "status": "first_single_event_local_discriminant",
+        "steps": [
+          70,
+          150,
+          260
+        ],
+        "surface": "split_eligibility_onset"
+      },
+      {
+        "meaning": "Supplies protected cadence/reset context but is too periodic to be a generator alone.",
+        "role": "protected_cadence_context",
+        "status": "strong_but_periodic_context_axis",
+        "steps": [
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          350
+        ],
+        "surface": "domain_homeostat_update"
+      },
+      {
+        "meaning": "Closure births are event-local but weak as immediate coupled-context transitions; they may mark consequences after the entry surface.",
+        "role": "downstream_recoupling_marker",
+        "status": "event_local_without_strong_coupled_context_shift",
+        "steps": [
+          198,
+          231,
+          276,
+          324
+        ],
+        "surface": "late_closure_birth"
+      }
+    ]
+  },
+  "schema_name": "P30Step53CCompositeEventLocalGeneratorReframingSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53a_summary": "outputs/p30/step53a-event-local-generator-surface-inventory-v1/p30_step53a_event_local_generator_surface_inventory_summary.json",
+    "source_53b_summary": "outputs/p30/step53b-event-local-coupled-context-discriminant-v1/p30_step53b_event_local_coupled_context_discriminant_summary.json"
+  },
+  "verdict": "step53c_split_onset_discriminant_with_domain_cadence_context_non_promoting"
+}

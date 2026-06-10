@@ -1,0 +1,115 @@
+{
+  "assigned_classes": [
+    "step49u_staged_c_initialized_recurrent_split_chain_probe",
+    "step49u_generation2_prepare_surface_from_post_split_c",
+    "step49u_c_initialized_replay_only_boundary",
+    "step49u_no_recurrent_polarity_generation_yet"
+  ],
+  "claim_boundary": {
+    "c_initialized_replay_only": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_continuous_in_run_recurrent_execute_claim": true,
+    "no_exact_replay_claim": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "paper_30_extension_only": true,
+    "simulator_v22_unchanged": true,
+    "summary": "P30 diagnostic only; staged C_initialized_replay_only chain. No continuous in-run recurrence, exact replay, recurrent polarity generation, identity, abundance, basin, learning, collapse, or reproduction claim is promoted."
+  },
+  "classification": {
+    "recurrent_polarity_generation_promoted": false,
+    "result_interpretation": "49U tests whether the split-chain object can be staged through C-only checkpoints. Generation 2 started from 5 generation-1 post-split C checkpoints and produced 8 prepare candidates. 1 generation-2 candidates were selected into the panel (0 mature selector, 1 control). No matched execute/feedback validation was dispatched because selected mature selector rows = 0. The generation-2 execute class is generation2_selected_hashes_partial_or_no_execute; the feedback geometry class is generation2_split_feedback_geometry_not_observed; the generation-2 transform class is generation2_selector_pair_like_transform_not_observed; the generation-3 prepare class is generation3_prepare_surface_selector_not_observed_or_not_run. This is staged C-initialized recurrence, not continuous in-run recurrence or recurrent polarity generation.",
+    "staged_c_initialized_chain_generation2_execute_observed": false,
+    "staged_c_initialized_chain_generation2_feedback_geometry_observed": false,
+    "staged_c_initialized_chain_generation3_prepare_available": false
+  },
+  "date": "2026-05-26",
+  "execute_summary": null,
+  "feedback_summary": null,
+  "generation2_prepare_catalog_count": 8,
+  "generation2_prepare_surface": {
+    "candidate_count": 8,
+    "role_summary": {
+      "pre_mature_unresolved_control_pool": {
+        "axis_counts": {
+          "pre_mature_compact_or_unresolved_control_axis": 8
+        },
+        "load_count": 1,
+        "load_counts": {
+          "49U_g2_from_49R_y3185_northcap50": 8
+        },
+        "row_count": 8,
+        "seed_count": 1,
+        "selector_class_counts": {
+          "selector_neck_proximal_compact_or_unresolved": 8
+        },
+        "source_count": 1
+      }
+    },
+    "source_run_count": 1
+  },
+  "generation3_prepare_catalog_count": 0,
+  "generation3_prepare_surface": null,
+  "intro": "Step 49U follows from 49T and changes the object from continuous in-run\nrecurrent execution to a staged C-initialized recurrent split chain.\n\n49T showed that unchanged v22 cannot authorize parent_hash then post_split_hash\ninside one trajectory. But v22 can export the post-split C field, and it can\nstart a later run from that exported C field under the already validated\nC_initialized_replay_only authority.\n\nSo 49U asks an observation-first question:\n\n  If we start generation 2 from the post-split C field produced by generation 1,\n  does the PDE state produce fresh executable split candidates?\n\nThe step intentionally does not reuse the 49S post-split hashes as execution\ntokens. Those hashes include run_id, packet_id, step, parent identity, policy\nids, and daughter targets from the first run. A staged run must discover fresh\ngeneration-local prepare hashes, then rerun the same generation-local C start\nwith the selected hash.\n\n49U therefore runs a bounded staged chain:\n\n  generation 1:\n    existing 49R feedback rows supply post-split C checkpoints.\n\n  generation 2 prepare:\n    start from generation-1 post-split C checkpoints and discover fresh prepare\n    hashes.\n\n  generation 2 execute:\n    rerun from the same generation-1 C checkpoints with selected generation-2\n    hashes, with matched no-feedback and split-feedback rows.\n\n  generation 3 prepare audit:\n    if generation-2 feedback executes, start from selected generation-2\n    post-split C checkpoints and ask whether a further prepare surface appears.\n\nThe claim ceiling remains P30 diagnostic only. This is not continuous in-run\nrecurrent split execution, not exact replay, not identity persistence, not\nabundance, not a basin object, and not recurrent polarity generation.\n",
+  "method": {
+    "cuda_dispatched": true,
+    "generation2_prepare_rows": 5,
+    "generation2_selected_rows": 1,
+    "generation3_prepare_rows": 0,
+    "mode": "staged_C_initialized_replay_only_generation2_prepare_execute_feedback_plus_generation3_prepare_audit",
+    "replay_authority": "C_initialized_replay_only",
+    "simulator_v22_modified": false
+  },
+  "next_recommended_step": "Classify the generation-2 post-split C surface that was actually observed. If mature selectors are absent but pre-mature/unresolved control candidates are present, compare final post-split C staging against candidate-time C staging before adding a new sequential policy layer.",
+  "outcome_aggregate_by_role": {},
+  "pair_summary": null,
+  "polarity_summary": null,
+  "post_result_classification": {
+    "automatic_classification_layer": {
+      "class": "post_result_classification_integrated_in_runner",
+      "integrated": true
+    },
+    "claim_boundary": {
+      "class": "staged_c_initialized_chain_not_recurrent_polarity_generation",
+      "recurrent_polarity_generation_promoted": false
+    },
+    "generation2_execute": {
+      "class": "generation2_selected_hashes_partial_or_no_execute",
+      "execute_total_rows": 0,
+      "executed_rows": 0
+    },
+    "generation2_feedback_geometry": {
+      "class": "generation2_split_feedback_geometry_not_observed",
+      "feedback_core_rows": 0,
+      "field_delta_rows": 0
+    },
+    "generation2_prepare": {
+      "class": "generation2_post_split_c_prepare_surface_no_selector_pool",
+      "selector_pool_loads": 0,
+      "selector_pool_rows": 0,
+      "selector_pool_sources": 0
+    },
+    "generation2_transform": {
+      "class": "generation2_selector_pair_like_transform_not_observed",
+      "selected_selector_rows": 0,
+      "selector_low_delta_rows": 0,
+      "selector_pair_like_rows": 0
+    },
+    "generation3_prepare": {
+      "class": "generation3_prepare_surface_selector_not_observed_or_not_run",
+      "generation3_selector_pool_rows": 0,
+      "generation3_selector_pool_sources": 0
+    }
+  },
+  "schema_name": "P30Step49UStagedCInitializedRecurrentSplitChainSummary",
+  "schema_version": "1.0.0",
+  "selected_count": 1,
+  "selected_role_counts": {
+    "generation2_pre_mature_unresolved_control": 1
+  },
+  "status": "completed_cuda_with_integrated_post_result_classification",
+  "verdict": "step49u_staged_c_chain_prepare_only_or_partial_non_promoting"
+}

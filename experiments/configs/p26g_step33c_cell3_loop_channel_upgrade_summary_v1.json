@@ -1,0 +1,122 @@
+{
+  "schema_id": "p26g_step33c_cell3_loop_channel_upgrade_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "P26G",
+  "step_id": "33-C",
+  "summary_status": "passing_cell3_like_loop_channel_control_found",
+  "date": "2026-05-10",
+  "purpose": "Record the upgrade from the passing B6 cell-2-like organelle-baffle control to a cell-3-like retained control with three loop-capable channel imprints.",
+  "legacy_basis": {
+    "cell2_ref": "configs/landscapes/cell-2.json",
+    "cell3_ref": "configs/landscapes/cell-3.json",
+    "cell3_added_structure": [
+      "channel_nucleus_to_mito1",
+      "channel_nucleus_to_mito2",
+      "channel_mito2_to_mito3"
+    ]
+  },
+  "runtime_envelope": {
+    "runtime_code": "simulations/active/simulation-v22-cuda.py",
+    "nx": 512,
+    "ny": 512,
+    "dx": 0.1,
+    "steps": 600,
+    "domain_mode": "fixed",
+    "closure_mode": "soft",
+    "nonlocal_mode": "on",
+    "v_guard_claim_gate_enabled": true,
+    "appendix_c_event_action_split_enabled": true
+  },
+  "attempts": [
+    {
+      "attempt_id": "B7",
+      "landscape_ref": "configs/landscapes/p26g-step33b7-shallow-cell3-loop-channels-control-v1.json",
+      "compiled_field_ref": "outputs/p26/p26g-step33b7-shallow-cell3-loop-channels-fields-512/control/init_field.npz",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b7-shallow-cell3-loop-channels-control-probe120-v1/campaign_manifest.json",
+      "result": "fail_probe120",
+      "failure_summary": "Width 0.011-0.012 channels at coherence 0.700-0.705 were still detector-legible. Relief and nominal corners produced nonzero event/action/split fractions by 120 steps.",
+      "interpretation": "The Cell-3 loop topology itself is not automatically impossible, but channel contrast at B7 strength imports route-like pressure structure."
+    },
+    {
+      "attempt_id": "B8",
+      "landscape_ref": "configs/landscapes/p26g-step33b8-subthreshold-cell3-loop-channels-control-v1.json",
+      "compiled_field_ref": "outputs/p26/p26g-step33b8-subthreshold-cell3-loop-channels-fields-512/control/init_field.npz",
+      "probe_manifest_ref": "outputs/p26/p26g-step33b8-subthreshold-cell3-loop-channels-control-probe120-v1/campaign_manifest.json",
+      "full_manifest_ref": "outputs/p26/p26g-step33b8-subthreshold-cell3-loop-channels-control-screen-v1/campaign_manifest.json",
+      "result": "pass_full600",
+      "channel_design": {
+        "widths": [0.006, 0.006, 0.0055],
+        "coherence_values": [0.735, 0.735, 0.733],
+        "design_label": "subthreshold_loop_channel_imprints"
+      },
+      "interpretation": "Loop-capable Cell-3-like geometry can be retained in the PDE field without triggering the fixed Appendix-C detector when the channels are subthreshold imprints close to cytoplasm coherence."
+    }
+  ],
+  "full_screen_results": [
+    {
+      "corner": "minus025-control-seed-2701",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "minus025-control-seed-2702",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "minus025-control-seed-2703",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus000-control-seed-2701",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus000-control-seed-2702",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus000-control-seed-2703",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus050-control-seed-2701",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus050-control-seed-2702",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    },
+    {
+      "corner": "plus050-control-seed-2703",
+      "event_fraction": 0.0,
+      "action_fraction": 0.0,
+      "split_fraction": 0.0
+    }
+  ],
+  "lessons": [
+    "B6 establishes the stable cell-2-like organelle-baffle baseline.",
+    "Cell-3 loop channels cannot be added as ordinary low-coherence route grooves without detector leakage.",
+    "Subthreshold loop-channel imprints preserve the three Cell-3 path relations while remaining below the event/action/split detector boundary in the sampled retained-control screen.",
+    "The result is a retained-control geometry result, not evidence of active transport, transfer, or semantic routing."
+  ],
+  "claim_boundary": {
+    "non_promoting": true,
+    "allowed_interpretation": "B8 is a stable cell-3-like retained-control baseline with three subthreshold loop-channel imprints under the sampled P20 perturb/return screen.",
+    "blocked_interpretation": "B8 does not prove loop transport, semantic transfer, spark, collapse, commitment, or graph-equivalent routing behavior."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_window_checkpoint_coverage_report_schema_v1",
+  "title": "p24_window_checkpoint_coverage_report_schema_v1",
+  "description": "Schema for canonical window/checkpoint coverage and cross-envelope comparability report.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "campaign_id",
+    "generated_at_utc",
+    "window_profile_id",
+    "checkpoint_profile_id",
+    "window_ids_covered",
+    "checkpoint_ids_covered",
+    "missing_window_ids",
+    "missing_checkpoint_ids",
+    "cross_envelope_comparability_passed",
+    "coverage_digest"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p24_window_checkpoint_coverage_report_schema_v1"
+    },
+    "policy_id": {"type": "string"},
+    "campaign_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "window_profile_id": {"type": "string"},
+    "checkpoint_profile_id": {"type": "string"},
+    "window_ids_covered": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "checkpoint_ids_covered": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "missing_window_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "missing_checkpoint_ids": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "cross_envelope_comparability_passed": {"type": "boolean"},
+    "coverage_digest": {"type": "string"}
+  }
+}

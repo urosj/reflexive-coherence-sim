@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_event_window_bundle_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_event_window_bundle_v1",
+  "description": "Supporting Step-8 event window bundle fixture contract for Paper-26 lanes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "pre_event_ambiguity",
+    "transition_window",
+    "post_event_persistence"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p26_event_window_bundle_v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "pre_event_ambiguity": {
+      "$ref": "#/definitions/window_entry"
+    },
+    "transition_window": {
+      "$ref": "#/definitions/transition_entry"
+    },
+    "post_event_persistence": {
+      "$ref": "#/definitions/persistence_entry"
+    }
+  },
+  "definitions": {
+    "window_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "window_name",
+        "start_step",
+        "end_step"
+      ],
+      "properties": {
+        "window_name": {
+          "type": "string"
+        },
+        "start_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_step": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ambiguity_note": {
+          "type": "string"
+        },
+        "classification": {
+          "type": "string"
+        },
+        "persistence_note": {
+          "type": "string"
+        }
+      }
+    },
+    "transition_entry": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/window_entry"
+        },
+        {
+          "type": "object",
+          "required": [
+            "classification"
+          ]
+        }
+      ]
+    },
+    "persistence_entry": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/window_entry"
+        },
+        {
+          "type": "object",
+          "required": [
+            "persistence_note"
+          ]
+        }
+      ]
+    }
+  }
+}

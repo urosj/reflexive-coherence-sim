@@ -1,0 +1,82 @@
+{
+  "candidate_set_policy_id": "iter2_cell4_claim_candidates_top5_plus_bestperfrac_v1",
+  "description": "Frozen Paper-17 Iteration-2 canonical claim-candidate set (top-5 plus best-per-setpoint fraction on pinned cell-4 envelope).",
+  "source_artifacts": {
+    "sweep_policy_manifest": "outputs/v18-iter2-value-sweep/20260224-102241/policy_manifest.json",
+    "generalization_policy_manifest": "outputs/v18-iter2-candidate-generalization-smallset/20260224-105640/policy_manifest.json"
+  },
+  "policy_ids": {
+    "homeostat_validity_precedence_policy_id": "homeostat_validity_precedence_v1_domain_cap_then_saturation_then_h2_pending_sat0p10",
+    "homeostat_saturation_step_policy_id": "clamp_delta_action_eps1e-12_v1",
+    "low_bandwidth_policy_id": "domain_remap_interval_gate_v1",
+    "A_active_policy_id": "A0_postRK2_preRemap_thr0p5_nomorph",
+    "setpoint_anchor_source_policy_id": "value_anchor_source_init_v1",
+    "setpoint_anchor_local_policy_id": "value_anchor_local_init_probe_v1",
+    "morph_proxy_policy_id": "morph_proxy_v1_p2r_down_and_r_toward_1"
+  },
+  "threshold_manifest": {
+    "saturation_eps": 1e-12,
+    "saturation_invalid_threshold": 0.1,
+    "domain_cap_hit_invalid_threshold": 0.1
+  },
+  "setpoint_anchor": {
+    "mode": "source_init",
+    "policy_id": "value_anchor_source_init_v1",
+    "A_active_init_source_value": 0.00092315673828125
+  },
+  "candidate_set": [
+    {
+      "case_id": "f0p70_cap0p020_g0p001",
+      "setpoint_frac": 0.7,
+      "gain": 0.001,
+      "cap": 0.02
+    },
+    {
+      "case_id": "f0p80_cap0p030_g0p002",
+      "setpoint_frac": 0.8,
+      "gain": 0.002,
+      "cap": 0.03
+    },
+    {
+      "case_id": "f0p90_cap0p020_g0p002",
+      "setpoint_frac": 0.9,
+      "gain": 0.002,
+      "cap": 0.02
+    },
+    {
+      "case_id": "f0p90_cap0p030_g0p002",
+      "setpoint_frac": 0.9,
+      "gain": 0.002,
+      "cap": 0.03
+    },
+    {
+      "case_id": "f0p90_cap0p050_g0p002",
+      "setpoint_frac": 0.9,
+      "gain": 0.002,
+      "cap": 0.05
+    },
+    {
+      "case_id": "f0p90_cap0p080_g0p002",
+      "setpoint_frac": 0.9,
+      "gain": 0.002,
+      "cap": 0.08
+    },
+    {
+      "case_id": "f0p95_cap0p050_g0p002",
+      "setpoint_frac": 0.95,
+      "gain": 0.002,
+      "cap": 0.05
+    },
+    {
+      "case_id": "f1p00_cap0p050_g0p020",
+      "setpoint_frac": 1.0,
+      "gain": 0.02,
+      "cap": 0.05
+    }
+  ],
+  "smoke_subset_default_case_ids": [
+    "f0p70_cap0p020_g0p001",
+    "f0p90_cap0p080_g0p002",
+    "f1p00_cap0p050_g0p020"
+  ]
+}

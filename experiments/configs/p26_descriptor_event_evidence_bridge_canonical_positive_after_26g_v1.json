@@ -1,0 +1,192 @@
+{
+  "schema_id": "p26_descriptor_event_evidence_bridge_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "bridge_id": "p26_descriptor_event_evidence_bridge_canonical_positive_after_26g_v1",
+  "generated_at_utc": "2026-05-09T00:00:00Z",
+  "lane_id": "p26_spindle_transfer_mediation_lane",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "rich_region_descriptor_ref": "experiments/configs/p26_rich_region_descriptor_canonical_positive_v1.json",
+  "compiled_field_adequacy_report_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_positive_rich_descriptor_v1.json",
+  "runtime_geometry_diagnostics_package_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_positive_rich_descriptor_v1.json",
+  "event_artifact_package_ref": "experiments/configs/p26_event_artifact_package_canonical_positive_after_step19_2_v1.json",
+  "paper20_24_evidence_links": [
+    {
+      "link_id": "positive_26g_p20_perturb_return_full_step30_attachment",
+      "source_paper": "paper_20",
+      "artifact_ref": "experiments/configs/p26g_p20_perturb_return_attachment_a10_control30ac_v1.json",
+      "artifact_schema_or_contract": "p26f_evidence_attachment_v1",
+      "evidence_family": "p20_perturb_return",
+      "availability_status": "available",
+      "availability_reason_code": "current_spindle_step7_8_only",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": true,
+      "descriptor_localization_available": true,
+      "comparator_scope_match": true,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "P26G consumes the full Step-30 A10/30AC all-lane P20 perturb-return panel as diagnostic support: positive remains nonzero across the sampled perturbation/seed corners while control and holdout remain zero.",
+        "The P20 panel resolves the retained-control leakage blocker for this family, but it does not promote semantic transfer, collapse, commitment, formal spark, or PyGRC-equivalent event language."
+      ]
+    },
+    {
+      "link_id": "positive_26f_p21_spark_proxy_fixed_scope_skip",
+      "source_paper": "paper_21",
+      "artifact_ref": "experiments/configs/p26f_p21_spark_proxy_attachment_step19_2_positive_v1.json",
+      "artifact_schema_or_contract": "p26f_evidence_attachment_v1",
+      "evidence_family": "p21_spark_proxy_sensitivity",
+      "availability_status": "out_of_scope",
+      "availability_reason_code": "not_required_for_current_bridge_status",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": true,
+      "descriptor_localization_available": true,
+      "comparator_scope_match": true,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "P21 spark-proxy sensitivity is explicitly skipped because available knobs would alter runtime spark-mask identity rather than provide analysis-only sensitivity.",
+        "This is a fixed-scope non-run record, not missing evidence support."
+      ]
+    },
+    {
+      "link_id": "positive_26f_p22_normal_form_witness_attachment",
+      "source_paper": "paper_22",
+      "artifact_ref": "experiments/configs/p26f_p22_witness_attachment_step19_2_positive_v1.json",
+      "artifact_schema_or_contract": "p26f_evidence_attachment_v1",
+      "evidence_family": "p22_normal_form_witness",
+      "availability_status": "available",
+      "availability_reason_code": "current_spindle_step7_8_only",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": true,
+      "descriptor_localization_available": true,
+      "comparator_scope_match": true,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "P22 normal-form witness attachment is detector-bound candidate evidence and does not certify spark, collapse, commitment, or semantic transfer."
+      ]
+    },
+    {
+      "link_id": "positive_26f_p23_split_validation_attachment",
+      "source_paper": "paper_23",
+      "artifact_ref": "experiments/configs/p26f_p23_split_validation_attachment_step19_2_positive_v1.json",
+      "artifact_schema_or_contract": "p26f_evidence_attachment_v1",
+      "evidence_family": "p23_basin_split_validation",
+      "availability_status": "available",
+      "availability_reason_code": "current_spindle_step7_8_only",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": true,
+      "descriptor_localization_available": true,
+      "comparator_scope_match": true,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "P23 split-validation attachment supports fixed-detector split eligibility only and does not certify split-capable branch semantics."
+      ]
+    },
+    {
+      "link_id": "positive_26f_p24_comparator_control_attachment",
+      "source_paper": "paper_24",
+      "artifact_ref": "experiments/configs/p26f_p24_governed_campaign_attachment_step19_2_positive_v1.json",
+      "artifact_schema_or_contract": "p26f_evidence_attachment_v1",
+      "evidence_family": "p24_comparator_control",
+      "availability_status": "available",
+      "availability_reason_code": "current_spindle_step7_8_only",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": true,
+      "descriptor_localization_available": true,
+      "comparator_scope_match": true,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "P24 comparator attachment provides retained-negative context and governed-campaign framing, not claim-ready event semantics."
+      ]
+    }
+  ],
+  "descriptor_event_evidence_records": [
+    {
+      "record_id": "positive_spindle_descriptor_localized_transfer_window",
+      "candidate_event_type": "candidate_transfer_window",
+      "descriptor_ids": [
+        "positive_left_reservoir",
+        "positive_spindle_core",
+        "positive_right_reservoir",
+        "positive_east_west_mediation_corridor"
+      ],
+      "descriptor_roles": [
+        "reservoir",
+        "routing_core",
+        "transport_corridor"
+      ],
+      "event_window_ref": "experiments/configs/p26_canonical_positive_event_window_bundle_v1.json#/transition_window",
+      "field_dump_refs": [
+        "experiments/configs/p26_canonical_positive_time_resolved_field_dump_manifest_v1.json"
+      ],
+      "telemetry_refs": [
+        "experiments/configs/p26_canonical_positive_runtime_telemetry_evidence_v1.json",
+        "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_positive_rich_descriptor_v1.json",
+        "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+        "experiments/configs/p26_step19_2_positive_stability_seed_review_v1.json",
+        "experiments/configs/p26g_p20_perturb_return_attachment_a10_control30ac_v1.json",
+        "experiments/configs/p26f_p20_perturb_return_campaign_summary_step19_2_positive_v1.json",
+        "experiments/configs/p26f_p22_witness_attachment_step19_2_positive_v1.json",
+        "experiments/configs/p26f_p23_split_validation_attachment_step19_2_positive_v1.json",
+        "experiments/configs/p26f_p24_governed_campaign_attachment_step19_2_positive_v1.json",
+        "experiments/configs/p26g_claim_upgrade_campaign_summary_a10_v1.json",
+        "experiments/configs/p26g_step30z_to_30ae_retained_control_mechanism_summary_v1.json",
+        "experiments/configs/p26g_step30_full_control30ac_robustness_summary_v1.json"
+      ],
+      "supporting_evidence_links": [
+        "positive_26g_p20_perturb_return_full_step30_attachment",
+        "positive_26f_p22_normal_form_witness_attachment",
+        "positive_26f_p23_split_validation_attachment",
+        "positive_26f_p24_comparator_control_attachment"
+      ],
+      "required_predicates": {
+        "pre_event_ambiguity_or_instability": "pass",
+        "descriptor_region_activation": "pass",
+        "transition_window_detected": "pass",
+        "post_event_persistence_or_relaxation": "pass",
+        "matched_holdout_contrast": "pass",
+        "same_seed_or_replicate_scope": "pass",
+        "paper25_boundary_pass": "pass"
+      },
+      "failed_or_missing_predicates": [],
+      "descriptor_expectation_reason_codes": [],
+      "retained_negative_ref": "experiments/configs/p26_canonical_spindle_retained_negative_comparison_v1.json",
+      "claim_ceiling": "candidate_event_only",
+      "record_status": "candidate_event",
+      "interpretation_boundary": "P26G consumes the A10/30AC full Step-30 robustness panel: all sampled control and holdout perturbation corners remain zero while the positive lane remains detector-legible. This resolves the P20 retained-control leakage blocker for the active Family A seed, but the bridge remains candidate_event_evidence because the evidence is fixed-detector, descriptor-localized, and non-promoting under P25 authority; P21 remains out of scope under fixed-runtime semantics."
+    }
+  ],
+  "retained_negative_scope": {
+    "retained_negative_ref": "experiments/configs/p26_canonical_spindle_retained_negative_comparison_v1.json",
+    "same_claim_scope": true,
+    "matched_comparator_bundle": true,
+    "required_for_claim_support": true,
+    "status": "attached_with_full_step30_discrimination",
+    "interpretation_boundary": "The A10/30AC full Step-30 panel preserves retained-negative discrimination across sampled seeds and perturbations: holdout and control are zero while positive remains nonzero."
+  },
+  "paper25_claim_boundary": {
+    "paper25_envelope_status": "present_and_aligned_candidate_evidence_audit_pending",
+    "paper25_envelope_ref": "experiments/configs/p26_step19_2_positive_stability_seed_review_v1.json",
+    "paper25_requirement_ref": "experiments/configs/p26_descriptor_supported_paper25_envelope_requirement_v1.json",
+    "claim_support_allowed": false,
+    "stronger_event_language_allowed": false,
+    "allowed_current_uses": [
+      "descriptor-localized observation",
+      "fixed-detector candidate evidence under audit",
+      "P26G full Step-30 P20 robustness context",
+      "non-promoting PDE-native topological phenomenology context"
+    ],
+    "blocked_current_uses": [
+      "candidate continuation support without Step-11 promotion",
+      "semantic transfer success",
+      "collapse language",
+      "commitment language",
+      "formal spark language",
+      "graph-equivalent event semantics"
+    ],
+    "upgrade_policy": "P26G resolves the specific P20 retained-control leakage blocker by attaching the full Step-30 A10/30AC all-lane robustness panel. Promotion remains blocked because the result is still fixed-detector candidate evidence, P21 is an explicit fixed-scope skip, and P25 authority controls do not authorize stronger event language."
+  },
+  "bridge_status": "candidate_event_evidence"
+}

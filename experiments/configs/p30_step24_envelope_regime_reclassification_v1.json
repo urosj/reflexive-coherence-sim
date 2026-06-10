@@ -1,0 +1,338 @@
+{
+  "carrier_compatible_evidence": {
+    "interpretation": "Carrier-compatible stimulation evidence is currently stress-regime evidence. It should not be silently promoted to slow-adaptive design readiness until repeated under E4 or a declared design envelope.",
+    "reason": "Steps 22 and 23 use E1 adaptive/homeostatic i3 replay harness rows.",
+    "regime": "adaptive_fast_stress",
+    "step22": {
+      "by_profile": {
+        "curvature_strength_weighted_load": {
+          "mean_support_delta": -0.000979926532206971,
+          "mean_target_delta": 0.00033836855501350404,
+          "row_count": 2,
+          "rows": [
+            "22_seed2702_east_curvature_strength_weighted_load",
+            "22_seed2703_east_curvature_strength_weighted_load"
+          ],
+          "strict_preserved_count": 2,
+          "target_preserved_count": 2
+        },
+        "inverse_curvature_submask_uniform_load": {
+          "mean_support_delta": -0.0008783057330674637,
+          "mean_target_delta": -0.00012030038229163937,
+          "row_count": 2,
+          "rows": [
+            "22_seed2702_east_inverse_curvature_submask_uniform_load",
+            "22_seed2703_east_inverse_curvature_submask_uniform_load"
+          ],
+          "strict_preserved_count": 0,
+          "target_preserved_count": 0
+        },
+        "shuffled_curvature_submask_uniform_load": {
+          "mean_support_delta": -0.0008650965289184063,
+          "mean_target_delta": -0.00018678008968385658,
+          "row_count": 2,
+          "rows": [
+            "22_seed2702_east_shuffled_curvature_submask_uniform_load",
+            "22_seed2703_east_shuffled_curvature_submask_uniform_load"
+          ],
+          "strict_preserved_count": 0,
+          "target_preserved_count": 0
+        },
+        "uniform_region_load": {
+          "mean_support_delta": -0.0008283261665080015,
+          "mean_target_delta": -0.0003001869642402096,
+          "row_count": 2,
+          "rows": [
+            "22_seed2702_east_uniform_region_load",
+            "22_seed2703_east_uniform_region_load"
+          ],
+          "strict_preserved_count": 0,
+          "target_preserved_count": 0
+        }
+      },
+      "status": "complete",
+      "verdict": "carrier_compatible_stimulation_supported_non_promoting"
+    },
+    "step23": {
+      "by_profile": {
+        "curvature_strength_weighted_load": {
+          "mean_support_delta": -0.002813714160448437,
+          "mean_target_delta": 0.00024795545796223433,
+          "min_target_delta": 4.36576330685055e-05,
+          "row_count": 4,
+          "rows": [
+            "23_seed2702_east_curvature_strength_weighted_load",
+            "23_seed2702_north_curvature_strength_weighted_load",
+            "23_seed2702_south_curvature_strength_weighted_load",
+            "23_seed2702_west_curvature_strength_weighted_load"
+          ],
+          "strict_preserved_count": 2,
+          "target_preserved_count": 4
+        },
+        "inverse_curvature_submask_uniform_load": {
+          "mean_support_delta": -0.002592288780188628,
+          "mean_target_delta": -0.0003102679682342567,
+          "min_target_delta": -0.0004479403723962605,
+          "row_count": 4,
+          "rows": [
+            "23_seed2702_east_inverse_curvature_submask_uniform_load",
+            "23_seed2702_north_inverse_curvature_submask_uniform_load",
+            "23_seed2702_south_inverse_curvature_submask_uniform_load",
+            "23_seed2702_west_inverse_curvature_submask_uniform_load"
+          ],
+          "strict_preserved_count": 0,
+          "target_preserved_count": 0
+        },
+        "shuffled_curvature_submask_uniform_load": {
+          "mean_support_delta": -0.002607080853007599,
+          "mean_target_delta": -0.00036797271604882553,
+          "min_target_delta": -0.0005230505325016566,
+          "row_count": 4,
+          "rows": [
+            "23_seed2702_east_shuffled_curvature_submask_uniform_load",
+            "23_seed2702_north_shuffled_curvature_submask_uniform_load",
+            "23_seed2702_south_shuffled_curvature_submask_uniform_load",
+            "23_seed2702_west_shuffled_curvature_submask_uniform_load"
+          ],
+          "strict_preserved_count": 0,
+          "target_preserved_count": 0
+        }
+      },
+      "status": "partial_seed2702_only",
+      "verdict": "carrier_specificity_supported_across_tested_placements_non_promoting"
+    }
+  },
+  "claim_boundary": {
+    "no_aftereffect_claim": true,
+    "no_cross_regime_promotion": true,
+    "no_global_landscape_quality_score": true,
+    "no_learning_claim": true,
+    "no_p29_readiness_claim": true
+  },
+  "classification_rules": {
+    "e1_only_results_are_stress_regime_results": true,
+    "fast_adaptive_is_stress_test": true,
+    "fixed_envelopes_are_controls_not_adaptive_equivalents": true,
+    "missing_regime_replication_is_unavailable_not_failed": true,
+    "no_cross_regime_landscape_quality_score": true,
+    "slow_adaptive_is_primary_design_regime": true
+  },
+  "envelope_to_regime": {
+    "e0": "fixed_control",
+    "e1": "adaptive_fast_stress",
+    "e2": "adaptive_fast_stress",
+    "e3": "fixed_control",
+    "e4": "adaptive_slow_design"
+  },
+  "generated_at_utc": "2026-05-20T07:50:34Z",
+  "regime_policy": {
+    "adaptive_fast_stress": {
+      "claim_use": "Failure here does not necessarily invalidate a landscape; success here is stronger stress evidence.",
+      "envelopes": [
+        "e1",
+        "e2"
+      ],
+      "meaning": "Fast adaptive i3 pressure. Use as a stress test, not as the default design regime."
+    },
+    "adaptive_slow_design": {
+      "claim_use": "Landscape design candidates should be scoped here before being stress-tested.",
+      "envelopes": [
+        "e4"
+      ],
+      "meaning": "Primary design/search regime. Adaptive but slow-paced enough to test survivable coherence ecologies."
+    },
+    "fixed_control": {
+      "claim_use": "Useful for separating geometry behavior from adaptive runtime pressure; not equivalent to adaptive PDE-RC use.",
+      "envelopes": [
+        "e0",
+        "e3"
+      ],
+      "meaning": "Fixed-domain baseline/control dynamics, with and without homeostatic coupling."
+    }
+  },
+  "schema_name": "P30Step24EnvelopeRegimeReclassification",
+  "schema_version": "1.0.0",
+  "source_refs": [
+    "experiments/configs/p30_step10_envelope_ecology_comparison_v1.json",
+    "experiments/configs/p30_step14_condition_specific_rescue_mechanism_audit_v1.json",
+    "experiments/configs/p30_step22_carrier_compatible_stimulation_validation_v1.json",
+    "experiments/configs/p30_step23_carrier_specificity_placement_null_audit_v1.json"
+  ],
+  "step10_regime_reclassification": {
+    "good_middle_bg0p25_ratio0p10": {
+      "previous_verdict": {
+        "envelope_sensitive": true,
+        "interpretation": "envelope_conditioned",
+        "reason_codes": [
+          "lane_class_changes_across_envelopes",
+          "survivability_status_changes_across_envelopes",
+          "selected_anchor_positive_across_envelopes_but_lane_varies"
+        ]
+      },
+      "regime_summaries": {
+        "adaptive_fast_stress": {
+          "envelopes": [
+            "e1",
+            "e2"
+          ],
+          "lane_class_counts": {
+            "spill_or_background_lane_competition": 2,
+            "viable_target_lane": 4
+          },
+          "mean_final_contrast": 0.17657202091977542,
+          "mean_near_ring_to_target_final_ratio": 0.6845269403346537,
+          "mean_target_retention": 3.2191351830713164,
+          "n": 6,
+          "survivability_status_counts": {
+            "migrating": 2,
+            "survivable": 4
+          }
+        },
+        "adaptive_slow_design": {
+          "envelopes": [
+            "e4"
+          ],
+          "lane_class_counts": {
+            "spill_or_background_lane_competition": 2,
+            "viable_target_lane": 1
+          },
+          "mean_final_contrast": 0.19133804352687522,
+          "mean_near_ring_to_target_final_ratio": 0.7280649666706932,
+          "mean_target_retention": 3.441385573537172,
+          "n": 3,
+          "survivability_status_counts": {
+            "migrating": 2,
+            "survivable": 1
+          }
+        },
+        "fixed_control": {
+          "envelopes": [
+            "e0",
+            "e3"
+          ],
+          "lane_class_counts": {
+            "spill_or_background_lane_competition": 3,
+            "viable_target_lane": 3
+          },
+          "mean_final_contrast": 0.1905883649410701,
+          "mean_near_ring_to_target_final_ratio": 0.7289585291198204,
+          "mean_target_retention": 3.426519544745513,
+          "n": 6,
+          "survivability_status_counts": {
+            "migrating": 3,
+            "survivable": 3
+          }
+        }
+      },
+      "setting_id": "good_middle_bg0p25_ratio0p10"
+    },
+    "suppression_bg0p45_ratio0p10": {
+      "previous_verdict": {
+        "envelope_sensitive": true,
+        "interpretation": "envelope_conditioned",
+        "reason_codes": [
+          "lane_class_changes_across_envelopes",
+          "survivability_status_changes_across_envelopes",
+          "high_background_suppression_is_adaptive_i3_specific"
+        ]
+      },
+      "regime_summaries": {
+        "adaptive_fast_stress": {
+          "envelopes": [
+            "e1",
+            "e2"
+          ],
+          "lane_class_counts": {
+            "suppression_or_contrast_reversal": 6
+          },
+          "mean_final_contrast": -0.000672342244270816,
+          "mean_near_ring_to_target_final_ratio": 1.0096633128987016,
+          "mean_target_retention": 0.6162100144092252,
+          "n": 6,
+          "survivability_status_counts": {
+            "depleted": 6
+          }
+        },
+        "adaptive_slow_design": {
+          "envelopes": [
+            "e4"
+          ],
+          "lane_class_counts": {
+            "spill_or_background_lane_competition": 1,
+            "viable_target_lane": 2
+          },
+          "mean_final_contrast": 0.5309124747624367,
+          "mean_near_ring_to_target_final_ratio": 0.6763005594181806,
+          "mean_target_retention": 3.574032572528074,
+          "n": 3,
+          "survivability_status_counts": {
+            "migrating": 1,
+            "survivable": 2
+          }
+        },
+        "fixed_control": {
+          "envelopes": [
+            "e0",
+            "e3"
+          ],
+          "lane_class_counts": {
+            "spill_or_background_lane_competition": 2,
+            "viable_target_lane": 4
+          },
+          "mean_final_contrast": 0.47327408864449505,
+          "mean_near_ring_to_target_final_ratio": 0.6907437311246336,
+          "mean_target_retention": 3.300027157832872,
+          "n": 6,
+          "survivability_status_counts": {
+            "migrating": 2,
+            "survivable": 4
+          }
+        }
+      },
+      "setting_id": "suppression_bg0p45_ratio0p10"
+    }
+  },
+  "step14_regime_reclassification": {
+    "adaptive_fast_stress": {
+      "case_class_counts": {
+        "lost": 2,
+        "rescued": 2
+      },
+      "mean_target_final_delta": 0.004606084128220882,
+      "mechanism_class_counts": {
+        "reservoir_competes_with_target": 2,
+        "target_improved_with_reservoir_coactivity": 1,
+        "target_stabilized_without_reservoir_takeover": 1
+      },
+      "n": 4,
+      "positive_target_delta_count": 2
+    },
+    "adaptive_slow_design": {
+      "case_class_counts": {
+        "both_spill_or_competing": 2
+      },
+      "mean_target_final_delta": 0.01199100241065025,
+      "mechanism_class_counts": {
+        "mostly_neutral": 1,
+        "target_stabilized_without_reservoir_takeover": 1
+      },
+      "n": 2,
+      "positive_target_delta_count": 2
+    },
+    "fixed_control": {
+      "case_class_counts": {
+        "both_spill_or_competing": 4
+      },
+      "mean_target_final_delta": 0.010069505547483752,
+      "mechanism_class_counts": {
+        "reservoir_competes_with_target": 1,
+        "target_improved_with_reservoir_coactivity": 2,
+        "target_stabilized_without_reservoir_takeover": 1
+      },
+      "n": 4,
+      "positive_target_delta_count": 3
+    }
+  },
+  "verdict": "envelope_regime_reclassification_required_and_applied",
+  "why_step24_exists": "P28 and P30 show that runtime envelope is a first-order driver. Step 24 reclassifies existing P30 evidence by envelope regime instead of mixing fixed, fast-adaptive, and slow-adaptive rows."
+}

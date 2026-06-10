@@ -1,0 +1,246 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26f_evidence_attachment_v1",
+  "schema_version": "1.0.0",
+  "title": "p26f_evidence_attachment_v1",
+  "description": "Paper-26F Step-23 lightweight evidence attachment contract for P20-P24 family attachments over descriptor-localized P26 Step-19.2 source data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "attachment_id",
+    "evidence_family",
+    "source_paper",
+    "attachment_mode",
+    "lane_id",
+    "source_bundle_id",
+    "matched_comparator_bundle_id",
+    "runtime_code_surface",
+    "diagnostic_pack_version",
+    "descriptor_refs",
+    "source_artifact_refs",
+    "retained_negative_refs",
+    "evidence_summary",
+    "claim_boundary",
+    "scope_compatibility"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p26f_evidence_attachment_v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "paper_id": {
+      "type": "string",
+      "const": "paper_26"
+    },
+    "attachment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_family": {
+      "type": "string",
+      "enum": [
+        "p20_perturb_return",
+        "p21_spark_proxy_sensitivity",
+        "p22_normal_form_witness",
+        "p23_basin_split_validation",
+        "p24_comparator_control"
+      ]
+    },
+    "source_paper": {
+      "type": "string",
+      "enum": [
+        "paper_20",
+        "paper_21",
+        "paper_22",
+        "paper_23",
+        "paper_24"
+      ]
+    },
+    "attachment_mode": {
+      "type": "string",
+      "enum": [
+        "direct_family_artifact",
+        "adapter_record",
+        "methodological_context_only",
+        "negative_evidence_record",
+        "scope_mismatch_record"
+      ]
+    },
+    "lane_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_bundle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "matched_comparator_bundle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_code_surface": {
+      "type": "string",
+      "minLength": 1
+    },
+    "diagnostic_pack_version": {
+      "type": "string",
+      "pattern": "^p26_diag_pack_v[0-9]+$"
+    },
+    "descriptor_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_artifact_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "retained_negative_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence_summary": {
+      "$ref": "#/definitions/evidence_summary"
+    },
+    "claim_boundary": {
+      "$ref": "#/definitions/claim_boundary"
+    },
+    "scope_compatibility": {
+      "$ref": "#/definitions/scope_compatibility"
+    }
+  },
+  "definitions": {
+    "evidence_summary": {
+      "type": "object",
+      "required": [
+        "status",
+        "p25_evidence_classification",
+        "p25_claim_ceiling",
+        "fixed_substrate_caution",
+        "holdout_evidence_classification",
+        "summary_metrics"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "candidate_support",
+            "partial_support",
+            "negative",
+            "scope_mismatch",
+            "not_available"
+          ]
+        },
+        "p25_evidence_classification": {
+          "type": "string",
+          "enum": [
+            "accepted",
+            "strong_candidate",
+            "candidate",
+            "diagnostic",
+            "superseded",
+            "rejected",
+            "needs_rerun",
+            "not_available",
+            "scope_mismatch"
+          ]
+        },
+        "p25_claim_ceiling": {
+          "type": "string",
+          "enum": [
+            "not_available",
+            "diagnostic_only",
+            "descriptive_only",
+            "candidate_event_only",
+            "candidate_continuation_support_only",
+            "bounded_claim_ready"
+          ]
+        },
+        "fixed_substrate_caution": {
+          "type": "boolean"
+        },
+        "holdout_evidence_classification": {
+          "type": "string"
+        },
+        "summary_metrics": {
+          "type": "object"
+        }
+      }
+    },
+    "claim_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_support_allowed",
+        "non_promoting",
+        "allowed_claim_ceiling",
+        "blocked_stronger_terms",
+        "non_promoting_note"
+      ],
+      "properties": {
+        "claim_support_allowed": {
+          "type": "boolean"
+        },
+        "non_promoting": {
+          "type": "boolean"
+        },
+        "allowed_claim_ceiling": {
+          "type": "string"
+        },
+        "blocked_stronger_terms": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "non_promoting_note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "scope_compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_required_scope_checks_pass",
+        "scope_checks",
+        "reason_codes"
+      ],
+      "properties": {
+        "all_required_scope_checks_pass": {
+          "type": "boolean"
+        },
+        "scope_checks": {
+          "type": "object"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

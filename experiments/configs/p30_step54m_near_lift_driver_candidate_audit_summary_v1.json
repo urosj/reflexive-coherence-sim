@@ -1,0 +1,523 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "candidate_audit_excludes_near_target_features": true,
+    "driver_candidate_audit_completed": true,
+    "origin_rows_loaded": true,
+    "source_54l_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 54M asks what accompanies the step70-to-step100 near lift.\n\n54L showed that flexible-route rows are selected by within-window near lift.\nBut near lift itself is still not a native generator. 54M therefore excludes\nthe near-fraction target features and asks whether some other feature selects\nor only biases the lift:\n\n  support reservoir,\n  global peak relaxation,\n  local tensor/trace activity,\n  spark-interface context.\n\nIf no non-near feature separates the route class, the correct conclusion is\nnot to tune more rows. It is that the driver remains unresolved and support is\nonly a bias, not a generator.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "interpretation": "No non-near feature cleanly selects the near-lift route in this row set. The strongest companion is support fraction around step90, but reservoir/support also appears without near lift. Support therefore remains a bias or substrate, not the generator of the near-route lift.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Reframe the missing generator after support is demoted from selector to bias, and decide what minimal observation could distinguish carrier transport from threshold tuning.",
+      "step_id": "54N",
+      "title": "Near-Lift Generator Boundary Reframe"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "support_bias_accompanies_near_lift_not_selective_driver",
+    "route_seeds": [
+      2741,
+      2742,
+      2749
+    ],
+    "route_vs_all_perfect_non_near_features": [],
+    "route_vs_all_top_non_near_features": [
+      {
+        "effect_size_rough": 2.530446682116774,
+        "feature": "step90__support_fraction_of_high_structured_mass",
+        "negative_mean": 0.2355929370969534,
+        "negative_values": [
+          0.24711203575134277,
+          0.21029947698116302,
+          0.278363436460495,
+          0.2490968108177185,
+          0.25956159830093384,
+          0.24290311336517334,
+          0.19559910893440247,
+          0.2018079161643982
+        ],
+        "perfect_separation": null,
+        "positive_mean": 0.2832222580909729,
+        "positive_values": [
+          0.29001113772392273,
+          0.2904486656188965,
+          0.2692069709300995
+        ]
+      },
+      {
+        "effect_size_rough": 2.340168222256056,
+        "feature": "step70__high_structured_mass",
+        "negative_mean": 71.52168273925781,
+        "negative_values": [
+          73.46329498291016,
+          81.9311294555664,
+          65.4648666381836,
+          71.11260986328125,
+          71.46437072753906,
+          72.47602844238281,
+          62.16267395019531,
+          74.0984878540039
+        ],
+        "perfect_separation": null,
+        "positive_mean": 82.76866912841797,
+        "positive_values": [
+          83.5128173828125,
+          77.43144226074219,
+          87.36174774169922
+        ]
+      },
+      {
+        "effect_size_rough": 2.3367529078994727,
+        "feature": "step80__support_fraction_of_high_structured_mass",
+        "negative_mean": 0.2383795827627182,
+        "negative_values": [
+          0.24206630885601044,
+          0.21048161387443542,
+          0.27937012910842896,
+          0.255177766084671,
+          0.266843318939209,
+          0.24272538721561432,
+          0.1981189101934433,
+          0.21225322782993317
+        ],
+        "perfect_separation": null,
+        "positive_mean": 0.28899330894152325,
+        "positive_values": [
+          0.3037624657154083,
+          0.29676535725593567,
+          0.2664521038532257
+        ]
+      },
+      {
+        "effect_size_rough": 2.3275058330238503,
+        "feature": "step100__support_fraction_of_high_structured_mass",
+        "negative_mean": 0.253726115450263,
+        "negative_values": [
+          0.058873094618320465,
+          0.17396588623523712,
+          0.42747846245765686,
+          0.32015305757522583,
+          0.36108294129371643,
+          0.31065672636032104,
+          0.26304319500923157,
+          0.11455556005239487
+        ],
+        "perfect_separation": null,
+        "positive_mean": 0.41953326265017193,
+        "positive_values": [
+          0.39682379364967346,
+          0.4097955822944641,
+          0.4519804120063782
+        ]
+      },
+      {
+        "effect_size_rough": 2.3019541176330267,
+        "feature": "step70__support_fraction_of_high_structured_mass",
+        "negative_mean": 0.2467737514525652,
+        "negative_values": [
+          0.2450198233127594,
+          0.21568505465984344,
+          0.28525885939598083,
+          0.2697928845882416,
+          0.27856481075286865,
+          0.24647296965122223,
+          0.20779338479042053,
+          0.22560222446918488
+        ],
+        "perfect_separation": null,
+        "positive_mean": 0.29407910505930585,
+        "positive_values": [
+          0.3040340840816498,
+          0.30364990234375,
+          0.2745533287525177
+        ]
+      },
+      {
+        "effect_size_rough": 2.1287889420107353,
+        "feature": "step60__support_fraction_of_high_structured_mass",
+        "negative_mean": 0.26241243444383144,
+        "negative_values": [
+          0.2555895745754242,
+          0.22736966609954834,
+          0.2938530743122101,
+          0.28967228531837463,
+          0.2934805452823639,
+          0.26371610164642334,
+          0.22883820533752441,
+          0.24678002297878265
+        ],
+        "perfect_separation": null,
+        "positive_mean": 0.3023749093214671,
+        "positive_values": [
+          0.2960387170314789,
+          0.31877684593200684,
+          0.2923091650009155
+        ]
+      },
+      {
+        "effect_size_rough": 2.1268705872525766,
+        "feature": "step80__k_trace_support_mean",
+        "negative_mean": 0.589352011680603,
+        "negative_values": [
+          0.591863214969635,
+          0.6050378084182739,
+          0.6197125315666199,
+          0.5811954140663147,
+          0.5855139493942261,
+          0.5740534067153931,
+          0.5754979252815247,
+          0.5819418430328369
+        ],
+        "perfect_separation": null,
+        "positive_mean": 0.613491972287496,
+        "positive_values": [
+          0.6182591915130615,
+          0.6022660136222839,
+          0.6199507117271423
+        ]
+      },
+      {
+        "effect_size_rough": 2.1125652479082024,
+        "feature": "step80__high_structured_mass",
+        "negative_mean": 103.20249080657959,
+        "negative_values": [
+          92.72186279296875,
+          101.49609375,
+          102.98201751708984,
+          109.18173217773438,
+          110.14266967773438,
+          112.79461669921875,
+          97.10612487792969,
+          99.19480895996094
+        ],
+        "perfect_separation": null,
+        "positive_mean": 120.95404052734375,
+        "positive_values": [
+          108.84945678710938,
+          120.0601806640625,
+          133.95248413085938
+        ]
+      },
+      {
+        "effect_size_rough": 1.988630024813337,
+        "feature": "step80__global_peak_c",
+        "negative_mean": 1.1581219136714935,
+        "negative_values": [
+          1.0607099533081055,
+          1.0350956916809082,
+          1.1643186807632446,
+          1.295917272567749,
+          1.266180157661438,
+          1.3214054107666016,
+          1.0535255670547485,
+          1.0678225755691528
+        ],
+        "perfect_separation": null,
+        "positive_mean": 1.328095277150472,
+        "positive_values": [
+          1.2588300704956055,
+          1.3234621286392212,
+          1.4019936323165894
+        ]
+      },
+      {
+        "effect_size_rough": 1.9298954193268405,
+        "feature": "delta_40_100__support_fraction_of_high_structured_mass",
+        "negative_mean": 0.023485593497753143,
+        "negative_values": [
+          -0.20908661931753159,
+          -0.10097460448741913,
+          0.24739794433116913,
+          0.043275296688079834,
+          0.07662805914878845,
+          0.10206203162670135,
+          0.07811622321605682,
+          -0.04953358322381973
+        ],
+        "perfect_separation": null,
+        "positive_mean": 0.20118126273155212,
+        "positive_values": [
+          0.22312693297863007,
+          0.12803137302398682,
+          0.2523854821920395
+        ]
+      },
+      {
+        "effect_size_rough": 1.6895202077341003,
+        "feature": "delta_70_100__support_fraction_of_high_structured_mass",
+        "negative_mean": 0.00695236399769783,
+        "negative_values": [
+          -0.18614672869443893,
+          -0.04171916842460632,
+          0.14221960306167603,
+          0.05036017298698425,
+          0.08251813054084778,
+          0.06418375670909882,
+          0.055249810218811035,
+          -0.11104666441679001
+        ],
+        "perfect_separation": null,
+        "positive_mean": 0.1254541575908661,
+        "positive_values": [
+          0.09278970956802368,
+          0.10614567995071411,
+          0.17742708325386047
+        ]
+      },
+      {
+        "effect_size_rough": 1.6480562375483723,
+        "feature": "step90__k_trace_support_mean",
+        "negative_mean": 0.5881699323654175,
+        "negative_values": [
+          0.5576391220092773,
+          0.5902138352394104,
+          0.6308093070983887,
+          0.5970485806465149,
+          0.6051946878433228,
+          0.5898578763008118,
+          0.5916824340820312,
+          0.5429136157035828
+        ],
+        "perfect_separation": null,
+        "positive_mean": 0.6271401445070902,
+        "positive_values": [
+          0.5990516543388367,
+          0.630087673664093,
+          0.6522811055183411
+        ]
+      }
+    ],
+    "route_vs_subthreshold_top_non_near_features": [
+      {
+        "effect_size_rough": 5.236853941992699,
+        "feature": "step80__k_trace_support_mean",
+        "negative_mean": 0.5802542567253113,
+        "negative_values": [
+          0.5811954140663147,
+          0.5855139493942261,
+          0.5740534067153931
+        ],
+        "perfect_separation": "positive_gt_negative",
+        "positive_mean": 0.613491972287496,
+        "positive_values": [
+          0.6182591915130615,
+          0.6022660136222839,
+          0.6199507117271423
+        ]
+      },
+      {
+        "effect_size_rough": 4.751134742565889,
+        "feature": "step70__high_structured_mass",
+        "negative_mean": 71.68433634440105,
+        "negative_values": [
+          71.11260986328125,
+          71.46437072753906,
+          72.47602844238281
+        ],
+        "perfect_separation": "positive_gt_negative",
+        "positive_mean": 82.76866912841797,
+        "positive_values": [
+          83.5128173828125,
+          77.43144226074219,
+          87.36174774169922
+        ]
+      },
+      {
+        "effect_size_rough": 3.9141711015655707,
+        "feature": "step100__support_fraction_of_high_structured_mass",
+        "negative_mean": 0.33063090840975445,
+        "negative_values": [
+          0.32015305757522583,
+          0.36108294129371643,
+          0.31065672636032104
+        ],
+        "perfect_separation": "positive_gt_negative",
+        "positive_mean": 0.41953326265017193,
+        "positive_values": [
+          0.39682379364967346,
+          0.4097955822944641,
+          0.4519804120063782
+        ]
+      },
+      {
+        "effect_size_rough": 3.8961224999094455,
+        "feature": "step90__support_fraction_of_high_structured_mass",
+        "negative_mean": 0.2505205074946086,
+        "negative_values": [
+          0.2490968108177185,
+          0.25956159830093384,
+          0.24290311336517334
+        ],
+        "perfect_separation": "positive_gt_negative",
+        "positive_mean": 0.2832222580909729,
+        "positive_values": [
+          0.29001113772392273,
+          0.2904486656188965,
+          0.2692069709300995
+        ]
+      },
+      {
+        "effect_size_rough": 3.3810463025748403,
+        "feature": "step60__high_structured_mass",
+        "negative_mean": 46.881768544514976,
+        "negative_values": [
+          47.193946838378906,
+          47.059818267822266,
+          46.39154052734375
+        ],
+        "perfect_separation": "positive_gt_negative",
+        "positive_mean": 55.29198710123698,
+        "positive_values": [
+          60.88333511352539,
+          49.5595817565918,
+          55.43304443359375
+        ]
+      },
+      {
+        "effect_size_rough": 3.296938866655433,
+        "feature": "delta_40_100__support_fraction_of_high_structured_mass",
+        "negative_mean": 0.07398846248785655,
+        "negative_values": [
+          0.043275296688079834,
+          0.07662805914878845,
+          0.10206203162670135
+        ],
+        "perfect_separation": "positive_gt_negative",
+        "positive_mean": 0.20118126273155212,
+        "positive_values": [
+          0.22312693297863007,
+          0.12803137302398682,
+          0.2523854821920395
+        ]
+      },
+      {
+        "effect_size_rough": 3.227931025715057,
+        "feature": "step100__global_mean_c",
+        "negative_mean": 0.13549136618773142,
+        "negative_values": [
+          0.13541486859321594,
+          0.13551092147827148,
+          0.13554830849170685
+        ],
+        "perfect_separation": "positive_lt_negative",
+        "positive_mean": 0.13473891218503317,
+        "positive_values": [
+          0.1344083696603775,
+          0.13531675934791565,
+          0.13449160754680634
+        ]
+      },
+      {
+        "effect_size_rough": 3.1110316907269246,
+        "feature": "step40__spark_interface_support_fraction",
+        "negative_mean": 0.35807844012800477,
+        "negative_values": [
+          0.3591203393614646,
+          0.3580040187541862,
+          0.3571109622683635
+        ],
+        "perfect_separation": "positive_lt_negative",
+        "positive_mean": 0.34527796383121234,
+        "positive_values": [
+          0.3376869837017191,
+          0.35532484929671804,
+          0.3428220584951998
+        ]
+      },
+      {
+        "effect_size_rough": 2.937651272780956,
+        "feature": "step70__k_trace_support_mean",
+        "negative_mean": 0.5716562668482462,
+        "negative_values": [
+          0.5738544464111328,
+          0.5759563446044922,
+          0.5651580095291138
+        ],
+        "perfect_separation": "positive_gt_negative",
+        "positive_mean": 0.6026427149772644,
+        "positive_values": [
+          0.6251347661018372,
+          0.5863879323005676,
+          0.5964054465293884
+        ]
+      },
+      {
+        "effect_size_rough": 2.9365730973287234,
+        "feature": "step80__grad_support_mean",
+        "negative_mean": 0.14598470429579416,
+        "negative_values": [
+          0.14430920779705048,
+          0.15158744156360626,
+          0.14205746352672577
+        ],
+        "perfect_separation": "positive_gt_negative",
+        "positive_mean": 0.16826688249905905,
+        "positive_values": [
+          0.18349897861480713,
+          0.15732060372829437,
+          0.16398106515407562
+        ]
+      },
+      {
+        "effect_size_rough": 2.9052331327991894,
+        "feature": "delta_40_100__global_mean_c",
+        "negative_mean": -0.04621935884157816,
+        "negative_values": [
+          -0.0462513267993927,
+          -0.04608927667140961,
+          -0.04631747305393219
+        ],
+        "perfect_separation": "positive_lt_negative",
+        "positive_mean": -0.047204931577046715,
+        "positive_values": [
+          -0.047763392329216,
+          -0.04640105366706848,
+          -0.04745034873485565
+        ]
+      },
+      {
+        "effect_size_rough": 2.6990843266281015,
+        "feature": "step60__k_trace_support_mean",
+        "negative_mean": 0.5693548520406088,
+        "negative_values": [
+          0.5722880959510803,
+          0.5727019906044006,
+          0.5630744695663452
+        ],
+        "perfect_separation": "positive_gt_negative",
+        "positive_mean": 0.5967758099238077,
+        "positive_values": [
+          0.618215024471283,
+          0.5802878141403198,
+          0.5918245911598206
+        ]
+      }
+    ],
+    "subthreshold_near_lift_seeds": [
+      2746,
+      2747,
+      2748
+    ]
+  },
+  "schema_name": "P30Step54MNearLiftDriverCandidateAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_54j_summary": "outputs/p30/step54j-flexible-route-origin-audit-v1/p30_step54j_flexible_route_origin_audit_summary.json",
+    "source_54l_summary": "outputs/p30/step54l-near-route-formation-trajectory-audit-v1/p30_step54l_near_route_formation_trajectory_audit_summary.json"
+  },
+  "verdict": "step54m_support_bias_accompanies_near_lift_not_selective_driver_non_promoting"
+}

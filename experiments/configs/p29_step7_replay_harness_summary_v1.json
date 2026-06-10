@@ -1,0 +1,99 @@
+{
+  "schema_name": "P29Step7ReplayHarnessSummary",
+  "schema_version": "1.0.0",
+  "step": "29A_step7",
+  "title": "Minimal C-initialized replay harness",
+  "date": "2026-05-13",
+  "verdict": {
+    "status": "minimal_C_initialized_replay_harness_validated",
+    "interpretation": "The runner can prepare P@S0, persist an S1 native C checkpoint, initialize P@S1 from that checkpoint, and preserve C-only replay downgrades."
+  },
+  "authority": {
+    "state_replay_mode": "C_only",
+    "replay_authority": "C_initialized_replay_only",
+    "exact_native_snapshot_replay": "unsupported",
+    "operator_runtime_state_restore": "unsupported",
+    "domain_homeostat_dynamic_state_restore": "unsupported",
+    "random_state_restore": "unsupported",
+    "identity_tensor_restore": "unsupported",
+    "deterministic_exact_replay_claims": "blocked"
+  },
+  "implementation": {
+    "runner": "experiments/scripts/p29_run_step7_replay_harness.py",
+    "solver_files_modified_by_step7": [],
+    "perturbation_location": "runner_generated_init_field",
+    "step_function_changed": false,
+    "source_geometry_changed": false,
+    "detector_thresholds_changed": false,
+    "claim_gates_changed": false
+  },
+  "inputs": {
+    "inventory": "experiments/configs/p29_step3_p28_qualified_target_inventory_v1.json",
+    "protocol": "experiments/configs/p29_step4_perturbation_exposure_protocol_v1.json",
+    "control_policy": "experiments/configs/p29_step5_control_policy_v1.json",
+    "p26h_plan": "experiments/configs/p26h_domain_homeostasis_envelope_comparison_plan_v1.json",
+    "starting_alias": "cell_4_stable_withtransit",
+    "starting_envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "target_region": "east_organelle_pressure_baffle",
+    "initial_field": "outputs/p26/p26h-stage-a-fields-512/cell_4_stable_withtransit/init_field.npz"
+  },
+  "freeze": {
+    "simulation_v22_sha256_before_step7_runner_edit": "7de0077432213a5787449ea293045d48eb487ab07128d189b5337440437e7442",
+    "p29a_checklist_sha256_before_step7_runner_edit": "6015cb0a9bce8b44308d0792d703790c4a6e6a36ae51abc2041e9bce46b95da4",
+    "git_diff_check_before_step7_runner_edit": "pass",
+    "known_dirty_files_before_step7_runner_edit": [
+      "experiments/papers/29A-LearningAsGeometricAftereffect-ImplementationChecklist.md",
+      "simulations/active/simulation-v22-cuda.py",
+      "tests/test_v22_normal_form_runtime_wiring.py",
+      "P29/P29C generated configs, schemas, fixtures, and papers"
+    ]
+  },
+  "dry_run": {
+    "manifest": "outputs/p29/step7-replay-harness-dry-run-v1/p29_step7_replay_harness_manifest_v1.json",
+    "command": "./venv/bin/python experiments/scripts/p29_run_step7_replay_harness.py --out-root outputs/p29/step7-replay-harness-dry-run-v1 --seeds 2701 --headless-steps 2 --allow-overwrite",
+    "status": "pass",
+    "result": "P@S0 init field and command provenance produced; no CUDA execution; no G-rung evidence emitted."
+  },
+  "control_dry_run": {
+    "manifest": "outputs/p29/step7-replay-harness-controls-dry-run-v1/p29_step7_replay_harness_manifest_v1.json",
+    "command": "./venv/bin/python experiments/scripts/p29_run_step7_replay_harness.py --out-root outputs/p29/step7-replay-harness-controls-dry-run-v1 --seeds 2701 --headless-steps 2 --include-no-exposure --include-reset-replay --allow-overwrite",
+    "status": "pass",
+    "result": "No-exposure and reset/replay control commands are represented in the harness manifest; controls were not executed in Step 7."
+  },
+  "execution_smoke": {
+    "manifest": "outputs/p29/step7-replay-harness-smoke-v2/p29_step7_replay_harness_manifest_v1.json",
+    "command": "./venv/bin/python experiments/scripts/p29_run_step7_replay_harness.py --out-root outputs/p29/step7-replay-harness-smoke-v2 --seeds 2701 --headless-steps 2 --field-interval 1 --cuda-devices 3 --execute --allow-overwrite",
+    "status": "pass",
+    "seed": 2701,
+    "steps": 2,
+    "P_at_S0_status": "pass",
+    "P_at_S1_status": "pass",
+    "P_at_S0_checkpoint": "outputs/p29/step7-replay-harness-smoke-v2/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/P_at_S0/native_c_checkpoints/v22-v22-seed-2701-nx-512-ny-512-steps-2/p29c-native-C-init_fields-adaptive-homeostat-domain-nonlocal-on-closure-soft-seed2701-step2-S1-7de00774.npz",
+    "P_at_S1_checkpoint": "outputs/p29/step7-replay-harness-smoke-v2/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/P_at_S1/native_c_checkpoints/v22-v22-seed-2701-nx-512-ny-512-steps-2/p29c-native-C-init_fields-adaptive-homeostat-domain-nonlocal-on-closure-soft-seed2701-step2-S1-7de00774.npz",
+    "P_at_S0_field_dump": "outputs/p29/step7-replay-harness-smoke-v2/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/P_at_S0/telemetry/simulation-v22-cuda-seed-2701-1778667605-106894.fields.npz",
+    "P_at_S1_field_dump": "outputs/p29/step7-replay-harness-smoke-v2/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/P_at_S1/telemetry/simulation-v22-cuda-seed-2701-1778667616-107048.fields.npz"
+  },
+  "tests": [
+    {
+      "command": "./venv/bin/python -m py_compile experiments/scripts/p29_run_step7_replay_harness.py",
+      "status": "pass"
+    },
+    {
+      "command": "./venv/bin/python -m pytest -q tests/test_v22_normal_form_runtime_wiring.py",
+      "status": "pass",
+      "result": "5 passed in 17.75s"
+    }
+  ],
+  "claim_boundary": {
+    "aftereffect_claims_emitted": false,
+    "G_rung_evidence_emitted": false,
+    "candidate_geometric_learning_claim_emitted": false,
+    "cognitive_or_semantic_learning_claim_emitted": false,
+    "step7_is_infrastructure_not_evidence": true
+  },
+  "next_valid_action": {
+    "step": "29A_step8",
+    "purpose": "Implement G0-G2 analyzer over the Step 7 harness artifacts.",
+    "note": "The full 600-step panel remains Step 11. Step 7 smoke only proves the harness path."
+  }
+}

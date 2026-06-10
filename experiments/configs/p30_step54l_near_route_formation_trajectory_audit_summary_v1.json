@@ -1,0 +1,354 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "near_trajectory_classified": true,
+    "origin_rows_loaded": true,
+    "source_54k_expected_boundary": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 54L inspects how the unresolved near-route forms.\n\n54K showed that the support reservoir has a pre-window precursor, while the\nnear route does not. That leaves a narrower question:\n\n  does near route depend on a pre-existing near state,\n  or on within-window transport/lift between steps 70 and 100?\n\n54L uses the existing origin rows and classifies the near trajectory without\nrunning CUDA. The target is the formation pattern, not another pass/fail gate.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "delta_70_100_perfectly_separates_route": true,
+    "interpretation": "The near route is not a pre-existing near state. In the current evidence, it is the within-window lift of near structured mass from step70 to step100 that separates the flexible-route rows. This moves the missing generator one rung upstream: explain or cultivate the lift process itself.",
+    "near_threshold": 0.04199417121708393,
+    "near_trajectory_rows": [
+      {
+        "flex_route_available": true,
+        "flex_route_class": "flex_route_c3_release",
+        "formation_class": "near_route_window_lift_to_threshold",
+        "near_by100": true,
+        "near_delta_70_100": 0.016630299389362335,
+        "near_delta_90_120": 0.0007633194327354431,
+        "near_fraction_by_step": {
+          "70": 0.02840503305196762,
+          "80": 0.043153733015060425,
+          "90": 0.05755225941538811,
+          "100": 0.045035332441329956,
+          "110": 0.05207923427224159,
+          "120": 0.05831557884812355
+        },
+        "near_threshold": 0.04199417121708393,
+        "reservoir_by120": true,
+        "seed": 2741,
+        "strict_domain_release": true,
+        "support_fraction_by_step": {
+          "70": 0.3040340840816498,
+          "80": 0.3037624657154083,
+          "90": 0.29001113772392273,
+          "100": 0.39682379364967346,
+          "110": 0.44657573103904724,
+          "120": 0.5177980661392212
+        }
+      },
+      {
+        "flex_route_available": true,
+        "flex_route_class": "flex_route_c3_release",
+        "formation_class": "near_route_window_lift_to_threshold",
+        "near_by100": true,
+        "near_delta_70_100": 0.02336106076836586,
+        "near_delta_90_120": -0.014101717621088028,
+        "near_fraction_by_step": {
+          "70": 0.022508859634399414,
+          "80": 0.03493664786219597,
+          "90": 0.04950323328375816,
+          "100": 0.045869920402765274,
+          "110": 0.030791712924838066,
+          "120": 0.035401515662670135
+        },
+        "near_threshold": 0.04199417121708393,
+        "reservoir_by120": true,
+        "seed": 2742,
+        "strict_domain_release": true,
+        "support_fraction_by_step": {
+          "70": 0.30364990234375,
+          "80": 0.29676535725593567,
+          "90": 0.2904486656188965,
+          "100": 0.4097955822944641,
+          "110": 0.48688697814941406,
+          "120": 0.5209908485412598
+        }
+      },
+      {
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "formation_class": "weak_or_late_near_trace",
+        "near_by100": false,
+        "near_delta_70_100": -0.01759570650756359,
+        "near_delta_90_120": -0.017611706629395485,
+        "near_fraction_by_step": {
+          "70": 0.01759570650756359,
+          "80": 0.019279509782791138,
+          "90": 0.017611706629395485,
+          "100": 0.0,
+          "110": 0.0,
+          "120": 0.0
+        },
+        "near_threshold": 0.04199417121708393,
+        "reservoir_by120": false,
+        "seed": 2743,
+        "strict_domain_release": false,
+        "support_fraction_by_step": {
+          "70": 0.2450198233127594,
+          "80": 0.24206630885601044,
+          "90": 0.24711203575134277,
+          "100": 0.058873094618320465,
+          "110": 0.03664135932922363,
+          "120": 0.024571871384978294
+        }
+      },
+      {
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "formation_class": "weak_or_late_near_trace",
+        "near_by100": false,
+        "near_delta_70_100": -0.023648450151085854,
+        "near_delta_90_120": -0.028894778341054916,
+        "near_fraction_by_step": {
+          "70": 0.023648450151085854,
+          "80": 0.026940952986478806,
+          "90": 0.028894778341054916,
+          "100": 0.0,
+          "110": 0.0,
+          "120": 0.0
+        },
+        "near_threshold": 0.04199417121708393,
+        "reservoir_by120": false,
+        "seed": 2744,
+        "strict_domain_release": false,
+        "support_fraction_by_step": {
+          "70": 0.21568505465984344,
+          "80": 0.21048161387443542,
+          "90": 0.21029947698116302,
+          "100": 0.17396588623523712,
+          "110": 0.17883725464344025,
+          "120": 0.1850135326385498
+        }
+      },
+      {
+        "flex_route_available": false,
+        "flex_route_class": "reservoir_by120_without_near_by100",
+        "formation_class": "weak_or_late_near_trace",
+        "near_by100": false,
+        "near_delta_70_100": -0.030799059197306633,
+        "near_delta_90_120": -0.05828171968460083,
+        "near_fraction_by_step": {
+          "70": 0.030799059197306633,
+          "80": 0.04600794240832329,
+          "90": 0.05828171968460083,
+          "100": 0.0,
+          "110": 0.0,
+          "120": 0.0
+        },
+        "near_threshold": 0.04199417121708393,
+        "reservoir_by120": true,
+        "seed": 2745,
+        "strict_domain_release": false,
+        "support_fraction_by_step": {
+          "70": 0.28525885939598083,
+          "80": 0.27937012910842896,
+          "90": 0.278363436460495,
+          "100": 0.42747846245765686,
+          "110": 0.4935820400714874,
+          "120": 0.566620409488678
+        }
+      },
+      {
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "formation_class": "subthreshold_near_lift",
+        "near_by100": false,
+        "near_delta_70_100": 0.005727306008338928,
+        "near_delta_90_120": -0.03354477323591709,
+        "near_fraction_by_step": {
+          "70": 0.03182344138622284,
+          "80": 0.04267657548189163,
+          "90": 0.05288069695234299,
+          "100": 0.03755074739456177,
+          "110": 0.016833007335662842,
+          "120": 0.019335923716425896
+        },
+        "near_threshold": 0.04199417121708393,
+        "reservoir_by120": false,
+        "seed": 2746,
+        "strict_domain_release": false,
+        "support_fraction_by_step": {
+          "70": 0.2697928845882416,
+          "80": 0.255177766084671,
+          "90": 0.2490968108177185,
+          "100": 0.32015305757522583,
+          "110": 0.3732554018497467,
+          "120": 0.3956606686115265
+        }
+      },
+      {
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "formation_class": "subthreshold_near_lift",
+        "near_by100": false,
+        "near_delta_70_100": 0.006288433447480202,
+        "near_delta_90_120": -0.027105276472866535,
+        "near_fraction_by_step": {
+          "70": 0.02542428858578205,
+          "80": 0.03226068615913391,
+          "90": 0.03958310931921005,
+          "100": 0.03171272203326225,
+          "110": 0.012393827550113201,
+          "120": 0.012477832846343517
+        },
+        "near_threshold": 0.04199417121708393,
+        "reservoir_by120": false,
+        "seed": 2747,
+        "strict_domain_release": false,
+        "support_fraction_by_step": {
+          "70": 0.27856481075286865,
+          "80": 0.266843318939209,
+          "90": 0.25956159830093384,
+          "100": 0.36108294129371643,
+          "110": 0.4222446084022522,
+          "120": 0.44580668210983276
+        }
+      },
+      {
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "formation_class": "subthreshold_near_lift",
+        "near_by100": false,
+        "near_delta_70_100": 0.008021222427487373,
+        "near_delta_90_120": -0.01465185359120369,
+        "near_fraction_by_step": {
+          "70": 0.030931787565350533,
+          "80": 0.038103003054857254,
+          "90": 0.04301416873931885,
+          "100": 0.038953009992837906,
+          "110": 0.0270710252225399,
+          "120": 0.028362315148115158
+        },
+        "near_threshold": 0.04199417121708393,
+        "reservoir_by120": false,
+        "seed": 2748,
+        "strict_domain_release": false,
+        "support_fraction_by_step": {
+          "70": 0.24647296965122223,
+          "80": 0.24272538721561432,
+          "90": 0.24290311336517334,
+          "100": 0.31065672636032104,
+          "110": 0.35720378160476685,
+          "120": 0.3705492317676544
+        }
+      },
+      {
+        "flex_route_available": true,
+        "flex_route_class": "flex_route_c3_release",
+        "formation_class": "near_route_window_lift_to_threshold",
+        "near_by100": true,
+        "near_delta_70_100": 0.02729083225131035,
+        "near_delta_90_120": 0.01838327944278717,
+        "near_fraction_by_step": {
+          "70": 0.031470924615859985,
+          "80": 0.04586125537753105,
+          "90": 0.055861346423625946,
+          "100": 0.058761756867170334,
+          "110": 0.06820174306631088,
+          "120": 0.07424462586641312
+        },
+        "near_threshold": 0.04199417121708393,
+        "reservoir_by120": true,
+        "seed": 2749,
+        "strict_domain_release": true,
+        "support_fraction_by_step": {
+          "70": 0.2745533287525177,
+          "80": 0.2664521038532257,
+          "90": 0.2692069709300995,
+          "100": 0.4519804120063782,
+          "110": 0.5371584892272949,
+          "120": 0.566375732421875
+        }
+      },
+      {
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "formation_class": "weak_or_late_near_trace",
+        "near_by100": false,
+        "near_delta_70_100": -0.006023754365742207,
+        "near_delta_90_120": -0.026108448393642902,
+        "near_fraction_by_step": {
+          "70": 0.01671553961932659,
+          "80": 0.023229194805026054,
+          "90": 0.03123827651143074,
+          "100": 0.010691785253584385,
+          "110": 0.006572885438799858,
+          "120": 0.005129828117787838
+        },
+        "near_threshold": 0.04199417121708393,
+        "reservoir_by120": false,
+        "seed": 2750,
+        "strict_domain_release": false,
+        "support_fraction_by_step": {
+          "70": 0.20779338479042053,
+          "80": 0.1981189101934433,
+          "90": 0.19559910893440247,
+          "100": 0.26304319500923157,
+          "110": 0.2736225724220276,
+          "120": 0.2834308445453644
+        }
+      },
+      {
+        "flex_route_available": false,
+        "flex_route_class": "flex_route_absent",
+        "formation_class": "weak_or_late_near_trace",
+        "near_by100": false,
+        "near_delta_70_100": -0.022699544206261635,
+        "near_delta_90_120": -0.01854640431702137,
+        "near_fraction_by_step": {
+          "70": 0.022699544206261635,
+          "80": 0.02820257470011711,
+          "90": 0.01854640431702137,
+          "100": 0.0,
+          "110": 0.0,
+          "120": 0.0
+        },
+        "near_threshold": 0.04199417121708393,
+        "reservoir_by120": false,
+        "seed": 2751,
+        "strict_domain_release": false,
+        "support_fraction_by_step": {
+          "70": 0.22560222446918488,
+          "80": 0.21225322782993317,
+          "90": 0.2018079161643982,
+          "100": 0.11455556005239487,
+          "110": 0.09406854957342148,
+          "120": 0.08129189163446426
+        }
+      }
+    ],
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Classify what accompanies the step70-to-step100 near lift: early support, global peak relaxation, split marker context, or another local carrier feature.",
+      "step_id": "54M",
+      "title": "Near-Lift Driver Candidate Audit"
+    },
+    "non_route_delta_70_100_mean": -0.010091194068081677,
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "near_route_window_lift_selects_flexible_route_small_n",
+    "route_delta_70_100_mean": 0.022427397469679516
+  },
+  "schema_name": "P30Step54LNearRouteFormationTrajectoryAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_54h_summary": "outputs/p30/step54h-flexible-route-window-classifier-v1/p30_step54h_flexible_route_window_classifier_summary.json",
+    "source_54j_summary": "outputs/p30/step54j-flexible-route-origin-audit-v1/p30_step54j_flexible_route_origin_audit_summary.json",
+    "source_54k_summary": "outputs/p30/step54k-route-origin-boundary-classifier-v1/p30_step54k_route_origin_boundary_classifier_summary.json"
+  },
+  "verdict": "step54l_near_route_window_lift_selects_flexible_route_small_n_non_promoting"
+}

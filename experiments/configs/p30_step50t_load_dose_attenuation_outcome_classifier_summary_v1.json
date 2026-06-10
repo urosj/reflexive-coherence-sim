@@ -1,0 +1,275 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "audited_rows_available": true,
+    "classification_emitted": true,
+    "comparison_rows_available": true,
+    "source_50q_loaded": true,
+    "source_50r_loaded": true,
+    "source_50s_loaded": true
+  },
+  "claim_boundary": {
+    "analysis_only": true,
+    "coupling_validation_deferred": true,
+    "native_rc_evidence": false,
+    "no_abundance_claim": true,
+    "no_agency_claim": true,
+    "no_basin_object_claim": true,
+    "no_collapse_claim": true,
+    "no_cuda_run": true,
+    "no_identity_claim": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "no_reproduction_claim": true
+  },
+  "date": "2026-05-29",
+  "interpretation": "50S changed the failure mode but did not close the naturalization gate. Load-dose attenuation recovered one strict joint selector row on the y318405/cap505/dose050 anchor, meaning amplitude, lobe separation, neck proximity, signed balance, and selector score can now coexist without an explicit probe. However, that strict row was not high-field-focus. The high-field-focus rows became more numerous, including many source rows, but they remained selector-weak or neck-distant. The available components are therefore closer to a native precondition than in 50Q, but still not composed into one row.",
+  "intro": "Step 50T classifies the Step 50S load-dose attenuation panel without running\nmore CUDA.\n\n50R showed that the 50Q amplitude/lobe repair branch made useful components\navailable but split them across rows. Step 50S then attenuated the load dose on\nthe composed anchor family to ask whether amplitude-compatible strict selector\neligibility could be recovered without losing field focus. 50T records the\nactual boundary: dose attenuation does recover a strict joint selector, but the\nstrict selector is not a high-field-focus row, while the field-focus rows remain\nselector-weak. This is still naturalization work: the system is producing more\nof the required pieces without explicit probe support, but not yet composing\nthem into one native precondition.\n",
+  "next_step_recommendation": "Step 50U should stay no-probe and focus tightly around the 50S y318405/cap505/dose050 strict selector window. The question is not whether dose attenuation works in general, but whether the strict selector can recover field focus by small dose/timing adjustments without losing the strict joint gate.",
+  "phase_status": "completed_load_dose_attenuation_outcome_classifier",
+  "post_result_classification": {
+    "aligned_candidate_rows_50s": 0,
+    "best_composed_amplitude_ratio_to_threshold": 0.6957348222479159,
+    "best_composed_lobe_fraction_of_threshold": 0.7791276322168467,
+    "best_composed_row_50s": {
+      "candidate_id": "50s_prepare_50S_y3184125_northcap5075_dose075_seed2742::step270::7d3919f8e726",
+      "failed_components": [
+        "lobe_separation",
+        "selector_score"
+      ],
+      "field_focus_score": 2.800543071970559,
+      "gate_pass_count": 3,
+      "gate_values": {
+        "lobe_separation_px": 2.193380009770671,
+        "neck_distance_px": 1.9776321739821527,
+        "pre_polarity_max": 0.0037212314401738637,
+        "selector_score": 0.13008137541346423,
+        "signed_balance": 0.9507180556148085
+      },
+      "load_id": "50S_y3184125_northcap5075_dose075",
+      "prepare_pool_role": "non_resolved_neck_selector_pool",
+      "prepare_step": 270,
+      "seed": 2742,
+      "selector_class": "selector_neck_proximal_compact_or_unresolved",
+      "selector_score": 0.13008137541346423
+    },
+    "best_composed_score_fraction_of_threshold": 0.6951241826901471,
+    "best_high_focus_lobe_row_50s": {
+      "candidate_id": "50s_prepare_50S_y3184125_northcap5075_dose075_seed2742::step190::d6c365c7f9e9",
+      "failed_components": [
+        "bounded_amplitude",
+        "neck_distance",
+        "selector_score"
+      ],
+      "field_focus_score": 3.9922537174995782,
+      "gate_pass_count": 2,
+      "gate_values": {
+        "lobe_separation_px": 9.929337382735147,
+        "neck_distance_px": 15.698558843394963,
+        "pre_polarity_max": 0.048350082096045084,
+        "selector_score": 0.11113625099494126,
+        "signed_balance": 0.9597527659041988
+      },
+      "load_id": "50S_y3184125_northcap5075_dose075",
+      "prepare_pool_role": "non_resolved_neck_selector_pool",
+      "prepare_step": 190,
+      "seed": 2742,
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_score": 0.11113625099494126
+    },
+    "best_lobe_neck_balance_row_50s": {
+      "candidate_id": "50s_prepare_50S_y318405_northcap505_dose050_seed2741::step240::d5d9ab21a0b7",
+      "failed_components": [],
+      "field_focus_score": 1.5707345750336508,
+      "gate_pass_count": 5,
+      "gate_values": {
+        "lobe_separation_px": 4.292527411455041,
+        "neck_distance_px": 3.271161888200587,
+        "pre_polarity_max": 0.0051314549750633804,
+        "selector_score": 0.20283485435420515,
+        "signed_balance": 0.8849060001398684
+      },
+      "load_id": "50S_y318405_northcap505_dose050",
+      "prepare_pool_role": "non_resolved_neck_selector_pool",
+      "prepare_step": 240,
+      "seed": 2741,
+      "selector_class": "selector_neck_proximal_resolved_polarity",
+      "selector_score": 0.20283485435420515
+    },
+    "best_score_gate_row_50s": {
+      "candidate_id": "50s_prepare_50S_y318405_northcap505_dose050_seed2741::step240::d5d9ab21a0b7",
+      "failed_components": [],
+      "field_focus_score": 1.5707345750336508,
+      "gate_pass_count": 5,
+      "gate_values": {
+        "lobe_separation_px": 4.292527411455041,
+        "neck_distance_px": 3.271161888200587,
+        "pre_polarity_max": 0.0051314549750633804,
+        "selector_score": 0.20283485435420515,
+        "signed_balance": 0.8849060001398684
+      },
+      "load_id": "50S_y318405_northcap505_dose050",
+      "prepare_pool_role": "non_resolved_neck_selector_pool",
+      "prepare_step": 240,
+      "seed": 2741,
+      "selector_class": "selector_neck_proximal_resolved_polarity",
+      "selector_score": 0.20283485435420515
+    },
+    "best_selector_row_50s": {
+      "candidate_id": "50s_prepare_50S_y318405_northcap505_dose050_seed2741::step240::d5d9ab21a0b7",
+      "failed_components": [],
+      "field_focus_score": 1.5707345750336508,
+      "gate_pass_count": 5,
+      "gate_values": {
+        "lobe_separation_px": 4.292527411455041,
+        "neck_distance_px": 3.271161888200587,
+        "pre_polarity_max": 0.0051314549750633804,
+        "selector_score": 0.20283485435420515,
+        "signed_balance": 0.8849060001398684
+      },
+      "load_id": "50S_y318405_northcap505_dose050",
+      "prepare_pool_role": "non_resolved_neck_selector_pool",
+      "prepare_step": 240,
+      "seed": 2741,
+      "selector_class": "selector_neck_proximal_resolved_polarity",
+      "selector_score": 0.20283485435420515
+    },
+    "best_selector_score_50s": 0.20283485435420515,
+    "best_source_high_focus_row_50s": {
+      "candidate_id": "50s_prepare_50S_y3184125_northcap5075_dose075_seed2742::step270::7d3919f8e726",
+      "failed_components": [
+        "lobe_separation",
+        "selector_score"
+      ],
+      "field_focus_score": 2.800543071970559,
+      "gate_pass_count": 3,
+      "gate_values": {
+        "lobe_separation_px": 2.193380009770671,
+        "neck_distance_px": 1.9776321739821527,
+        "pre_polarity_max": 0.0037212314401738637,
+        "selector_score": 0.13008137541346423,
+        "signed_balance": 0.9507180556148085
+      },
+      "load_id": "50S_y3184125_northcap5075_dose075",
+      "prepare_pool_role": "non_resolved_neck_selector_pool",
+      "prepare_step": 270,
+      "seed": 2742,
+      "selector_class": "selector_neck_proximal_compact_or_unresolved",
+      "selector_score": 0.13008137541346423
+    },
+    "best_source_high_focus_selector_score_50s": 0.13008137541346423,
+    "best_strict_high_field_focus_row_50s": null,
+    "best_strict_joint_selector_row_50s": {
+      "candidate_id": "50s_prepare_50S_y318405_northcap505_dose050_seed2741::step240::d5d9ab21a0b7",
+      "failed_components": [],
+      "field_focus_score": 1.5707345750336508,
+      "gate_pass_count": 5,
+      "gate_values": {
+        "lobe_separation_px": 4.292527411455041,
+        "neck_distance_px": 3.271161888200587,
+        "pre_polarity_max": 0.0051314549750633804,
+        "selector_score": 0.20283485435420515,
+        "signed_balance": 0.8849060001398684
+      },
+      "load_id": "50S_y318405_northcap505_dose050",
+      "prepare_pool_role": "non_resolved_neck_selector_pool",
+      "prepare_step": 240,
+      "seed": 2741,
+      "selector_class": "selector_neck_proximal_resolved_polarity",
+      "selector_score": 0.20283485435420515
+    },
+    "best_weak_high_row_50s": {
+      "candidate_id": "50s_prepare_50S_y3184125_northcap5075_dose075_seed2742::step270::7d3919f8e726",
+      "failed_components": [
+        "lobe_separation",
+        "selector_score"
+      ],
+      "field_focus_score": 2.800543071970559,
+      "gate_pass_count": 3,
+      "gate_values": {
+        "lobe_separation_px": 2.193380009770671,
+        "neck_distance_px": 1.9776321739821527,
+        "pre_polarity_max": 0.0037212314401738637,
+        "selector_score": 0.13008137541346423,
+        "signed_balance": 0.9507180556148085
+      },
+      "load_id": "50S_y3184125_northcap5075_dose075",
+      "prepare_pool_role": "non_resolved_neck_selector_pool",
+      "prepare_step": 270,
+      "seed": 2742,
+      "selector_class": "selector_neck_proximal_compact_or_unresolved",
+      "selector_score": 0.13008137541346423
+    },
+    "best_weak_high_score_50s": 0.13008137541346423,
+    "failure_counts_50s": {
+      "bounded_amplitude": 53,
+      "lobe_separation": 45,
+      "neck_distance": 43,
+      "selector_score": 57,
+      "signed_balance": 7
+    },
+    "high_field_focus_delta_vs_50q": 11,
+    "high_field_focus_rows_50q": 11,
+    "high_field_focus_rows_50s": 22,
+    "high_focus_load_counts_50s": {
+      "50S_y318405_northcap505_dose050": 1,
+      "50S_y318405_northcap505_dose075": 1,
+      "50S_y318405_northcap510_dose050": 3,
+      "50S_y318405_northcap510_dose075": 7,
+      "50S_y318410_northcap505_dose075": 2,
+      "50S_y3184125_northcap5075_dose075": 8
+    },
+    "high_focus_lobe_rows_50s": 2,
+    "lobe_neck_balance_rows_50s": 2,
+    "next_axis": "restore_field_focus_to_dose050_strict_selector_window",
+    "overall_class": "dose_attenuation_recovers_strict_joint_selector_but_separates_field_focus",
+    "score_gate_rows_50s": 1,
+    "selector_pool_delta_vs_50q": 3,
+    "selector_pool_failure_counts_50s": {
+      "bounded_amplitude": 11,
+      "lobe_separation": 12,
+      "neck_distance": 8,
+      "selector_score": 15,
+      "signed_balance": 1
+    },
+    "selector_pool_load_counts_50s": {
+      "50S_y318405_northcap505_dose050": 2,
+      "50S_y318405_northcap510_dose050": 3,
+      "50S_y318405_northcap510_dose075": 3,
+      "50S_y3184125_northcap5075_dose075": 8
+    },
+    "selector_pool_rows_50q": 13,
+    "selector_pool_rows_50s": 16,
+    "strict_high_field_focus_rows_50s": 0,
+    "strict_joint_selector_rows_50s": 1,
+    "strict_selector_failure_counts_50s": {},
+    "strict_source_high_field_focus_rows_50s": 0,
+    "verdict": "step50t_dose_attenuation_recovers_strict_joint_selector_but_separates_field_focus_non_promoting",
+    "weak_selector_high_focus_delta_vs_50q": 11,
+    "weak_selector_high_focus_failure_counts_50s": {
+      "bounded_amplitude": 10,
+      "lobe_separation": 11,
+      "neck_distance": 7,
+      "selector_score": 13,
+      "signed_balance": 1
+    },
+    "weak_selector_high_focus_rows_50q": 2,
+    "weak_selector_high_focus_rows_50s": 13
+  },
+  "promotion_status": "non_promoting_analysis_only",
+  "schema_name": "P30Step50TLoadDoseAttenuationOutcomeClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_50d_summary": "outputs/p30/step50d-pre-event-focusing-surface-proxy-inventory-v1/p30_step50d_pre_event_focusing_surface_proxy_inventory_summary.json",
+    "source_50q_manifest": "outputs/p30/step50q-amplitude-lobe-repair-prepare-panel-v1/p30_step50q_amplitude_lobe_repair_prepare_panel_manifest.json",
+    "source_50q_rows": "outputs/p30/step50q-amplitude-lobe-repair-prepare-panel-v1/p30_step50q_amplitude_lobe_repair_prepare_panel_alignment_records.jsonl",
+    "source_50q_summary": "outputs/p30/step50q-amplitude-lobe-repair-prepare-panel-v1/p30_step50q_amplitude_lobe_repair_prepare_panel_summary.json",
+    "source_50r_summary": "outputs/p30/step50r-amplitude-lobe-repair-outcome-classifier-v1/p30_step50r_amplitude_lobe_repair_outcome_classifier_summary.json",
+    "source_50s_manifest": "outputs/p30/step50s-load-dose-attenuation-prepare-panel-v1/p30_step50s_load_dose_attenuation_prepare_panel_manifest.json",
+    "source_50s_rows": "outputs/p30/step50s-load-dose-attenuation-prepare-panel-v1/p30_step50s_load_dose_attenuation_prepare_panel_alignment_records.jsonl",
+    "source_50s_summary": "outputs/p30/step50s-load-dose-attenuation-prepare-panel-v1/p30_step50s_load_dose_attenuation_prepare_panel_summary.json"
+  },
+  "step_id": "50T",
+  "verdict": "step50t_dose_attenuation_recovers_strict_joint_selector_but_separates_field_focus_non_promoting"
+}

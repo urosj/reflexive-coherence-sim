@@ -1,0 +1,104 @@
+{
+  "schema_name": "P26GStep30VControlledAsymmetryNuclearMembraneControl",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30v",
+  "screen_id": "p26g_step30v_controlled_asymmetry_nuclear_membrane_control_v1",
+  "generated_at_utc": "2026-05-09T00:00:00Z",
+  "purpose": "Test whether controlled asymmetry can pin the residual Step-30T baseline resting mode after Step 30-U showed that exact symmetry worsens baseline.",
+  "hypothesis": {
+    "basis": "30-U contradicted the symmetry-cleanup hypothesis and suggested that mild offset/elliptic bias in 30-T was stabilizing.",
+    "prediction": "Increasing the stabilizing asymmetry slightly should improve baseline seed-2701 while preserving 30-T relief and pressure behavior if asymmetry remains controlled.",
+    "risk": "Too much asymmetry may pin baseline but shift leakage into relief or positive pressure corners."
+  },
+  "inputs": {
+    "step30t_record_ref": "experiments/configs/p26g_step30t_residual_tuned_nuclear_membrane_control_v1.json",
+    "step30u_record_ref": "experiments/configs/p26g_step30u_full_area_nested_cell_symmetry_cleanup_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-controlled-asymmetry-nuclear-membrane-cell1-control-30v-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30v-controlled-asymmetry-nuclear-membrane-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30v-controlled-asymmetry-nuclear-membrane-screen-v1/campaign_manifest.json"
+  },
+  "design_changes_from_30t": {
+    "preserves_full_nucleus_area": true,
+    "radii_changed": false,
+    "coherence_levels_changed": false,
+    "new_primitives_added": false,
+    "angular_modulation_present": false,
+    "localized_counter_support_present": false,
+    "daughter_channel_flux_primitives_present": false,
+    "nuclear_center": {"from": [0.5, 0.503], "to": [0.498, 0.505]},
+    "nuclear_membrane_orientation": {"from": 0.0, "to": -4.0},
+    "cytoplasmic_damping_anisotropy": {"from": 1.008, "to": 1.01},
+    "cytoplasmic_damping_orientation": {"from": 16.0, "to": 20.0},
+    "outer_cytoplasmic_gradient_anisotropy": {"from": 1.014, "to": 1.018},
+    "outer_cytoplasmic_gradient_orientation": {"from": 24.0, "to": 30.0},
+    "outer_pressure_sheath_anisotropy": {"from": 1.02, "to": 1.024},
+    "outer_pressure_sheath_orientation": {"from": 30.0, "to": 36.0}
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 9,
+    "new_cuda_runs_supplemental_corner": 0
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.043333333333333335, "action": 0.02, "split": 0.02, "fit_ok": 0.47540983606557374, "mu080": 0.3225806451612903},
+      "2702": {"event": 0.016666666666666666, "action": 0.006666666666666667, "split": 0.006666666666666667, "fit_ok": 0.47540983606557374, "mu080": 0.4838709677419355},
+      "2703": {"event": 0.013333333333333334, "action": 0.006666666666666667, "split": 0.006666666666666667, "fit_ok": 0.3770491803278688, "mu080": 0.41935483870967744}
+    },
+    "baseline": {
+      "2701": {"event": 0.0033333333333333335, "action": 0.0, "split": 0.0, "fit_ok": 0.8032786885245902, "mu080": 0.3548387096774194},
+      "2702": {"event": 0.006666666666666667, "action": 0.0, "split": 0.0, "fit_ok": 0.639344262295082, "mu080": 0.3548387096774194},
+      "2703": {"event": 0.013333333333333334, "action": 0.005, "split": 0.005, "fit_ok": 0.5081967213114754, "mu080": 0.3225806451612903}
+    },
+    "plus050": {
+      "2701": {"event": 0.03, "action": 0.02, "split": 0.02, "fit_ok": 0.7377049180327869, "mu080": 0.25806451612903225},
+      "2702": {"event": 0.03, "action": 0.011666666666666667, "split": 0.011666666666666667, "fit_ok": 0.5737704918032787, "mu080": 0.2903225806451613},
+      "2703": {"event": 0.03333333333333333, "action": 0.008333333333333333, "split": 0.008333333333333333, "fit_ok": 0.5573770491803278, "mu080": 0.25806451612903225}
+    }
+  },
+  "comparison_to_prior": {
+    "step30t_baseline_max_split": 0.011666666666666667,
+    "step30v_baseline_max_split": 0.005,
+    "step30t_minus025_max_split": 0.01,
+    "step30v_minus025_max_split": 0.02,
+    "step30t_plus050_max_split": 0.0016666666666666668,
+    "step30v_plus050_max_split": 0.02,
+    "step30t_max_split": 0.011666666666666667,
+    "step30v_max_split": 0.02,
+    "directional_result": "controlled_asymmetry_pinned_baseline_but_shifted_leakage_into_relief_and_positive_pressure"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "baseline_improved_vs_30t": true,
+    "relief_improved_vs_30t": false,
+    "plus050_improved_vs_30t": false,
+    "controlled_asymmetry_hypothesis_confirmed": "partially",
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "controlled_asymmetry_rejected_baseline_pinned_but_relief_pressure_reopened"
+  },
+  "interpretation": {
+    "primary_finding": "Controlled asymmetry strongly improved the baseline resting mode: baseline max split dropped from 30-T 0.011667 to 0.005, and baseline seed 2701 reached split 0.0.",
+    "blocking_finding": "The stronger asymmetry shifted leakage into -2.5 percent seed 2701 and +5 percent pressure corners, with max split 0.02.",
+    "why_it_matters": "This confirms asymmetry can stabilize baseline, but the amplitude/phase used in 30-V is too strong or pressure-facing.",
+    "design_inference": "The useful direction is now bracketed: 30-T is balanced but baseline-leaky; 30-V pins baseline but overdrives relief/pressure. A later candidate should interpolate asymmetry between 30-T and 30-V or apply asymmetry only to the baseline-pinning layer, not to the outer pressure sheath.",
+    "program_inference": "Stable full-area nested-cell building blocks appear to require controlled asymmetry, not perfect symmetry. The engineering problem is tuning asymmetry phase/amplitude so baseline is pinned without creating relief/pressure affordances."
+  },
+  "non_claims": [
+    "Step 30-V does not close Step 30.",
+    "Step 30-V does not justify checking Step 31.",
+    "Step 30-V does not permit replacing the retained control.",
+    "Step 30-V is evidence about retained-control field mechanics, not evidence for claim promotion.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

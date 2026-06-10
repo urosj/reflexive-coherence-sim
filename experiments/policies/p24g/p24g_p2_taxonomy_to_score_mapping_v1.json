@@ -1,0 +1,433 @@
+{
+  "schema_id": "p24g_p2_taxonomy_to_score_mapping_v1",
+  "policy_id": "p24g_p2_taxonomy_to_score_mapping_v1",
+  "version": 1,
+  "status": "active",
+  "rationale": "Provide deterministic objective-mode score-band remapping for P2a/P2b to prevent subjective class-to-band drift while supporting both stability-focused and discovery-focused selection modes.",
+  "content_hash_scope": "normative_rules",
+  "content_hash_sha256": "31d6e2f16e0695a1ffbcbedb1e6a04ed69ae4c55e8901119ab196c8198e8afe9",
+  "normative_rules": {
+    "default_objective_mode": "broad_stability",
+    "supported_objective_modes": [
+      "broad_stability",
+      "narrow_regime_discovery"
+    ],
+    "score_band_priority_order": [
+      "strong_candidate",
+      "promising_but_conditional",
+      "narrow_microregime_only",
+      "recovery_candidate",
+      "poor_candidate"
+    ],
+    "score_band_numeric_values": {
+      "strong_candidate": 1.0,
+      "promising_but_conditional": 0.75,
+      "narrow_microregime_only": 0.45,
+      "recovery_candidate": 0.25,
+      "poor_candidate": 0.05
+    },
+    "taxonomy_to_band_map": [
+      {
+        "source_taxonomy_class": "anchor_redistributed_positive",
+        "target_score_band": "strong_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 1,
+        "reason": "Broad structured carrier with highest stability prior under broad-stability objective."
+      },
+      {
+        "source_taxonomy_class": "viable_dark",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 2,
+        "reason": "Not currently positive but retains conditional viability and may convert under favorable shifts."
+      },
+      {
+        "source_taxonomy_class": "narrow_carrier",
+        "target_score_band": "narrow_microregime_only",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 3,
+        "reason": "Positive but narrow/anchor-localized; penalized relative to broad carrier for broad-stability selection."
+      },
+      {
+        "source_taxonomy_class": "residual_dark_near_threshold",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 4,
+        "reason": "Recovery-oriented class near threshold with bounded upside and elevated uncertainty."
+      },
+      {
+        "source_taxonomy_class": "boundary_contact_suppressed",
+        "target_score_band": "poor_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 5,
+        "reason": "Suppressed boundary-contact behavior with low broad-stability lead value."
+      },
+      {
+        "source_taxonomy_class": "dead_flat_dark",
+        "target_score_band": "poor_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 6,
+        "reason": "Dead-flat suppression class with minimal near-term lead value."
+      },
+      {
+        "source_taxonomy_class": "prepare_holdout",
+        "target_score_band": "poor_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 7,
+        "reason": "Holdout context is excluded from broad-stability execute-priority recommendations."
+      },
+      {
+        "source_taxonomy_class": "anchor_redistributed_positive",
+        "target_score_band": "strong_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 1,
+        "reason": "Broad positive carrier remains top-priority under discovery mode."
+      },
+      {
+        "source_taxonomy_class": "narrow_carrier",
+        "target_score_band": "strong_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 2,
+        "reason": "Discovery mode elevates narrow positive islands to capture potential family-expansion transitions."
+      },
+      {
+        "source_taxonomy_class": "viable_dark",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 3,
+        "reason": "Viable dark regimes remain conditional opportunities in discovery mode."
+      },
+      {
+        "source_taxonomy_class": "residual_dark_near_threshold",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 4,
+        "reason": "Near-threshold residual dark rows are promoted for exploratory expansion probing."
+      },
+      {
+        "source_taxonomy_class": "boundary_contact_suppressed",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 5,
+        "reason": "Suppressed rows retain low confidence but may be probed under discovery constraints."
+      },
+      {
+        "source_taxonomy_class": "dead_flat_dark",
+        "target_score_band": "poor_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 6,
+        "reason": "Dead-flat dark remains lowest-priority under both modes."
+      },
+      {
+        "source_taxonomy_class": "prepare_holdout",
+        "target_score_band": "poor_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 7,
+        "reason": "Holdout remains excluded in v1.x regardless of objective mode."
+      },
+      {
+        "source_taxonomy_class": "b1_stable_positive",
+        "target_score_band": "strong_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 20,
+        "reason": "B1 stable positive transition indicates retained competence under context shift."
+      },
+      {
+        "source_taxonomy_class": "b1_dark_to_positive",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 21,
+        "reason": "B1 dark-to-positive flips are promising but treated as conditional stability evidence."
+      },
+      {
+        "source_taxonomy_class": "b1_dark_to_partial",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 22,
+        "reason": "Partial recovery from dark baseline is ranked as bounded recovery potential."
+      },
+      {
+        "source_taxonomy_class": "b1_positive_to_partial",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 23,
+        "reason": "Positive-to-partial transitions signal fragility and are treated as recovery candidates."
+      },
+      {
+        "source_taxonomy_class": "b1_transition_other",
+        "target_score_band": "narrow_microregime_only",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 24,
+        "reason": "Unmodeled B1 transition forms are retained with bounded narrow-regime priority."
+      },
+      {
+        "source_taxonomy_class": "b1_persistent_dark",
+        "target_score_band": "poor_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 25,
+        "reason": "Persistent dark behavior remains low-priority under broad-stability objective."
+      },
+      {
+        "source_taxonomy_class": "b1_positive_to_dark",
+        "target_score_band": "poor_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 26,
+        "reason": "Positive-to-dark collapse is treated as poor candidate evidence."
+      },
+      {
+        "source_taxonomy_class": "c_policy_promote_positive",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 27,
+        "reason": "C-policy promoted positives are conditional leads pending broader stability confirmation."
+      },
+      {
+        "source_taxonomy_class": "c_policy_null_positive",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 28,
+        "reason": "Policy-null positives are promising but below top broad-carrier confidence."
+      },
+      {
+        "source_taxonomy_class": "c_policy_null_baseline",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 29,
+        "reason": "Baseline policy rows are retained as neutral recovery-calibration evidence."
+      },
+      {
+        "source_taxonomy_class": "c_policy_partial",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 30,
+        "reason": "Policy partial outcomes are treated as bounded recovery candidates."
+      },
+      {
+        "source_taxonomy_class": "c_policy_unknown_baseline",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 31,
+        "reason": "Unknown-baseline policy outcomes are retained with conservative recovery weighting."
+      },
+      {
+        "source_taxonomy_class": "c_policy_null_dark",
+        "target_score_band": "poor_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 32,
+        "reason": "Policy-null dark rows remain poor candidates under broad-stability objective."
+      },
+      {
+        "source_taxonomy_class": "c_policy_suppress_dark",
+        "target_score_band": "poor_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 33,
+        "reason": "Policy-driven suppression is mapped to poor candidate status."
+      },
+      {
+        "source_taxonomy_class": "d0_requires_intervention_positive",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 34,
+        "reason": "D0 intervention-required positives are promising but explicitly conditional."
+      },
+      {
+        "source_taxonomy_class": "d0_requires_intervention_partial",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 35,
+        "reason": "Intervention-required partial outcomes are bounded recovery candidates."
+      },
+      {
+        "source_taxonomy_class": "d0_requires_intervention_dark",
+        "target_score_band": "poor_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 36,
+        "reason": "Intervention-required dark outcomes remain poor candidates."
+      },
+      {
+        "source_taxonomy_class": "d0_resolved_positive",
+        "target_score_band": "strong_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 37,
+        "reason": "Resolved-without-intervention positives are strong stability evidence."
+      },
+      {
+        "source_taxonomy_class": "d0_resolved_partial",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 38,
+        "reason": "Resolved partial outcomes are retained as recovery-level evidence."
+      },
+      {
+        "source_taxonomy_class": "d0_resolved_dark",
+        "target_score_band": "poor_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 39,
+        "reason": "Resolved dark outcomes remain low-priority."
+      },
+      {
+        "source_taxonomy_class": "d0_decision_unknown",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "broad_stability",
+        "deterministic_rank": 40,
+        "reason": "Unknown D0 decision context is retained with conservative recovery weighting."
+      },
+      {
+        "source_taxonomy_class": "b1_stable_positive",
+        "target_score_band": "strong_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 20,
+        "reason": "Stable positives remain top priority in discovery mode."
+      },
+      {
+        "source_taxonomy_class": "b1_dark_to_positive",
+        "target_score_band": "strong_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 21,
+        "reason": "Dark-to-positive flips are elevated for discovery-sensitive expansion probing."
+      },
+      {
+        "source_taxonomy_class": "b1_dark_to_partial",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 22,
+        "reason": "Partial positive emergence is promoted under discovery objective."
+      },
+      {
+        "source_taxonomy_class": "b1_positive_to_partial",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 23,
+        "reason": "Positive-to-partial lanes remain discovery-interesting despite instability."
+      },
+      {
+        "source_taxonomy_class": "b1_transition_other",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 24,
+        "reason": "Other B1 transitions are retained for exploratory discovery."
+      },
+      {
+        "source_taxonomy_class": "b1_persistent_dark",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 25,
+        "reason": "Persistent dark rows are softened to recovery class in discovery mode."
+      },
+      {
+        "source_taxonomy_class": "b1_positive_to_dark",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 26,
+        "reason": "Collapse cases are retained as recovery probes under discovery objective."
+      },
+      {
+        "source_taxonomy_class": "c_policy_promote_positive",
+        "target_score_band": "strong_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 27,
+        "reason": "Policy promotions are elevated to strong candidates for discovery sweeps."
+      },
+      {
+        "source_taxonomy_class": "c_policy_null_positive",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 28,
+        "reason": "Null-positive policy rows remain promising discovery targets."
+      },
+      {
+        "source_taxonomy_class": "c_policy_null_baseline",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 29,
+        "reason": "Baseline policy rows are retained as recovery-calibration context."
+      },
+      {
+        "source_taxonomy_class": "c_policy_partial",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 30,
+        "reason": "Policy partial outcomes are promoted for follow-up discovery probes."
+      },
+      {
+        "source_taxonomy_class": "c_policy_unknown_baseline",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 31,
+        "reason": "Unknown-baseline outcomes remain bounded recovery probes."
+      },
+      {
+        "source_taxonomy_class": "c_policy_null_dark",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 32,
+        "reason": "Null-dark policy rows are retained as recovery probes in discovery mode."
+      },
+      {
+        "source_taxonomy_class": "c_policy_suppress_dark",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 33,
+        "reason": "Policy suppressions are retained as bounded probes under discovery objective."
+      },
+      {
+        "source_taxonomy_class": "d0_requires_intervention_positive",
+        "target_score_band": "strong_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 34,
+        "reason": "Intervention-required positives are high-value discovery targets."
+      },
+      {
+        "source_taxonomy_class": "d0_requires_intervention_partial",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 35,
+        "reason": "Intervention-required partial rows are promoted for discovery follow-up."
+      },
+      {
+        "source_taxonomy_class": "d0_requires_intervention_dark",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 36,
+        "reason": "Intervention-required dark rows are retained as recovery probes."
+      },
+      {
+        "source_taxonomy_class": "d0_resolved_positive",
+        "target_score_band": "strong_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 37,
+        "reason": "Resolved positives remain strong candidates under discovery mode."
+      },
+      {
+        "source_taxonomy_class": "d0_resolved_partial",
+        "target_score_band": "promising_but_conditional",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 38,
+        "reason": "Resolved partial rows are promising follow-up discovery targets."
+      },
+      {
+        "source_taxonomy_class": "d0_resolved_dark",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 39,
+        "reason": "Resolved dark rows remain bounded recovery probes."
+      },
+      {
+        "source_taxonomy_class": "d0_decision_unknown",
+        "target_score_band": "recovery_candidate",
+        "objective_mode": "narrow_regime_discovery",
+        "deterministic_rank": 40,
+        "reason": "Unknown D0 decision rows are retained conservatively as recovery probes."
+      }
+    ],
+    "unknown_taxonomy_class_handling": {
+      "default_behavior": "fail_closed",
+      "allow_fallback_band": false
+    },
+    "required_audit_outputs": [
+      "source_taxonomy_class_counts",
+      "mapped_band_counts",
+      "unmapped_source_classes"
+    ]
+  }
+}

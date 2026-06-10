@@ -1,0 +1,84 @@
+{
+  "schema_name": "P26GFamilyA9PredictionRecord",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_29i",
+  "record_id": "p26g_family_a9_prediction_record_v1",
+  "purpose": "Define the A9 counterpart-buffered relief candidate after A8 showed event-only negative-loading behavior on seed 2703.",
+  "derivation_inputs": {
+    "a8_summary_ref": "experiments/configs/p26g_family_a8_seed2703_probe_summary_v1.json",
+    "a8_static_review_ref": "experiments/configs/p26g_family_a8_static_review_v1.json",
+    "a7_summary_ref": "experiments/configs/p26g_family_a7_positive_robustness_summary_v1.json"
+  },
+  "observed_pressure": {
+    "a8_success": "A8 preserved baseline and +5% seed-2703 action/split.",
+    "a8_failure": "A8 -2.5% seed 2703 became event-positive but action/split-zero.",
+    "inference": "The inner daughter buffers improved positive-loading seedability but did not provide enough underloaded counterpart support for action/split eligibility."
+  },
+  "candidate": {
+    "candidate_id": "a9_counterpart_buffered_relief",
+    "source_ref": "configs/landscapes/p26g-family-a9-counterpart-buffered-relief-routeb-positive-v1.json",
+    "parent": "a8_true_basin_buffered_relief",
+    "kept_from_a8": {
+      "relief_band_width": 0.0195,
+      "relief_band_coherence": 0.235,
+      "central_soft_separatrix_width": 0.036,
+      "central_soft_separatrix_coherence": 0.34
+    },
+    "softened_inner_buffers": [
+      {
+        "name": "left_inner_daughter_buffer",
+        "radius_from": 0.034,
+        "radius_to": 0.03,
+        "coherence_from": 0.955,
+        "coherence_to": 0.94
+      },
+      {
+        "name": "right_inner_daughter_buffer",
+        "radius_from": 0.034,
+        "radius_to": 0.03,
+        "coherence_from": 0.955,
+        "coherence_to": 0.94
+      }
+    ],
+    "added_counterpart_buffers": [
+      {
+        "name": "left_upper_counterpart_buffer",
+        "center": [0.405, 0.462],
+        "radius": 0.026,
+        "coherence": 0.9
+      },
+      {
+        "name": "left_lower_counterpart_buffer",
+        "center": [0.405, 0.538],
+        "radius": 0.026,
+        "coherence": 0.9
+      },
+      {
+        "name": "right_upper_counterpart_buffer",
+        "center": [0.595, 0.462],
+        "radius": 0.026,
+        "coherence": 0.9
+      },
+      {
+        "name": "right_lower_counterpart_buffer",
+        "center": [0.595, 0.538],
+        "radius": 0.026,
+        "coherence": 0.9
+      }
+    ],
+    "semantic_boundary": "Counterpart buffers are local reserve supports inside the two daughter regions; they are not third-daughter event targets."
+  },
+  "prediction": {
+    "primary_expected_effect": "Convert A8's -2.5% seed-2703 event-only behavior into action/split seedability while preserving baseline and +5% seed-2703 success.",
+    "probe_seed": 2703,
+    "probe_acceptance": "For seed 2703, all three perturbations (-2.5%, baseline, +5%) should have nonzero event/action/split fractions at 600 steps.",
+    "failure_risk": "The added counterpart buffers may over-fragment the daughter support or create event-only telemetry without split eligibility."
+  },
+  "scope_boundary": {
+    "positive_lane_only_initial_probe": true,
+    "detector_or_solver_changed": false,
+    "claim_upgrade_allowed": false,
+    "step30_pass_claimable_from_29i_alone": false
+  }
+}

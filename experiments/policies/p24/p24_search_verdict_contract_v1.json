@@ -1,0 +1,97 @@
+{
+  "schema_id": "p24_search_verdict_contract_schema_v1",
+  "policy_id": "p24_search_verdict_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Define campaign-level verdict overlay (L0-L7) and the required provenance for every derived verdict.",
+  "intent": [
+    "Keep L0-L7 as overlay, not replacement for runtime enums.",
+    "Force verdict derivations to carry source-field lineage.",
+    "Make downgrade chains explicit and reproducible."
+  ],
+  "educational_notes": {
+    "why_this_exists": "P24 adds campaign-level language; this contract teaches how to derive it without hiding runtime evidence.",
+    "how_to_use": "Emit one verdict row per evaluated unit with full derivation provenance.",
+    "what_not_to_do": "Do not emit headline verdicts without source fields and rule ids."
+  },
+  "contract": {
+    "ladder_classes": [
+      "L0_no_organized_object",
+      "L1_growing_object",
+      "L2_structured_mature_parent",
+      "L3_differentiated_parent",
+      "L4_semantic_bifurcation_activation",
+      "L5_topology_supported_separation_candidate",
+      "L6_redistribution_success_regime",
+      "L7_autonomous_daughter_candidate"
+    ],
+    "overlay_not_replacement": true,
+    "required_verdict_provenance_fields": [
+      "authoritative_source_fields",
+      "runtime_enum_values",
+      "mapping_table_hash_or_none",
+      "verdict_derivation_rule_id",
+      "truth_gate_helper_rule_id",
+      "truth_gate_evaluation",
+      "downgrade_precedence_rule_id",
+      "downgrade_reason_codes",
+      "downgrade_chain"
+    ],
+    "runtime_enum_lock_policy_id": "p24_runtime_enum_lock_v1",
+    "runtime_enum_mapping_policy_id_or_none": "p24_runtime_enum_mapping_v1",
+    "mapping_table_hash_required_when_mapping_policy_present": true,
+    "summary_and_manifest_mapping_hash_required": true,
+    "deterministic_rederivation_contract_policy_id": "p24_verdict_rederivation_contract_v1",
+    "deterministic_rederivation_report_required": "p24_verdict_rederivation_check_report_v1.json",
+    "truth_gate_helper_rule_id": "p24_truth_gate_decisive_or_promoted_rows_v1",
+    "candidate_promotion_requires_truth_gate_for_ladder_classes": [
+      "L5_topology_supported_separation_candidate",
+      "L6_redistribution_success_regime",
+      "L7_autonomous_daughter_candidate"
+    ],
+    "verdict_derivation_must_reference_truth_gate_helper_for_candidate_classes": true,
+    "decisive_or_promoted_row_semantics": {
+      "decisive_row_definition": "authoritative row selected by stage gate for ladder evaluation",
+      "promoted_row_definition": "row that passed all stage-gate promotion constraints and rerun stability checks",
+      "truth_gate_evaluation_row_scope_value": "decisive_or_promoted_rows",
+      "row_scope_substitution_forbidden": true
+    },
+    "downgrade_precedence_rule_id": "p24_downgrade_precedence_v1",
+    "downgrade_chain_must_follow_precedence_order": true,
+    "downgrade_precedence_order": [
+      "D_SEMANTIC_ONLY_NO_TOPOLOGY_TRANSITION",
+      "E_COLLAPSE_OR_FRAGMENTATION",
+      "F_SINGLE_REMNANT_OR_REMERGE_RISK",
+      "C_SINGLE_BLOB_ONLY",
+      "B_FRAGILE_PARENT_REGIME",
+      "A_DIFFUSE_OR_FLAT_PARENT",
+      "D_ACTIVATION_WINDOW_MISSING",
+      "E_POST_SPLIT_WINDOW_TOO_SHORT",
+      "F_PERSISTENCE_TAIL_TOO_SHORT",
+      "C_TOPOLOGY_AMBIGUOUS",
+      "B_TAIL_TOO_SHORT",
+      "A_WINDOW_TOO_SHORT"
+    ],
+    "downgrade_reason_code_enums": [
+      "A_DIFFUSE_OR_FLAT_PARENT",
+      "B_FRAGILE_PARENT_REGIME",
+      "C_SINGLE_BLOB_ONLY",
+      "D_SEMANTIC_ONLY_NO_TOPOLOGY_TRANSITION",
+      "E_COLLAPSE_OR_FRAGMENTATION",
+      "F_SINGLE_REMNANT_OR_REMERGE_RISK",
+      "A_WINDOW_TOO_SHORT",
+      "B_TAIL_TOO_SHORT",
+      "C_TOPOLOGY_AMBIGUOUS",
+      "D_ACTIVATION_WINDOW_MISSING",
+      "E_POST_SPLIT_WINDOW_TOO_SHORT",
+      "F_PERSISTENCE_TAIL_TOO_SHORT"
+    ],
+    "truth_gate_requirements": {
+      "requires_p1d_separated_class_on_decisive_or_promoted_rows": true,
+      "requires_division_like_audit_status_supported": true
+    }
+  }
+}

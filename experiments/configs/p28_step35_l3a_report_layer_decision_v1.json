@@ -1,0 +1,66 @@
+{
+  "schema_id": "p28_step35_l3a_report_layer_decision_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_35",
+  "generated_at_utc": "2026-05-11T08:39:08Z",
+  "purpose": "Formalize the Step-34 targeted L3a update-correlation result as an optional narrow report layer.",
+  "source_refs": {
+    "step31_ladder_closeout": "experiments/configs/p28_step31_flux_curvature_classification_ladder_closeout_summary_v1.json",
+    "step33_l3a_replication": "experiments/configs/p28_step33_l3a_update_correlation_replication_summary_v1.json",
+    "step34_targeted_l3a_confirmation": "experiments/configs/p28_step34_targeted_l3a_stratum_confirmation_summary_v1.json",
+    "report_schema": "experiments/schemas/p28/p28_flux_curvature_experience_report_schema_v1.json",
+    "report_validator": "experiments/scripts/p28_flux_curvature_experience_report_contract.py"
+  },
+  "verdict": {
+    "status": "L3a_targeted_update_correlation_report_layer_formalized",
+    "summary": "The optional L3a_targeted_update_correlation_cell4_E1 layer is formalized for the predeclared cell-4/E1 stratum only. General L3a and L3b remain blocked."
+  },
+  "formalized_layer": {
+    "layer_key": "L3a_targeted_update_correlation_cell4_E1",
+    "status": "optional_reportable_targeted_region",
+    "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+    "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "accepted_scalars": [
+      "direction_stability",
+      "hessian_frobenius",
+      "max_abs_eigenvalue"
+    ],
+    "update_windows": [
+      1,
+      2,
+      3
+    ],
+    "claim_scope": "targeted_update_correlation_cell4_E1_only"
+  },
+  "required_region_fields": [
+    "l3a_emission_status",
+    "l3a_step34_confirmation_ref",
+    "l3a_target_source_family",
+    "l3a_target_envelope",
+    "l3a_target_region_id",
+    "l3a_accepted_scalars",
+    "l3a_update_windows",
+    "l3a_correlation_count",
+    "l3a_correlation_win_count",
+    "l3a_mean_corr_delta",
+    "l3a_real_corr_mean",
+    "l3a_active_null_corr_mean",
+    "l3a_claim_scope"
+  ],
+  "blocked_claims": [
+    "general_l3a_from_targeted_l3a",
+    "l3b_reinforcement_erosion_no_change_from_l3a",
+    "subjective_experience",
+    "agency",
+    "formal_spark",
+    "formal_collapse",
+    "semantic_transfer",
+    "pygrc_equivalent_event_semantics",
+    "L2_semantic_basin_ridge_saddle_classes"
+  ],
+  "next_step_decision": {
+    "recommended_step": "Step 36 - L4 Operator-Provenance Feasibility Inventory",
+    "reason": "Step 35 locks the current targeted L3a result. Higher-cadence L3a/L3b telemetry is deferred; the next step inventories whether L4 has sufficient operator/induced-geometry provenance."
+  }
+}

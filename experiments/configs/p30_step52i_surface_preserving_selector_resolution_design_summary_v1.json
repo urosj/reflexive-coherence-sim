@@ -1,0 +1,151 @@
+{
+  "check_pass_count": 7,
+  "check_total_count": 7,
+  "checks": {
+    "ca1_bridge_anchor_present": true,
+    "ca1_failure_decomposed": true,
+    "contrast_preserves_support_surface_statically": true,
+    "cuda_allowed_next": true,
+    "late_selector_competence_reference_present": true,
+    "not_broad_body_retention": true,
+    "single_fixed_contrast_only": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 52I is an analysis-only design checkpoint before any selector-resolution\nCUDA run.\n\nStep 52E/52F rejected broad body retention because it ejected the CA1 surface\ninto early field-rich, selector-weak rows. Step 52H therefore reframed the next\ngenerator as surface-preserving selector-resolution advance:\n\n  can selector competence become available while the CA1 bridge still exists,\n  without ejecting the surface?\n\n52I decomposes the CA1 bridge failure and defines one fixed contrast that does\nnot add support cells beyond the baseline CA1 topology.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "ca1_bridge_state": {
+      "component_class": "CA1_bridge_reproduced_without_CA2",
+      "field_focus_fraction": 0.8654675460721196,
+      "load_id": "52E_baseline_exact_c0_ring6_cap30",
+      "prepare_step": 190,
+      "selector_competence_decomposition": {
+        "joint_selector_competent": false,
+        "missing_selector_competence_axes": [
+          "bounded_amplitude",
+          "lobe_separation",
+          "signed_balance"
+        ],
+        "threshold_checks": {
+          "bounded_amplitude": false,
+          "lobe_separation": false,
+          "neck_distance": true,
+          "selector_score": true,
+          "signed_balance": false
+        },
+        "threshold_ratios": {
+          "lobe_separation_vs_required": 0.929773505489629,
+          "neck_distance_vs_allowed": 0.1227588262191156,
+          "pre_polarity_max_vs_allowed": 3.5540700360928676,
+          "selector_score_vs_required": 1.0568410097572565,
+          "signed_balance_vs_required": 0.9221235932907441
+        },
+        "values": {
+          "lobe_separation_px": 2.617474385747062,
+          "neck_distance_px": 0.41002673599995715,
+          "pre_polarity_max": 0.01900942246380173,
+          "selector_score": 0.197770895569401,
+          "signed_balance": 0.5601490250696375
+        }
+      },
+      "selector_competent": false,
+      "selector_fraction": 1.0568410097572565
+    },
+    "contrast": {
+      "contrast_id": "52J_existing_shoulder_selector_resolution_shift",
+      "description": "Keep the exact-C0/ring6-cap30 support surface, remove the broad retention ring, and shift a small fixed dose from the core into the already-existing shoulder.",
+      "generator_function": "surface_preserving_selector_resolution_advance",
+      "load_spec": {
+        "base_y": 0.318405,
+        "baseline_total_dose_scale": 0.5295,
+        "core_dose_scale": 0.47,
+        "core_fraction": 0.505,
+        "north_cap_percentile": 30.0,
+        "retention_dose_scale": 0.0,
+        "ring_radius_px": 6,
+        "shoulder_dose_scale": 0.0595,
+        "total_dose_scale": 0.5295
+      },
+      "not_a_probe": {
+        "no_local_c_polarity_probe": true,
+        "no_post_split_explicit_c_delta": true,
+        "no_split_feedback": true,
+        "no_v22_pde_change": true
+      },
+      "static_surface_preservation_contract": {
+        "mass_balanced_against_baseline": true,
+        "no_added_support_cells_beyond_baseline_union": true,
+        "no_retention_mask": true,
+        "same_core_mask_as_baseline": true,
+        "same_shoulder_mask_as_baseline": true,
+        "support_surface_change_expected": "none"
+      }
+    },
+    "design_guard": {
+      "ca1_bridge_anchor_present": true,
+      "ca1_failure_decomposed": true,
+      "contrast_preserves_support_surface_statically": true,
+      "cuda_allowed_next": true,
+      "late_selector_competence_reference_present": true,
+      "not_broad_body_retention": true,
+      "single_fixed_contrast_only": true
+    },
+    "late_selector_reference": {
+      "component_class": "selector_retained_field_not_lifted",
+      "field_focus_fraction": 0.5567378836243119,
+      "load_id": "52E_baseline_exact_c0_ring6_cap30",
+      "prepare_step": 280,
+      "selector_competence_decomposition": {
+        "joint_selector_competent": true,
+        "missing_selector_competence_axes": [],
+        "threshold_checks": {
+          "bounded_amplitude": true,
+          "lobe_separation": true,
+          "neck_distance": true,
+          "selector_score": true,
+          "signed_balance": true
+        },
+        "threshold_ratios": {
+          "lobe_separation_vs_required": 1.2497234710341452,
+          "neck_distance_vs_allowed": 0.11843570401893594,
+          "pre_polarity_max_vs_allowed": 0.8332833050138834,
+          "selector_score_vs_required": 2.0272924396577245,
+          "signed_balance_vs_required": 1.4971029164982825
+        },
+        "values": {
+          "lobe_separation_px": 3.5181892744687078,
+          "neck_distance_px": 0.3955870762242546,
+          "pre_polarity_max": 0.004456928033544232,
+          "selector_score": 0.37937536268040445,
+          "signed_balance": 0.9094233627758556
+        }
+      },
+      "selector_competent": true,
+      "selector_fraction": 2.0272924396577245
+    },
+    "method_decision": "The next CUDA step may run exactly one new contrast row against the locked 52E baseline. It must classify dynamic surface preservation before treating any selector lift as progress.",
+    "next_step": {
+      "mode": "one_new_cuda_row_against_locked_52e_baseline",
+      "purpose": "Test whether a core-to-existing-shoulder dose shift preserves CA1 and advances selector competence.",
+      "step_id": "52J",
+      "title": "Single-Row Surface-Preserving Selector-Resolution Contrast"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning"
+    ],
+    "overall_class": "surface_preserving_selector_resolution_contrast_defined"
+  },
+  "schema_name": "P30Step52ISurfacePreservingSelectorResolutionDesignSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_50d_summary": "outputs/p30/step50d-pre-event-focusing-surface-proxy-inventory-v1/p30_step50d_pre_event_focusing_surface_proxy_inventory_summary.json",
+    "source_52e_manifest": "outputs/p30/step52e-fixed-phase-retention-contrast-v1/p30_step52e_fixed_phase_retention_contrast_manifest.json",
+    "source_52e_summary": "outputs/p30/step52e-fixed-phase-retention-contrast-v1/p30_step52e_fixed_phase_retention_contrast_summary.json",
+    "source_52h_summary": "outputs/p30/step52h-ca1-preserving-generator-reframing-v1/p30_step52h_ca1_preserving_generator_reframing_summary.json"
+  },
+  "verdict": "step52i_surface_preserving_selector_resolution_contrast_defined_non_promoting"
+}

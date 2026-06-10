@@ -1,0 +1,482 @@
+{
+  "aggregate_by_role": {
+    "non_resolved_neck_selector_candidate": {
+      "expectation_met_rows": 5,
+      "low_delta_rows": 5,
+      "median_peak_delta": 0.011569447881792773,
+      "median_prepare_step": 280.0,
+      "observed_post_split_class_counts": {
+        "local_pair_multiplicity_like": 2,
+        "resolved_local_pair_multiplicity_like": 3
+      },
+      "pair_like_rows": 5,
+      "row_count": 5,
+      "single_bipolar_rows": 0
+    },
+    "pre_mature_high_mass_neck_distant_control": {
+      "expectation_met_rows": 1,
+      "low_delta_rows": 0,
+      "median_peak_delta": 7.266976224286477,
+      "median_prepare_step": 60.0,
+      "observed_post_split_class_counts": {
+        "fragmented_polarity_texture": 1,
+        "local_pair_multiplicity_like": 1,
+        "resolved_single_bipolar_scar": 1
+      },
+      "pair_like_rows": 1,
+      "row_count": 3,
+      "single_bipolar_rows": 1
+    },
+    "resolved_neck_extended_scar_control": {
+      "expectation_met_rows": 1,
+      "low_delta_rows": 1,
+      "median_peak_delta": 0.014215595264074945,
+      "median_prepare_step": 170.0,
+      "observed_post_split_class_counts": {
+        "resolved_single_bipolar_scar": 1
+      },
+      "pair_like_rows": 0,
+      "row_count": 1,
+      "single_bipolar_rows": 1
+    }
+  },
+  "assigned_classes": [
+    "step49n_selector_axis_validation",
+    "step49n_no_recurrent_polarity_generation_yet",
+    "step49n_non_resolved_neck_selector_reproduced",
+    "step49n_resolved_neck_extended_scar_control_reproduced"
+  ],
+  "claim_boundary": {
+    "fresh_cuda_validation_not_final_replication": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_commitment_promotion": true,
+    "no_direct_feedback_neck_placement": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "paper_30_extension_only": true,
+    "selector_axis_validation_only": true,
+    "simulator_v22_unchanged": true
+  },
+  "classification": {
+    "high_delta_compact_exception_fresh_rows_available": false,
+    "non_resolved_neck_selector_low_delta_rows": 5,
+    "non_resolved_neck_selector_pair_like_rows": 5,
+    "non_resolved_neck_selector_rows": 5,
+    "pre_mature_high_mass_rows": 3,
+    "pre_mature_high_mass_single_bipolar_rows": 1,
+    "recurrent_polarity_generation_observed": false,
+    "resolved_neck_extended_rows": 1,
+    "resolved_neck_extended_single_bipolar_rows": 1,
+    "result_interpretation": "49N validates the 49M selector axis with fresh matched CUDA rows. Non-resolved-neck selector candidates produced pair-like geometry in 5 / 5 rows and low-delta feedback in 5 / 5 rows. Resolved-neck extended-polarity controls produced single-bipolar scars in 1 / 1 rows. Pre-mature high-mass neck-distant controls produced single-bipolar scars in 1 / 3 rows. This validates or rejects a selector axis only; it does not test recurrent polarity generation."
+  },
+  "date": "2026-05-25",
+  "execute_summary": {
+    "executed_row_count": 9,
+    "row_count": 9,
+    "verdict": "step49n_selected_prepare_hashes_execute_reached_non_promoting"
+  },
+  "feedback_summary": {
+    "feedback_core_rows": 9,
+    "field_delta_rows": 9,
+    "verdict": "step49n_split_feedback_couples_into_geometry_non_promoting"
+  },
+  "intro": "Step 49N validates the Step 49M selector axis with fresh CUDA rows.\n\n49M did not promote recurrent polarity generation. It classified the missing\naxis inside 49L:\n\n  mature/external mature + low delta + non-resolved-neck pre-split placement\n    -> pair-like post-split geometry\n\n  resolved neck-proximal extended polarity\n    -> resolved single-bipolar scar\n\n49N therefore does not continue the naive split-at-neck search. It selects\nfresh Step48B prepare hashes that were not used by 49J or 49L, runs matched\nno-feedback/feedback execute rows, then classifies the actual post-split\ngeometry.\n\nThe validation question is:\n\n  Does the 49M pre-split selector axis reproduce on fresh rows?\n\nControls are part of the object:\n\n  resolved-neck extended-polarity scar control,\n  pre-mature high-mass neck-distant controls.\n\nThe high-delta pre-mature compact exception is retained as a named historical\nexception class, but there are no unused fresh Step48B rows in that class after\nexcluding 49J and 49L selections.\n",
+  "method": {
+    "cuda_dispatched": true,
+    "field_downsample": 1,
+    "fresh_relative_to_49j_and_49l": true,
+    "matched_no_feedback_feedback_pairs": 9,
+    "mode": "fresh_cuda_matched_no_feedback_feedback_selector_axis_validation",
+    "selected_prepare_hash_count": 9,
+    "simulator_v22_modified": false
+  },
+  "next_recommended_step": "If 49N validates the selector axis, the next rung can test stability across fresh load/seed variants. If it fails, classify which part broke: low-delta, non-resolved-neck placement, load family, or control specificity.",
+  "outcome_rows": [
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_local_polarity_pair_multiplicity_candidate",
+        "step49c_resolved_local_polarity_pair_multiplicity_candidate",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3170_northcap40_seed2705::step280::5e06934f4146",
+      "expectation_met": true,
+      "expected_axis": "mature_low_delta_compact_or_unresolved_neck_axis",
+      "expected_class": "pair_like",
+      "feedback_row_id": "49n_feedback_y3170_northcap40_seed2705_step280_non_resolved_neck_selector_candidate_5e06934f",
+      "load_id": "48B_y3170_northcap40",
+      "low_delta_observed": true,
+      "neck_distance_px": 1.6363329245932248,
+      "neck_lobe_separation_px": 0.8945441744819488,
+      "observed_post_split_class": "resolved_local_pair_multiplicity_like",
+      "observed_pre_split_axis": "mature_low_delta_compact_or_unresolved_neck_axis",
+      "pair_like_observed": true,
+      "pair_metrics": {
+        "component_count_max": 21,
+        "local_pair_center_spread_max": 36.030153313477726,
+        "local_pair_count_max": 9,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.8577960116130717,
+        "multiplicity_surfaces": [
+          "principal_projection",
+          "split_axis_projection",
+          "divergence_source_sink"
+        ],
+        "peak_delta_magnitude_max": 0.011569447881792773,
+        "step49b_bipolar_transform_candidate": true,
+        "step49b_polarity_multiplication_candidate": true
+      },
+      "peak_delta_magnitude_max": 0.011569447881792773,
+      "prepare_step": 280,
+      "seed": 2705,
+      "selection_reason": "fresh mature compact/unresolved-neck selector candidate",
+      "selection_role": "non_resolved_neck_selector_candidate",
+      "selector_class": "selector_neck_proximal_compact_or_unresolved",
+      "selector_score": 0.08105294745376315,
+      "single_bipolar_observed": false
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_local_polarity_pair_multiplicity_candidate",
+        "step49c_component_pair_texture_without_resolved_transform",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3170_northcap40_seed2706::step50::138bc3505652",
+      "expectation_met": false,
+      "expected_axis": "pre_mature_high_mass_neck_distant_axis",
+      "expected_class": "single_bipolar_scar",
+      "feedback_row_id": "49n_feedback_y3170_northcap40_seed2706_step50_pre_mature_high_mass_neck_distant_control_138bc350",
+      "load_id": "48B_y3170_northcap40",
+      "low_delta_observed": false,
+      "neck_distance_px": 4.012877495421585,
+      "neck_lobe_separation_px": 8.72507343869069,
+      "observed_post_split_class": "local_pair_multiplicity_like",
+      "observed_pre_split_axis": "pre_mature_high_mass_neck_distant_axis",
+      "pair_like_observed": true,
+      "pair_metrics": {
+        "component_count_max": 61,
+        "local_pair_center_spread_max": 135.8527811351098,
+        "local_pair_count_max": 21,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.750243468774658,
+        "multiplicity_surfaces": [
+          "principal_projection",
+          "divergence_source_sink"
+        ],
+        "peak_delta_magnitude_max": 7.266976224286477,
+        "step49b_bipolar_transform_candidate": false,
+        "step49b_polarity_multiplication_candidate": false
+      },
+      "peak_delta_magnitude_max": 7.266976224286477,
+      "prepare_step": 50,
+      "seed": 2706,
+      "selection_reason": "fresh pre-mature high-mass neck-distant control",
+      "selection_role": "pre_mature_high_mass_neck_distant_control",
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_score": 0.3602776228976747,
+      "single_bipolar_observed": false
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_local_polarity_pair_multiplicity_candidate",
+        "step49c_resolved_local_polarity_pair_multiplicity_candidate",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap30_seed2704::step340::576976ff140a",
+      "expectation_met": true,
+      "expected_axis": "mature_low_delta_compact_or_unresolved_neck_axis",
+      "expected_class": "pair_like",
+      "feedback_row_id": "49n_feedback_y3180_northcap30_seed2704_step340_non_resolved_neck_selector_candidate_576976ff",
+      "load_id": "48B_y3180_northcap30",
+      "low_delta_observed": true,
+      "neck_distance_px": 0.7357804003887306,
+      "neck_lobe_separation_px": 1.4770770411104008,
+      "observed_post_split_class": "resolved_local_pair_multiplicity_like",
+      "observed_pre_split_axis": "mature_low_delta_compact_or_unresolved_neck_axis",
+      "pair_like_observed": true,
+      "pair_metrics": {
+        "component_count_max": 25,
+        "local_pair_center_spread_max": 152.05118626638205,
+        "local_pair_count_max": 12,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.9768714440089085,
+        "multiplicity_surfaces": [
+          "principal_projection",
+          "divergence_source_sink"
+        ],
+        "peak_delta_magnitude_max": 0.012123639038234846,
+        "step49b_bipolar_transform_candidate": true,
+        "step49b_polarity_multiplication_candidate": true
+      },
+      "peak_delta_magnitude_max": 0.012123639038234846,
+      "prepare_step": 340,
+      "seed": 2704,
+      "selection_reason": "fresh mature northcap30 compact/unresolved-neck selector candidate",
+      "selection_role": "non_resolved_neck_selector_candidate",
+      "selector_class": "selector_neck_proximal_compact_or_unresolved",
+      "selector_score": 0.17209625990804087,
+      "single_bipolar_observed": false
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_local_polarity_pair_multiplicity_candidate",
+        "step49c_resolved_local_polarity_pair_multiplicity_candidate",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap30_seed2704::step400::b4aee88d91ea",
+      "expectation_met": true,
+      "expected_axis": "mature_low_delta_compact_or_unresolved_neck_axis",
+      "expected_class": "pair_like",
+      "feedback_row_id": "49n_feedback_y3180_northcap30_seed2704_step400_non_resolved_neck_selector_candidate_b4aee88d",
+      "load_id": "48B_y3180_northcap30",
+      "low_delta_observed": true,
+      "neck_distance_px": 1.6162248929263192,
+      "neck_lobe_separation_px": 2.1349367334551044,
+      "observed_post_split_class": "resolved_local_pair_multiplicity_like",
+      "observed_pre_split_axis": "mature_low_delta_compact_or_unresolved_neck_axis",
+      "pair_like_observed": true,
+      "pair_metrics": {
+        "component_count_max": 10,
+        "local_pair_center_spread_max": 131.3881297816702,
+        "local_pair_count_max": 4,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.7160355942507246,
+        "multiplicity_surfaces": [
+          "divergence_source_sink"
+        ],
+        "peak_delta_magnitude_max": 0.011441514544973027,
+        "step49b_bipolar_transform_candidate": true,
+        "step49b_polarity_multiplication_candidate": true
+      },
+      "peak_delta_magnitude_max": 0.011441514544973027,
+      "prepare_step": 400,
+      "seed": 2704,
+      "selection_reason": "fresh later compact/unresolved-neck selector candidate",
+      "selection_role": "non_resolved_neck_selector_candidate",
+      "selector_class": "selector_neck_proximal_compact_or_unresolved",
+      "selector_score": 0.14048472054879857,
+      "single_bipolar_observed": false
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_resolved_single_bipolar_transform_without_pair_multiplication",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap30_seed2705::step140::39cf2ade8273",
+      "expectation_met": true,
+      "expected_axis": "pre_mature_high_mass_neck_distant_axis",
+      "expected_class": "single_bipolar_scar",
+      "feedback_row_id": "49n_feedback_y3180_northcap30_seed2705_step140_pre_mature_high_mass_neck_distant_control_39cf2ade",
+      "load_id": "48B_y3180_northcap30",
+      "low_delta_observed": false,
+      "neck_distance_px": 5.089461189935368,
+      "neck_lobe_separation_px": 10.496907253557405,
+      "observed_post_split_class": "resolved_single_bipolar_scar",
+      "observed_pre_split_axis": "pre_mature_high_mass_neck_distant_axis",
+      "pair_like_observed": false,
+      "pair_metrics": {
+        "component_count_max": 0,
+        "local_pair_center_spread_max": 0.0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "multiplicity_surfaces": [],
+        "peak_delta_magnitude_max": 0.11981255396273356,
+        "step49b_bipolar_transform_candidate": true,
+        "step49b_polarity_multiplication_candidate": false
+      },
+      "peak_delta_magnitude_max": 0.11981255396273356,
+      "prepare_step": 140,
+      "seed": 2705,
+      "selection_reason": "fresh pre-mature high-mass neck-distant control",
+      "selection_role": "pre_mature_high_mass_neck_distant_control",
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_score": 0.25081481496421487,
+      "single_bipolar_observed": true
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_resolved_single_bipolar_transform_without_pair_multiplication",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap30_seed2705::step170::aad4702d1f1d",
+      "expectation_met": true,
+      "expected_axis": "resolved_neck_proximal_extended_polarity_axis",
+      "expected_class": "single_bipolar_scar",
+      "feedback_row_id": "49n_feedback_y3180_northcap30_seed2705_step170_resolved_neck_extended_scar_control_aad4702d",
+      "load_id": "48B_y3180_northcap30",
+      "low_delta_observed": true,
+      "neck_distance_px": 1.2157024838724582,
+      "neck_lobe_separation_px": 24.417176914685044,
+      "observed_post_split_class": "resolved_single_bipolar_scar",
+      "observed_pre_split_axis": "resolved_neck_proximal_extended_polarity_axis",
+      "pair_like_observed": false,
+      "pair_metrics": {
+        "component_count_max": 0,
+        "local_pair_center_spread_max": 0.0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "multiplicity_surfaces": [],
+        "peak_delta_magnitude_max": 0.014215595264074945,
+        "step49b_bipolar_transform_candidate": true,
+        "step49b_polarity_multiplication_candidate": false
+      },
+      "peak_delta_magnitude_max": 0.014215595264074945,
+      "prepare_step": 170,
+      "seed": 2705,
+      "selection_reason": "fresh resolved-neck extended-polarity scar control",
+      "selection_role": "resolved_neck_extended_scar_control",
+      "selector_class": "selector_neck_proximal_resolved_polarity",
+      "selector_score": 0.5714568778607354,
+      "single_bipolar_observed": true
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_local_polarity_pair_multiplicity_candidate",
+        "step49c_component_pair_texture_without_resolved_transform",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap30_seed2705::step200::33bfee7de9cf",
+      "expectation_met": true,
+      "expected_axis": "mature_low_delta_neck_distant_or_edge_axis",
+      "expected_class": "pair_like",
+      "feedback_row_id": "49n_feedback_y3180_northcap30_seed2705_step200_non_resolved_neck_selector_candidate_33bfee7d",
+      "load_id": "48B_y3180_northcap30",
+      "low_delta_observed": true,
+      "neck_distance_px": 5.342369511150809,
+      "neck_lobe_separation_px": 7.354684034094139,
+      "observed_post_split_class": "local_pair_multiplicity_like",
+      "observed_pre_split_axis": "mature_low_delta_neck_distant_or_edge_axis",
+      "pair_like_observed": true,
+      "pair_metrics": {
+        "component_count_max": 6,
+        "local_pair_center_spread_max": 73.79746847258397,
+        "local_pair_count_max": 3,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 1.0,
+        "multiplicity_surfaces": [
+          "divergence_source_sink"
+        ],
+        "peak_delta_magnitude_max": 0.01230290974007066,
+        "step49b_bipolar_transform_candidate": false,
+        "step49b_polarity_multiplication_candidate": false
+      },
+      "peak_delta_magnitude_max": 0.01230290974007066,
+      "prepare_step": 200,
+      "seed": 2705,
+      "selection_reason": "fresh mature neck-distant/edge selector candidate",
+      "selection_role": "non_resolved_neck_selector_candidate",
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_score": 0.28405545839934504,
+      "single_bipolar_observed": false
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_local_polarity_pair_multiplicity_candidate",
+        "step49c_component_pair_texture_without_resolved_transform",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap30_seed2706::step190::2f23f2f2e211",
+      "expectation_met": true,
+      "expected_axis": "mature_low_delta_neck_distant_or_edge_axis",
+      "expected_class": "pair_like",
+      "feedback_row_id": "49n_feedback_y3180_northcap30_seed2706_step190_non_resolved_neck_selector_candidate_2f23f2f2",
+      "load_id": "48B_y3180_northcap30",
+      "low_delta_observed": true,
+      "neck_distance_px": 11.496953517296298,
+      "neck_lobe_separation_px": 17.37542430520534,
+      "observed_post_split_class": "local_pair_multiplicity_like",
+      "observed_pre_split_axis": "mature_low_delta_neck_distant_or_edge_axis",
+      "pair_like_observed": true,
+      "pair_metrics": {
+        "component_count_max": 21,
+        "local_pair_center_spread_max": 116.65223554051303,
+        "local_pair_count_max": 5,
+        "local_pair_multiplicity": true,
+        "local_pair_paired_l1_fraction_max": 0.7164700032174189,
+        "multiplicity_surfaces": [
+          "principal_projection",
+          "split_axis_projection",
+          "divergence_source_sink"
+        ],
+        "peak_delta_magnitude_max": 0.010727204833274951,
+        "step49b_bipolar_transform_candidate": false,
+        "step49b_polarity_multiplication_candidate": false
+      },
+      "peak_delta_magnitude_max": 0.010727204833274951,
+      "prepare_step": 190,
+      "seed": 2706,
+      "selection_reason": "fresh mature neck-distant/edge selector candidate",
+      "selection_role": "non_resolved_neck_selector_candidate",
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_score": 0.13399262829833125,
+      "single_bipolar_observed": false
+    },
+    {
+      "assigned_pair_classes": [
+        "step49c_polarity_multiplication_component_classifier",
+        "step49c_fragmented_polarity_components_without_resolved_transform",
+        "step49c_no_recurrent_polarity_generation_yet"
+      ],
+      "candidate_id": "48b_48B_y3180_northcap50_seed2704::step60::9a9f482592cc",
+      "expectation_met": false,
+      "expected_axis": "pre_mature_high_mass_neck_distant_axis",
+      "expected_class": "single_bipolar_scar",
+      "feedback_row_id": "49n_feedback_y3180_northcap50_seed2704_step60_pre_mature_high_mass_neck_distant_control_9a9f4825",
+      "load_id": "48B_y3180_northcap50",
+      "low_delta_observed": false,
+      "neck_distance_px": 5.512546804371124,
+      "neck_lobe_separation_px": 12.09213629219285,
+      "observed_post_split_class": "fragmented_polarity_texture",
+      "observed_pre_split_axis": "pre_mature_high_mass_neck_distant_axis",
+      "pair_like_observed": false,
+      "pair_metrics": {
+        "component_count_max": 4,
+        "local_pair_center_spread_max": 0.0,
+        "local_pair_count_max": 0,
+        "local_pair_multiplicity": false,
+        "local_pair_paired_l1_fraction_max": 0.0,
+        "multiplicity_surfaces": [],
+        "peak_delta_magnitude_max": 11.497071013070954,
+        "step49b_bipolar_transform_candidate": false,
+        "step49b_polarity_multiplication_candidate": false
+      },
+      "peak_delta_magnitude_max": 11.497071013070954,
+      "prepare_step": 60,
+      "seed": 2704,
+      "selection_reason": "fresh external-shape pre-mature high-mass neck-distant control",
+      "selection_role": "pre_mature_high_mass_neck_distant_control",
+      "selector_class": "selector_polarity_present_neck_distant",
+      "selector_score": 0.23649641689904755,
+      "single_bipolar_observed": false
+    }
+  ],
+  "pair_summary": {
+    "local_pair_multiplicity_row_count": 6,
+    "row_count": 9,
+    "verdict": "step49c_northcap30_component_pair_family_with_resolved_multiplication_subclass_non_promoting"
+  },
+  "polarity_summary": {
+    "bipolar_transform_candidate_row_count": 5,
+    "polarity_multiplication_candidate_row_count": 3,
+    "row_count": 9,
+    "verdict": "step49b_native_resolution_polarity_multiplication_candidate_requires_replication_non_promoting"
+  },
+  "schema_name": "P30Step49NSelectorAxisValidationSummary",
+  "schema_version": "1.0.0",
+  "source_step48b_manifest": "outputs/p30/step48b-stable-prepare-search-v1/p30_step48b_stable_prepare_search_manifest.json",
+  "source_step49m_summary": "outputs/p30/step49m-selector-axis-exception-classifier-v1/p30_step49m_selector_axis_exception_classifier_summary.json",
+  "status": "completed_cuda_selector_axis_validation",
+  "verdict": "step49n_selector_axis_validated_non_promoting"
+}

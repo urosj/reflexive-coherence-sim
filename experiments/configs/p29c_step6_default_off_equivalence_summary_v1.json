@@ -1,0 +1,191 @@
+{
+  "authority_boundary": {
+    "G_rung_emission": "not_executed",
+    "P_at_S1_execution": "blocked_until_29c_step7_default_on_export_reload_smoke_and_29A_step7_protocol",
+    "claim_ceiling": "default_off_equivalence_and_checkpoint_reload_compatibility_only",
+    "maximum_replay_authority_after_step6": "C_initialized_replay_only",
+    "native_snapshot_restore_available": false
+  },
+  "checks": {
+    "default_off_smoke_passed": true,
+    "default_on_export_regression_available": true,
+    "default_on_reload_regression_available": true,
+    "detectors_claim_gates_default_off": true,
+    "dump_1_only_not_reachable_default_off": true,
+    "field_dump_sha256_matches_step1": true,
+    "field_shapes_dtypes_steps_match_step1_inventory": true,
+    "focused_tests_passed": true,
+    "full_field_keys_match_step1_npz": true,
+    "invalid_checkpoint_env_fails_before_steps": true,
+    "metadata_checkpoint_disabled": true,
+    "metadata_checkpoint_replay_authority_unavailable": true,
+    "no_checkpoint_artifacts_default_off": true,
+    "operator_tensor_dump_disabled": true,
+    "payload_field_keys_match_step1_inventory": true,
+    "scalar_lines_match_step1": true,
+    "step_core_has_no_p29_branch": true,
+    "update_metric_from_K_has_no_p29_branch": true
+  },
+  "focused_tests": {
+    "command": "./venv/bin/python -m pytest -q tests/test_v22_normal_form_runtime_wiring.py tests/test_p28_flux_curvature_experience_report_contract.py tests/test_p28_l1r_example_report.py",
+    "duration_seconds": 17.91,
+    "log_ref": "outputs/p29/step6-29c-default-off-equivalence-v1/focused_tests.log",
+    "log_sha256": "ce28e8c7006232ef433bccc253ffc022a0590edd64f5404591b78aab5bf3cfb1",
+    "passed_count": 70,
+    "status": "passed"
+  },
+  "generated_at_utc": "2026-05-13T09:47:27Z",
+  "invalid_env_probe": {
+    "command": "RC_P29_NATIVE_C_CHECKPOINT_DUMP=true ./venv/bin/python simulations/active/simulation-v22-cuda.py --headless --headless-steps 1 --nx 16 --ny 16 --storage-mode memory --snapshot-interval 100",
+    "contains_expected_error": true,
+    "headless_done_present": false,
+    "log_ref": "outputs/p29/step6-29c-default-off-equivalence-v1/invalid-env/invalid_dump_true.log",
+    "log_sha256": "a5b295cb7178e62ba6e2584077d7ff0f1405eea1fcef4ba6ccd3f20fb6d4cbdb",
+    "status": "failed_before_steps_as_expected"
+  },
+  "next_step": {
+    "guard": "Step 7 should validate export plus reload in one default-on path before handing back to 29A Step 7 execution.",
+    "recommended_step": "29C Step 7 - Default-On Checkpoint Smoke"
+  },
+  "paper_id": "paper_29c",
+  "purpose": "Audit default-off semantic equivalence after adding native C checkpoint export/reload infrastructure.",
+  "scalar_line_comparison": {
+    "Using device:": {
+      "match": true,
+      "step1": "Using device: cpu",
+      "step6": "Using device: cpu"
+    },
+    "[EVENT]": {
+      "match": true,
+      "step1": "[EVENT] spark_score_mean=7.047275e-02  spark_score_max=8.593605e-01  collapse_score_mean=0.000000e+00  collapse_score_max=0.000000e+00  closure_birth_score=4.867264e-01  closure_sparks_factor=1.000000e+00  closure_mass_factor=8.787739e-01  closure_interval_factor=5.538698e-01  closure_births=1.000000e+00",
+      "step6": "[EVENT] spark_score_mean=7.047275e-02  spark_score_max=8.593605e-01  collapse_score_mean=0.000000e+00  collapse_score_max=0.000000e+00  closure_birth_score=4.867264e-01  closure_sparks_factor=1.000000e+00  closure_mass_factor=8.787739e-01  closure_interval_factor=5.538698e-01  closure_births=1.000000e+00"
+    },
+    "[HEADLESS DONE]": {
+      "match": true,
+      "step1": "[HEADLESS DONE] steps=2  dt=4.693e-04  mass=91.4986  I_mass=8.4871  ids=2",
+      "step6": "[HEADLESS DONE] steps=2  dt=4.693e-04  mass=91.4986  I_mass=8.4871  ids=2"
+    },
+    "[HOOKS]": {
+      "match": true,
+      "step1": "[HOOKS] records=39  steps=2  missing_steps=0",
+      "step6": "[HOOKS] records=39  steps=2  missing_steps=0"
+    },
+    "[NONLOCAL]": {
+      "match": true,
+      "step1": "[NONLOCAL] mode=off  strength=0.050  term_mean=0.000000e+00  term_rms=0.000000e+00",
+      "step6": "[NONLOCAL] mode=off  strength=0.050  term_mean=0.000000e+00  term_rms=0.000000e+00"
+    },
+    "[OPERATOR]": {
+      "match": true,
+      "step1": "[OPERATOR] detK_mean=1.769732e+00  detK_min=3.553032e-01  condK_mean=1.275580e+00  condK_max=3.209255e+00  detg_mean=9.855883e-01  detg_min=9.556789e-01  g_drift_rms=9.343160e-03  deg_detK_frac=0.000000e+00  deg_condK_frac=0.000000e+00  deg_detg_frac=0.000000e+00",
+      "step6": "[OPERATOR] detK_mean=1.769732e+00  detK_min=3.553032e-01  condK_mean=1.275580e+00  condK_max=3.209255e+00  detg_mean=9.855883e-01  detg_min=9.556789e-01  g_drift_rms=9.343160e-03  deg_detK_frac=0.000000e+00  deg_condK_frac=0.000000e+00  deg_detg_frac=0.000000e+00"
+    }
+  },
+  "schema_id": "p29c_step6_default_off_equivalence_summary_v1",
+  "schema_version": "1.0.0",
+  "source_refs": {
+    "runtime_script": "simulations/active/simulation-v22-cuda.py",
+    "step1_freeze": "experiments/configs/p29c_step1_v22_freeze_record_v1.json",
+    "step4_export_summary": "experiments/configs/p29c_step4_read_only_native_c_export_summary_v1.json",
+    "step5_reload_summary": "experiments/configs/p29c_step5_init_field_compatibility_summary_v1.json"
+  },
+  "static_scope_probe": {
+    "checkpoint_code_scope": "env parsing, sidecar/export helpers, telemetry metadata, and headless export hook only",
+    "step_core_has_p29_branch": false,
+    "update_metric_from_K_has_p29_branch": false
+  },
+  "step1_baseline": {
+    "command": "unset RC_P29_NATIVE_C_CHECKPOINT_DUMP RC_READBACK_OPERATOR_TENSOR_DUMP; RC_READBACK_HOOKS=1 RC_READBACK_FIELD_DUMP=1 RC_READBACK_FIELD_DOWNSAMPLE=4 RC_READBACK_FIELD_INTERVAL=1 RC_READBACK_TELEMETRY_BASE_DIR=outputs/p29/step1-29c-v22-freeze-v1/readback-telemetry ./venv/bin/python simulations/active/simulation-v22-cuda.py --headless --headless-steps 2 --nx 64 --ny 64 --seed 2901 --storage-mode memory --snapshot-interval 100 --closure-mode soft --nonlocal-mode off --domain-mode fixed --operator-diagnostics --operator-diagnostics-interval 1",
+    "field_dump_ref": "outputs/p29/step1-29c-v22-freeze-v1/readback-telemetry/simulation-v22-cuda-seed-2901-1778658467-3.fields.npz",
+    "field_dump_sha256": "d6accc86ecb6a2cd769ed12702dfac0ef4fed5c17d779716c08b220a56e9a985",
+    "payload_field_keys": [
+      "post_J_postclamp__J_mag_field",
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_rb_trace_field",
+      "post_core_pre_closure__C_field",
+      "post_core_pre_closure__M_field",
+      "post_core_pre_closure__spark_active_mask_field",
+      "post_core_pre_closure__spark_interface_mask_field",
+      "post_g_postblend__G_frob_field",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "runtime_hash": "93e31a6cb76dcbdddb6098a42f4f900a4bedaa947f9b82631ba868e9ce29fa64"
+  },
+  "step6_default_off_smoke": {
+    "checkpoint_like_files": [],
+    "command_equivalence": "same as Step-1 default-off smoke with checkpoint env absent",
+    "field_dump_ref": "outputs/p29/step6-29c-default-off-equivalence-v1/readback-telemetry/simulation-v22-cuda-seed-2901-1778665392-3.fields.npz",
+    "field_dump_sha256": "d6accc86ecb6a2cd769ed12702dfac0ef4fed5c17d779716c08b220a56e9a985",
+    "full_field_keys": [
+      "post_J_postclamp__J_mag_field",
+      "post_J_postclamp__J_mag_field__steps",
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jx_field__steps",
+      "post_J_postclamp__Jy_field",
+      "post_J_postclamp__Jy_field__steps",
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_grad_trace_field__steps",
+      "post_K_raw__T_rb_trace_field",
+      "post_K_raw__T_rb_trace_field__steps",
+      "post_core_pre_closure__C_field",
+      "post_core_pre_closure__C_field__steps",
+      "post_core_pre_closure__M_field",
+      "post_core_pre_closure__M_field__steps",
+      "post_core_pre_closure__spark_active_mask_field",
+      "post_core_pre_closure__spark_active_mask_field__steps",
+      "post_core_pre_closure__spark_interface_mask_field",
+      "post_core_pre_closure__spark_interface_mask_field__steps",
+      "post_g_postblend__G_frob_field",
+      "post_g_postblend__G_frob_field__steps",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dx_field__steps",
+      "post_gradC__gradC_dy_field",
+      "post_gradC__gradC_dy_field__steps"
+    ],
+    "log_ref": "outputs/p29/step6-29c-default-off-equivalence-v1/default_off_smoke.log",
+    "log_sha256": "f0ba1e9ef64e23bbad51f82f2cdaf137616b9a3779b7032c248caf0eee4ef261",
+    "metadata_probe": {
+      "appendix_c_action_enabled": false,
+      "appendix_c_event_enabled": false,
+      "appendix_c_split_enabled": false,
+      "field_metric_downsample": 4,
+      "headless": true,
+      "operator_tensor_dump_enabled": false,
+      "operator_tensor_l4_availability_hint": "L4_unavailable_operator_tensor_dump_disabled",
+      "p29_native_c_checkpoint_availability_hint": "native_C_checkpoint_unavailable_dump_disabled",
+      "p29_native_c_checkpoint_dump_enabled": false,
+      "p29_native_c_checkpoint_export_enabled": false,
+      "p29_native_c_checkpoint_replay_authority": "unavailable_until_29c_step7_export_reload_validation",
+      "seed": 2901,
+      "sim_script_hash": "7de0077432213a5787449ea293045d48eb487ab07128d189b5337440437e7442",
+      "storage_mode": "memory",
+      "v_guard_claim_gate_enabled": false
+    },
+    "payload_field_keys": [
+      "post_J_postclamp__J_mag_field",
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_rb_trace_field",
+      "post_core_pre_closure__C_field",
+      "post_core_pre_closure__M_field",
+      "post_core_pre_closure__spark_active_mask_field",
+      "post_core_pre_closure__spark_interface_mask_field",
+      "post_g_postblend__G_frob_field",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "status": "passed",
+    "telemetry_jsonl_ref": "outputs/p29/step6-29c-default-off-equivalence-v1/readback-telemetry/simulation-v22-cuda-seed-2901-1778665392-3.jsonl",
+    "telemetry_jsonl_sha256": "35b216123badf034d4429f20cf80eb8daa66d7fefcafc68c4a79de07da46a632"
+  },
+  "step_id": "step_6",
+  "verdict": {
+    "status": "default_off_v22_behavior_semantically_unchanged",
+    "step6_pass": true,
+    "summary": "Default-off v22 behavior remains semantically unchanged after adding native C checkpoint infrastructure. Frozen scalar outputs and field dump hash match Step 1, no checkpoint artifacts are emitted, invalid checkpoint env fails before stepping, and solver core functions contain no P29 branch."
+  }
+}

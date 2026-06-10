@@ -1,0 +1,76 @@
+{
+  "checks": {
+    "runtime_control_logged": true,
+    "source_50ar_loaded": true,
+    "source_50at_checks_passed": true,
+    "source_50at_loaded": true,
+    "tf32_control_classified": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "interpretation_class": "TF32 was not sufficient to explain the branch split.",
+    "next_step": "step50av_backend_axis_or_margin_design_decision_defined_not_run",
+    "overall_class": "tf32_off_does_not_resolve_runtime_stratum",
+    "policy_boundary": {
+      "backend_precision_hypothesis_narrowed_not_closed": true,
+      "device_pinned_probe_surface_only": true,
+      "naturalization_claim_blocked": true,
+      "tf32_hypothesis_rejected_as_sufficient": true,
+      "tf32_hypothesis_sufficient": false
+    },
+    "runtime_control": {
+      "runtime_control_label": "torch_tf32_off_v1",
+      "sim_script_override": "experiments/scripts/p30_torch_tf32_off_simulation_v22_wrapper.py",
+      "torch_tf32_disabled_by_wrapper": true
+    },
+    "same_model_branch_map": true,
+    "source_50ar_model_counts": {
+      "NVIDIA GeForce RTX 3060": {
+        "best_focus_score": 2.1351441990270943,
+        "best_selector_score": 0.01626240055919729,
+        "branch_class": "near_selector_branch_absent",
+        "numeric_near_rows": 0,
+        "row_count": 4,
+        "selector_pool_rows": 0,
+        "strict_selector_rows": 0
+      },
+      "NVIDIA GeForce RTX 5060 Ti": {
+        "best_focus_score": 2.5814243429381336,
+        "best_selector_score": 0.4314568936567406,
+        "branch_class": "near_selector_branch_reproduced",
+        "numeric_near_rows": 4,
+        "row_count": 4,
+        "selector_pool_rows": 40,
+        "strict_selector_rows": 20
+      }
+    },
+    "source_50ar_verdict": "step50ar_gpu_model_stratified_fixed_c0_near_surface_non_promoting",
+    "source_50at_model_counts": {
+      "NVIDIA GeForce RTX 3060": {
+        "best_focus_score": 2.1351441990270943,
+        "best_selector_score": 0.01626240055919729,
+        "branch_class": "near_selector_branch_absent",
+        "numeric_near_rows": 0,
+        "row_count": 2,
+        "selector_pool_rows": 0,
+        "strict_selector_rows": 0
+      },
+      "NVIDIA GeForce RTX 5060 Ti": {
+        "best_focus_score": 2.5814243429381336,
+        "best_selector_score": 0.4314568936567406,
+        "branch_class": "near_selector_branch_reproduced",
+        "numeric_near_rows": 2,
+        "row_count": 2,
+        "selector_pool_rows": 20,
+        "strict_selector_rows": 10
+      }
+    },
+    "source_50at_verdict": "step50at_gpu_model_stratified_fixed_c0_near_surface_non_promoting",
+    "verdict": "step50au_tf32_off_does_not_resolve_runtime_stratum_non_promoting"
+  },
+  "report": "outputs/p30/step50au-tf32-control-classifier-v1/p30_step50au_tf32_control_classifier_report.md",
+  "schema_name": "P30Step50AUTF32ControlClassifierConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step50au-tf32-control-classifier-v1/p30_step50au_tf32_control_classifier_summary.json",
+  "verdict": "step50au_tf32_off_does_not_resolve_runtime_stratum_non_promoting"
+}

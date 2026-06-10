@@ -1,0 +1,218 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_stage_rows_schema_v1",
+  "title": "p24_stage_rows_schema_v1",
+  "description": "Schema for P24 stage rows with canonicalized rule ids, reason codes, provenance, and window/checkpoint ids.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "generated_at_utc",
+    "rows"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p24_stage_rows_schema_v1"
+    },
+    "policy_id": {
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "campaign_id",
+          "stage_id",
+          "startup_context",
+          "stage_status",
+          "window_id",
+          "checkpoint_id",
+          "triggered_pass_rule_ids",
+          "triggered_downgrade_rule_ids",
+          "triggered_insufficient_evidence_rule_ids",
+          "triggered_reason_codes",
+          "required_upstream_fields_present_flag",
+          "rerun_stability_check_passed_flag",
+          "canonicalization_profile_id",
+          "comparator_package_id",
+          "comparator_family_ids_present",
+          "comparator_match_group_id",
+          "comparator_delta_ref",
+          "comparator_minimum_set_satisfied_flag",
+          "expansion_wave_id",
+          "expansion_step_index",
+          "expansion_action",
+          "branch_status",
+          "search_budget_profile_id",
+          "inside_prior_band_flag",
+          "prior_band_exit_reason_code",
+          "prior_source_ids",
+          "stage_input_provenance",
+          "stage_row_digest"
+        ],
+        "properties": {
+          "campaign_id": {"type": "string"},
+          "stage_id": {
+            "type": "string",
+            "enum": [
+              "A_growth",
+              "B_maturation",
+              "C_differentiation",
+              "D_bifurcation_activation",
+              "E_redistribution_outcome",
+              "F_strong_persistence_autonomy"
+            ]
+          },
+          "startup_context": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "startup_packet_hash",
+              "selected_tier",
+              "selected_prior_registry_policy_id",
+              "selected_prior_band",
+              "selected_comparator_package_id",
+              "selected_window_profile",
+              "selected_checkpoint_profile",
+              "policy_bundle_hash"
+            ],
+            "properties": {
+              "startup_packet_hash": {"type": "string"},
+              "selected_tier": {"type": "string"},
+              "selected_prior_registry_policy_id": {"type": "string"},
+              "selected_prior_band": {"type": "string"},
+              "selected_comparator_package_id": {"type": "string"},
+              "selected_window_profile": {"type": "string"},
+              "selected_checkpoint_profile": {"type": "string"},
+              "policy_bundle_hash": {"type": "string"}
+            }
+          },
+          "stage_status": {
+            "type": "string",
+            "enum": ["pass", "downgrade", "insufficient_evidence", "blocked"]
+          },
+          "window_id": {
+            "type": "string",
+            "enum": [
+              "growth_window",
+              "maturation_window",
+              "differentiation_window",
+              "bifurcation_onset_window",
+              "redistribution_window",
+              "persistence_window"
+            ]
+          },
+          "checkpoint_id": {
+            "type": "string",
+            "enum": [
+              "pre_growth",
+              "mature_parent",
+              "pre_bifurcation",
+              "immediate_post_bifurcation",
+              "late_redistribution",
+              "persistence_tail"
+            ]
+          },
+          "triggered_pass_rule_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "triggered_downgrade_rule_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "triggered_insufficient_evidence_rule_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "triggered_reason_codes": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "required_upstream_fields_present_flag": {"type": "boolean"},
+          "rerun_stability_check_passed_flag": {"type": "boolean"},
+          "canonicalization_profile_id": {"type": "string"},
+          "comparator_package_id": {"type": "string"},
+          "comparator_family_ids_present": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "baseline_neutral",
+                "neighbor_failure",
+                "adapt_pair",
+                "candidate_vs_near_miss"
+              ]
+            }
+          },
+          "comparator_match_group_id": {"type": "string"},
+          "comparator_delta_ref": {"type": "string"},
+          "comparator_minimum_set_satisfied_flag": {"type": "boolean"},
+          "expansion_wave_id": {"type": "string"},
+          "expansion_step_index": {"type": "integer"},
+          "expansion_action": {
+            "type": "string",
+            "enum": [
+              "widen_local",
+              "deepen_current_band",
+              "rollback_prior_band",
+              "freeze_band_for_deep_study",
+              "close_branch_exhausted"
+            ]
+          },
+          "branch_status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "rollback_pending",
+              "band_frozen_for_deepening",
+              "branch_exhausted"
+            ]
+          },
+          "search_budget_profile_id": {"type": "string"},
+          "inside_prior_band_flag": {"type": "boolean"},
+          "prior_band_exit_reason_code": {"type": "string"},
+          "prior_source_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "stage_metrics_canonical": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "stage_input_provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source_artifacts", "source_fields_used", "policy_ids"],
+            "properties": {
+              "source_artifacts": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "source_fields_used": {
+                "type": "array",
+                "items": {"type": "string"}
+              },
+              "policy_ids": {
+                "type": "array",
+                "items": {"type": "string"}
+              }
+            }
+          },
+          "policy_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "stage_row_digest": {"type": "string"}
+        }
+      }
+    }
+  }
+}

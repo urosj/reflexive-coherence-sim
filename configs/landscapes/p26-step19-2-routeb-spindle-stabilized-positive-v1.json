@@ -1,0 +1,169 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26 Step19.2 RouteB Spindle Stabilized Positive v1",
+    "author": "Paper-26 Step-19.2 geometry-only positive-stability test",
+    "date": "2026-05-04",
+    "description": "Stabilized positive seed for Step 19.2. It preserves the two-daughter Route-B-like geometry while broadening daughter supports, strengthening anchors, and softening the central separatrix to improve fixed-detector legibility across stochastic replicates.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "geometry": {
+    "distance_mode": "euclidean",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "overwrite",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "carrier_support",
+      "parent": null,
+      "center": [0.5, 0.5],
+      "radius": 0.49,
+      "coherence": 0.34
+    },
+    {
+      "type": "ridge",
+      "name": "outer_boundary",
+      "parent": "carrier_support",
+      "ridge_type": "boundary",
+      "inner_radius": 0.49,
+      "outer_radius": 0.5,
+      "interior_coherence": 0.34,
+      "exterior_coherence": 0.08
+    },
+    {
+      "type": "basin",
+      "name": "parent_spindle_shell",
+      "parent": "carrier_support",
+      "center": [0.5, 0.5],
+      "radius": 0.265,
+      "coherence": 0.6
+    },
+    {
+      "type": "ridge",
+      "name": "vertical_confinement_shell",
+      "parent": "parent_spindle_shell",
+      "ridge_type": "internal",
+      "inner_radius": 0.265,
+      "outer_radius": 0.335,
+      "interior_coherence": 0.6,
+      "exterior_coherence": 0.24,
+      "shape_mode": "elliptic",
+      "anisotropy_ratio": 2.15,
+      "orientation_deg": 0.0,
+      "angular_modulation_amplitude": 0.14,
+      "angular_modulation_phase_deg": 90.0
+    },
+    {
+      "type": "basin",
+      "name": "left_daughter_support",
+      "parent": "parent_spindle_shell",
+      "center": [0.372, 0.5],
+      "radius": 0.125,
+      "coherence": 0.9
+    },
+    {
+      "type": "basin",
+      "name": "right_daughter_support",
+      "parent": "parent_spindle_shell",
+      "center": [0.628, 0.5],
+      "radius": 0.125,
+      "coherence": 0.9
+    },
+    {
+      "type": "basin",
+      "name": "left_reservoir",
+      "parent": "carrier_support",
+      "center": [0.17, 0.5],
+      "radius": 0.07,
+      "coherence": 0.48
+    },
+    {
+      "type": "basin",
+      "name": "right_reservoir",
+      "parent": "carrier_support",
+      "center": [0.83, 0.5],
+      "radius": 0.07,
+      "coherence": 0.48
+    },
+    {
+      "type": "valley",
+      "name": "central_soft_separatrix",
+      "from": "left_daughter_support",
+      "to": "right_daughter_support",
+      "path_type": "straight",
+      "width": 0.032,
+      "coherence": 0.32
+    },
+    {
+      "type": "valley",
+      "name": "upper_relief_band",
+      "from": "left_daughter_support",
+      "to": "right_daughter_support",
+      "path_type": "polyline",
+      "control_points": [[0.5, 0.382]],
+      "width": 0.02,
+      "coherence": 0.24
+    },
+    {
+      "type": "valley",
+      "name": "lower_relief_band",
+      "from": "left_daughter_support",
+      "to": "right_daughter_support",
+      "path_type": "polyline",
+      "control_points": [[0.5, 0.618]],
+      "width": 0.02,
+      "coherence": 0.24
+    },
+    {
+      "type": "basin",
+      "name": "left_daughter_anchor",
+      "parent": "left_daughter_support",
+      "center": [0.355, 0.5],
+      "radius": 0.068,
+      "coherence": 0.98
+    },
+    {
+      "type": "basin",
+      "name": "right_daughter_anchor",
+      "parent": "right_daughter_support",
+      "center": [0.645, 0.5],
+      "radius": 0.068,
+      "coherence": 0.98
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_id": "p24_candidate_vs_nearby_miss_minimum_schema_v1",
+  "policy_id": "p24_candidate_vs_nearby_miss_minimum_v1",
+  "purpose": "Minimum candidate-vs-nearby-miss fixture with failure context retention for methodology-grade reuse.",
+  "intent": [
+    "Ensure near-miss rows retain stage/failure context, expansion context, and evidence root.",
+    "Provide a schema-validation fixture before runner implementation.",
+    "Prevent weak near-miss retention that cannot teach branch-control decisions."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Near-miss rows are only useful if they capture why they failed and where in search context the failure happened.",
+    "how_to_use": "Validate this payload against `p24_candidate_vs_nearby_miss_rows_schema_v1.json` and mirror the same fields in campaign outputs.",
+    "what_not_to_do": "Do not store near-miss rows without reason codes, expansion context, and evidence root."
+  },
+  "rows": [
+    {
+      "campaign_id": "p24_example_campaign",
+      "comparator_package_id": "p24_cmp_pkg_example_v1",
+      "stage_id": "E_redistribution_outcome",
+      "window_id": "redistribution_window",
+      "checkpoint_id": "late_redistribution",
+      "candidate_id": "cell1_execute_candidate",
+      "near_miss_id": "cell1_execute_near_miss_01",
+      "near_miss_stage_status": "downgrade",
+      "near_miss_triggered_reason_codes": [
+        "E_COLLAPSE_OR_FRAGMENTATION"
+      ],
+      "nearest_success_candidate_id_or_none": "cell1_execute_candidate",
+      "comparator_family": "candidate_vs_near_miss",
+      "match_group_id": "cmp_group_e_redistribution",
+      "delta_metrics": {
+        "post_split_support_retained_fraction_delta": 0.19,
+        "redistribution_window_observed_steps_delta": 0
+      },
+      "delta_note": "near-miss collapsed under redistribution gate while candidate retained daughter-supported redistribution behavior.",
+      "parity_checks": {
+        "same_startup_packet_check_passed": true,
+        "same_tier_check_passed": true,
+        "same_policy_bundle_check_passed": true,
+        "same_window_checkpoint_profile_check_passed": true,
+        "allowed_differences_only_flag": true
+      },
+      "expansion_wave_id": "wave_002",
+      "branch_status": "band_frozen_for_deepening",
+      "search_budget_profile_id": "p24_search_budget_profile_v1",
+      "evidence_root": "outputs/p24/example-near-miss-root",
+      "row_digest": "candidate_near_miss_digest_001"
+    }
+  ]
+}

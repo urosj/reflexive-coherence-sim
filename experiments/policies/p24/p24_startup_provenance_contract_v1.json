@@ -1,0 +1,46 @@
+{
+  "schema_id": "p24_startup_provenance_contract_schema_v1",
+  "policy_id": "p24_startup_provenance_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Pin startup lineage and preflight evidence so downstream stages cannot outrun provenance discipline.",
+  "intent": [
+    "Require a campaign startup snapshot artifact per run.",
+    "Require startup hash and policy bundle lineage in emitted outputs.",
+    "Require explicit preflight error/warning emission for fail-closed reproducibility."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Stage runners can look correct while silently drifting from startup assumptions; startup snapshots prevent that drift.",
+    "how_to_use": "Emit `p24_campaign_startup_packet_v1.json` before evaluating stage gates and carry its hash into row/manifest surfaces.",
+    "what_not_to_do": "Do not run stages from ad hoc startup inputs that are not emitted as campaign artifacts."
+  },
+  "contract": {
+    "required_output_file": "p24_campaign_startup_packet_v1.json",
+    "required_startup_snapshot_fields": [
+      "campaign_id",
+      "mode",
+      "authoritativeness",
+      "campaign_conversion_required",
+      "startup_packet",
+      "startup_packet_hash",
+      "lineage_summary",
+      "preflight_errors",
+      "preflight_warnings"
+    ],
+    "lineage_summary_required_fields": [
+      "selected_tier",
+      "selected_prior_band",
+      "selected_prior_registry_policy_id",
+      "selected_comparator_package_id",
+      "selected_window_profile",
+      "selected_checkpoint_profile",
+      "selected_search_budget_profile_id",
+      "policy_bundle_hash"
+    ],
+    "preflight_fail_closed_required": true,
+    "default_startup_tier_for_full_campaigns": "extended"
+  }
+}

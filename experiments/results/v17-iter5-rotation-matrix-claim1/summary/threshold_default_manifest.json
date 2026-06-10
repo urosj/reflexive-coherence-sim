@@ -1,0 +1,66 @@
+{
+  "thresholds": {
+    "OCR_active_min": 0.05,
+    "FRG_min": 0.005,
+    "FRG1_min": 0.005,
+    "FRG2_min": 0.005,
+    "FRG_saturation_ratio_min": 0.6,
+    "ALI_redundant_min": 0.9,
+    "LCE_auc_min": 0.01,
+    "DeltaRLI_auc_abs_min": 0.01,
+    "seed_var_max": 0.1
+  },
+  "canonical_presets_10A": {
+    "seed_only": "--rotation-mode seed_only --rot-seed-kind ring --rot-seed-center auto_com --rot-seed-strength 1.0 --rot-seed-radius 0.32 --rot-seed-width 0.03",
+    "warmup_vortex": "--rotation-mode warmup_vortex --rot-warmup-steps 200 --rot-warmup-ramp 20 --rot-warmup-decay 20 --rot-cap-speed auto --rot-omega 0.5 --rot-sigma 0.05",
+    "reflexive_gradC": "--rotation-mode reflexive_gradC --rot-cap-speed auto --rot-omega 0.5 --rot-sigma 0.05",
+    "reflexive_J2_memory": "--rotation-mode reflexive_J2_memory --rot-cap-speed auto --rot-omega 0.5 --rot-sigma 0.05 --rot-memory-gamma 0.05"
+  },
+  "rotation_defaults_from_sidecar": {
+    "cap_speed_mode": "auto",
+    "cap_speed_used": null,
+    "cap_speed_used_max": null,
+    "cap_speed_used_median": null,
+    "cap_speed_used_min": null,
+    "dt": 0.00624999999998698,
+    "dt_hash": "37dc7e2180c26fc831d00dfd9085e9399223dcb65e7dc8af2db92b4b90bc7ea8",
+    "dt_max": 0.00624999999998698,
+    "dt_mean": 0.00624999999998698,
+    "dt_min": 0.00624999999998698,
+    "dt_policy": "fixed",
+    "dx": 0.1,
+    "dy": 0.1,
+    "memory_gamma": null,
+    "omega": 0.5,
+    "sigma": 0.05,
+    "sigma_px": 0.5,
+    "warmup_decay": 0,
+    "warmup_ramp": 0,
+    "warmup_steps": 0
+  },
+  "rotation_audits_from_sidecar": {
+    "eps_warmup": 0.016666666666666666,
+    "rot_cfl_fail": 0.5,
+    "rot_cfl_warn": 0.25,
+    "theta_rot_med_thresh": 0.5,
+    "theta_rot_q90_thresh": 1.0
+  },
+  "referenced_rotation_sidecars": [
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-1/baseline-off/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-1/r1a-seed-canonical/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-1/r1a-seed-stronger/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-1/r1b-warmup120-omega0.5/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-1/r1b-warmup60-omega0.5/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-1/r2-reflexive_J2-omega0.5-sigma0.05/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-1/r2-reflexive_gradC-omega0.5-sigma0.05/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-1/r2b-j2mem-omega0.5-sigma0.05-gamma0.05/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-4/baseline-off/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-4/r1a-seed-canonical/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-4/r1a-seed-stronger/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-4/r1b-warmup120-omega0.5/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-4/r1b-warmup60-omega0.5/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-4/r2-reflexive_J2-omega0.5-sigma0.05/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-4/r2-reflexive_gradC-omega0.5-sigma0.05/simulation-v17-cuda/seed-1/rb/rotation_config.json",
+    "outputs/v17-iter5-rotation-matrix-claim1/runs/cell-4/r2b-j2mem-omega0.5-sigma0.05-gamma0.05/simulation-v17-cuda/seed-1/rb/rotation_config.json"
+  ]
+}

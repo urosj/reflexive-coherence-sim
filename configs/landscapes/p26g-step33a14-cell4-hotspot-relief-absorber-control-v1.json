@@ -1,0 +1,41 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "P26G Step 33A14 Cell-4 Hotspot Relief Absorber Control v1",
+    "author": "Paper-26G Step-33A retained multi-component control search",
+    "date": "2026-05-09",
+    "description": "Follow-up to A9/A13 telemetry. A9 preserved relief and nominal stability but leaked under +5 percent pressure. Runtime telemetry localized the first +5 split in seeds 2701 and 2702 to the same tiny support pair around normalized coordinate (0.58, 0.30). A14 keeps the A9 mechanism and adds a small local pressure-relief absorber at that hotspot rather than changing global shell or component structure.",
+    "domain": "2d"
+  },
+  "params": {"lambda_C": 1.0, "xi_C": 1.5, "zeta_C": 0.8, "kappa_C": 1.0, "dt": 0.001},
+  "geometry": {"distance_mode": "euclidean", "period_x": 1.0, "period_y": 1.0},
+  "potential": {"type": "double_well", "params": {"a": 1.0, "b": 1.2}, "compile_policy": {"profile_transform": "none"}},
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {"mode": "clamp", "min": 0.0, "max": 1.0},
+    "mass_normalization": {"mode": "none"}
+  },
+  "initial_flux": {"enabled": false, "direction": "none", "magnitude": 0.0, "channels": []},
+  "primitives": [
+    {"type": "basin", "name": "cell4_hotspot_relief_carrier", "parent": null, "center": [0.5, 0.5], "radius": 0.365, "coherence": 0.742},
+    {"type": "ridge", "name": "compliant_outer_cell_membrane", "parent": "cell4_hotspot_relief_carrier", "ridge_type": "boundary", "inner_radius": 0.365, "outer_radius": 0.405, "interior_coherence": 0.742, "exterior_coherence": 0.19, "shape_mode": "elliptic", "anisotropy_ratio": 1.015, "orientation_deg": 12.0, "angular_modulation_amplitude": 0.0, "angular_modulation_phase_deg": 0.0},
+    {"type": "basin", "name": "central_nucleus_identity_core", "parent": "cell4_hotspot_relief_carrier", "center": [0.5, 0.505], "radius": 0.104, "coherence": 0.824},
+    {"type": "ridge", "name": "central_hard_nuclear_membrane", "parent": "central_nucleus_identity_core", "ridge_type": "boundary", "inner_radius": 0.104, "outer_radius": 0.134, "interior_coherence": 0.98, "exterior_coherence": 0.82, "shape_mode": "elliptic", "anisotropy_ratio": 1.002, "orientation_deg": 0.0, "angular_modulation_amplitude": 0.0, "angular_modulation_phase_deg": 0.0},
+    {"type": "ridge", "name": "central_restored_perinuclear_buffer", "parent": "central_nucleus_identity_core", "ridge_type": "internal", "inner_radius": 0.134, "outer_radius": 0.215, "interior_coherence": 0.82, "exterior_coherence": 0.78, "shape_mode": "elliptic", "anisotropy_ratio": 1.002, "orientation_deg": 0.0, "angular_modulation_amplitude": 0.0, "angular_modulation_phase_deg": 0.0},
+    {"type": "ridge", "name": "shared_circularized_cytoplasmic_pressure_shell", "parent": "cell4_hotspot_relief_carrier", "ridge_type": "internal", "inner_radius": 0.215, "outer_radius": 0.335, "interior_coherence": 0.772, "exterior_coherence": 0.728, "shape_mode": "elliptic", "anisotropy_ratio": 1.0, "orientation_deg": 0.0, "angular_modulation_amplitude": 0.0, "angular_modulation_phase_deg": 0.0},
+    {"type": "ridge", "name": "shared_outer_pressure_compliance_sheath", "parent": "cell4_hotspot_relief_carrier", "ridge_type": "internal", "inner_radius": 0.335, "outer_radius": 0.385, "interior_coherence": 0.728, "exterior_coherence": 0.688, "shape_mode": "elliptic", "anisotropy_ratio": 1.006, "orientation_deg": 20.0, "angular_modulation_amplitude": 0.0, "angular_modulation_phase_deg": 0.0},
+    {"type": "basin", "name": "buffered_component_west", "parent": "cell4_hotspot_relief_carrier", "center": [0.35, 0.435], "radius": 0.04, "coherence": 0.764},
+    {"type": "ridge", "name": "component_west_hard_membrane", "parent": "buffered_component_west", "ridge_type": "boundary", "inner_radius": 0.04, "outer_radius": 0.06, "interior_coherence": 0.86, "exterior_coherence": 0.76, "shape_mode": "elliptic", "anisotropy_ratio": 1.0, "orientation_deg": 0.0, "angular_modulation_amplitude": 0.0, "angular_modulation_phase_deg": 0.0},
+    {"type": "ridge", "name": "component_west_restored_buffer", "parent": "buffered_component_west", "ridge_type": "internal", "inner_radius": 0.06, "outer_radius": 0.098, "interior_coherence": 0.76, "exterior_coherence": 0.732, "shape_mode": "elliptic", "anisotropy_ratio": 1.0, "orientation_deg": 0.0, "angular_modulation_amplitude": 0.0, "angular_modulation_phase_deg": 0.0},
+    {"type": "basin", "name": "component_west_internal_absorber", "parent": "buffered_component_west", "center": [0.35, 0.435], "radius": 0.021, "coherence": 0.66},
+    {"type": "basin", "name": "buffered_component_east", "parent": "cell4_hotspot_relief_carrier", "center": [0.635, 0.42], "radius": 0.04, "coherence": 0.764},
+    {"type": "ridge", "name": "component_east_hard_membrane", "parent": "buffered_component_east", "ridge_type": "boundary", "inner_radius": 0.04, "outer_radius": 0.06, "interior_coherence": 0.86, "exterior_coherence": 0.76, "shape_mode": "elliptic", "anisotropy_ratio": 1.0, "orientation_deg": 0.0, "angular_modulation_amplitude": 0.0, "angular_modulation_phase_deg": 0.0},
+    {"type": "ridge", "name": "component_east_restored_buffer", "parent": "buffered_component_east", "ridge_type": "internal", "inner_radius": 0.06, "outer_radius": 0.098, "interior_coherence": 0.76, "exterior_coherence": 0.732, "shape_mode": "elliptic", "anisotropy_ratio": 1.0, "orientation_deg": 0.0, "angular_modulation_amplitude": 0.0, "angular_modulation_phase_deg": 0.0},
+    {"type": "basin", "name": "component_east_internal_absorber", "parent": "buffered_component_east", "center": [0.635, 0.42], "radius": 0.021, "coherence": 0.66},
+    {"type": "basin", "name": "buffered_component_north", "parent": "cell4_hotspot_relief_carrier", "center": [0.575, 0.665], "radius": 0.04, "coherence": 0.764},
+    {"type": "ridge", "name": "component_north_hard_membrane", "parent": "buffered_component_north", "ridge_type": "boundary", "inner_radius": 0.04, "outer_radius": 0.06, "interior_coherence": 0.86, "exterior_coherence": 0.76, "shape_mode": "elliptic", "anisotropy_ratio": 1.0, "orientation_deg": 0.0, "angular_modulation_amplitude": 0.0, "angular_modulation_phase_deg": 0.0},
+    {"type": "ridge", "name": "component_north_restored_buffer", "parent": "buffered_component_north", "ridge_type": "internal", "inner_radius": 0.06, "outer_radius": 0.098, "interior_coherence": 0.76, "exterior_coherence": 0.732, "shape_mode": "elliptic", "anisotropy_ratio": 1.0, "orientation_deg": 0.0, "angular_modulation_amplitude": 0.0, "angular_modulation_phase_deg": 0.0},
+    {"type": "basin", "name": "component_north_internal_absorber", "parent": "buffered_component_north", "center": [0.575, 0.665], "radius": 0.021, "coherence": 0.66},
+    {"type": "basin", "name": "localized_pressure_relief_hotspot_absorber", "parent": "cell4_hotspot_relief_carrier", "center": [0.58, 0.303], "radius": 0.018, "coherence": 0.64}
+  ]
+}

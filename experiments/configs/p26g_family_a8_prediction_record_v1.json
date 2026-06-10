@@ -1,0 +1,66 @@
+{
+  "schema_name": "P26GFamilyA8PredictionRecord",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_29h",
+  "record_id": "p26g_family_a8_prediction_record_v1",
+  "purpose": "Define the A8 true-basin buffered-relief candidate from the A5/A6/A7 nonlinear robustness boundary.",
+  "derivation_inputs": {
+    "a5_summary_ref": "experiments/configs/p26g_family_a5_positive_robustness_screen_summary_v1.json",
+    "a6_summary_ref": "experiments/configs/p26g_family_a6_positive_robustness_screen_summary_v1.json",
+    "a7_summary_ref": "experiments/configs/p26g_family_a7_positive_robustness_summary_v1.json",
+    "retrospective_ref": "experiments/papers/26E-RetrospectiveAndPositioningForPDE-RCGeometry.md"
+  },
+  "observed_pressure": {
+    "a5": "A5 relief protected the -2.5% negative-loading edge across seeds but lost +5% seed 2703 action/split eligibility.",
+    "a6": "A6 restored +5% seed 2703 but lost -2.5% seed 2702.",
+    "a7": "A7 midpoint passed targeted edges but failed the full screen at -2.5% seed 2703 and +5% seed 2702.",
+    "inference": "The response basin is not monotonic in relief width/coherence. A viable next seed needs a second local stabilizer instead of another one-dimensional relief interpolation."
+  },
+  "candidate": {
+    "candidate_id": "a8_true_basin_buffered_relief",
+    "source_ref": "configs/landscapes/p26g-family-a8-true-basin-buffered-relief-routeb-positive-v1.json",
+    "parent": "a5_anchor_relief_window",
+    "kept_from_parent": {
+      "relief_band_width": 0.0195,
+      "relief_band_coherence": 0.235,
+      "central_soft_separatrix_width": 0.036,
+      "central_soft_separatrix_coherence": 0.34
+    },
+    "added_local_stabilizers": [
+      {
+        "name": "left_inner_daughter_buffer",
+        "center": [0.424, 0.5],
+        "radius": 0.034,
+        "coherence": 0.955
+      },
+      {
+        "name": "right_inner_daughter_buffer",
+        "center": [0.576, 0.5],
+        "radius": 0.034,
+        "coherence": 0.955
+      }
+    ],
+    "forbidden_changes": [
+      "no central bridge escalation",
+      "no parent-shell mass increase",
+      "no global support widening",
+      "no solver change",
+      "no detector threshold change",
+      "no Paper-25 gate change"
+    ]
+  },
+  "prediction": {
+    "primary_expected_effect": "Preserve A5 negative-loading persistence while adding local action/split seedability buffers near the daughter anchor shoulders.",
+    "one_seed_probe_seed": 2703,
+    "one_seed_probe_reason": "Seed 2703 exercises both the A5 +5% action/split dropout and the A7 -2.5% dropout.",
+    "probe_acceptance": "For seed 2703, all three perturbations (-2.5%, baseline, +5%) should have nonzero event/action/split fractions at 600 steps.",
+    "step30_boundary": "Even if the one-seed probe passes, A8 must still pass the full positive-only screen and then retained-control Step-30 validation before any Step-31 refresh is justified."
+  },
+  "scope_boundary": {
+    "positive_lane_only_initial_probe": true,
+    "detector_or_solver_changed": false,
+    "claim_upgrade_allowed": false,
+    "step30_pass_claimable_from_29h_alone": false
+  }
+}

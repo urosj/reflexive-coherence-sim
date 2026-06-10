@@ -1,0 +1,634 @@
+{
+  "schema_id": "p28_step40_l4_l3a_target_rerun_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_40",
+  "generated_at_utc": "2026-05-11T11:17:02Z",
+  "purpose": "Rerun the strongest Step-35 L3a target with 28C tensor telemetry and test L4 prototype signal on authored regions.",
+  "source_refs": {
+    "campaign_manifest": "outputs/p28/step40-l4-l3a-target-rerun-v1/campaign_manifest.json",
+    "landscape": "configs/landscapes/cell-4-stable-withtransit.json",
+    "step35_l3a_report_layer": "experiments/configs/p28_step35_l3a_report_layer_decision_v1.json",
+    "step39_l4_validation": "experiments/configs/p28_step39_l4_prototype_validation_summary_v1.json"
+  },
+  "target_scope": {
+    "source_family": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+    "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+    "seeds": [
+      2701,
+      2702,
+      2703
+    ],
+    "regions": [
+      "east_organelle_pressure_baffle",
+      "east_organelle_moderate_membrane"
+    ],
+    "claim_scope": "non_promoting_l4_target_rerun"
+  },
+  "checks": {
+    "run_count_is_three": true,
+    "all_runs_passed": true,
+    "tensor_fields_present_all_runs": true,
+    "authored_target_regions_present": true,
+    "post_K_raw_has_authored_region_support": true,
+    "rb_term_has_authored_region_support": true,
+    "post_g_postblend_not_promoted": true,
+    "report_layer_not_promoted": true
+  },
+  "aggregate": {
+    "post_K_raw": {
+      "east_organelle_pressure_baffle": {
+        "seed_count": 3,
+        "pass_count": 3,
+        "real_minus_max_null_delta": {
+          "n": 3,
+          "mean": 0.16658941989722695,
+          "min": 0.16525431877946617,
+          "max": 0.16748300651919668
+        },
+        "real_minus_rotated_null_delta": {
+          "n": 3,
+          "mean": 0.16658941989722695,
+          "min": 0.16525431877946617,
+          "max": 0.16748300651919668
+        },
+        "real_alignment_mean": {
+          "n": 3,
+          "mean": 0.7816168483933326,
+          "min": 0.7810476252149846,
+          "max": 0.7819146509053218
+        }
+      },
+      "east_organelle_moderate_membrane": {
+        "seed_count": 3,
+        "pass_count": 3,
+        "real_minus_max_null_delta": {
+          "n": 3,
+          "mean": 0.20673327907299474,
+          "min": 0.20257693018412415,
+          "max": 0.2092927553001317
+        },
+        "real_minus_rotated_null_delta": {
+          "n": 3,
+          "mean": 0.20673327907299474,
+          "min": 0.20257693018412415,
+          "max": 0.2092927553001317
+        },
+        "real_alignment_mean": {
+          "n": 3,
+          "mean": 0.7931360408557674,
+          "min": 0.7907002139770261,
+          "max": 0.7949287587593185
+        }
+      }
+    },
+    "post_K_raw__rb_term": {
+      "east_organelle_pressure_baffle": {
+        "seed_count": 3,
+        "pass_count": 3,
+        "real_minus_max_null_delta": {
+          "n": 3,
+          "mean": 0.7007687450321819,
+          "min": 0.6937797291990104,
+          "max": 0.7119190218012841
+        },
+        "real_minus_rotated_null_delta": {
+          "n": 3,
+          "mean": 0.9851355079755572,
+          "min": 0.9844172766887263,
+          "max": 0.9859187161152694
+        },
+        "real_alignment_mean": {
+          "n": 3,
+          "mean": 0.9925670496745767,
+          "min": 0.9922079702926764,
+          "max": 0.9929585744969767
+        }
+      },
+      "east_organelle_moderate_membrane": {
+        "seed_count": 3,
+        "pass_count": 3,
+        "real_minus_max_null_delta": {
+          "n": 3,
+          "mean": 0.6590560365708478,
+          "min": 0.6496585569360372,
+          "max": 0.6721762616885162
+        },
+        "real_minus_rotated_null_delta": {
+          "n": 3,
+          "mean": 0.9823964455647197,
+          "min": 0.9805357415621396,
+          "max": 0.9844587184869099
+        },
+        "real_alignment_mean": {
+          "n": 3,
+          "mean": 0.9911977050671615,
+          "min": 0.9902672354732356,
+          "max": 0.9922290397881708
+        }
+      }
+    },
+    "post_g_postblend": {
+      "east_organelle_pressure_baffle": {
+        "seed_count": 3,
+        "pass_count": 0,
+        "real_minus_max_null_delta": {
+          "n": 3,
+          "mean": -0.05834692541321825,
+          "min": -0.060461029130946975,
+          "max": -0.05530488324169147
+        },
+        "real_minus_rotated_null_delta": {
+          "n": 3,
+          "mean": -0.05834692541321825,
+          "min": -0.060461029130946975,
+          "max": -0.05530488324169147
+        },
+        "real_alignment_mean": {
+          "n": 3,
+          "mean": 0.6762048458197985,
+          "min": 0.6751211657304965,
+          "max": 0.6777615163886301
+        }
+      },
+      "east_organelle_moderate_membrane": {
+        "seed_count": 3,
+        "pass_count": 0,
+        "real_minus_max_null_delta": {
+          "n": 3,
+          "mean": -0.05708153262708312,
+          "min": -0.058470290644296874,
+          "max": -0.055757473683820113
+        },
+        "real_minus_rotated_null_delta": {
+          "n": 3,
+          "mean": -0.05708153262708312,
+          "min": -0.058470290644296874,
+          "max": -0.055757473683820113
+        },
+        "real_alignment_mean": {
+          "n": 3,
+          "mean": 0.6771888325033831,
+          "min": 0.6764537901347695,
+          "max": 0.6778794254775705
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701",
+      "seed": 2701,
+      "field_dump": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778497726-457974.fields.npz",
+      "field_dump_sha256": "sha256:6752fe29e3fcf8a7482a91a5af88615f1ed193be7f1ec87cb931cd1be5ef0cb7",
+      "stage_results": {
+        "post_K_raw": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 70,
+              "real_alignment_mean": 0.7819146509053218,
+              "null_alignment_means": {
+                "rotated_flux": 0.6148837165123038,
+                "spatial_roll_flux": 1.0659900753344932e-16,
+                "step_roll_flux": 0.3744277084381181
+              },
+              "max_null_alignment_mean": 0.6148837165123038,
+              "real_minus_max_null_delta": 0.16703093439301797,
+              "real_minus_rotated_null_delta": 0.16703093439301797,
+              "passes_first_controls": true
+            },
+            "east_organelle_moderate_membrane": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 86,
+              "real_alignment_mean": 0.7907002139770261,
+              "null_alignment_means": {
+                "rotated_flux": 0.5881232837929019,
+                "spatial_roll_flux": 4.0533927247625813e-16,
+                "step_roll_flux": 0.38570355117775346
+              },
+              "max_null_alignment_mean": 0.5881232837929019,
+              "real_minus_max_null_delta": 0.20257693018412415,
+              "real_minus_rotated_null_delta": 0.20257693018412415,
+              "passes_first_controls": true
+            }
+          }
+        },
+        "post_K_raw__rb_term": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 70,
+              "real_alignment_mean": 0.9929585744969767,
+              "null_alignment_means": {
+                "rotated_flux": 0.007039858381707242,
+                "spatial_roll_flux": 5.4697478775677844e-18,
+                "step_roll_flux": 0.28103955269569264
+              },
+              "max_null_alignment_mean": 0.28103955269569264,
+              "real_minus_max_null_delta": 0.7119190218012841,
+              "real_minus_rotated_null_delta": 0.9859187161152694,
+              "passes_first_controls": true
+            },
+            "east_organelle_moderate_membrane": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 86,
+              "real_alignment_mean": 0.9922290397881708,
+              "null_alignment_means": {
+                "rotated_flux": 0.007770321301260819,
+                "spatial_roll_flux": 1.2839264794433392e-17,
+                "step_roll_flux": 0.3200527780996546
+              },
+              "max_null_alignment_mean": 0.3200527780996546,
+              "real_minus_max_null_delta": 0.6721762616885162,
+              "real_minus_rotated_null_delta": 0.9844587184869099,
+              "passes_first_controls": true
+            }
+          }
+        },
+        "post_g_postblend": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 70,
+              "real_alignment_mean": 0.6751211657304965,
+              "null_alignment_means": {
+                "rotated_flux": 0.7355821948614435,
+                "spatial_roll_flux": 1.1303636493968946e-16,
+                "step_roll_flux": 0.36926544370271275
+              },
+              "max_null_alignment_mean": 0.7355821948614435,
+              "real_minus_max_null_delta": -0.060461029130946975,
+              "real_minus_rotated_null_delta": -0.060461029130946975,
+              "passes_first_controls": false
+            },
+            "east_organelle_moderate_membrane": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 86,
+              "real_alignment_mean": 0.6764537901347695,
+              "null_alignment_means": {
+                "rotated_flux": 0.7349240807790663,
+                "spatial_roll_flux": 1.839087468464005e-16,
+                "step_roll_flux": 0.38702537084980104
+              },
+              "max_null_alignment_mean": 0.7349240807790663,
+              "real_minus_max_null_delta": -0.058470290644296874,
+              "real_minus_rotated_null_delta": -0.058470290644296874,
+              "passes_first_controls": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702",
+      "seed": 2702,
+      "field_dump": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2702/telemetry/simulation-v22-cuda-seed-2702-1778497726-457975.fields.npz",
+      "field_dump_sha256": "sha256:328538a7337c482e2a97b1c73f1ebcda0ca3d8a4dfa6e0632f782880bf442b28",
+      "stage_results": {
+        "post_K_raw": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 70,
+              "real_alignment_mean": 0.7810476252149846,
+              "null_alignment_means": {
+                "rotated_flux": 0.6157933064355184,
+                "spatial_roll_flux": 4.371316026477185e-11,
+                "step_roll_flux": 0.37891888240069754
+              },
+              "max_null_alignment_mean": 0.6157933064355184,
+              "real_minus_max_null_delta": 0.16525431877946617,
+              "real_minus_rotated_null_delta": 0.16525431877946617,
+              "passes_first_controls": true
+            },
+            "east_organelle_moderate_membrane": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 86,
+              "real_alignment_mean": 0.7949287587593185,
+              "null_alignment_means": {
+                "rotated_flux": 0.5856360034591868,
+                "spatial_roll_flux": 8.462595053709014e-07,
+                "step_roll_flux": 0.3855635929041057
+              },
+              "max_null_alignment_mean": 0.5856360034591868,
+              "real_minus_max_null_delta": 0.2092927553001317,
+              "real_minus_rotated_null_delta": 0.2092927553001317,
+              "passes_first_controls": true
+            }
+          }
+        },
+        "post_K_raw__rb_term": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 70,
+              "real_alignment_mean": 0.9922079702926764,
+              "null_alignment_means": {
+                "rotated_flux": 0.00779069360395016,
+                "spatial_roll_flux": 4.93773002000072e-12,
+                "step_roll_flux": 0.298428241093666
+              },
+              "max_null_alignment_mean": 0.298428241093666,
+              "real_minus_max_null_delta": 0.6937797291990104,
+              "real_minus_rotated_null_delta": 0.9844172766887263,
+              "passes_first_controls": true
+            },
+            "east_organelle_moderate_membrane": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 86,
+              "real_alignment_mean": 0.9910968399400781,
+              "null_alignment_means": {
+                "rotated_flux": 0.008901963294968566,
+                "spatial_roll_flux": 1.809571855635844e-07,
+                "step_roll_flux": 0.3414382830040409
+              },
+              "max_null_alignment_mean": 0.3414382830040409,
+              "real_minus_max_null_delta": 0.6496585569360372,
+              "real_minus_rotated_null_delta": 0.9821948766451095,
+              "passes_first_controls": true
+            }
+          }
+        },
+        "post_g_postblend": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 70,
+              "real_alignment_mean": 0.6757318553402686,
+              "null_alignment_means": {
+                "rotated_flux": 0.7350067192072849,
+                "spatial_roll_flux": 9.977654371433752e-11,
+                "step_roll_flux": 0.37066418780633986
+              },
+              "max_null_alignment_mean": 0.7350067192072849,
+              "real_minus_max_null_delta": -0.0592748638670163,
+              "real_minus_rotated_null_delta": -0.0592748638670163,
+              "passes_first_controls": false
+            },
+            "east_organelle_moderate_membrane": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 86,
+              "real_alignment_mean": 0.6772332818978095,
+              "null_alignment_means": {
+                "rotated_flux": 0.7342501154509419,
+                "spatial_roll_flux": 1.7689193751386949e-06,
+                "step_roll_flux": 0.38753432751812683
+              },
+              "max_null_alignment_mean": 0.7342501154509419,
+              "real_minus_max_null_delta": -0.05701683355313236,
+              "real_minus_rotated_null_delta": -0.05701683355313236,
+              "passes_first_controls": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "run_id": "cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703",
+      "seed": 2703,
+      "field_dump": "outputs/p28/step40-l4-l3a-target-rerun-v1/cell_4_stable_withtransit__E1_p21e_dt_drop_adaptive_homeostat_i3__seed2703/telemetry/simulation-v22-cuda-seed-2703-1778497726-457976.fields.npz",
+      "field_dump_sha256": "sha256:6591614d76a0733b27faf034047333d37c5f02c09966fa2b1676b5e5dc28f450",
+      "stage_results": {
+        "post_K_raw": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 70,
+              "real_alignment_mean": 0.7818882690596914,
+              "null_alignment_means": {
+                "rotated_flux": 0.6144052625404948,
+                "spatial_roll_flux": 1.245608392349782e-16,
+                "step_roll_flux": 0.3710539467840449
+              },
+              "max_null_alignment_mean": 0.6144052625404948,
+              "real_minus_max_null_delta": 0.16748300651919668,
+              "real_minus_rotated_null_delta": 0.16748300651919668,
+              "passes_first_controls": true
+            },
+            "east_organelle_moderate_membrane": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 86,
+              "real_alignment_mean": 0.7937791498309578,
+              "null_alignment_means": {
+                "rotated_flux": 0.5854489980962294,
+                "spatial_roll_flux": 4.826839219265649e-14,
+                "step_roll_flux": 0.3715401977085531
+              },
+              "max_null_alignment_mean": 0.5854489980962294,
+              "real_minus_max_null_delta": 0.20833015173472835,
+              "real_minus_rotated_null_delta": 0.20833015173472835,
+              "passes_first_controls": true
+            }
+          }
+        },
+        "post_K_raw__rb_term": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 70,
+              "real_alignment_mean": 0.9925346042340771,
+              "null_alignment_means": {
+                "rotated_flux": 0.007464073111401509,
+                "spatial_roll_flux": 8.219306182254699e-18,
+                "step_roll_flux": 0.29592712013782574
+              },
+              "max_null_alignment_mean": 0.29592712013782574,
+              "real_minus_max_null_delta": 0.6966074840962514,
+              "real_minus_rotated_null_delta": 0.9850705311226756,
+              "passes_first_controls": true
+            },
+            "east_organelle_moderate_membrane": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 86,
+              "real_alignment_mean": 0.9902672354732356,
+              "null_alignment_means": {
+                "rotated_flux": 0.009731493911096002,
+                "spatial_roll_flux": 7.138864174542538e-15,
+                "step_roll_flux": 0.3349339443852457
+              },
+              "max_null_alignment_mean": 0.3349339443852457,
+              "real_minus_max_null_delta": 0.6553332910879899,
+              "real_minus_rotated_null_delta": 0.9805357415621396,
+              "passes_first_controls": true
+            }
+          }
+        },
+        "post_g_postblend": {
+          "common_steps": [
+            50,
+            100,
+            150,
+            200,
+            250,
+            300,
+            350,
+            400,
+            450,
+            500,
+            550,
+            600
+          ],
+          "regions": {
+            "east_organelle_pressure_baffle": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 70,
+              "real_alignment_mean": 0.6777615163886301,
+              "null_alignment_means": {
+                "rotated_flux": 0.7330663996303216,
+                "spatial_roll_flux": 1.211148689435172e-16,
+                "step_roll_flux": 0.3627747413080751
+              },
+              "max_null_alignment_mean": 0.7330663996303216,
+              "real_minus_max_null_delta": -0.05530488324169147,
+              "real_minus_rotated_null_delta": -0.05530488324169147,
+              "passes_first_controls": false
+            },
+            "east_organelle_moderate_membrane": {
+              "finite_fraction": 1.0,
+              "mask_area_pixels": 86,
+              "real_alignment_mean": 0.6778794254775705,
+              "null_alignment_means": {
+                "rotated_flux": 0.7336368991613906,
+                "spatial_roll_flux": 1.0933643418860342e-13,
+                "step_roll_flux": 0.38356642811825326
+              },
+              "max_null_alignment_mean": 0.7336368991613906,
+              "real_minus_max_null_delta": -0.055757473683820113,
+              "real_minus_rotated_null_delta": -0.055757473683820113,
+              "passes_first_controls": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "verdict": {
+    "status": "L4_targeted_tensor_rerun_authored_region_signal_partial_non_promoting",
+    "step40_pass": true,
+    "summary": "The strongest L3a target was rerun with tensor telemetry. Authored-region L4 prototype support is partial and stage-specific; L4 remains non-promoting."
+  },
+  "blocked_claims": [
+    "formal_L4_report_layer",
+    "experience_or_agency_claim",
+    "semantic_event_claim",
+    "global_L4_from_targeted_rerun",
+    "post_g_postblend_equivalent_to_post_K_raw"
+  ],
+  "next_step_decision": {
+    "recommended_step": "Step 41 - L4 Targeted Closeout or Replication Expansion Decision",
+    "guard": "Do not formalize L4 unless authored-region signal replicates with stronger controls and a report contract update."
+  }
+}

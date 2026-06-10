@@ -1,0 +1,245 @@
+{
+  "baseline_classification": {
+    "avoid_empty_grid_starts": true,
+    "classification": [
+      "background_empty_only_not_supported",
+      "background_matched_supportive",
+      "background_high_supportive",
+      "background_high_spill_competition",
+      "background_regime_sensitive"
+    ],
+    "notes": [
+      "Step 1B high background is supportive for retention but not a clean retained-scaffold claim.",
+      "High-background behavior remains spill/competition-sensitive and must be envelope-checked."
+    ],
+    "reason_codes": [
+      "empty background depletes target rather than preserving support",
+      "matched background improves retention relative to empty grid",
+      "high background further increases retention/contrast in Step 1B baseline",
+      "high background also approaches spill/background-lane competition",
+      "B0/B1/B2 fall into different lane classes"
+    ]
+  },
+  "baseline_rows": [
+    {
+      "background": 0.0,
+      "background_retention_ratio": 5.68103914679874,
+      "background_uniformity_or_gradient_final": 0.035666452396122025,
+      "contrast_retention_ratio": 0.3844596995615246,
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "field_dump": "outputs/p30/step1b-background-coherence-baseline-v1/B0_empty_background/run/telemetry/simulation-v22-cuda-seed-2701-1779173993-17676.fields.npz",
+      "final_contrast": 0.000608083709239502,
+      "foreground_added_mass": 56.45000076293945,
+      "foreground_delta": 0.05,
+      "lane_class": "target_depletion",
+      "local_ratio": null,
+      "near_ring_to_target_final_ratio": 0.25168270164888984,
+      "report_id": "p30_step5_67b917e05f65",
+      "resolution": 512,
+      "seed": 2701,
+      "stability_search_class": "transition_candidate",
+      "support_migration_distance": 1.4033132352216293,
+      "support_regime": "evaporated_or_depleted_scaffold",
+      "target_retention_ratio": 0.3857085240592746,
+      "top10_over_mean": 1.2866359237416185,
+      "top_pocket_overlap_with_authored_mask": 0.4451219512195122,
+      "total_background_mass": 0.0
+    },
+    {
+      "background": 0.05,
+      "background_retention_ratio": 0.6586029463422625,
+      "background_uniformity_or_gradient_final": 0.0173586367666276,
+      "contrast_retention_ratio": 2.752331918837888,
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "field_dump": "outputs/p30/step1b-background-coherence-baseline-v1/B1_matched_background/run/telemetry/simulation-v22-cuda-seed-2701-1779173993-17678.fields.npz",
+      "final_contrast": 0.006147008209181544,
+      "foreground_added_mass": 56.45000076293945,
+      "foreground_delta": 0.05,
+      "lane_class": "weak_positive_or_transition",
+      "local_ratio": 1.0000000135153135,
+      "near_ring_to_target_final_ratio": 0.6677007043818246,
+      "report_id": "p30_step5_ef412e0ad2f2",
+      "resolution": 512,
+      "seed": 2701,
+      "stability_search_class": "transition_candidate",
+      "support_migration_distance": 3.042290525526212,
+      "support_regime": "support_regime_unresolved",
+      "target_retention_ratio": 1.8121382818443854,
+      "top10_over_mean": 1.3045523917909685,
+      "top_pocket_overlap_with_authored_mask": 0.39634146341463417,
+      "total_background_mass": 13107.2
+    },
+    {
+      "background": 0.25,
+      "background_retention_ratio": 0.6848580411870949,
+      "background_uniformity_or_gradient_final": 0.04151339242047803,
+      "contrast_retention_ratio": 5.875725248641088,
+      "envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "field_dump": "outputs/p30/step1b-background-coherence-baseline-v1/B2_high_background/run/telemetry/simulation-v22-cuda-seed-2701-1779173992-17677.fields.npz",
+      "final_contrast": 0.1443386322569956,
+      "foreground_added_mass": 56.45000076293945,
+      "foreground_delta": 0.05,
+      "lane_class": "spill_or_background_lane_competition",
+      "local_ratio": 0.20000000270306273,
+      "near_ring_to_target_final_ratio": 0.7857512878025718,
+      "report_id": "p30_step5_8e55bcf570bd",
+      "resolution": 512,
+      "seed": 2701,
+      "stability_search_class": "suppression_candidate",
+      "support_migration_distance": 4.362412262879024,
+      "support_regime": "migrated_support",
+      "target_retention_ratio": 2.56482334799509,
+      "top10_over_mean": 1.6985410218444255,
+      "top_pocket_overlap_with_authored_mask": 0.2804878048780488,
+      "total_background_mass": 65536.0
+    }
+  ],
+  "claim_boundary": {
+    "D5_remains_diagnostic_not_promoted": true,
+    "no_aftereffect_claim": true,
+    "no_global_landscape_quality_claim": true,
+    "no_learning_claim": true,
+    "no_survivability_claim": true
+  },
+  "generated_at_utc": "2026-05-19T09:33:40Z",
+  "input_refs": {
+    "step1h_summary": "outputs/p30/step1h-seed-envelope-robustness-v1/p30_step1h_seed_envelope_robustness_summary.json",
+    "step5_report_dir": "outputs/p30/step5-baseline-c-distribution-v1/reports"
+  },
+  "schema_name": "P30Step6BackgroundCoherenceBaseline",
+  "schema_version": "1.0.0",
+  "step1h_correction": {
+    "good_middle_bg0p25_ratio0p10": "selected-baffle robustness candidate, not universal landscape design rule",
+    "suppression_bg0p45_ratio0p10": "envelope-conditioned comparator, not universal suppression comparator"
+  },
+  "step1h_setting_summary": {
+    "good_middle_bg0p25_ratio0p10": {
+      "by_envelope": {
+        "E0_fixed_baseline": {
+          "lane_class_counts": {
+            "spill_or_background_lane_competition": 2,
+            "viable_target_lane": 1
+          },
+          "mean_final_contrast": 0.18972122963703664,
+          "mean_target_retention": 3.416714784537728,
+          "n": 3
+        },
+        "E1_p21e_dt_drop_adaptive_homeostat_i3": {
+          "lane_class_counts": {
+            "spill_or_background_lane_competition": 1,
+            "viable_target_lane": 2
+          },
+          "mean_final_contrast": 0.19515788823861355,
+          "mean_target_retention": 3.494195053792314,
+          "n": 3
+        },
+        "E2_adaptive_i3_homeostat_off": {
+          "lane_class_counts": {
+            "spill_or_background_lane_competition": 1,
+            "viable_target_lane": 2
+          },
+          "mean_final_contrast": 0.15798615360093726,
+          "mean_target_retention": 2.944075312350319,
+          "n": 3
+        },
+        "E3_fixed_domain_homeostat": {
+          "lane_class_counts": {
+            "spill_or_background_lane_competition": 1,
+            "viable_target_lane": 2
+          },
+          "mean_final_contrast": 0.19145550024510358,
+          "mean_target_retention": 3.4363243049532977,
+          "n": 3
+        },
+        "E4_adaptive_i50": {
+          "lane_class_counts": {
+            "spill_or_background_lane_competition": 2,
+            "viable_target_lane": 1
+          },
+          "mean_final_contrast": 0.19133804352687522,
+          "mean_target_retention": 3.441385573537172,
+          "n": 3
+        }
+      },
+      "lane_class_counts": {
+        "spill_or_background_lane_competition": 7,
+        "viable_target_lane": 8
+      },
+      "mean_final_contrast": 0.18513176304971327,
+      "mean_near_ring_to_target_final_ratio": 0.7110071811159282,
+      "mean_target_retention": 3.3465390058341664,
+      "n": 15,
+      "positive_final_contrast_count": 15,
+      "stability_search_class_counts": {
+        "stable_candidate_core": 8,
+        "suppression_candidate": 7
+      },
+      "suppression_or_reversal_count": 0,
+      "viable_count": 8
+    },
+    "suppression_bg0p45_ratio0p10": {
+      "by_envelope": {
+        "E0_fixed_baseline": {
+          "lane_class_counts": {
+            "spill_or_background_lane_competition": 1,
+            "viable_target_lane": 2
+          },
+          "mean_final_contrast": 0.5387215347635997,
+          "mean_target_retention": 3.565314321104345,
+          "n": 3
+        },
+        "E1_p21e_dt_drop_adaptive_homeostat_i3": {
+          "lane_class_counts": {
+            "suppression_or_contrast_reversal": 3
+          },
+          "mean_final_contrast": -0.000585420040215015,
+          "mean_target_retention": 0.6213943205071378,
+          "n": 3
+        },
+        "E2_adaptive_i3_homeostat_off": {
+          "lane_class_counts": {
+            "suppression_or_contrast_reversal": 3
+          },
+          "mean_final_contrast": -0.0007592644483266168,
+          "mean_target_retention": 0.6110257083113125,
+          "n": 3
+        },
+        "E3_fixed_domain_homeostat": {
+          "lane_class_counts": {
+            "spill_or_background_lane_competition": 1,
+            "viable_target_lane": 2
+          },
+          "mean_final_contrast": 0.4078266425253904,
+          "mean_target_retention": 3.034739994561399,
+          "n": 3
+        },
+        "E4_adaptive_i50": {
+          "lane_class_counts": {
+            "spill_or_background_lane_competition": 1,
+            "viable_target_lane": 2
+          },
+          "mean_final_contrast": 0.5309124747624367,
+          "mean_target_retention": 3.574032572528074,
+          "n": 3
+        }
+      },
+      "lane_class_counts": {
+        "spill_or_background_lane_competition": 3,
+        "suppression_or_contrast_reversal": 6,
+        "viable_target_lane": 6
+      },
+      "mean_final_contrast": 0.29522319351257703,
+      "mean_near_ring_to_target_final_ratio": 0.8154229294929702,
+      "mean_target_retention": 2.2813013834024543,
+      "n": 15,
+      "positive_final_contrast_count": 9,
+      "stability_search_class_counts": {
+        "incomparable_candidate": 6,
+        "suppression_candidate": 9
+      },
+      "suppression_or_reversal_count": 6,
+      "viable_count": 6
+    }
+  },
+  "verdict": "background_regime_sensitive_support_ecology"
+}

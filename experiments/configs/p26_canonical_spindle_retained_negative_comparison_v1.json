@@ -1,0 +1,43 @@
+{
+  "schema_name": "P26SpindleRetainedNegativeComparison",
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-05-04T11:40:00Z",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "comparison_scope": "positive spindle lane versus guarded holdout spindle lane under matched simulation-v22-cuda runtime telemetry settings",
+  "runtime_code": {
+    "sim_script": "simulation-v22-cuda.py",
+    "positive_seed": 2601,
+    "holdout_seed": 2602,
+    "headless_steps": 600,
+    "nx": 128,
+    "ny": 128,
+    "dx": 0.1,
+    "closure_mode": "soft",
+    "nonlocal_mode": "on",
+    "domain_mode": "fixed",
+    "homeostat_mode": "off"
+  },
+  "lane_evidence": [
+    {
+      "lane_id": "p26_spindle_transfer_mediation_lane",
+      "runtime_telemetry_evidence_ref": "experiments/configs/p26_canonical_positive_runtime_telemetry_evidence_v1.json",
+      "event_window_bundle_ref": "experiments/configs/p26_canonical_positive_event_window_bundle_v1.json",
+      "transition_window_steps": [1, 38],
+      "flux_rms_mean": 0.9730210520544157,
+      "flux_rms_max": 63.99222373962402,
+      "tail_flux_p95": 0.0003720479871844873
+    },
+    {
+      "lane_id": "p26_spindle_center_coupling_blocked_lane",
+      "runtime_telemetry_evidence_ref": "experiments/configs/p26_canonical_holdout_runtime_telemetry_evidence_v1.json",
+      "event_window_bundle_ref": "experiments/configs/p26_canonical_holdout_event_window_bundle_v1.json",
+      "transition_window_steps": [1, 46],
+      "flux_rms_mean": 1.3066199790684672,
+      "flux_rms_max": 74.71728515625,
+      "tail_flux_p95": 0.00048441045510116965
+    }
+  ],
+  "blocked_inference": "Matched runtime telemetry shows both PDE-native spindle lanes exhibit a high-flux initial relaxation window followed by a low-flux tail. This blocks interpreting the positive lane's measured relaxation as a semantic transfer or PyGRC-style node phenomenology claim without later Step 10/11 claim audit.",
+  "interpretation_boundary": "This comparison is retained-negative evidence for Step 8 artifactization only; it does not decide Step 10 representation-failure audit or Step 11 claim wording."
+}

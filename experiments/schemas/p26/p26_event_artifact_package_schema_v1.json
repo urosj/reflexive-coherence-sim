@@ -1,0 +1,147 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_event_artifact_package_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_event_artifact_package_v1",
+  "description": "Step-8 manifest-backed event artifact package for Paper-26 lanes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "event_artifact_package_version",
+    "generated_at_utc",
+    "lane_id",
+    "runtime_diagnostics_package_ref",
+    "runtime_diagnostics_package_schema_id",
+    "runtime_diagnostics_package_schema_version",
+    "event_lifecycle_summary_ref",
+    "event_lifecycle_summary_schema_id",
+    "event_lifecycle_summary_schema_version",
+    "certificate_ref",
+    "certificate_schema_id",
+    "certificate_schema_version",
+    "source_bundle_id",
+    "matched_comparator_bundle_id",
+    "translation_mode",
+    "lowering_lane",
+    "semantic_authority",
+    "diagnostic_pack_version",
+    "runtime_code",
+    "artifact_review_status",
+    "artifact_review_completed",
+    "claim_boundary_note",
+    "declared_artifacts",
+    "artifact_hashes",
+    "artifact_proof_roles",
+    "artifact_classes",
+    "reconstruction_metadata",
+    "concentration_caution_annotations",
+    "evidence_index",
+    "claim_readiness_blockers"
+  ],
+  "properties": {
+    "schema_id": {"type": "string", "const": "p26_event_artifact_package_v1"},
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "paper_id": {"type": "string", "const": "paper_26"},
+    "event_artifact_package_version": {"type": "string", "const": "1.0.0"},
+    "generated_at_utc": {"type": "string"},
+    "lane_id": {"type": "string"},
+    "runtime_diagnostics_package_ref": {"type": "string"},
+    "runtime_diagnostics_package_schema_id": {"type": "string", "const": "p26_runtime_geometry_diagnostics_package_v1"},
+    "runtime_diagnostics_package_schema_version": {"type": "string", "const": "1.0.0"},
+    "event_lifecycle_summary_ref": {"type": "string"},
+    "event_lifecycle_summary_schema_id": {"type": "string", "const": "p26_event_lifecycle_summary_v1"},
+    "event_lifecycle_summary_schema_version": {"type": "string", "const": "1.0.0"},
+    "certificate_ref": {"type": "string"},
+    "certificate_schema_id": {"type": "string", "const": "p26_landscape_adequacy_certificate_v1"},
+    "certificate_schema_version": {"type": "string", "const": "1.0.0"},
+    "source_bundle_id": {"type": "string"},
+    "matched_comparator_bundle_id": {"type": "string"},
+    "translation_mode": {"type": "string", "enum": ["lossless_source_normalization", "direct_translation", "explicit_enrichment"]},
+    "lowering_lane": {"type": "string", "enum": ["pde_native", "compatibility", "mixed"]},
+    "semantic_authority": {"type": "string", "enum": ["direct_source", "explicit_enrichment", "runtime_only"]},
+    "diagnostic_pack_version": {"type": "string", "pattern": "^p26_diag_pack_v[0-9]+$"},
+    "runtime_code": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sim_script", "sim_script_name"],
+      "properties": {
+        "sim_script": {"type": "string"},
+        "sim_script_name": {"type": "string"}
+      }
+    },
+    "artifact_review_status": {"type": "string", "enum": ["exploratory_only", "review_required", "ready_for_claim_audit"]},
+    "artifact_review_completed": {"type": "boolean"},
+    "claim_boundary_note": {"type": "string"},
+    "declared_artifacts": {"type": "array", "items": {"type": "string"}},
+    "artifact_hashes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^sha256:[0-9a-f]{64}$"
+      }
+    },
+    "artifact_proof_roles": {"type": "object", "additionalProperties": {"type": "string"}},
+    "artifact_classes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time_resolved_field_dumps",
+        "basin_compatibility",
+        "aligned_diagnostic_summaries",
+        "event_lifecycle",
+        "retained_negative",
+        "structured_snapshot_sidecars",
+        "concentration_cautions"
+      ],
+      "properties": {
+        "time_resolved_field_dumps": {"type": "array", "items": {"type": "string"}},
+        "basin_compatibility": {"type": "array", "items": {"type": "string"}},
+        "aligned_diagnostic_summaries": {"type": "array", "items": {"type": "string"}},
+        "event_lifecycle": {"type": "array", "items": {"type": "string"}},
+        "retained_negative": {"type": "array", "items": {"type": "string"}},
+        "structured_snapshot_sidecars": {"type": "array", "items": {"type": "string"}},
+        "concentration_cautions": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "reconstruction_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["step_axis_kind", "snapshot_interval_steps", "field_dump_format", "requires_external_replayer"],
+      "properties": {
+        "step_axis_kind": {"type": "string", "enum": ["simulation_step", "event_relative_step"]},
+        "snapshot_interval_steps": {"type": "integer", "minimum": 1},
+        "field_dump_format": {"type": "string"},
+        "requires_external_replayer": {"type": "boolean"}
+      }
+    },
+    "concentration_caution_annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["artifact_path", "note"],
+        "properties": {
+          "artifact_path": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "evidence_index": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["artifact_path", "artifact_hash_sha256", "proof_role"],
+        "properties": {
+          "artifact_path": {"type": "string"},
+          "artifact_hash_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "proof_role": {"type": "string"}
+        }
+      }
+    },
+    "claim_readiness_blockers": {"type": "array", "items": {"type": "string"}}
+  }
+}

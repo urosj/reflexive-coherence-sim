@@ -1,0 +1,236 @@
+{
+  "schema_id": "p24g_probability_to_band_mapping_policy_v1",
+  "policy_id": "p24g_probability_to_band_mapping_policy_v1",
+  "version": 1,
+  "status": "active",
+  "rationale": "Define deterministic probability-to-band conversion and first-subset inclusion behavior for pre-execute recommendations.",
+  "content_hash_scope": "normative_rules",
+  "content_hash_sha256": "5d16d178c808a2bacd16aec4c43a3452ef4c74ca3f5a7f665099917b70ea2114",
+  "normative_rules": {
+    "applies_to": {
+      "modes": [
+        "pre_execute_forecast",
+        "post_execute_assessment"
+      ],
+      "predictors": [
+        "P1",
+        "P2a",
+        "P2b"
+      ]
+    },
+    "p1_probability_decision_thresholds": {
+      "positive_confident": 0.7,
+      "positive_tentative": 0.55,
+      "uncertain_low": 0.45,
+      "dark_tentative": 0.3,
+      "decision_order": [
+        "if p_sustained >= positive_confident -> sustained_confident",
+        "if p_sustained >= positive_tentative -> sustained_tentative",
+        "if p_sustained > uncertain_low and p_sustained < positive_tentative -> uncertain",
+        "if p_sustained > dark_tentative and p_sustained <= uncertain_low -> dark_tentative",
+        "else -> dark_confident"
+      ],
+      "decision_rules_structured": [
+        {
+          "band": "sustained_confident",
+          "lower_bound": 0.7,
+          "lower_inclusive": true,
+          "upper_bound": null,
+          "upper_inclusive": false
+        },
+        {
+          "band": "sustained_tentative",
+          "lower_bound": 0.55,
+          "lower_inclusive": true,
+          "upper_bound": 0.7,
+          "upper_inclusive": false
+        },
+        {
+          "band": "uncertain",
+          "lower_bound": 0.45,
+          "lower_inclusive": false,
+          "upper_bound": 0.55,
+          "upper_inclusive": false
+        },
+        {
+          "band": "dark_tentative",
+          "lower_bound": 0.3,
+          "lower_inclusive": false,
+          "upper_bound": 0.45,
+          "upper_inclusive": true
+        },
+        {
+          "band": "dark_confident",
+          "lower_bound": null,
+          "lower_inclusive": false,
+          "upper_bound": 0.3,
+          "upper_inclusive": true
+        }
+      ]
+    },
+    "p2_band_assignment": {
+      "input_probability_fields": [
+        "p_strong_candidate",
+        "p_promising_but_conditional",
+        "p_narrow_microregime_only",
+        "p_recovery_candidate",
+        "p_poor_candidate"
+      ],
+      "confidence_floors": {
+        "strong_candidate": 0.75,
+        "promising_but_conditional": 0.6,
+        "narrow_microregime_only": 0.5,
+        "recovery_candidate": 0.5
+      },
+      "deterministic_assignment_order": [
+        "if p_strong_candidate >= 0.75 -> strong_candidate",
+        "else if (p_strong_candidate + p_promising_but_conditional) >= 0.60 -> promising_but_conditional",
+        "else if p_narrow_microregime_only >= 0.50 -> narrow_microregime_only",
+        "else if p_recovery_candidate >= 0.50 -> recovery_candidate",
+        "else -> poor_candidate"
+      ],
+      "assignment_rules_structured": [
+        {
+          "target_band": "strong_candidate",
+          "rule": "p_strong_candidate >= 0.75"
+        },
+        {
+          "target_band": "promising_but_conditional",
+          "rule": "(p_strong_candidate + p_promising_but_conditional) >= 0.60"
+        },
+        {
+          "target_band": "narrow_microregime_only",
+          "rule": "p_narrow_microregime_only >= 0.50"
+        },
+        {
+          "target_band": "recovery_candidate",
+          "rule": "p_recovery_candidate >= 0.50"
+        },
+        {
+          "target_band": "poor_candidate",
+          "rule": "default_else"
+        }
+      ]
+    },
+    "shift_warning_interaction": {
+      "pre_execute_forecast": {
+        "if_distribution_shift_warning_true": {
+          "set_advisory_only": true,
+          "subset_inclusion_decision": "reject",
+          "retain_band_annotation": true
+        }
+      },
+      "post_execute_assessment": {
+        "if_distribution_shift_warning_true": {
+          "set_advisory_only": true,
+          "subset_inclusion_decision": "not_applicable",
+          "retain_band_annotation": true
+        }
+      }
+    },
+    "first_execute_subset_selection": {
+      "pre_filter": {
+        "require_distribution_shift_warning_false": true,
+        "reject_support_status_values": [
+          "bounded_small_sample"
+        ]
+      },
+      "eligibility_rules": [
+        "assigned_p2_band in {strong_candidate, promising_but_conditional}",
+        "p1_prob_sustained >= 0.55"
+      ],
+      "ranking_score": {
+        "formula": "0.65 * p2_band_numeric_score + 0.35 * p1_prob_sustained",
+        "p2_band_numeric_score_map": {
+          "strong_candidate": 1.0,
+          "promising_but_conditional": 0.75,
+          "narrow_microregime_only": 0.45,
+          "recovery_candidate": 0.25,
+          "poor_candidate": 0.05
+        }
+      },
+      "tie_break_order": [
+        "family_order(cell1,iii1,z2c,s6)",
+        "anchor_order(anchora,anchorb,anchorc)",
+        "xi_asc",
+        "z_asc",
+        "rerun_asc"
+      ],
+      "subset_size_rule": {
+        "base_fraction_of_eligible": 0.33,
+        "rounding": "nearest_integer",
+        "min_size": 4,
+        "max_size": 12
+      },
+      "backfill_rule": {
+        "enabled_if_selected_count_below_target": true,
+        "backfill_candidate_filter": "distribution_shift_warning=false AND p1_prob_sustained>=0.45",
+        "backfill_order": "ranking_score_desc_then_tie_break_order"
+      }
+    },
+    "manual_review_execute_tranche": {
+      "enabled": true,
+      "purpose": "Bounded manual-review tranche from advisory-only high-score rows. This tranche is never automatic execute authority.",
+      "source_partition": "high_score_but_advisory_only_due_to_shift",
+      "require_distribution_shift_warning_true": true,
+      "require_high_score_flag_true": true,
+      "reject_support_status_values": [
+        "bounded_small_sample"
+      ],
+      "selection_order": "blended_ranking_score_desc_then_tie_break_order",
+      "size_rule": {
+        "base_fraction_of_partition": 0.33,
+        "rounding": "nearest_integer",
+        "min_size": 0,
+        "max_size": 4
+      },
+      "authority_boundary": {
+        "automatic_execute_authority": false,
+        "requires_manual_review": true,
+        "required_annotation": "advisory_only_due_to_shift"
+      },
+      "discovery_fallback": {
+        "enabled": true,
+        "purpose": "Discovery-sensitive fallback tranche for narrow/small-sample family expansion probes when high-score advisory partition is empty.",
+        "activate_if_manual_review_empty": true,
+        "require_historically_narrow_or_small_sample": true,
+        "historically_narrow_family_ids": [
+          "iii1"
+        ],
+        "require_small_sample_family": true,
+        "small_sample_family_threshold": 10,
+        "require_shift_warning_or_uncertain": true,
+        "uncertain_p1_bands": [
+          "uncertain",
+          "dark_tentative"
+        ],
+        "min_p1_prob_sustained": 0.0,
+        "min_blended_ranking_score": null,
+        "reject_support_status_values": [],
+        "size_rule": {
+          "base_fraction_of_candidates": 0.25,
+          "rounding": "nearest_integer",
+          "min_size": 1,
+          "max_size": 2
+        },
+        "authority_boundary": {
+          "automatic_execute_authority": false,
+          "requires_manual_review": true,
+          "required_annotation": "discovery_fallback_manual_review_only"
+        }
+      }
+    },
+    "required_outputs": [
+      "assigned_p1_decision_band",
+      "assigned_p2_score_band",
+      "subset_inclusion_decision",
+      "subset_recommendation_rank",
+      "subset_recommended_size",
+      "subset_membership",
+      "manual_review_tranche_membership",
+      "manual_review_tranche_source",
+      "manual_review_tranche_rank",
+      "decision_trace"
+    ]
+  }
+}

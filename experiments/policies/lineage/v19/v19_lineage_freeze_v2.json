@@ -1,0 +1,29 @@
+{
+  "child_runtime": {
+    "guard_schema_version": "v19_guard_v1",
+    "j_guard_mode": "hard_radial",
+    "semantic_state": "section1_step1_step2_in_progress",
+    "sim_script": "simulations/active/simulation-v19-cuda.py",
+    "sim_script_sha256": "7f7cd15d783c2abbf815b5f9aed1cfe616e72a26f9e0c7628b0586cf3d30b9cb"
+  },
+  "freeze_date": "2026-03-02",
+  "freeze_status": "active",
+  "notes": [
+    "v1 scaffold artifact remains historical; v2 captures first core operator delta checkpoint.",
+    "Any further simulator semantic change requires a new lineage freeze artifact version."
+  ],
+  "parent": {
+    "sim_family": "v18",
+    "sim_script": "simulations/active/simulation-v18-cuda.py",
+    "sim_script_sha256": "ec4400da24f10111f2903508073d7681faf4c07aa451c00783fa3d6edc33d42f"
+  },
+  "schema_id": "v19_lineage_freeze_v2",
+  "semantic_deltas": [
+    "v19 family continues from v18 lineage",
+    "section1-step1: J guard changed to hard radial with native severity aggregates",
+    "section1-step2: C emergency fallback telemetry + fallback witness wired",
+    "section1-step3 velocity guard delta pending"
+  ],
+  "sim_family": "v19",
+  "sim_version": "v19"
+}

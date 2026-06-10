@@ -1,0 +1,337 @@
+{
+  "schema_id": "p23_appendix_c_split_feedback_scalar_pair_policy_v1",
+  "policy_id": "p23_appendix_c_split_feedback_scalar_pair_policy_v1",
+  "version": 1,
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "runtime_split_operator_in_scope": true,
+    "split_feedback_in_scope": true,
+    "split_feedback_mode": "scalar_pair_feedback_v1"
+  },
+  "lineage": {
+    "boundary_lock_policy_id": "p22_appendix_c_split_feedback_geometry_boundary_lock_v1",
+    "required_split_execution_policy_ids": [
+      "p22_appendix_c_split_execution_policy_v1"
+    ],
+    "allowed_witness_policy_ids": [
+      "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1"
+    ],
+    "allowed_event_policy_ids": [
+      "p22_appendix_c_event_policy_report_only_v1"
+    ],
+    "required_preview_action_policy_ids": [
+      "p22_appendix_c_action_policy_bifurcation_preview_v1"
+    ],
+    "required_seedable_action_policy_ids": [
+      "p22_appendix_c_action_policy_bifurcation_seedable_v1"
+    ],
+    "required_instrumentation_policy_ids": [
+      "p22_appendix_c_instrumentation_policy_split_era_validation_v1"
+    ],
+    "stable_runtime_lineage_policy_id": "p22_appendix_e_runtime_expected_set_v3_stable_broadening_fullmatrix",
+    "lineage_resolution": {
+      "source": "policy_artifacts_only",
+      "hardcoded_runtime_constants_forbidden": true
+    }
+  },
+  "policy_schema_validation": {
+    "required_keys": [
+      "scope",
+      "lineage",
+      "policy_contract",
+      "non_override",
+      "namespace"
+    ],
+    "required_contract_keys": [
+      "split_packet_reducer_contract",
+      "split_sampling_cadence_contract",
+      "baseline_21e_envelope_contract",
+      "baseline_packet_shape_contract",
+      "i_exec_acceptance_dependency_contract",
+      "execution_tranche",
+      "feedback_prerequisite_contract",
+      "feedback_activation_latency_contract",
+      "feedback_state_persistence_contract",
+      "feedback_mode_contract",
+      "feedback_termination_contract",
+      "feedback_mask_construction_contract",
+      "feedback_coefficient_map_contract",
+      "scalar_pair_feedback_contract",
+      "feedback_core_coupling_contract",
+      "divergence_threshold_contract",
+      "feedback_fail_closed_disable_contract",
+      "post_feedback_observer_contract",
+      "failure_uncertainty_admissibility",
+      "zero_leakage_contract",
+      "determinism_scope_contract",
+      "boundedness_contract"
+    ],
+    "strict_enum_fields": [
+      "feedback_mode_contract.allowed_modes"
+    ],
+    "cadence_reducer_lock_required": true
+  },
+  "policy_contract": {
+    "split_packet_reducer_contract": {
+      "policy_id": "p22_appendix_c_split_packet_reducer_policy_v1",
+      "packet_level_feedback_activation_required": true,
+      "packet_must_be_in_allowed_packet_ids": true
+    },
+    "split_sampling_cadence_contract": {
+      "policy_id": "p22_appendix_c_split_sampling_cadence_policy_v1",
+      "authoritative_cadence_set": [
+        10
+      ],
+      "comparator_cadence_set": [
+        5
+      ],
+      "escalation_only_cadence_set": [
+        1
+      ],
+      "escalation_only_non_authoritative_unless_reversioned": true
+    },
+    "baseline_21e_envelope_contract": {
+      "policy_id": "p22_baseline_envelope_lock_policy_v1",
+      "source": "21E.section_0A_locked_envelope",
+      "homeostat_mode": "domain",
+      "homeostat_target": "A_active",
+      "homeostat_setpoint_policy": "VALUE",
+      "homeostat_gain": 0.0005,
+      "homeostat_cap": 0.02,
+      "homeostat_ema_gamma": 0.02,
+      "homeostat_source_balance": "global",
+      "homeostat_source_shape": "mask_high",
+      "closure_mode": "soft",
+      "domain_mode": "adaptive",
+      "nonlocal_mode": "on",
+      "domain_adapt_interval": 3,
+      "domain_adapt_strength": 0.30,
+      "metric_blend": 0.05,
+      "k_iso_eps": 0.001,
+      "locked_envelope_matches_21e_A_required": true,
+      "run_summary_envelope_fields_required": true
+    },
+    "baseline_packet_shape_contract": {
+      "nx": 512,
+      "ny": 512,
+      "dx": 0.1,
+      "seed": 1,
+      "headless_steps": 700,
+      "normal_form_witness_every_n_steps": 10,
+      "storage_mode_allowed": [
+        "memory",
+        "disk"
+      ]
+    },
+    "i_exec_acceptance_dependency_contract": {
+      "required": true,
+      "source_appendix_22": "Appendix I-Exec - First Execution Wave",
+      "source_appendix_22a": "Appendix I-A) True Split-Semantics Contract Implementation Checklist",
+      "source_appendix_22a_subsection": "Acceptance criteria",
+      "required_authoritative_root_family": "S106*",
+      "required_authoritative_root_prefix": "outputs/p22/S106-e057-i16-appendixia-i7-long-horizon-21e-2026-03-21-r",
+      "required_authoritative_root": "outputs/p22/S106-e057-i16-appendixia-i7-long-horizon-21e-2026-03-21-r2",
+      "required_verdict": "all_pass=true",
+      "required_i_exec_checks": [
+        "one_bounded_executed_split_on_admissible_stable_rows",
+        "zero_probe_prohibited_leakage",
+        "hash_gated_commit_enforced",
+        "matched_rerun_determinism_pass",
+        "post_execution_split_aware_observer_valid"
+      ]
+    },
+    "execution_tranche": {
+      "stable_trusted_anchors_only": true,
+      "allowed_packet_ids": [
+        "fs0p00-tb0p50-ss0p08-sl0p35::cell1",
+        "fs0p00-tb0p50-ss0p08-sl0p35::cell4",
+        "fs0p10-tb0p50-ss0p08-sl0p50::cell1",
+        "fs0p10-tb0p50-ss0p08-sl0p50::cell4"
+      ],
+      "prohibited_tranches": [
+        "interface_replacement",
+        "blocked_partial",
+        "negative_control",
+        "probe"
+      ]
+    },
+    "feedback_prerequisite_contract": {
+      "split_status_required": "split_executed",
+      "split_runtime_action_required": "execute_split",
+      "prepare_hash_match_pass_required": true,
+      "execution_eligibility_required": true
+    },
+    "feedback_activation_latency_contract": {
+      "commit_step_symbol": "t_star",
+      "feedback_activation_step_expression": "t_star_plus_1",
+      "core_feedback_applies_starting_next_step": true,
+      "no_retroactive_modification_to_commit_step": true
+    },
+    "feedback_state_persistence_contract": {
+      "latching_required": true,
+      "persists_until_explicit_termination_policy": true,
+      "cadence_flicker_forbidden": true,
+      "unsampled_step_persistence_required": true
+    },
+    "feedback_mode_contract": {
+      "selected_mode": "scalar_pair_feedback_v1",
+      "allowed_modes": [
+        "scalar_pair_feedback_v1"
+      ],
+      "single_mode_only_first_wave": false
+    },
+    "feedback_termination_contract": {
+      "policy_id": "p22_appendix_c_split_feedback_termination_policy_v1",
+      "explicit_termination_required": true,
+      "auto_termination_forbidden": true,
+      "termination_trigger_source": "policy_signaled_only",
+      "selected_termination_mode": "manual_policy_disable",
+      "allowed_termination_modes": [
+        "manual_policy_disable",
+        "run_end",
+        "fail_closed_disable"
+      ],
+      "termination_requires_reason_code": true,
+      "termination_emits_step_and_reason": true,
+      "termination_applies_to_latched_feedback_only": true
+    },
+    "feedback_mask_construction_contract": {
+      "policy_id": "p22_appendix_c_split_feedback_mask_construction_policy_v1",
+      "primary_targets_only": true,
+      "secondary_targets_diagnostic_only": true,
+      "normalization_required": true,
+      "partition_sum_to_one_tolerance": 1e-06
+    },
+    "feedback_coefficient_map_contract": {
+      "policy_id": "p23_appendix_c_scalar_pair_feedback_coefficient_map_policy_v1",
+      "mode": "scalar_pair_feedback_v1",
+      "coupling_beta": 0.15,
+      "deterministic_map_required": true,
+      "map_digest_emission_required": true
+    },
+    "scalar_pair_feedback_contract": {
+      "enabled": true,
+      "source_surface": "live_C",
+      "anchor_surface": "live_C",
+      "detector_policy_id": "p23_scalar_pair_high_c_component_pair_policy_v1",
+      "detector_mode": "high_C_component_pair_v1",
+      "min_component_pixels": 12,
+      "min_centroid_separation_px": 4.0,
+      "max_centroid_separation_px": 180.0,
+      "target_action": "pair_local_flux_coefficient_map",
+      "fail_closed_if_pair_not_detected": true,
+      "threshold_quantile": 0.985,
+      "max_components_considered": 16,
+      "component_connectivity": "8",
+      "map_sigma_multiplier": 1.5,
+      "map_sigma_min_px": 2.0,
+      "map_union_weight": 0.25,
+      "map_neck_weight": 0.75
+    },
+    "feedback_core_coupling_contract": {
+      "coupling_sites": [
+        "compute_flux",
+        "rhs_C"
+      ],
+      "semantic_resolver_coupling_forbidden": true,
+      "one_field_c_retained": true,
+      "multi_field_daughter_pde_forbidden_first_wave": true
+    },
+    "divergence_threshold_contract": {
+      "policy_id": "p22_appendix_c_split_feedback_divergence_threshold_policy_v1",
+      "pinned_non_split_field_families": [
+        "c_field",
+        "dt_telemetry",
+        "flux_telemetry"
+      ],
+      "field_family_metric_ids": {
+        "c_field": "l2_relative_delta",
+        "dt_telemetry": "absolute_delta",
+        "flux_telemetry": "l2_relative_delta"
+      },
+      "field_family_thresholds": {
+        "c_field": {
+          "post_activation_threshold": 1e-06,
+          "pre_activation_tolerance": 0.0
+        },
+        "dt_telemetry": {
+          "post_activation_threshold": 1e-09,
+          "pre_activation_tolerance": 0.0
+        },
+        "flux_telemetry": {
+          "post_activation_threshold": 1e-09,
+          "pre_activation_tolerance": 0.0
+        }
+      },
+      "require_at_least_one_pinned_family_post_activation": true,
+      "requires_post_activation_divergence": true,
+      "requires_pre_activation_tolerance": true,
+      "divergence_activation_reference": "t_star_plus_1",
+      "minimum_post_activation_exceedance_fraction": 0.01,
+      "maximum_pre_activation_exceedance_fraction": 0.0
+    },
+    "feedback_fail_closed_disable_contract": {
+      "invalid_feedback_prerequisites_disable_coupling_only": true,
+      "preserve_split_event_history": true,
+      "preserve_split_commit_history": true,
+      "feedback_active_forced_false_on_fail_closed": true,
+      "explicit_fail_closed_reason_required": true
+    },
+    "post_feedback_observer_contract": {
+      "split_aware_observers_required": true,
+      "legacy_observers_baseline_only": true,
+      "legacy_only_execution_certification_forbidden": true,
+      "divergence_reports_required": true,
+      "authoritative_acceptance_excludes_probe_rows": true
+    },
+    "failure_uncertainty_admissibility": {
+      "allowed_codes": [
+        "none",
+        "prerequisites_missing_not_attempted"
+      ],
+      "disallowed_codes_fail_closed": true
+    },
+    "zero_leakage_contract": {
+      "executed_feedback_count_interface_must_be_zero": true,
+      "executed_feedback_count_blocked_must_be_zero": true,
+      "executed_feedback_count_negative_must_be_zero": true,
+      "executed_feedback_count_probe_must_be_zero": true
+    },
+    "determinism_scope_contract": {
+      "authoritative_requires_matched_device_mapping": true,
+      "authoritative_requires_matched_cadence_policy": true,
+      "authoritative_requires_matched_reducer_policy": true,
+      "authoritative_requires_matched_feedback_policy": true,
+      "authoritative_requires_matched_mask_construction_policy": true,
+      "authoritative_requires_matched_coefficient_map_policy": true,
+      "classification_determinism_required": true,
+      "semantic_projection_determinism_required": true,
+      "cross_device_geometry_hash_diagnostic_only_unless_promoted": true
+    },
+    "boundedness_contract": {
+      "per_step_boundedness_required": true,
+      "cumulative_support_budget_boundedness_required": true,
+      "cumulative_daughter_count_boundedness_required": true,
+      "unbounded_proliferation_forbidden": true,
+      "no_policy_bypass_feedback_loop": true
+    }
+  },
+  "non_override": {
+    "witness_layer_override_allowed": false,
+    "event_layer_override_allowed": false,
+    "preview_action_layer_override_allowed": false,
+    "seedable_action_layer_override_allowed": false,
+    "instrumentation_layer_override_allowed": false,
+    "split_execution_layer_override_allowed": false,
+    "lower_layer_truth_fields_immutable_post_feedback": true
+  },
+  "namespace": {
+    "runtime_policy_namespace": "appendix_c_v23_scalar_pair_feedback_*",
+    "lineage_rationale": "v23 opt-in extension over frozen v22 appendix_c split-feedback lineage"
+  },
+  "notes": {
+    "intent": "H3-H4 scalar-pair feedback policy surface for v23. The mode detects scalar-C component pairs and builds a bounded local flux coefficient map.",
+    "next_dependency": "H5 old-mode compatibility verification and H6 matched old/new scalar-pair feedback probe."
+  }
+}

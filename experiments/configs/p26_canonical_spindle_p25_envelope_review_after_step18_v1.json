@@ -1,0 +1,105 @@
+{
+  "schema_name": "P26CanonicalSpindlePaper25EnvelopeReviewAfterStep18",
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-05-04T13:47:27Z",
+  "paper_id": "paper_26",
+  "step_id": "p26_step_18",
+  "review_scope": "Post-campaign Paper-25 envelope review for descriptor-supported canonical P26 spindle lanes",
+  "prior_reviews": [
+    "experiments/configs/p26_canonical_spindle_p25_envelope_review_v1.json",
+    "experiments/configs/p26_canonical_spindle_p25_envelope_upgrade_review_v1.json",
+    "experiments/configs/p26_canonical_spindle_p25_envelope_upgrade_preflight_after_18a_v1.json"
+  ],
+  "campaign_manifest_ref": "outputs/p26/step18-envelope-campaign-v3/campaign_manifest.json",
+  "campaign_summary_ref": "experiments/configs/p26_canonical_spindle_p25_envelope_campaign_summary_v1.json",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "runtime_extension_status": "default_off_claim_gate_optin_available_from_step_18a",
+  "appendix_c_policy_wrappers": {
+    "action_policy": "experiments/policies/p26/appendix_c/p26_appendix_c_action_policy_spindle_seedable_v1.json",
+    "instrumentation_policy": "experiments/policies/p26/appendix_c/p26_appendix_c_instrumentation_policy_spindle_validation_v1.json",
+    "split_policy": "experiments/policies/p26/appendix_c/p26_appendix_c_split_execution_policy_spindle_v1.json"
+  },
+  "runtime_envelope": {
+    "grid": {
+      "nx": 512,
+      "ny": 512,
+      "dx": 0.1
+    },
+    "headless_steps": 600,
+    "closure_mode": "soft",
+    "nonlocal_mode": "on",
+    "domain_mode": "fixed",
+    "homeostat_mode": "off",
+    "same_seed_panel_lanes": [
+      "control",
+      "positive",
+      "holdout"
+    ],
+    "seeds": [
+      2701,
+      2702,
+      2703
+    ],
+    "replicates_per_lane": 3,
+    "v_guard_claim_gate_enabled": true,
+    "appendix_c_event_enabled": true,
+    "appendix_c_action_enabled": true,
+    "appendix_c_split_enabled": true,
+    "normal_form_witness_enabled": true,
+    "cuda_devices": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  "campaign_result": {
+    "run_count": 9,
+    "run_status": "all_passed",
+    "envelope_status": "present_and_aligned_runtime_evidence_negative",
+    "claim_readiness_allowed": false,
+    "runtime_evidence_verdict": "Appendix-C event/action/split gates were enabled, but no positive event, seedable action, or split-execution-eligible evidence was observed in any lane or replicate.",
+    "dominant_reasons": [
+      "appendix_c_event_witness_not_positive_on_sampled_steps",
+      "appendix_c_action_fatal_fail_closed",
+      "appendix_c_split_failure_code_not_allowed_nonpersistent_candidate"
+    ]
+  },
+  "paper25_controls_checked": [
+    {
+      "paper25_ref": "25D-ConservedIdentity-AuthorityOrderAndClaimPrecedence",
+      "control": "authority order",
+      "status": "pass",
+      "finding": "Runtime gates and wrapper policies were explicitly declared; no runtime result is allowed to override P26 certificate or claim-audit authority."
+    },
+    {
+      "paper25_ref": "25J-ConservedIdentity-CollapseAsCommitment-FormalizationNote",
+      "control": "commitment gates CL-G1..CL-G6",
+      "status": "not_satisfied_runtime_evidence_negative",
+      "finding": "The same-seed replicate panel did not produce Appendix-C positive event/action/split evidence, so commitment/collapse wording remains blocked."
+    },
+    {
+      "paper25_ref": "25M-ConservedIdentity-ClosureFunctional-PreSpec",
+      "control": "closure-functional or ambiguity-to-selection proxy",
+      "status": "proxy_present_but_negative_for_promotion",
+      "finding": "The same-seed descriptor-runtime separation proxy is present as an auditable panel, but its Appendix-C surfaces are negative for promotion."
+    },
+    {
+      "paper25_ref": "25O-ConservedIdentity-CounterexamplePreservationLock",
+      "control": "claim-relevant retained counterexample",
+      "status": "pass",
+      "finding": "The control, positive, and retained holdout lanes were run under the same seed set and with the same runtime gate surface."
+    }
+  ],
+  "downstream_update_policy": {
+    "step_10_representation_failure_audit_rerun": "required_with_runtime_evidence_negative_blocker",
+    "step_11_claim_readiness_audit_rerun": "required_expected_downgrade_required",
+    "step_16_e2e_verification_update": "required_to_replace_paper25_envelope_missing_with_runtime_evidence_negative",
+    "policy_bundle_claim_ready_promotion": "forbidden"
+  },
+  "non_claims": [
+    "This artifact does not promote semantic transfer, collapse, commitment, formal spark, basin birth, autonomy, or PyGRC-equivalent event wording.",
+    "This artifact does not introduce a new PDE solver or runtime semantics.",
+    "This artifact preserves the positive Step-17 PDE-native topological/phenomenological classification while blocking stronger Paper-25 claim language."
+  ]
+}

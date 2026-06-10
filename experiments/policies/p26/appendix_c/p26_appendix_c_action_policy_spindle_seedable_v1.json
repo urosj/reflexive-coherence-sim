@@ -1,0 +1,132 @@
+{
+  "schema_id": "p22_appendix_c_action_policy_v1",
+  "policy_id": "p26_appendix_c_action_policy_spindle_seedable_v1",
+  "version": 1,
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "runtime_split_operator_in_scope": false,
+    "action_layer_kind": "bounded_seedable_support_affecting",
+    "paper_id": "paper_26",
+    "purpose": "P26 Step-18 spindle envelope Appendix-C seedable action policy wrapper."
+  },
+  "lineage": {
+    "semantic_boundary_lock_policy_id": "p22_appendix_c_action_seedable_semantic_layering_lock_v1",
+    "event_policy_id_lineage": [
+      "p22_appendix_c_event_policy_report_only_v1"
+    ],
+    "preview_action_policy_id_lineage": [
+      "p22_appendix_c_action_policy_bifurcation_preview_v1"
+    ],
+    "stable_runtime_lineage_policy_id": "p22_appendix_e_runtime_expected_set_v3_stable_broadening_fullmatrix",
+    "stable_runtime_lineage_root": "outputs/p22/S044-e019-i11-sectione0-runtime-expected-set-2026-03-19-r1",
+    "wrapped_policy_id": "p22_appendix_c_action_policy_bifurcation_seedable_v1",
+    "wrapper_reason": "Allow P26 canonical spindle/control packet ids without changing Appendix-C gate semantics."
+  },
+  "policy_contract": {
+    "allowed_witness_policy_ids": [
+      "p22_normal_form_witness_policy_v2b_multiscale_routeb_guard_v1"
+    ],
+    "allowed_event_policy_ids": [
+      "p22_appendix_c_event_policy_report_only_v1"
+    ],
+    "allowed_preview_action_policy_ids": [
+      "p22_appendix_c_action_policy_bifurcation_preview_v1"
+    ],
+    "requires_preview_admissibility_under_preview_lineage": true,
+    "admissibility_resolution_contract": {
+      "preview_gate_precedes_seedable_gate": true,
+      "seedable_gate_self_referential_forbidden": true,
+      "seedable_gate_requires_preview_admissible": true
+    },
+    "admissible_tranche": {
+      "stable_trusted_anchors_only": false,
+      "allowed_packet_ids": [
+        "p26_step18::control::cell1",
+        "p26_step18::positive::spindle_transfer_mediation",
+        "p26_step18::holdout::spindle_center_coupling_blocked"
+      ],
+      "p26_descriptor_supported_spindle_scope": true
+    },
+    "prohibited_tranches": [
+      "interface_replacement",
+      "blocked_partial",
+      "negative_control"
+    ],
+    "negative_control_hard_fail": true,
+    "action_status_ladder": [
+      "none",
+      "candidate",
+      "bifurcation_preview_only",
+      "bifurcation_seedable_only"
+    ],
+    "allowed_runtime_actions": [
+      "none",
+      "emit_only",
+      "bifurcation_preview_only",
+      "bifurcation_seedable_only"
+    ],
+    "max_runtime_action": "bifurcation_seedable_only",
+    "prohibited_runtime_actions": [
+      "seed_daughters_unbounded",
+      "mutate_support_unbounded",
+      "execute_split",
+      "autonomous_daughter_state_transition"
+    ],
+    "failure_uncertainty_admissibility": {
+      "allowed_codes": [
+        "none"
+      ],
+      "disallowed_codes_fail_closed": true
+    },
+    "debug_sentinel_contract": {
+      "sentinel_runs_out_of_band_non_authoritative": true,
+      "failure_code_allowed_set_strict_for_authoritative": true
+    },
+    "packet_level_action_admissibility": {
+      "packet_reducer_policy": "p22_appendix_c_action_packet_reducer_policy_v1",
+      "packet_must_be_in_allowed_packet_ids": true,
+      "packet_level_preview_required": true,
+      "packet_level_seedable_required": true
+    },
+    "support_seed_budget_contract": {
+      "budget_policy_id": "p22_appendix_c_action_support_seed_budget_policy_v1",
+      "cumulative_bounded": true,
+      "require_nonleaking": true
+    },
+    "baseline_comparison_contract": {
+      "matched_non_seedable_baseline_required": true,
+      "baseline_diff_must_be_additive_action_fields_only": true
+    },
+    "current_stage_expectation": {
+      "positive_action_runtime_value": "bifurcation_seedable_only",
+      "preview_only_fallback_allowed": true,
+      "preview_only_fallback_preserves_appendix_f_semantics": true
+    },
+    "primary_daughter_target_kind": "later_daughter_support_centroids",
+    "secondary_target_kind": "local_extrema_supplemental_only",
+    "secondary_cannot_override_primary": true
+  },
+  "event_action_separation": {
+    "event_status_mutated_by_action_layer": false,
+    "action_layer_may_depend_on_event_layer": true,
+    "action_layer_may_redefine_event_layer": false
+  },
+  "boundedness_contract": {
+    "support_affecting_action_allowed": true,
+    "cumulative_support_affecting_action_policy_bounded": true,
+    "split_transition_mutation_allowed": false,
+    "support_severance_allowed": false,
+    "lineage_state_transition_allowed": false,
+    "autonomous_daughter_state_allowed": false,
+    "action_fields_additive_only": true,
+    "mechanical_neutrality_fields_semantics": "split_transition_neutrality_only"
+  },
+  "namespace": "p26_appendix_c_spindle_envelope",
+  "non_override": {
+    "event_layer_override_allowed": false,
+    "shadow_partition_override_allowed": false,
+    "split_block_taxonomy_override_allowed": false,
+    "claim_lane_override_allowed": false
+  }
+}

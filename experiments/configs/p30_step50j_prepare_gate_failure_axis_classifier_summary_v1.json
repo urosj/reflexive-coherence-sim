@@ -1,0 +1,100 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only_no_cuda": true,
+    "prepare_gate_failed": true,
+    "rows_loaded": true,
+    "source_50i_loaded": true
+  },
+  "claim_boundary": {
+    "analysis_only": true,
+    "native_rc_evidence": false,
+    "no_abundance_claim": true,
+    "no_agency_claim": true,
+    "no_basin_object_claim": true,
+    "no_collapse_claim": true,
+    "no_cuda": true,
+    "no_identity_claim": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "no_reproduction_claim": true
+  },
+  "classes": [
+    {
+      "class_id": "step50j_prepare_gate_failure_axis_classifier",
+      "definition": "Classifies why the 50I prepare-first alignment gate failed.",
+      "introduced_by": "P30 Step 50J",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "weak_selector_high_focus_near_miss",
+      "definition": "At least one high-field-focus source row exists in the selector pool, but it fails the stricter joint selector gate.",
+      "introduced_by": "P30 Step 50J",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "selector_pool_below_joint_gate",
+      "definition": "A non-resolved-neck selector pool exists, but no row satisfies the Step 50D joint proxy threshold.",
+      "introduced_by": "P30 Step 50J",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "control_dominated_focus_retention",
+      "definition": "High field focus is present, but mostly in control rows.",
+      "introduced_by": "P30 Step 50J",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "next_panel_should_lift_selector_strength_not_focus_amplitude",
+      "definition": "The next natural panel should keep the bridge focus path but lift selector strength toward the joint gate.",
+      "introduced_by": "P30 Step 50J",
+      "promotion_allowed": false
+    }
+  ],
+  "date": "2026-05-29",
+  "interpretation": "50J refines the 50I failure: the focus-retention panel did not simply lack selector structure. It produced a non-resolved-neck selector pool, and one source row combined high field focus with weak selector structure, but no row reached the stricter 50D joint selector gate. The next axis is therefore to lift selector strength inside the bridge/focus family, not to add feedback or increase field focus amplitude alone.",
+  "intro": "Step 50J classifies the 50I prepare-gate failure.\n\n50I's first gate failed because no row satisfied the strict selector-field\nalignment criterion. But the failure is not simply \"no selector structure.\"\nThe prepare surface did produce non-resolved-neck selector-pool rows in the\nbridge family; those rows were below the 50D joint proxy threshold, while high\nfield-focus rows remained mostly selector-weak.\n\n50J therefore asks which axis failed:\n\n  no field focus,\n  no selector pool,\n  selector pool below joint gate,\n  no overlap between high focus and even weak selector pool,\n  or control-dominated focus.\n",
+  "next_step_recommendation": "Step 50K should be a narrow no-probe prepare panel around the bridge family. Use geometry variants that move the 50I phase bridge back toward the y3185 selector family while keeping the cap high enough to retain field focus. First gate remains pre-event selector-field alignment before coupling.",
+  "phase_status": "completed_prepare_gate_failure_axis_classifier",
+  "post_result_classification": {
+    "control_high_field_focus_rows": 4,
+    "high_field_focus_rows": 5,
+    "high_focus_load_counts": {
+      "50I_y3180_northcap54_focus_anchor": 3,
+      "50I_y3182_northcap54_phase_bridge": 1,
+      "50I_y3185_northcap54_retention": 1
+    },
+    "joint_selector_rows": 0,
+    "next_axis": "lift_selector_strength_inside_bridge_focus_family",
+    "overall_class": "weak_selector_high_focus_near_miss",
+    "selector_pool_load_counts": {
+      "50I_y3182_northcap54_phase_bridge": 8
+    },
+    "selector_pool_rows": 8,
+    "source_50i_overall_class": "field_focus_retention_without_selector_competence",
+    "source_high_field_focus_rows": 1,
+    "verdict": "step50j_weak_selector_high_focus_near_miss_classified_non_promoting",
+    "weak_selector_high_focus_candidates": [
+      {
+        "candidate_id": "50i_prepare_50I_y3182_northcap54_phase_bridge_seed2742::step350::373463250d15",
+        "field_focus_score": 3.196096116116891,
+        "load_id": "50I_y3182_northcap54_phase_bridge",
+        "prepare_step": 350,
+        "seed": 2742,
+        "selector_class": "selector_neck_proximal_compact_or_unresolved",
+        "selector_score": 0.056129527939473296
+      }
+    ],
+    "weak_selector_high_focus_rows": 1
+  },
+  "promotion_status": "non_promoting_analysis_only_failure_axis_classifier",
+  "schema_name": "P30Step50JPrepareGateFailureAxisClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_50i_rows": "outputs/p30/step50i-no-probe-focus-retention-regeneration-prepare-pilot-v1/p30_step50i_no_probe_focus_retention_regeneration_prepare_pilot_alignment_records.jsonl",
+    "source_50i_summary": "outputs/p30/step50i-no-probe-focus-retention-regeneration-prepare-pilot-v1/p30_step50i_no_probe_focus_retention_regeneration_prepare_pilot_summary.json"
+  },
+  "step_id": "50J",
+  "verdict": "step50j_weak_selector_high_focus_near_miss_classified_non_promoting"
+}

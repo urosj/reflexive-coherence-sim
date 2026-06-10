@@ -1,0 +1,42 @@
+{
+  "manifest_id": "v17_iter5_p13p14_phase2_neighborhood_cases_v1",
+  "description": "Phase-2 neighborhood around the prior fast120 winner (fixed interval i3).",
+  "cases": [
+    {
+      "case_id": "baseline-off",
+      "group": "baseline",
+      "preset_name": "baseline_off",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode fixed --homeostat-mode off --homeostat-target A_active --homeostat-setpoint init --homeostat-gain 0.0 --homeostat-cap 0.0 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "homeostat-v-g0p00025-cap0p02-i3",
+      "group": "homeostat_only",
+      "preset_name": "homeostat_value_neighborhood_g0p00025_c0p02_i3_v1",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 3 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.00025 --homeostat-cap 0.02 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "homeostat-v-g0p0005-cap0p01-i3",
+      "group": "homeostat_only",
+      "preset_name": "homeostat_value_neighborhood_g0p0005_c0p01_i3_v1",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 3 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.0005 --homeostat-cap 0.01 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "homeostat-v-g0p0005-cap0p02-i3",
+      "group": "homeostat_only",
+      "preset_name": "homeostat_value_neighborhood_g0p0005_c0p02_i3_v1",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 3 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.0005 --homeostat-cap 0.02 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "homeostat-v-g0p0005-cap0p03-i3",
+      "group": "homeostat_only",
+      "preset_name": "homeostat_value_neighborhood_g0p0005_c0p03_i3_v1",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 3 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.0005 --homeostat-cap 0.03 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    },
+    {
+      "case_id": "homeostat-v-g0p001-cap0p02-i3",
+      "group": "homeostat_only",
+      "preset_name": "homeostat_value_neighborhood_g0p001_c0p02_i3_v1",
+      "sim_extra_args": "--rotation-mode off --closure-mode soft --nonlocal-mode off --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 3 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.001 --homeostat-cap 0.02 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global"
+    }
+  ]
+}

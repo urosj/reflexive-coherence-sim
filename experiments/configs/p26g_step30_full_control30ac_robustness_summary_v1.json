@@ -1,0 +1,73 @@
+{
+  "schema_name": "P26GStep30FullControl30ACRobustnessSummary",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30_full_control30ac",
+  "generated_at_utc": "2026-05-09T00:00:00Z",
+  "purpose": "Record the full all-lane Step-30 P20 perturb/return robustness panel after adopting the 30-AC retained-control repair.",
+  "inputs": {
+    "adopted_control_landscape_ref": "configs/landscapes/p26g-family-a10-pressure-lobe-circularized-cell1-control-30ac-v1.json",
+    "field_root_ref": "outputs/p26/p26g-family-a10-basin-ecology-retained-control30ac-fields-512",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30-full-a10-control30ac-p20-robustness-v1/campaign_manifest.json",
+    "positive_field_source_ref": "outputs/p26/p26g-family-a10-basin-ecology-retained-fields-512/positive/init_field.npz",
+    "holdout_field_source_ref": "outputs/p26/p26g-family-a10-basin-ecology-retained-fields-512/holdout/init_field.npz",
+    "control_field_source_ref": "outputs/p26/p26g-step30ac-pressure-lobe-circularized-fields-512/control/init_field.npz"
+  },
+  "screen_scope": {
+    "lanes": ["control", "positive", "holdout"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs": 27
+  },
+  "lane_maxima": {
+    "control": {"event": 0.0, "action": 0.0, "split": 0.0},
+    "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+    "positive": {"event": 0.10166666666666667, "action": 0.03833333333333333, "split": 0.03833333333333333}
+  },
+  "perturbation_lane_maxima": {
+    "minus025": {
+      "control": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "positive": {"event": 0.10166666666666667, "action": 0.03833333333333333, "split": 0.03833333333333333}
+    },
+    "baseline": {
+      "control": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "positive": {"event": 0.095, "action": 0.03666666666666667, "split": 0.03666666666666667}
+    },
+    "plus050": {
+      "control": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "holdout": {"event": 0.0, "action": 0.0, "split": 0.0},
+      "positive": {"event": 0.09833333333333333, "action": 0.02666666666666667, "split": 0.02666666666666667}
+    }
+  },
+  "minimum_positive_minus_holdout": {
+    "event": 0.013333333333333334,
+    "action": 0.0033333333333333335,
+    "split": 0.0033333333333333335,
+    "case": "minus025_seed2702"
+  },
+  "gate_review": {
+    "control_zero_gate_pass": true,
+    "holdout_zero_gate_pass": true,
+    "positive_nonzero_all_cases": true,
+    "positive_beats_holdout_all_cases": true,
+    "p20_perturb_return_panel_pass": true,
+    "step31_allowed": true,
+    "claim_upgrade_allowed": false,
+    "classification": "candidate_continuation_support_review_ready"
+  },
+  "interpretation": {
+    "primary_finding": "The adopted 30-AC retained control resolves the Step-30 retained-control leakage blocker while preserving A10 positive-vs-holdout discrimination.",
+    "why_it_matters": "For the first time in P26G, the full same-seed control/positive/holdout perturbation panel has zero control, zero holdout, and positive nonzero signal in every seed and perturbation corner.",
+    "remaining_boundary": "This is still a candidate-continuation support result. It does not independently promote collapse, spark, semantic transfer, or commitment language without downstream Step-31/Paper-25 review."
+  },
+  "non_claims": [
+    "The full Step-30 pass is not a semantic event proof.",
+    "The positive detector signal remains Appendix-C Route-B candidate evidence.",
+    "Paper-25 authority and Step-31 bridge/audit refresh remain required before any claim-language escalation."
+  ]
+}

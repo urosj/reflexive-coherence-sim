@@ -1,0 +1,118 @@
+{
+  "schema_name": "P26GStep30RCellLikeNuclearMembraneControl",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30r",
+  "screen_id": "p26g_step30r_cell_like_nuclear_membrane_control_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Test whether a cell-like soft nuclear membrane can restore baseline identity without relying on an artificial plateau or compact pressure-focusing anchor.",
+  "hypothesis": {
+    "basis": "30-Q showed that compact anchoring partially improves relief and baseline but also becomes a pressure-loading focus. A nucleus membrane is more biologically/coherence motivated than a plateau and may preserve identity without hard-center behavior.",
+    "prediction": "A soft nuclear membrane plus outer nuclear compliance band should improve baseline relative to 30-P/30-Q, preserve relief behavior better than 30-O, and avoid the +5 percent pressure focus introduced by the compact 30-Q anchor.",
+    "risk": "The nuclear membrane may act as a ring-like pressure interface and reopen +5 percent detector legibility."
+  },
+  "inputs": {
+    "step30p_record_ref": "experiments/configs/p26g_step30p_distributed_identity_gradient_control_v1.json",
+    "step30q_record_ref": "experiments/configs/p26g_step30q_distributed_identity_inert_anchor_control_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-nuclear-membrane-cell1-control-30r-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30r-nuclear-membrane-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30r-nuclear-membrane-screen-v1/campaign_manifest.json"
+  },
+  "design_changes_from_30p_30q": {
+    "preserves_distributed_identity_gradient": true,
+    "new_primitives_added": true,
+    "new_primitives_are_daughter_or_channel": false,
+    "angular_modulation_present": false,
+    "localized_counter_support_present": false,
+    "daughter_channel_flux_primitives_present": false,
+    "artificial_plateau_used": false,
+    "compact_anchor_removed": true,
+    "soft_nuclear_interior": {
+      "center": [0.5, 0.503],
+      "radius": 0.112,
+      "coherence": 0.834
+    },
+    "soft_nuclear_membrane": {
+      "inner_radius": 0.112,
+      "outer_radius": 0.156,
+      "interior_coherence": 0.834,
+      "exterior_coherence": 0.812,
+      "anisotropy_ratio": 1.004
+    },
+    "outer_nuclear_compliance_band": {
+      "inner_radius": 0.156,
+      "outer_radius": 0.214,
+      "interior_coherence": 0.812,
+      "exterior_coherence": 0.786,
+      "anisotropy_ratio": 1.006
+    },
+    "outer_pressure_compliance_preserved": true
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 9,
+    "new_cuda_runs_supplemental_corner": 0
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.03333333333333333, "action": 0.015, "split": 0.015, "fit_ok": 0.3114754098360656, "mu080": 0.3548387096774194},
+      "2702": {"event": 0.023333333333333334, "action": 0.011666666666666667, "split": 0.011666666666666667, "fit_ok": 0.22950819672131148, "mu080": 0.3548387096774194},
+      "2703": {"event": 0.05, "action": 0.025, "split": 0.025, "fit_ok": 0.3114754098360656, "mu080": 0.3548387096774194}
+    },
+    "baseline": {
+      "2701": {"event": 0.016666666666666666, "action": 0.011666666666666667, "split": 0.011666666666666667, "fit_ok": 0.3442622950819672, "mu080": 0.45161290322580644},
+      "2702": {"event": 0.0033333333333333335, "action": 0.0033333333333333335, "split": 0.0033333333333333335, "fit_ok": 0.5901639344262295, "mu080": 0.1935483870967742},
+      "2703": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.3442622950819672, "mu080": 0.2903225806451613}
+    },
+    "plus050": {
+      "2701": {"event": 0.04, "action": 0.01, "split": 0.01, "fit_ok": 0.6065573770491803, "mu080": 0.4838709677419355},
+      "2702": {"event": 0.09333333333333334, "action": 0.043333333333333335, "split": 0.043333333333333335, "fit_ok": 0.5901639344262295, "mu080": 0.6129032258064516},
+      "2703": {"event": 0.02, "action": 0.0033333333333333335, "split": 0.0033333333333333335, "fit_ok": 0.5737704918032787, "mu080": 0.41935483870967744}
+    }
+  },
+  "comparison_to_prior": {
+    "step30p_baseline_max_split": 0.04833333333333333,
+    "step30q_baseline_max_split": 0.03833333333333333,
+    "step30r_baseline_max_split": 0.011666666666666667,
+    "step30p_minus025_max_split": 0.02666666666666667,
+    "step30q_minus025_max_split": 0.018333333333333333,
+    "step30r_minus025_max_split": 0.025,
+    "step30p_plus050_max_split": 0.005,
+    "step30q_plus050_max_split": 0.018333333333333333,
+    "step30r_plus050_max_split": 0.043333333333333335,
+    "directional_result": "nuclear_membrane_strongly_improved_baseline_but_reopened_positive_pressure_loading"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "baseline_improved_vs_30p_and_30q": true,
+    "relief_better_than_30o": true,
+    "plus050_regressed_vs_30p_and_30q": true,
+    "cell_like_nuclear_membrane_prediction_confirmed": "partially",
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "nuclear_membrane_rejected_baseline_fixed_pressure_loading_reopened"
+  },
+  "interpretation": {
+    "primary_finding": "The cell-like nuclear membrane strongly improved baseline inertness: baseline max split dropped to 0.011667 from 30-P 0.048333 and 30-Q 0.038333.",
+    "blocking_finding": "+5 percent pressure loading reopened strongly, with seed 2702 reaching event/action/split 0.093333/0.043333/0.043333.",
+    "why_it_matters": "The nucleus membrane is a real structural primitive for baseline identity, but its ring-like compliance boundary can become pressure-legible under positive loading.",
+    "design_inference": "The next design should preserve the nuclear membrane for baseline identity while adding or modifying pressure absorption outside the nuclear membrane, not inside it. The membrane itself should be less pressure-facing or be buffered by a broader cytoplasmic damping shell.",
+    "program_inference": "The retained-control loop has identified a naturalistic primitive: cell-like nuclear membrane geometry improves baseline identity better than compact anchor or pure distributed gradient, but it must be paired with pressure buffering to remain non-leaky."
+  },
+  "non_claims": [
+    "Step 30-R does not close Step 30.",
+    "Step 30-R does not justify checking Step 31.",
+    "Step 30-R does not permit replacing the retained control.",
+    "Step 30-R is evidence about retained-control field mechanics, not evidence for claim promotion.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

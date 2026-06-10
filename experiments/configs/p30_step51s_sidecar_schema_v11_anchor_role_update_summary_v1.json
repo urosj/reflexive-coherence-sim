@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "contextual_count_improved_over_v1": true,
+    "next_step_existing_dump_if_contextual_rows": true,
+    "sidecars_loaded": true,
+    "source_51r_loaded": true,
+    "writer_validated_all_sidecars": true
+  },
+  "date": "2026-05-30",
+  "normalized_sidecars_v11": "outputs/p30/step51s-sidecar-schema-v11-anchor-role-update-v1/p30_step51s_sidecar_schema_v11_anchor_role_update_normalized_sidecars_v11.jsonl",
+  "post_result_classification": {
+    "class": "sidecar_schema_v11_anchor_role_update_validated",
+    "contextual_extractor_admissible_count": 2,
+    "cuda_capture_ready": false,
+    "next_step": {
+      "cuda_gate": "No CUDA needed for 51T; use existing dumps and v1.1 sidecars first.",
+      "mode": "analysis_only_existing_dump",
+      "purpose": "Run the contextual extractor only on v1.1 sidecars with declared local-null primary anchors.",
+      "step_id": "51T",
+      "title": "Contextual Local-Null Support Extractor Dry Run"
+    },
+    "primary_anchor_counts": {
+      "local_null_body": 2,
+      "missing": 2
+    },
+    "quality_comparator_admissible_count": 0,
+    "sidecar_count": 4,
+    "valid_sidecar_count": 4
+  },
+  "report": "outputs/p30/step51s-sidecar-schema-v11-anchor-role-update-v1/p30_step51s_sidecar_schema_v11_anchor_role_update_report.md",
+  "schema_name": "P30Step51SSidecarSchemaV11AnchorRoleUpdateConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51s-sidecar-schema-v11-anchor-role-update-v1/p30_step51s_sidecar_schema_v11_anchor_role_update_summary.json",
+  "verdict": "step51s_sidecar_schema_v11_anchor_role_update_validated_non_promoting"
+}

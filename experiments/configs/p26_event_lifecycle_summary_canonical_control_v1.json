@@ -1,0 +1,83 @@
+{
+  "schema_id": "p26_event_lifecycle_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "event_lifecycle_version": "1.0.0",
+  "generated_at_utc": "2026-04-22T00:00:00Z",
+  "lane_id": "p26_cell_1_control_lane",
+  "runtime_diagnostics_package_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_control_v1.json",
+  "runtime_diagnostics_package_schema_id": "p26_runtime_geometry_diagnostics_package_v1",
+  "runtime_diagnostics_package_schema_version": "1.0.0",
+  "certificate_ref": "experiments/configs/p26_landscape_adequacy_certificate_canonical_control_v1.json",
+  "certificate_schema_id": "p26_landscape_adequacy_certificate_v1",
+  "certificate_schema_version": "1.0.0",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "translation_mode": "lossless_source_normalization",
+  "lowering_lane": "pde_native",
+  "semantic_authority": "direct_source",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "event_status": "placeholder_only",
+  "claim_readiness_blockers": [
+    "transition window remains placeholder until canonical event-window artifactization is attached",
+    "post-event persistence remains placeholder until canonical persistence-window artifactization is attached",
+    "retained negative artifact remains missing until canonical counterexample packaging is attached"
+  ],
+  "pre_event_ambiguity": {
+    "status": "available",
+    "artifact_ref": "experiments/configs/p26_event_window_bundle_minimum_v1.json#/pre_event_ambiguity",
+    "interpretation_boundary": "Pre-event ambiguity must be declared relative to matched alternatives rather than inferred from visual instability alone.",
+    "start_step": 410,
+    "end_step": 479,
+    "placeholder_reason": null,
+    "relative_to_matched_alternatives": true,
+    "matched_alternative_ids": [
+      "p26_spindle_transfer_mediation_lane",
+      "p26_spindle_center_coupling_blocked_lane"
+    ],
+    "ambiguity_basis": "matched_alternative_overlap"
+  },
+  "transition_window": {
+    "status": "placeholder",
+    "artifact_ref": "step9_pending_transition",
+    "interpretation_boundary": "Transition windows remain open until explicit event-window artifacts are attached.",
+    "start_step": null,
+    "end_step": null,
+    "placeholder_reason": "transition window artifact not yet attached",
+    "relative_to_matched_alternatives": false,
+    "matched_alternative_ids": [],
+    "ambiguity_basis": "placeholder_only"
+  },
+  "post_event_persistence": {
+    "status": "placeholder",
+    "artifact_ref": "step9_pending_persistence",
+    "interpretation_boundary": "Post-event persistence remains open until explicit persistence-window artifacts are attached.",
+    "start_step": null,
+    "end_step": null,
+    "placeholder_reason": "post-event persistence artifact not yet attached",
+    "relative_to_matched_alternatives": false,
+    "matched_alternative_ids": [],
+    "ambiguity_basis": "placeholder_only",
+    "persistence_observed": null
+  },
+  "retained_negative": {
+    "required": true,
+    "status": "missing",
+    "artifact_refs": [],
+    "blocked_inference": "Single-lane control instrumentation is insufficient for claim-ready spindle mediation language without the retained negative suppressor artifact."
+  },
+  "concentration_cautions": [
+    {
+      "artifact_ref": "experiments/configs/p26_time_resolved_field_dump_manifest_minimum_v1.json",
+      "caution_type": "fixed_grid_intensity",
+      "note": "Fixed-grid intensity is informative but not by itself a closure-functional witness."
+    }
+  ],
+  "structured_snapshot_sidecars": [
+    {
+      "artifact_ref": "experiments/configs/p26_structured_snapshot_sidecar_minimum_v1.json",
+      "purpose": "pre_post_event_state_reconstruction",
+      "required_for_honest_reconstruction": true
+    }
+  ]
+}

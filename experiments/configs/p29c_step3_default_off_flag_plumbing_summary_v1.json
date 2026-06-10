@@ -1,0 +1,149 @@
+{
+  "schema_id": "p29c_step3_default_off_flag_plumbing_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_29c",
+  "step_id": "step_3",
+  "generated_at_utc": "2026-05-13T08:23:19Z",
+  "purpose": "Validate default-off P29 native C checkpoint flag plumbing without checkpoint export.",
+  "source_refs": {
+    "step1_freeze": "experiments/configs/p29c_step1_v22_freeze_record_v1.json",
+    "step2_contract": "experiments/configs/p29c_native_c_checkpoint_contract_v1.json",
+    "runtime_script": "simulations/active/simulation-v22-cuda.py",
+    "test_file": "tests/test_v22_normal_form_runtime_wiring.py"
+  },
+  "runtime_code_hash": "a59dd82e13de12da10de138f570b76801c123dca44b7e91a4213f5292bbcb1e0",
+  "contract_inputs": {
+    "enable_env": "RC_P29_NATIVE_C_CHECKPOINT_DUMP",
+    "steps_env": "RC_P29_NATIVE_C_CHECKPOINT_STEPS",
+    "roles_env": "RC_P29_NATIVE_C_CHECKPOINT_ROLES",
+    "dir_env": "RC_P29_NATIVE_C_CHECKPOINT_DIR",
+    "parse_policy": "strict_fail_closed"
+  },
+  "focused_tests": {
+    "command": "./venv/bin/python -m pytest -q tests/test_v22_normal_form_runtime_wiring.py tests/test_p28_flux_curvature_experience_report_contract.py tests/test_p28_l1r_example_report.py",
+    "status": "passed",
+    "passed_count": 70,
+    "duration_seconds": 17.72,
+    "log_ref": "outputs/p29/step3-29c-default-off-flag-plumbing-v1/focused_tests.log",
+    "log_sha256": "6c436f8494f31f782bc3cba460f587269332e341cd7bd74aa5e6ec5b7c7eb4f4"
+  },
+  "default_off_smoke": {
+    "command": "unset RC_P29_NATIVE_C_CHECKPOINT_DUMP RC_P29_NATIVE_C_CHECKPOINT_STEPS RC_P29_NATIVE_C_CHECKPOINT_ROLES RC_P29_NATIVE_C_CHECKPOINT_DIR RC_READBACK_OPERATOR_TENSOR_DUMP; RC_READBACK_HOOKS=1 RC_READBACK_FIELD_DUMP=1 RC_READBACK_FIELD_DOWNSAMPLE=4 RC_READBACK_FIELD_INTERVAL=1 RC_READBACK_TELEMETRY_BASE_DIR=outputs/p29/step3-29c-default-off-flag-plumbing-v1/default-off-telemetry ./venv/bin/python simulations/active/simulation-v22-cuda.py --headless --headless-steps 2 --nx 64 --ny 64 --seed 2901 --storage-mode memory --snapshot-interval 100 --closure-mode soft --nonlocal-mode off --domain-mode fixed --operator-diagnostics --operator-diagnostics-interval 1",
+    "status": "passed",
+    "log_ref": "outputs/p29/step3-29c-default-off-flag-plumbing-v1/default_off_smoke.log",
+    "log_sha256": "d7cdc3672583cd0d2b09770862592400f383b38d8b3c643004223e1c5baa9509",
+    "telemetry_jsonl_ref": "outputs/p29/step3-29c-default-off-flag-plumbing-v1/default-off-telemetry/simulation-v22-cuda-seed-2901-1778660372-3.jsonl",
+    "telemetry_jsonl_sha256": "f2a6aefec00fc2f4bee9f13765ef477795fd50ad27b0712281c2ae9e7b654fd2",
+    "field_dump_ref": "outputs/p29/step3-29c-default-off-flag-plumbing-v1/default-off-telemetry/simulation-v22-cuda-seed-2901-1778660372-3.fields.npz",
+    "field_dump_sha256": "d6accc86ecb6a2cd769ed12702dfac0ef4fed5c17d779716c08b220a56e9a985",
+    "field_keys": [
+      "post_J_postclamp__J_mag_field",
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_rb_trace_field",
+      "post_core_pre_closure__C_field",
+      "post_core_pre_closure__M_field",
+      "post_core_pre_closure__spark_active_mask_field",
+      "post_core_pre_closure__spark_interface_mask_field",
+      "post_g_postblend__G_frob_field",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "metadata_probe": {
+      "p29_native_c_checkpoint_dump_enabled": false,
+      "p29_native_c_checkpoint_requested_steps": [],
+      "p29_native_c_checkpoint_export_enabled": false,
+      "p29_native_c_checkpoint_availability_hint": "native_C_checkpoint_unavailable_dump_disabled",
+      "p29_native_c_checkpoint_replay_authority": "unavailable_until_29c_step7_export_reload_validation"
+    },
+    "scalar_lines": {
+      "[HEADLESS DONE]": "[HEADLESS DONE] steps=2  dt=4.693e-04  mass=91.4986  I_mass=8.4871  ids=2",
+      "[HOOKS]": "[HOOKS] records=39  steps=2  missing_steps=0",
+      "[EVENT]": "[EVENT] spark_score_mean=7.047275e-02  spark_score_max=8.593605e-01  collapse_score_mean=0.000000e+00  collapse_score_max=0.000000e+00  closure_birth_score=4.867264e-01  closure_sparks_factor=1.000000e+00  closure_mass_factor=8.787739e-01  closure_interval_factor=5.538698e-01  closure_births=1.000000e+00",
+      "[NONLOCAL]": "[NONLOCAL] mode=off  strength=0.050  term_mean=0.000000e+00  term_rms=0.000000e+00",
+      "[OPERATOR]": "[OPERATOR] detK_mean=1.769732e+00  detK_min=3.553032e-01  condK_mean=1.275580e+00  condK_max=3.209255e+00  detg_mean=9.855883e-01  detg_min=9.556789e-01  g_drift_rms=9.343160e-03  deg_detK_frac=0.000000e+00  deg_condK_frac=0.000000e+00  deg_detg_frac=0.000000e+00"
+    }
+  },
+  "default_on_no_steps_smoke": {
+    "command": "RC_P29_NATIVE_C_CHECKPOINT_DUMP=1 with no RC_P29_NATIVE_C_CHECKPOINT_STEPS",
+    "status": "passed",
+    "log_ref": "outputs/p29/step3-29c-default-off-flag-plumbing-v1/default_on_no_steps_smoke.log",
+    "log_sha256": "73ef78ec4fd8724a1f308139a4556208e5c3b6948ee230d0d32fb382b380243c",
+    "telemetry_jsonl_ref": "outputs/p29/step3-29c-default-off-flag-plumbing-v1/default-on-no-steps-telemetry/simulation-v22-cuda-seed-2901-1778660405-3.jsonl",
+    "telemetry_jsonl_sha256": "8ac7053634813626a28840760e7a6b6867a41429e6dd01c7f7a73ea9d29f3299",
+    "field_dump_ref": "outputs/p29/step3-29c-default-off-flag-plumbing-v1/default-on-no-steps-telemetry/simulation-v22-cuda-seed-2901-1778660405-3.fields.npz",
+    "field_dump_sha256": "d6accc86ecb6a2cd769ed12702dfac0ef4fed5c17d779716c08b220a56e9a985",
+    "field_keys": [
+      "post_J_postclamp__J_mag_field",
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_rb_trace_field",
+      "post_core_pre_closure__C_field",
+      "post_core_pre_closure__M_field",
+      "post_core_pre_closure__spark_active_mask_field",
+      "post_core_pre_closure__spark_interface_mask_field",
+      "post_g_postblend__G_frob_field",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "metadata_probe": {
+      "p29_native_c_checkpoint_dump_enabled": true,
+      "p29_native_c_checkpoint_requested_steps": [],
+      "p29_native_c_checkpoint_export_enabled": false,
+      "p29_native_c_checkpoint_availability_hint": "native_C_checkpoint_unavailable_no_requested_steps",
+      "p29_native_c_checkpoint_step": "p29c_step3_flag_plumbing_no_export"
+    }
+  },
+  "invalid_flag_smoke": {
+    "command": "RC_P29_NATIVE_C_CHECKPOINT_DUMP=true ./venv/bin/python simulations/active/simulation-v22-cuda.py --headless --headless-steps 1 --nx 16 --ny 16 --storage-mode memory --snapshot-interval 100",
+    "status": "failed_as_expected_before_headless_completion",
+    "log_ref": "outputs/p29/step3-29c-default-off-flag-plumbing-v1/invalid_flag_smoke.log",
+    "log_sha256": "9c25546bf5a13ad2ef3dc47480bbdd439f11f685948b61c9cbd85d452138af18"
+  },
+  "checkpoint_inventory": {
+    "checkpoint_like_files": [],
+    "checkpoint_files_absent_as_expected": true
+  },
+  "checks": {
+    "focused_tests_passed": true,
+    "default_off_field_keys_match_step1": true,
+    "default_off_checkpoint_disabled_metadata": true,
+    "default_off_no_checkpoint_artifacts": true,
+    "default_on_no_steps_non_crashing": true,
+    "default_on_no_steps_no_export": true,
+    "default_on_no_steps_requested_steps_empty": true,
+    "invalid_flag_failed_before_headless_done": true,
+    "runtime_contract_no_step4_export": true,
+    "authority_unchanged_after_step3": true,
+    "no_hidden_step4_export_path": true
+  },
+  "verdict": {
+    "status": "default_off_flag_plumbing_complete_no_export",
+    "step3_pass": true,
+    "summary": "P29 native C checkpoint env plumbing is present, strict, metadata-only, and emits no checkpoint artifacts in Step 3. 29C Step 3 validates checkpoint configuration parsing only; it does not produce replayable artifacts and does not change replay authority."
+  },
+  "next_step": {
+    "recommended_step": "29C Step 4 - Add Read-Only Native C Checkpoint Export",
+    "guard": "Step 4 may add export only under the already-validated strict flag contract; default-off behavior must remain unchanged."
+  },
+  "authority_boundary": {
+    "native_C_replay_checkpoint_available": false,
+    "P_at_S1_execution": "blocked",
+    "step7_replay_execution": "blocked",
+    "claim_ceiling": "design_protocol_only",
+    "closeout_line": "29C Step 3 validates checkpoint configuration parsing only. It does not produce replayable artifacts and does not change replay authority."
+  },
+  "step4_leakage_audit": {
+    "native_C_write_code_added": false,
+    "checkpoint_npz_export_added": false,
+    "checkpoint_output_directory_created_by_runtime": false,
+    "init_field_compatibility_claim_emitted": false,
+    "pre_existing_npz_write_paths": [
+      "SnapshotManager disk snapshots",
+      "readback_hooks field dumps"
+    ],
+    "note": "No P29 native C checkpoint export path exists in Step 3; existing np.savez paths are legacy snapshot/field-dump surfaces."
+  }
+}

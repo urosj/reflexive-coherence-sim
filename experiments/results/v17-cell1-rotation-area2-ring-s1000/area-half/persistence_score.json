@@ -1,0 +1,100 @@
+{
+  "axis_note": "Identity persistence is a separate axis from field persistence (Paper-13B).",
+  "ids_first": 1,
+  "ids_last": 17,
+  "input_mode": "telemetry",
+  "meta": {
+    "beta_rb": 1.0,
+    "detk_floor": 1e-06,
+    "detk_reg_mode": "abs_clamp",
+    "eig_min": 1e-06,
+    "eig_shift_max": null,
+    "eps_rot": 1e-12,
+    "field_metric_downsample": 4,
+    "field_support_q": 0.05,
+    "headless": true,
+    "k_iso_eps": 0.001,
+    "memory_gamma": null,
+    "negctrl_lam_scale": 1.0,
+    "psi_builder_source": "prescribed",
+    "record_type": "hook_stream_metadata",
+    "rot_cfl_fail": 0.5,
+    "rot_cfl_warn": 0.25,
+    "rot_params_resolved": {
+      "omega": 0.5,
+      "rot_blur_passes": 1,
+      "rot_cap_speed_explicit": null,
+      "rot_cap_speed_mode": "auto",
+      "rot_core_radius": 0.0,
+      "rot_memory_gamma": null,
+      "rot_seed_center": null,
+      "rot_seed_center_mode": "auto_com",
+      "rot_seed_center_resolved": [
+        25.728673934936523,
+        25.371334075927734
+      ],
+      "rot_seed_kind": "ring",
+      "rot_seed_radius": 4.57,
+      "rot_seed_specs_resolved": [
+        {
+          "center": [
+            25.728673934936523,
+            25.371334075927734
+          ],
+          "center_mode": "auto_com",
+          "kind": "ring",
+          "radius": 4.57,
+          "strength": 1.0,
+          "width": 0.03
+        }
+      ],
+      "rot_seed_strength": 1.0,
+      "rot_seed_width": 0.03,
+      "rot_sigma_px": 0.5,
+      "rot_sigma_world": 0.05,
+      "rot_vortex_json_hash": null,
+      "rot_vortex_json_path": null,
+      "rot_warmup_decay": 20,
+      "rot_warmup_ramp": 20,
+      "rot_warmup_steps": 200,
+      "rotation_mode": "warmup_vortex"
+    },
+    "rot_saturation_frac_max": 0.1,
+    "rot_saturation_scale": 0.2,
+    "rot_test_force_j2_source": null,
+    "rot_vortex_json_hash": null,
+    "rot_vortex_json_path": null,
+    "rotation_mode": "warmup_vortex",
+    "rotation_model_class": "seed_or_schedule",
+    "rotation_source": "warmup_vortex",
+    "seed": 1,
+    "sim_version": "simulation-v17-cuda",
+    "storage_mode": "memory",
+    "theta_rot_med_thresh": 0.5,
+    "theta_rot_q90_thresh": 1.0,
+    "warmup_steps": 200,
+    "zeta_flux_eff": 0.001
+  },
+  "metrics": {
+    "I_mass_cv": 0.31593363210327896,
+    "I_mass_mean": 12.202,
+    "alive_frac": 1.0,
+    "birth_events_frac": 0.016,
+    "score": 0.7274072347498689,
+    "stable_frac": 0.999,
+    "turnover_mean_abs": 0.016016016016016016,
+    "turnover_norm": 0.0008897786675564454
+  },
+  "n_snapshots": 1000,
+  "score_axis": "identity_persistence",
+  "snapshot_dir": null,
+  "sources": {
+    "I_mass": "proxy:n_active",
+    "closure_births": "proxy:positive_delta_ids",
+    "ids": "telemetry:n_active",
+    "mass": "missing:filled_zero"
+  },
+  "steps_first": 1,
+  "steps_last": 1000,
+  "telemetry_jsonl": "outputs/v17-cell1-rotation-area2-ring-s1000/area-half/telemetry.jsonl"
+}

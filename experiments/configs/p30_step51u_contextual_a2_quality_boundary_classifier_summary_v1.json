@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "completed_rows_present": true,
+    "next_step_existing_dump_audit": true,
+    "objects_loaded": true,
+    "singleton_boundary_detected": true,
+    "source_51t_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "a2_row_count": 0,
+    "a_rung": "A1_singleton_support_object",
+    "class": "contextual_local_null_singleton_support_object_recurrent_in_sample",
+    "completed_row_count": 2,
+    "next_step": {
+      "cuda_gate": "CUDA remains method-gated; first audit existing dumps for singleton recurrence before capturing new rows.",
+      "mode": "analysis_only_existing_dump",
+      "purpose": "Apply the contextual local-null extractor across the available 50AI existing dumps to determine whether singleton support is recurrent or just a two-row artifact.",
+      "step_id": "51V",
+      "title": "Existing-Dump Local-Null Singleton Recurrence Audit"
+    },
+    "object_stats": {
+      "centroid_span_xy": [
+        1.4553571428571672,
+        0.8828125
+      ],
+      "mean_area_px": 896.0,
+      "mean_integrated_C": 461.5089111328125,
+      "mean_peak_C": 0.8028941750526428,
+      "object_count": 2
+    },
+    "quality_comparator_available": false,
+    "singleton_row_count": 2
+  },
+  "report": "outputs/p30/step51u-contextual-a2-quality-boundary-classifier-v1/p30_step51u_contextual_a2_quality_boundary_classifier_report.md",
+  "schema_name": "P30Step51UContextualA2QualityBoundaryClassifierConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step51u-contextual-a2-quality-boundary-classifier-v1/p30_step51u_contextual_a2_quality_boundary_classifier_summary.json",
+  "verdict": "step51u_contextual_local_null_singleton_boundary_non_promoting"
+}

@@ -1,0 +1,92 @@
+{
+  "schema_id": "p24_governed_campaign_conformance_report_v1",
+  "policy_id": "p24_governed_campaign_conformance_runner_v1",
+  "generated_at_utc": "2026-04-01T00:00:00Z",
+  "matrix_root": "outputs/p24/S081-p24b9-governed-campaign-conformance-2026-04-01-r1",
+  "runner": {
+    "script_path": "experiments/scripts/p24_governed_campaign_conformance_runner.py",
+    "python_bin": "./venv/bin/python",
+    "orchestrator_path": "experiments/scripts/run_p24_governed_campaign.py"
+  },
+  "required_case_ids": [
+    "positive_adapt3_ab",
+    "positive_adapt50_ab",
+    "negative_hash_mismatch",
+    "negative_missing_comparator",
+    "negative_invalid_prior_band_r1",
+    "negative_unavailable_windows",
+    "determinism_governance_replay_r1",
+    "determinism_governance_replay_r2"
+  ],
+  "case_rows": [
+    {
+      "case_id": "positive_adapt50_ab",
+      "case_kind": "positive",
+      "description": "campaign AB positive case (adapt50 root)",
+      "command": [
+        "./venv/bin/python",
+        "experiments/scripts/run_p24_governed_campaign.py"
+      ],
+      "out_root": "outputs/p24/S081-p24b9-governed-campaign-conformance-2026-04-01-r1/cases/positive_adapt50_ab",
+      "subprocess_exit_code": 0,
+      "subprocess_stdout_tail": "",
+      "subprocess_stderr_tail": "",
+      "preflight_status": "pass",
+      "campaign_completion_status": "completed",
+      "completion_reason_code": "ROUTED_TO_TARGET_DEPTH",
+      "observed_reason_codes": [],
+      "expected_failure": false,
+      "expected_primary_reason_code": "",
+      "passed": true,
+      "pass_checks": [
+        {
+          "check_id": "subprocess_exit_zero",
+          "passed": true,
+          "detail": "returncode=0"
+        }
+      ],
+      "evidence_paths": {
+        "preflight_report": "outputs/p24/S081-p24b9-governed-campaign-conformance-2026-04-01-r1/cases/positive_adapt50_ab/p24_campaign_preflight_report_v1.json",
+        "campaign_summary": "outputs/p24/S081-p24b9-governed-campaign-conformance-2026-04-01-r1/cases/positive_adapt50_ab/p24_campaign_summary_v1.json",
+        "manifest": "outputs/p24/S081-p24b9-governed-campaign-conformance-2026-04-01-r1/cases/positive_adapt50_ab/p24_manifest_v1.json",
+        "stage_execution_plan": "outputs/p24/S081-p24b9-governed-campaign-conformance-2026-04-01-r1/cases/positive_adapt50_ab/p24_campaign_stage_execution_plan_v1.json",
+        "campaign_audit_report": "outputs/p24/S081-p24b9-governed-campaign-conformance-2026-04-01-r1/cases/positive_adapt50_ab/reports/p24_campaign_audit_report_v1.json"
+      }
+    }
+  ],
+  "deterministic_replay": {
+    "governance_replay": {
+      "left_case_id": "determinism_governance_replay_r1",
+      "right_case_id": "determinism_governance_replay_r2",
+      "left_signature": {},
+      "right_signature": {},
+      "mismatched_fields": [],
+      "passed": true
+    },
+    "failure_reason_replay": {
+      "left_case_id": "negative_invalid_prior_band_r1",
+      "right_case_id": "negative_invalid_prior_band_r2",
+      "left_reason_codes": [
+        "SELECTED_PRIOR_BAND_NOT_IN_REGISTRY"
+      ],
+      "right_reason_codes": [
+        "SELECTED_PRIOR_BAND_NOT_IN_REGISTRY"
+      ],
+      "passed": true
+    }
+  },
+  "checks": {
+    "required_case_count": 8,
+    "executed_case_count": 9,
+    "passed_case_count": 9,
+    "required_cases_present": true,
+    "required_cases_passed": true,
+    "negatives_reason_surface_present": true,
+    "governance_replay_passed": true,
+    "failure_reason_replay_passed": true,
+    "all_case_rows_passed": true,
+    "all_pass": true
+  },
+  "failures": []
+}
+

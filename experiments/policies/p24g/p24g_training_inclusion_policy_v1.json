@@ -1,0 +1,106 @@
+{
+  "schema_id": "p24g_training_inclusion_policy_v1",
+  "policy_id": "p24g_training_inclusion_policy_v1",
+  "version": 1,
+  "status": "active",
+  "rationale": "Keep P1 v1.x supervision deterministic and leakage-resistant by restricting to primary regime rows.",
+  "content_hash_scope": "normative_rules",
+  "content_hash_sha256": "2e38e562de666e66c57a081b20cc6f84f1c2c7a7f704fca1476559c101f9c219",
+  "normative_rules": {
+    "applies_to": {
+      "predictor": "P1",
+      "release_series": "v1.x",
+      "mode": "pre_execute_forecast"
+    },
+    "lane_join_key": [
+      "family",
+      "anchor",
+      "xi",
+      "z",
+      "rerun"
+    ],
+    "lane_key_normalization": {
+      "family": {
+        "type": "string_enum",
+        "allowed_values": [
+          "cell1",
+          "iii1",
+          "z2c",
+          "s6"
+        ],
+        "normalize": "lowercase_trim"
+      },
+      "anchor": {
+        "type": "string_enum",
+        "allowed_values": [
+          "anchora",
+          "anchorb",
+          "anchorc"
+        ],
+        "normalize": "lowercase_trim"
+      },
+      "xi": {
+        "type": "zero_padded_numeric_string",
+        "width": 3,
+        "normalize": "int_to_zfill3"
+      },
+      "z": {
+        "type": "zero_padded_numeric_string",
+        "width": 3,
+        "normalize": "int_to_zfill3"
+      },
+      "rerun": {
+        "type": "positive_integer",
+        "min_value": 1
+      }
+    },
+    "canonical_training_row_contract": {
+      "required_fields": [
+        "family",
+        "anchor",
+        "xi",
+        "z",
+        "rerun",
+        "lane_regime_class",
+        "label_context_status"
+      ],
+      "fail_closed_on_missing_required_fields": true,
+      "missing_label_behavior": "reject_row_and_emit_reason_code_missing_label"
+    },
+    "eligibility_decision_order": [
+      "rule_required_fields_present",
+      "rule_primary_label_only",
+      "rule_label_context_allowed",
+      "rule_excluded_contexts"
+    ],
+    "include_lane_regime_class": [
+      "sustained_single_episode",
+      "no_feedback_regime"
+    ],
+    "allow_label_context_status": [
+      "deterministic",
+      "authoritative"
+    ],
+    "exclude_label_context_status": [
+      "na_context",
+      "unresolved",
+      "ambiguous"
+    ],
+    "exclude_if_any_tag_present": [
+      "non_primary",
+      "na_context",
+      "unresolved"
+    ],
+    "non_primary_admission": {
+      "enabled": false,
+      "requires_versioned_collapse_mapping": true,
+      "default_behavior": "reject"
+    },
+    "audit_outputs_required": [
+      "n_rows_total",
+      "n_rows_eligible",
+      "n_rows_excluded_by_rule",
+      "excluded_row_ids"
+    ]
+  }
+}

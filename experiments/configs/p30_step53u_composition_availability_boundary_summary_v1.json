@@ -1,0 +1,51 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "availability_classified": true,
+    "composition_rows_available": true,
+    "source_53t_expected_class": true,
+    "source_53t_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 53U classifies whether the selector-reservoir composition is available\nenough to treat as a native-generator path.\n\n53T showed specificity: near-carrier selector plus support reservoir selects\nrelease in the current rows. 53U asks the separate availability question. A\nrare composition diagnostic is useful, but it is not naturalization and should\nnot trigger local optimization.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "composition_counts": {
+      "near_and_reservoir_release_row": 2,
+      "near_without_reservoir": 2,
+      "neither_near_nor_reservoir": 3,
+      "reservoir_without_near": 1
+    },
+    "interpretation": "The composition is specific but not abundant in the fixed baseline evidence. This is a diagnostic boundary for naturalization: the regime can express the composition, but it does not yet make near-carrier/reservoir co-availability common enough to call the function native.",
+    "near_without_reservoir_rows": 2,
+    "neither_rows": 3,
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Close Step 53 as a rare composition diagnostic and define the next arc around conditions that generate near-carrier/reservoir co-availability.",
+      "step_id": "53V",
+      "title": "Step 53 Closure and Naturalization Boundary"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "selector_reservoir_composition_specific_but_rare",
+    "release_fraction": 0.25,
+    "release_rows": 2,
+    "reservoir_without_near_rows": 1,
+    "total_rows": 8
+  },
+  "schema_name": "P30Step53UCompositionAvailabilityBoundarySummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53t_summary": "outputs/p30/step53t-selector-reservoir-composition-classifier-v1/p30_step53t_selector_reservoir_composition_classifier_summary.json"
+  },
+  "verdict": "step53u_selector_reservoir_composition_specific_but_rare_non_promoting"
+}

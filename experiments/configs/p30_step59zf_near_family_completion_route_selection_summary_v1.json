@@ -1,0 +1,587 @@
+{
+  "check_pass_count": 7,
+  "check_total_count": 7,
+  "checks": {
+    "analysis_only": true,
+    "near_rows_loaded": true,
+    "no_cuda": true,
+    "primary_route_selected": true,
+    "routes_classified": true,
+    "secondary_route_identified": true,
+    "source_59ze_expected_class": true
+  },
+  "date": "2026-06-01",
+  "intro": "Step 59ZF reuses existing lanes through the new 59ZD/59ZE evidence.\n\nThis is not \"try the 53 lane again\" in the old sense. Earlier Step 53 asked\nwhether event roles, context roles, pre-domain selectors, or release outcomes\nreproduced. 59ZF asks a different question:\n\n  what part of the gate-time material-arrival backchain does each old lane\n  naturally provide, and which single part is missing?\n\nThe backchain is:\n\n  preloaded band\n  + sufficient 80->85 material arrival\n  + retained margin\n  + gate opposition\n\nThe purpose is to choose a completion route from observed near-families,\nwithout pretending a historical row family is itself a generator condition.\n",
+  "phase_status": "completed_analysis_only_route_selection",
+  "post_result_classification": {
+    "drain_boundary_route": {
+      "distinct_row_ids": [
+        "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2763"
+      ],
+      "distinct_source_steps": [
+        "step59za-fresh-seed-gate-transition-availability-panel-v1"
+      ],
+      "missing_parts": [
+        "sufficient_gate_arrival"
+      ],
+      "missing_risk": 3.0,
+      "part_availability_of_missing": 0.3220338983050847,
+      "route_class": "drain_boundary_diagnostic_not_completion_first",
+      "route_kind": "arrival_retention_completion_route",
+      "route_score": 2.2220338983050847,
+      "route_title": "preload_margin_opposition_provider_missing_sufficient_arrival",
+      "row_count": 1,
+      "rows": [
+        {
+          "backchain_parts": {
+            "gate_opposition": true,
+            "margin_retained": true,
+            "preloaded_band": true,
+            "sufficient_gate_arrival": false
+          },
+          "band_mass80": 3.900888204574585,
+          "band_mass85": 3.251142978668213,
+          "margin_retained": true,
+          "mass_delta_80_85": -0.6497452259063721,
+          "missing_parts": [
+            "sufficient_gate_arrival"
+          ],
+          "opposition85": true,
+          "route_kind": "arrival_retention_completion_route",
+          "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2763",
+          "source_step": "step59za-fresh-seed-gate-transition-availability-panel-v1"
+        }
+      ],
+      "supplied_parts": [
+        "gate_opposition",
+        "margin_retained",
+        "preloaded_band"
+      ],
+      "supplied_score": 4.75
+    },
+    "interpretation": "The old lanes become useful when reclassified as component providers. The primary route is not simply '53 again': the least destructive completion candidate is the lane family that already has preload, sufficient arrival, and retained margin while missing only gate opposition. The 53P lane remains important as a secondary stress route because it preserves preload, arrival, and opposition but loses margin under arrival.",
+    "next_step": {
+      "mode": "analysis_only_then_optional_cuda_gate",
+      "purpose": "Define a bounded fresh test for the primary opposition-completion route, with 53P margin stress as comparator, without direct feature forcing.",
+      "step_id": "59ZG",
+      "title": "Completion Route Boundary Design"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "near_family_reuse_selects_opposition_completion_primary_and_53p_margin_stress_secondary",
+    "part_availability": {
+      "gate_opposition": 0.5254237288135594,
+      "margin_retained": 0.4406779661016949,
+      "preloaded_band": 0.23728813559322035,
+      "sufficient_gate_arrival": 0.3220338983050847
+    },
+    "primary_route": {
+      "distinct_row_ids": [
+        "52e_prepare_52E_phase_retention_body_reflux_support_seed2741",
+        "53j_prepare_53J_baseline_context_role_availability_seed2745"
+      ],
+      "distinct_source_steps": [
+        "step52e-fixed-phase-retention-contrast-v1",
+        "step53j-fixed-context-role-availability-gate-v1",
+        "step59v-cm4-on-time-edge-reproduction-gate-v1"
+      ],
+      "missing_parts": [
+        "gate_opposition"
+      ],
+      "missing_risk": 1.0,
+      "part_availability_of_missing": 0.5254237288135594,
+      "route_class": "least_destructive_completion_candidate",
+      "route_kind": "opposition_completion_route",
+      "route_score": 6.47542372881356,
+      "route_title": "preload_arrival_margin_provider_missing_gate_opposition",
+      "row_count": 3,
+      "rows": [
+        {
+          "backchain_parts": {
+            "gate_opposition": false,
+            "margin_retained": true,
+            "preloaded_band": true,
+            "sufficient_gate_arrival": true
+          },
+          "band_mass80": 4.63736629486084,
+          "band_mass85": 6.689105033874512,
+          "margin_retained": true,
+          "mass_delta_80_85": 2.051738739013672,
+          "missing_parts": [
+            "gate_opposition"
+          ],
+          "opposition85": false,
+          "route_kind": "opposition_completion_route",
+          "row_id": "52e_prepare_52E_phase_retention_body_reflux_support_seed2741",
+          "source_step": "step52e-fixed-phase-retention-contrast-v1"
+        },
+        {
+          "backchain_parts": {
+            "gate_opposition": false,
+            "margin_retained": true,
+            "preloaded_band": true,
+            "sufficient_gate_arrival": true
+          },
+          "band_mass80": 4.326728343963623,
+          "band_mass85": 6.03428840637207,
+          "margin_retained": true,
+          "mass_delta_80_85": 1.7075600624084473,
+          "missing_parts": [
+            "gate_opposition"
+          ],
+          "opposition85": false,
+          "route_kind": "opposition_completion_route",
+          "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745",
+          "source_step": "step53j-fixed-context-role-availability-gate-v1"
+        },
+        {
+          "backchain_parts": {
+            "gate_opposition": false,
+            "margin_retained": true,
+            "preloaded_band": true,
+            "sufficient_gate_arrival": true
+          },
+          "band_mass80": 4.326728343963623,
+          "band_mass85": 6.03428840637207,
+          "margin_retained": true,
+          "mass_delta_80_85": 1.7075600624084473,
+          "missing_parts": [
+            "gate_opposition"
+          ],
+          "opposition85": false,
+          "route_kind": "opposition_completion_route",
+          "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745",
+          "source_step": "step59v-cm4-on-time-edge-reproduction-gate-v1"
+        }
+      ],
+      "supplied_parts": [
+        "margin_retained",
+        "preloaded_band",
+        "sufficient_gate_arrival"
+      ],
+      "supplied_score": 6.5
+    },
+    "route_rows": [
+      {
+        "distinct_row_ids": [
+          "52e_prepare_52E_phase_retention_body_reflux_support_seed2741",
+          "53j_prepare_53J_baseline_context_role_availability_seed2745"
+        ],
+        "distinct_source_steps": [
+          "step52e-fixed-phase-retention-contrast-v1",
+          "step53j-fixed-context-role-availability-gate-v1",
+          "step59v-cm4-on-time-edge-reproduction-gate-v1"
+        ],
+        "missing_parts": [
+          "gate_opposition"
+        ],
+        "missing_risk": 1.0,
+        "part_availability_of_missing": 0.5254237288135594,
+        "route_class": "least_destructive_completion_candidate",
+        "route_kind": "opposition_completion_route",
+        "route_score": 6.47542372881356,
+        "route_title": "preload_arrival_margin_provider_missing_gate_opposition",
+        "row_count": 3,
+        "rows": [
+          {
+            "backchain_parts": {
+              "gate_opposition": false,
+              "margin_retained": true,
+              "preloaded_band": true,
+              "sufficient_gate_arrival": true
+            },
+            "band_mass80": 4.63736629486084,
+            "band_mass85": 6.689105033874512,
+            "margin_retained": true,
+            "mass_delta_80_85": 2.051738739013672,
+            "missing_parts": [
+              "gate_opposition"
+            ],
+            "opposition85": false,
+            "route_kind": "opposition_completion_route",
+            "row_id": "52e_prepare_52E_phase_retention_body_reflux_support_seed2741",
+            "source_step": "step52e-fixed-phase-retention-contrast-v1"
+          },
+          {
+            "backchain_parts": {
+              "gate_opposition": false,
+              "margin_retained": true,
+              "preloaded_band": true,
+              "sufficient_gate_arrival": true
+            },
+            "band_mass80": 4.326728343963623,
+            "band_mass85": 6.03428840637207,
+            "margin_retained": true,
+            "mass_delta_80_85": 1.7075600624084473,
+            "missing_parts": [
+              "gate_opposition"
+            ],
+            "opposition85": false,
+            "route_kind": "opposition_completion_route",
+            "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745",
+            "source_step": "step53j-fixed-context-role-availability-gate-v1"
+          },
+          {
+            "backchain_parts": {
+              "gate_opposition": false,
+              "margin_retained": true,
+              "preloaded_band": true,
+              "sufficient_gate_arrival": true
+            },
+            "band_mass80": 4.326728343963623,
+            "band_mass85": 6.03428840637207,
+            "margin_retained": true,
+            "mass_delta_80_85": 1.7075600624084473,
+            "missing_parts": [
+              "gate_opposition"
+            ],
+            "opposition85": false,
+            "route_kind": "opposition_completion_route",
+            "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745",
+            "source_step": "step59v-cm4-on-time-edge-reproduction-gate-v1"
+          }
+        ],
+        "supplied_parts": [
+          "margin_retained",
+          "preloaded_band",
+          "sufficient_gate_arrival"
+        ],
+        "supplied_score": 6.5
+      },
+      {
+        "distinct_row_ids": [
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+        ],
+        "distinct_source_steps": [
+          "step53p-pre-domain-near-carrier-availability-gate-v1",
+          "step59v-cm4-on-time-edge-reproduction-gate-v1"
+        ],
+        "missing_parts": [
+          "margin_retained"
+        ],
+        "missing_risk": 1.25,
+        "part_availability_of_missing": 0.4406779661016949,
+        "route_class": "arrival_stress_margin_retention_candidate",
+        "route_kind": "margin_retention_completion_route",
+        "route_score": 5.7406779661016945,
+        "route_title": "preload_arrival_opposition_provider_missing_margin",
+        "row_count": 3,
+        "rows": [
+          {
+            "backchain_parts": {
+              "gate_opposition": true,
+              "margin_retained": false,
+              "preloaded_band": true,
+              "sufficient_gate_arrival": true
+            },
+            "band_mass80": 4.53019905090332,
+            "band_mass85": 7.540139198303223,
+            "margin_retained": false,
+            "mass_delta_80_85": 3.0099401473999023,
+            "missing_parts": [
+              "margin_retained"
+            ],
+            "opposition85": true,
+            "route_kind": "margin_retention_completion_route",
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+            "source_step": "step53p-pre-domain-near-carrier-availability-gate-v1"
+          },
+          {
+            "backchain_parts": {
+              "gate_opposition": true,
+              "margin_retained": false,
+              "preloaded_band": true,
+              "sufficient_gate_arrival": true
+            },
+            "band_mass80": 4.253868579864502,
+            "band_mass85": 6.721659183502197,
+            "margin_retained": false,
+            "mass_delta_80_85": 2.4677906036376953,
+            "missing_parts": [
+              "margin_retained"
+            ],
+            "opposition85": true,
+            "route_kind": "margin_retention_completion_route",
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+            "source_step": "step53p-pre-domain-near-carrier-availability-gate-v1"
+          },
+          {
+            "backchain_parts": {
+              "gate_opposition": true,
+              "margin_retained": false,
+              "preloaded_band": true,
+              "sufficient_gate_arrival": true
+            },
+            "band_mass80": 4.53019905090332,
+            "band_mass85": 7.540139198303223,
+            "margin_retained": false,
+            "mass_delta_80_85": 3.0099401473999023,
+            "missing_parts": [
+              "margin_retained"
+            ],
+            "opposition85": true,
+            "route_kind": "margin_retention_completion_route",
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+            "source_step": "step59v-cm4-on-time-edge-reproduction-gate-v1"
+          }
+        ],
+        "supplied_parts": [
+          "gate_opposition",
+          "preloaded_band",
+          "sufficient_gate_arrival"
+        ],
+        "supplied_score": 6.25
+      },
+      {
+        "distinct_row_ids": [
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+          "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753",
+          "55p_prepare_55P_minimal_synchrony_conversion_lip_seed2746"
+        ],
+        "distinct_source_steps": [
+          "step54s-inner-near-capture-availability-gate-v1",
+          "step55p-minimal-synchrony-conversion-probe-v1",
+          "step59v-cm4-on-time-edge-reproduction-gate-v1"
+        ],
+        "missing_parts": [
+          "preloaded_band"
+        ],
+        "missing_risk": 2.0,
+        "part_availability_of_missing": 0.23728813559322035,
+        "route_class": "late_arrival_scaffold_candidate_but_missing_rare_preload",
+        "route_kind": "preload_completion_route",
+        "route_score": 4.43728813559322,
+        "route_title": "arrival_margin_opposition_provider_missing_preload",
+        "row_count": 4,
+        "rows": [
+          {
+            "backchain_parts": {
+              "gate_opposition": true,
+              "margin_retained": true,
+              "preloaded_band": false,
+              "sufficient_gate_arrival": true
+            },
+            "band_mass80": 3.052579879760742,
+            "band_mass85": 5.0460028648376465,
+            "margin_retained": true,
+            "mass_delta_80_85": 1.9934229850769043,
+            "missing_parts": [
+              "preloaded_band"
+            ],
+            "opposition85": true,
+            "route_kind": "preload_completion_route",
+            "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753",
+            "source_step": "step54s-inner-near-capture-availability-gate-v1"
+          },
+          {
+            "backchain_parts": {
+              "gate_opposition": true,
+              "margin_retained": true,
+              "preloaded_band": false,
+              "sufficient_gate_arrival": true
+            },
+            "band_mass80": 2.71567964553833,
+            "band_mass85": 4.489253520965576,
+            "margin_retained": true,
+            "mass_delta_80_85": 1.773573875427246,
+            "missing_parts": [
+              "preloaded_band"
+            ],
+            "opposition85": true,
+            "route_kind": "preload_completion_route",
+            "row_id": "55p_prepare_55P_minimal_synchrony_conversion_lip_seed2746",
+            "source_step": "step55p-minimal-synchrony-conversion-probe-v1"
+          },
+          {
+            "backchain_parts": {
+              "gate_opposition": true,
+              "margin_retained": true,
+              "preloaded_band": false,
+              "sufficient_gate_arrival": true
+            },
+            "band_mass80": 3.239614963531494,
+            "band_mass85": 5.176403045654297,
+            "margin_retained": true,
+            "mass_delta_80_85": 1.9367880821228027,
+            "missing_parts": [
+              "preloaded_band"
+            ],
+            "opposition85": true,
+            "route_kind": "preload_completion_route",
+            "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+            "source_step": "step59v-cm4-on-time-edge-reproduction-gate-v1"
+          },
+          {
+            "backchain_parts": {
+              "gate_opposition": true,
+              "margin_retained": true,
+              "preloaded_band": false,
+              "sufficient_gate_arrival": true
+            },
+            "band_mass80": 3.052579879760742,
+            "band_mass85": 5.0460028648376465,
+            "margin_retained": true,
+            "mass_delta_80_85": 1.9934229850769043,
+            "missing_parts": [
+              "preloaded_band"
+            ],
+            "opposition85": true,
+            "route_kind": "preload_completion_route",
+            "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753",
+            "source_step": "step59v-cm4-on-time-edge-reproduction-gate-v1"
+          }
+        ],
+        "supplied_parts": [
+          "gate_opposition",
+          "margin_retained",
+          "sufficient_gate_arrival"
+        ],
+        "supplied_score": 5.75
+      },
+      {
+        "distinct_row_ids": [
+          "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2763"
+        ],
+        "distinct_source_steps": [
+          "step59za-fresh-seed-gate-transition-availability-panel-v1"
+        ],
+        "missing_parts": [
+          "sufficient_gate_arrival"
+        ],
+        "missing_risk": 3.0,
+        "part_availability_of_missing": 0.3220338983050847,
+        "route_class": "drain_boundary_diagnostic_not_completion_first",
+        "route_kind": "arrival_retention_completion_route",
+        "route_score": 2.2220338983050847,
+        "route_title": "preload_margin_opposition_provider_missing_sufficient_arrival",
+        "row_count": 1,
+        "rows": [
+          {
+            "backchain_parts": {
+              "gate_opposition": true,
+              "margin_retained": true,
+              "preloaded_band": true,
+              "sufficient_gate_arrival": false
+            },
+            "band_mass80": 3.900888204574585,
+            "band_mass85": 3.251142978668213,
+            "margin_retained": true,
+            "mass_delta_80_85": -0.6497452259063721,
+            "missing_parts": [
+              "sufficient_gate_arrival"
+            ],
+            "opposition85": true,
+            "route_kind": "arrival_retention_completion_route",
+            "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2763",
+            "source_step": "step59za-fresh-seed-gate-transition-availability-panel-v1"
+          }
+        ],
+        "supplied_parts": [
+          "gate_opposition",
+          "margin_retained",
+          "preloaded_band"
+        ],
+        "supplied_score": 4.75
+      }
+    ],
+    "secondary_route": {
+      "distinct_row_ids": [
+        "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+        "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+      ],
+      "distinct_source_steps": [
+        "step53p-pre-domain-near-carrier-availability-gate-v1",
+        "step59v-cm4-on-time-edge-reproduction-gate-v1"
+      ],
+      "missing_parts": [
+        "margin_retained"
+      ],
+      "missing_risk": 1.25,
+      "part_availability_of_missing": 0.4406779661016949,
+      "route_class": "arrival_stress_margin_retention_candidate",
+      "route_kind": "margin_retention_completion_route",
+      "route_score": 5.7406779661016945,
+      "route_title": "preload_arrival_opposition_provider_missing_margin",
+      "row_count": 3,
+      "rows": [
+        {
+          "backchain_parts": {
+            "gate_opposition": true,
+            "margin_retained": false,
+            "preloaded_band": true,
+            "sufficient_gate_arrival": true
+          },
+          "band_mass80": 4.53019905090332,
+          "band_mass85": 7.540139198303223,
+          "margin_retained": false,
+          "mass_delta_80_85": 3.0099401473999023,
+          "missing_parts": [
+            "margin_retained"
+          ],
+          "opposition85": true,
+          "route_kind": "margin_retention_completion_route",
+          "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+          "source_step": "step53p-pre-domain-near-carrier-availability-gate-v1"
+        },
+        {
+          "backchain_parts": {
+            "gate_opposition": true,
+            "margin_retained": false,
+            "preloaded_band": true,
+            "sufficient_gate_arrival": true
+          },
+          "band_mass80": 4.253868579864502,
+          "band_mass85": 6.721659183502197,
+          "margin_retained": false,
+          "mass_delta_80_85": 2.4677906036376953,
+          "missing_parts": [
+            "margin_retained"
+          ],
+          "opposition85": true,
+          "route_kind": "margin_retention_completion_route",
+          "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+          "source_step": "step53p-pre-domain-near-carrier-availability-gate-v1"
+        },
+        {
+          "backchain_parts": {
+            "gate_opposition": true,
+            "margin_retained": false,
+            "preloaded_band": true,
+            "sufficient_gate_arrival": true
+          },
+          "band_mass80": 4.53019905090332,
+          "band_mass85": 7.540139198303223,
+          "margin_retained": false,
+          "mass_delta_80_85": 3.0099401473999023,
+          "missing_parts": [
+            "margin_retained"
+          ],
+          "opposition85": true,
+          "route_kind": "margin_retention_completion_route",
+          "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+          "source_step": "step59v-cm4-on-time-edge-reproduction-gate-v1"
+        }
+      ],
+      "supplied_parts": [
+        "gate_opposition",
+        "preloaded_band",
+        "sufficient_gate_arrival"
+      ],
+      "supplied_score": 6.25
+    }
+  },
+  "schema_name": "P30Step59ZFNearFamilyCompletionRouteSelectionSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_59ze": "outputs/p30/step59ze-legacy-backchain-applicability-audit-v1/p30_step59ze_legacy_backchain_applicability_audit_summary.json"
+  },
+  "verdict": "step59zf_completion_route_selection_primary_opposition_secondary_53p_margin_non_promoting"
+}

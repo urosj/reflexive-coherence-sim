@@ -1,0 +1,155 @@
+{
+  "schema_id": "p24_window_checkpoint_contract_schema_v1",
+  "policy_id": "p24_window_checkpoint_contract_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false
+  },
+  "purpose": "Fix canonical windows/checkpoints so stage summaries and panels are comparable across campaigns.",
+  "intent": [
+    "Standardize time-window semantics for all stages.",
+    "Prevent cherry-picked checkpoint comparisons.",
+    "Make cross-campaign panel interpretation stable."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Without canonical windows/checkpoints, different runs are compared on non-equivalent slices.",
+    "how_to_use": "Emit window_id and checkpoint_id on every stage row and panel summary.",
+    "what_not_to_do": "Do not publish stage claims from ad hoc windows without canonical ids."
+  },
+  "contract": {
+    "canonical_windows": [
+      "growth_window",
+      "maturation_window",
+      "differentiation_window",
+      "bifurcation_onset_window",
+      "redistribution_window",
+      "persistence_window"
+    ],
+    "canonical_window_definitions": {
+      "growth_window": {
+        "selection_mode": "inclusive_step_range",
+        "start_anchor": "simulation_step_0",
+        "end_anchor": "growth_window_end",
+        "minimum_observed_steps": 20
+      },
+      "maturation_window": {
+        "selection_mode": "inclusive_step_range",
+        "start_anchor": "growth_window_end_plus_1",
+        "end_anchor": "maturation_window_end",
+        "minimum_observed_steps": 80
+      },
+      "differentiation_window": {
+        "selection_mode": "inclusive_step_range",
+        "start_anchor": "maturation_window_end_plus_1",
+        "end_anchor": "differentiation_window_end",
+        "minimum_observed_steps": 40
+      },
+      "bifurcation_onset_window": {
+        "selection_mode": "inclusive_step_range",
+        "start_anchor": "split_epoch_or_activation_start",
+        "end_anchor": "bifurcation_onset_window_end",
+        "minimum_observed_steps": 30
+      },
+      "redistribution_window": {
+        "selection_mode": "inclusive_step_range",
+        "start_anchor": "bifurcation_onset_window_end_plus_1",
+        "end_anchor": "redistribution_window_end",
+        "minimum_observed_steps": 80
+      },
+      "persistence_window": {
+        "selection_mode": "inclusive_step_range",
+        "start_anchor": "redistribution_window_end_plus_1",
+        "end_anchor": "persistence_window_end",
+        "minimum_observed_steps": 200
+      }
+    },
+    "canonical_checkpoints": [
+      "pre_growth",
+      "mature_parent",
+      "pre_bifurcation",
+      "immediate_post_bifurcation",
+      "late_redistribution",
+      "persistence_tail"
+    ],
+    "mandatory_checkpoint_ids_per_stage": {
+      "A_growth": [
+        "pre_growth"
+      ],
+      "B_maturation": [
+        "mature_parent"
+      ],
+      "C_differentiation": [
+        "pre_bifurcation"
+      ],
+      "D_bifurcation_activation": [
+        "immediate_post_bifurcation"
+      ],
+      "E_redistribution_outcome": [
+        "late_redistribution"
+      ],
+      "F_strong_persistence_autonomy": [
+        "persistence_tail"
+      ]
+    },
+    "stage_gate_correspondence": {
+      "stage_gate_policy_id": "p24_stage_gate_contract_v1",
+      "stage_to_window_map": {
+        "A_growth": "growth_window",
+        "B_maturation": "maturation_window",
+        "C_differentiation": "differentiation_window",
+        "D_bifurcation_activation": "bifurcation_onset_window",
+        "E_redistribution_outcome": "redistribution_window",
+        "F_strong_persistence_autonomy": "persistence_window"
+      }
+    },
+    "visualization_correspondence": {
+      "visualization_policy_id": "p24_visualization_contract_v1",
+      "panel_checkpoint_ids_must_match_canonical": true,
+      "window_to_panel_checkpoint_map": {
+        "growth_window": "pre_growth",
+        "maturation_window": "mature_parent",
+        "differentiation_window": "pre_bifurcation",
+        "bifurcation_onset_window": "immediate_post_bifurcation",
+        "redistribution_window": "late_redistribution",
+        "persistence_window": "persistence_tail"
+      }
+    },
+    "fallback_behavior_when_window_unavailable": {
+      "fail_closed": true,
+      "required_action": "emit_insufficient_evidence",
+      "required_reason_codes": [
+        "WINDOW_UNAVAILABLE_GROWTH",
+        "WINDOW_UNAVAILABLE_MATURATION",
+        "WINDOW_UNAVAILABLE_DIFFERENTIATION",
+        "WINDOW_UNAVAILABLE_BIFURCATION_ONSET",
+        "WINDOW_UNAVAILABLE_REDISTRIBUTION",
+        "WINDOW_UNAVAILABLE_PERSISTENCE"
+      ],
+      "forbid_ad_hoc_substitute_windows": true
+    },
+    "cross_envelope_comparability_rules": {
+      "applies_to_envelope_set": [
+        "adapt3",
+        "adapt50"
+      ],
+      "requires_same_window_ids": true,
+      "requires_same_checkpoint_ids": true,
+      "requires_same_window_selection_policy": true,
+      "requires_same_stage_to_window_map": true,
+      "forbid_mixed_window_profiles": true
+    },
+    "window_checkpoint_coverage_required": true,
+    "required_coverage_report_fields": [
+      "campaign_id",
+      "window_profile_id",
+      "checkpoint_profile_id",
+      "window_ids_covered",
+      "checkpoint_ids_covered",
+      "missing_window_ids",
+      "missing_checkpoint_ids",
+      "cross_envelope_comparability_passed",
+      "coverage_digest"
+    ]
+  }
+}

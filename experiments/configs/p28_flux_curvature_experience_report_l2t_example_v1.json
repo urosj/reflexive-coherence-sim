@@ -1,0 +1,651 @@
+{
+  "schema_id": "p28_flux_curvature_experience_report_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "report_id": "p28_l2t_selected_region_report_v1",
+  "generated_at_utc": "2026-05-11T12:00:25Z",
+  "source_run": {
+    "run_id": "p28_step44_l2t_selected_tensor_panels",
+    "campaign_ref": "outputs/p28/step44-l2-tensor-candidate-rerun-v1/campaign_manifest.json",
+    "field_dump_ref": "outputs/p28/step44-l2-tensor-candidate-rerun-v1/cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778499868-470990.fields.npz",
+    "telemetry_jsonl_ref": "outputs/p28/step44-l2-tensor-candidate-rerun-v1/cell_3_stable_withtransit__E2_adaptive_i3_homeostat_off__seed2701/telemetry/simulation-v22-cuda-seed-2701-1778499868-470990.jsonl",
+    "lane_id": "positive",
+    "seed": 2701,
+    "perturbation": 0.0,
+    "steps": 600
+  },
+  "source_landscape": {
+    "landscape_ref": "configs/landscapes/cell-3-stable-withtransit.json",
+    "landscape_schema_version": "2.0.0",
+    "mask_policy_ref": "experiments/configs/p28_region_mask_policy_v1.json"
+  },
+  "runtime_envelope": {
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "runtime_family": "simulation-v22-cuda",
+    "telemetry_grid_shape": [
+      128,
+      128
+    ],
+    "source_grid_shape": [
+      512,
+      512
+    ],
+    "field_downsample": 4,
+    "field_interval": 50,
+    "operator_tensor_dump_enabled": true
+  },
+  "detector_scope": {
+    "detector_surface": "Paper-28 L2t selected-region readback-tensor shape diagnostic",
+    "claim_gate_status": "diagnostic_only",
+    "non_promoting": true
+  },
+  "metric_layers": {
+    "L0_flux_gradient": {
+      "status": "emitted",
+      "reason_codes": []
+    },
+    "L1d_structure_tensor_direction_proxy": {
+      "status": "unavailable",
+      "reason_codes": [
+        "structure_tensor_direction_not_run"
+      ]
+    },
+    "L1r_true_hessian_direction_geometry_qualified_region": {
+      "status": "unavailable",
+      "reason_codes": [
+        "selected_region_geometry_qualified_active_null_layer_not_run"
+      ]
+    },
+    "L3a_targeted_update_correlation_cell4_E1": {
+      "status": "unavailable",
+      "reason_codes": [
+        "targeted_l3a_step34_layer_not_run"
+      ]
+    },
+    "L1_principal_curvature": {
+      "status": "unavailable",
+      "reason_codes": [
+        "hessian_stability_not_run"
+      ]
+    },
+    "L2_curvature_classes": {
+      "status": "unavailable",
+      "reason_codes": [
+        "semantic_L2_curvature_classes_blocked_by_step45"
+      ]
+    },
+    "L3_curvature_update": {
+      "status": "unavailable",
+      "reason_codes": [
+        "curvature_update_not_implemented"
+      ]
+    },
+    "L4_induced_geometry": {
+      "status": "unavailable",
+      "reason_codes": [
+        "operator_alignment_contract_not_implemented"
+      ]
+    },
+    "L2t_readback_tensor_shape_selected_region": {
+      "status": "emitted",
+      "reason_codes": []
+    }
+  },
+  "analysis_provenance": {
+    "analyzer_version": "p28_step45_l2t_report_layer_decision_v1",
+    "input_artifact_hashes": {
+      "field_dump_ref": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "telemetry_jsonl_ref": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "landscape_ref": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "snapshot_cadence": 50,
+    "sampled_step_ids": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500,
+      550,
+      600
+    ],
+    "gradient_method": "stored_post_gradC",
+    "hessian_method": "operator_tensor_shape_from_28c_post_K_raw_rb_term",
+    "hessian_stability_status": "pass",
+    "flux_source": "stored",
+    "flux_field_keys": [
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field"
+    ],
+    "gradient_field_keys": [
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "C_field_key": "post_core_pre_closure__C_field",
+    "stored_step_intersection": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500,
+      550,
+      600
+    ],
+    "compatible_alignment_sign": -1,
+    "sign_calibration_ref": "experiments/configs/p28_flux_reconstruction_sign_policy_v1.json",
+    "duplicate_J_step_policy": "first_post_J_postclamp_occurrence_per_step",
+    "raw_alignment_formula": "neutral tensor-shape fractions from eigenvalues of post_K_raw::rb_term",
+    "compatible_alignment_formula": "real tensor-shape metrics minus active west/south same-component organelle max",
+    "boundary_condition": "stored_runtime_telemetry_grid",
+    "curvature_thresholds": {},
+    "unavailable_layers": [
+      "L1d",
+      "L1r",
+      "L3a",
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "eps": 1e-08,
+    "thresholds": {
+      "minimum_reportable_mask_area_pixels": 16,
+      "minimum_component_width_pixels_for_component_claim": 2.0
+    },
+    "null_mask_policy": "Step-44 active west/south same-component organelle tensor-shape nulls"
+  },
+  "regions": [
+    {
+      "region_id": "whole_field",
+      "region_class": "whole_field",
+      "source_primitive_refs": [],
+      "mask_source": "whole_field",
+      "mask_projection_method": "telemetry_grid_identity",
+      "mask_comparability_class": "whole_field_only",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 16384,
+      "min_component_width_pixels": null,
+      "resolution_label": "whole_field",
+      "resolution_claim_ceiling": "whole_field_only",
+      "alignment_mean": 0.992036759853363,
+      "alignment_std": 0.05,
+      "tension_fraction": 0.0016665458679199,
+      "persistence_fraction": 1.0,
+      "use_integral": 123.0,
+      "occupancy_integral": 456.0,
+      "principal_curvature_alignment_mean": null,
+      "l1d_tensor_direction_alignment_mean": null,
+      "l1d_adjacent_scale_stability_mean": null,
+      "l1d_long_scale_stability_mean": null,
+      "l1d_anisotropy_confidence_mean": null,
+      "l1d_real_null_delta": null,
+      "l1d_added_value_over_l0": false,
+      "l1d_emission_status": "unavailable",
+      "l1d_reason_codes": [
+        "structure_tensor_direction_not_run"
+      ],
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        10,
+        20,
+        30
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "not_applicable",
+          "status": "not_applicable",
+          "alignment_mean": null,
+          "tension_fraction": null,
+          "use_integral": null,
+          "occupancy_integral": null,
+          "l1d_tensor_direction_alignment_mean": null,
+          "interpretation": "Whole-field region has no spatially shifted null mask."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Fixture-level L0 whole-field diagnostic only; regional mechanism claims are blocked.",
+        "blocked_claims": [
+          "region_specific_signal_without_null_mask",
+          "fine_component_mechanism_without_resolution"
+        ]
+      },
+      "l2t_emission_status": "unavailable",
+      "l2t_reason_codes": [
+        "whole_field_outside_selected_region_l2t_scope"
+      ]
+    },
+    {
+      "region_id": "cell_3_stable_withtransit::E2_adaptive_i3_homeostat_off::east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "source_primitive_refs": [
+        "east_organelle_pressure_baffle"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "p28_step44_active_organelle_mask_projection",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 256,
+      "min_component_width_pixels": 8,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "component_exploratory",
+      "alignment_mean": 0.0,
+      "alignment_std": 0.0,
+      "tension_fraction": 0.0,
+      "persistence_fraction": 0.0,
+      "use_integral": 0.0,
+      "occupancy_integral": 0.0,
+      "principal_curvature_alignment_mean": null,
+      "l1d_tensor_direction_alignment_mean": null,
+      "l1d_adjacent_scale_stability_mean": null,
+      "l1d_long_scale_stability_mean": null,
+      "l1d_anisotropy_confidence_mean": null,
+      "l1d_real_null_delta": null,
+      "l1d_added_value_over_l0": false,
+      "l1d_emission_status": "unavailable",
+      "l1d_reason_codes": [
+        "structure_tensor_direction_not_run"
+      ],
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "parent_region_subsample_same_area",
+          "status": "pass",
+          "alignment_mean": 0.0,
+          "tension_fraction": 0.0,
+          "use_integral": 0.0,
+          "occupancy_integral": 0.0,
+          "l1d_tensor_direction_alignment_mean": null,
+          "interpretation": "Step-45 L2t uses active west/south same-component organelle tensor-shape nulls; this L0-compatible entry preserves report schema compatibility."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Selected-region L2t readback-tensor shape contrast only; semantic curvature names remain blocked.",
+        "blocked_claims": [
+          "semantic_L2_basin_ridge_saddle_classes",
+          "global_L2_from_selected_tensor_regions",
+          "experience_or_agency_from_L2_tensor_refinement",
+          "spark_or_collapse_from_L2_tensor_refinement"
+        ]
+      },
+      "l2t_emission_status": "emitted",
+      "l2t_reason_codes": [],
+      "l2t_step44_ref": "experiments/configs/p28_step44_l2_tensor_refinement_summary_v1.json",
+      "l2t_target_source_family": "cell_3_stable_withtransit",
+      "l2t_target_envelope": "E2_adaptive_i3_homeostat_off",
+      "l2t_target_region_id": "east_organelle_pressure_baffle",
+      "l2t_tensor_stage": "post_K_raw::rb_term",
+      "l2t_active_null_policy": "west_south_same_component_organelle_active_nulls",
+      "l2t_seed_region_count": 3,
+      "l2t_seed_region_pass_count": 3,
+      "l2t_real_anisotropy_mean": 0.19265584475971642,
+      "l2t_active_null_anisotropy_mean": 0.16623579244206033,
+      "l2t_anisotropy_delta": 0.026420052317656085,
+      "l2t_real_nonflat_fraction": 0.18055555555555555,
+      "l2t_active_null_nonflat_fraction": 0.1546474358974359,
+      "l2t_nonflat_fraction_delta": 0.02590811965811965,
+      "l2t_real_strength_mean": 0.036216491424480544,
+      "l2t_active_null_strength_mean": 0.03042435164240847,
+      "l2t_strength_delta": 0.005792139782072076,
+      "l2t_real_indefinite_fraction": 0.0861111111111111,
+      "l2t_active_null_indefinite_fraction": 0.0846153846153846,
+      "l2t_indefinite_fraction_delta": 0.001495726495726495,
+      "l2t_claim_scope": "selected_region_tensor_shape_only"
+    },
+    {
+      "region_id": "cell_3_stable_withtransit::E2_adaptive_i3_homeostat_off::east_organelle_moderate_membrane",
+      "region_class": "organelle_baffle",
+      "source_primitive_refs": [
+        "east_organelle_moderate_membrane"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "p28_step44_active_organelle_mask_projection",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 256,
+      "min_component_width_pixels": 8,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "component_exploratory",
+      "alignment_mean": 0.0,
+      "alignment_std": 0.0,
+      "tension_fraction": 0.0,
+      "persistence_fraction": 0.0,
+      "use_integral": 0.0,
+      "occupancy_integral": 0.0,
+      "principal_curvature_alignment_mean": null,
+      "l1d_tensor_direction_alignment_mean": null,
+      "l1d_adjacent_scale_stability_mean": null,
+      "l1d_long_scale_stability_mean": null,
+      "l1d_anisotropy_confidence_mean": null,
+      "l1d_real_null_delta": null,
+      "l1d_added_value_over_l0": false,
+      "l1d_emission_status": "unavailable",
+      "l1d_reason_codes": [
+        "structure_tensor_direction_not_run"
+      ],
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "parent_region_subsample_same_area",
+          "status": "pass",
+          "alignment_mean": 0.0,
+          "tension_fraction": 0.0,
+          "use_integral": 0.0,
+          "occupancy_integral": 0.0,
+          "l1d_tensor_direction_alignment_mean": null,
+          "interpretation": "Step-45 L2t uses active west/south same-component organelle tensor-shape nulls; this L0-compatible entry preserves report schema compatibility."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Selected-region L2t readback-tensor shape contrast only; semantic curvature names remain blocked.",
+        "blocked_claims": [
+          "semantic_L2_basin_ridge_saddle_classes",
+          "global_L2_from_selected_tensor_regions",
+          "experience_or_agency_from_L2_tensor_refinement",
+          "spark_or_collapse_from_L2_tensor_refinement"
+        ]
+      },
+      "l2t_emission_status": "emitted",
+      "l2t_reason_codes": [],
+      "l2t_step44_ref": "experiments/configs/p28_step44_l2_tensor_refinement_summary_v1.json",
+      "l2t_target_source_family": "cell_3_stable_withtransit",
+      "l2t_target_envelope": "E2_adaptive_i3_homeostat_off",
+      "l2t_target_region_id": "east_organelle_moderate_membrane",
+      "l2t_tensor_stage": "post_K_raw::rb_term",
+      "l2t_active_null_policy": "west_south_same_component_organelle_active_nulls",
+      "l2t_seed_region_count": 3,
+      "l2t_seed_region_pass_count": 3,
+      "l2t_real_anisotropy_mean": 0.20198260702802032,
+      "l2t_active_null_anisotropy_mean": 0.16128736166536503,
+      "l2t_anisotropy_delta": 0.040695245362655286,
+      "l2t_real_nonflat_fraction": 0.1928294573643411,
+      "l2t_active_null_nonflat_fraction": 0.14144736842105263,
+      "l2t_nonflat_fraction_delta": 0.05138208894328847,
+      "l2t_real_strength_mean": 0.03816287780370126,
+      "l2t_active_null_strength_mean": 0.026983132022981873,
+      "l2t_strength_delta": 0.011179745780719388,
+      "l2t_real_indefinite_fraction": 0.10335917312661498,
+      "l2t_active_null_indefinite_fraction": 0.07140092879256965,
+      "l2t_indefinite_fraction_delta": 0.03195824433404532,
+      "l2t_claim_scope": "selected_region_tensor_shape_only"
+    },
+    {
+      "region_id": "cell_4_stable_withtransit::E1_p21e_dt_drop_adaptive_homeostat_i3::east_organelle_pressure_baffle",
+      "region_class": "organelle_baffle",
+      "source_primitive_refs": [
+        "east_organelle_pressure_baffle"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "p28_step44_active_organelle_mask_projection",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 256,
+      "min_component_width_pixels": 8,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "component_exploratory",
+      "alignment_mean": 0.0,
+      "alignment_std": 0.0,
+      "tension_fraction": 0.0,
+      "persistence_fraction": 0.0,
+      "use_integral": 0.0,
+      "occupancy_integral": 0.0,
+      "principal_curvature_alignment_mean": null,
+      "l1d_tensor_direction_alignment_mean": null,
+      "l1d_adjacent_scale_stability_mean": null,
+      "l1d_long_scale_stability_mean": null,
+      "l1d_anisotropy_confidence_mean": null,
+      "l1d_real_null_delta": null,
+      "l1d_added_value_over_l0": false,
+      "l1d_emission_status": "unavailable",
+      "l1d_reason_codes": [
+        "structure_tensor_direction_not_run"
+      ],
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "parent_region_subsample_same_area",
+          "status": "pass",
+          "alignment_mean": 0.0,
+          "tension_fraction": 0.0,
+          "use_integral": 0.0,
+          "occupancy_integral": 0.0,
+          "l1d_tensor_direction_alignment_mean": null,
+          "interpretation": "Step-45 L2t uses active west/south same-component organelle tensor-shape nulls; this L0-compatible entry preserves report schema compatibility."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Selected-region L2t readback-tensor shape contrast only; semantic curvature names remain blocked.",
+        "blocked_claims": [
+          "semantic_L2_basin_ridge_saddle_classes",
+          "global_L2_from_selected_tensor_regions",
+          "experience_or_agency_from_L2_tensor_refinement",
+          "spark_or_collapse_from_L2_tensor_refinement"
+        ]
+      },
+      "l2t_emission_status": "emitted",
+      "l2t_reason_codes": [],
+      "l2t_step44_ref": "experiments/configs/p28_step44_l2_tensor_refinement_summary_v1.json",
+      "l2t_target_source_family": "cell_4_stable_withtransit",
+      "l2t_target_envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "l2t_target_region_id": "east_organelle_pressure_baffle",
+      "l2t_tensor_stage": "post_K_raw::rb_term",
+      "l2t_active_null_policy": "west_south_same_component_organelle_active_nulls",
+      "l2t_seed_region_count": 3,
+      "l2t_seed_region_pass_count": 3,
+      "l2t_real_anisotropy_mean": 0.1924578436393076,
+      "l2t_active_null_anisotropy_mean": 0.16581563979409744,
+      "l2t_anisotropy_delta": 0.026642203845210145,
+      "l2t_real_nonflat_fraction": 0.18253968253968256,
+      "l2t_active_null_nonflat_fraction": 0.15637210012210015,
+      "l2t_nonflat_fraction_delta": 0.02616758241758242,
+      "l2t_real_strength_mean": 0.03607472358058366,
+      "l2t_active_null_strength_mean": 0.03019985580022757,
+      "l2t_strength_delta": 0.005874867780356092,
+      "l2t_real_indefinite_fraction": 0.09404761904761905,
+      "l2t_active_null_indefinite_fraction": 0.08182997557997558,
+      "l2t_indefinite_fraction_delta": 0.012217643467643471,
+      "l2t_claim_scope": "selected_region_tensor_shape_only"
+    },
+    {
+      "region_id": "cell_4_stable_withtransit::E1_p21e_dt_drop_adaptive_homeostat_i3::east_organelle_moderate_membrane",
+      "region_class": "organelle_baffle",
+      "source_primitive_refs": [
+        "east_organelle_moderate_membrane"
+      ],
+      "mask_source": "landscape_primitive_reconstruction",
+      "mask_projection_method": "p28_step44_active_organelle_mask_projection",
+      "mask_comparability_class": "reconstructed_same_method",
+      "telemetry_grid_shape": [
+        128,
+        128
+      ],
+      "mask_area_pixels": 256,
+      "min_component_width_pixels": 8,
+      "resolution_label": "well_resolved",
+      "resolution_claim_ceiling": "component_exploratory",
+      "alignment_mean": 0.0,
+      "alignment_std": 0.0,
+      "tension_fraction": 0.0,
+      "persistence_fraction": 0.0,
+      "use_integral": 0.0,
+      "occupancy_integral": 0.0,
+      "principal_curvature_alignment_mean": null,
+      "l1d_tensor_direction_alignment_mean": null,
+      "l1d_adjacent_scale_stability_mean": null,
+      "l1d_long_scale_stability_mean": null,
+      "l1d_anisotropy_confidence_mean": null,
+      "l1d_real_null_delta": null,
+      "l1d_added_value_over_l0": false,
+      "l1d_emission_status": "unavailable",
+      "l1d_reason_codes": [
+        "structure_tensor_direction_not_run"
+      ],
+      "curvature_class_use": {},
+      "hessian_shape_class_use": {},
+      "interpreted_geometry_class_use": {},
+      "curvature_update_correlation": null,
+      "induced_geometry_alignment_mean": null,
+      "sampled_steps": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "null_mask_results": [
+        {
+          "null_type": "parent_region_subsample_same_area",
+          "status": "pass",
+          "alignment_mean": 0.0,
+          "tension_fraction": 0.0,
+          "use_integral": 0.0,
+          "occupancy_integral": 0.0,
+          "l1d_tensor_direction_alignment_mean": null,
+          "interpretation": "Step-45 L2t uses active west/south same-component organelle tensor-shape nulls; this L0-compatible entry preserves report schema compatibility."
+        }
+      ],
+      "interpretation": {
+        "evidence_label": "measured_outcome",
+        "summary": "Selected-region L2t readback-tensor shape contrast only; semantic curvature names remain blocked.",
+        "blocked_claims": [
+          "semantic_L2_basin_ridge_saddle_classes",
+          "global_L2_from_selected_tensor_regions",
+          "experience_or_agency_from_L2_tensor_refinement",
+          "spark_or_collapse_from_L2_tensor_refinement"
+        ]
+      },
+      "l2t_emission_status": "emitted",
+      "l2t_reason_codes": [],
+      "l2t_step44_ref": "experiments/configs/p28_step44_l2_tensor_refinement_summary_v1.json",
+      "l2t_target_source_family": "cell_4_stable_withtransit",
+      "l2t_target_envelope": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+      "l2t_target_region_id": "east_organelle_moderate_membrane",
+      "l2t_tensor_stage": "post_K_raw::rb_term",
+      "l2t_active_null_policy": "west_south_same_component_organelle_active_nulls",
+      "l2t_seed_region_count": 3,
+      "l2t_seed_region_pass_count": 3,
+      "l2t_real_anisotropy_mean": 0.20202195537355735,
+      "l2t_active_null_anisotropy_mean": 0.16033013218542524,
+      "l2t_anisotropy_delta": 0.0416918231881321,
+      "l2t_real_nonflat_fraction": 0.19315245478036178,
+      "l2t_active_null_nonflat_fraction": 0.14054437564499483,
+      "l2t_nonflat_fraction_delta": 0.052608079135366935,
+      "l2t_real_strength_mean": 0.038107987785690516,
+      "l2t_active_null_strength_mean": 0.027309747722591614,
+      "l2t_strength_delta": 0.010798240063098902,
+      "l2t_real_indefinite_fraction": 0.09270025839793282,
+      "l2t_active_null_indefinite_fraction": 0.07720588235294118,
+      "l2t_indefinite_fraction_delta": 0.015494376044991634,
+      "l2t_claim_scope": "selected_region_tensor_shape_only"
+    }
+  ],
+  "claim_ceiling": "diagnostic",
+  "blocked_claims": [
+    "agency",
+    "basin_ridge_saddle_classes_from_l1d",
+    "experience_or_agency_from_L2_tensor_refinement",
+    "formal_collapse",
+    "formal_spark",
+    "global_L2_from_selected_tensor_regions",
+    "global_true_l1_from_selected_region_l1r",
+    "hessian_principal_curvature_from_l1d",
+    "persistent_experience_from_l1r_direction_only",
+    "post_g_postblend_L2_promotion",
+    "pygrc_equivalent_event_semantics",
+    "region_specific_signal_without_null_mask",
+    "semantic_L2_basin_ridge_saddle_classes",
+    "semantic_transfer",
+    "spark_or_collapse_from_L2_tensor_refinement",
+    "subjective_experience"
+  ],
+  "report_status": "diagnostic_complete"
+}

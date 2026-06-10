@@ -1,0 +1,107 @@
+{
+  "audits": {
+    "eps_warmup": 0.01,
+    "rot_cfl_fail": 0.5,
+    "rot_cfl_warn": 0.25,
+    "theta_rot_med_thresh": 0.5,
+    "theta_rot_q90_thresh": 1.0
+  },
+  "provenance": {
+    "adds_runtime_J_rot": true,
+    "psi_builder_source": "prescribed",
+    "rotation_source": "warmup_vortex",
+    "runtime_J_rot_schedule": "warmup_only",
+    "uses_total_flux": false
+  },
+  "resolved": {
+    "cap_speed_mode": "explicit",
+    "cap_speed_used": 2.0,
+    "cap_speed_used_max": 2.0,
+    "cap_speed_used_median": 2.0,
+    "cap_speed_used_min": 2.0,
+    "dt": 0.00624999999998698,
+    "dt_hash": "5c8e37e03cb37c55602f3deb443e7df28060eff1563b220c16235fcf15ae0237",
+    "dt_max": 0.00624999999998698,
+    "dt_mean": 0.006179077843271705,
+    "dt_min": 0.004805690331568593,
+    "dt_policy": "adaptive",
+    "dx": 0.1,
+    "dy": 0.1,
+    "memory_gamma": null,
+    "omega": 0.3,
+    "sigma": 0.08,
+    "sigma_px": 0.7999999999999999,
+    "vortex_json_hash": null,
+    "warmup_decay": 20,
+    "warmup_ramp": 20,
+    "warmup_steps": 200
+  },
+  "rot_params_resolved": {
+    "omega": 0.3,
+    "rot_blur_passes": 2,
+    "rot_cap_speed_explicit": 2.0,
+    "rot_cap_speed_mode": "explicit",
+    "rot_core_radius": 0.0,
+    "rot_memory_gamma": null,
+    "rot_seed_center": null,
+    "rot_seed_center_mode": "auto_com",
+    "rot_seed_center_resolved": [
+      25.7148494720459,
+      25.435237884521484
+    ],
+    "rot_seed_kind": "ring",
+    "rot_seed_radius": 6.46,
+    "rot_seed_specs_resolved": [
+      {
+        "center": [
+          25.7148494720459,
+          25.435237884521484
+        ],
+        "center_mode": "auto_com",
+        "kind": "ring",
+        "radius": 6.46,
+        "strength": 1.0,
+        "width": 0.03
+      }
+    ],
+    "rot_seed_strength": 1.0,
+    "rot_seed_width": 0.03,
+    "rot_sigma_px": 0.7999999999999999,
+    "rot_sigma_world": 0.08,
+    "rot_vortex_json_hash": null,
+    "rot_vortex_json_path": null,
+    "rot_warmup_decay": 20,
+    "rot_warmup_ramp": 20,
+    "rot_warmup_steps": 200,
+    "rotation_mode": "warmup_vortex"
+  },
+  "rot_vortex_json_hash": null,
+  "rotation_mode": "warmup_vortex",
+  "rotation_version": "v1",
+  "seed_spec": {
+    "seed_center": [
+      25.7148494720459,
+      25.435237884521484
+    ],
+    "seed_center_mode": "auto_com",
+    "seed_kind": "ring",
+    "seed_radius": 6.46,
+    "seed_specs_resolved": [
+      {
+        "center": [
+          25.7148494720459,
+          25.435237884521484
+        ],
+        "center_mode": "auto_com",
+        "kind": "ring",
+        "radius": 6.46,
+        "strength": 1.0,
+        "width": 0.03
+      }
+    ],
+    "seed_strength": 1.0,
+    "seed_width": 0.03,
+    "vortex_json_hash": null,
+    "vortex_json_path": null
+  }
+}

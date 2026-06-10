@@ -1,0 +1,435 @@
+{
+  "schema_id": "p24_orchestrator_interface_map_schema_v1",
+  "policy_id": "p24_orchestrator_interface_map_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false,
+    "phase": "p24_search_program"
+  },
+  "purpose": "Pin the governed-campaign orchestrator interface and field ownership so orchestration stays thin and does not become a second interpretation layer.",
+  "intent": [
+    "Declare one machine-readable map of orchestrator inputs, outputs, and ownership boundaries.",
+    "Prevent orchestrator drift into stage-owned scientific fields.",
+    "Make 24B/24C behavior contracts auditable from artifact surfaces."
+  ],
+  "educational_notes": {
+    "why_this_exists": "When orchestration grows, ownership boundaries blur first. This map keeps stage truth, governance actions, and campaign reporting separated.",
+    "how_to_use": "Load this map in orchestrator preflight and verify every emitted field is owned by the declared contract/surface.",
+    "what_not_to_do": "Do not add orchestrator-side scientific interpretation fields without adding contract ownership and versioning."
+  },
+  "orchestrator_identity": {
+    "script_path": "experiments/scripts/run_p24_governed_campaign.py",
+    "default_mode": "campaign",
+    "companion_spec": "experiments/papers/24B-CoherenceLoops-GovernedCampaigns-Specification.md",
+    "companion_living_guide": "experiments/papers/24C-CoherenceLoops-GovernedCampaigns-UserAgenticGuide.md"
+  },
+  "decision_surface": {
+    "allowed_categories": [
+      "preflight_validity",
+      "stage_routing_eligibility_from_upstream_truth_surfaces",
+      "search_budget_governance_action_selection"
+    ],
+    "forbidden_categories": [
+      "derive_new_scientific_metrics",
+      "reinterpret_stage_outputs",
+      "synthesize_second_verdict_engine",
+      "mutate_stage_owned_scientific_fields_after_emission"
+    ],
+    "write_authority": "campaign_level_artifacts_only"
+  },
+  "canonical_enum_bindings": {
+    "governance_action_enum_policy_source": "p24_search_budget_contract_v1",
+    "branch_status_enum_policy_source": "p24_search_budget_contract_v1",
+    "campaign_completion_status_enum": [
+      "completed",
+      "blocked",
+      "partial",
+      "failed_preflight"
+    ],
+    "canonical_enum_registry_source": "experiments/policies/p24/p24_search_budget_contract_v1.json#contract",
+    "mirror_only_policy": {
+      "all_non_registry_surfaces_must_mirror_registry_enum_spelling_and_semantics": true,
+      "single_normative_source_required": true
+    },
+    "canonical_semantics": {
+      "branch_status": {
+        "active": "branch is running and eligible for governed actions",
+        "rollback_pending": "rollback was selected and must execute before widening resumes",
+        "band_frozen_for_deepening": "branch is paused for local confirmation, not failed",
+        "branch_exhausted": "branch cannot widen further under budget and stop-force rules"
+      },
+      "campaign_completion_status": {
+        "completed": "requested campaign scope closed with canonical output completeness",
+        "blocked": "campaign could not proceed due to required condition failure after start",
+        "partial": "campaign emitted reached-scope outputs without full requested depth",
+        "failed_preflight": "campaign did not start because preflight failed"
+      }
+    }
+  },
+  "input_surfaces": [
+    {
+      "input_id": "startup_packet",
+      "source_kind": "file",
+      "owner_policy_id": "p24_campaign_contract_v1",
+      "required_in_modes": [
+        "campaign",
+        "probe"
+      ]
+    },
+    {
+      "input_id": "policy_bundle",
+      "source_kind": "file",
+      "owner_policy_id": "p24_policy_bundle_v1",
+      "required_in_modes": [
+        "campaign",
+        "probe"
+      ]
+    },
+    {
+      "input_id": "policy_ids",
+      "source_kind": "file",
+      "owner_policy_id": "p24_policy_ids_v1",
+      "required_in_modes": [
+        "campaign",
+        "probe"
+      ]
+    },
+    {
+      "input_id": "prior_registry",
+      "source_kind": "file",
+      "owner_policy_id": "p24_search_budget_contract_v1",
+      "required_in_modes": [
+        "campaign",
+        "probe"
+      ]
+    },
+    {
+      "input_id": "search_budget_contract",
+      "source_kind": "file",
+      "owner_policy_id": "p24_search_budget_contract_v1",
+      "required_in_modes": [
+        "campaign",
+        "probe"
+      ]
+    },
+    {
+      "input_id": "stage_gate_contract",
+      "source_kind": "file",
+      "owner_policy_id": "p24_stage_gate_contract_v1",
+      "required_in_modes": [
+        "campaign",
+        "probe"
+      ]
+    },
+    {
+      "input_id": "control_comparator_contract",
+      "source_kind": "file",
+      "owner_policy_id": "p24_control_comparator_contract_v1",
+      "required_in_modes": [
+        "campaign",
+        "probe"
+      ]
+    },
+    {
+      "input_id": "window_checkpoint_contract",
+      "source_kind": "file",
+      "owner_policy_id": "p24_window_checkpoint_contract_v1",
+      "required_in_modes": [
+        "campaign",
+        "probe"
+      ]
+    }
+  ],
+  "output_surfaces": [
+    {
+      "artifact": "p24_campaign_preflight_report_v1.json",
+      "owner_policy_id": "p24_campaign_contract_v1",
+      "owner_schema_id": "p24_campaign_preflight_report_schema_v1",
+      "producer": "orchestrator"
+    },
+    {
+      "artifact": "p24_campaign_stage_execution_plan_v1.json",
+      "owner_policy_id": "p24_campaign_contract_v1",
+      "owner_schema_id": "p24_campaign_stage_execution_plan_schema_v1",
+      "producer": "orchestrator"
+    },
+    {
+      "artifact": "p24_stage_rows_v1.jsonl",
+      "owner_policy_id": "p24_stage_gate_contract_v1",
+      "owner_schema_id": "p24_stage_rows_schema_v1",
+      "producer": "stage_runner"
+    },
+    {
+      "artifact": "p24_verdict_rows_v1.jsonl",
+      "owner_policy_id": "p24_search_verdict_contract_v1",
+      "owner_schema_id": "p24_verdict_rows_schema_v1",
+      "producer": "stage_runner"
+    },
+    {
+      "artifact": "p24_campaign_summary_v1.json",
+      "owner_policy_id": "p24_campaign_contract_v1",
+      "owner_schema_id": "p24_campaign_summary_schema_v1",
+      "producer": "stage_runner"
+    },
+    {
+      "artifact": "p24_manifest_v1.json",
+      "owner_policy_id": "p24_campaign_contract_v1",
+      "owner_schema_id": "p24_manifest_schema_v1",
+      "producer": "stage_runner"
+    },
+    {
+      "artifact": "p24_expansion_trace_rows_v1.jsonl",
+      "owner_policy_id": "p24_search_budget_contract_v1",
+      "owner_schema_id": "p24_expansion_trace_rows_schema_v1",
+      "producer": "governor"
+    },
+    {
+      "artifact": "p24_branch_summary_v1.json",
+      "owner_policy_id": "p24_search_budget_contract_v1",
+      "owner_schema_id": "p24_branch_summary_schema_v1",
+      "producer": "governor"
+    }
+  ],
+  "field_ownership_examples": [
+    {
+      "field": "campaign_completion_status",
+      "owner_surface": "campaign_summary",
+      "owner_policy_id": "p24_campaign_contract_v1",
+      "owner_schema_id": "p24_campaign_summary_schema_v1"
+    },
+    {
+      "field": "expansion_action",
+      "owner_surface": "expansion_trace_rows",
+      "owner_policy_id": "p24_search_budget_contract_v1",
+      "owner_schema_id": "p24_expansion_trace_rows_schema_v1"
+    },
+    {
+      "field": "taxonomy_shape_class",
+      "owner_surface": "stage_rows",
+      "owner_policy_id": "p24_stage_gate_contract_v1",
+      "owner_schema_id": "p24_stage_rows_schema_v1"
+    }
+  ],
+  "authority_split": {
+    "decision_authority_may_consume_truth_surfaces_but_must_not_redefine_them": true,
+    "decision_authority_surfaces": [
+      "preflight_status",
+      "campaign_completion_status",
+      "stage_routing_eligibility",
+      "governance_action",
+      "branch_status"
+    ],
+    "evidence_authority_surfaces": [
+      "p24_stage_rows_v1.jsonl",
+      "p24_verdict_rows_v1.jsonl",
+      "p24_redistribution_decision_rows_v1.jsonl",
+      "p24_persistence_autonomy_decision_rows_v1.jsonl"
+    ],
+    "forbidden_orchestrator_evidence_redefinitions": [
+      "p1d_topology_class",
+      "redistribution_class",
+      "persistence_class",
+      "activation_semantic_status"
+    ]
+  },
+  "preflight_scientific_noninterference": {
+    "scientifically_blind_required": true,
+    "allowed_preflight_checks": [
+      "schema_validity",
+      "required_input_presence",
+      "hash_policy_parity",
+      "enum_validity",
+      "mode_legality",
+      "budget_config_legality",
+      "resume_lineage_legality",
+      "artifact_path_legality"
+    ],
+    "forbidden_preflight_checks": [
+      "scientific_promisingness",
+      "topology_interest_score",
+      "redistribution_strength_score",
+      "autonomy_likelihood_score"
+    ],
+    "failure_invariant": "preflight_may_reject_malformed_work_but_not_scientifically_weak_work"
+  },
+  "field_ownership_classes": {
+    "class_enum": [
+      "campaign_owned",
+      "branch_owned",
+      "stage_owned",
+      "derived_packaging_only",
+      "verbatim_pass_through"
+    ],
+    "class_definitions": {
+      "campaign_owned": "Owned by campaign/preflight/orchestrator governance contracts.",
+      "branch_owned": "Owned by branch-governance/search-budget contracts.",
+      "stage_owned": "Owned by stage/verdict/decision-row scientific contracts.",
+      "derived_packaging_only": "Derived metadata or digest fields with no scientific interpretation authority.",
+      "verbatim_pass_through": "Forwarded unchanged from upstream owned surfaces."
+    },
+    "ownership_registry": [
+      {
+        "field": "campaign_completion_status",
+        "ownership_class": "campaign_owned",
+        "owner_surface": "p24_campaign_summary_v1.json"
+      },
+      {
+        "field": "preflight_status",
+        "ownership_class": "campaign_owned",
+        "owner_surface": "p24_campaign_preflight_report_v1.json"
+      },
+      {
+        "field": "branch_status",
+        "ownership_class": "branch_owned",
+        "owner_surface": "p24_expansion_trace_rows_v1.jsonl"
+      },
+      {
+        "field": "expansion_action",
+        "ownership_class": "branch_owned",
+        "owner_surface": "p24_expansion_trace_rows_v1.jsonl"
+      },
+      {
+        "field": "taxonomy_shape_class",
+        "ownership_class": "stage_owned",
+        "owner_surface": "p24_stage_rows_v1.jsonl"
+      },
+      {
+        "field": "redistribution_class",
+        "ownership_class": "stage_owned",
+        "owner_surface": "p24_redistribution_decision_rows_v1.jsonl"
+      },
+      {
+        "field": "persistence_class",
+        "ownership_class": "stage_owned",
+        "owner_surface": "p24_persistence_autonomy_decision_rows_v1.jsonl"
+      },
+      {
+        "field": "plan_digest",
+        "ownership_class": "derived_packaging_only",
+        "owner_surface": "p24_campaign_stage_execution_plan_v1.json"
+      },
+      {
+        "field": "selected_prior_band",
+        "ownership_class": "verbatim_pass_through",
+        "owner_surface": "startup_packet_to_preflight_and_plan"
+      }
+    ],
+    "owner_uniqueness_required": true,
+    "field_must_have_exactly_one_ownership_class": true
+  },
+  "routing_eligibility_vs_governance_recommendation": {
+    "eligibility_definition": "Eligibility decides whether the next stage may execute under contract prerequisites.",
+    "recommendation_definition": "Recommendation suggests branch governance action after stage outcomes.",
+    "eligibility_fields": [
+      "stage_eligibility_plan[].eligible",
+      "stage_eligibility_plan[].blocked_reason_codes"
+    ],
+    "governance_recommendation_fields": [
+      "expansion_action",
+      "branch_status",
+      "stop_trigger_reason_codes"
+    ],
+    "forbidden_hidden_scientific_confidence_fields": [
+      "scientific_priority_score",
+      "topology_interest_score",
+      "redistribution_strength_score",
+      "autonomy_likelihood"
+    ]
+  },
+  "illegal_state_combinations": [
+    {
+      "id": "illegal_blocked_with_deepen",
+      "if_all_true": [
+        "branch_status=blocked",
+        "expansion_action=deepen_current_band"
+      ],
+      "enforcement": "fail_closed",
+      "reason_code": "ILLEGAL_STATE_BLOCKED_WITH_DEEPEN"
+    },
+    {
+      "id": "illegal_campaign_missing_pack",
+      "if_all_true": [
+        "mode=campaign",
+        "canonical_output_pack_complete=false",
+        "campaign_completion_status=completed"
+      ],
+      "enforcement": "fail_closed",
+      "reason_code": "ILLEGAL_STATE_COMPLETED_WITH_INCOMPLETE_PACK"
+    },
+    {
+      "id": "illegal_stage_eligible_without_prereq",
+      "if_all_true": [
+        "stage_eligible=true",
+        "required_upstream_surface_missing=true"
+      ],
+      "enforcement": "fail_closed",
+      "reason_code": "ILLEGAL_STAGE_ELIGIBLE_WITH_MISSING_PREREQUISITES"
+    },
+    {
+      "id": "illegal_f_after_e_block",
+      "if_all_true": [
+        "stage_f_executed=true",
+        "stage_e_status in {downgrade,blocked}"
+      ],
+      "enforcement": "fail_closed",
+      "reason_code": "ILLEGAL_STAGE_F_EXECUTION_AFTER_STAGE_E_BLOCK"
+    },
+    {
+      "id": "illegal_exhausted_without_stop_or_budget",
+      "if_all_true": [
+        "branch_status=branch_exhausted",
+        "remaining_expansion_allowance>0",
+        "stop_trigger_reason_codes=[]"
+      ],
+      "enforcement": "fail_closed",
+      "reason_code": "ILLEGAL_EXHAUSTED_STATE_WITHOUT_STOP_TRIGGER"
+    },
+    {
+      "id": "illegal_probe_authoritative_verdict",
+      "if_all_true": [
+        "mode=probe",
+        "authoritative_campaign_verdict_emitted=true"
+      ],
+      "enforcement": "fail_closed",
+      "reason_code": "ILLEGAL_PROBE_AUTHORITATIVE_VERDICT"
+    }
+  ],
+  "terminal_outcome_minimum_artifacts": {
+    "blocked": [
+      "p24_campaign_startup_packet_v1.json",
+      "p24_campaign_preflight_report_v1.json",
+      "p24_campaign_summary_v1.json",
+      "p24_manifest_v1.json",
+      "file_hashes.sha256"
+    ],
+    "exhausted": [
+      "p24_expansion_trace_rows_v1.jsonl",
+      "p24_branch_summary_v1.json",
+      "p24_campaign_summary_v1.json",
+      "p24_manifest_v1.json",
+      "file_hashes.sha256"
+    ],
+    "frozen": [
+      "p24_expansion_trace_rows_v1.jsonl",
+      "p24_branch_summary_v1.json",
+      "p24_campaign_summary_v1.json",
+      "p24_manifest_v1.json",
+      "file_hashes.sha256"
+    ],
+    "closed": [
+      "p24_stage_rows_v1.jsonl",
+      "p24_verdict_rows_v1.jsonl",
+      "p24_campaign_summary_v1.json",
+      "p24_manifest_v1.json",
+      "file_hashes.sha256"
+    ]
+  },
+  "probe_campaign_namespace_separation": {
+    "probe_namespace_required_prefix": "probe::",
+    "campaign_namespace_forbidden_prefix": "probe::",
+    "probe_mode_must_emit_campaign_conversion_required_true": true,
+    "probe_mode_cannot_emit_authoritative_campaign_verdicts": true,
+    "campaign_pack_assembler_must_reject_probe_artifacts_without_explicit_conversion": true
+  }
+}

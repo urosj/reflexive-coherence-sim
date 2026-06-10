@@ -1,0 +1,223 @@
+{
+  "checks": {
+    "new_policy_allows_scalar_pair_only": true,
+    "new_policy_mode_is_scalar_pair": true,
+    "new_policy_scalar_pair_enabled": true,
+    "new_policy_target_action_is_pair_local_flux": true,
+    "old_policy_has_no_scalar_pair_contract": true,
+    "old_policy_mode_is_legacy": true,
+    "v22_has_no_scalar_pair_feedback_mode": true,
+    "v23_has_scalar_pair_feedback_mode": true,
+    "v23_latch_has_legacy_branch": true,
+    "v23_latch_has_scalar_pair_branch": true,
+    "v23_legacy_default_retained": true,
+    "v23_retains_legacy_map_builder": true,
+    "v23_scalar_contract_parse_present": true,
+    "v23_scalar_map_builder_present": true,
+    "v23_unknown_scalar_keys_guard_present": true
+  },
+  "classification_ladder": [
+    {
+      "class_id": "p30_30h_h1_boundary_freeze_recorded",
+      "definition": "v22 is treated as frozen reference; v23 is the only scalar-pair extension surface.",
+      "introduced_by": "P30 30H H1",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "p30_30h_h2_old_mode_schema_compatible",
+      "definition": "Existing v22 feedback policy remains a no-scalar-pair masked_flux_coefficients_v1 policy.",
+      "introduced_by": "P30 30H H2",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "p30_30h_h2_scalar_pair_policy_surface_present",
+      "definition": "v23 declares an explicit scalar_pair_feedback_v1 policy surface without changing the old default.",
+      "introduced_by": "P30 30H H2",
+      "promotion_allowed": false
+    },
+    {
+      "class_id": "p30_30h_h2_scalar_pair_runtime_branch_isolated",
+      "definition": "The new scalar-pair mode cannot silently use the old hashed coefficient-map path.",
+      "introduced_by": "P30 30H H2",
+      "promotion_allowed": false
+    }
+  ],
+  "compatibility_fixture": {
+    "expected_feedback_mode": "masked_flux_coefficients_v1",
+    "expected_result_contract": "schema-compatible old-mode path; no scalar_pair_feedback_contract required",
+    "feedback_policy_id": "p22_appendix_c_split_feedback_execution_policy_v1",
+    "feedback_policy_path": "experiments/policies/v22/appendix_c_split/p22_appendix_c_split_feedback_execution_policy_v1.json",
+    "fixture_id": "p30_30h_h1_h2_old_mode_49y_style_compatibility_fixture_v1",
+    "not_run_in_h1_h2": "H1-H2 is static compatibility/policy-surface validation. CUDA old-mode dry run belongs to H5.",
+    "runtime": "simulations/active/simulation-v23-cuda.py",
+    "same_as_existing_49y_except_runtime": true
+  },
+  "files": {
+    "new_scalar_pair_policy": "experiments/policies/v23/appendix_c_split/p23_appendix_c_split_feedback_scalar_pair_policy_v1.json",
+    "old_feedback_policy": "experiments/policies/v22/appendix_c_split/p22_appendix_c_split_feedback_execution_policy_v1.json",
+    "sim_v22": "simulations/active/simulation-v22-cuda.py",
+    "sim_v23": "simulations/active/simulation-v23-cuda.py"
+  },
+  "interpretation": {
+    "claim_ceiling": "This validates compatibility scaffolding only. It does not claim a new geometry-changing scalar-pair feedback result.",
+    "h1": "v22 remains the reference implementation for the Step 49ZD boundary. The scalar-pair extension is isolated to v23.",
+    "h2": "v23 now has an explicit scalar_pair_feedback_v1 policy surface while preserving masked_flux_coefficients_v1 as the default. The new mode is isolated from the legacy hashed coefficient-map path."
+  },
+  "intro": "30H H1-H2 is an implementation-boundary and compatibility audit, not a CUDA\nexperiment.\n\nH1 freezes the current boundary: v22 remains the reference implementation for\nStep 49ZD's mechanism audit, while v23 becomes the explicit extension surface.\nNo P30 result claim is changed by this step.\n\nH2 adds the v23 policy surface for scalar-pair feedback. The compatibility\ncontract is:\n\n  masked_flux_coefficients_v1 remains the default and old policies remain valid.\n  scalar_pair_feedback_v1 is explicit opt-in only.\n  scalar_pair_feedback_v1 must use its own branch, not fall back to the old\n  hashed coefficient-map feedback.\n\nThis audit checks those source and policy properties statically and writes a\nsmall provenance artifact for the 30H handoff.\n",
+  "phase_status": "h1_h2_complete",
+  "policy_modes": {
+    "new_scalar_pair_policy": {
+      "allowed_modes": [
+        "scalar_pair_feedback_v1"
+      ],
+      "scalar_pair_contract": {
+        "anchor_surface": "live_C",
+        "component_connectivity": "8",
+        "detector_mode": "high_C_component_pair_v1",
+        "detector_policy_id": "p23_scalar_pair_high_c_component_pair_policy_v1",
+        "enabled": true,
+        "fail_closed_if_pair_not_detected": true,
+        "map_neck_weight": 0.75,
+        "map_sigma_min_px": 2.0,
+        "map_sigma_multiplier": 1.5,
+        "map_union_weight": 0.25,
+        "max_centroid_separation_px": 180.0,
+        "max_components_considered": 16,
+        "min_centroid_separation_px": 4.0,
+        "min_component_pixels": 12,
+        "source_surface": "live_C",
+        "target_action": "pair_local_flux_coefficient_map",
+        "threshold_quantile": 0.985
+      },
+      "selected_mode": "scalar_pair_feedback_v1"
+    },
+    "old_feedback_policy": {
+      "allowed_modes": [
+        "masked_flux_coefficients_v1"
+      ],
+      "scalar_pair_contract_present": false,
+      "selected_mode": "masked_flux_coefficients_v1"
+    }
+  },
+  "promotion_status": "non_promoting_implementation_surface_audit",
+  "sha256": {
+    "new_scalar_pair_policy": "5bff602dd439c01ec847b28073946bb1ffb0ba684dd140b36089f35271cadab3",
+    "old_feedback_policy": "c096b1424e3f49d39ca6336fb9210820d4d72d245b30b39f63900cbdaac8a049",
+    "sim_v22": "eeb660415aed429e69a318e406b61fb3bacda0977cc149f617d5f512d132adb1",
+    "sim_v23": "fa88a2b4e1b7b1d5776953c264fbc0dc59027fe9b684356700ffc4a5695ae603"
+  },
+  "source_evidence": {
+    "v23_legacy_default": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 1469,
+          "text": "APPENDIX_C_SPLIT_FEEDBACK_MODE = APPENDIX_C_SPLIT_FEEDBACK_MODE_LEGACY"
+        }
+      ],
+      "pattern": "APPENDIX_C_SPLIT_FEEDBACK_MODE = APPENDIX_C_SPLIT_FEEDBACK_MODE_LEGACY",
+      "present": true
+    },
+    "v23_legacy_latch_branch": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 6426,
+          "text": "if APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_LEGACY:"
+        }
+      ],
+      "pattern": "APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_LEGACY",
+      "present": true
+    },
+    "v23_legacy_mode_constant": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 157,
+          "text": "APPENDIX_C_SPLIT_FEEDBACK_MODE_LEGACY = \"masked_flux_coefficients_v1\""
+        }
+      ],
+      "pattern": "APPENDIX_C_SPLIT_FEEDBACK_MODE_LEGACY = \"masked_flux_coefficients_v1\"",
+      "present": true
+    },
+    "v23_old_map_builder_retained": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 6089,
+          "text": "def _build_split_feedback_maps("
+        }
+      ],
+      "pattern": "def _build_split_feedback_maps(",
+      "present": true
+    },
+    "v23_scalar_latch_branch": {
+      "hit_count": 4,
+      "hits": [
+        {
+          "line": 2007,
+          "text": "if APPENDIX_C_SPLIT_FEEDBACK_ENABLED and APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_SCALAR_PAIR:"
+        },
+        {
+          "line": 4940,
+          "text": "and APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_SCALAR_PAIR"
+        },
+        {
+          "line": 6432,
+          "text": "elif APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_SCALAR_PAIR:"
+        },
+        {
+          "line": 7626,
+          "text": "if APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_SCALAR_PAIR:"
+        }
+      ],
+      "pattern": "APPENDIX_C_SPLIT_FEEDBACK_MODE == APPENDIX_C_SPLIT_FEEDBACK_MODE_SCALAR_PAIR",
+      "present": true
+    },
+    "v23_scalar_map_builder_present": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 6322,
+          "text": "def _build_scalar_pair_feedback_maps("
+        }
+      ],
+      "pattern": "def _build_scalar_pair_feedback_maps(",
+      "present": true
+    },
+    "v23_scalar_pair_contract_parse": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 1541,
+          "text": "scalar_pair_feedback_contract = contract.get(\"scalar_pair_feedback_contract\") or {}"
+        }
+      ],
+      "pattern": "scalar_pair_feedback_contract = contract.get(\"scalar_pair_feedback_contract\")",
+      "present": true
+    },
+    "v23_scalar_pair_mode_constant": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 158,
+          "text": "APPENDIX_C_SPLIT_FEEDBACK_MODE_SCALAR_PAIR = \"scalar_pair_feedback_v1\""
+        }
+      ],
+      "pattern": "APPENDIX_C_SPLIT_FEEDBACK_MODE_SCALAR_PAIR = \"scalar_pair_feedback_v1\"",
+      "present": true
+    },
+    "v23_unknown_scalar_pair_keys_guard": {
+      "hit_count": 1,
+      "hits": [
+        {
+          "line": 2032,
+          "text": "\"Unknown scalar_pair_feedback_contract keys for scalar-pair feedback mode: \""
+        }
+      ],
+      "pattern": "Unknown scalar_pair_feedback_contract keys",
+      "present": true
+    }
+  },
+  "step_id": "30H-H1-H2"
+}

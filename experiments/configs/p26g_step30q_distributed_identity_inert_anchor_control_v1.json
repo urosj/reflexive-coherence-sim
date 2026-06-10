@@ -1,0 +1,105 @@
+{
+  "schema_name": "P26GStep30QDistributedIdentityInertAnchorControl",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30q",
+  "screen_id": "p26g_step30q_distributed_identity_inert_anchor_control_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Test whether a weak symmetric inert baseline anchor can recover resting-state inertness in the Step-30P distributed identity gradient without reintroducing hard-center relief leakage.",
+  "hypothesis": {
+    "basis": "30-P improved relief and pressure behavior but made baseline strongly detector-legible, implying distributed identity alone is too permissive at rest.",
+    "prediction": "A weak symmetric non-offset anchor should suppress baseline two-support organization while preserving 30-P's relief and pressure improvements.",
+    "risk": "Even a symmetric anchor may act as a central obstacle or pressure-loading focus once embedded in the nonlinear PDE field."
+  },
+  "inputs": {
+    "step30p_record_ref": "experiments/configs/p26g_step30p_distributed_identity_gradient_control_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-distributed-identity-inert-anchor-cell1-control-30q-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30q-distributed-identity-inert-anchor-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30q-distributed-identity-inert-anchor-screen-v1/campaign_manifest.json"
+  },
+  "design_changes_from_30p": {
+    "preserves_distributed_identity_gradient": true,
+    "new_primitives_added": true,
+    "new_primitives_are_daughter_or_channel": false,
+    "angular_modulation_present": false,
+    "localized_counter_support_present": false,
+    "daughter_channel_flux_primitives_present": false,
+    "weak_symmetric_inert_anchor": {
+      "center": [0.5, 0.5],
+      "radius": 0.066,
+      "coherence": 0.858,
+      "anisotropy_ratio": 1.0,
+      "offset": false
+    },
+    "identity_region": {
+      "center": {"from": [0.5, 0.505], "to": [0.5, 0.503]},
+      "radius": {"from": 0.114, "to": 0.124},
+      "coherence": {"from": 0.842, "to": 0.836}
+    },
+    "outer_pressure_compliance_preserved": true
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 9,
+    "new_cuda_runs_supplemental_corner": 0
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.0033333333333333335, "action": 0.0, "split": 0.0, "fit_ok": 0.5409836065573771, "mu080": 0.3225806451612903},
+      "2702": {"event": 0.043333333333333335, "action": 0.015, "split": 0.015, "fit_ok": 0.5573770491803278, "mu080": 0.2903225806451613},
+      "2703": {"event": 0.05, "action": 0.018333333333333333, "split": 0.018333333333333333, "fit_ok": 0.3770491803278688, "mu080": 0.3870967741935484}
+    },
+    "baseline": {
+      "2701": {"event": 0.016666666666666666, "action": 0.008333333333333333, "split": 0.008333333333333333, "fit_ok": 0.5409836065573771, "mu080": 0.25806451612903225},
+      "2702": {"event": 0.016666666666666666, "action": 0.008333333333333333, "split": 0.008333333333333333, "fit_ok": 0.4262295081967213, "mu080": 0.22580645161290322},
+      "2703": {"event": 0.10166666666666667, "action": 0.03833333333333333, "split": 0.03833333333333333, "fit_ok": 0.4918032786885246, "mu080": 0.3225806451612903}
+    },
+    "plus050": {
+      "2701": {"event": 0.03, "action": 0.015, "split": 0.015, "fit_ok": 0.5409836065573771, "mu080": 0.3548387096774194},
+      "2702": {"event": 0.03, "action": 0.018333333333333333, "split": 0.018333333333333333, "fit_ok": 0.7049180327868853, "mu080": 0.41935483870967744},
+      "2703": {"event": 0.03, "action": 0.008333333333333333, "split": 0.008333333333333333, "fit_ok": 0.5737704918032787, "mu080": 0.41935483870967744}
+    }
+  },
+  "comparison_to_prior": {
+    "step30p_minus025_max_split": 0.02666666666666667,
+    "step30q_minus025_max_split": 0.018333333333333333,
+    "step30p_baseline_max_split": 0.04833333333333333,
+    "step30q_baseline_max_split": 0.03833333333333333,
+    "step30p_plus050_max_split": 0.005,
+    "step30q_plus050_max_split": 0.018333333333333333,
+    "directional_result": "inert_anchor_improved_relief_and_baseline_peaks_but_reopened_pressure_loading_and_left_baseline_seed2703_leaky"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "baseline_improved_vs_30p": true,
+    "relief_improved_vs_30p": true,
+    "plus050_regressed_vs_30p": true,
+    "orthogonal_baseline_anchor_prediction_confirmed": "partially",
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "inert_anchor_rejected_partial_baseline_relief_gain_pressure_reopened"
+  },
+  "interpretation": {
+    "primary_finding": "The weak symmetric inert anchor improved the worst relief split from 0.026667 to 0.018333 and improved the worst baseline split from 0.048333 to 0.038333 relative to 30-P.",
+    "blocking_finding": "The candidate still fails baseline because seed 2703 remains strongly detector-legible at rest, and +5 percent pressure loading worsened from 0.005 to 0.018333.",
+    "why_it_matters": "The anchor did provide some orthogonal baseline and relief stabilization, but it also acted as a pressure-loading focus. That means baseline anchoring is possible in principle, but this implementation is not isolated from pressure response.",
+    "design_inference": "The next design should reduce or diffuse the anchor's pressure focus. A plausible direction is an annular inert moat or broad low-gradient central plateau rather than a compact high-coherence anchor.",
+    "program_inference": "The retained-control loop has identified three separable but coupled functions: distributed identity for relief/pressure smoothing, inert anchoring for baseline, and pressure compliance for +5 percent loading. The challenge is now isolating the anchor from pressure-loading amplification."
+  },
+  "non_claims": [
+    "Step 30-Q does not close Step 30.",
+    "Step 30-Q does not justify checking Step 31.",
+    "Step 30-Q does not permit replacing the retained control.",
+    "Step 30-Q is evidence about retained-control field mechanics, not evidence for claim promotion.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

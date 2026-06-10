@@ -1,0 +1,68 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "route_plurality_present": true,
+    "source_58j_expected_class": true,
+    "source_58k_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 59A starts the balance-margin naturalization arc.\n\nStep 58 changed the RC geometry object. The target is no longer a specific\nregion shape. The target is the balance relation a region can express:\n\n  sparse material cells\n  plus material/ambient vector-context balance\n  above the collapse boundary.\n\n59A therefore defines a bounded naturalization test. The goal is not to tune\nthe 58A thresholds, pick the best seed, or force one observed route. The goal\nis to ask whether a declared condition-family can make balance-margin\nco-emergence more common while preserving the distinction between:\n\n  material without balance,\n  balance without material,\n  material-led balance,\n  and ambient-led balance.\n",
+  "phase_status": "completed_analysis_only_design",
+  "post_result_classification": {
+    "naturalization_question": "Can the regime make sparse-material/subregion-balance co-emergence more common and higher-margin without forcing one observed route or tuning the scalar threshold envelope?",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Ask whether existing rows already contain a route-plurality family or whether positive balance routes are only cross-family singleton evidence.",
+      "step_id": "59B",
+      "title": "Existing Balance-Route Family Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "bounded_balance_margin_naturalization_contract_defined",
+    "test_contract": {
+      "minimum_evidence_for_cuda": [
+        "existing rows show whether route plurality is within one family or only cross-family",
+        "failure modes identify which component is missing",
+        "a declared condition-family can be named before launching",
+        "controls remain distinguishable before and after validation"
+      ],
+      "must_not_optimize": [
+        "single region shape",
+        "single route",
+        "observed scalar threshold",
+        "seed identity",
+        "split telemetry",
+        "support mass alone"
+      ],
+      "must_preserve": [
+        "material_without_balance_control",
+        "balance_without_material_control",
+        "material_led_against_ambient_drag route",
+        "ambient_led_against_material_drag route"
+      ],
+      "object": "sparse_material_subregion_balance",
+      "success_shape": [
+        "more than one row expresses material plus positive balance margin",
+        "route plurality survives or route collapse is explicitly classified",
+        "material-only and balance-only controls remain non-promoting",
+        "classification remains about condition emergence, not proof of identity or learning"
+      ]
+    }
+  },
+  "schema_name": "P30Step59ABoundedBalanceMarginNaturalizationTestDesignSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_58j_summary": "outputs/p30/step58j-subregion-balance-route-classifier-v1/p30_step58j_subregion_balance_route_classifier_summary.json",
+    "source_58k_summary": "outputs/p30/step58k-balance-margin-generator-question-v1/p30_step58k_balance_margin_generator_question_summary.json"
+  },
+  "verdict": "step59a_bounded_balance_margin_naturalization_contract_defined_non_promoting"
+}

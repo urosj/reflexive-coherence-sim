@@ -1,0 +1,95 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "58E_expected_class": true,
+    "58G_expected_class": true,
+    "58H_expected_class": true,
+    "58I_expected_class": true,
+    "58J_expected_class": true,
+    "analysis_only": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 58K translates the Step 58 finding into a generator question.\n\nThe arc began with:\n\n  what conditions need to be present so that robustness emerges?\n\nThe answer is not a single stable structure, not one function, and not a\ncellwise overlap rule. The reusable condition appears to be subregion balance:\n\n  sparse material cells in a local support band\n  plus a net vector-context balance across material and ambient subregions.\n\nThere are at least two observed positive routes. Material-led rows can offset\nambient drag; the surplus row can offset material drag with ambient support.\nThe common property is not the route. It is that enough material is present\nwhile the local band does not cross the collapse boundary.\n",
+  "phase_status": "completed_analysis_only_design",
+  "post_result_classification": {
+    "generator_question": "What regime conditions make sparse material and subregion vector balance co-emerge with surplus margin, without forcing one observed route or directly tuning the scalar thresholds?",
+    "method_lesson": "Step 58 shows how condition-of-emergence work differs from the Step 50 local-minimum trap. The useful object was not made narrower until a proxy passed. It was decomposed until the route plurality became visible. The reusable target is now the balance function, not a specific geometry or a scalar score.",
+    "minimal_future_test_contract": {
+      "guard": "Do not run a broad parameter search. Test one declared condition-family against route-preserving controls.",
+      "mode": "cuda_allowed_but_bounded",
+      "required_controls": [
+        "material_without_balance_control",
+        "balance_without_material_control",
+        "route_A_material_led_reference",
+        "route_B_ambient_led_reference"
+      ],
+      "stop_conditions": [
+        "only one route survives after tuning",
+        "positive rows sit on zero balance margin",
+        "material-only or balance-only controls become indistinguishable from positives",
+        "hardware/backend sensitivity reappears at the class boundary"
+      ],
+      "success_shape": [
+        "more than one row has positive material and positive balance margin",
+        "at least one route remains material-led and at least one route remains ambient-led, or the route shift is explicitly classified",
+        "controls preserve the distinction between material-only and balance-only failure",
+        "the result is classified as condition emergence, not proof of naturalization"
+      ]
+    },
+    "next_step": {
+      "mode": "analysis_first_then_small_cuda_if_warranted",
+      "purpose": "Design a small declared condition-family test for whether sparse material/subregion balance margin can be made more common while preserving route plurality and controls.",
+      "step_id": "59A",
+      "title": "Bounded Balance-Margin Naturalization Test Design"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "balance_margin_generator_question_defined",
+    "retained_condition_pattern": {
+      "blocked_simplifications": [
+        "cellwise material/J co-location",
+        "ambient support alone",
+        "material support alone",
+        "single-route geometry",
+        "threshold optimization"
+      ],
+      "conditions": [
+        "sparse material-bearing cells are present in the local support band",
+        "the band-level J_outward approach does not collapse past the observed recovery boundary",
+        "material and ambient subregions compensate each other through at least one route",
+        "material without balance fails",
+        "balance without material fails"
+      ],
+      "name": "sparse_material_subregion_balance",
+      "observed_routes": [
+        "material_led_against_ambient_drag",
+        "ambient_led_against_material_drag"
+      ]
+    },
+    "step_classes": {
+      "58E": "robustness_reframed_as_synchronized_condition_coarrival",
+      "58G": "spatial_coarrival_separates_surplus_reference_only",
+      "58H": "region_level_coarrival_without_cellwise_colocalization",
+      "58I": "complementary_subregion_context_unresolved",
+      "58J": "coarrival_is_subregion_balance_with_route_plurality"
+    }
+  },
+  "schema_name": "P30Step58KBalanceMarginGeneratorQuestionSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "58E": "outputs/p30/step58e-emergence-conditions-arc-closure-v1/p30_step58e_emergence_conditions_arc_closure_summary.json",
+    "58G": "outputs/p30/step58g-spatial-synchronized-coarrival-audit-v1/p30_step58g_spatial_synchronized_coarrival_audit_summary.json",
+    "58H": "outputs/p30/step58h-region-level-coarrival-reclassification-v1/p30_step58h_region_level_coarrival_reclassification_summary.json",
+    "58I": "outputs/p30/step58i-complementary-subregion-context-audit-v1/p30_step58i_complementary_subregion_context_audit_summary.json",
+    "58J": "outputs/p30/step58j-subregion-balance-route-classifier-v1/p30_step58j_subregion_balance_route_classifier_summary.json"
+  },
+  "verdict": "step58k_balance_margin_generator_question_defined_non_promoting"
+}

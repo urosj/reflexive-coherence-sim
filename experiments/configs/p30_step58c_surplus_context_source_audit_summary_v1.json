@@ -1,0 +1,237 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "contexts_classified": true,
+    "seventeen_rows_loaded": true,
+    "source_58b_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 58C asks whether the surplus condition row belongs to a reusable context.\n\n58B found one recovery row with surplus across the emergence triad and two\nrecovery rows on the boundary. If robustness emerges from conditions, the next\nquestion is whether the surplus condition is tied to a broader context family\nor is only a single-row accident.\n\nThis is still not a CUDA search. It groups the existing 55M rows by the source\ncontext that produced them and asks:\n\n  does any context family reliably produce surplus condition co-presence?\n  or are the families mixed, with surplus appearing only in one trajectory?\n\nIf no family is reliable, the missing object is not a static family label. It\nis the trajectory or synchronization that makes the conditions co-arrive.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "context_rows": [
+      {
+        "context": "baseline_exact_c0_ring6_cap30",
+        "context_class": "context_positive_but_boundary_or_mixed",
+        "edge_positive_count": 2,
+        "margin_class_counts": {
+          "negative_no_condition": 1,
+          "positive_boundary_edge": 2
+        },
+        "positive_count": 2,
+        "row_count": 3,
+        "row_ids": [
+          "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741",
+          "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742",
+          "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2743"
+        ],
+        "single_condition_component_count": 0,
+        "surplus_positive_count": 0,
+        "two_condition_near_miss_count": 0
+      },
+      {
+        "context": "context_role_availability",
+        "context_class": "context_component_only",
+        "edge_positive_count": 0,
+        "margin_class_counts": {
+          "negative_single_condition_component": 2
+        },
+        "positive_count": 0,
+        "row_count": 2,
+        "row_ids": [
+          "53j_prepare_53J_baseline_context_role_availability_seed2744",
+          "53j_prepare_53J_baseline_context_role_availability_seed2745"
+        ],
+        "single_condition_component_count": 2,
+        "surplus_positive_count": 0,
+        "two_condition_near_miss_count": 0
+      },
+      {
+        "context": "early_route_availability",
+        "context_class": "context_mixed_with_single_surplus",
+        "edge_positive_count": 0,
+        "margin_class_counts": {
+          "negative_no_condition": 2,
+          "positive_surplus_condition_candidate": 1
+        },
+        "positive_count": 1,
+        "row_count": 3,
+        "row_ids": [
+          "54f_prepare_54F_baseline_early_route_availability_seed2749",
+          "54f_prepare_54F_baseline_early_route_availability_seed2750",
+          "54f_prepare_54F_baseline_early_route_availability_seed2751"
+        ],
+        "single_condition_component_count": 0,
+        "surplus_positive_count": 1,
+        "two_condition_near_miss_count": 0
+      },
+      {
+        "context": "inner_near_capture",
+        "context_class": "context_component_only",
+        "edge_positive_count": 0,
+        "margin_class_counts": {
+          "negative_no_condition": 1,
+          "negative_single_condition_component": 2
+        },
+        "positive_count": 0,
+        "row_count": 3,
+        "row_ids": [
+          "54s_prepare_54S_baseline_inner_near_capture_availability_seed2752",
+          "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753",
+          "54s_prepare_54S_baseline_inner_near_capture_availability_seed2754"
+        ],
+        "single_condition_component_count": 2,
+        "surplus_positive_count": 0,
+        "two_condition_near_miss_count": 0
+      },
+      {
+        "context": "interface_capture_lip",
+        "context_class": "context_component_only",
+        "edge_positive_count": 0,
+        "margin_class_counts": {
+          "negative_no_condition": 1,
+          "negative_single_condition_component": 2
+        },
+        "positive_count": 0,
+        "row_count": 3,
+        "row_ids": [
+          "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2752",
+          "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2753",
+          "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2754"
+        ],
+        "single_condition_component_count": 2,
+        "surplus_positive_count": 0,
+        "two_condition_near_miss_count": 0
+      },
+      {
+        "context": "pre_domain_near_carrier",
+        "context_class": "context_near_miss_material_turning_split",
+        "edge_positive_count": 0,
+        "margin_class_counts": {
+          "negative_no_condition": 1,
+          "negative_single_condition_component": 1,
+          "negative_two_condition_near_miss": 1
+        },
+        "positive_count": 0,
+        "row_count": 3,
+        "row_ids": [
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2747",
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+        ],
+        "single_condition_component_count": 1,
+        "surplus_positive_count": 0,
+        "two_condition_near_miss_count": 1
+      }
+    ],
+    "interpretation": "58C shows that surplus condition co-presence is not yet a robust context-family property. The surplus row appears inside a mixed family, while edge positives and near-misses appear elsewhere. Robustness therefore points toward condition synchronization/trajectory, not a static family label or structure.",
+    "mixed_surplus_contexts": [
+      {
+        "context": "early_route_availability",
+        "context_class": "context_mixed_with_single_surplus",
+        "edge_positive_count": 0,
+        "margin_class_counts": {
+          "negative_no_condition": 2,
+          "positive_surplus_condition_candidate": 1
+        },
+        "positive_count": 1,
+        "row_count": 3,
+        "row_ids": [
+          "54f_prepare_54F_baseline_early_route_availability_seed2749",
+          "54f_prepare_54F_baseline_early_route_availability_seed2750",
+          "54f_prepare_54F_baseline_early_route_availability_seed2751"
+        ],
+        "single_condition_component_count": 0,
+        "surplus_positive_count": 1,
+        "two_condition_near_miss_count": 0
+      }
+    ],
+    "near_miss_contexts": [
+      {
+        "context": "pre_domain_near_carrier",
+        "context_class": "context_near_miss_material_turning_split",
+        "edge_positive_count": 0,
+        "margin_class_counts": {
+          "negative_no_condition": 1,
+          "negative_single_condition_component": 1,
+          "negative_two_condition_near_miss": 1
+        },
+        "positive_count": 0,
+        "row_count": 3,
+        "row_ids": [
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2747",
+          "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748"
+        ],
+        "single_condition_component_count": 1,
+        "surplus_positive_count": 0,
+        "two_condition_near_miss_count": 1
+      }
+    ],
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Compare surplus, edge-positive, and near-miss trajectories to ask how the conditions co-arrive.",
+      "step_id": "58D",
+      "title": "Condition Synchronization Trajectory Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "surplus_condition_is_row_specific_not_context_family_robust",
+    "positive_mixed_contexts": [
+      {
+        "context": "baseline_exact_c0_ring6_cap30",
+        "context_class": "context_positive_but_boundary_or_mixed",
+        "edge_positive_count": 2,
+        "margin_class_counts": {
+          "negative_no_condition": 1,
+          "positive_boundary_edge": 2
+        },
+        "positive_count": 2,
+        "row_count": 3,
+        "row_ids": [
+          "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741",
+          "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742",
+          "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2743"
+        ],
+        "single_condition_component_count": 0,
+        "surplus_positive_count": 0,
+        "two_condition_near_miss_count": 0
+      },
+      {
+        "context": "early_route_availability",
+        "context_class": "context_mixed_with_single_surplus",
+        "edge_positive_count": 0,
+        "margin_class_counts": {
+          "negative_no_condition": 2,
+          "positive_surplus_condition_candidate": 1
+        },
+        "positive_count": 1,
+        "row_count": 3,
+        "row_ids": [
+          "54f_prepare_54F_baseline_early_route_availability_seed2749",
+          "54f_prepare_54F_baseline_early_route_availability_seed2750",
+          "54f_prepare_54F_baseline_early_route_availability_seed2751"
+        ],
+        "single_condition_component_count": 0,
+        "surplus_positive_count": 1,
+        "two_condition_near_miss_count": 0
+      }
+    ],
+    "reliable_surplus_contexts": []
+  },
+  "schema_name": "P30Step58CSurplusContextSourceAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_58b_summary": "outputs/p30/step58b-emergence-condition-margin-audit-v1/p30_step58b_emergence_condition_margin_audit_summary.json"
+  },
+  "verdict": "step58c_surplus_condition_is_row_specific_not_context_family_robust_non_promoting"
+}

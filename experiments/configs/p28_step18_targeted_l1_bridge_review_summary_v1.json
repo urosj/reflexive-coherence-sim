@@ -1,0 +1,3582 @@
+{
+  "schema_id": "p28_step18_targeted_l1_bridge_review_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_18",
+  "generated_at_utc": "2026-05-10T20:56:08Z",
+  "purpose": "Review Step 17's partial L1d-to-L1 signal in the targeted region classes that showed positive bridge behavior.",
+  "step17_summary_ref": "experiments/configs/p28_step17_l1d_to_l1_direction_bridge_summary_v1.json",
+  "target_region_classes": [
+    "organelle_baffle",
+    "valley_corridor",
+    "membrane_boundary"
+  ],
+  "target_pair_count": 1264,
+  "target_summary_by_class": {
+    "organelle_baffle": {
+      "n": 419,
+      "real_pass_count": 151,
+      "null_pass_count": 85,
+      "real_beats_null_count": 65,
+      "alignment_delta": {
+        "n": 419,
+        "mean": -0.17757394016869998,
+        "std": 0.42074632963853226,
+        "min": -0.9971922845735737,
+        "max": 0.9325366773652387
+      },
+      "flux_hessian_delta": {
+        "n": 419,
+        "mean": 0.22388269726277388,
+        "std": 0.3077763105362566,
+        "min": -0.7062979331508601,
+        "max": 0.9102276994778499
+      },
+      "real_tensor_hessian_alignment": {
+        "n": 419,
+        "mean": 0.663832887801889,
+        "std": 0.31106615450246927,
+        "min": 0.00043721750217485503,
+        "max": 0.9998010697041207
+      },
+      "real_flux_hessian_alignment": {
+        "n": 419,
+        "mean": 0.5136980509918921,
+        "std": 0.1609868447358197,
+        "min": 1.2932379542609932e-10,
+        "max": 0.9102276994778499
+      },
+      "real_region_eligible_fraction": {
+        "n": 419,
+        "mean": 0.37508624499579823,
+        "std": 0.21558390026078858,
+        "min": 0.0010384215991692627,
+        "max": 0.9506100726895119
+      }
+    },
+    "membrane_boundary": {
+      "n": 631,
+      "real_pass_count": 103,
+      "null_pass_count": 101,
+      "real_beats_null_count": 58,
+      "alignment_delta": {
+        "n": 631,
+        "mean": -0.08919041462397656,
+        "std": 0.48685892146347814,
+        "min": -0.9997473327655135,
+        "max": 0.9573246484997042
+      },
+      "flux_hessian_delta": {
+        "n": 631,
+        "mean": 0.07600441636176347,
+        "std": 0.32674669204482565,
+        "min": -0.8189791180905561,
+        "max": 0.8925352905227337
+      },
+      "real_tensor_hessian_alignment": {
+        "n": 631,
+        "mean": 0.6264387331071978,
+        "std": 0.3505490374033831,
+        "min": 5.1811263457963815e-05,
+        "max": 1.0
+      },
+      "real_flux_hessian_alignment": {
+        "n": 631,
+        "mean": 0.4929596151015932,
+        "std": 0.1859571759460934,
+        "min": 0.0,
+        "max": 0.8925352905227337
+      },
+      "real_region_eligible_fraction": {
+        "n": 631,
+        "mean": 0.4861402971766997,
+        "std": 0.2725209266119465,
+        "min": 0.0,
+        "max": 0.9586872977346278
+      }
+    },
+    "valley_corridor": {
+      "n": 214,
+      "real_pass_count": 42,
+      "null_pass_count": 28,
+      "real_beats_null_count": 13,
+      "alignment_delta": {
+        "n": 214,
+        "mean": -0.21592153966394748,
+        "std": 0.4251486837134125,
+        "min": -0.9730960657361616,
+        "max": 0.8027211521192851
+      },
+      "flux_hessian_delta": {
+        "n": 214,
+        "mean": 0.2338225227211016,
+        "std": 0.24656064734813418,
+        "min": -0.40369107328095616,
+        "max": 0.7526103249156714
+      },
+      "real_tensor_hessian_alignment": {
+        "n": 214,
+        "mean": 0.5119007713621466,
+        "std": 0.31217257876492255,
+        "min": 0.0001372013736540001,
+        "max": 0.9990211226476547
+      },
+      "real_flux_hessian_alignment": {
+        "n": 214,
+        "mean": 0.45499552374825514,
+        "std": 0.1354646645165844,
+        "min": 0.1904430785973184,
+        "max": 0.7869219739394847
+      },
+      "real_region_eligible_fraction": {
+        "n": 214,
+        "mean": 0.45065302362011794,
+        "std": 0.10481508783155614,
+        "min": 0.14511494252873564,
+        "max": 0.6644927536231884
+      }
+    }
+  },
+  "target_verdicts_by_class": {
+    "organelle_baffle": {
+      "status": "promising_targeted_bridge_candidate",
+      "reason": "Real masks beat null masks in pass count and wins, with positive flux-Hessian delta, but this is class-local rather than global. Tensor-Hessian alignment delta is negative on average, so any positive flux-Hessian signal must remain mechanism-exploratory."
+    },
+    "membrane_boundary": {
+      "status": "exploratory_targeted_bridge_candidate",
+      "reason": "Real masks beat null masks on some targeted criteria, but support is too small or mixed for promotion. Tensor-Hessian alignment delta is negative on average, so any positive flux-Hessian signal must remain mechanism-exploratory."
+    },
+    "valley_corridor": {
+      "status": "exploratory_targeted_bridge_candidate",
+      "reason": "Real masks beat null masks on some targeted criteria, but support is too small or mixed for promotion. Tensor-Hessian alignment delta is negative on average, so any positive flux-Hessian signal must remain mechanism-exploratory."
+    }
+  },
+  "top_source_family_strata_by_class": {
+    "organelle_baffle": [
+      {
+        "name": "b10_stable_cell4_screen",
+        "n": 54,
+        "real_pass_count": 18,
+        "null_pass_count": 18,
+        "real_beats_null_count": 15,
+        "alignment_delta": {
+          "n": 54,
+          "mean": -0.26165759399084176,
+          "std": 0.4254704139651822,
+          "min": -0.9964053710136678,
+          "max": 0.18674377007744392
+        },
+        "flux_hessian_delta": {
+          "n": 54,
+          "mean": 0.1400041454018238,
+          "std": 0.19524014912719823,
+          "min": -0.2456615190264796,
+          "max": 0.4043102535823461
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 54,
+          "mean": 0.6107350001610691,
+          "std": 0.3251157850588172,
+          "min": 0.0035946289863322822,
+          "max": 0.9537833591129292
+        },
+        "real_flux_hessian_alignment": {
+          "n": 54,
+          "mean": 0.47461078281028435,
+          "std": 0.12476622093422632,
+          "min": 0.2471257300195675,
+          "max": 0.6276821975309329
+        },
+        "real_region_eligible_fraction": {
+          "n": 54,
+          "mean": 0.5213647138184175,
+          "std": 0.1505186676721179,
+          "min": 0.2361111111111111,
+          "max": 0.8055555555555556
+        }
+      },
+      {
+        "name": "b8_stable_cell3_screen",
+        "n": 54,
+        "real_pass_count": 21,
+        "null_pass_count": 18,
+        "real_beats_null_count": 12,
+        "alignment_delta": {
+          "n": 54,
+          "mean": -0.2856897432736676,
+          "std": 0.4671161445421746,
+          "min": -0.9971922845735737,
+          "max": 0.20170831081708163
+        },
+        "flux_hessian_delta": {
+          "n": 54,
+          "mean": 0.18248758978777652,
+          "std": 0.19305386320935916,
+          "min": -0.15983814378819683,
+          "max": 0.4476599490432904
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 54,
+          "mean": 0.5868859634967609,
+          "std": 0.3700301801624605,
+          "min": 0.0028077154264262716,
+          "max": 0.9772733251505521
+        },
+        "real_flux_hessian_alignment": {
+          "n": 54,
+          "mean": 0.5086191602950363,
+          "std": 0.12575785064998155,
+          "min": 0.2925955590840755,
+          "max": 0.7586271539627922
+        },
+        "real_region_eligible_fraction": {
+          "n": 54,
+          "mean": 0.5126945122778456,
+          "std": 0.11285264491218026,
+          "min": 0.3485714285714286,
+          "max": 0.7844444444444445
+        }
+      },
+      {
+        "name": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+        "n": 72,
+        "real_pass_count": 33,
+        "null_pass_count": 8,
+        "real_beats_null_count": 9,
+        "alignment_delta": {
+          "n": 72,
+          "mean": -0.0540253477049209,
+          "std": 0.41902747918243766,
+          "min": -0.9892578816295481,
+          "max": 0.9325366773652387
+        },
+        "flux_hessian_delta": {
+          "n": 72,
+          "mean": 0.28332569675552977,
+          "std": 0.3130799815153087,
+          "min": -0.3412627602693179,
+          "max": 0.8212393028363718
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 72,
+          "mean": 0.7552598921350965,
+          "std": 0.26766348105232046,
+          "min": 0.005741557279079084,
+          "max": 0.9997943016469361
+        },
+        "real_flux_hessian_alignment": {
+          "n": 72,
+          "mean": 0.5458327897565102,
+          "std": 0.16494044856838638,
+          "min": 0.13291332825732938,
+          "max": 0.8212393028363718
+        },
+        "real_region_eligible_fraction": {
+          "n": 72,
+          "mean": 0.2943591227445394,
+          "std": 0.2146200819039653,
+          "min": 0.041666666666666664,
+          "max": 0.8833333333333333
+        }
+      },
+      {
+        "name": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+        "n": 72,
+        "real_pass_count": 23,
+        "null_pass_count": 13,
+        "real_beats_null_count": 6,
+        "alignment_delta": {
+          "n": 72,
+          "mean": -0.17850670220612186,
+          "std": 0.38530958641981866,
+          "min": -0.9837369674025942,
+          "max": 0.7771740487564069
+        },
+        "flux_hessian_delta": {
+          "n": 72,
+          "mean": 0.24779811906162616,
+          "std": 0.3751613539254758,
+          "min": -0.4645734615762826,
+          "max": 0.9074009352826095
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 72,
+          "mean": 0.6685343367645468,
+          "std": 0.3045172834499883,
+          "min": 0.016263032597405802,
+          "max": 0.999791776254037
+        },
+        "real_flux_hessian_alignment": {
+          "n": 72,
+          "mean": 0.5195844890648179,
+          "std": 0.17580343530203443,
+          "min": 0.21134164073289197,
+          "max": 0.9074009352826095
+        },
+        "real_region_eligible_fraction": {
+          "n": 72,
+          "mean": 0.2760326928729706,
+          "std": 0.18429162581289693,
+          "min": 0.046296296296296294,
+          "max": 0.7277777777777777
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_3_stable",
+        "n": 30,
+        "real_pass_count": 11,
+        "null_pass_count": 3,
+        "real_beats_null_count": 6,
+        "alignment_delta": {
+          "n": 30,
+          "mean": -0.14798246305989604,
+          "std": 0.37138554486543585,
+          "min": -0.824091488082952,
+          "max": 0.7295506714806136
+        },
+        "flux_hessian_delta": {
+          "n": 30,
+          "mean": 0.2551128126039199,
+          "std": 0.3076183864938299,
+          "min": -0.43588919225025785,
+          "max": 0.9102276994778499
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 30,
+          "mean": 0.6852686585371857,
+          "std": 0.26205861878153575,
+          "min": 0.17387241429255784,
+          "max": 0.9992643484933145
+        },
+        "real_flux_hessian_alignment": {
+          "n": 30,
+          "mean": 0.5216519504248339,
+          "std": 0.15974292656444836,
+          "min": 0.25458033860995083,
+          "max": 0.9102276994778499
+        },
+        "real_region_eligible_fraction": {
+          "n": 30,
+          "mean": 0.3408642823226157,
+          "std": 0.2011406860701295,
+          "min": 0.06018518518518518,
+          "max": 0.7388888888888889
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_3_stable_withtransit",
+        "n": 30,
+        "real_pass_count": 12,
+        "null_pass_count": 4,
+        "real_beats_null_count": 4,
+        "alignment_delta": {
+          "n": 30,
+          "mean": -0.08819828314991086,
+          "std": 0.47066866070261487,
+          "min": -0.9887217253347309,
+          "max": 0.9278663415875728
+        },
+        "flux_hessian_delta": {
+          "n": 30,
+          "mean": 0.2451095786412779,
+          "std": 0.28172092157760736,
+          "min": -0.2702234654965024,
+          "max": 0.7467241219484033
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 30,
+          "mean": 0.7068106539813115,
+          "std": 0.30940095913342963,
+          "min": 0.0009374134418493676,
+          "max": 0.9997587158083192
+        },
+        "real_flux_hessian_alignment": {
+          "n": 30,
+          "mean": 0.5180908809608041,
+          "std": 0.1575452951943827,
+          "min": 0.13291332825732938,
+          "max": 0.7972004754377962
+        },
+        "real_region_eligible_fraction": {
+          "n": 30,
+          "mean": 0.36480294396961066,
+          "std": 0.23758752764158966,
+          "min": 0.06018518518518518,
+          "max": 0.8444444444444444
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_2_stable",
+        "n": 35,
+        "real_pass_count": 10,
+        "null_pass_count": 8,
+        "real_beats_null_count": 4,
+        "alignment_delta": {
+          "n": 35,
+          "mean": -0.17955116037795213,
+          "std": 0.41000336881512645,
+          "min": -0.9950479464150904,
+          "max": 0.66687687700914
+        },
+        "flux_hessian_delta": {
+          "n": 35,
+          "mean": 0.20948525086063186,
+          "std": 0.3851788430934171,
+          "min": -0.7062979331508601,
+          "max": 0.8721580025029276
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 35,
+          "mean": 0.6390442359371474,
+          "std": 0.3034104734649709,
+          "min": 0.00043721750217485503,
+          "max": 0.9738461669376909
+        },
+        "real_flux_hessian_alignment": {
+          "n": 35,
+          "mean": 0.5110398640764009,
+          "std": 0.19628235096334687,
+          "min": 1.2932379542609932e-10,
+          "max": 0.8721580025029276
+        },
+        "real_region_eligible_fraction": {
+          "n": 35,
+          "mean": 0.34881736155601306,
+          "std": 0.2507678664029821,
+          "min": 0.0010384215991692627,
+          "max": 0.9506100726895119
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_4_stable",
+        "n": 30,
+        "real_pass_count": 9,
+        "null_pass_count": 5,
+        "real_beats_null_count": 3,
+        "alignment_delta": {
+          "n": 30,
+          "mean": -0.2352383027964455,
+          "std": 0.3888580530486316,
+          "min": -0.9437665662082795,
+          "max": 0.5224098948624003
+        },
+        "flux_hessian_delta": {
+          "n": 30,
+          "mean": 0.2300305337304818,
+          "std": 0.31596459888503825,
+          "min": -0.45603967664019024,
+          "max": 0.8098891833954971
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 30,
+          "mean": 0.6283107823142047,
+          "std": 0.3188442350282193,
+          "min": 0.03241048232465604,
+          "max": 0.9998010697041207
+        },
+        "real_flux_hessian_alignment": {
+          "n": 30,
+          "mean": 0.5051217237311868,
+          "std": 0.16004902402252516,
+          "min": 0.23619525491384966,
+          "max": 0.8098891833954971
+        },
+        "real_region_eligible_fraction": {
+          "n": 30,
+          "mean": 0.3488360636277303,
+          "std": 0.21314391582876285,
+          "min": 0.06018518518518518,
+          "max": 0.6785714285714286
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_4_stable_withtransit",
+        "n": 30,
+        "real_pass_count": 9,
+        "null_pass_count": 6,
+        "real_beats_null_count": 3,
+        "alignment_delta": {
+          "n": 30,
+          "mean": -0.17816967099264813,
+          "std": 0.352244336339388,
+          "min": -0.7760753004219583,
+          "max": 0.3905431784210859
+        },
+        "flux_hessian_delta": {
+          "n": 30,
+          "mean": 0.22648423958077543,
+          "std": 0.3544203459371111,
+          "min": -0.4621639884445815,
+          "max": 0.8619590411143099
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 30,
+          "mean": 0.6697947856017797,
+          "std": 0.27671604013186735,
+          "min": 0.08118977221820223,
+          "max": 0.999752756395535
+        },
+        "real_flux_hessian_alignment": {
+          "n": 30,
+          "mean": 0.512798820796016,
+          "std": 0.1825640630133199,
+          "min": 0.04528499185892998,
+          "max": 0.8619590411143099
+        },
+        "real_region_eligible_fraction": {
+          "n": 30,
+          "mean": 0.3273054029304029,
+          "std": 0.19799871659902507,
+          "min": 0.032407407407407406,
+          "max": 0.7277777777777777
+        }
+      },
+      {
+        "name": "b21_transit_cell4_probe",
+        "n": 6,
+        "real_pass_count": 3,
+        "null_pass_count": 1,
+        "real_beats_null_count": 2,
+        "alignment_delta": {
+          "n": 6,
+          "mean": -0.1773689880431181,
+          "std": 0.3067843615582474,
+          "min": -0.6069808720124944,
+          "max": 0.18110142422769482
+        },
+        "flux_hessian_delta": {
+          "n": 6,
+          "mean": 0.17475124475194562,
+          "std": 0.2205660076961971,
+          "min": -0.2065314437656024,
+          "max": 0.5058847102136124
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 6,
+          "mean": 0.6956208168461827,
+          "std": 0.19776474262753355,
+          "min": 0.3930191279875056,
+          "max": 0.8939860592557463
+        },
+        "real_flux_hessian_alignment": {
+          "n": 6,
+          "mean": 0.4954962581311937,
+          "std": 0.10469641651204069,
+          "min": 0.2694074668175275,
+          "max": 0.5793394860389884
+        },
+        "real_region_eligible_fraction": {
+          "n": 6,
+          "mean": 0.4860427689594356,
+          "std": 0.13834816224803054,
+          "min": 0.33404761904761904,
+          "max": 0.6722222222222223
+        }
+      },
+      {
+        "name": "b17_transit_cell3_probe",
+        "n": 6,
+        "real_pass_count": 2,
+        "null_pass_count": 1,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 6,
+          "mean": -0.2113751638921093,
+          "std": 0.46721553486120754,
+          "min": -0.9043193490474191,
+          "max": 0.3526544133066233
+        },
+        "flux_hessian_delta": {
+          "n": 6,
+          "mean": 0.17812925478353114,
+          "std": 0.13777357587974706,
+          "min": -0.0671263250275469,
+          "max": 0.37588524072276797
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 6,
+          "mean": 0.6192406497971056,
+          "std": 0.3286154404767064,
+          "min": 0.09568065095258096,
+          "max": 0.998840847360981
+        },
+        "real_flux_hessian_alignment": {
+          "n": 6,
+          "mean": 0.4742913823222405,
+          "std": 0.13584467077709997,
+          "min": 0.21625371653862527,
+          "max": 0.6047236558751435
+        },
+        "real_region_eligible_fraction": {
+          "n": 6,
+          "mean": 0.612433777642111,
+          "std": 0.14232379848501972,
+          "min": 0.40370370370370373,
+          "max": 0.8355555555555556
+        }
+      }
+    ],
+    "valley_corridor": [
+      {
+        "name": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+        "n": 48,
+        "real_pass_count": 15,
+        "null_pass_count": 7,
+        "real_beats_null_count": 7,
+        "alignment_delta": {
+          "n": 48,
+          "mean": -0.2966916907899461,
+          "std": 0.38937113873521567,
+          "min": -0.9730960657361616,
+          "max": 0.5074885755962109
+        },
+        "flux_hessian_delta": {
+          "n": 48,
+          "mean": 0.3300782963498929,
+          "std": 0.29272396840511017,
+          "min": -0.40369107328095616,
+          "max": 0.7526103249156714
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 48,
+          "mean": 0.5787681717902233,
+          "std": 0.2995713247309895,
+          "min": 0.011632623278180598,
+          "max": 0.9836925326030879
+        },
+        "real_flux_hessian_alignment": {
+          "n": 48,
+          "mean": 0.4976330315759936,
+          "std": 0.14694461052243957,
+          "min": 0.23072355971516703,
+          "max": 0.7869219739394847
+        },
+        "real_region_eligible_fraction": {
+          "n": 48,
+          "mean": 0.44244386776519146,
+          "std": 0.11432764972391879,
+          "min": 0.16296296296296298,
+          "max": 0.6231884057971014
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_4_stable_withtransit",
+        "n": 20,
+        "real_pass_count": 7,
+        "null_pass_count": 5,
+        "real_beats_null_count": 2,
+        "alignment_delta": {
+          "n": 20,
+          "mean": -0.30172132086796133,
+          "std": 0.3681533035284827,
+          "min": -0.9363131604199754,
+          "max": 0.455033203425238
+        },
+        "flux_hessian_delta": {
+          "n": 20,
+          "mean": 0.30103259926131953,
+          "std": 0.3404257502893585,
+          "min": -0.4022236279898828,
+          "max": 0.7210102053255191
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 20,
+          "mean": 0.5981184667660193,
+          "std": 0.28297353040422046,
+          "min": 0.02560064506001003,
+          "max": 0.9836925326030879
+        },
+        "real_flux_hessian_alignment": {
+          "n": 20,
+          "mean": 0.5181891135020836,
+          "std": 0.12413811173390339,
+          "min": 0.2997364069242983,
+          "max": 0.7210102053255191
+        },
+        "real_region_eligible_fraction": {
+          "n": 20,
+          "mean": 0.45250171789105453,
+          "std": 0.12034634131449186,
+          "min": 0.17037037037037037,
+          "max": 0.6231884057971014
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_4_stable",
+        "n": 20,
+        "real_pass_count": 4,
+        "null_pass_count": 3,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 20,
+          "mean": -0.3047551887139589,
+          "std": 0.31124503142314225,
+          "min": -0.8014865314088355,
+          "max": 0.44362719579179843
+        },
+        "flux_hessian_delta": {
+          "n": 20,
+          "mean": 0.2929818672487146,
+          "std": 0.22392714056573956,
+          "min": -0.29504002255251305,
+          "max": 0.6144459989273958
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 20,
+          "mean": 0.573707702752569,
+          "std": 0.2543542615684011,
+          "min": 0.19851346859116442,
+          "max": 0.939876267276248
+        },
+        "real_flux_hessian_alignment": {
+          "n": 20,
+          "mean": 0.4642743595053007,
+          "std": 0.11359282194676824,
+          "min": 0.2829521541450961,
+          "max": 0.6309912433904483
+        },
+        "real_region_eligible_fraction": {
+          "n": 20,
+          "mean": 0.45331389860625243,
+          "std": 0.10299003923693481,
+          "min": 0.1814814814814815,
+          "max": 0.5905797101449275
+        }
+      },
+      {
+        "name": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+        "n": 12,
+        "real_pass_count": 3,
+        "null_pass_count": 0,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 12,
+          "mean": -0.420598272214149,
+          "std": 0.2643883403197447,
+          "min": -0.7833315165235822,
+          "max": 0.24350160187225867
+        },
+        "flux_hessian_delta": {
+          "n": 12,
+          "mean": 0.5274965817877665,
+          "std": 0.06928059262026463,
+          "min": 0.42387584990552896,
+          "max": 0.7083029701353586
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 12,
+          "mean": 0.4781096897263047,
+          "std": 0.22023848361210913,
+          "min": 0.2166684834764178,
+          "max": 0.7941395959801067
+        },
+        "real_flux_hessian_alignment": {
+          "n": 12,
+          "mean": 0.5289040408646762,
+          "std": 0.06864485687549787,
+          "min": 0.42387584990552896,
+          "max": 0.7083029701353586
+        },
+        "real_region_eligible_fraction": {
+          "n": 12,
+          "mean": 0.3301005747126437,
+          "std": 0.13342372729588592,
+          "min": 0.14511494252873564,
+          "max": 0.4755747126436782
+        }
+      },
+      {
+        "name": "a9_positive_screen",
+        "n": 27,
+        "real_pass_count": 1,
+        "null_pass_count": 0,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 27,
+          "mean": 0.2211534667605358,
+          "std": 0.3485610898889089,
+          "min": -0.39566422566283577,
+          "max": 0.7635726937963553
+        },
+        "flux_hessian_delta": {
+          "n": 27,
+          "mean": 0.1372642550604535,
+          "std": 0.07141358390836129,
+          "min": -0.05895571200927141,
+          "max": 0.28673630408127954
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 27,
+          "mean": 0.5135995551043153,
+          "std": 0.33108723718051764,
+          "min": 0.0001372013736540001,
+          "max": 0.9938778109073378
+        },
+        "real_flux_hessian_alignment": {
+          "n": 27,
+          "mean": 0.4675437768097232,
+          "std": 0.06062268960608221,
+          "min": 0.3691882328626615,
+          "max": 0.5823657739192561
+        },
+        "real_region_eligible_fraction": {
+          "n": 27,
+          "mean": 0.4835744180478654,
+          "std": 0.028468057261426358,
+          "min": 0.42194719471947195,
+          "max": 0.5320247933884298
+        }
+      },
+      {
+        "name": "step30_full_a10_panel",
+        "n": 27,
+        "real_pass_count": 1,
+        "null_pass_count": 0,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 27,
+          "mean": 0.22351419688703253,
+          "std": 0.3751442642442299,
+          "min": -0.491054806612104,
+          "max": 0.8027211521192851
+        },
+        "flux_hessian_delta": {
+          "n": 27,
+          "mean": 0.11695716190586557,
+          "std": 0.06123255426909929,
+          "min": -0.058500207314507835,
+          "max": 0.2077128526992617
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 27,
+          "mean": 0.5166671862923773,
+          "std": 0.3701032096159478,
+          "min": 0.0012256173747010324,
+          "max": 0.9990211226476547
+        },
+        "real_flux_hessian_alignment": {
+          "n": 27,
+          "mean": 0.44839934059331604,
+          "std": 0.05547876021742142,
+          "min": 0.3138232912871524,
+          "max": 0.5362878032214372
+        },
+        "real_region_eligible_fraction": {
+          "n": 27,
+          "mean": 0.4947319605697943,
+          "std": 0.030278103268973688,
+          "min": 0.41901815181518154,
+          "max": 0.5331267217630854
+        }
+      },
+      {
+        "name": "b10_stable_cell4_screen",
+        "n": 36,
+        "real_pass_count": 9,
+        "null_pass_count": 12,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 36,
+          "mean": -0.3989982857344857,
+          "std": 0.2691892445165265,
+          "min": -0.823258929984785,
+          "max": -0.052926649729349795
+        },
+        "flux_hessian_delta": {
+          "n": 36,
+          "mean": 0.060382385584230036,
+          "std": 0.1680786451595552,
+          "min": -0.3082329868074558,
+          "max": 0.32322389296273896
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 36,
+          "mean": 0.48139544782420607,
+          "std": 0.2979920176561589,
+          "min": 0.17517361209791618,
+          "max": 0.9463186665867662
+        },
+        "real_flux_hessian_alignment": {
+          "n": 36,
+          "mean": 0.39761123961990186,
+          "std": 0.16069239531867116,
+          "min": 0.19743906387404495,
+          "max": 0.6493743524840829
+        },
+        "real_region_eligible_fraction": {
+          "n": 36,
+          "mean": 0.4852397258161043,
+          "std": 0.08685056959474959,
+          "min": 0.25555555555555554,
+          "max": 0.6644927536231884
+        }
+      },
+      {
+        "name": "b21_transit_cell4_probe",
+        "n": 4,
+        "real_pass_count": 1,
+        "null_pass_count": 1,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 4,
+          "mean": -0.23280443333138068,
+          "std": 0.12491022137375105,
+          "min": -0.3407800933885208,
+          "max": -0.020104978331609846
+        },
+        "flux_hessian_delta": {
+          "n": 4,
+          "mean": 0.1955902789392028,
+          "std": 0.29790315883323565,
+          "min": -0.18705046268529102,
+          "max": 0.6358967514486836
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 4,
+          "mean": 0.643854727634247,
+          "std": 0.20838330320483414,
+          "min": 0.4614938725308676,
+          "max": 0.9786084672168458
+        },
+        "real_flux_hessian_alignment": {
+          "n": 4,
+          "mean": 0.4997475815262603,
+          "std": 0.14922985320242227,
+          "min": 0.2482914173371676,
+          "max": 0.6358967514486836
+        },
+        "real_region_eligible_fraction": {
+          "n": 4,
+          "mean": 0.45131913210061636,
+          "std": 0.08991778529513761,
+          "min": 0.30833333333333335,
+          "max": 0.5565217391304348
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_3_stable_withtransit",
+        "n": 5,
+        "real_pass_count": 1,
+        "null_pass_count": 0,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 5,
+          "mean": -0.4595929917617587,
+          "std": 0.1586280111477913,
+          "min": -0.7083179419213359,
+          "max": -0.20690829237056274
+        },
+        "flux_hessian_delta": {
+          "n": 5,
+          "mean": 0.503283602475052,
+          "std": 0.058065544556222225,
+          "min": 0.42387584990552896,
+          "max": 0.5931507343757023
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 5,
+          "mean": 0.4378983022388002,
+          "std": 0.20491821569138424,
+          "min": 0.2718961185779865,
+          "max": 0.7930917076294373
+        },
+        "real_flux_hessian_alignment": {
+          "n": 5,
+          "mean": 0.5055557543764474,
+          "std": 0.05714911277369765,
+          "min": 0.42387584990552896,
+          "max": 0.5931507343757023
+        },
+        "real_region_eligible_fraction": {
+          "n": 5,
+          "mean": 0.33793103448275863,
+          "std": 0.1529383666986657,
+          "min": 0.14511494252873564,
+          "max": 0.47270114942528735
+        }
+      },
+      {
+        "name": "b8_stable_cell3_screen",
+        "n": 9,
+        "real_pass_count": 0,
+        "null_pass_count": 0,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 9,
+          "mean": -0.6457879844152216,
+          "std": 0.012957125282604273,
+          "min": -0.6594092344368458,
+          "max": -0.6221770466125828
+        },
+        "flux_hessian_delta": {
+          "n": 9,
+          "mean": 0.1750860409176331,
+          "std": 0.0675858105596614,
+          "min": -0.011630549701142412,
+          "max": 0.22573702994164532
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 9,
+          "mean": 0.09341673413197002,
+          "std": 0.006934039486686175,
+          "min": 0.08377083089900329,
+          "max": 0.10212227618008693
+        },
+        "real_flux_hessian_alignment": {
+          "n": 9,
+          "mean": 0.2033010666492184,
+          "std": 0.016610588922552336,
+          "min": 0.1904430785973184,
+          "max": 0.22853243606021983
+        },
+        "real_region_eligible_fraction": {
+          "n": 9,
+          "mean": 0.4019753086419753,
+          "std": 0.03229663608383946,
+          "min": 0.3403703703703704,
+          "max": 0.4451851851851852
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_3_stable",
+        "n": 5,
+        "real_pass_count": 0,
+        "null_pass_count": 0,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 5,
+          "mean": -0.6996624135316526,
+          "std": 0.14319155695815708,
+          "min": -0.9406419609002551,
+          "max": -0.5742754270578143
+        },
+        "flux_hessian_delta": {
+          "n": 5,
+          "mean": 0.3242263446447987,
+          "std": 0.060255871264059256,
+          "min": 0.2533289535969493,
+          "max": 0.4072320937570997
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 5,
+          "mean": 0.1974321577593449,
+          "std": 0.10941870962208285,
+          "min": 0.059358039099744866,
+          "max": 0.39240249466064525
+        },
+        "real_flux_hessian_alignment": {
+          "n": 5,
+          "mean": 0.3268425271558396,
+          "std": 0.05746846072184705,
+          "min": 0.2543116629132181,
+          "max": 0.4072320937570997
+        },
+        "real_region_eligible_fraction": {
+          "n": 5,
+          "mean": 0.33333333333333337,
+          "std": 0.12240166401049343,
+          "min": 0.1574074074074074,
+          "max": 0.45740740740740743
+        }
+      }
+    ],
+    "membrane_boundary": [
+      {
+        "name": "b8_stable_cell3_screen",
+        "n": 54,
+        "real_pass_count": 18,
+        "null_pass_count": 0,
+        "real_beats_null_count": 18,
+        "alignment_delta": {
+          "n": 54,
+          "mean": 0.15194664653955967,
+          "std": 0.5654080293678537,
+          "min": -0.7525628353091116,
+          "max": 0.8297074231461582
+        },
+        "flux_hessian_delta": {
+          "n": 54,
+          "mean": 0.1956870248643085,
+          "std": 0.18280362825341953,
+          "min": -0.04187444868874329,
+          "max": 0.5512988979284086
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 54,
+          "mean": 0.7647830258269415,
+          "std": 0.2831861712564952,
+          "min": 0.24741960630855006,
+          "max": 0.9917385701731324
+        },
+        "real_flux_hessian_alignment": {
+          "n": 54,
+          "mean": 0.562477105962721,
+          "std": 0.05804493465136475,
+          "min": 0.4491063883356001,
+          "max": 0.6302378926034835
+        },
+        "real_region_eligible_fraction": {
+          "n": 54,
+          "mean": 0.610229787382623,
+          "std": 0.16025584874614235,
+          "min": 0.42848837209302326,
+          "max": 0.8859830097087379
+        }
+      },
+      {
+        "name": "b10_stable_cell4_screen",
+        "n": 54,
+        "real_pass_count": 10,
+        "null_pass_count": 0,
+        "real_beats_null_count": 10,
+        "alignment_delta": {
+          "n": 54,
+          "mean": -0.040609883961806224,
+          "std": 0.6343038828253937,
+          "min": -0.987923910504436,
+          "max": 0.9040701417590928
+        },
+        "flux_hessian_delta": {
+          "n": 54,
+          "mean": 0.18705423626132092,
+          "std": 0.18229080160647904,
+          "min": -0.03712340083697174,
+          "max": 0.528410495859198
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 54,
+          "mean": 0.6889741761228869,
+          "std": 0.40143261557386495,
+          "min": 0.012076089495564102,
+          "max": 0.9907888515464724
+        },
+        "real_flux_hessian_alignment": {
+          "n": 54,
+          "mean": 0.5583162937395146,
+          "std": 0.05191670721291208,
+          "min": 0.4604313337028607,
+          "max": 0.6298108076008366
+        },
+        "real_region_eligible_fraction": {
+          "n": 54,
+          "mean": 0.6058432142761973,
+          "std": 0.16405052198826298,
+          "min": 0.4280701754385965,
+          "max": 0.8872370550161812
+        }
+      },
+      {
+        "name": "p26h_stage_b_envelope_replicate::cell_3_stable_withtransit",
+        "n": 72,
+        "real_pass_count": 19,
+        "null_pass_count": 17,
+        "real_beats_null_count": 7,
+        "alignment_delta": {
+          "n": 72,
+          "mean": -0.16634585049672532,
+          "std": 0.48033722300195,
+          "min": -0.9997456846154016,
+          "max": 0.9573246484997042
+        },
+        "flux_hessian_delta": {
+          "n": 72,
+          "mean": 0.08276889022908938,
+          "std": 0.4415310015480068,
+          "min": -0.8189791180905561,
+          "max": 0.8925352905227337
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 72,
+          "mean": 0.6222496413945066,
+          "std": 0.38618641707132995,
+          "min": 0.00013946902429639595,
+          "max": 1.0
+        },
+        "real_flux_hessian_alignment": {
+          "n": 72,
+          "mean": 0.4943338111851052,
+          "std": 0.24131047197434236,
+          "min": 0.0,
+          "max": 0.8925352905227337
+        },
+        "real_region_eligible_fraction": {
+          "n": 72,
+          "mean": 0.3846678299022648,
+          "std": 0.2844629165644564,
+          "min": 0.0,
+          "max": 0.9437305295950156
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_3_stable",
+        "n": 30,
+        "real_pass_count": 9,
+        "null_pass_count": 6,
+        "real_beats_null_count": 5,
+        "alignment_delta": {
+          "n": 30,
+          "mean": -0.1130519331144674,
+          "std": 0.4274004962760002,
+          "min": -0.9950939712404373,
+          "max": 0.5190891362777441
+        },
+        "flux_hessian_delta": {
+          "n": 30,
+          "mean": 0.12278699276658288,
+          "std": 0.3648167028173306,
+          "min": -0.7650734732350681,
+          "max": 0.786720163739765
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 30,
+          "mean": 0.5430620887325209,
+          "std": 0.3642933240597744,
+          "min": 0.00025841609208318464,
+          "max": 0.9999842532621375
+        },
+        "real_flux_hessian_alignment": {
+          "n": 30,
+          "mean": 0.492762273409736,
+          "std": 0.21703283594948186,
+          "min": 1.0352727540334526e-10,
+          "max": 0.7906116035798287
+        },
+        "real_region_eligible_fraction": {
+          "n": 30,
+          "mean": 0.44785546935044496,
+          "std": 0.2840115499806422,
+          "min": 0.0010384215991692627,
+          "max": 0.9429517133956387
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_2_stable",
+        "n": 25,
+        "real_pass_count": 9,
+        "null_pass_count": 6,
+        "real_beats_null_count": 4,
+        "alignment_delta": {
+          "n": 25,
+          "mean": -0.02558199092228947,
+          "std": 0.5919540221019697,
+          "min": -0.9972989052705992,
+          "max": 0.9132416475175851
+        },
+        "flux_hessian_delta": {
+          "n": 25,
+          "mean": 0.18130579296517546,
+          "std": 0.3362603818951675,
+          "min": -0.7440064842145597,
+          "max": 0.7150788480812255
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 25,
+          "mean": 0.638995184416444,
+          "std": 0.36928861360156284,
+          "min": 0.0001892133709259428,
+          "max": 0.9977711397528992
+        },
+        "real_flux_hessian_alignment": {
+          "n": 25,
+          "mean": 0.5207785004672858,
+          "std": 0.18077965495987228,
+          "min": 9.407002789768181e-11,
+          "max": 0.7770562359974621
+        },
+        "real_region_eligible_fraction": {
+          "n": 25,
+          "mean": 0.4337073513883456,
+          "std": 0.23596127268114084,
+          "min": 0.001061893203883495,
+          "max": 0.9354267799352751
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_3_stable_withtransit",
+        "n": 30,
+        "real_pass_count": 8,
+        "null_pass_count": 6,
+        "real_beats_null_count": 4,
+        "alignment_delta": {
+          "n": 30,
+          "mean": -0.12184396468232399,
+          "std": 0.5173937834478122,
+          "min": -0.9997456846154016,
+          "max": 0.9573246484997042
+        },
+        "flux_hessian_delta": {
+          "n": 30,
+          "mean": 0.1034694783832235,
+          "std": 0.40715649182915986,
+          "min": -0.8189791180905561,
+          "max": 0.8925352905227337
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 30,
+          "mean": 0.6250827151639106,
+          "std": 0.37987761657507507,
+          "min": 0.00022925121593600636,
+          "max": 0.9991840443229836
+        },
+        "real_flux_hessian_alignment": {
+          "n": 30,
+          "mean": 0.5091795282028467,
+          "std": 0.21997625633001133,
+          "min": 4.732098698111668e-12,
+          "max": 0.8925352905227337
+        },
+        "real_region_eligible_fraction": {
+          "n": 30,
+          "mean": 0.4262242073173258,
+          "std": 0.2803112752722304,
+          "min": 0.00025283171521035597,
+          "max": 0.9451583592938733
+        }
+      },
+      {
+        "name": "p26h_stage_b_envelope_replicate::cell_4_stable_withtransit",
+        "n": 72,
+        "real_pass_count": 15,
+        "null_pass_count": 17,
+        "real_beats_null_count": 3,
+        "alignment_delta": {
+          "n": 72,
+          "mean": -0.25090080605743964,
+          "std": 0.4498908351233628,
+          "min": -0.9987969590031481,
+          "max": 0.5968193909030838
+        },
+        "flux_hessian_delta": {
+          "n": 72,
+          "mean": 0.0790753387513648,
+          "std": 0.44007135482727877,
+          "min": -0.7838172498704975,
+          "max": 0.8872871789194845
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 72,
+          "mean": 0.5615537202645922,
+          "std": 0.34816330005279816,
+          "min": 8.234415469647565e-05,
+          "max": 1.0
+        },
+        "real_flux_hessian_alignment": {
+          "n": 72,
+          "mean": 0.47624737929890465,
+          "std": 0.23404881674296085,
+          "min": 0.0,
+          "max": 0.8872871789194845
+        },
+        "real_region_eligible_fraction": {
+          "n": 72,
+          "mean": 0.40280847034804185,
+          "std": 0.2895465693926858,
+          "min": 0.0,
+          "max": 0.9436656282450675
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_4_stable",
+        "n": 30,
+        "real_pass_count": 6,
+        "null_pass_count": 10,
+        "real_beats_null_count": 2,
+        "alignment_delta": {
+          "n": 30,
+          "mean": -0.2035873687199089,
+          "std": 0.5120908127114059,
+          "min": -0.9948722593815792,
+          "max": 0.8287678276647101
+        },
+        "flux_hessian_delta": {
+          "n": 30,
+          "mean": 0.09165620083552067,
+          "std": 0.4038288503281649,
+          "min": -0.7811950952454263,
+          "max": 0.7988291223716293
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 30,
+          "mean": 0.5661571308143581,
+          "std": 0.39286519295229194,
+          "min": 5.1811263457963815e-05,
+          "max": 0.999995421754913
+        },
+        "real_flux_hessian_alignment": {
+          "n": 30,
+          "mean": 0.4869215713504099,
+          "std": 0.21799121302690358,
+          "min": 2.3429070301933787e-11,
+          "max": 0.7988291223716293
+        },
+        "real_region_eligible_fraction": {
+          "n": 30,
+          "mean": 0.43946218327155956,
+          "std": 0.2870442100233248,
+          "min": 0.0005056634304207119,
+          "max": 0.945677570093458
+        }
+      },
+      {
+        "name": "p26h_stage_a_envelope_matrix::cell_4_stable_withtransit",
+        "n": 30,
+        "real_pass_count": 6,
+        "null_pass_count": 7,
+        "real_beats_null_count": 2,
+        "alignment_delta": {
+          "n": 30,
+          "mean": -0.17452710963934834,
+          "std": 0.45196908081291975,
+          "min": -0.9942868447130725,
+          "max": 0.5968193909030838
+        },
+        "flux_hessian_delta": {
+          "n": 30,
+          "mean": 0.09667620902875035,
+          "std": 0.39138017407256104,
+          "min": -0.7838172498704975,
+          "max": 0.6802359316037504
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 30,
+          "mean": 0.5977286363494837,
+          "std": 0.342198700500104,
+          "min": 0.0004311200932584627,
+          "max": 0.9774834967188205
+        },
+        "real_flux_hessian_alignment": {
+          "n": 30,
+          "mean": 0.4865258992406618,
+          "std": 0.20517726657425225,
+          "min": 2.5873766939534714e-10,
+          "max": 0.7145701759875525
+        },
+        "real_region_eligible_fraction": {
+          "n": 30,
+          "mean": 0.45206816924126847,
+          "std": 0.27635016018822073,
+          "min": 0.0010384215991692627,
+          "max": 0.9451583592938733
+        }
+      },
+      {
+        "name": "a9_positive_screen",
+        "n": 18,
+        "real_pass_count": 1,
+        "null_pass_count": 0,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 18,
+          "mean": 0.033826293156412626,
+          "std": 0.40772144209508804,
+          "min": -0.698483592608014,
+          "max": 0.6971073672526784
+        },
+        "flux_hessian_delta": {
+          "n": 18,
+          "mean": -0.03490648203550574,
+          "std": 0.10390351855606542,
+          "min": -0.20020481850719601,
+          "max": 0.13930090227974934
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 18,
+          "mean": 0.418840694449109,
+          "std": 0.3222292211224151,
+          "min": 0.07648573980587824,
+          "max": 0.9989198768501117
+        },
+        "real_flux_hessian_alignment": {
+          "n": 18,
+          "mean": 0.3205808063326519,
+          "std": 0.09347758486419451,
+          "min": 0.2509492194994102,
+          "max": 0.5407281843356361
+        },
+        "real_region_eligible_fraction": {
+          "n": 18,
+          "mean": 0.33019484098353147,
+          "std": 0.04685529452878808,
+          "min": 0.27071428571428574,
+          "max": 0.3799084595959596
+        }
+      },
+      {
+        "name": "b17_transit_cell3_probe",
+        "n": 6,
+        "real_pass_count": 1,
+        "null_pass_count": 0,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 6,
+          "mean": 0.09972451940839895,
+          "std": 0.5114942856099199,
+          "min": -0.9578559532394533,
+          "max": 0.5937292689247113
+        },
+        "flux_hessian_delta": {
+          "n": 6,
+          "mean": 0.20515118949436348,
+          "std": 0.19129559945478233,
+          "min": 0.033118094636042705,
+          "max": 0.5533022674511242
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 6,
+          "mean": 0.8106002159007639,
+          "std": 0.345107309509439,
+          "min": 0.04214404676054667,
+          "max": 0.9961728894349768
+        },
+        "real_flux_hessian_alignment": {
+          "n": 6,
+          "mean": 0.5950582257137244,
+          "std": 0.05441386109457878,
+          "min": 0.526288566639851,
+          "max": 0.6913050310699076
+        },
+        "real_region_eligible_fraction": {
+          "n": 6,
+          "mean": 0.57433209634726,
+          "std": 0.18335931488547963,
+          "min": 0.4112403100775194,
+          "max": 0.8764360841423948
+        }
+      },
+      {
+        "name": "b21_transit_cell4_probe",
+        "n": 6,
+        "real_pass_count": 1,
+        "null_pass_count": 0,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 6,
+          "mean": 0.040947194226322314,
+          "std": 0.35244384200210166,
+          "min": -0.5386770315826979,
+          "max": 0.41675720161590746
+        },
+        "flux_hessian_delta": {
+          "n": 6,
+          "mean": 0.19325667677072603,
+          "std": 0.21113820241637216,
+          "min": -0.01741481779780757,
+          "max": 0.6128590851601462
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 6,
+          "mean": 0.8462307138504054,
+          "std": 0.19589913463172215,
+          "min": 0.4611706556116069,
+          "max": 0.9983920169075364
+        },
+        "real_flux_hessian_alignment": {
+          "n": 6,
+          "mean": 0.5714526743340607,
+          "std": 0.047332674877950905,
+          "min": 0.48023226989883006,
+          "max": 0.6232380785418935
+        },
+        "real_region_eligible_fraction": {
+          "n": 6,
+          "mean": 0.6141682709001898,
+          "std": 0.15754154367934453,
+          "min": 0.47205882352941175,
+          "max": 0.8771035598705501
+        }
+      }
+    ]
+  },
+  "top_envelope_strata_by_class": {
+    "organelle_baffle": [
+      {
+        "name": "not_envelope_matrix",
+        "n": 120,
+        "real_pass_count": 44,
+        "null_pass_count": 38,
+        "real_beats_null_count": 30,
+        "alignment_delta": {
+          "n": 120,
+          "mean": -0.2657435093657906,
+          "std": 0.442713620015794,
+          "min": -0.9971922845735737,
+          "max": 0.3526544133066233
+        },
+        "flux_hessian_delta": {
+          "n": 120,
+          "mean": 0.16276530581209397,
+          "std": 0.1942512001480777,
+          "min": -0.2456615190264796,
+          "max": 0.5058847102136124
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 120,
+          "mean": 0.604672506978188,
+          "std": 0.3422253886623565,
+          "min": 0.0028077154264262716,
+          "max": 0.998840847360981
+        },
+        "real_flux_hessian_alignment": {
+          "n": 120,
+          "mean": 0.490942856420066,
+          "std": 0.12596837626290508,
+          "min": 0.21625371653862527,
+          "max": 0.7586271539627922
+        },
+        "real_region_eligible_fraction": {
+          "n": 120,
+          "mean": 0.5202504790733957,
+          "std": 0.1356675185870923,
+          "min": 0.2361111111111111,
+          "max": 0.8355555555555556
+        }
+      },
+      {
+        "name": "E4_p21e_adaptive_homeostat_i50_counterexample",
+        "n": 67,
+        "real_pass_count": 34,
+        "null_pass_count": 12,
+        "real_beats_null_count": 13,
+        "alignment_delta": {
+          "n": 67,
+          "mean": -0.15088152227869064,
+          "std": 0.3847383983799337,
+          "min": -0.8282591990876939,
+          "max": 0.2834751585849741
+        },
+        "flux_hessian_delta": {
+          "n": 67,
+          "mean": 0.1687977187058946,
+          "std": 0.3915730284466533,
+          "min": -0.4645734615762826,
+          "max": 0.8095509222778938
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 67,
+          "mean": 0.6696642659453309,
+          "std": 0.35422644492041017,
+          "min": 0.029066455232890198,
+          "max": 0.999791776254037
+        },
+        "real_flux_hessian_alignment": {
+          "n": 67,
+          "mean": 0.5530693473166224,
+          "std": 0.14545504251504915,
+          "min": 0.23838912936908976,
+          "max": 0.8095509222778938
+        },
+        "real_region_eligible_fraction": {
+          "n": 67,
+          "mean": 0.3795613595550825,
+          "std": 0.12061034620931534,
+          "min": 0.15476190476190477,
+          "max": 0.9506100726895119
+        }
+      },
+      {
+        "name": "E2_adaptive_i3_homeostat_off",
+        "n": 67,
+        "real_pass_count": 28,
+        "null_pass_count": 7,
+        "real_beats_null_count": 9,
+        "alignment_delta": {
+          "n": 67,
+          "mean": -0.08023681474734246,
+          "std": 0.2095032870460288,
+          "min": -0.9941788396606809,
+          "max": 0.3527042267578624
+        },
+        "flux_hessian_delta": {
+          "n": 67,
+          "mean": 0.4061955569095199,
+          "std": 0.31085040188402613,
+          "min": -0.6837692454241487,
+          "max": 0.9102276994778499
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 67,
+          "mean": 0.8201650836801455,
+          "std": 0.15187496423243413,
+          "min": 0.001725764716631005,
+          "max": 0.9992643484933145
+        },
+        "real_flux_hessian_alignment": {
+          "n": 67,
+          "mean": 0.5899762413981778,
+          "std": 0.1881799194185967,
+          "min": 1.2582261012614615e-08,
+          "max": 0.9102276994778499
+        },
+        "real_region_eligible_fraction": {
+          "n": 67,
+          "mean": 0.12949831217459198,
+          "std": 0.0379977142253651,
+          "min": 0.0010384215991692627,
+          "max": 0.22976190476190475
+        }
+      },
+      {
+        "name": "E0_p26g_fixed_baseline",
+        "n": 67,
+        "real_pass_count": 13,
+        "null_pass_count": 11,
+        "real_beats_null_count": 8,
+        "alignment_delta": {
+          "n": 67,
+          "mean": -0.22930714409310166,
+          "std": 0.5270585150499754,
+          "min": -0.9892578816295481,
+          "max": 0.9325366773652387
+        },
+        "flux_hessian_delta": {
+          "n": 67,
+          "mean": 0.15992785528445036,
+          "std": 0.20157448239196465,
+          "min": -0.1914806813876186,
+          "max": 0.4765866789596499
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 67,
+          "mean": 0.5389060401299378,
+          "std": 0.30969669483634066,
+          "min": 0.005741557279079084,
+          "max": 0.9997943016469361
+        },
+        "real_flux_hessian_alignment": {
+          "n": 67,
+          "mean": 0.46802999739857537,
+          "std": 0.15353814005152883,
+          "min": 0.13291332825732938,
+          "max": 0.7561953346590309
+        },
+        "real_region_eligible_fraction": {
+          "n": 67,
+          "mean": 0.5424873602217026,
+          "std": 0.1541451929780952,
+          "min": 0.2916666666666667,
+          "max": 0.8833333333333333
+        }
+      },
+      {
+        "name": "E3_fixed_domain_homeostat_on",
+        "n": 31,
+        "real_pass_count": 7,
+        "null_pass_count": 5,
+        "real_beats_null_count": 5,
+        "alignment_delta": {
+          "n": 31,
+          "mean": -0.24428536172955337,
+          "std": 0.5022039659537522,
+          "min": -0.9887217253347309,
+          "max": 0.9274829281262698
+        },
+        "flux_hessian_delta": {
+          "n": 31,
+          "mean": 0.17278979138748615,
+          "std": 0.19569159826488028,
+          "min": -0.20028438003105342,
+          "max": 0.4765866789596499
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 31,
+          "mean": 0.5339537898543366,
+          "std": 0.3026612762560631,
+          "min": 0.0009374134418493676,
+          "max": 0.9997587158083192
+        },
+        "real_flux_hessian_alignment": {
+          "n": 31,
+          "mean": 0.47973180188459885,
+          "std": 0.14621431957705097,
+          "min": 0.13448211998484735,
+          "max": 0.7553082893624055
+        },
+        "real_region_eligible_fraction": {
+          "n": 31,
+          "mean": 0.5324584695778546,
+          "std": 0.15729717248151123,
+          "min": 0.2916666666666667,
+          "max": 0.8444444444444444
+        }
+      },
+      {
+        "name": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+        "n": 67,
+        "real_pass_count": 25,
+        "null_pass_count": 12,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 67,
+          "mean": -0.06108815459988412,
+          "std": 0.35669521324356124,
+          "min": -0.9950479464150904,
+          "max": 0.7822335687716943
+        },
+        "flux_hessian_delta": {
+          "n": 67,
+          "mean": 0.29371364406489503,
+          "std": 0.40418419373029774,
+          "min": -0.7062979331508601,
+          "max": 0.9074009352826095
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 67,
+          "mean": 0.792648366455399,
+          "std": 0.19435767234898182,
+          "min": 0.00043721750217485503,
+          "max": 0.9998010697041207
+        },
+        "real_flux_hessian_alignment": {
+          "n": 67,
+          "mean": 0.5001879174205395,
+          "std": 0.18034397127210092,
+          "min": 1.2932379542609932e-10,
+          "max": 0.9074009352826095
+        },
+        "real_region_eligible_fraction": {
+          "n": 67,
+          "mean": 0.11598829054889873,
+          "std": 0.042390208915619246,
+          "min": 0.0010384215991692627,
+          "max": 0.22023809523809523
+        }
+      }
+    ],
+    "valley_corridor": [
+      {
+        "name": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+        "n": 25,
+        "real_pass_count": 11,
+        "null_pass_count": 0,
+        "real_beats_null_count": 4,
+        "alignment_delta": {
+          "n": 25,
+          "mean": -0.23664988112828206,
+          "std": 0.3994673217065482,
+          "min": -0.8436787287344234,
+          "max": 0.5074885755962109
+        },
+        "flux_hessian_delta": {
+          "n": 25,
+          "mean": 0.5064250625657734,
+          "std": 0.12718053218817524,
+          "min": 0.2585456621434925,
+          "max": 0.7210102053255191
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 25,
+          "mean": 0.6537871511414092,
+          "std": 0.2647732685114613,
+          "min": 0.15632127126557657,
+          "max": 0.9490883600623916
+        },
+        "real_flux_hessian_alignment": {
+          "n": 25,
+          "mean": 0.5304273216324605,
+          "std": 0.13796647449832583,
+          "min": 0.2585456621434925,
+          "max": 0.7210102053255191
+        },
+        "real_region_eligible_fraction": {
+          "n": 25,
+          "mean": 0.3890089607973791,
+          "std": 0.16055593630237702,
+          "min": 0.14511494252873564,
+          "max": 0.5729166666666666
+        }
+      },
+      {
+        "name": "E2_adaptive_i3_homeostat_off",
+        "n": 25,
+        "real_pass_count": 4,
+        "null_pass_count": 0,
+        "real_beats_null_count": 4,
+        "alignment_delta": {
+          "n": 25,
+          "mean": -0.37416968675808776,
+          "std": 0.4014740311379601,
+          "min": -0.9730960657361616,
+          "max": 0.3559861923428469
+        },
+        "flux_hessian_delta": {
+          "n": 25,
+          "mean": 0.4743191701883462,
+          "std": 0.1435318029860272,
+          "min": 0.23072355971516703,
+          "max": 0.7526103249156714
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 25,
+          "mean": 0.5112115067419643,
+          "std": 0.2577491576438857,
+          "min": 0.026903934263838386,
+          "max": 0.8535765794585124
+        },
+        "real_flux_hessian_alignment": {
+          "n": 25,
+          "mean": 0.5252692593558674,
+          "std": 0.14397196120401262,
+          "min": 0.23072355971516703,
+          "max": 0.7869219739394847
+        },
+        "real_region_eligible_fraction": {
+          "n": 25,
+          "mean": 0.40185296240768503,
+          "std": 0.18043543673190623,
+          "min": 0.15660919540229884,
+          "max": 0.6231884057971014
+        }
+      },
+      {
+        "name": "E4_p21e_adaptive_homeostat_i50_counterexample",
+        "n": 25,
+        "real_pass_count": 8,
+        "null_pass_count": 5,
+        "real_beats_null_count": 3,
+        "alignment_delta": {
+          "n": 25,
+          "mean": -0.4396229579575293,
+          "std": 0.3876545677174168,
+          "min": -0.9501577097143847,
+          "max": 0.24350160187225867
+        },
+        "flux_hessian_delta": {
+          "n": 25,
+          "mean": 0.25594423331692523,
+          "std": 0.32983390643154076,
+          "min": -0.40369107328095616,
+          "max": 0.5402215753383041
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 25,
+          "mean": 0.4741349271371065,
+          "std": 0.32174556239686897,
+          "min": 0.011632623278180598,
+          "max": 0.9386122564585155
+        },
+        "real_flux_hessian_alignment": {
+          "n": 25,
+          "mean": 0.44949722990737717,
+          "std": 0.07847004869966286,
+          "min": 0.31361586503175615,
+          "max": 0.5613340756357051
+        },
+        "real_region_eligible_fraction": {
+          "n": 25,
+          "mean": 0.43521833527680603,
+          "std": 0.040344714152671594,
+          "min": 0.34782608695652173,
+          "max": 0.514367816091954
+        }
+      },
+      {
+        "name": "not_envelope_matrix",
+        "n": 104,
+        "real_pass_count": 12,
+        "null_pass_count": 13,
+        "real_beats_null_count": 2,
+        "alignment_delta": {
+          "n": 104,
+          "mean": -0.08647136389896246,
+          "std": 0.45316820696385934,
+          "min": -0.823258929984785,
+          "max": 0.8027211521192851
+        },
+        "flux_hessian_delta": {
+          "n": 104,
+          "mean": 0.11390830375257455,
+          "std": 0.13671581020569404,
+          "min": -0.3082329868074558,
+          "max": 0.6358967514486836
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 104,
+          "mean": 0.47514808517779333,
+          "std": 0.33518100735978446,
+          "min": 0.0001372013736540001,
+          "max": 0.9990211226476547
+        },
+        "real_flux_hessian_alignment": {
+          "n": 104,
+          "mean": 0.4165821846951314,
+          "std": 0.12979913747542282,
+          "min": 0.1904430785973184,
+          "max": 0.6493743524840829
+        },
+        "real_region_eligible_fraction": {
+          "n": 104,
+          "mean": 0.47854423400382434,
+          "std": 0.06394608115218876,
+          "min": 0.25555555555555554,
+          "max": 0.6644927536231884
+        }
+      },
+      {
+        "name": "E0_p26g_fixed_baseline",
+        "n": 25,
+        "real_pass_count": 5,
+        "null_pass_count": 7,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 25,
+          "mean": -0.29974519041381686,
+          "std": 0.20738040028587504,
+          "min": -0.6975083916974587,
+          "max": -0.006479928471627927
+        },
+        "flux_hessian_delta": {
+          "n": 25,
+          "mean": 0.21341505535125296,
+          "std": 0.2736057938023487,
+          "min": -0.3069611559229134,
+          "max": 0.6520280077018384
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 25,
+          "mean": 0.5601693616316546,
+          "std": 0.2612406170034504,
+          "min": 0.16070832779485594,
+          "max": 0.9836925326030879
+        },
+        "real_flux_hessian_alignment": {
+          "n": 25,
+          "mean": 0.47712519183287183,
+          "std": 0.12750541366993154,
+          "min": 0.2543116629132181,
+          "max": 0.6526735409154251
+        },
+        "real_region_eligible_fraction": {
+          "n": 25,
+          "mean": 0.454870918707313,
+          "std": 0.07424241676129459,
+          "min": 0.296875,
+          "max": 0.5471014492753623
+        }
+      },
+      {
+        "name": "E3_fixed_domain_homeostat_on",
+        "n": 10,
+        "real_pass_count": 2,
+        "null_pass_count": 3,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 10,
+          "mean": -0.34594947361497613,
+          "std": 0.22291205391734675,
+          "min": -0.6975083916974587,
+          "max": -0.006479928471627927
+        },
+        "flux_hessian_delta": {
+          "n": 10,
+          "mean": 0.19389682364905472,
+          "std": 0.2677963415000898,
+          "min": -0.3069611559229134,
+          "max": 0.6520280077018384
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 10,
+          "mean": 0.5148790546705506,
+          "std": 0.26929839444327663,
+          "min": 0.1625238640911611,
+          "max": 0.9836925326030879
+        },
+        "real_flux_hessian_alignment": {
+          "n": 10,
+          "mean": 0.44865198056185057,
+          "std": 0.13706000001899954,
+          "min": 0.26959987317096956,
+          "max": 0.6525083466346244
+        },
+        "real_region_eligible_fraction": {
+          "n": 10,
+          "mean": 0.4647367288577933,
+          "std": 0.06714727591608274,
+          "min": 0.3125,
+          "max": 0.5471014492753623
+        }
+      }
+    ],
+    "membrane_boundary": [
+      {
+        "name": "not_envelope_matrix",
+        "n": 300,
+        "real_pass_count": 31,
+        "null_pass_count": 6,
+        "real_beats_null_count": 31,
+        "alignment_delta": {
+          "n": 300,
+          "mean": 0.03472426045291257,
+          "std": 0.46377765419939343,
+          "min": -0.987923910504436,
+          "max": 0.9040701417590928
+        },
+        "flux_hessian_delta": {
+          "n": 300,
+          "mean": 0.10173181324547861,
+          "std": 0.16113523260381873,
+          "min": -0.3801710835285556,
+          "max": 0.6128590851601462
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 300,
+          "mean": 0.67684756579483,
+          "std": 0.3185384855968926,
+          "min": 0.012076089495564102,
+          "max": 0.9999999999999705
+        },
+        "real_flux_hessian_alignment": {
+          "n": 300,
+          "mean": 0.5150751865997778,
+          "std": 0.10033951666914966,
+          "min": 0.2438692264827136,
+          "max": 0.6913050310699076
+        },
+        "real_region_eligible_fraction": {
+          "n": 300,
+          "mean": 0.5595102935789161,
+          "std": 0.21405603273709786,
+          "min": 0.1180531975099038,
+          "max": 0.9001618122977346
+        }
+      },
+      {
+        "name": "E0_p26g_fixed_baseline",
+        "n": 75,
+        "real_pass_count": 13,
+        "null_pass_count": 12,
+        "real_beats_null_count": 13,
+        "alignment_delta": {
+          "n": 75,
+          "mean": 0.014191827284292653,
+          "std": 0.4915362021419636,
+          "min": -0.986889379538457,
+          "max": 0.9573246484997042
+        },
+        "flux_hessian_delta": {
+          "n": 75,
+          "mean": 0.15071136635561827,
+          "std": 0.17184444303851024,
+          "min": -0.0601979198210254,
+          "max": 0.5628411626781352
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 75,
+          "mean": 0.6516402012199831,
+          "std": 0.3143860315148574,
+          "min": 0.002528384037509268,
+          "max": 0.9983004080132026
+        },
+        "real_flux_hessian_alignment": {
+          "n": 75,
+          "mean": 0.5403396254636578,
+          "std": 0.05855567132872942,
+          "min": 0.43566912311076045,
+          "max": 0.6627042910415145
+        },
+        "real_region_eligible_fraction": {
+          "n": 75,
+          "mean": 0.6184088731750581,
+          "std": 0.17848891983800694,
+          "min": 0.40406976744186046,
+          "max": 0.8995246763754046
+        }
+      },
+      {
+        "name": "E3_fixed_domain_homeostat_on",
+        "n": 31,
+        "real_pass_count": 7,
+        "null_pass_count": 6,
+        "real_beats_null_count": 7,
+        "alignment_delta": {
+          "n": 31,
+          "mean": 0.05900102237269132,
+          "std": 0.5002753448347106,
+          "min": -0.8653629724975378,
+          "max": 0.9161256912547646
+        },
+        "flux_hessian_delta": {
+          "n": 31,
+          "mean": 0.1603030967652284,
+          "std": 0.16759131106419045,
+          "min": -0.0601979198210254,
+          "max": 0.5628411626781352
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 31,
+          "mean": 0.6423473909016657,
+          "std": 0.31887554462858025,
+          "min": 0.09522337760734811,
+          "max": 0.9984469365920177
+        },
+        "real_flux_hessian_alignment": {
+          "n": 31,
+          "mean": 0.532940107407442,
+          "std": 0.061259467271089836,
+          "min": 0.43122337916674125,
+          "max": 0.6627042910415145
+        },
+        "real_region_eligible_fraction": {
+          "n": 31,
+          "mean": 0.6141555382314366,
+          "std": 0.1752758828157626,
+          "min": 0.41569767441860467,
+          "max": 0.8995246763754046
+        }
+      },
+      {
+        "name": "E4_p21e_adaptive_homeostat_i50_counterexample",
+        "n": 75,
+        "real_pass_count": 5,
+        "null_pass_count": 18,
+        "real_beats_null_count": 4,
+        "alignment_delta": {
+          "n": 75,
+          "mean": -0.2027630096536461,
+          "std": 0.44198915051010385,
+          "min": -0.8979346461796792,
+          "max": 0.8287678276647101
+        },
+        "flux_hessian_delta": {
+          "n": 75,
+          "mean": 0.05548529634249207,
+          "std": 0.16526155871853593,
+          "min": -0.10776235570643378,
+          "max": 0.49176110544694246
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 75,
+          "mean": 0.49187996609994117,
+          "std": 0.3293208388615005,
+          "min": 0.002458495195354349,
+          "max": 0.9975354801663072
+        },
+        "real_flux_hessian_alignment": {
+          "n": 75,
+          "mean": 0.5039812880660631,
+          "std": 0.0471905140177414,
+          "min": 0.3582958202961145,
+          "max": 0.6302140159877859
+        },
+        "real_region_eligible_fraction": {
+          "n": 75,
+          "mean": 0.6733271101651174,
+          "std": 0.21634006643661496,
+          "min": 0.43023255813953487,
+          "max": 0.9586872977346278
+        }
+      },
+      {
+        "name": "E2_adaptive_i3_homeostat_off",
+        "n": 75,
+        "real_pass_count": 27,
+        "null_pass_count": 33,
+        "real_beats_null_count": 2,
+        "alignment_delta": {
+          "n": 75,
+          "mean": -0.43320290390550714,
+          "std": 0.44839087469926064,
+          "min": -0.9997473327655135,
+          "max": 0.15109375640317413
+        },
+        "flux_hessian_delta": {
+          "n": 75,
+          "mean": -0.020227275795138836,
+          "std": 0.6218848698522906,
+          "min": -0.8189791180905561,
+          "max": 0.8925352905227337
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 75,
+          "mean": 0.5225047584032606,
+          "std": 0.4189721855353034,
+          "min": 0.00010822211700498354,
+          "max": 1.0
+        },
+        "real_flux_hessian_alignment": {
+          "n": 75,
+          "mean": 0.4287339646030491,
+          "std": 0.3494801457651313,
+          "min": 0.0,
+          "max": 0.8925352905227337
+        },
+        "real_region_eligible_fraction": {
+          "n": 75,
+          "mean": 0.150403712477991,
+          "std": 0.1461500130406192,
+          "min": 0.0,
+          "max": 0.419973544973545
+        }
+      },
+      {
+        "name": "E1_p21e_dt_drop_adaptive_homeostat_i3",
+        "n": 75,
+        "real_pass_count": 20,
+        "null_pass_count": 26,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 75,
+          "mean": -0.29189873315389164,
+          "std": 0.3726726960233885,
+          "min": -0.998422125346947,
+          "max": 0.11007288807900673
+        },
+        "flux_hessian_delta": {
+          "n": 75,
+          "mean": -0.01970476355754367,
+          "std": 0.5560378649001756,
+          "min": -0.7811950952454263,
+          "max": 0.8872871789194845
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 75,
+          "mean": 0.6315190974000309,
+          "std": 0.4041129981470371,
+          "min": 5.1811263457963815e-05,
+          "max": 1.0
+        },
+        "real_flux_hessian_alignment": {
+          "n": 75,
+          "mean": 0.3937960261277799,
+          "std": 0.31996344566341645,
+          "min": 0.0,
+          "max": 0.8872871789194845
+        },
+        "real_region_eligible_fraction": {
+          "n": 75,
+          "mean": 0.15602854097714247,
+          "std": 0.16219180880275308,
+          "min": 0.0,
+          "max": 0.47200176366843033
+        }
+      }
+    ]
+  },
+  "top_region_id_strata_by_class": {
+    "organelle_baffle": [
+      {
+        "name": "east_organelle_pressure_baffle",
+        "n": 69,
+        "real_pass_count": 57,
+        "null_pass_count": 0,
+        "real_beats_null_count": 27,
+        "alignment_delta": {
+          "n": 69,
+          "mean": 0.08888212733256305,
+          "std": 0.11402978901945905,
+          "min": -0.15026271068168406,
+          "max": 0.2787266706198167
+        },
+        "flux_hessian_delta": {
+          "n": 69,
+          "mean": 0.3148927564558231,
+          "std": 0.34235317147485805,
+          "min": -0.12410610063642774,
+          "max": 0.9102276994778499
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 69,
+          "mean": 0.8889678497196875,
+          "std": 0.10355432326020633,
+          "min": 0.5665172594856127,
+          "max": 0.9998010697041207
+        },
+        "real_flux_hessian_alignment": {
+          "n": 69,
+          "mean": 0.6386367491011592,
+          "std": 0.12790228441461343,
+          "min": 0.39200076995563055,
+          "max": 0.9102276994778499
+        },
+        "real_region_eligible_fraction": {
+          "n": 69,
+          "mean": 0.3186231884057971,
+          "std": 0.11282272474132658,
+          "min": 0.11071428571428571,
+          "max": 0.513095238095238
+        }
+      },
+      {
+        "name": "east_organelle_internal_damping_pocket",
+        "n": 69,
+        "real_pass_count": 32,
+        "null_pass_count": 0,
+        "real_beats_null_count": 25,
+        "alignment_delta": {
+          "n": 69,
+          "mean": -0.12347465421332904,
+          "std": 0.3348527303927449,
+          "min": -0.9837369674025942,
+          "max": 0.264406612940545
+        },
+        "flux_hessian_delta": {
+          "n": 69,
+          "mean": 0.3586964602921611,
+          "std": 0.22059830521361748,
+          "min": -0.09282836292826979,
+          "max": 0.818297700971902
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 69,
+          "mean": 0.6644308991184701,
+          "std": 0.33078072950060583,
+          "min": 0.0009374134418493676,
+          "max": 0.985461769507374
+        },
+        "real_flux_hessian_alignment": {
+          "n": 69,
+          "mean": 0.5697762095562234,
+          "std": 0.16555226871413084,
+          "min": 0.04528499185892998,
+          "max": 0.818297700971902
+        },
+        "real_region_eligible_fraction": {
+          "n": 69,
+          "mean": 0.29495437466451957,
+          "std": 0.15949980711963407,
+          "min": 0.032407407407407406,
+          "max": 0.575925925925926
+        }
+      },
+      {
+        "name": "west_organelle_pressure_baffle",
+        "n": 69,
+        "real_pass_count": 14,
+        "null_pass_count": 41,
+        "real_beats_null_count": 7,
+        "alignment_delta": {
+          "n": 69,
+          "mean": 0.08393676501429928,
+          "std": 0.3690357095193076,
+          "min": -0.8282591990876939,
+          "max": 0.9325366773652387
+        },
+        "flux_hessian_delta": {
+          "n": 69,
+          "mean": -0.013668565955190514,
+          "std": 0.1509754398433486,
+          "min": -0.3412627602693179,
+          "max": 0.2580693626172305
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 69,
+          "mean": 0.7909717406470888,
+          "std": 0.23308800823950357,
+          "min": 0.029066455232890198,
+          "max": 0.9997943016469361
+        },
+        "real_flux_hessian_alignment": {
+          "n": 69,
+          "mean": 0.5391658539718327,
+          "std": 0.08371630478775058,
+          "min": 0.3501336319650663,
+          "max": 0.734948001235507
+        },
+        "real_region_eligible_fraction": {
+          "n": 69,
+          "mean": 0.4216090672612412,
+          "std": 0.23091951786637097,
+          "min": 0.1,
+          "max": 0.7115384615384616
+        }
+      },
+      {
+        "name": "west_organelle_internal_damping_pocket",
+        "n": 69,
+        "real_pass_count": 25,
+        "null_pass_count": 42,
+        "real_beats_null_count": 6,
+        "alignment_delta": {
+          "n": 69,
+          "mean": -0.07994579728615503,
+          "std": 0.41331369895672243,
+          "min": -0.6913775324013995,
+          "max": 0.7822335687716943
+        },
+        "flux_hessian_delta": {
+          "n": 69,
+          "mean": -0.12702645135871035,
+          "std": 0.17139769438089855,
+          "min": -0.4645734615762826,
+          "max": 0.30126469995635274
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 69,
+          "mean": 0.6911357974354833,
+          "std": 0.21498581031347191,
+          "min": 0.17254351215628377,
+          "max": 0.8993997710805817
+        },
+        "real_flux_hessian_alignment": {
+          "n": 69,
+          "mean": 0.5084078666496381,
+          "std": 0.11452076719597296,
+          "min": 0.23838912936908976,
+          "max": 0.8002164495226027
+        },
+        "real_region_eligible_fraction": {
+          "n": 69,
+          "mean": 0.4911433172302737,
+          "std": 0.2797115280999882,
+          "min": 0.10555555555555556,
+          "max": 0.8833333333333333
+        }
+      },
+      {
+        "name": "south_organelle_internal_damping_pocket",
+        "n": 69,
+        "real_pass_count": 19,
+        "null_pass_count": 0,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 69,
+          "mean": -0.5009860366123924,
+          "std": 0.3472517824366688,
+          "min": -0.9971922845735737,
+          "max": -0.003899668629480879
+        },
+        "flux_hessian_delta": {
+          "n": 69,
+          "mean": 0.40333269995451804,
+          "std": 0.20306947021399602,
+          "min": 0.13291332825732938,
+          "max": 0.8095509222778938
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 69,
+          "mean": 0.4990139633876077,
+          "std": 0.3472517824366688,
+          "min": 0.0028077154264262716,
+          "max": 0.9961003313705191
+        },
+        "real_flux_hessian_alignment": {
+          "n": 69,
+          "mean": 0.40333269995451804,
+          "std": 0.20306947021399602,
+          "min": 0.13291332825732938,
+          "max": 0.8095509222778938
+        },
+        "real_region_eligible_fraction": {
+          "n": 69,
+          "mean": 0.353743961352657,
+          "std": 0.20407033245513637,
+          "min": 0.07142857142857142,
+          "max": 0.6892857142857143
+        }
+      },
+      {
+        "name": "south_organelle_pressure_baffle",
+        "n": 69,
+        "real_pass_count": 4,
+        "null_pass_count": 0,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 69,
+          "mean": -0.5331188766532889,
+          "std": 0.31501016521752345,
+          "min": -0.9964053710136678,
+          "max": -0.08231817184159618
+        },
+        "flux_hessian_delta": {
+          "n": 69,
+          "mean": 0.43751140942361183,
+          "std": 0.08476210292877229,
+          "min": 0.3134308075019797,
+          "max": 0.6371691881572673
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 69,
+          "mean": 0.46688112334671106,
+          "std": 0.31501016521752345,
+          "min": 0.0035946289863322822,
+          "max": 0.9176818281584038
+        },
+        "real_flux_hessian_alignment": {
+          "n": 69,
+          "mean": 0.43751140942361183,
+          "std": 0.08476210292877229,
+          "min": 0.3134308075019797,
+          "max": 0.6371691881572673
+        },
+        "real_region_eligible_fraction": {
+          "n": 69,
+          "mean": 0.3604296066252588,
+          "std": 0.17515034728533943,
+          "min": 0.07291666666666667,
+          "max": 0.5895833333333333
+        }
+      },
+      {
+        "name": "organelle_baffle_outer_pressure_compliance_sheath",
+        "n": 5,
+        "real_pass_count": 0,
+        "null_pass_count": 2,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 5,
+          "mean": -0.18774686676447766,
+          "std": 0.7445742480439442,
+          "min": -0.9950479464150904,
+          "max": 0.66687687700914
+        },
+        "flux_hessian_delta": {
+          "n": 5,
+          "mean": -0.1962186309880888,
+          "std": 0.40873586809716217,
+          "min": -0.7062979331508601,
+          "max": 0.1671018388325055
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 5,
+          "mean": 0.40985704135862705,
+          "std": 0.34958649581777096,
+          "min": 0.00043721750217485503,
+          "max": 0.7772961995258197
+        },
+        "real_flux_hessian_alignment": {
+          "n": 5,
+          "mean": 0.3116317896541899,
+          "std": 0.2544625127880657,
+          "min": 1.2932379542609932e-10,
+          "max": 0.5220096324678029
+        },
+        "real_region_eligible_fraction": {
+          "n": 5,
+          "mean": 0.5132788161993769,
+          "std": 0.42152374986578,
+          "min": 0.0010384215991692627,
+          "max": 0.9506100726895119
+        }
+      }
+    ],
+    "valley_corridor": [
+      {
+        "name": "subthreshold_branch_hub_to_west_organelle",
+        "n": 32,
+        "real_pass_count": 25,
+        "null_pass_count": 22,
+        "real_beats_null_count": 8,
+        "alignment_delta": {
+          "n": 32,
+          "mean": -0.03822157773030319,
+          "std": 0.389023947806069,
+          "min": -0.9501577097143847,
+          "max": 0.5074885755962109
+        },
+        "flux_hessian_delta": {
+          "n": 32,
+          "mean": 0.029235213624683464,
+          "std": 0.3065456072824194,
+          "min": -0.40369107328095616,
+          "max": 0.579688956705928
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 32,
+          "mean": 0.7769786579654068,
+          "std": 0.3096597713151442,
+          "min": 0.011632623278180598,
+          "max": 0.9836925326030879
+        },
+        "real_flux_hessian_alignment": {
+          "n": 32,
+          "mean": 0.572178922515774,
+          "std": 0.09196071311456748,
+          "min": 0.3876045880191336,
+          "max": 0.7869219739394847
+        },
+        "real_region_eligible_fraction": {
+          "n": 32,
+          "mean": 0.49452227011494254,
+          "std": 0.0348919047013284,
+          "min": 0.4166666666666667,
+          "max": 0.5471264367816092
+        }
+      },
+      {
+        "name": "subthreshold_branch_hub_to_east_organelle",
+        "n": 32,
+        "real_pass_count": 7,
+        "null_pass_count": 6,
+        "real_beats_null_count": 2,
+        "alignment_delta": {
+          "n": 32,
+          "mean": -0.26980208557994,
+          "std": 0.20600183693483806,
+          "min": -0.8046278618239269,
+          "max": 0.18045156219507552
+        },
+        "flux_hessian_delta": {
+          "n": 32,
+          "mean": 0.19410541409785226,
+          "std": 0.3124165669062332,
+          "min": -0.3082329868074558,
+          "max": 0.7210102053255191
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 32,
+          "mean": 0.5956326590916502,
+          "std": 0.19247882595054688,
+          "min": 0.19537213817607313,
+          "max": 0.9466730294960288
+        },
+        "real_flux_hessian_alignment": {
+          "n": 32,
+          "mean": 0.5227665599884042,
+          "std": 0.08394851438941488,
+          "min": 0.23072355971516703,
+          "max": 0.7210102053255191
+        },
+        "real_region_eligible_fraction": {
+          "n": 32,
+          "mean": 0.5326992753623189,
+          "std": 0.07821530435153731,
+          "min": 0.34782608695652173,
+          "max": 0.6644927536231884
+        }
+      },
+      {
+        "name": "subthreshold_channel_east_to_south_organelle",
+        "n": 64,
+        "real_pass_count": 4,
+        "null_pass_count": 0,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 64,
+          "mean": -0.5214166292689688,
+          "std": 0.2549707760433472,
+          "min": -0.9730960657361616,
+          "max": 0.24350160187225867
+        },
+        "flux_hessian_delta": {
+          "n": 64,
+          "mean": 0.3624518834207278,
+          "std": 0.16155993301194324,
+          "min": -0.011630549701142412,
+          "max": 0.7526103249156714
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 64,
+          "mean": 0.3270819738530506,
+          "std": 0.2336010292804501,
+          "min": 0.026903934263838386,
+          "max": 0.851793201383669
+        },
+        "real_flux_hessian_alignment": {
+          "n": 64,
+          "mean": 0.37161758813258877,
+          "std": 0.14867519432986961,
+          "min": 0.1904430785973184,
+          "max": 0.7526103249156714
+        },
+        "real_region_eligible_fraction": {
+          "n": 64,
+          "mean": 0.37181982359514687,
+          "std": 0.12478935358212284,
+          "min": 0.14511494252873564,
+          "max": 0.5055555555555555
+        }
+      },
+      {
+        "name": "central_soft_separatrix",
+        "n": 18,
+        "real_pass_count": 1,
+        "null_pass_count": 0,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 18,
+          "mean": 0.33395372063142814,
+          "std": 0.3264640631823768,
+          "min": -0.16582421723224025,
+          "max": 0.8027211521192851
+        },
+        "flux_hessian_delta": {
+          "n": 18,
+          "mean": 0.14961526667772032,
+          "std": 0.041796077332793745,
+          "min": 0.05995045641010105,
+          "max": 0.22920156291181354
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 18,
+          "mean": 0.5172578575279911,
+          "std": 0.33462230345654415,
+          "min": 0.0012256173747010324,
+          "max": 0.9990211226476547
+        },
+        "real_flux_hessian_alignment": {
+          "n": 18,
+          "mean": 0.4555758392522579,
+          "std": 0.0439607307136734,
+          "min": 0.3745873353987213,
+          "max": 0.5388845245053037
+        },
+        "real_region_eligible_fraction": {
+          "n": 18,
+          "mean": 0.46612807114044735,
+          "std": 0.03035613016125805,
+          "min": 0.41901815181518154,
+          "max": 0.5198844884488449
+        }
+      },
+      {
+        "name": "upper_relief_band",
+        "n": 18,
+        "real_pass_count": 1,
+        "null_pass_count": 0,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 18,
+          "mean": 0.0676650048510617,
+          "std": 0.33536376547287877,
+          "min": -0.491054806612104,
+          "max": 0.5207634497707588
+        },
+        "flux_hessian_delta": {
+          "n": 18,
+          "mean": 0.06869086234240744,
+          "std": 0.0568757037606047,
+          "min": -0.05895571200927141,
+          "max": 0.1535789228983782
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 18,
+          "mean": 0.5391395637120946,
+          "std": 0.3490670246598665,
+          "min": 0.016459083108548822,
+          "max": 0.9962633500875294
+        },
+        "real_flux_hessian_alignment": {
+          "n": 18,
+          "mean": 0.49079923029376027,
+          "std": 0.05553178084436803,
+          "min": 0.3691882328626615,
+          "max": 0.5823657739192561
+        },
+        "real_region_eligible_fraction": {
+          "n": 18,
+          "mean": 0.5121135598408325,
+          "std": 0.015153217495027078,
+          "min": 0.4891184573002755,
+          "max": 0.5331267217630854
+        }
+      },
+      {
+        "name": "subthreshold_branch_hub_to_south_organelle",
+        "n": 32,
+        "real_pass_count": 4,
+        "null_pass_count": 0,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 32,
+          "mean": -0.4683067158571035,
+          "std": 0.23403766273935458,
+          "min": -0.823258929984785,
+          "max": -0.12684216125057057
+        },
+        "flux_hessian_delta": {
+          "n": 32,
+          "mean": 0.40094440556804395,
+          "std": 0.17736675568289584,
+          "min": -0.05677161166207079,
+          "max": 0.7073869161367782
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 32,
+          "mean": 0.5272735806677379,
+          "std": 0.23604310023308658,
+          "min": 0.17517361209791618,
+          "max": 0.8731578387494294
+        },
+        "real_flux_hessian_alignment": {
+          "n": 32,
+          "mean": 0.4317749009882861,
+          "std": 0.15611583896424544,
+          "min": 0.24213738034411253,
+          "max": 0.7073869161367782
+        },
+        "real_region_eligible_fraction": {
+          "n": 32,
+          "mean": 0.4174348958333333,
+          "std": 0.09375680745844596,
+          "min": 0.25555555555555554,
+          "max": 0.5833333333333334
+        }
+      },
+      {
+        "name": "lower_relief_band",
+        "n": 18,
+        "real_pass_count": 0,
+        "null_pass_count": 0,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 18,
+          "mean": 0.2653827699888627,
+          "std": 0.36886848865347127,
+          "min": -0.2298660808360065,
+          "max": 0.7635726937963553
+        },
+        "flux_hessian_delta": {
+          "n": 18,
+          "mean": 0.16302599642935084,
+          "std": 0.05824322104890545,
+          "min": 0.04862556107381849,
+          "max": 0.28673630408127954
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 18,
+          "mean": 0.48900269085495324,
+          "std": 0.3671733616519251,
+          "min": 0.0001372013736540001,
+          "max": 0.9938778109073378
+        },
+        "real_flux_hessian_alignment": {
+          "n": 18,
+          "mean": 0.4275396065585408,
+          "std": 0.05812541045302135,
+          "min": 0.3138232912871524,
+          "max": 0.5523760263845096
+        },
+        "real_region_eligible_fraction": {
+          "n": 18,
+          "mean": 0.48921793694520965,
+          "std": 0.021810669094416382,
+          "min": 0.4455234159779614,
+          "max": 0.528168044077135
+        }
+      }
+    ],
+    "membrane_boundary": [
+      {
+        "name": "east_organelle_moderate_membrane",
+        "n": 69,
+        "real_pass_count": 55,
+        "null_pass_count": 25,
+        "real_beats_null_count": 36,
+        "alignment_delta": {
+          "n": 69,
+          "mean": 0.16995516734470167,
+          "std": 0.17354687672605798,
+          "min": -0.2535075882276496,
+          "max": 0.4052405586612835
+        },
+        "flux_hessian_delta": {
+          "n": 69,
+          "mean": 0.34375653086932356,
+          "std": 0.2894339500305439,
+          "min": -0.060628464496534196,
+          "max": 0.8925352905227337
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 69,
+          "mean": 0.9631701889975552,
+          "std": 0.045389441888394284,
+          "min": 0.7464924117723504,
+          "max": 0.9999842532621375
+        },
+        "real_flux_hessian_alignment": {
+          "n": 69,
+          "mean": 0.6403506751064058,
+          "std": 0.09658411305731802,
+          "min": 0.4546172325476071,
+          "max": 0.8925352905227337
+        },
+        "real_region_eligible_fraction": {
+          "n": 69,
+          "mean": 0.44549207954162456,
+          "std": 0.11080454600936117,
+          "min": 0.22093023255813954,
+          "max": 0.5998062015503876
+        }
+      },
+      {
+        "name": "west_organelle_moderate_membrane",
+        "n": 69,
+        "real_pass_count": 24,
+        "null_pass_count": 4,
+        "real_beats_null_count": 20,
+        "alignment_delta": {
+          "n": 69,
+          "mean": 0.3535114686754892,
+          "std": 0.39798579953626934,
+          "min": -0.7308223666410439,
+          "max": 0.9040701417590928
+        },
+        "flux_hessian_delta": {
+          "n": 69,
+          "mean": 0.1296386035667609,
+          "std": 0.09775529626953293,
+          "min": -0.09403663904858561,
+          "max": 0.3504081085764797
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 69,
+          "mean": 0.8297922185314935,
+          "std": 0.2089326877571457,
+          "min": 0.015463835669460746,
+          "max": 0.9983920169075364
+        },
+        "real_flux_hessian_alignment": {
+          "n": 69,
+          "mean": 0.5718019998838706,
+          "std": 0.05350473122500036,
+          "min": 0.4339764187118854,
+          "max": 0.6965322661198289
+        },
+        "real_region_eligible_fraction": {
+          "n": 69,
+          "mean": 0.370327993897788,
+          "std": 0.1680873479157818,
+          "min": 0.09868421052631579,
+          "max": 0.5679824561403509
+        }
+      },
+      {
+        "name": "central_30ac_hard_inner_membrane",
+        "n": 69,
+        "real_pass_count": 2,
+        "null_pass_count": 0,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 69,
+          "mean": -0.10894469060322098,
+          "std": 0.502994048675906,
+          "min": -0.8086135383364348,
+          "max": 0.9573246484997042
+        },
+        "flux_hessian_delta": {
+          "n": 69,
+          "mean": 0.09260927323118709,
+          "std": 0.1209974704572346,
+          "min": -0.10776235570643378,
+          "max": 0.27667133989870496
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 69,
+          "mean": 0.5289484555003507,
+          "std": 0.35910502395935234,
+          "min": 0.002458495195354349,
+          "max": 0.999995421754913
+        },
+        "real_flux_hessian_alignment": {
+          "n": 69,
+          "mean": 0.5634327160535979,
+          "std": 0.122069632420842,
+          "min": 0.43122337916674125,
+          "max": 0.7906116035798287
+        },
+        "real_region_eligible_fraction": {
+          "n": 69,
+          "mean": 0.46816514582215063,
+          "std": 0.04487009018135156,
+          "min": 0.3492063492063492,
+          "max": 0.5164021164021164
+        }
+      },
+      {
+        "name": "vertical_confinement_shell",
+        "n": 18,
+        "real_pass_count": 1,
+        "null_pass_count": 0,
+        "real_beats_null_count": 1,
+        "alignment_delta": {
+          "n": 18,
+          "mean": 0.16120757283143214,
+          "std": 0.3146709417977105,
+          "min": -0.18592326337624693,
+          "max": 0.7420792701490219
+        },
+        "flux_hessian_delta": {
+          "n": 18,
+          "mean": 0.059189391745917225,
+          "std": 0.06289616367848565,
+          "min": -0.08409242514347265,
+          "max": 0.15739450887554168
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 18,
+          "mean": 0.5756555894181818,
+          "std": 0.3706554996028094,
+          "min": 0.07648573980587824,
+          "max": 0.9989198768501117
+        },
+        "real_flux_hessian_alignment": {
+          "n": 18,
+          "mean": 0.37152423963247055,
+          "std": 0.08179026070679112,
+          "min": 0.2438692264827136,
+          "max": 0.5407281843356361
+        },
+        "real_region_eligible_fraction": {
+          "n": 18,
+          "mean": 0.28548847316704457,
+          "std": 0.010599181661943095,
+          "min": 0.25826530612244897,
+          "max": 0.3000510204081633
+        }
+      },
+      {
+        "name": "south_organelle_moderate_membrane",
+        "n": 69,
+        "real_pass_count": 21,
+        "null_pass_count": 0,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 69,
+          "mean": -0.5472902900772116,
+          "std": 0.3191962949730829,
+          "min": -0.987923910504436,
+          "max": -0.061439439738413926
+        },
+        "flux_hessian_delta": {
+          "n": 69,
+          "mean": 0.5507543639482867,
+          "std": 0.09323797165821869,
+          "min": 0.3582958202961145,
+          "max": 0.7988291223716293
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 69,
+          "mean": 0.4527097099227884,
+          "std": 0.3191962949730829,
+          "min": 0.012076089495564102,
+          "max": 0.9385605602615861
+        },
+        "real_flux_hessian_alignment": {
+          "n": 69,
+          "mean": 0.5507543639482867,
+          "std": 0.09323797165821869,
+          "min": 0.3582958202961145,
+          "max": 0.7988291223716293
+        },
+        "real_region_eligible_fraction": {
+          "n": 69,
+          "mean": 0.38230321113952825,
+          "std": 0.1514148793131369,
+          "min": 0.0857843137254902,
+          "max": 0.553186274509804
+        }
+      },
+      {
+        "name": "cell3_loop_outer_cell_membrane",
+        "n": 64,
+        "real_pass_count": 0,
+        "null_pass_count": 16,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 64,
+          "mean": -0.2447883050188262,
+          "std": 0.5834813422845803,
+          "min": -0.9997456846154016,
+          "max": 0.6633342483919671
+        },
+        "flux_hessian_delta": {
+          "n": 64,
+          "mean": -0.18808157373080478,
+          "std": 0.3661594932275921,
+          "min": -0.8189791180905561,
+          "max": 0.1375103180507916
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 64,
+          "mean": 0.46402404288372406,
+          "std": 0.3993442883226931,
+          "min": 5.1811263457963815e-05,
+          "max": 1.0
+        },
+        "real_flux_hessian_alignment": {
+          "n": 64,
+          "mean": 0.36987766111601295,
+          "std": 0.25185731054239985,
+          "min": 0.0,
+          "max": 0.5945296556017493
+        },
+        "real_region_eligible_fraction": {
+          "n": 64,
+          "mean": 0.6146588668082524,
+          "std": 0.41429057668007846,
+          "min": 0.0,
+          "max": 0.9358818770226537
+        }
+      },
+      {
+        "name": "cell3_loop_outer_pressure_compliance_sheath",
+        "n": 64,
+        "real_pass_count": 0,
+        "null_pass_count": 21,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 64,
+          "mean": -0.24383800444035136,
+          "std": 0.5320207785760336,
+          "min": -0.9987969590031481,
+          "max": 0.8297074231461582
+        },
+        "flux_hessian_delta": {
+          "n": 64,
+          "mean": -0.18949186160846987,
+          "std": 0.34942624828358676,
+          "min": -0.8183363606305171,
+          "max": 0.11920265906585242
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 64,
+          "mean": 0.5846639295246048,
+          "std": 0.3984861941645827,
+          "min": 0.00011898340166170412,
+          "max": 1.0
+        },
+        "real_flux_hessian_alignment": {
+          "n": 64,
+          "mean": 0.3749370478460927,
+          "std": 0.25401815927681193,
+          "min": 0.0,
+          "max": 0.5871633187349543
+        },
+        "real_region_eligible_fraction": {
+          "n": 64,
+          "mean": 0.5665555231048806,
+          "std": 0.38536151702337756,
+          "min": 0.0,
+          "max": 0.945677570093458
+        }
+      },
+      {
+        "name": "compliant_outer_cell_membrane",
+        "n": 39,
+        "real_pass_count": 0,
+        "null_pass_count": 14,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 39,
+          "mean": -0.13607563150468238,
+          "std": 0.4123619041025453,
+          "min": -0.9991632462244004,
+          "max": 0.2791387144909697
+        },
+        "flux_hessian_delta": {
+          "n": 39,
+          "mean": -0.10154498685008453,
+          "std": 0.31503631610684807,
+          "min": -0.7353183462536044,
+          "max": 0.12096829234355994
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 39,
+          "mean": 0.692714964452462,
+          "std": 0.36684029525313083,
+          "min": 0.00010822211700498354,
+          "max": 1.0
+        },
+        "real_flux_hessian_alignment": {
+          "n": 39,
+          "mean": 0.45234289520120174,
+          "std": 0.23409791125426194,
+          "min": 0.0,
+          "max": 0.6803842842748661
+        },
+        "real_region_eligible_fraction": {
+          "n": 39,
+          "mean": 0.6268935595510436,
+          "std": 0.36403537981618583,
+          "min": 0.0,
+          "max": 0.9586872977346278
+        }
+      },
+      {
+        "name": "compliant_outer_membrane",
+        "n": 9,
+        "real_pass_count": 0,
+        "null_pass_count": 0,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 9,
+          "mean": 0.20292261571617043,
+          "std": 0.21314164844230274,
+          "min": -0.08030234235830203,
+          "max": 0.4545119044278778
+        },
+        "flux_hessian_delta": {
+          "n": 9,
+          "mean": 0.06591671574881612,
+          "std": 0.020014900866634162,
+          "min": 0.04156245775288486,
+          "max": 0.09148612274630419
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 9,
+          "mean": 0.7143171513683036,
+          "std": 0.03413030919494344,
+          "min": 0.6722748794067459,
+          "max": 0.7623909265329032
+        },
+        "real_flux_hessian_alignment": {
+          "n": 9,
+          "mean": 0.46835626662777696,
+          "std": 0.014673198669415702,
+          "min": 0.4493662831780141,
+          "max": 0.4859662197528754
+        },
+        "real_region_eligible_fraction": {
+          "n": 9,
+          "mean": 0.8897226717008271,
+          "std": 0.007679457061605217,
+          "min": 0.8777002427184466,
+          "max": 0.9001618122977346
+        }
+      },
+      {
+        "name": "distributed_identity_inner_gradient",
+        "n": 9,
+        "real_pass_count": 0,
+        "null_pass_count": 0,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 9,
+          "mean": -0.26511068140768995,
+          "std": 0.06393699807105362,
+          "min": -0.32030551446092115,
+          "max": -0.16735294691985309
+        },
+        "flux_hessian_delta": {
+          "n": 9,
+          "mean": -0.053636875932398444,
+          "std": 0.004291035499131472,
+          "min": -0.05855517765255147,
+          "max": -0.04734460169139981
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 9,
+          "mean": 0.3911516432789561,
+          "std": 0.07634619593462334,
+          "min": 0.28830127594002763,
+          "max": 0.47980315111820376
+        },
+        "real_flux_hessian_alignment": {
+          "n": 9,
+          "mean": 0.47643581870015594,
+          "std": 0.0034323234141045997,
+          "min": 0.4712810514294622,
+          "max": 0.47968393051671954
+        },
+        "real_region_eligible_fraction": {
+          "n": 9,
+          "mean": 0.5336822056272159,
+          "std": 0.006513303605313574,
+          "min": 0.5233027834351663,
+          "max": 0.5453665987780041
+        }
+      },
+      {
+        "name": "distributed_identity_middle_gradient",
+        "n": 9,
+        "real_pass_count": 0,
+        "null_pass_count": 0,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 9,
+          "mean": -0.1922151229024841,
+          "std": 0.1002236571745472,
+          "min": -0.27721148440430843,
+          "max": -0.03940516637010272
+        },
+        "flux_hessian_delta": {
+          "n": 9,
+          "mean": 0.14534204824744187,
+          "std": 0.004720155858931786,
+          "min": 0.13962246837020809,
+          "max": 0.1517187783228518
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 9,
+          "mean": 0.6156023338410119,
+          "std": 0.04463474241320926,
+          "min": 0.5819029353504432,
+          "max": 0.6802321242294729
+        },
+        "real_flux_hessian_alignment": {
+          "n": 9,
+          "mean": 0.49523977192583984,
+          "std": 0.0016143197838402962,
+          "min": 0.49298767700686263,
+          "max": 0.49694303143995144
+        },
+        "real_region_eligible_fraction": {
+          "n": 9,
+          "mean": 0.1349848424937393,
+          "std": 0.009562945216579216,
+          "min": 0.12298932384341638,
+          "max": 0.14944246737841044
+        }
+      },
+      {
+        "name": "distributed_identity_outer_gradient",
+        "n": 9,
+        "real_pass_count": 0,
+        "null_pass_count": 0,
+        "real_beats_null_count": 0,
+        "alignment_delta": {
+          "n": 9,
+          "mean": -0.2666848204013732,
+          "std": 0.11762612114170244,
+          "min": -0.3701140809841179,
+          "max": -0.0966974862081551
+        },
+        "flux_hessian_delta": {
+          "n": 9,
+          "mean": 0.0583685281563059,
+          "std": 0.017560495784609196,
+          "min": 0.03583926509890162,
+          "max": 0.0794840288307766
+        },
+        "real_tensor_hessian_alignment": {
+          "n": 9,
+          "mean": 0.3315329739059282,
+          "std": 0.05729315402628854,
+          "min": 0.2733005521331383,
+          "max": 0.41218288493575317
+        },
+        "real_flux_hessian_alignment": {
+          "n": 9,
+          "mean": 0.4708605216090149,
+          "std": 0.006420531385372464,
+          "min": 0.4643712835844409,
+          "max": 0.4799720052820659
+        },
+        "real_region_eligible_fraction": {
+          "n": 9,
+          "mean": 0.13842880798172252,
+          "std": 0.012621034788163956,
+          "min": 0.1180531975099038,
+          "max": 0.1532918317298623
+        }
+      }
+    ]
+  },
+  "grid_summary": {
+    "128": {
+      "n": 1256,
+      "real_pass_count": 296,
+      "null_pass_count": 212,
+      "real_beats_null_count": 136,
+      "alignment_delta": {
+        "n": 1256,
+        "mean": -0.13685665271479008,
+        "std": 0.458014244375399,
+        "min": -0.9997473327655135,
+        "max": 0.9573246484997042
+      },
+      "flux_hessian_delta": {
+        "n": 1256,
+        "mean": 0.15282754508691357,
+        "std": 0.3180392949814049,
+        "min": -0.8189791180905561,
+        "max": 0.9102276994778499
+      },
+      "real_tensor_hessian_alignment": {
+        "n": 1256,
+        "mean": 0.6218857490872759,
+        "std": 0.3345446525509879,
+        "min": 5.1811263457963815e-05,
+        "max": 1.0
+      },
+      "real_flux_hessian_alignment": {
+        "n": 1256,
+        "mean": 0.49240744649803175,
+        "std": 0.17138688659780393,
+        "min": 0.0,
+        "max": 0.9102276994778499
+      },
+      "real_region_eligible_fraction": {
+        "n": 1256,
+        "mean": 0.4439042883570257,
+        "std": 0.23815948482400648,
+        "min": 0.0,
+        "max": 0.9586872977346278
+      }
+    },
+    "512": {
+      "n": 8,
+      "real_pass_count": 0,
+      "null_pass_count": 2,
+      "real_beats_null_count": 0,
+      "alignment_delta": {
+        "n": 8,
+        "mean": -0.6247357795903677,
+        "std": 0.25104306151810285,
+        "min": -0.986889379538457,
+        "max": -0.3432972496261049
+      },
+      "flux_hessian_delta": {
+        "n": 8,
+        "mean": -0.018467486184086918,
+        "std": 0.0642555083889454,
+        "min": -0.10839070334382772,
+        "max": 0.0546782180552956
+      },
+      "real_tensor_hessian_alignment": {
+        "n": 8,
+        "mean": 0.23588559968927286,
+        "std": 0.25337578186337417,
+        "min": 0.002528384037509268,
+        "max": 0.6465003221825814
+      },
+      "real_flux_hessian_alignment": {
+        "n": 8,
+        "mean": 0.6502862219133577,
+        "std": 0.02050142863788519,
+        "min": 0.6296230233922159,
+        "max": 0.6803842842748661
+      },
+      "real_region_eligible_fraction": {
+        "n": 8,
+        "mean": 0.35145313125224337,
+        "std": 0.24966515813546275,
+        "min": 0.08559982731474428,
+        "max": 0.6963659911625781
+      }
+    }
+  },
+  "strict_win_counts_by_class": {
+    "organelle_baffle": {
+      "real_pass_and_both_deltas_ge_0.05": 65,
+      "real_pass_and_both_deltas_ge_0.10": 55,
+      "real_pass_and_both_deltas_ge_0.15": 33,
+      "real_pass_and_both_deltas_ge_0.20": 9
+    },
+    "valley_corridor": {
+      "real_pass_and_both_deltas_ge_0.05": 13,
+      "real_pass_and_both_deltas_ge_0.10": 11,
+      "real_pass_and_both_deltas_ge_0.15": 10,
+      "real_pass_and_both_deltas_ge_0.20": 9
+    },
+    "membrane_boundary": {
+      "real_pass_and_both_deltas_ge_0.05": 58,
+      "real_pass_and_both_deltas_ge_0.10": 48,
+      "real_pass_and_both_deltas_ge_0.15": 27,
+      "real_pass_and_both_deltas_ge_0.20": 22
+    }
+  },
+  "review_findings": [
+    "organelle_baffle_is_best_targeted_bridge_candidate",
+    "valley_corridor_has_positive_flux_hessian_signal_but_limited_wins",
+    "membrane_boundary_is_mixed_and_null_competitive",
+    "targeted_review_explains_partial_signal_without_promoting_true_L1",
+    "future_work_requires_local_nulls_or_targeted_high_resolution_readback"
+  ],
+  "blocked_claims": [
+    "true_Hessian_L1_report_layer",
+    "Hessian_principal_curvature_promotion",
+    "basin_ridge_saddle_classes",
+    "leakage_proof",
+    "transit_proof",
+    "subjective_experience",
+    "agency",
+    "spark",
+    "collapse",
+    "semantic_transfer"
+  ],
+  "verdict": {
+    "status": "targeted_bridge_review_complete_no_l1_promotion",
+    "interpretation": "Targeted review confirms that organelle-baffle regions are the best bridge candidates, with valley-corridor and membrane-boundary regions remaining exploratory or mixed. The result explains where Step 17 signal lives but does not promote true Hessian L1 because null-mask competition remains substantial.",
+    "next_step": "If continuing toward true L1, use a targeted rerun or reanalysis centered on organelle-baffle and selected valley-corridor regions with stricter local nulls and higher-cadence/higher-resolution readback."
+  }
+}

@@ -1,0 +1,522 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p26_descriptor_event_evidence_bridge_v1",
+  "schema_version": "1.0.0",
+  "title": "p26_descriptor_event_evidence_bridge_v1",
+  "description": "Step-15 Paper-26C descriptor-aware bridge from P26 rich descriptor ids to existing Papers 20-24 event, witness, split, and governed-campaign evidence artifacts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "bridge_id",
+    "generated_at_utc",
+    "lane_id",
+    "source_bundle_id",
+    "matched_comparator_bundle_id",
+    "runtime_code_surface",
+    "diagnostic_pack_version",
+    "rich_region_descriptor_ref",
+    "compiled_field_adequacy_report_ref",
+    "runtime_geometry_diagnostics_package_ref",
+    "event_artifact_package_ref",
+    "paper20_24_evidence_links",
+    "descriptor_event_evidence_records",
+    "retained_negative_scope",
+    "paper25_claim_boundary",
+    "bridge_status"
+  ],
+  "properties": {
+    "schema_id": {
+      "type": "string",
+      "const": "p26_descriptor_event_evidence_bridge_v1"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "paper_id": {
+      "type": "string",
+      "const": "paper_26"
+    },
+    "bridge_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lane_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_bundle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "matched_comparator_bundle_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_code_surface": {
+      "type": "string",
+      "minLength": 1
+    },
+    "diagnostic_pack_version": {
+      "type": "string",
+      "pattern": "^p26_diag_pack_v[0-9]+$"
+    },
+    "rich_region_descriptor_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compiled_field_adequacy_report_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime_geometry_diagnostics_package_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_artifact_package_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "paper20_24_evidence_links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/evidence_link"
+      }
+    },
+    "descriptor_event_evidence_records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/descriptor_event_record"
+      }
+    },
+    "retained_negative_scope": {
+      "$ref": "#/definitions/retained_negative_scope"
+    },
+    "paper25_claim_boundary": {
+      "$ref": "#/definitions/paper25_claim_boundary"
+    },
+    "bridge_status": {
+      "$ref": "#/definitions/bridge_status"
+    }
+  },
+  "definitions": {
+    "bridge_status": {
+      "type": "string",
+      "enum": [
+        "descriptor_localization_only",
+        "candidate_event_evidence",
+        "descriptor_expectation_mismatch_present",
+        "retained_negative_incomplete",
+        "paper25_envelope_missing",
+        "claim_audit_ready",
+        "downgrade_required"
+      ]
+    },
+    "evidence_link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "link_id",
+        "source_paper",
+        "artifact_ref",
+        "artifact_schema_or_contract",
+        "evidence_family",
+        "availability_status",
+        "availability_reason_code",
+        "runtime_code_surface",
+        "scope_match",
+        "descriptor_localization_available",
+        "comparator_scope_match",
+        "claim_support_allowed",
+        "non_claims"
+      ],
+      "properties": {
+        "link_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_paper": {
+          "type": "string",
+          "enum": [
+            "paper_20",
+            "paper_21",
+            "paper_22",
+            "paper_23",
+            "paper_24"
+          ]
+        },
+        "artifact_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_schema_or_contract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_family": {
+          "type": "string",
+          "enum": [
+            "p20_dt_collapse",
+            "p20_perturb_return",
+            "p20_spark_adjacent",
+            "p21_spark_proxy_sensitivity",
+            "p22_normal_form_witness",
+            "p22_daughter_prediction",
+            "p23_basin_split_validation",
+            "p24_governed_campaign_verdict",
+            "p24_comparator_control",
+            "p24_insufficient_evidence_gate"
+          ]
+        },
+        "availability_status": {
+          "type": "string",
+          "enum": [
+            "available",
+            "placeholder_not_yet_available",
+            "out_of_scope",
+            "blocked_scope_mismatch",
+            "blocked_runtime_surface_mismatch",
+            "blocked_artifact_missing"
+          ]
+        },
+        "availability_reason_code": {
+          "type": "string",
+          "enum": [
+            "current_spindle_step7_8_only",
+            "paper20_artifact_not_attached",
+            "paper21_artifact_not_attached",
+            "paper22_witness_not_attached",
+            "paper23_split_validation_not_attached",
+            "paper24_campaign_not_attached",
+            "runtime_surface_mismatch",
+            "comparator_scope_mismatch",
+            "artifact_path_missing",
+            "not_required_for_current_bridge_status"
+          ]
+        },
+        "runtime_code_surface": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_match": {
+          "type": "boolean"
+        },
+        "descriptor_localization_available": {
+          "type": "boolean"
+        },
+        "comparator_scope_match": {
+          "type": "boolean"
+        },
+        "claim_support_allowed": {
+          "type": "boolean"
+        },
+        "non_claims": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "descriptor_event_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "candidate_event_type",
+        "descriptor_ids",
+        "descriptor_roles",
+        "event_window_ref",
+        "field_dump_refs",
+        "telemetry_refs",
+        "supporting_evidence_links",
+        "required_predicates",
+        "failed_or_missing_predicates",
+        "descriptor_expectation_reason_codes",
+        "retained_negative_ref",
+        "claim_ceiling",
+        "record_status",
+        "interpretation_boundary"
+      ],
+      "properties": {
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_event_type": {
+          "type": "string",
+          "enum": [
+            "candidate_spark",
+            "candidate_collapse_adjacent",
+            "candidate_commitment",
+            "candidate_transfer_window",
+            "candidate_blocked_transfer",
+            "candidate_basin_split",
+            "candidate_continuation_support"
+          ]
+        },
+        "descriptor_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "descriptor_roles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "event_window_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field_dump_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "telemetry_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "supporting_evidence_links": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required_predicates": {
+          "$ref": "#/definitions/predicate_pack"
+        },
+        "failed_or_missing_predicates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "descriptor_expectation_reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "expected_channel_missing",
+              "expected_artifact_missing",
+              "descriptor_region_not_activated",
+              "support_below_threshold",
+              "runtime_window_absent",
+              "diagnostic_placeholder_only",
+              "descriptor_runtime_scope_mismatch"
+            ]
+          }
+        },
+        "retained_negative_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "claim_ceiling": {
+          "type": "string",
+          "enum": [
+            "descriptive_only",
+            "localized_observation_only",
+            "candidate_event_only",
+            "candidate_continuation_support",
+            "bounded_claim_ready"
+          ]
+        },
+        "record_status": {
+          "type": "string",
+          "enum": [
+            "localized_observation",
+            "candidate_event",
+            "blocked_missing_descriptor_localization",
+            "blocked_descriptor_expectation_not_met",
+            "blocked_missing_retained_negative",
+            "blocked_missing_paper25_envelope",
+            "blocked_conflicting_evidence",
+            "claim_audit_ready"
+          ]
+        },
+        "interpretation_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "predicate_pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pre_event_ambiguity_or_instability",
+        "descriptor_region_activation",
+        "transition_window_detected",
+        "post_event_persistence_or_relaxation",
+        "matched_holdout_contrast",
+        "same_seed_or_replicate_scope",
+        "paper25_boundary_pass"
+      ],
+      "properties": {
+        "pre_event_ambiguity_or_instability": {
+          "$ref": "#/definitions/predicate_status"
+        },
+        "descriptor_region_activation": {
+          "$ref": "#/definitions/predicate_status"
+        },
+        "transition_window_detected": {
+          "$ref": "#/definitions/predicate_status"
+        },
+        "post_event_persistence_or_relaxation": {
+          "$ref": "#/definitions/predicate_status"
+        },
+        "matched_holdout_contrast": {
+          "$ref": "#/definitions/predicate_status"
+        },
+        "same_seed_or_replicate_scope": {
+          "$ref": "#/definitions/predicate_status"
+        },
+        "paper25_boundary_pass": {
+          "$ref": "#/definitions/predicate_status"
+        }
+      }
+    },
+    "predicate_status": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "missing",
+        "not_required"
+      ]
+    },
+    "retained_negative_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "retained_negative_ref",
+        "same_claim_scope",
+        "matched_comparator_bundle",
+        "required_for_claim_support",
+        "status",
+        "interpretation_boundary"
+      ],
+      "properties": {
+        "retained_negative_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "same_claim_scope": {
+          "type": "boolean"
+        },
+        "matched_comparator_bundle": {
+          "type": "boolean"
+        },
+        "required_for_claim_support": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretation_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "paper25_claim_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paper25_envelope_status",
+        "paper25_envelope_ref",
+        "paper25_requirement_ref",
+        "claim_support_allowed",
+        "stronger_event_language_allowed",
+        "allowed_current_uses",
+        "blocked_current_uses",
+        "upgrade_policy"
+      ],
+      "properties": {
+        "paper25_envelope_status": {
+          "type": "string",
+          "enum": [
+            "not_required_for_descriptive_record",
+            "missing",
+            "partial",
+            "present_and_aligned_runtime_evidence_negative",
+            "present_and_aligned_candidate_evidence_audit_pending",
+            "pass",
+            "failed"
+          ]
+        },
+        "paper25_envelope_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paper25_requirement_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "claim_support_allowed": {
+          "type": "boolean"
+        },
+        "stronger_event_language_allowed": {
+          "type": "boolean"
+        },
+        "allowed_current_uses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "blocked_current_uses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "upgrade_policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

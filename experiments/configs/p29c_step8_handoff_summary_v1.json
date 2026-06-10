@@ -1,0 +1,81 @@
+{
+  "schema_id": "p29c_step8_handoff_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_29c",
+  "step_id": "step_8",
+  "generated_at_utc": "2026-05-13T10:00:31Z",
+  "purpose": "Close 29C and hand native C checkpoint export/reload authority back to 29A Step 7.",
+  "source_refs": {
+    "step4_export_summary": "experiments/configs/p29c_step4_read_only_native_c_export_summary_v1.json",
+    "step5_reload_summary": "experiments/configs/p29c_step5_init_field_compatibility_summary_v1.json",
+    "step6_default_off_audit": "experiments/configs/p29c_step6_default_off_equivalence_summary_v1.json",
+    "step7_default_on_smoke": "experiments/configs/p29c_step7_default_on_checkpoint_smoke_summary_v1.json",
+    "paper_29a_checklist": "experiments/papers/29A-LearningAsGeometricAftereffect-ImplementationChecklist.md",
+    "paper_29c_checklist": "experiments/papers/29C-NativeReplayCheckpointImplementationChecklist.md"
+  },
+  "implemented_surface": {
+    "default_off_native_C_checkpoint_export": true,
+    "strict_env_gated_checkpoint_selection": true,
+    "npz_C0_plus_json_sidecar": true,
+    "init_field_reload_compatibility": true,
+    "default_off_semantic_equivalence_audited": true
+  },
+  "maximum_replay_authority": {
+    "state_replay_mode": "C_only",
+    "replay_authority": "C_initialized_replay_only",
+    "native_C_replay_checkpoint_available": true,
+    "exact_native_snapshot_replay_available": false
+  },
+  "still_unsupported": [
+    "native_snapshot_restore",
+    "operator_runtime_state_restore",
+    "domain_homeostat_dynamic_state_restore",
+    "random_state_restore",
+    "identity_tensor_restore",
+    "deterministic_exact_replay_claims"
+  ],
+  "p29a_step7_update": {
+    "native_C_checkpoint_export_reload_prerequisite": "satisfied_for_C_initialized_replay_only",
+    "minimal_C_initialized_replay_harness_execution": "allowed",
+    "exact_native_snapshot_replay": "blocked",
+    "operator_domain_random_replay_authority": "blocked"
+  },
+  "fixture_schema_update": {
+    "native_C_replay_checkpoint_available": true,
+    "replay_authority": "C_initialized_replay_only",
+    "state_replay_mode": "C_only",
+    "P_at_S1_execution_authority": "available_C_initialized_replay_only",
+    "claim_ceiling": "diagnostic_state_only",
+    "schema_validation": "not_run_missing_jsonschema_dependency",
+    "json_parse_validation": "passed"
+  },
+  "g_rung_authority": {
+    "G1": "requires_actual_P_at_S0_P_at_S1_execution_and_reset_replay_controls",
+    "G2": "requires_measured_geometry_readback_association",
+    "G4": "requires_active_null_execution",
+    "G5_G6": "selected_region_claims_require_G4",
+    "G7": "requires_repeated_exposure_schedule"
+  },
+  "blocked_evidence_language": [
+    "aftereffect_emitted",
+    "candidate_geometric_learning_claim",
+    "learning_without_qualifier",
+    "operator_mediated_replay_claim_from_C_only",
+    "domain_sensitive_exact_replay_claim",
+    "native_snapshot_restore_claim"
+  ],
+  "artifact_hashes": {
+    "experiments/configs/p29c_step7_default_on_checkpoint_smoke_summary_v1.json": "673beeb8f56fa374b2ffdbd50d1f2fc8ca9d1bab57738d379c0d0fc273799ebb",
+    "experiments/schemas/p29/p29_geometric_aftereffect_report_schema_v1.json": "5f235a6957c58a9af524d1451f4d2311c315c90d90b88f1b6e5ee7a67d14fc49",
+    "experiments/fixtures/p29/p29_geometric_aftereffect_report_pre_execution_fixture_v1.json": "38723fb9c5822acb38c74b7e17b7794ae0f431d996cb313963a56573b5890d3e"
+  },
+  "verdict": {
+    "status": "p29c_closed_handoff_to_29a_step7_complete",
+    "summary": "29C validates a default-off native C checkpoint export/reload path that authorizes C-initialized replay only; it does not emit Paper-29 aftereffect evidence or upgrade operator/domain/random/native-snapshot replay authority."
+  },
+  "next_step": {
+    "recommended_step": "29A Step 7 - Build Minimal Runner and Replay Harness",
+    "allowed_execution": "minimal_C_initialized_replay_harness_execution",
+    "guard": "Preserve C-only replay downgrades and all G-rung control gates."
+  }
+}

@@ -1,0 +1,418 @@
+{
+  "check_pass_count": 8,
+  "check_total_count": 8,
+  "checks": {
+    "active_and_ghost_groups_present": true,
+    "analysis_only": true,
+    "condition_separates_current_rows": true,
+    "no_geometry_or_cuda": true,
+    "rows_loaded": true,
+    "samples_loaded": true,
+    "separator_candidates_found": true,
+    "source_60h_expected": true
+  },
+  "date": "2026-06-01",
+  "intro": "Step 60I does the concrete version of the Step 60H lesson.\n\n60H recorded that reproducible RC patterns should be treated as active carrier\nrelations, not endpoint shapes. 60I now asks the narrower diagnostic question:\n\n  what minimal observed condition distinguishes the Step 60G rows that retained\n  active distributed body support from the controlled Gaussian rows that became\n  passive ghost/peak systems?\n\nThis remains analysis-only. It does not propose new geometry and does not run\nCUDA. The result is an observed discriminant/condition, not a causal proof.\n",
+  "phase_status": "completed_analysis_only_minimal_active_retention_condition",
+  "post_result_classification": {
+    "central_answer": "The minimal observed condition for active body retention is not broad mass. It is a delayed turning-point window plus post-turn non-peak C/J authority and active metric overlap, with metric/readback ghost kept non-dominant.",
+    "clean_separator_candidates": [
+      {
+        "active_min": 490.0,
+        "direction": "active_higher",
+        "feature": "turning_point_step",
+        "ghost_max": 10.0,
+        "interpretation": "turning_point_step cleanly separates active-retained rows above ghost rows.",
+        "midpoint_threshold": 250.0
+      },
+      {
+        "active_min": 48.0,
+        "direction": "active_higher",
+        "feature": "pre_turn_sample_count",
+        "ghost_max": 0.0,
+        "interpretation": "pre_turn_sample_count cleanly separates active-retained rows above ghost rows.",
+        "midpoint_threshold": 24.0
+      },
+      {
+        "active_min": 0.8411685184258236,
+        "direction": "active_higher",
+        "feature": "early_active_support_score",
+        "ghost_max": 0.733645289211327,
+        "interpretation": "early_active_support_score cleanly separates active-retained rows above ghost rows.",
+        "midpoint_threshold": 0.7874069038185754
+      },
+      {
+        "active_min": 0.7503865360516138,
+        "direction": "active_higher",
+        "feature": "last_active_support_score",
+        "ghost_max": 0.30693742670825497,
+        "interpretation": "last_active_support_score cleanly separates active-retained rows above ghost rows.",
+        "midpoint_threshold": 0.5286619813799344
+      },
+      {
+        "active_min": 0.7523195816409641,
+        "direction": "active_higher",
+        "feature": "post_turn_active_support_score_mean",
+        "ghost_max": 0.18698073619948133,
+        "interpretation": "post_turn_active_support_score_mean cleanly separates active-retained rows above ghost rows.",
+        "midpoint_threshold": 0.4696501589202227
+      },
+      {
+        "active_min": 0.6881060050308568,
+        "direction": "active_higher",
+        "feature": "post_turn_body_c_mass_share_mean",
+        "ghost_max": 0.1264299164215219,
+        "interpretation": "post_turn_body_c_mass_share_mean cleanly separates active-retained rows above ghost rows.",
+        "midpoint_threshold": 0.40726796072618937
+      },
+      {
+        "active_min": 0.8225273203033008,
+        "direction": "active_higher",
+        "feature": "post_turn_body_j_authority_share_mean",
+        "ghost_max": 0.2792147466336566,
+        "interpretation": "post_turn_body_j_authority_share_mean cleanly separates active-retained rows above ghost rows.",
+        "midpoint_threshold": 0.5508710334684787
+      },
+      {
+        "active_min": 0.2666870166870167,
+        "direction": "active_higher",
+        "feature": "post_turn_metric_active_body_overlap_mean",
+        "ghost_max": 0.11536426536426538,
+        "interpretation": "post_turn_metric_active_body_overlap_mean cleanly separates active-retained rows above ghost rows.",
+        "midpoint_threshold": 0.19102564102564104
+      },
+      {
+        "active_max": 0.5330687830687831,
+        "direction": "active_lower",
+        "feature": "post_turn_metric_ghost_fraction_mean",
+        "ghost_min": 0.6867521367521368,
+        "interpretation": "post_turn_metric_ghost_fraction_mean cleanly separates active-retained rows below ghost rows.",
+        "midpoint_threshold": 0.6099104599104599
+      },
+      {
+        "active_max": 0.0,
+        "direction": "active_lower",
+        "feature": "post_turn_readback_ghost_fraction_mean",
+        "ghost_min": 0.6936823257298557,
+        "interpretation": "post_turn_readback_ghost_fraction_mean cleanly separates active-retained rows below ghost rows.",
+        "midpoint_threshold": 0.34684116286492783
+      }
+    ],
+    "condition_test": {
+      "active_rows": 3,
+      "active_rows_passing": 3,
+      "ghost_rows": 6,
+      "ghost_rows_passing": 0,
+      "rows": [
+        {
+          "active_body_class": "active_to_passive_metric_ghost_transition",
+          "condition_parts": {
+            "active_geometry_overlap": false,
+            "delayed_turn_window": false,
+            "ghost_not_dominant": false,
+            "post_turn_active_body_authority": false
+          },
+          "condition_pass": false,
+          "row_id": "60e_controlled_multi_gaussian_bg045_ratio010_seed2701",
+          "source_id": "controlled_multi_gaussian_bg045_ratio010"
+        },
+        {
+          "active_body_class": "active_to_passive_metric_ghost_transition",
+          "condition_parts": {
+            "active_geometry_overlap": false,
+            "delayed_turn_window": false,
+            "ghost_not_dominant": false,
+            "post_turn_active_body_authority": false
+          },
+          "condition_pass": false,
+          "row_id": "60e_controlled_multi_gaussian_bg045_ratio010_seed2702",
+          "source_id": "controlled_multi_gaussian_bg045_ratio010"
+        },
+        {
+          "active_body_class": "active_to_passive_metric_ghost_transition",
+          "condition_parts": {
+            "active_geometry_overlap": false,
+            "delayed_turn_window": false,
+            "ghost_not_dominant": false,
+            "post_turn_active_body_authority": false
+          },
+          "condition_pass": false,
+          "row_id": "60e_controlled_multi_gaussian_bg045_ratio010_seed2703",
+          "source_id": "controlled_multi_gaussian_bg045_ratio010"
+        },
+        {
+          "active_body_class": "passive_metric_ghost_dominant_after_turn",
+          "condition_parts": {
+            "active_geometry_overlap": false,
+            "delayed_turn_window": false,
+            "ghost_not_dominant": false,
+            "post_turn_active_body_authority": false
+          },
+          "condition_pass": false,
+          "row_id": "60e_controlled_single_gaussian_bg045_ratio010_seed2701",
+          "source_id": "controlled_single_gaussian_bg045_ratio010"
+        },
+        {
+          "active_body_class": "passive_metric_ghost_dominant_after_turn",
+          "condition_parts": {
+            "active_geometry_overlap": false,
+            "delayed_turn_window": false,
+            "ghost_not_dominant": false,
+            "post_turn_active_body_authority": false
+          },
+          "condition_pass": false,
+          "row_id": "60e_controlled_single_gaussian_bg045_ratio010_seed2702",
+          "source_id": "controlled_single_gaussian_bg045_ratio010"
+        },
+        {
+          "active_body_class": "passive_metric_ghost_dominant_after_turn",
+          "condition_parts": {
+            "active_geometry_overlap": false,
+            "delayed_turn_window": false,
+            "ghost_not_dominant": false,
+            "post_turn_active_body_authority": false
+          },
+          "condition_pass": false,
+          "row_id": "60e_controlled_single_gaussian_bg045_ratio010_seed2703",
+          "source_id": "controlled_single_gaussian_bg045_ratio010"
+        },
+        {
+          "active_body_class": "active_distributed_body_retained_after_turn",
+          "condition_parts": {
+            "active_geometry_overlap": true,
+            "delayed_turn_window": true,
+            "ghost_not_dominant": true,
+            "post_turn_active_body_authority": true
+          },
+          "condition_pass": true,
+          "row_id": "60e_legacy_blob_config_seed2701",
+          "source_id": "legacy_blob_config"
+        },
+        {
+          "active_body_class": "active_distributed_body_retained_after_turn",
+          "condition_parts": {
+            "active_geometry_overlap": true,
+            "delayed_turn_window": true,
+            "ghost_not_dominant": true,
+            "post_turn_active_body_authority": true
+          },
+          "condition_pass": true,
+          "row_id": "60e_legacy_blob_config_seed2702",
+          "source_id": "legacy_blob_config"
+        },
+        {
+          "active_body_class": "active_distributed_body_retained_after_turn",
+          "condition_parts": {
+            "active_geometry_overlap": true,
+            "delayed_turn_window": true,
+            "ghost_not_dominant": true,
+            "post_turn_active_body_authority": true
+          },
+          "condition_pass": true,
+          "row_id": "60e_legacy_blob_config_seed2703",
+          "source_id": "legacy_blob_config"
+        }
+      ]
+    },
+    "interpretation": "This is an observed discriminant, not a causal proof. In the current Step 60E/60G rows, the legacy blob path differs from controlled P30 Gaussian fields by preserving a long active body window and retaining non-peak C/J authority through the delayed concentration turn. The controlled Gaussian fields either become terminally concentrated almost immediately or transition into metric/readback ghost dominance.",
+    "minimal_observed_condition": [
+      {
+        "condition": "The body has a pre-turn window: concentration is not already terminal at the first sampled step, and active support persists before the turning point.",
+        "id": "M1_delayed_turn_window",
+        "operational_threshold": "pre_turn_sample_count >= 24 and turning_point_step >= 250"
+      },
+      {
+        "condition": "After the turning point, the non-peak body retains both C mass and J/flux authority.",
+        "id": "M2_post_turn_body_cj_authority",
+        "operational_threshold": "post_turn_active_support_score >= 0.50, body_C_mass_share >= 0.50, body_J_authority_share >= 0.60"
+      },
+      {
+        "condition": "High metric support overlaps the active non-peak body, not only the peak or low-C footprint.",
+        "id": "M3_active_geometry_overlap",
+        "operational_threshold": "post_turn_metric_active_body_overlap >= 0.20"
+      },
+      {
+        "condition": "Metric/readback ghost footprint does not dominate the post-turn support surface.",
+        "id": "M4_ghost_not_dominant",
+        "operational_threshold": "post_turn_metric_ghost_fraction <= 0.60 and readback_ghost_fraction <= 0.20"
+      }
+    ],
+    "next_step": {
+      "mode": "analysis_first",
+      "purpose": "Apply the 60I minimal condition to accessible historical field dumps before new CUDA, to test whether active-retention candidates exist beyond the Step 60E legacy blob source mode.",
+      "step_id": "60J",
+      "title": "Historical Active-Retention Reclassification"
+    },
+    "not_claimed": [
+      "causal proof",
+      "new geometry",
+      "legacy blob promotion",
+      "source-mode independence",
+      "naturalization",
+      "abundance",
+      "semantic basin identity"
+    ],
+    "overall_class": "minimal_active_retention_condition_is_delayed_turn_body_cj_authority_with_active_geometry_overlap",
+    "source_group_phase_summary": {
+      "controlled_multi_gaussian_bg045_ratio010": {
+        "first_active_support_score": {
+          "max": 0.733645289211327,
+          "mean": 0.7334256209529477,
+          "median": 0.733411844118883,
+          "min": 0.7332197295286331
+        },
+        "first_body_c_mass_share": {
+          "max": 0.651255219878177,
+          "mean": 0.6510066253553123,
+          "median": 0.6509894035199159,
+          "min": 0.6507752526678441
+        },
+        "first_body_j_authority_share": {
+          "max": 0.8264584973041035,
+          "mean": 0.826279061911434,
+          "median": 0.8262698750324665,
+          "min": 0.826108813397732
+        },
+        "first_metric_ghost_fraction": {
+          "max": 0.009768009768009768,
+          "mean": 0.00814000814000814,
+          "median": 0.007326007326007326,
+          "min": 0.007326007326007326
+        },
+        "last_active_support_score": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "last_body_c_mass_share": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "last_body_j_authority_share": {
+          "max": 0.0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0
+        },
+        "last_metric_ghost_fraction": {
+          "max": 0.8962148962148963,
+          "mean": 0.8656898656898657,
+          "median": 0.8681318681318682,
+          "min": 0.8327228327228328
+        }
+      },
+      "controlled_single_gaussian_bg045_ratio010": {
+        "first_active_support_score": {
+          "max": 0.6344748874635309,
+          "mean": 0.6343375418732435,
+          "median": 0.6343632627674305,
+          "min": 0.6341744753887693
+        },
+        "first_body_c_mass_share": {
+          "max": 0.5193490378042656,
+          "mean": 0.5192218452806439,
+          "median": 0.5192523654970256,
+          "min": 0.5190641325406405
+        },
+        "first_body_j_authority_share": {
+          "max": 0.7751210718013846,
+          "mean": 0.7749753234242386,
+          "median": 0.7749926160928491,
+          "min": 0.7748122823784821
+        },
+        "first_metric_ghost_fraction": {
+          "max": 0.15995115995115994,
+          "mean": 0.15873015873015872,
+          "median": 0.15873015873015872,
+          "min": 0.1575091575091575
+        },
+        "last_active_support_score": {
+          "max": 0.30693742670825497,
+          "mean": 0.30035515474068414,
+          "median": 0.30598575931567884,
+          "min": 0.2881422781981186
+        },
+        "last_body_c_mass_share": {
+          "max": 0.21569924521293538,
+          "mean": 0.20738513561126445,
+          "median": 0.21003155650130478,
+          "min": 0.19642460511955318
+        },
+        "last_body_j_authority_share": {
+          "max": 0.44855442431432974,
+          "mean": 0.4351015577291251,
+          "median": 0.4340640358364024,
+          "min": 0.4226862130366432
+        },
+        "last_metric_ghost_fraction": {
+          "max": 0.6190476190476191,
+          "mean": 0.6084656084656085,
+          "median": 0.6141636141636142,
+          "min": 0.5921855921855922
+        }
+      },
+      "legacy_blob_config": {
+        "first_active_support_score": {
+          "max": 0.8433096414075286,
+          "mean": 0.8421242696115614,
+          "median": 0.8418946490013319,
+          "min": 0.8411685184258236
+        },
+        "first_body_c_mass_share": {
+          "max": 0.8270383194972778,
+          "mean": 0.8260989078259148,
+          "median": 0.8256787909002264,
+          "min": 0.8255796130802401
+        },
+        "first_body_j_authority_share": {
+          "max": 0.8599010886499019,
+          "mean": 0.8584606150884557,
+          "median": 0.8584289772591777,
+          "min": 0.8570517793562876
+        },
+        "first_metric_ghost_fraction": {
+          "max": 1.0,
+          "mean": 1.0,
+          "median": 1.0,
+          "min": 1.0
+        },
+        "last_active_support_score": {
+          "max": 0.7570540396009204,
+          "mean": 0.753811516528127,
+          "median": 0.7539939739318465,
+          "min": 0.7503865360516138
+        },
+        "last_body_c_mass_share": {
+          "max": 0.6908252688305763,
+          "mean": 0.6894598426017426,
+          "median": 0.6899503392231608,
+          "min": 0.6876039197514909
+        },
+        "last_body_j_authority_share": {
+          "max": 0.8306841612997538,
+          "mean": 0.8241748530125587,
+          "median": 0.822938792739736,
+          "min": 0.8189016049981861
+        },
+        "last_metric_ghost_fraction": {
+          "max": 0.39194139194139194,
+          "mean": 0.38461538461538464,
+          "median": 0.3907203907203907,
+          "min": 0.3711843711843712
+        }
+      }
+    },
+    "why_this_answers_the_step60h_question": "60H said reproducible RC patterns require active carrier relations. 60I gives the first minimal observed carrier-relation condition for this branch, before geometry or CUDA search."
+  },
+  "schema_name": "P30Step60IMinimalActiveRetentionConditionSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_60g_rows": "outputs/p30/step60g-active-body-coupling-turning-margin-v1/p30_step60g_active_body_coupling_turning_margin_row_summaries.jsonl",
+    "source_60g_samples": "outputs/p30/step60g-active-body-coupling-turning-margin-v1/p30_step60g_active_body_coupling_turning_margin_sample_metrics.jsonl",
+    "source_60h": "outputs/p30/step60h-active-support-pattern-lesson-v1/p30_step60h_active_support_pattern_lesson_summary.json"
+  },
+  "verdict": "step60i_minimal_active_retention_condition_defined_non_promoting"
+}

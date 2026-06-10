@@ -1,0 +1,91 @@
+{
+  "schema_id": "p28_step27_l1r_closeout_summary_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28",
+  "step_id": "step_27",
+  "generated_at_utc": "2026-05-11T06:53:02Z",
+  "purpose": "Close L1r as a narrow selected-region true-Hessian-direction layer before attempting L2.",
+  "input_refs": {
+    "step21_geometry_search": "experiments/configs/p28_step21_hessian_stable_geometry_search_summary_v1.json",
+    "step22_flux_test": "experiments/configs/p28_step22_true_l1_flux_on_geometry_qualified_targets_summary_v1.json",
+    "step24_active_null_replication": "experiments/configs/p28_step24_active_null_replication_summary_v1.json",
+    "step25_report_layer_decision": "experiments/configs/p28_step25_l1r_report_layer_decision_v1.json",
+    "step26_l1r_example": "experiments/configs/p28_step26_l1r_example_report_summary_v1.json"
+  },
+  "input_verdicts": {
+    "step21": "hessian_stable_targets_found_true_L1_test_ready",
+    "step22": "true_L1_direction_feasible_in_geometry_qualified_regions",
+    "step24": "true_L1_direction_reduced_but_still_feasible_under_active_nulls",
+    "step25": "L1r_optional_selected_region_report_layer_formalized",
+    "step26": "l1r_example_report_emitted_and_validated"
+  },
+  "closed_layer": {
+    "layer_key": "L1r_true_hessian_direction_geometry_qualified_region",
+    "layer_short_name": "L1r",
+    "status": "closed_selected_region_direction_layer",
+    "is_scope": [
+      "selected-region",
+      "geometry-qualified",
+      "active-null-replicated",
+      "true Hessian direction alignment",
+      "diagnostic-only",
+      "non-semantic"
+    ],
+    "not_scope": [
+      "global true L1",
+      "L2 curvature classing",
+      "basin/ridge/saddle semantics",
+      "leakage proof",
+      "transit proof",
+      "persistent experience-like flux-curvature use",
+      "subjective experience",
+      "agency",
+      "formal spark",
+      "formal collapse",
+      "semantic transfer",
+      "PyGRC-equivalent event semantics"
+    ]
+  },
+  "emission_gates": [
+    "Step-21 geometry qualification passed for the selected target region",
+    "Step-22 local-null true-L1 direction feasibility passed for the selected target region",
+    "Step-24 active-null replication passed or reduced-but-still-feasible",
+    "Step-25 report contract contains the L1r optional layer",
+    "Step-26 example report validates with exactly one selected L1r region",
+    "region id is selected and qualified",
+    "source stratum and envelope are recorded",
+    "active-null provenance is recorded",
+    "claim_scope is selected_region_direction_only",
+    "global L1_principal_curvature remains unavailable",
+    "L2_curvature_classes remains unavailable"
+  ],
+  "allowed_language": [
+    "selected-region L1r direction readback",
+    "geometry-qualified regional true-Hessian-direction feasibility",
+    "active-null-replicated regional flux-Hessian alignment",
+    "diagnostic evidence that flux aligns with certified Hessian direction in selected regions"
+  ],
+  "blocked_language": [
+    "global true L1 is established",
+    "L1r proves curvature classes",
+    "basin-like, ridge-like, or saddle-like semantics from L1r",
+    "L1r proves leakage or transit",
+    "L1r proves experience, agency, spark, collapse, transfer, or PyGRC-equivalent events",
+    "persistent experience-like use from L1r without a separate persistence/L3 gate"
+  ],
+  "verdict": {
+    "status": "L1r_selected_region_true_hessian_direction_closed",
+    "interpretation": "L1r is now closed as a selected-region, geometry-qualified, active-null-replicated, diagnostic-only true-Hessian-direction layer. No L2 or semantic curvature-class language is backfilled into L1r."
+  },
+  "next_step": {
+    "recommended_step": "Step 29 - L2 Neutral Curvature-Class Feasibility on L1r Regions",
+    "rationale": "Only after L1r closeout should P28 attempt L2. The next attempt must be restricted to L1r-qualified regions and must start with neutral Hessian-shape labels rather than semantic basin/ridge/saddle names.",
+    "neutral_l2_labels": [
+      "positive_definite",
+      "negative_definite",
+      "indefinite",
+      "flat_or_weak",
+      "ill_conditioned"
+    ]
+  }
+}

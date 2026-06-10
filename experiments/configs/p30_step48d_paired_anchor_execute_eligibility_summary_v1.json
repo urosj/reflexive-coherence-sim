@@ -1,0 +1,522 @@
+{
+  "assigned_classes": [
+    "step48d_paired_axes_execute_comparator",
+    "step48d_no_post_split_basin_audit",
+    "step48d_prepared_hash_execute_reached"
+  ],
+  "claim_boundary": {
+    "first_split_execution_probe": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_commitment_promotion": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_post_split_persistence_audit": true,
+    "no_split_feedback": true,
+    "paper_30_extension_only": true,
+    "uses_expected_prepare_hash_from_step48b": true
+  },
+  "classification": {
+    "all_pair_rows_execute": true,
+    "comparator_executed_seed_count": 3,
+    "comparator_row_count": 3,
+    "primary_executed_seed_count": 3,
+    "primary_row_count": 3,
+    "result_interpretation": "execute_split follows the prepared-hash path for both carried axes; this opens a split-execution telemetry rung but does not choose between loaded/late prepare and gate competence, and does not define a basin."
+  },
+  "date": "2026-05-25",
+  "execution_metrics": {
+    "48B_y3170_northcap40": {
+      "executed_seed_count": 3,
+      "executed_split_count": 3,
+      "executed_steps": [
+        120,
+        420,
+        110
+      ],
+      "expected_hash_match_steps": [
+        120,
+        420,
+        110
+      ],
+      "prepare_hash_mismatch_count": 18,
+      "row_count": 3,
+      "selected_prepare_steps": [
+        120,
+        420,
+        110
+      ],
+      "split_reason_counts": {
+        "execute_split_gate_pass": 3,
+        "failure_code_not_allowed_nonpersistent_candidate": 92,
+        "prepare_hash_mismatch_execute": 18,
+        "seedable_not_positive": 70,
+        "unsampled_step": 1617
+      },
+      "split_status_counts": {
+        "none": 1797,
+        "split_executed": 3
+      }
+    },
+    "48B_y3180_northcap30": {
+      "executed_seed_count": 3,
+      "executed_split_count": 3,
+      "executed_steps": [
+        430,
+        250,
+        210
+      ],
+      "expected_hash_match_steps": [
+        430,
+        250,
+        210
+      ],
+      "prepare_hash_mismatch_count": 30,
+      "row_count": 3,
+      "selected_prepare_steps": [
+        430,
+        250,
+        210
+      ],
+      "split_reason_counts": {
+        "execute_split_gate_pass": 3,
+        "failure_code_not_allowed_nonpersistent_candidate": 70,
+        "prepare_hash_mismatch_execute": 30,
+        "seedable_not_positive": 80,
+        "unsampled_step": 1617
+      },
+      "split_status_counts": {
+        "none": 1797,
+        "split_executed": 3
+      }
+    }
+  },
+  "intro": "Preserving the pair is not about promoting both. It is about keeping the\ndistinction alive while testing the next rung.\n\nIf we jump to only 48B_y3180_northcap30, then a split result would be ambiguous:\ndid it work because late prepare matters, or did it fail because gate competence\nwas too weak?\n\nIf we jump to only 48B_y3170_northcap40, the reverse ambiguity appears: did gate\nhelp, or did reduced late/loaded prepare make the object worse?\n\nThe pair is the smallest useful experimental instrument we currently have for\nasking whether execute-split eligibility follows loaded/late prepare, follows\ngate competence, needs both, or shows that prepare-only is still insufficient.\n\nSo preserve the pair means: carry both forward as anchor/comparator, under the\nsame policy and regime, until the next observation tells us whether one axis\ndominates, both are required, or neither is enough. It is the observation-first\nmethod continuing: do not collapse a split property back into one predicted\nwinner too early.\n",
+  "method": {
+    "cuda_dispatched": true,
+    "execute_split_requested": true,
+    "mode": "paired_anchor_execute_split_with_step48b_prepare_hashes",
+    "post_split_persistence_audit": false,
+    "prepare_hash_strategy": "latest",
+    "split_feedback_enabled": false,
+    "uses_step48b_policy_ids": true
+  },
+  "next_recommended_step": "Classify 48D execution result. If both axes execute, the next rung is a post-split persistence/object audit with paired controls, not an identity or basin claim.",
+  "paired_axes": {
+    "gate_adjacent_prepare_comparator": "48B_y3170_northcap40",
+    "loaded_late_prepare_anchor": "48B_y3180_northcap30",
+    "reason_for_pair": "48B_y3180_northcap30 improves the loaded/late prepare axis, but 48B_y3170_northcap40 is the stronger gate-adjacent member. The axes remain split, so the next branch should preserve both as a paired anchor/comparator rather than prematurely executing split on one singleton."
+  },
+  "row_execute_audit": [
+    {
+      "action_reason_counts": {
+        "action_gate_pass_seedable_ready": 2,
+        "fatal_fail_closed": 582,
+        "preview_admissibility_required": 16
+      },
+      "executed_split_count": 1,
+      "executed_split_steps": [
+        120
+      ],
+      "execution_examples": [
+        {
+          "committed_daughter_count": 2,
+          "committed_support_budget_used": 2,
+          "daughter_count": 2,
+          "event_id": "14d92dc5eb2207e3",
+          "prepare_hash_match_pass": true,
+          "reason": "execute_split_gate_pass",
+          "step": 120
+        }
+      ],
+      "expected_hash_steps": [
+        120
+      ],
+      "load_id": "48B_y3170_northcap40",
+      "packet_id": "p30_step48b::48B_y3170_northcap40::seed2704",
+      "prepare_hash_mismatch_steps": [
+        10
+      ],
+      "prepare_hash_steps": [
+        10,
+        120
+      ],
+      "row_id": "48d_execute_48B_y3170_northcap40_seed2704",
+      "row_role": "gate_adjacent_prepare_comparator",
+      "sampled_count": 61,
+      "seed": 2704,
+      "selected_prepare_hash": "9d3b60c0ced20b3abb0c8587f000f9db826650f2cf8d768ab0604516c4cb3856",
+      "selected_prepare_step": 120,
+      "selected_prepare_strategy": "latest",
+      "source_prepare_row_id": "48b_48B_y3170_northcap40_seed2704",
+      "split_reason_counts": {
+        "execute_split_gate_pass": 1,
+        "failure_code_not_allowed_nonpersistent_candidate": 43,
+        "prepare_hash_mismatch_execute": 1,
+        "seedable_not_positive": 16,
+        "unsampled_step": 539
+      },
+      "split_status_counts": {
+        "none": 599,
+        "split_executed": 1
+      }
+    },
+    {
+      "action_reason_counts": {
+        "action_gate_pass_seedable_ready": 12,
+        "fatal_fail_closed": 539,
+        "preview_admissibility_required": 49
+      },
+      "executed_split_count": 1,
+      "executed_split_steps": [
+        420
+      ],
+      "execution_examples": [
+        {
+          "committed_daughter_count": 2,
+          "committed_support_budget_used": 2,
+          "daughter_count": 2,
+          "event_id": "e3a5d4e7aa403fb8",
+          "prepare_hash_match_pass": true,
+          "reason": "execute_split_gate_pass",
+          "step": 420
+        }
+      ],
+      "expected_hash_steps": [
+        420
+      ],
+      "load_id": "48B_y3170_northcap40",
+      "packet_id": "p30_step48b::48B_y3170_northcap40::seed2705",
+      "prepare_hash_mismatch_steps": [
+        10,
+        100,
+        200,
+        210,
+        220,
+        230,
+        240,
+        250,
+        280,
+        290,
+        410
+      ],
+      "prepare_hash_steps": [
+        10,
+        100,
+        200,
+        210,
+        220,
+        230,
+        240,
+        250,
+        280,
+        290,
+        410,
+        420
+      ],
+      "row_id": "48d_execute_48B_y3170_northcap40_seed2705",
+      "row_role": "gate_adjacent_prepare_comparator",
+      "sampled_count": 61,
+      "seed": 2705,
+      "selected_prepare_hash": "78deb29afea673bd0ee5c887e45f49829fd5d4befab22bdcfdfd68b46a63347b",
+      "selected_prepare_step": 420,
+      "selected_prepare_strategy": "latest",
+      "source_prepare_row_id": "48b_48B_y3170_northcap40_seed2705",
+      "split_reason_counts": {
+        "execute_split_gate_pass": 1,
+        "prepare_hash_mismatch_execute": 11,
+        "seedable_not_positive": 49,
+        "unsampled_step": 539
+      },
+      "split_status_counts": {
+        "none": 599,
+        "split_executed": 1
+      }
+    },
+    {
+      "action_reason_counts": {
+        "action_gate_pass_seedable_ready": 7,
+        "fatal_fail_closed": 588,
+        "preview_admissibility_required": 5
+      },
+      "executed_split_count": 1,
+      "executed_split_steps": [
+        110
+      ],
+      "execution_examples": [
+        {
+          "committed_daughter_count": 2,
+          "committed_support_budget_used": 2,
+          "daughter_count": 2,
+          "event_id": "96c19f8a1a9e8274",
+          "prepare_hash_match_pass": true,
+          "reason": "execute_split_gate_pass",
+          "step": 110
+        }
+      ],
+      "expected_hash_steps": [
+        110
+      ],
+      "load_id": "48B_y3170_northcap40",
+      "packet_id": "p30_step48b::48B_y3170_northcap40::seed2706",
+      "prepare_hash_mismatch_steps": [
+        10,
+        50,
+        60,
+        70,
+        80,
+        100
+      ],
+      "prepare_hash_steps": [
+        10,
+        50,
+        60,
+        70,
+        80,
+        100,
+        110
+      ],
+      "row_id": "48d_execute_48B_y3170_northcap40_seed2706",
+      "row_role": "gate_adjacent_prepare_comparator",
+      "sampled_count": 61,
+      "seed": 2706,
+      "selected_prepare_hash": "f7e73379c783cc9f3735d0f9e78b869de08e6fa27b8d98c7898ef5905f089d44",
+      "selected_prepare_step": 110,
+      "selected_prepare_strategy": "latest",
+      "source_prepare_row_id": "48b_48B_y3170_northcap40_seed2706",
+      "split_reason_counts": {
+        "execute_split_gate_pass": 1,
+        "failure_code_not_allowed_nonpersistent_candidate": 49,
+        "prepare_hash_mismatch_execute": 6,
+        "seedable_not_positive": 5,
+        "unsampled_step": 539
+      },
+      "split_status_counts": {
+        "none": 599,
+        "split_executed": 1
+      }
+    },
+    {
+      "action_reason_counts": {
+        "action_gate_pass_seedable_ready": 15,
+        "fatal_fail_closed": 539,
+        "preview_admissibility_required": 46
+      },
+      "executed_split_count": 1,
+      "executed_split_steps": [
+        430
+      ],
+      "execution_examples": [
+        {
+          "committed_daughter_count": 2,
+          "committed_support_budget_used": 2,
+          "daughter_count": 2,
+          "event_id": "b56c8c38c5b988a6",
+          "prepare_hash_match_pass": true,
+          "reason": "execute_split_gate_pass",
+          "step": 430
+        }
+      ],
+      "expected_hash_steps": [
+        430
+      ],
+      "load_id": "48B_y3180_northcap30",
+      "packet_id": "p30_step48b::48B_y3180_northcap30::seed2704",
+      "prepare_hash_mismatch_steps": [
+        70,
+        100,
+        110,
+        200,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420
+      ],
+      "prepare_hash_steps": [
+        70,
+        100,
+        110,
+        200,
+        330,
+        340,
+        350,
+        360,
+        370,
+        380,
+        390,
+        400,
+        410,
+        420,
+        430
+      ],
+      "row_id": "48d_execute_48B_y3180_northcap30_seed2704",
+      "row_role": "loaded_late_prepare_anchor",
+      "sampled_count": 61,
+      "seed": 2704,
+      "selected_prepare_hash": "8c3cf13a15dd03d8bcfbcd5db72f9cd6c432e0e006f16a71efa65b5f645154c9",
+      "selected_prepare_step": 430,
+      "selected_prepare_strategy": "latest",
+      "source_prepare_row_id": "48b_48B_y3180_northcap30_seed2704",
+      "split_reason_counts": {
+        "execute_split_gate_pass": 1,
+        "prepare_hash_mismatch_execute": 14,
+        "seedable_not_positive": 46,
+        "unsampled_step": 539
+      },
+      "split_status_counts": {
+        "none": 599,
+        "split_executed": 1
+      }
+    },
+    {
+      "action_reason_counts": {
+        "action_gate_pass_seedable_ready": 12,
+        "fatal_fail_closed": 570,
+        "preview_admissibility_required": 18
+      },
+      "executed_split_count": 1,
+      "executed_split_steps": [
+        250
+      ],
+      "execution_examples": [
+        {
+          "committed_daughter_count": 2,
+          "committed_support_budget_used": 2,
+          "daughter_count": 2,
+          "event_id": "c3d0438cc19c74d8",
+          "prepare_hash_match_pass": true,
+          "reason": "execute_split_gate_pass",
+          "step": 250
+        }
+      ],
+      "expected_hash_steps": [
+        250
+      ],
+      "load_id": "48B_y3180_northcap30",
+      "packet_id": "p30_step48b::48B_y3180_northcap30::seed2705",
+      "prepare_hash_mismatch_steps": [
+        100,
+        110,
+        120,
+        140,
+        150,
+        160,
+        170,
+        180,
+        200,
+        210,
+        220
+      ],
+      "prepare_hash_steps": [
+        100,
+        110,
+        120,
+        140,
+        150,
+        160,
+        170,
+        180,
+        200,
+        210,
+        220,
+        250
+      ],
+      "row_id": "48d_execute_48B_y3180_northcap30_seed2705",
+      "row_role": "loaded_late_prepare_anchor",
+      "sampled_count": 61,
+      "seed": 2705,
+      "selected_prepare_hash": "bdfa5a9e030a0156f57fe79f64c6f348d378dc8695e40f426a1acfbf95c373da",
+      "selected_prepare_step": 250,
+      "selected_prepare_strategy": "latest",
+      "source_prepare_row_id": "48b_48B_y3180_northcap30_seed2705",
+      "split_reason_counts": {
+        "execute_split_gate_pass": 1,
+        "failure_code_not_allowed_nonpersistent_candidate": 31,
+        "prepare_hash_mismatch_execute": 11,
+        "seedable_not_positive": 18,
+        "unsampled_step": 539
+      },
+      "split_status_counts": {
+        "none": 599,
+        "split_executed": 1
+      }
+    },
+    {
+      "action_reason_counts": {
+        "action_gate_pass_seedable_ready": 6,
+        "fatal_fail_closed": 578,
+        "preview_admissibility_required": 16
+      },
+      "executed_split_count": 1,
+      "executed_split_steps": [
+        210
+      ],
+      "execution_examples": [
+        {
+          "committed_daughter_count": 2,
+          "committed_support_budget_used": 2,
+          "daughter_count": 2,
+          "event_id": "10b5d3a831218eb5",
+          "prepare_hash_match_pass": true,
+          "reason": "execute_split_gate_pass",
+          "step": 210
+        }
+      ],
+      "expected_hash_steps": [
+        210
+      ],
+      "load_id": "48B_y3180_northcap30",
+      "packet_id": "p30_step48b::48B_y3180_northcap30::seed2706",
+      "prepare_hash_mismatch_steps": [
+        70,
+        90,
+        180,
+        190,
+        200
+      ],
+      "prepare_hash_steps": [
+        70,
+        90,
+        180,
+        190,
+        200,
+        210
+      ],
+      "row_id": "48d_execute_48B_y3180_northcap30_seed2706",
+      "row_role": "loaded_late_prepare_anchor",
+      "sampled_count": 61,
+      "seed": 2706,
+      "selected_prepare_hash": "b8a1a73b50bbc18ab87ae34b3c76a1b491cc5244c472ed9cee857c09d3c5f368",
+      "selected_prepare_step": 210,
+      "selected_prepare_strategy": "latest",
+      "source_prepare_row_id": "48b_48B_y3180_northcap30_seed2706",
+      "split_reason_counts": {
+        "execute_split_gate_pass": 1,
+        "failure_code_not_allowed_nonpersistent_candidate": 39,
+        "prepare_hash_mismatch_execute": 5,
+        "seedable_not_positive": 16,
+        "unsampled_step": 539
+      },
+      "split_status_counts": {
+        "none": 599,
+        "split_executed": 1
+      }
+    }
+  ],
+  "schema_name": "P30Step48DPairedAnchorExecuteEligibilitySummary",
+  "schema_version": "1.0.0",
+  "source_manifest": "outputs/p30/step48d-paired-anchor-execute-eligibility-v1/p30_step48d_paired_anchor_execute_eligibility_manifest.json",
+  "source_step48b_summary": "outputs/p30/step48b-stable-prepare-search-v1/p30_step48b_stable_prepare_search_summary.json",
+  "source_step48b_verdict": "step48b_late_recurrent_prepare_improved_candidate_non_promoting",
+  "source_step48c_summary": "outputs/p30/step48c-stable-late-prepare-classifier-v1/p30_step48c_stable_late_prepare_classifier_summary.json",
+  "source_step48c_verdict": "step48c_loaded_late_and_gate_adjacent_axes_split_no_singleton_execute_anchor_non_promoting",
+  "status": "completed_cuda_paired_anchor_execute_eligibility_probe",
+  "verdict": "step48d_prepared_hash_execute_reached_for_pair_non_promoting"
+}

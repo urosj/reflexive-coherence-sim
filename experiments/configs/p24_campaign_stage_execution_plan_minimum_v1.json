@@ -1,0 +1,72 @@
+{
+  "schema_id": "p24_campaign_stage_execution_plan_minimum_schema_v1",
+  "policy_id": "p24_campaign_stage_execution_plan_minimum_v1",
+  "purpose": "Minimum fixture for orchestrator stage-execution plan payload shape.",
+  "intent": [
+    "Provide one schema-valid stage execution plan fixture before orchestrator routing is implemented.",
+    "Keep stage depth and eligibility signaling explicit and auditable."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Execution planning can silently drift from contracts; this fixture pins required fields early.",
+    "how_to_use": "Validate this fixture against p24_campaign_stage_execution_plan_schema_v1 and reuse its shape in orchestrator pre-stage emission.",
+    "what_not_to_do": "Do not skip stage-eligibility reasons when a requested stage depth cannot be reached."
+  },
+  "plan": {
+    "schema_id": "p24_campaign_stage_execution_plan_v1",
+    "policy_id": "p24_campaign_contract_v1",
+    "campaign_id": "p24_example_campaign",
+    "generated_at_utc": "2026-04-01T00:00:00Z",
+    "mode": "campaign",
+    "plan_kind": "descriptive_pre_routing_skeleton",
+    "eligibility_semantics": "provisional_non_interpretive",
+    "requested_stage_depth": "F",
+    "selected_stage_sequence": ["A", "B", "C", "D", "E", "F"],
+    "reached_stage_sequence": [],
+    "highest_reached_stage_id": "",
+    "runner_byproduct_stage_ids": [],
+    "runner_byproduct_non_authoritative_for_campaign_scope": true,
+    "stage_eligibility_plan": [
+      {
+        "stage_id": "A",
+        "eligible": true,
+        "required_upstream_surfaces": ["startup_packet", "taxonomy_rows"],
+        "blocked_reason_codes": []
+      },
+      {
+        "stage_id": "F",
+        "eligible": false,
+        "required_upstream_surfaces": ["stage_e_root", "redistribution_decision_rows"],
+        "blocked_reason_codes": ["UPSTREAM_STAGE_E_MISSING"]
+      }
+    ],
+    "selected_prior_band": "p24_axis1_prior_band_a",
+    "selected_comparator_package_id": "p24_cmp_pkg_example_v1",
+    "selected_window_profile": "p24_window_checkpoint_contract_v1",
+    "selected_checkpoint_profile": "p24_window_checkpoint_contract_v1",
+    "selected_search_budget_profile_id": "p24_search_budget_profile_v1",
+    "governance_engine_executed": false,
+    "governance_action": "not_evaluated",
+    "governance_branch_status": "",
+    "governance_stop_trigger_reason_codes": [],
+    "governance_widening_stop_force_rule_passed": true,
+    "branch_status_transitions": [
+      {
+        "transition_index": 1,
+        "from_branch_status": "active",
+        "to_branch_status": "active",
+        "transition_reason_codes": ["GOVERNANCE_ENGINE_SKIPPED_PREFLIGHT_BLOCKED"],
+        "source": "orchestrator_fallback"
+      }
+    ],
+    "governance_artifact_paths": {
+      "search_budget_governance_report_path": "",
+      "expansion_trace_rows_path": "",
+      "branch_summary_path": "",
+      "next_expansion_context_path": "",
+      "governor_history_path": "",
+      "branch_governance_trace_rows_path": "outputs/p24/example/p24_branch_governance_trace_rows_v1.jsonl"
+    },
+    "plan_digest": "plan_digest_example",
+    "notes": "minimum stage execution plan fixture"
+  }
+}

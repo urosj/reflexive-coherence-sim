@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "detail": "simulation-v23-cuda.py compiled successfully",
+      "name": "v23_py_compile_passes",
+      "passed": true
+    },
+    {
+      "detail": "v22 remains free of the H7 target action string",
+      "name": "v22_does_not_define_two_center_target",
+      "passed": true
+    },
+    {
+      "detail": "existing pair-local target remains present",
+      "name": "v23_defines_pair_local_target",
+      "passed": true
+    },
+    {
+      "detail": "new split-local two-center target is present in v23",
+      "name": "v23_defines_two_center_target",
+      "passed": true
+    },
+    {
+      "detail": "default scalar-pair target action still resolves to pair-local flux",
+      "name": "v23_default_target_remains_pair_local",
+      "passed": true
+    },
+    {
+      "detail": "target_action validation accepts the existing and opt-in targets",
+      "name": "v23_allowed_actions_include_both_targets",
+      "passed": true
+    },
+    {
+      "detail": "new two-center map keys are allowed in scalar_pair_feedback_contract",
+      "name": "v23_parser_accepts_two_center_policy_keys",
+      "passed": true
+    },
+    {
+      "detail": "split-local target fails closed when action primary targets are absent or invalid",
+      "name": "v23_split_local_requires_primary_targets_fail_closed",
+      "passed": true
+    },
+    {
+      "detail": "split-local coefficient-map digest includes the new geometry-defining inputs",
+      "name": "v23_split_local_digest_includes_map_parameters",
+      "passed": true
+    },
+    {
+      "detail": "split-local scheduled rows emit target/map telemetry",
+      "name": "v23_split_local_telemetry_is_target_specific",
+      "passed": true
+    },
+    {
+      "detail": {
+        "policy_target_action": "pair_local_flux_coefficient_map"
+      },
+      "name": "base_v23_scalar_pair_policy_remains_pair_local",
+      "passed": true
+    },
+    {
+      "detail": "base policy remains the old pair-local policy surface",
+      "name": "base_v23_scalar_pair_policy_has_no_two_center_override",
+      "passed": true
+    }
+  ],
+  "checks_passed": 12,
+  "checks_total": 12,
+  "claim_boundary": "Static implementation audit only. CUDA validation of the new opt-in target_action remains the next P30 step.",
+  "created_at_utc": "2026-05-27T08:38:42.640986+00:00",
+  "policy_path": "experiments/policies/v23/appendix_c_split/p23_appendix_c_split_feedback_scalar_pair_policy_v1.json",
+  "simulation_v22_path": "simulations/active/simulation-v22-cuda.py",
+  "simulation_v22_sha256": "eeb660415aed429e69a318e406b61fb3bacda0977cc149f617d5f512d132adb1",
+  "simulation_v23_path": "simulations/active/simulation-v23-cuda.py",
+  "simulation_v23_sha256": "456985c5aa4b544faca7dec7fb40195e93a912625daac020c8ea57d92ccf7f0d",
+  "status": "complete",
+  "step": "30H/H7",
+  "verdict": "h7_v23_split_local_two_center_extension_static_checks_passed"
+}

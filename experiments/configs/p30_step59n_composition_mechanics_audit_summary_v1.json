@@ -1,0 +1,214 @@
+{
+  "check_pass_count": 7,
+  "check_total_count": 7,
+  "checks": {
+    "all_sources_present": true,
+    "analysis_only": true,
+    "decoupling_failure_retained": true,
+    "positive_composition_example_retained": true,
+    "relation_condition_retained": true,
+    "route_conversion_failure_retained": true,
+    "tradeoff_failure_retained": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 59N asks how composition actually works in the P30 evidence.\n\nStep 59M validated the negative guard: observed property A plus observed\nproperty B should not be assumed to become AB. Step 59N now classifies the\npositive mechanics: what must be present for composition to be more than\ncoavailability, and what conversion modes explain the failures.\n",
+  "phase_status": "completed_analysis_only_mechanics_audit",
+  "post_result_classification": {
+    "composition_ladder": [
+      {
+        "definition": "A and B can be named by the observer, but no evidence shows they coexist in a relevant surface.",
+        "rung": "CM0_named_ingredients"
+      },
+      {
+        "definition": "A and B both appear somewhere in the archive, but not as one evolving object.",
+        "rung": "CM1_archive_coavailability"
+      },
+      {
+        "definition": "A and B are present in the same row, C0, or region, but dynamic retention is unproven.",
+        "rung": "CM2_row_or_region_copresence"
+      },
+      {
+        "definition": "A remains available while B activates; the combined object survives temporal evolution.",
+        "rung": "CM3_dynamic_coretention"
+      },
+      {
+        "definition": "A and B do not consume or displace each other; their roles are complementary under the route ecology.",
+        "rung": "CM4_role_compatibility"
+      },
+      {
+        "definition": "The PDE carries the A/B relation through a route and expresses the intended composite class.",
+        "rung": "CM5_route_coupled_composite_expression"
+      },
+      {
+        "definition": "The composite relation appears across seeds, sources, or recurrences without hand selection.",
+        "rung": "CM6_abundant_or_recurrent_composition"
+      }
+    ],
+    "mechanics_model": {
+      "failure_modes": [
+        "component coavailability without temporal alignment",
+        "resource tradeoff where one property purchases itself by consuming the other",
+        "route conversion where the composite becomes a third class",
+        "probe-thresholded susceptibility without endogenous regeneration",
+        "relation identified but not abundant or recurrent"
+      ],
+      "required_conditions": [
+        "component roles are complementary rather than merely co-present",
+        "the support route carries both roles through the relevant transition",
+        "material/support needed by one role is not spent by the other",
+        "route ownership remains compatible with the intended composite class",
+        "the relation persists beyond C0 or probe-supported expression"
+      ],
+      "short_form": "Composition in this RC/PDE lineage is dynamic role compatibility, not additive assembly.",
+      "working_definition": "A composed property exists when the PDE carries the relation between component roles through time, so one role does not deplete, displace, phase-separate from, or route-convert the other before the composite effect is expressed."
+    },
+    "mechanism_rows": [
+      {
+        "blocking_boundary": "CM3_dynamic_coretention_and_CM4_role_compatibility_absent",
+        "composition_status": "failed_by_decoupling",
+        "evidence_class": "native_components_available_without_native_composition",
+        "ladder_rung_reached": "CM1_archive_coavailability",
+        "mechanism_id": "M1_component_coavailability_without_composition",
+        "mechanistic_reading": "The PDE can express the named parts in the archive, but does not automatically align them in one evolving object. Coavailability is therefore below composition.",
+        "signature": {
+          "aligned_candidate_available": false,
+          "high_focus_available": true,
+          "smooth_bridge_available": false,
+          "strict_selector_available": true
+        },
+        "source_steps": [
+          "50Y"
+        ]
+      },
+      {
+        "blocking_boundary": "CM6_abundance_or_recurrence_absent",
+        "composition_status": "conditional_success_small_n",
+        "evidence_class": "selector_reservoir_composition_selects_release_small_n",
+        "ladder_rung_reached": "CM5_route_coupled_composite_expression_small_n",
+        "mechanism_id": "M2_selector_reservoir_role_composition",
+        "mechanistic_reading": "This is the positive model. One part selects or localizes the route, while the other supplies releasable body. Composition appears when the roles are complementary and carried together through the domain-release transition.",
+        "signature": {
+          "near_threshold": 0.02452361283940263,
+          "near_without_reservoir_rows": 2,
+          "neither_rows": 3,
+          "release_rows_with_near_and_reservoir": 2,
+          "reservoir_threshold": 0.45672936737537384,
+          "reservoir_without_near_rows": 1
+        },
+        "source_steps": [
+          "53T"
+        ]
+      },
+      {
+        "blocking_boundary": "CM4_role_compatibility_absent",
+        "composition_status": "failed_by_resource_antagonism",
+        "evidence_class": "lip_family_demoted_static_geometry_not_material_retaining_turn_generator",
+        "ladder_rung_reached": "CM2_row_or_region_copresence_then_tradeoff",
+        "mechanism_id": "M3_resource_tradeoff_conversion",
+        "mechanistic_reading": "A support that improves one component can spend the substrate needed by the other. Here turn support was not compatible with retaining the material floor.",
+        "signature": {
+          "core_funded_class": "TM0_no_turn_material_coformation",
+          "orientation_gain": 0.0016699277475709096,
+          "shoulder_funded_class": "TM2_turn_without_material",
+          "step90_material_change": -3.4122443199157715
+        },
+        "source_steps": [
+          "55Q",
+          "56C"
+        ]
+      },
+      {
+        "blocking_boundary": "generator_or_abundance_not_established",
+        "composition_status": "relation_identified_not_generator",
+        "evidence_class": "coarrival_is_subregion_balance_with_route_plurality",
+        "ladder_rung_reached": "CM4_role_compatibility_relation_identified",
+        "mechanism_id": "M4_subregion_balance_relation",
+        "mechanistic_reading": "Composition can be a balance relation rather than a single geometry. Different routes can satisfy the relation, but material-only and balance-only controls do not.",
+        "signature": {
+          "has_balance_without_material_controls": true,
+          "has_material_without_balance_control": true,
+          "positive_route_classes": [
+            "ambient_led_against_material_drag",
+            "material_led_against_ambient_drag"
+          ],
+          "route_class_counts": {
+            "ambient_led_against_material_drag": 3,
+            "both_subregions_collapsing": 3,
+            "material_led_against_ambient_drag": 11
+          }
+        },
+        "source_steps": [
+          "58J"
+        ]
+      },
+      {
+        "blocking_boundary": "CM3_dynamic_coretention_absent",
+        "composition_status": "failed_by_route_conversion",
+        "evidence_class": "external_funded_lip_converts_material_anchor_to_ambient_led_balance_only",
+        "ladder_rung_reached": "CM2_initial_copresence_only",
+        "mechanism_id": "M5_route_conversion_under_apparent_copresence",
+        "mechanistic_reading": "Initial co-presence of material and context is not composition. The added context changed route ownership, improved balance, and lost the material floor.",
+        "signature": {
+          "balance_gain_count": 3,
+          "material_loss_count": 3,
+          "route_flip_count": 3,
+          "rows": 3
+        },
+        "source_steps": [
+          "59L"
+        ]
+      },
+      {
+        "blocking_boundary": "CM3_dynamic_coretention_and_CM6_recurrence_absent",
+        "composition_status": "probe_exposed_not_native",
+        "evidence_class": "source_pair_class_has_support_threshold",
+        "ladder_rung_reached": "CM2_probe_supported_expression",
+        "mechanism_id": "M6_probe_threshold_susceptibility",
+        "mechanistic_reading": "A probe can reveal susceptibility or threshold, but thresholded expression is not yet native composition unless the system regenerates the precondition without the probe.",
+        "signature": {
+          "49zr_overall": "source_pair_class_has_probe_amplitude_threshold",
+          "49zr_verdict": "step49zr_source_pair_class_amplitude_threshold_observed_non_promoting",
+          "49zt_overall": "source_pair_class_has_support_threshold",
+          "49zt_verdict": "step49zt_source_pair_class_support_threshold_observed_non_promoting",
+          "probe_class": "source_pair_class_has_probe_amplitude_threshold",
+          "support_class": "source_pair_class_has_support_threshold"
+        },
+        "source_steps": [
+          "49ZR",
+          "49ZT"
+        ]
+      }
+    ],
+    "next_step": {
+      "mode": "analysis_first",
+      "purpose": "Apply the CM ladder specifically to material/balance rows and identify whether any existing trajectories reach CM3 dynamic co-retention or CM4 role compatibility before another CUDA design.",
+      "step_id": "59O",
+      "title": "Material-Balance Compatibility Slice"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore",
+      "universal theory of RC composition"
+    ],
+    "overall_class": "composition_as_dynamic_role_compatibility"
+  },
+  "schema_name": "P30Step59NCompositionMechanicsAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "49ZR": "outputs/p30/step49zr-probe-withdrawal-ladder-v1/p30_step49zr_probe_withdrawal_ladder_summary.json",
+    "49ZT": "outputs/p30/step49zt-support-withdrawal-at-threshold-v1/p30_step49zt_support_withdrawal_at_threshold_summary.json",
+    "50Y": "outputs/p30/step50y-native-precondition-boundary-arc-classifier-v1/p30_step50y_native_precondition_boundary_arc_classifier_summary.json",
+    "53T": "outputs/p30/step53t-selector-reservoir-composition-classifier-v1/p30_step53t_selector_reservoir_composition_classifier_summary.json",
+    "55Q": "outputs/p30/step55q-synchrony-probe-evidence-classifier-v1/p30_step55q_synchrony_probe_evidence_classifier_summary.json",
+    "56C": "outputs/p30/step56c-core-funded-lip-evidence-classifier-v1/p30_step56c_core_funded_lip_evidence_classifier_summary.json",
+    "58J": "outputs/p30/step58j-subregion-balance-route-classifier-v1/p30_step58j_subregion_balance_route_classifier_summary.json",
+    "59L": "outputs/p30/step59l-external-funded-context-lip-verdict-v1/p30_step59l_external_funded_context_lip_verdict_summary.json",
+    "59M": "outputs/p30/step59m-property-composability-retrospective-v1/p30_step59m_property_composability_retrospective_summary.json"
+  },
+  "verdict": "step59n_composition_mechanics_classified_non_promoting"
+}

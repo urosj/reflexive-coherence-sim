@@ -1,0 +1,59 @@
+{
+  "check_pass_count": 4,
+  "check_total_count": 4,
+  "checks": {
+    "analysis_only": true,
+    "reframe_separates_selector_from_release": true,
+    "source_53q_expected_boundary": true,
+    "source_53q_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 53R reframes the Step 53 native-generator object after 53Q.\n\nThe near-carrier selector is real enough to appear in extension seeds, but it\nis not sufficient. What fails is support release at the domain step. Therefore\nthe object is not \"make the pre-domain selector appear\"; it is a composition:\n\n  pre-domain near-carrier presence\n  plus domain-step support release\n  plus late context recoupling\n\n53R records this correction before any further CUDA.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "composition_contract": {
+      "components": [
+        "pre_domain_near_carrier_presence",
+        "domain_step_support_release",
+        "late_context_recoupling"
+      ],
+      "next_required_audit": {
+        "mode": "analysis_only",
+        "purpose": "Compare rows with near-carrier selector plus support release against selector-without-release rows to find whether release has its own pre-domain precursor.",
+        "step_id": "53S",
+        "title": "Domain Release Precursor Audit"
+      },
+      "not_object": [
+        "selector availability alone",
+        "late context alone",
+        "split eligibility",
+        "near lift without support release",
+        "support depletion by direct external intervention"
+      ],
+      "object": "selector_plus_domain_release_composition_candidate"
+    },
+    "interpretation": "The 53P/53Q result prevents a selector-only naturalization claim. The missing function is the domain-step release that lets near-carrier presence become transport rather than retained support.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Compare rows with near-carrier selector plus support release against selector-without-release rows to find whether release has its own pre-domain precursor.",
+      "step_id": "53S",
+      "title": "Domain Release Precursor Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "native_generator_object_reframed_to_selector_plus_domain_release"
+  },
+  "schema_name": "P30Step53RDomainReleaseBoundaryReframingSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53q_summary": "outputs/p30/step53q-pre-domain-selector-availability-classifier-v1/p30_step53q_pre_domain_selector_availability_classifier_summary.json"
+  },
+  "verdict": "step53r_native_generator_object_reframed_to_selector_plus_domain_release_non_promoting"
+}

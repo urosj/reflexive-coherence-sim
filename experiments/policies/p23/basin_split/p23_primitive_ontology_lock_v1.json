@@ -1,0 +1,53 @@
+{
+  "schema_id": "p23_primitive_ontology_lock_schema_v1",
+  "policy_id": "p23_primitive_ontology_lock_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "phase": "p23_pre_p1_lock"
+  },
+  "analysis_surface_contract": {
+    "analysis_surface_policy_id": "p23_analysis_surface_policy_v1",
+    "analysis_surface_source": "policy_pinned_effective_surface",
+    "analysis_surface_preprocessing_rule": "policy_declared_only"
+  },
+  "primitive_hierarchy_contract": {
+    "ordered_objects": [
+      "observation_surface",
+      "preprocessed_surface",
+      "support_set",
+      "support_component",
+      "local_extremum_candidate",
+      "noise_extremum",
+      "subbasin_candidate",
+      "basin_region",
+      "connected_multi_center_basin",
+      "true_two_basin_separation"
+    ],
+    "ontology_order_strict": true,
+    "shape_taxonomy_must_follow_primitive_layer": true,
+    "level_decisions_cannot_bypass_primitive_layer": true
+  },
+  "representative_point_contract": {
+    "representative_point_policy_id": "p23_representative_point_policy_v1",
+    "canonical_rule": "basin_centroid",
+    "diagnostic_secondary_rule": "deepest_extremum_diagnostic_only",
+    "canonical_rule_required_for_localization_persistence_remerge": true
+  },
+  "xs_selector_contract": {
+    "x_s_selector_policy_id": "p23_xs_selector_policy_v1",
+    "selector_rule": "gradient_argmin_inside_policy_declared_critical_region",
+    "tie_break_rule": "stable_lexicographic_after_score_sort"
+  },
+  "lineage_matching_contract": {
+    "component_lineage_match_policy_id": "p23_component_lineage_match_policy_v1",
+    "basin_region_lineage_match_policy_id": "p23_basin_region_lineage_match_policy_v1",
+    "deterministic_matching_required": true,
+    "cross_time_relabel_handling": "policy_pinned_split_merge_relabel_aware",
+    "tie_break_rule": "stable_lexicographic_after_score_sort"
+  },
+  "transition_order_contract": {
+    "forbid_direct_jump_to_two_basin_separated_persistent_without_transient_or_direct_event": true,
+    "direct_separation_event_policy_required": true
+  }
+}

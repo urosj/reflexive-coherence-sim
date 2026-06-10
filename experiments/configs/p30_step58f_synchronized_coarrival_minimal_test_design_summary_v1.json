@@ -1,0 +1,283 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "all_fields_available": true,
+    "analysis_only": true,
+    "fixed_reference_roles_present": true,
+    "seventeen_margin_rows_loaded": true,
+    "source_58e_expected_class": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 58F defines the smallest next test for synchronized co-arrival.\n\n58A-E reframed robustness as condition co-arrival with sparse surplus:\n\n  material availability,\n  step90 material floor,\n  and non-collapsing local J_outward\n  arrive together during the 85-to-90 approach window.\n\nThe method guard is important. The next test must not tune those scalar\nthresholds. That would repeat the Step 50 proxy-localization trap. Instead,\n58F asks whether the co-arrival has a more reusable geometric signature:\n\n  are material-bearing cells and non-collapsing/outward local J cells\n  spatially co-localized in the local support band?\n\nIf yes, the next object is not a higher threshold; it is a condition geometry\nthat helps material and turning meet in the same place and phase. If no, the\nco-arrival remains a scalar/temporal boundary and should not be promoted.\n",
+  "phase_status": "completed_analysis_only_design",
+  "post_result_classification": {
+    "cohort_rows": [
+      {
+        "condition_class": "E3_recovery_emergence_observed",
+        "field_dump": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741/telemetry/simulation-v22-cuda-seed-2741-1780201442-16219.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "positive_boundary_edge",
+        "post90_material_recovery_pass": true,
+        "role": "edge_positive_reference",
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "edge_synchronized_coarrival"
+      },
+      {
+        "condition_class": "E3_recovery_emergence_observed",
+        "field_dump": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742/telemetry/simulation-v22-cuda-seed-2742-1780201442-16220.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "positive_boundary_edge",
+        "post90_material_recovery_pass": true,
+        "role": "edge_positive_reference",
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "edge_synchronized_coarrival"
+      },
+      {
+        "condition_class": "E0_conditions_absent_or_subthreshold",
+        "field_dump": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2743/telemetry/simulation-v22-cuda-seed-2743-1780201442-16218.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_no_condition",
+        "post90_material_recovery_pass": false,
+        "role": "subthreshold_control",
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2743",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "subthreshold_or_absent"
+      },
+      {
+        "condition_class": "E1_turning_without_material",
+        "field_dump": "outputs/p30/step53j-fixed-context-role-availability-gate-v1/prepare_search/53j_prepare_53J_baseline_context_role_availability_seed2744/telemetry/simulation-v22-cuda-seed-2744-1780202276-21217.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_single_condition_component",
+        "post90_material_recovery_pass": false,
+        "role": "turning_without_material_control",
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2744",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "turning_available_material_absent"
+      },
+      {
+        "condition_class": "E1_turning_without_material",
+        "field_dump": "outputs/p30/step53j-fixed-context-role-availability-gate-v1/prepare_search/53j_prepare_53J_baseline_context_role_availability_seed2745/telemetry/simulation-v22-cuda-seed-2745-1780202276-21218.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_single_condition_component",
+        "post90_material_recovery_pass": false,
+        "role": "turning_without_material_control",
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "turning_available_material_absent"
+      },
+      {
+        "condition_class": "E2_material_ready_turning_missing",
+        "field_dump": "outputs/p30/step53p-pre-domain-near-carrier-availability-gate-v1/prepare_search/53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746/telemetry/simulation-v22-cuda-seed-2746-1780203320-26565.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_two_condition_near_miss",
+        "post90_material_recovery_pass": false,
+        "role": "material_ready_turning_collapse_control",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "material_ready_turning_collapse"
+      },
+      {
+        "condition_class": "E0_conditions_absent_or_subthreshold",
+        "field_dump": "outputs/p30/step53p-pre-domain-near-carrier-availability-gate-v1/prepare_search/53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2747/telemetry/simulation-v22-cuda-seed-2747-1780203320-26566.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_no_condition",
+        "post90_material_recovery_pass": false,
+        "role": "subthreshold_control",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2747",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "subthreshold_or_absent"
+      },
+      {
+        "condition_class": "E1_material_without_full_context",
+        "field_dump": "outputs/p30/step53p-pre-domain-near-carrier-availability-gate-v1/prepare_search/53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748/telemetry/simulation-v22-cuda-seed-2748-1780203320-26567.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_single_condition_component",
+        "post90_material_recovery_pass": false,
+        "role": "partial_material_context_control",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "partial_material_context"
+      },
+      {
+        "condition_class": "E3_recovery_emergence_observed",
+        "field_dump": "outputs/p30/step54f-early-route-availability-gate-v1/prepare_search/54f_prepare_54F_baseline_early_route_availability_seed2749/telemetry/simulation-v22-cuda-seed-2749-1780204763-33980.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "positive_surplus_condition_candidate",
+        "post90_material_recovery_pass": true,
+        "role": "surplus_positive_reference",
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "surplus_synchronized_coarrival"
+      },
+      {
+        "condition_class": "E0_conditions_absent_or_subthreshold",
+        "field_dump": "outputs/p30/step54f-early-route-availability-gate-v1/prepare_search/54f_prepare_54F_baseline_early_route_availability_seed2750/telemetry/simulation-v22-cuda-seed-2750-1780204763-33982.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_no_condition",
+        "post90_material_recovery_pass": false,
+        "role": "subthreshold_control",
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2750",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "subthreshold_or_absent"
+      },
+      {
+        "condition_class": "E0_conditions_absent_or_subthreshold",
+        "field_dump": "outputs/p30/step54f-early-route-availability-gate-v1/prepare_search/54f_prepare_54F_baseline_early_route_availability_seed2751/telemetry/simulation-v22-cuda-seed-2751-1780204762-33981.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_no_condition",
+        "post90_material_recovery_pass": false,
+        "role": "subthreshold_control",
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2751",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "subthreshold_or_absent"
+      },
+      {
+        "condition_class": "E1_turning_without_material",
+        "field_dump": "outputs/p30/step54s-inner-near-capture-availability-gate-v1/prepare_search/54s_prepare_54S_baseline_inner_near_capture_availability_seed2752/telemetry/simulation-v22-cuda-seed-2752-1780206719-43574.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_single_condition_component",
+        "post90_material_recovery_pass": false,
+        "role": "turning_without_material_control",
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2752",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "turning_available_material_absent"
+      },
+      {
+        "condition_class": "E1_turning_without_material",
+        "field_dump": "outputs/p30/step54s-inner-near-capture-availability-gate-v1/prepare_search/54s_prepare_54S_baseline_inner_near_capture_availability_seed2753/telemetry/simulation-v22-cuda-seed-2753-1780206719-43575.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_single_condition_component",
+        "post90_material_recovery_pass": false,
+        "role": "turning_without_material_control",
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "turning_available_material_absent"
+      },
+      {
+        "condition_class": "E0_conditions_absent_or_subthreshold",
+        "field_dump": "outputs/p30/step54s-inner-near-capture-availability-gate-v1/prepare_search/54s_prepare_54S_baseline_inner_near_capture_availability_seed2754/telemetry/simulation-v22-cuda-seed-2754-1780206719-43573.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_no_condition",
+        "post90_material_recovery_pass": false,
+        "role": "subthreshold_control",
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2754",
+        "source_masks_npz": "outputs/p30/step53f-fixed-role-taxonomy-replication-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "subthreshold_or_absent"
+      },
+      {
+        "condition_class": "E0_conditions_absent_or_subthreshold",
+        "field_dump": "outputs/p30/step55j-interface-capture-lip-design-probe-v1/prepare_search/55j_prepare_55J_interface_capture_lip_mass_preserving_seed2752/telemetry/simulation-v22-cuda-seed-2752-1780209582-53857.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_no_condition",
+        "post90_material_recovery_pass": false,
+        "role": "subthreshold_control",
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2752",
+        "source_masks_npz": "outputs/p30/step55j-interface-capture-lip-design-probe-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "subthreshold_or_absent"
+      },
+      {
+        "condition_class": "E1_turning_without_material",
+        "field_dump": "outputs/p30/step55j-interface-capture-lip-design-probe-v1/prepare_search/55j_prepare_55J_interface_capture_lip_mass_preserving_seed2753/telemetry/simulation-v22-cuda-seed-2753-1780209582-53856.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_single_condition_component",
+        "post90_material_recovery_pass": false,
+        "role": "turning_without_material_control",
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2753",
+        "source_masks_npz": "outputs/p30/step55j-interface-capture-lip-design-probe-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "turning_available_material_absent"
+      },
+      {
+        "condition_class": "E1_turning_without_material",
+        "field_dump": "outputs/p30/step55j-interface-capture-lip-design-probe-v1/prepare_search/55j_prepare_55J_interface_capture_lip_mass_preserving_seed2754/telemetry/simulation-v22-cuda-seed-2754-1780209582-53855.fields.npz",
+        "field_ready": true,
+        "loaded_mask_key": "local_null_east_B_53f_baseline_exact_c0_ring6_cap30_union_mask",
+        "margin_class": "negative_single_condition_component",
+        "post90_material_recovery_pass": false,
+        "role": "turning_without_material_control",
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2754",
+        "source_masks_npz": "outputs/p30/step55j-interface-capture-lip-design-probe-v1/prepare_search/source/source_masks.npz",
+        "sync_class": "turning_available_material_absent"
+      }
+    ],
+    "interpretation": "58F turns the retained Step 58 object into a bounded discriminant. If robustness is an emergent co-arrival condition, the smallest next question is whether the co-arrival is also local in space. This tests a reusable condition geometry without starting another parameter search.",
+    "minimal_test": {
+      "controls": [
+        "material_ready_turning_collapse_control",
+        "turning_without_material_control",
+        "partial_material_context_control",
+        "subthreshold_control"
+      ],
+      "decision_classes": [
+        "spatial_coarrival_separates_surplus_reference",
+        "spatial_coarrival_selects_edge_and_surplus_but_not_controls",
+        "scalar_coarrival_without_spatial_discriminant",
+        "field_evidence_incomplete"
+      ],
+      "local_surface": "inner support band around loaded_mask_key",
+      "mode": "analysis_only_over_existing_field_dumps",
+      "name": "spatial_synchronized_coarrival_audit",
+      "positive_references": [
+        "positive_surplus_condition_candidate",
+        "positive_boundary_edge"
+      ],
+      "promotion_guard": "Do not optimize the 58A scalar thresholds. Use the audit only to decide whether a reusable spatial co-arrival condition exists.",
+      "question": "Do material-bearing cells co-localize with non-collapsing/outward local J cells during the approach window?",
+      "steps": [
+        85,
+        90
+      ]
+    },
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Measure material/J co-localization in the existing 55M field rows and classify whether the synchronized co-arrival object has spatial content.",
+      "step_id": "58G",
+      "title": "Spatial Synchronized Co-Arrival Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "minimal_spatial_coarrival_test_ready",
+    "role_counts": {
+      "edge_positive_reference": 2,
+      "material_ready_turning_collapse_control": 1,
+      "partial_material_context_control": 1,
+      "subthreshold_control": 6,
+      "surplus_positive_reference": 1,
+      "turning_without_material_control": 6
+    }
+  },
+  "schema_name": "P30Step58FSynchronizedCoarrivalMinimalTestDesignSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_57a_field_rows": "outputs/p30/step57a-post90-recovery-evidence-integration-plan-v1/p30_step57a_post90_recovery_evidence_integration_plan_field_rows.jsonl",
+    "source_58b_summary": "outputs/p30/step58b-emergence-condition-margin-audit-v1/p30_step58b_emergence_condition_margin_audit_summary.json",
+    "source_58d_summary": "outputs/p30/step58d-condition-synchronization-trajectory-audit-v1/p30_step58d_condition_synchronization_trajectory_audit_summary.json",
+    "source_58e_summary": "outputs/p30/step58e-emergence-conditions-arc-closure-v1/p30_step58e_emergence_conditions_arc_closure_summary.json"
+  },
+  "verdict": "step58f_minimal_spatial_coarrival_test_ready_non_promoting"
+}

@@ -1,0 +1,135 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "boundary_rows_classified": true,
+    "five_seed_rows_loaded": true,
+    "source_53k_expected_class": true,
+    "source_53k_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 53L audits the boundary identified by 53K.\n\n53K found a partial late-context ecology with a domain-composition bottleneck:\nlate context roles appear more often than the full domain/late sequence. 53L\ntherefore compares full-sequence rows against late-only/mixed rows and asks\nwhich domain-step feature separates them.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "boundary_rows": [
+      {
+        "boundary_class": "domain_transport_composes_to_late_sequence",
+        "domain_context_role": "split_marked_domain_context_role",
+        "domain_near_delta": 0.05575491487979889,
+        "domain_peak_delta": 0.039586544036865234,
+        "domain_support_delta": -0.055625081062316895,
+        "has_domain_role": true,
+        "has_full_sequence": true,
+        "has_late_role": true,
+        "late_context_role": "split_marked_late_context_role",
+        "late_near_delta": 0.08681517839431763,
+        "late_peak_delta": 0.06349670886993408,
+        "late_support_delta": -0.08691316843032837,
+        "seed": 2741,
+        "seed_context_class": "split_marked_domain_late_context_sequence",
+        "source_step": "53I_from_53F"
+      },
+      {
+        "boundary_class": "domain_transport_composes_to_late_sequence",
+        "domain_context_role": "split_unmarked_domain_context_role",
+        "domain_near_delta": 0.058474449440836906,
+        "domain_peak_delta": 0.03917151689529419,
+        "domain_support_delta": -0.04909485578536987,
+        "has_domain_role": true,
+        "has_full_sequence": true,
+        "has_late_role": true,
+        "late_context_role": "split_unmarked_late_context_role",
+        "late_near_delta": 0.050885677337646484,
+        "late_peak_delta": 0.08420330286026001,
+        "late_support_delta": -0.06340408325195312,
+        "seed": 2742,
+        "seed_context_class": "split_unmarked_domain_late_context_sequence",
+        "source_step": "53I_from_53F"
+      },
+      {
+        "boundary_class": "domain_transport_absent_support_retained",
+        "domain_context_role": "domain_context_role_absent_or_weak",
+        "domain_near_delta": 0.0,
+        "domain_peak_delta": 0.006870895624160767,
+        "domain_support_delta": 0.0,
+        "has_domain_role": false,
+        "has_full_sequence": false,
+        "has_late_role": false,
+        "late_context_role": "late_context_role_absent_or_weak",
+        "late_near_delta": 1.0429630492581055e-05,
+        "late_peak_delta": 0.027216166257858276,
+        "late_support_delta": 0.018600881099700928,
+        "seed": 2743,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "source_step": "53I_from_53F"
+      },
+      {
+        "boundary_class": "domain_transport_absent_support_retained",
+        "domain_context_role": "domain_context_role_absent_or_weak",
+        "domain_near_delta": 0.0,
+        "domain_peak_delta": 0.031569063663482666,
+        "domain_support_delta": 0.0660649489145726,
+        "has_domain_role": false,
+        "has_full_sequence": false,
+        "has_late_role": false,
+        "late_context_role": "late_context_role_absent_or_weak",
+        "late_near_delta": 0.007847955217584968,
+        "late_peak_delta": 0.046503424644470215,
+        "late_support_delta": 0.029241114854812622,
+        "seed": 2744,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "source_step": "53J"
+      },
+      {
+        "boundary_class": "late_role_without_domain_transport",
+        "domain_context_role": "domain_context_role_absent_or_weak",
+        "domain_near_delta": 0.007875245995819569,
+        "domain_peak_delta": 0.03622192144393921,
+        "domain_support_delta": 0.007974863052368164,
+        "has_domain_role": false,
+        "has_full_sequence": false,
+        "has_late_role": true,
+        "late_context_role": "split_unmarked_late_context_role",
+        "late_near_delta": 0.06642351299524307,
+        "late_peak_delta": 0.0698578953742981,
+        "late_support_delta": -0.06989222764968872,
+        "seed": 2745,
+        "seed_context_class": "context_role_sequence_absent_or_mixed",
+        "source_step": "53J"
+      }
+    ],
+    "boundary_stats": {
+      "full_sequence_count": 2,
+      "full_sequence_domain_near_delta_mean": 0.0571146821603179,
+      "full_sequence_domain_support_delta_mean": -0.052359968423843384,
+      "late_only_count": 1,
+      "non_full_count": 3,
+      "non_full_domain_near_delta_mean": 0.002625081998606523,
+      "non_full_domain_support_delta_mean": 0.024679937322313588
+    },
+    "interpretation": "The full context-role sequence is selected by domain-step support-to-near transport. Late context can appear without the domain role, but it does not create the full sequence. The next object is therefore domain-step transport/composition, not split eligibility and not late closure alone.",
+    "next_step": {
+      "mode": "analysis_design_before_cuda",
+      "purpose": "Define a bounded way to ask whether the regime can generate the domain-step support-to-near transport precondition natively, without turning it into another local proxy optimization.",
+      "step_id": "53M",
+      "title": "Domain-Transport Native Generator Design"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "domain_step_support_to_near_transport_selects_full_context_sequence"
+  },
+  "schema_name": "P30Step53LDomainToLateCompositionBoundaryAuditSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_53k_summary": "outputs/p30/step53k-context-role-availability-classifier-v1/p30_step53k_context_role_availability_classifier_summary.json"
+  },
+  "verdict": "step53l_domain_step_support_to_near_transport_selects_full_context_sequence_non_promoting"
+}

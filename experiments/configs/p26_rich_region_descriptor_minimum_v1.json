@@ -1,0 +1,89 @@
+{
+  "schema_id": "p26_rich_region_descriptor_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "generated_at_utc": "2026-05-04T00:00:00Z",
+  "descriptor_bundle_id": "p26_rich_region_descriptor_minimum_v1",
+  "landscape_ref": {
+    "landscape_id": "cell_1_control",
+    "landscape_path": "configs/landscapes/cell-1.json",
+    "landscape_sha256": "f75eb417dce79158eef5700572301d4499b1452b7747eeb9707a27897af4132c"
+  },
+  "source_bundle_id": "p26_minimum_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_spindle_authorability_bundle_v1",
+  "authorability_gate": {
+    "authorability_check_ref": "experiments/configs/p26_authorability_check_minimum_v1.json",
+    "authorability_check_schema_id": "p26_authorability_check_v1",
+    "authorability_check_schema_version": "1.0.0",
+    "authorability_outcome": "existing_structure_sufficient",
+    "promotion_allowed": false,
+    "source_authority": false
+  },
+  "descriptor_status": "defined_not_authoritative",
+  "translation_contract": {
+    "source_semantics_mode": "kernel_plus_pde_extension",
+    "translation_mode": "explicit_enrichment",
+    "lowering_lane": "pde_native",
+    "semantic_authority": "explicit_enrichment",
+    "descriptor_lowering_required": true,
+    "fail_closed": true
+  },
+  "forbidden_source_payloads": {
+    "solved_gradients": false,
+    "solved_hessians": false,
+    "solved_fluxes": false,
+    "runtime_event_counts": false,
+    "evolved_basin_assignments": false,
+    "event_success_labels": false
+  },
+  "bundle_non_claims": [
+    "descriptor roles are source preconditions, not runtime observations",
+    "control descriptors do not imply candidate continuation or collapse evidence"
+  ],
+  "basin_descriptors": [
+    {
+      "descriptor_id": "cell1_cytoplasm_control_region",
+      "landscape_primitive_ref": "cytoplasm",
+      "basin_role": "control_reference",
+      "claim_relevance": "descriptive",
+      "compatibility_class": "control_baseline",
+      "confinement_intent": {
+        "axis_roles": ["radial", "tangent"],
+        "open_axes": ["radial"],
+        "constrained_axes": ["tangent"],
+        "support_bias": "neutral",
+        "barrier_bias": "plasma_membrane",
+        "qualitative_strength": "weak"
+      },
+      "curvature_intent": {
+        "class": "stable_interior",
+        "weak_axis_role": "none",
+        "stable_axis_roles": ["radial", "tangent"],
+        "ordering": "stable axes are not distinguished for control"
+      },
+      "transport_affordances": ["control_baseline"],
+      "expected_diagnostics": ["effective_support_by_region"],
+      "non_claims": [
+        "not a rich basin phenomenology claim",
+        "not a transfer or collapse target"
+      ]
+    }
+  ],
+  "region_roles": [
+    {
+      "role_id": "cell1_plasma_membrane_control_boundary",
+      "landscape_primitive_ref": "plasma_membrane",
+      "region_kind": "ridge_sector",
+      "region_role": "control_boundary",
+      "attachment_refs": ["cell1_cytoplasm_control_region"],
+      "transport_role": "none",
+      "interface_role": "outer_control_boundary",
+      "expected_diagnostics": ["ridge_overlap_proxy"],
+      "non_claims": [
+        "boundary label does not activate runtime behavior"
+      ]
+    }
+  ],
+  "transport_corridor_descriptors": [],
+  "compatibility_descriptors": []
+}

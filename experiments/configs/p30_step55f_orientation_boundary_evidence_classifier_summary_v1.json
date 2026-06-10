@@ -1,0 +1,50 @@
+{
+  "check_pass_count": 5,
+  "check_total_count": 5,
+  "checks": {
+    "analysis_only": true,
+    "fresh_backtest_completed": true,
+    "source_55c_loaded": true,
+    "source_55d_loaded": true,
+    "source_55e_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 55F classifies the evidence after the fresh-gate backtest.\n\n55C found a clean orientation separator in the original 11 rows. 55E then\nfound a fresh non-capture row, seed 2754, that passes the midpoint threshold.\nThat is not a reason to throw away the observation. It is a reason to demote\nthe binary boundary:\n\n  orientation is a maturation/context axis,\n  not a sufficient generator gate.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "candidate_feature": "delta_80_100__j_outward_unweighted_mean",
+    "existing_positive_floor": 0.0017561661661602557,
+    "fresh_false_pass_seeds": [
+      2754
+    ],
+    "fresh_false_pass_values": [
+      0.0015588481910526752
+    ],
+    "interpretation": "The orientation turn is real enough to matter, but not sufficient as a binary generator gate. The fresh false pass sits below the original N4 positive floor while passing the midpoint threshold, so orientation should be treated as a graded maturation axis. The next object is the coupling between orientation turn, inner-near mass/lift, and N-rung maturity.",
+    "midpoint_threshold": 0.0012442827282939106,
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Combine original and fresh rows to classify whether orientation turn, inner-high mass, and inner-near lift form a graded maturation ladder.",
+      "step_id": "55G",
+      "title": "Orientation-Capture Maturation Coupling Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "orientation_turn_demoted_to_maturation_axis_not_generator_gate"
+  },
+  "schema_name": "P30Step55FOrientationBoundaryEvidenceClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_55c_summary": "outputs/p30/step55c-existing-inner-near-flux-orientation-audit-v1/p30_step55c_existing_inner_near_flux_orientation_audit_summary.json",
+    "source_55d_summary": "outputs/p30/step55d-orientation-axis-boundary-classifier-v1/p30_step55d_orientation_axis_boundary_classifier_summary.json",
+    "source_55e_summary": "outputs/p30/step55e-orientation-boundary-fresh-gate-backtest-v1/p30_step55e_orientation_boundary_fresh_gate_backtest_summary.json"
+  },
+  "verdict": "step55f_orientation_turn_demoted_to_maturation_axis_not_generator_gate_non_promoting"
+}

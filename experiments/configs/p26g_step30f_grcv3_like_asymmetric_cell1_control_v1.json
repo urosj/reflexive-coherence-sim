@@ -1,0 +1,112 @@
+{
+  "schema_name": "P26GStep30FGRCV3LikeAsymmetricCell1Control",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30f",
+  "screen_id": "p26g_step30f_grcv3_like_asymmetric_cell1_control_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Evaluate a richer GRCV3-like asymmetric cell-1-equivalent retained-control candidate after legacy cell-1 leaked under Step-30B perturbation, simple cell-0-like replacement was rejected, and canonical cell-3 was found route-like and leaky.",
+  "inputs": {
+    "step30c_analysis_ref": "experiments/configs/p26g_step30c_retained_control_leakage_analysis_v1.json",
+    "step30d_decision_ref": "experiments/configs/p26g_step30d_retained_control_decision_v1.json",
+    "step30e_cell3_screen_ref": "experiments/configs/p26g_step30e_cell3_control_screen_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-grcv3-asymmetric-cell1-control-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30f-grcv3-asym-cell1-control-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30f-grcv3-asym-cell1-control-screen-v1/campaign_manifest.json"
+  },
+  "design_review": {
+    "equivalent_to_cell1_control_role": true,
+    "preserves_cell_like_carrier": true,
+    "preserves_internal_nucleus_like_region": true,
+    "preserves_envelope_like_boundary": true,
+    "uses_grcv3_like_asymmetric_geometry": true,
+    "uses_valley_or_channel_routes": false,
+    "uses_two_daughter_split_affordance": false,
+    "uses_initial_flux": false,
+    "mass_geometry_cotuned_from_29j": false,
+    "design_note": "This first 30-F candidate applies the broad 29-J lesson that retained controls need richer role-bearing geometry, but it is not yet a full 29-J-style geometry/mass co-tuned design."
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs": 9
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.5081967213114754, "mu080": 0.5483870967741935},
+      "2702": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.4098360655737705, "mu080": 0.5161290322580645},
+      "2703": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.7049180327868853, "mu080": 0.3870967741935484}
+    },
+    "baseline": {
+      "2701": {"event": 0.0033333333333333335, "action": 0.0, "split": 0.0, "fit_ok": 0.4918032786885246, "mu080": 0.41935483870967744},
+      "2702": {"event": 0.006666666666666667, "action": 0.0016666666666666668, "split": 0.0016666666666666668, "fit_ok": 0.5901639344262295, "mu080": 0.45161290322580644},
+      "2703": {"event": 0.006666666666666667, "action": 0.0, "split": 0.0, "fit_ok": 0.5081967213114754, "mu080": 0.5161290322580645}
+    },
+    "plus050": {
+      "2701": {"event": 0.02666666666666667, "action": 0.01, "split": 0.01, "fit_ok": 0.26229508196721313, "mu080": 0.4838709677419355},
+      "2702": {"event": 0.09833333333333333, "action": 0.04, "split": 0.04, "fit_ok": 0.4262295081967213, "mu080": 0.5483870967741935},
+      "2703": {"event": 0.03666666666666667, "action": 0.015, "split": 0.015, "fit_ok": 0.4098360655737705, "mu080": 0.5483870967741935}
+    }
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": false,
+    "minus025_zero_control_pass": true,
+    "plus050_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "grcv3_like_asymmetric_cell1_rejected_positive_mass_loading_leaks_routeb"
+  },
+  "unexpected_split_like_control_leakage": {
+    "observed": true,
+    "trigger_condition": "positive mass loading at +5 percent",
+    "authored_split_affordances_present": false,
+    "authored_daughter_basins_present": false,
+    "authored_valley_or_channel_routes_present": false,
+    "authored_initial_flux_present": false,
+    "split_proxy_results": {
+      "plus050": {
+        "2701": {"split": 0.01, "action": 0.01, "event": 0.02666666666666667},
+        "2702": {"split": 0.04, "action": 0.04, "event": 0.09833333333333333},
+        "2703": {"split": 0.015, "action": 0.015, "event": 0.03666666666666667}
+      }
+    },
+    "interpretation_boundary": "The split values are Appendix-C detector-legible split-proxy fractions in a retained-control lane. They are not semantic split, collapse, spark, or commitment claims.",
+    "technical_interpretation": "A single asymmetric carrier plus one nucleus-like role region and smoothed envelope can self-organize into two-support Route-B-legible runtime geometry when total mass is increased. The effect appears without explicit authored daughter basins, channel valleys, or initial flux.",
+    "why_this_is_important": "This is stronger evidence than ordinary control leakage. It shows that control landscapes can accidentally instantiate the same detector geometry as the positive family if role-bearing containment geometry and mass are not co-designed against the detector envelope.",
+    "design_lesson": "For P26G retained controls, avoiding explicit split primitives is insufficient. A valid cell-1-equivalent control must also suppress emergent two-support geometry under the declared mass perturbation envelope.",
+    "followup_requirements": [
+      "inspect whether nucleus offset and carrier anisotropy create an implicit separatrix under positive loading",
+      "test lower carrier/nucleus mass or smoother envelope contrast before adding more geometry",
+      "track split-proxy emergence separately from event/action leakage in the next control iteration",
+      "record any future zero-split control as a positive result for retained-control modernization"
+    ]
+  },
+  "interpretation": {
+    "primary_finding": "The richer asymmetric cell-1-equivalent control is clean under -2.5 percent loading but leaks slightly at baseline and strongly under +5 percent loading.",
+    "secondary_finding": "The +5 percent leakage includes nonzero split-proxy fractions in all three seeds even though the source landscape contains no authored daughter basins, route valleys, channel affordances, or initial flux.",
+    "why_it_matters": "A richer cell-1 control cannot be accepted merely because it preserves role structure. The geometry and mass envelope must also avoid becoming Appendix-C Route-B legible under positive loading.",
+    "project_inference": "The retained-control modernization loop should continue with explicit geometry/mass co-tuning, analogous to the 29-H through 29-J positive-family engineering process. Original cell-1 was designed before the RC field behavior was understood; Step 30-F shows that a modern replacement must be engineered against the same detector envelope as the positive family."
+  },
+  "recommended_next_step": {
+    "step": "step30g_cell1_equivalent_geometry_mass_tuning",
+    "design_requirements": [
+      "preserve one carrier, one nucleus-like role region, and one envelope-like boundary",
+      "reduce positive-loading Route-B legibility without deleting internal control structure",
+      "co-tune mass level, boundary smoothness, nucleus offset, and carrier anisotropy",
+      "screen control-only across baseline, -2.5 percent, and +5 percent before any all-lane rerun",
+      "do not change A10 positive geometry, retained holdout geometry, detector thresholds, solver semantics, or Paper-25 gates"
+    ]
+  },
+  "non_claims": [
+    "Step 30-F does not close Step 30.",
+    "Step 30-F does not justify checking Step 31.",
+    "Step 30-F does not invalidate the A10 positive-family result.",
+    "Step 30-F is evidence about retained-control design adequacy, not evidence for claim promotion."
+  ]
+}

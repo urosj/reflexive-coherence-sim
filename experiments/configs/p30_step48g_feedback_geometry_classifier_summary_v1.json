@@ -1,0 +1,1845 @@
+{
+  "aggregate_by_load": {
+    "48B_y3170_northcap40": {
+      "bounded_split_neighborhood_count": 3,
+      "daughter_identity_persistent_count": 0,
+      "dominant_final_to_peak_ratio_median": 0.12215785455157409,
+      "dominant_label_counts": {
+        "J_mag": 3
+      },
+      "dominant_max_abs_max": 0.038210779428482056,
+      "dominant_max_abs_mean": 0.01987874774689165,
+      "dominant_max_abs_median": 0.018395423889160156,
+      "dominant_support_fraction_gt10pct_peak_max": 0.03338623046875,
+      "dominant_top1pct_distance_to_split_midpoint_median": 8.716265603639073,
+      "feedback_core_step_count": 1150,
+      "field_coupled_count": 3,
+      "low_amplitude_sustained_scar_count": 1,
+      "no_post_feedback_basin_object_count": 3,
+      "readback_silent_count": 3,
+      "row_count": 3,
+      "transient_flux_kick_count": 2
+    },
+    "48B_y3180_northcap30": {
+      "bounded_split_neighborhood_count": 3,
+      "daughter_identity_persistent_count": 0,
+      "dominant_final_to_peak_ratio_median": 0.9685763146643865,
+      "dominant_label_counts": {
+        "C": 1,
+        "J_mag": 2
+      },
+      "dominant_max_abs_max": 0.0044612884521484375,
+      "dominant_max_abs_mean": 0.0038703928657923825,
+      "dominant_max_abs_median": 0.003775097975449171,
+      "dominant_support_fraction_gt10pct_peak_max": 0.05517578125,
+      "dominant_top1pct_distance_to_split_midpoint_median": 12.096547097593216,
+      "feedback_core_step_count": 910,
+      "field_coupled_count": 3,
+      "low_amplitude_sustained_scar_count": 3,
+      "no_post_feedback_basin_object_count": 3,
+      "readback_silent_count": 3,
+      "row_count": 3,
+      "transient_flux_kick_count": 0
+    }
+  },
+  "assigned_classes": [
+    "step48g_feedback_latched_field_coupling",
+    "step48g_bounded_split_neighborhood_field_scar",
+    "step48g_flux_first_c_residue_feedback_geometry",
+    "step48g_readback_silent_feedback_geometry",
+    "step48g_latched_feedback_without_daughter_identity_persistence",
+    "step48g_axis_asymmetric_feedback_strength",
+    "step48g_downsampled_daughter_pair_unresolved",
+    "step48g_no_post_feedback_basin_object"
+  ],
+  "axis_strength_ratio_northcap40_to_northcap30_max": 8.564964995724669,
+  "bounded_split_neighborhood_row_count": 6,
+  "claim_boundary": {
+    "audit_only_no_cuda": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_commitment_promotion": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "not_post_split_daughter_persistence": true,
+    "paper_30_extension_only": true
+  },
+  "classification": {
+    "basin_object_defined": false,
+    "daughter_identity_persistence_observed": false,
+    "dominant_expression": "flux_first_c_residue_readback_silent",
+    "feedback_geometry_class": "latched_split_neighborhood_field_scar",
+    "post_split_geometric_consequence_observed": true,
+    "result_interpretation": "Step 48G classifies the Step 48F consequence as latched feedback geometry: a bounded split-neighborhood field scar, expressed mainly through flux/J response with a smaller C-field residue and negligible readback-tensor change. The feedback state persists, but daughter identity telemetry does not persist as a post-split object. The paired axes are both coupled, with northcap40 showing the stronger transient response and northcap30 showing weaker sustained scars."
+  },
+  "coupled_row_count": 6,
+  "date": "2026-05-25",
+  "method": {
+    "bounded_support_fraction_threshold": 0.1,
+    "classification_rule": "what is observed is classified before any next-rung prediction",
+    "comparison": "Classifies Step 48F field deltas against matched Step 48D no-feedback execute rows.",
+    "cuda_dispatched": false,
+    "field_delta_tolerance": 1e-09,
+    "field_keys": [
+      "post_core_pre_closure__C_field",
+      "post_J_postclamp__J_mag_field",
+      "post_K_raw__T_rb_trace_field"
+    ],
+    "mode": "observation_first_feedback_geometry_classification",
+    "readback_relative_threshold": 0.01,
+    "split_neighborhood_distance_threshold": 16.0
+  },
+  "next_recommended_step": "If continuing, test whether the classified split-neighborhood field scar has a post-feedback relaxation tail or lineage-local specificity. Do not treat it as a basin unless persistence and object criteria are separately observed.",
+  "no_post_feedback_basin_object_row_count": 6,
+  "readback_silent_row_count": 6,
+  "row_classifications": [
+    {
+      "assigned_row_classes": [
+        "step48g_feedback_latched_field_coupling",
+        "step48g_bounded_split_neighborhood_field_scar",
+        "step48g_flux_first_c_residue_feedback_geometry",
+        "step48g_readback_silent_feedback_geometry",
+        "step48g_latched_feedback_without_daughter_identity_persistence",
+        "step48g_downsampled_daughter_pair_unresolved",
+        "step48g_no_post_feedback_basin_object",
+        "step48g_transient_flux_kick_with_c_residue"
+      ],
+      "field_geometry": {
+        "daughter_separation_field_px": 0.5,
+        "dominant_key": "post_J_postclamp__J_mag_field",
+        "dominant_label": "J_mag",
+        "dominant_max_abs": 0.038210779428482056,
+        "dominant_peak_step": 150,
+        "feedback_field_dump": "outputs/p30/step48f-split-feedback-intervention-v1/48f_feedback_48B_y3170_northcap40_seed2704/telemetry/simulation-v22-cuda-seed-2704-1779701878-49911.fields.npz",
+        "field_compare_available": true,
+        "field_shape": [
+          128,
+          128
+        ],
+        "keys": {
+          "post_J_postclamp__J_mag_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 0.5161080545332197,
+              "max_abs": 0.0029902526293881238,
+              "mean_abs": 3.150073575031859e-05,
+              "peak_distance_to_split_midpoint": 23.024443532906503,
+              "peak_xy": [
+                44.0,
+                51.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.05316162109375,
+              "top1pct_centroid_xy": [
+                68.83001856494577,
+                57.01721853765541
+              ],
+              "top1pct_distance_to_split_midpoint": 11.945749661546424,
+              "top1pct_l1_share": 0.27675459592301005
+            },
+            "final_to_peak_max_ratio": 0.07825678183259485,
+            "label": "J_mag",
+            "peak": {
+              "l1": 0.2839666120103175,
+              "max_abs": 0.038210779428482056,
+              "mean_abs": 1.7331946533832854e-05,
+              "peak_distance_to_split_midpoint": 6.791538853603062,
+              "peak_xy": [
+                68.0,
+                67.0
+              ],
+              "step": 150,
+              "support_fraction_gt10pct_peak": 6.103515625e-05,
+              "top1pct_centroid_xy": [
+                67.95701289077509,
+                64.29464395341127
+              ],
+              "top1pct_distance_to_split_midpoint": 6.98623211652421,
+              "top1pct_l1_share": 0.3832312504408316
+            },
+            "post_activation_common_steps": [
+              150,
+              200,
+              250,
+              300,
+              350,
+              400,
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 0.2178238136517166,
+            "post_mean_abs_mean": 1.3294910501203406e-05
+          },
+          "post_K_raw__T_rb_trace_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 3.4565506583963843e-06,
+              "max_abs": 1.4942370896164903e-08,
+              "mean_abs": 2.109711095212637e-10,
+              "peak_distance_to_split_midpoint": 21.5667568261897,
+              "peak_xy": [
+                79.0,
+                54.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.050537109375,
+              "top1pct_centroid_xy": [
+                72.33813846119469,
+                54.446217136142536
+              ],
+              "top1pct_distance_to_split_midpoint": 16.19494070479173,
+              "top1pct_l1_share": 0.36814213310728716
+            },
+            "final_to_peak_max_ratio": 0.0050726001742602365,
+            "label": "T_rb_trace",
+            "peak": {
+              "l1": 1.4259853044577198e-05,
+              "max_abs": 2.945702476608858e-06,
+              "mean_abs": 8.703523586778075e-10,
+              "peak_distance_to_split_midpoint": 6.791538853603062,
+              "peak_xy": [
+                68.0,
+                67.0
+              ],
+              "step": 150,
+              "support_fraction_gt10pct_peak": 0.0001220703125,
+              "top1pct_centroid_xy": [
+                70.17008525622172,
+                63.18883509456306
+              ],
+              "top1pct_distance_to_split_midpoint": 9.43072911054829,
+              "top1pct_l1_share": 0.6299372704682361
+            },
+            "post_activation_common_steps": [
+              150,
+              200,
+              250,
+              300,
+              350,
+              400,
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 2.7749194247583546e-06,
+            "post_mean_abs_mean": 1.693676406712863e-10
+          },
+          "post_core_pre_closure__C_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 0.3393571078777313,
+              "max_abs": 0.00397491455078125,
+              "mean_abs": 2.0712714103865437e-05,
+              "peak_distance_to_split_midpoint": 20.751505969447134,
+              "peak_xy": [
+                78.0,
+                54.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.01300048828125,
+              "top1pct_centroid_xy": [
+                70.2866878004594,
+                60.97658929511284
+              ],
+              "top1pct_distance_to_split_midpoint": 10.462819259902673,
+              "top1pct_l1_share": 0.5021557161782341
+            },
+            "final_to_peak_max_ratio": 1.0,
+            "label": "C",
+            "peak": {
+              "l1": 0.3393571078777313,
+              "max_abs": 0.00397491455078125,
+              "mean_abs": 2.0712714103865437e-05,
+              "peak_distance_to_split_midpoint": 20.751505969447134,
+              "peak_xy": [
+                78.0,
+                54.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.01300048828125,
+              "top1pct_centroid_xy": [
+                70.2866878004594,
+                60.97658929511284
+              ],
+              "top1pct_distance_to_split_midpoint": 10.462819259902673,
+              "top1pct_l1_share": 0.5021557161782341
+            },
+            "post_activation_common_steps": [
+              150,
+              200,
+              250,
+              300,
+              350,
+              400,
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 0.22701330855488777,
+            "post_mean_abs_mean": 1.3855792758477037e-05
+          }
+        },
+        "no_feedback_field_dump": "outputs/p30/step48d-paired-anchor-execute-eligibility-v1/48d_execute_48B_y3170_northcap40_seed2704/telemetry/simulation-v22-cuda-seed-2704-1779699999-41184.fields.npz",
+        "split_centroids_field": [
+          [
+            61.0,
+            66.25
+          ],
+          [
+            61.5,
+            66.25
+          ]
+        ],
+        "split_midpoint_field": [
+          61.25,
+          66.25
+        ]
+      },
+      "load_id": "48B_y3170_northcap40",
+      "metrics": {
+        "c_final_max_abs": 0.00397491455078125,
+        "c_peak_max_abs": 0.00397491455078125,
+        "daughter_identity_persistent": false,
+        "daughter_separation_field_px": 0.5,
+        "dominant_final_to_peak_ratio": 0.07825678183259485,
+        "dominant_key": "post_J_postclamp__J_mag_field",
+        "dominant_label": "J_mag",
+        "dominant_max_abs": 0.038210779428482056,
+        "dominant_peak_step": 150,
+        "dominant_support_fraction_gt10pct_peak": 6.103515625e-05,
+        "dominant_top1pct_distance_to_split_midpoint": 6.98623211652421,
+        "feedback_core_step_count": 480,
+        "j_peak_max_abs": 0.038210779428482056,
+        "readback_peak_max_abs": 2.945702476608858e-06,
+        "readback_relative_to_dominant": 7.709087646647562e-05
+      },
+      "post_split_telemetry": {
+        "feedback_active_first_step": 121,
+        "feedback_active_last_step": 600,
+        "feedback_active_step_count": 480,
+        "feedback_core_coefficient_mean_median": 0.9797549247741699,
+        "feedback_core_coefficient_min_min": 0.8500000238418579,
+        "feedback_core_first_step": 121,
+        "feedback_core_last_step": 600,
+        "feedback_core_step_count": 480,
+        "post_split_committed_daughter_steps": [],
+        "post_split_daughter_identity_steps": [],
+        "post_split_reason_counts": {
+          "failure_code_not_allowed_nonpersistent_candidate": 43,
+          "seedable_not_positive": 5,
+          "unsampled_step": 432
+        },
+        "post_split_same_event_id_steps": [],
+        "post_split_status_counts": {
+          "none": 480
+        }
+      },
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2704",
+      "row_role": "gate_adjacent_prepare_comparator",
+      "seed": 2704,
+      "split_metadata": {
+        "daughter_centroids_512": [
+          [
+            244.0,
+            265.0
+          ],
+          [
+            246.0,
+            265.0
+          ]
+        ],
+        "daughter_identity_ids": [
+          "14d92dc5eb2207e3:d1",
+          "14d92dc5eb2207e3:d2"
+        ],
+        "daughter_strengths": [
+          0.5,
+          0.5
+        ],
+        "feedback_coefficient_map_digest": "7e2ada828499e8fb14b8301966486d301a2f58b94bb01fc7a85b599f0b0fc300",
+        "feedback_daughter_footprint_digest": "8393a2b75e512797af57882c3ac1fbd005dd9ad589b37d00d6a7293651d8ebd8",
+        "feedback_owner_mask_digest": "6424ef68adf323905f785ef922093a93b96b6a667b7cc6eba67a33eaa2914570",
+        "preview_support_bbox_512": [
+          244.0,
+          265.0,
+          246.0,
+          265.0
+        ],
+        "split_event_id": "14d92dc5eb2207e3",
+        "split_found": true,
+        "split_step": 120,
+        "support_seed_footprints_512": [
+          [
+            243.0,
+            264.0,
+            245.0,
+            266.0
+          ],
+          [
+            245.0,
+            264.0,
+            247.0,
+            266.0
+          ]
+        ]
+      },
+      "split_step": 120
+    },
+    {
+      "assigned_row_classes": [
+        "step48g_feedback_latched_field_coupling",
+        "step48g_bounded_split_neighborhood_field_scar",
+        "step48g_flux_first_c_residue_feedback_geometry",
+        "step48g_readback_silent_feedback_geometry",
+        "step48g_latched_feedback_without_daughter_identity_persistence",
+        "step48g_downsampled_daughter_pair_unresolved",
+        "step48g_no_post_feedback_basin_object",
+        "step48g_low_amplitude_sustained_feedback_scar"
+      ],
+      "field_geometry": {
+        "daughter_separation_field_px": 0.5,
+        "dominant_key": "post_J_postclamp__J_mag_field",
+        "dominant_label": "J_mag",
+        "dominant_max_abs": 0.0030300399230327457,
+        "dominant_peak_step": 600,
+        "feedback_field_dump": "outputs/p30/step48f-split-feedback-intervention-v1/48f_feedback_48B_y3170_northcap40_seed2705/telemetry/simulation-v22-cuda-seed-2705-1779701878-49914.fields.npz",
+        "field_compare_available": true,
+        "field_shape": [
+          128,
+          128
+        ],
+        "keys": {
+          "post_J_postclamp__J_mag_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 0.3663435526862031,
+              "max_abs": 0.0030300399230327457,
+              "mean_abs": 2.2359835979382514e-05,
+              "peak_distance_to_split_midpoint": 21.70973284036448,
+              "peak_xy": [
+                85.0,
+                79.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.03338623046875,
+              "top1pct_centroid_xy": [
+                67.79858318291934,
+                57.80101485432929
+              ],
+              "top1pct_distance_to_split_midpoint": 8.716265603639073,
+              "top1pct_l1_share": 0.30763523397334597
+            },
+            "final_to_peak_max_ratio": 1.0,
+            "label": "J_mag",
+            "peak": {
+              "l1": 0.3663435526862031,
+              "max_abs": 0.0030300399230327457,
+              "mean_abs": 2.2359835979382514e-05,
+              "peak_distance_to_split_midpoint": 21.70973284036448,
+              "peak_xy": [
+                85.0,
+                79.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.03338623046875,
+              "top1pct_centroid_xy": [
+                67.79858318291934,
+                57.80101485432929
+              ],
+              "top1pct_distance_to_split_midpoint": 8.716265603639073,
+              "top1pct_l1_share": 0.30763523397334597
+            },
+            "post_activation_common_steps": [
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 0.2622884159153216,
+            "post_mean_abs_mean": 1.600881444795664e-05
+          },
+          "post_K_raw__T_rb_trace_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 2.648256491976088e-06,
+              "max_abs": 1.5064568259504085e-08,
+              "mean_abs": 1.616367487778374e-10,
+              "peak_distance_to_split_midpoint": 16.486737093797547,
+              "peak_xy": [
+                78.0,
+                54.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.041748046875,
+              "top1pct_centroid_xy": [
+                76.02795865769319,
+                55.96262934233537
+              ],
+              "top1pct_distance_to_split_midpoint": 13.714544781843195,
+              "top1pct_l1_share": 0.41165133810781895
+            },
+            "final_to_peak_max_ratio": 1.0,
+            "label": "T_rb_trace",
+            "peak": {
+              "l1": 2.648256491976088e-06,
+              "max_abs": 1.5064568259504085e-08,
+              "mean_abs": 1.616367487778374e-10,
+              "peak_distance_to_split_midpoint": 16.486737093797547,
+              "peak_xy": [
+                78.0,
+                54.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.041748046875,
+              "top1pct_centroid_xy": [
+                76.02795865769319,
+                55.96262934233537
+              ],
+              "top1pct_distance_to_split_midpoint": 13.714544781843195,
+              "top1pct_l1_share": 0.41165133810781895
+            },
+            "post_activation_common_steps": [
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 1.7872001281907525e-06,
+            "post_mean_abs_mean": 1.0908203907414261e-10
+          },
+          "post_core_pre_closure__C_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 0.23126575350761414,
+              "max_abs": 0.0022410154342651367,
+              "mean_abs": 1.4115341400611214e-05,
+              "peak_distance_to_split_midpoint": 15.742061491431166,
+              "peak_xy": [
+                78.0,
+                55.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.01885986328125,
+              "top1pct_centroid_xy": [
+                70.16810658318911,
+                60.57956029370839
+              ],
+              "top1pct_distance_to_split_midpoint": 6.600526671916866,
+              "top1pct_l1_share": 0.46953843116570626
+            },
+            "final_to_peak_max_ratio": 1.0,
+            "label": "C",
+            "peak": {
+              "l1": 0.23126575350761414,
+              "max_abs": 0.0022410154342651367,
+              "mean_abs": 1.4115341400611214e-05,
+              "peak_distance_to_split_midpoint": 15.742061491431166,
+              "peak_xy": [
+                78.0,
+                55.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.01885986328125,
+              "top1pct_centroid_xy": [
+                70.16810658318911,
+                60.57956029370839
+              ],
+              "top1pct_distance_to_split_midpoint": 6.600526671916866,
+              "top1pct_l1_share": 0.46953843116570626
+            },
+            "post_activation_common_steps": [
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 0.13372155651450157,
+            "post_mean_abs_mean": 8.161716095855809e-06
+          }
+        },
+        "no_feedback_field_dump": "outputs/p30/step48d-paired-anchor-execute-eligibility-v1/48d_execute_48B_y3170_northcap40_seed2705/telemetry/simulation-v22-cuda-seed-2705-1779700000-41182.fields.npz",
+        "split_centroids_field": [
+          [
+            67.0,
+            66.5
+          ],
+          [
+            67.5,
+            66.5
+          ]
+        ],
+        "split_midpoint_field": [
+          67.25,
+          66.5
+        ]
+      },
+      "load_id": "48B_y3170_northcap40",
+      "metrics": {
+        "c_final_max_abs": 0.0022410154342651367,
+        "c_peak_max_abs": 0.0022410154342651367,
+        "daughter_identity_persistent": false,
+        "daughter_separation_field_px": 0.5,
+        "dominant_final_to_peak_ratio": 1.0,
+        "dominant_key": "post_J_postclamp__J_mag_field",
+        "dominant_label": "J_mag",
+        "dominant_max_abs": 0.0030300399230327457,
+        "dominant_peak_step": 600,
+        "dominant_support_fraction_gt10pct_peak": 0.03338623046875,
+        "dominant_top1pct_distance_to_split_midpoint": 8.716265603639073,
+        "feedback_core_step_count": 180,
+        "j_peak_max_abs": 0.0030300399230327457,
+        "readback_peak_max_abs": 1.5064568259504085e-08,
+        "readback_relative_to_dominant": 4.971739198876978e-06
+      },
+      "post_split_telemetry": {
+        "feedback_active_first_step": 421,
+        "feedback_active_last_step": 600,
+        "feedback_active_step_count": 180,
+        "feedback_core_coefficient_mean_median": 0.9797549247741699,
+        "feedback_core_coefficient_min_min": 0.8500000238418579,
+        "feedback_core_first_step": 421,
+        "feedback_core_last_step": 600,
+        "feedback_core_step_count": 180,
+        "post_split_committed_daughter_steps": [],
+        "post_split_daughter_identity_steps": [],
+        "post_split_reason_counts": {
+          "seedable_not_positive": 18,
+          "unsampled_step": 162
+        },
+        "post_split_same_event_id_steps": [],
+        "post_split_status_counts": {
+          "none": 180
+        }
+      },
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2705",
+      "row_role": "gate_adjacent_prepare_comparator",
+      "seed": 2705,
+      "split_metadata": {
+        "daughter_centroids_512": [
+          [
+            268.0,
+            266.0
+          ],
+          [
+            270.0,
+            266.0
+          ]
+        ],
+        "daughter_identity_ids": [
+          "e3a5d4e7aa403fb8:d1",
+          "e3a5d4e7aa403fb8:d2"
+        ],
+        "daughter_strengths": [
+          0.5,
+          0.5
+        ],
+        "feedback_coefficient_map_digest": "7e2ada828499e8fb14b8301966486d301a2f58b94bb01fc7a85b599f0b0fc300",
+        "feedback_daughter_footprint_digest": "f228a31ed5116ae1204dbc76f012b069a350fdd3acbfec6bb000979cff9cbd1a",
+        "feedback_owner_mask_digest": "3d008a21d22edae96032c2570604b748ff9d35509727f214b9769cb897e136ed",
+        "preview_support_bbox_512": [
+          268.0,
+          266.0,
+          270.0,
+          266.0
+        ],
+        "split_event_id": "e3a5d4e7aa403fb8",
+        "split_found": true,
+        "split_step": 420,
+        "support_seed_footprints_512": [
+          [
+            267.0,
+            265.0,
+            269.0,
+            267.0
+          ],
+          [
+            269.0,
+            265.0,
+            271.0,
+            267.0
+          ]
+        ]
+      },
+      "split_step": 420
+    },
+    {
+      "assigned_row_classes": [
+        "step48g_feedback_latched_field_coupling",
+        "step48g_bounded_split_neighborhood_field_scar",
+        "step48g_flux_first_c_residue_feedback_geometry",
+        "step48g_readback_silent_feedback_geometry",
+        "step48g_latched_feedback_without_daughter_identity_persistence",
+        "step48g_downsampled_daughter_pair_unresolved",
+        "step48g_no_post_feedback_basin_object",
+        "step48g_transient_flux_kick_with_c_residue"
+      ],
+      "field_geometry": {
+        "daughter_separation_field_px": 0.5,
+        "dominant_key": "post_J_postclamp__J_mag_field",
+        "dominant_label": "J_mag",
+        "dominant_max_abs": 0.018395423889160156,
+        "dominant_peak_step": 150,
+        "feedback_field_dump": "outputs/p30/step48f-split-feedback-intervention-v1/48f_feedback_48B_y3170_northcap40_seed2706/telemetry/simulation-v22-cuda-seed-2706-1779701879-49913.fields.npz",
+        "field_compare_available": true,
+        "field_shape": [
+          128,
+          128
+        ],
+        "keys": {
+          "post_J_postclamp__J_mag_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 0.48927873956233725,
+              "max_abs": 0.0022471455158665776,
+              "mean_abs": 2.986320431899031e-05,
+              "peak_distance_to_split_midpoint": 2.704163456597992,
+              "peak_xy": [
+                73.0,
+                51.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.05615234375,
+              "top1pct_centroid_xy": [
+                70.24778593727741,
+                58.71053760625004
+              ],
+              "top1pct_distance_to_split_midpoint": 5.60227730553845,
+              "top1pct_l1_share": 0.29799281624299956
+            },
+            "final_to_peak_max_ratio": 0.12215785455157409,
+            "label": "J_mag",
+            "peak": {
+              "l1": 0.3875304153207253,
+              "max_abs": 0.018395423889160156,
+              "mean_abs": 2.3652979450727862e-05,
+              "peak_distance_to_split_midpoint": 14.188463623662711,
+              "peak_xy": [
+                68.0,
+                67.0
+              ],
+              "step": 150,
+              "support_fraction_gt10pct_peak": 0.000732421875,
+              "top1pct_centroid_xy": [
+                66.96116178577874,
+                62.636182377106586
+              ],
+              "top1pct_distance_to_split_midpoint": 10.425999805830683,
+              "top1pct_l1_share": 0.4031337995922344
+            },
+            "post_activation_common_steps": [
+              150,
+              200,
+              250,
+              300,
+              350,
+              400,
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 0.2504271407774127,
+            "post_mean_abs_mean": 1.528485966659013e-05
+          },
+          "post_K_raw__T_rb_trace_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 3.1669645048344777e-06,
+              "max_abs": 1.5358628147055242e-08,
+              "mean_abs": 1.9329617339077623e-10,
+              "peak_distance_to_split_midpoint": 6.504805915628844,
+              "peak_xy": [
+                78.0,
+                53.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.0457763671875,
+              "top1pct_centroid_xy": [
+                73.97302737002455,
+                57.067514143262734
+              ],
+              "top1pct_distance_to_split_midpoint": 4.548546867616246,
+              "top1pct_l1_share": 0.39567260555996714
+            },
+            "final_to_peak_max_ratio": 0.0005764250659397273,
+            "label": "T_rb_trace",
+            "peak": {
+              "l1": 4.085269531179195e-05,
+              "max_abs": 2.6644622266758233e-05,
+              "mean_abs": 2.493450641588864e-09,
+              "peak_distance_to_split_midpoint": 14.188463623662711,
+              "peak_xy": [
+                68.0,
+                67.0
+              ],
+              "step": 150,
+              "support_fraction_gt10pct_peak": 6.103515625e-05,
+              "top1pct_centroid_xy": [
+                67.42189075836833,
+                64.81873975917466
+              ],
+              "top1pct_distance_to_split_midpoint": 12.26648745983096,
+              "top1pct_l1_share": 0.8545295733410264
+            },
+            "post_activation_common_steps": [
+              150,
+              200,
+              250,
+              300,
+              350,
+              400,
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 5.66867648327952e-06,
+            "post_mean_abs_mean": 3.45988554887666e-10
+          },
+          "post_core_pre_closure__C_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 0.4233790785074234,
+              "max_abs": 0.005628228187561035,
+              "mean_abs": 2.5841008209681604e-05,
+              "peak_distance_to_split_midpoint": 6.619101147436863,
+              "peak_xy": [
+                78.0,
+                52.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.010498046875,
+              "top1pct_centroid_xy": [
+                69.71538241057478,
+                61.30493696313065
+              ],
+              "top1pct_distance_to_split_midpoint": 8.25026480911336,
+              "top1pct_l1_share": 0.5230399385284408
+            },
+            "final_to_peak_max_ratio": 1.0,
+            "label": "C",
+            "peak": {
+              "l1": 0.4233790785074234,
+              "max_abs": 0.005628228187561035,
+              "mean_abs": 2.5841008209681604e-05,
+              "peak_distance_to_split_midpoint": 6.619101147436863,
+              "peak_xy": [
+                78.0,
+                52.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.010498046875,
+              "top1pct_centroid_xy": [
+                69.71538241057478,
+                61.30493696313065
+              ],
+              "top1pct_distance_to_split_midpoint": 8.25026480911336,
+              "top1pct_l1_share": 0.5230399385284408
+            },
+            "post_activation_common_steps": [
+              150,
+              200,
+              250,
+              300,
+              350,
+              400,
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 0.30039992518723013,
+            "post_mean_abs_mean": 1.83349563712909e-05
+          }
+        },
+        "no_feedback_field_dump": "outputs/p30/step48d-paired-anchor-execute-eligibility-v1/48d_execute_48B_y3170_northcap40_seed2706/telemetry/simulation-v22-cuda-seed-2706-1779700000-41183.fields.npz",
+        "split_centroids_field": [
+          [
+            71.25,
+            53.25
+          ],
+          [
+            71.75,
+            53.25
+          ]
+        ],
+        "split_midpoint_field": [
+          71.5,
+          53.25
+        ]
+      },
+      "load_id": "48B_y3170_northcap40",
+      "metrics": {
+        "c_final_max_abs": 0.005628228187561035,
+        "c_peak_max_abs": 0.005628228187561035,
+        "daughter_identity_persistent": false,
+        "daughter_separation_field_px": 0.5,
+        "dominant_final_to_peak_ratio": 0.12215785455157409,
+        "dominant_key": "post_J_postclamp__J_mag_field",
+        "dominant_label": "J_mag",
+        "dominant_max_abs": 0.018395423889160156,
+        "dominant_peak_step": 150,
+        "dominant_support_fraction_gt10pct_peak": 0.000732421875,
+        "dominant_top1pct_distance_to_split_midpoint": 10.425999805830683,
+        "feedback_core_step_count": 490,
+        "j_peak_max_abs": 0.018395423889160156,
+        "readback_peak_max_abs": 2.6644622266758233e-05,
+        "readback_relative_to_dominant": 0.0014484375259468235
+      },
+      "post_split_telemetry": {
+        "feedback_active_first_step": 111,
+        "feedback_active_last_step": 600,
+        "feedback_active_step_count": 490,
+        "feedback_core_coefficient_mean_median": 0.9797549247741699,
+        "feedback_core_coefficient_min_min": 0.8500000238418579,
+        "feedback_core_first_step": 111,
+        "feedback_core_last_step": 600,
+        "feedback_core_step_count": 490,
+        "post_split_committed_daughter_steps": [],
+        "post_split_daughter_identity_steps": [],
+        "post_split_reason_counts": {
+          "failure_code_not_allowed_nonpersistent_candidate": 49,
+          "unsampled_step": 441
+        },
+        "post_split_same_event_id_steps": [],
+        "post_split_status_counts": {
+          "none": 490
+        }
+      },
+      "row_id": "48f_feedback_48B_y3170_northcap40_seed2706",
+      "row_role": "gate_adjacent_prepare_comparator",
+      "seed": 2706,
+      "split_metadata": {
+        "daughter_centroids_512": [
+          [
+            285.0,
+            213.0
+          ],
+          [
+            287.0,
+            213.0
+          ]
+        ],
+        "daughter_identity_ids": [
+          "96c19f8a1a9e8274:d1",
+          "96c19f8a1a9e8274:d2"
+        ],
+        "daughter_strengths": [
+          0.5,
+          0.5
+        ],
+        "feedback_coefficient_map_digest": "7e2ada828499e8fb14b8301966486d301a2f58b94bb01fc7a85b599f0b0fc300",
+        "feedback_daughter_footprint_digest": "3454dae4a038c3b9d13ae2034fa279974082146757a8e0f800bbb4d4f7b8ee14",
+        "feedback_owner_mask_digest": "217e14d2fdc7a63050cdfdc2b0b41e7dde9718a6413f5d2b10cf88ee6d4da29e",
+        "preview_support_bbox_512": [
+          285.0,
+          213.0,
+          287.0,
+          213.0
+        ],
+        "split_event_id": "96c19f8a1a9e8274",
+        "split_found": true,
+        "split_step": 110,
+        "support_seed_footprints_512": [
+          [
+            284.0,
+            212.0,
+            286.0,
+            214.0
+          ],
+          [
+            286.0,
+            212.0,
+            288.0,
+            214.0
+          ]
+        ]
+      },
+      "split_step": 110
+    },
+    {
+      "assigned_row_classes": [
+        "step48g_feedback_latched_field_coupling",
+        "step48g_bounded_split_neighborhood_field_scar",
+        "step48g_flux_first_c_residue_feedback_geometry",
+        "step48g_readback_silent_feedback_geometry",
+        "step48g_latched_feedback_without_daughter_identity_persistence",
+        "step48g_downsampled_daughter_pair_unresolved",
+        "step48g_no_post_feedback_basin_object",
+        "step48g_low_amplitude_sustained_feedback_scar"
+      ],
+      "field_geometry": {
+        "daughter_separation_field_px": 0.5,
+        "dominant_key": "post_J_postclamp__J_mag_field",
+        "dominant_label": "J_mag",
+        "dominant_max_abs": 0.003374792169779539,
+        "dominant_peak_step": 500,
+        "feedback_field_dump": "outputs/p30/step48f-split-feedback-intervention-v1/48f_feedback_48B_y3180_northcap30_seed2704/telemetry/simulation-v22-cuda-seed-2704-1779701878-49912.fields.npz",
+        "field_compare_available": true,
+        "field_shape": [
+          128,
+          128
+        ],
+        "keys": {
+          "post_J_postclamp__J_mag_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 0.6247564342583019,
+              "max_abs": 0.0023248547222465277,
+              "mean_abs": 3.8132106583148306e-05,
+              "peak_distance_to_split_midpoint": 11.25,
+              "peak_xy": [
+                55.0,
+                73.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.05755615234375,
+              "top1pct_centroid_xy": [
+                68.44642783732807,
+                57.03310797019467
+              ],
+              "top1pct_distance_to_split_midpoint": 9.663318805436742,
+              "top1pct_l1_share": 0.2596063249153959
+            },
+            "final_to_peak_max_ratio": 0.6888882649026653,
+            "label": "J_mag",
+            "peak": {
+              "l1": 0.3755985493052094,
+              "max_abs": 0.003374792169779539,
+              "mean_abs": 2.2924716144116786e-05,
+              "peak_distance_to_split_midpoint": 21.01338858918285,
+              "peak_xy": [
+                79.0,
+                52.0
+              ],
+              "step": 500,
+              "support_fraction_gt10pct_peak": 0.03033447265625,
+              "top1pct_centroid_xy": [
+                70.90274142908682,
+                56.090905486936656
+              ],
+              "top1pct_distance_to_split_midpoint": 12.096547097593216,
+              "top1pct_l1_share": 0.2883797910321114
+            },
+            "post_activation_common_steps": [
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 0.4235252680758492,
+            "post_mean_abs_mean": 2.5849930912832594e-05
+          },
+          "post_K_raw__T_rb_trace_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 4.588786894525947e-06,
+              "max_abs": 2.1679495532112014e-08,
+              "mean_abs": 2.800773251053434e-10,
+              "peak_distance_to_split_midpoint": 19.938969381590415,
+              "peak_xy": [
+                79.0,
+                54.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.04681396484375,
+              "top1pct_centroid_xy": [
+                72.94882982933838,
+                55.12625729576705
+              ],
+              "top1pct_distance_to_split_midpoint": 14.288355368180294,
+              "top1pct_l1_share": 0.38412416895117113
+            },
+            "final_to_peak_max_ratio": 0.924061535512148,
+            "label": "T_rb_trace",
+            "peak": {
+              "l1": 2.4846621754926977e-06,
+              "max_abs": 2.346109506667915e-08,
+              "mean_abs": 1.5165174410966172e-10,
+              "peak_distance_to_split_midpoint": 21.01338858918285,
+              "peak_xy": [
+                79.0,
+                52.0
+              ],
+              "step": 500,
+              "support_fraction_gt10pct_peak": 0.02386474609375,
+              "top1pct_centroid_xy": [
+                73.69264552489922,
+                55.328004421048114
+              ],
+              "top1pct_distance_to_split_midpoint": 14.75907481703228,
+              "top1pct_l1_share": 0.3909978652672056
+            },
+            "post_activation_common_steps": [
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 2.957091876215472e-06,
+            "post_mean_abs_mean": 1.8048656471041698e-10
+          },
+          "post_core_pre_closure__C_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 0.3049331381917,
+              "max_abs": 0.002575993537902832,
+              "mean_abs": 1.861164173533325e-05,
+              "peak_distance_to_split_midpoint": 20.20055692301576,
+              "peak_xy": [
+                78.0,
+                52.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.02313232421875,
+              "top1pct_centroid_xy": [
+                69.04072990590583,
+                61.42371011315594
+              ],
+              "top1pct_distance_to_split_midpoint": 7.7325294788914105,
+              "top1pct_l1_share": 0.468064073307505
+            },
+            "final_to_peak_max_ratio": 1.0,
+            "label": "C",
+            "peak": {
+              "l1": 0.3049331381917,
+              "max_abs": 0.002575993537902832,
+              "mean_abs": 1.861164173533325e-05,
+              "peak_distance_to_split_midpoint": 20.20055692301576,
+              "peak_xy": [
+                78.0,
+                52.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.02313232421875,
+              "top1pct_centroid_xy": [
+                69.04072990590583,
+                61.42371011315594
+              ],
+              "top1pct_distance_to_split_midpoint": 7.7325294788914105,
+              "top1pct_l1_share": 0.468064073307505
+            },
+            "post_activation_common_steps": [
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 0.17093895003199577,
+            "post_mean_abs_mean": 1.0433285524413805e-05
+          }
+        },
+        "no_feedback_field_dump": "outputs/p30/step48d-paired-anchor-execute-eligibility-v1/48d_execute_48B_y3180_northcap30_seed2704/telemetry/simulation-v22-cuda-seed-2704-1779699999-41185.fields.npz",
+        "split_centroids_field": [
+          [
+            61.5,
+            64.0
+          ],
+          [
+            62.0,
+            64.0
+          ]
+        ],
+        "split_midpoint_field": [
+          61.75,
+          64.0
+        ]
+      },
+      "load_id": "48B_y3180_northcap30",
+      "metrics": {
+        "c_final_max_abs": 0.002575993537902832,
+        "c_peak_max_abs": 0.002575993537902832,
+        "daughter_identity_persistent": false,
+        "daughter_separation_field_px": 0.5,
+        "dominant_final_to_peak_ratio": 0.6888882649026653,
+        "dominant_key": "post_J_postclamp__J_mag_field",
+        "dominant_label": "J_mag",
+        "dominant_max_abs": 0.003374792169779539,
+        "dominant_peak_step": 500,
+        "dominant_support_fraction_gt10pct_peak": 0.03033447265625,
+        "dominant_top1pct_distance_to_split_midpoint": 12.096547097593216,
+        "feedback_core_step_count": 170,
+        "j_peak_max_abs": 0.003374792169779539,
+        "readback_peak_max_abs": 2.346109506667915e-08,
+        "readback_relative_to_dominant": 6.951863666381496e-06
+      },
+      "post_split_telemetry": {
+        "feedback_active_first_step": 431,
+        "feedback_active_last_step": 600,
+        "feedback_active_step_count": 170,
+        "feedback_core_coefficient_mean_median": 0.9797549247741699,
+        "feedback_core_coefficient_min_min": 0.8500000238418579,
+        "feedback_core_first_step": 431,
+        "feedback_core_last_step": 600,
+        "feedback_core_step_count": 170,
+        "post_split_committed_daughter_steps": [],
+        "post_split_daughter_identity_steps": [],
+        "post_split_reason_counts": {
+          "seedable_not_positive": 17,
+          "unsampled_step": 153
+        },
+        "post_split_same_event_id_steps": [],
+        "post_split_status_counts": {
+          "none": 170
+        }
+      },
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2704",
+      "row_role": "loaded_late_prepare_anchor",
+      "seed": 2704,
+      "split_metadata": {
+        "daughter_centroids_512": [
+          [
+            246.0,
+            256.0
+          ],
+          [
+            248.0,
+            256.0
+          ]
+        ],
+        "daughter_identity_ids": [
+          "b56c8c38c5b988a6:d1",
+          "b56c8c38c5b988a6:d2"
+        ],
+        "daughter_strengths": [
+          0.5,
+          0.5
+        ],
+        "feedback_coefficient_map_digest": "7e2ada828499e8fb14b8301966486d301a2f58b94bb01fc7a85b599f0b0fc300",
+        "feedback_daughter_footprint_digest": "76de310698f868e7d6c8f6cd50bd015863f2e7d03bcac7b2ee113f7d0d7aac32",
+        "feedback_owner_mask_digest": "e3050d4958795e170ed8ffa15a008ba4bf0b4d905c8c615e41844d34ef68ddbc",
+        "preview_support_bbox_512": [
+          246.0,
+          256.0,
+          248.0,
+          256.0
+        ],
+        "split_event_id": "b56c8c38c5b988a6",
+        "split_found": true,
+        "split_step": 430,
+        "support_seed_footprints_512": [
+          [
+            245.0,
+            255.0,
+            247.0,
+            257.0
+          ],
+          [
+            247.0,
+            255.0,
+            249.0,
+            257.0
+          ]
+        ]
+      },
+      "split_step": 430
+    },
+    {
+      "assigned_row_classes": [
+        "step48g_feedback_latched_field_coupling",
+        "step48g_bounded_split_neighborhood_field_scar",
+        "step48g_c_field_weighted_feedback_geometry",
+        "step48g_readback_silent_feedback_geometry",
+        "step48g_latched_feedback_without_daughter_identity_persistence",
+        "step48g_downsampled_daughter_pair_unresolved",
+        "step48g_no_post_feedback_basin_object",
+        "step48g_low_amplitude_sustained_feedback_scar"
+      ],
+      "field_geometry": {
+        "daughter_separation_field_px": 0.5,
+        "dominant_key": "post_core_pre_closure__C_field",
+        "dominant_label": "C",
+        "dominant_max_abs": 0.0044612884521484375,
+        "dominant_peak_step": 550,
+        "feedback_field_dump": "outputs/p30/step48f-split-feedback-intervention-v1/48f_feedback_48B_y3180_northcap30_seed2705/telemetry/simulation-v22-cuda-seed-2705-1779702172-51526.fields.npz",
+        "field_compare_available": true,
+        "field_shape": [
+          128,
+          128
+        ],
+        "keys": {
+          "post_J_postclamp__J_mag_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 0.47813787454788326,
+              "max_abs": 0.0024696022737771273,
+              "mean_abs": 2.9183219882072953e-05,
+              "peak_distance_to_split_midpoint": 18.950593658247225,
+              "peak_xy": [
+                83.0,
+                77.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.05389404296875,
+              "top1pct_centroid_xy": [
+                74.36115361130985,
+                57.10488712392583
+              ],
+              "top1pct_distance_to_split_midpoint": 10.883259103430307,
+              "top1pct_l1_share": 0.28702190886881374
+            },
+            "final_to_peak_max_ratio": 0.7312570609423571,
+            "label": "J_mag",
+            "peak": {
+              "l1": 0.28669556692409515,
+              "max_abs": 0.0033772012684494257,
+              "mean_abs": 1.749850872339448e-05,
+              "peak_distance_to_split_midpoint": 18.55060645908915,
+              "peak_xy": [
+                79.0,
+                51.0
+              ],
+              "step": 450,
+              "support_fraction_gt10pct_peak": 0.0079345703125,
+              "top1pct_centroid_xy": [
+                69.69700141258149,
+                60.378434943063276
+              ],
+              "top1pct_distance_to_split_midpoint": 5.713538803709828,
+              "top1pct_l1_share": 0.3668588769603898
+            },
+            "post_activation_common_steps": [
+              300,
+              350,
+              400,
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 0.27851097738812314,
+            "post_mean_abs_mean": 1.6998961022224313e-05
+          },
+          "post_K_raw__T_rb_trace_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 3.338487342781877e-06,
+              "max_abs": 1.8818123947994536e-08,
+              "mean_abs": 2.0376509660533917e-10,
+              "peak_distance_to_split_midpoint": 16.26729848499744,
+              "peak_xy": [
+                79.0,
+                54.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.04327392578125,
+              "top1pct_centroid_xy": [
+                77.62939350353412,
+                54.764423278178064
+              ],
+              "top1pct_distance_to_split_midpoint": 14.774481781392812,
+              "top1pct_l1_share": 0.4072433488429924
+            },
+            "final_to_peak_max_ratio": 0.8670721692516017,
+            "label": "T_rb_trace",
+            "peak": {
+              "l1": 1.766314569680188e-06,
+              "max_abs": 2.17030653448802e-08,
+              "mean_abs": 1.0780728574708178e-10,
+              "peak_distance_to_split_midpoint": 18.55060645908915,
+              "peak_xy": [
+                79.0,
+                51.0
+              ],
+              "step": 450,
+              "support_fraction_gt10pct_peak": 0.0137939453125,
+              "top1pct_centroid_xy": [
+                76.00719524312623,
+                56.355886612253286
+              ],
+              "top1pct_distance_to_split_midpoint": 12.5072234978411,
+              "top1pct_l1_share": 0.4177741533015196
+            },
+            "post_activation_common_steps": [
+              300,
+              350,
+              400,
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 1.8802133562969498e-06,
+            "post_mean_abs_mean": 1.1475911598492125e-10
+          },
+          "post_core_pre_closure__C_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 0.39317378401756287,
+              "max_abs": 0.004321098327636719,
+              "mean_abs": 2.3997423340915702e-05,
+              "peak_distance_to_split_midpoint": 14.181854603682835,
+              "peak_xy": [
+                77.0,
+                55.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.015380859375,
+              "top1pct_centroid_xy": [
+                70.27429585881772,
+                60.540208301582446
+              ],
+              "top1pct_distance_to_split_midpoint": 5.789127665179338,
+              "top1pct_l1_share": 0.4811931168417619
+            },
+            "final_to_peak_max_ratio": 0.9685763146643865,
+            "label": "C",
+            "peak": {
+              "l1": 0.34358757734298706,
+              "max_abs": 0.0044612884521484375,
+              "mean_abs": 2.0970921468688175e-05,
+              "peak_distance_to_split_midpoint": 14.181854603682835,
+              "peak_xy": [
+                77.0,
+                55.0
+              ],
+              "step": 550,
+              "support_fraction_gt10pct_peak": 0.01300048828125,
+              "top1pct_centroid_xy": [
+                70.73513499842339,
+                60.48175759007749
+              ],
+              "top1pct_distance_to_split_midpoint": 6.05519686290366,
+              "top1pct_l1_share": 0.4861364532531591
+            },
+            "post_activation_common_steps": [
+              300,
+              350,
+              400,
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 0.2467165408389909,
+            "post_mean_abs_mean": 1.5058382619567315e-05
+          }
+        },
+        "no_feedback_field_dump": "outputs/p30/step48d-paired-anchor-execute-eligibility-v1/48d_execute_48B_y3180_northcap30_seed2705/telemetry/simulation-v22-cuda-seed-2705-1779700292-42547.fields.npz",
+        "split_centroids_field": [
+          [
+            67.5,
+            65.75
+          ],
+          [
+            68.0,
+            65.75
+          ]
+        ],
+        "split_midpoint_field": [
+          67.75,
+          65.75
+        ]
+      },
+      "load_id": "48B_y3180_northcap30",
+      "metrics": {
+        "c_final_max_abs": 0.004321098327636719,
+        "c_peak_max_abs": 0.0044612884521484375,
+        "daughter_identity_persistent": false,
+        "daughter_separation_field_px": 0.5,
+        "dominant_final_to_peak_ratio": 0.9685763146643865,
+        "dominant_key": "post_core_pre_closure__C_field",
+        "dominant_label": "C",
+        "dominant_max_abs": 0.0044612884521484375,
+        "dominant_peak_step": 550,
+        "dominant_support_fraction_gt10pct_peak": 0.01300048828125,
+        "dominant_top1pct_distance_to_split_midpoint": 6.05519686290366,
+        "feedback_core_step_count": 350,
+        "j_peak_max_abs": 0.0033772012684494257,
+        "readback_peak_max_abs": 2.17030653448802e-08,
+        "readback_relative_to_dominant": 4.864752767651368e-06
+      },
+      "post_split_telemetry": {
+        "feedback_active_first_step": 251,
+        "feedback_active_last_step": 600,
+        "feedback_active_step_count": 350,
+        "feedback_core_coefficient_mean_median": 0.9797549247741699,
+        "feedback_core_coefficient_min_min": 0.8500000238418579,
+        "feedback_core_first_step": 251,
+        "feedback_core_last_step": 600,
+        "feedback_core_step_count": 350,
+        "post_split_committed_daughter_steps": [],
+        "post_split_daughter_identity_steps": [],
+        "post_split_reason_counts": {
+          "failure_code_not_allowed_nonpersistent_candidate": 31,
+          "seedable_not_positive": 4,
+          "unsampled_step": 315
+        },
+        "post_split_same_event_id_steps": [],
+        "post_split_status_counts": {
+          "none": 350
+        }
+      },
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2705",
+      "row_role": "loaded_late_prepare_anchor",
+      "seed": 2705,
+      "split_metadata": {
+        "daughter_centroids_512": [
+          [
+            270.0,
+            263.0
+          ],
+          [
+            272.0,
+            263.0
+          ]
+        ],
+        "daughter_identity_ids": [
+          "c3d0438cc19c74d8:d1",
+          "c3d0438cc19c74d8:d2"
+        ],
+        "daughter_strengths": [
+          0.5,
+          0.5
+        ],
+        "feedback_coefficient_map_digest": "7e2ada828499e8fb14b8301966486d301a2f58b94bb01fc7a85b599f0b0fc300",
+        "feedback_daughter_footprint_digest": "4a32225231655e0ed6413a7c71da1ce1d73d7ae6e87b5fecd56426374049ef8c",
+        "feedback_owner_mask_digest": "ff455c30c5abc24e09806e8222521e4793de2f44fb2547ab5c1026185797c4da",
+        "preview_support_bbox_512": [
+          270.0,
+          263.0,
+          272.0,
+          263.0
+        ],
+        "split_event_id": "c3d0438cc19c74d8",
+        "split_found": true,
+        "split_step": 250,
+        "support_seed_footprints_512": [
+          [
+            269.0,
+            262.0,
+            271.0,
+            264.0
+          ],
+          [
+            271.0,
+            262.0,
+            273.0,
+            264.0
+          ]
+        ]
+      },
+      "split_step": 250
+    },
+    {
+      "assigned_row_classes": [
+        "step48g_feedback_latched_field_coupling",
+        "step48g_bounded_split_neighborhood_field_scar",
+        "step48g_flux_first_c_residue_feedback_geometry",
+        "step48g_readback_silent_feedback_geometry",
+        "step48g_latched_feedback_without_daughter_identity_persistence",
+        "step48g_downsampled_daughter_pair_unresolved",
+        "step48g_no_post_feedback_basin_object",
+        "step48g_low_amplitude_sustained_feedback_scar"
+      ],
+      "field_geometry": {
+        "daughter_separation_field_px": 0.5,
+        "dominant_key": "post_J_postclamp__J_mag_field",
+        "dominant_label": "J_mag",
+        "dominant_max_abs": 0.003775097975449171,
+        "dominant_peak_step": 600,
+        "feedback_field_dump": "outputs/p30/step48f-split-feedback-intervention-v1/48f_feedback_48B_y3180_northcap30_seed2706/telemetry/simulation-v22-cuda-seed-2706-1779702175-51573.fields.npz",
+        "field_compare_available": true,
+        "field_shape": [
+          128,
+          128
+        ],
+        "keys": {
+          "post_J_postclamp__J_mag_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 0.8587184571047146,
+              "max_abs": 0.003775097975449171,
+              "mean_abs": 5.241201520414518e-05,
+              "peak_distance_to_split_midpoint": 12.272937708633577,
+              "peak_xy": [
+                52.0,
+                76.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.05517578125,
+              "top1pct_centroid_xy": [
+                68.1194315846821,
+                58.11826656597264
+              ],
+              "top1pct_distance_to_split_midpoint": 12.584344097866461,
+              "top1pct_l1_share": 0.2611052168156964
+            },
+            "final_to_peak_max_ratio": 1.0,
+            "label": "J_mag",
+            "peak": {
+              "l1": 0.8587184571047146,
+              "max_abs": 0.003775097975449171,
+              "mean_abs": 5.241201520414518e-05,
+              "peak_distance_to_split_midpoint": 12.272937708633577,
+              "peak_xy": [
+                52.0,
+                76.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.05517578125,
+              "top1pct_centroid_xy": [
+                68.1194315846821,
+                58.11826656597264
+              ],
+              "top1pct_distance_to_split_midpoint": 12.584344097866461,
+              "top1pct_l1_share": 0.2611052168156964
+            },
+            "post_activation_common_steps": [
+              250,
+              300,
+              350,
+              400,
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 0.26876914283461417,
+            "post_mean_abs_mean": 1.6404366628089244e-05
+          },
+          "post_K_raw__T_rb_trace_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 6.152262278380027e-06,
+              "max_abs": 2.2624730533493675e-08,
+              "mean_abs": 3.7550428945190597e-10,
+              "peak_distance_to_split_midpoint": 21.438866574518347,
+              "peak_xy": [
+                51.0,
+                51.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.05120849609375,
+              "top1pct_centroid_xy": [
+                69.80838814340441,
+                56.05872248031424
+              ],
+              "top1pct_distance_to_split_midpoint": 15.203257345967785,
+              "top1pct_l1_share": 0.350992910528036
+            },
+            "final_to_peak_max_ratio": 0.5755086436158195,
+            "label": "T_rb_trace",
+            "peak": {
+              "l1": 8.422700962001256e-07,
+              "max_abs": 3.9312581634476373e-08,
+              "mean_abs": 5.14080869262772e-11,
+              "peak_distance_to_split_midpoint": 5.25594901040716,
+              "peak_xy": [
+                67.0,
+                67.0
+              ],
+              "step": 250,
+              "support_fraction_gt10pct_peak": 0.0009765625,
+              "top1pct_centroid_xy": [
+                76.56671031132039,
+                57.605814600059375
+              ],
+              "top1pct_distance_to_split_midpoint": 18.4541390415933,
+              "top1pct_l1_share": 0.5311355873295975
+            },
+            "post_activation_common_steps": [
+              250,
+              300,
+              350,
+              400,
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 1.8017436457757702e-06,
+            "post_mean_abs_mean": 1.0996970494236879e-10
+          },
+          "post_core_pre_closure__C_field": {
+            "available": true,
+            "common_step_count": 12,
+            "final": {
+              "l1": 0.38218002766370773,
+              "max_abs": 0.0036642923951148987,
+              "mean_abs": 2.3326417704083724e-05,
+              "peak_distance_to_split_midpoint": 5.533985905294664,
+              "peak_xy": [
+                64.0,
+                64.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.01959228515625,
+              "top1pct_centroid_xy": [
+                70.67520130359264,
+                61.29739180666029
+              ],
+              "top1pct_distance_to_split_midpoint": 11.585680561919228,
+              "top1pct_l1_share": 0.4506056739857533
+            },
+            "final_to_peak_max_ratio": 1.0,
+            "label": "C",
+            "peak": {
+              "l1": 0.38218002766370773,
+              "max_abs": 0.0036642923951148987,
+              "mean_abs": 2.3326417704083724e-05,
+              "peak_distance_to_split_midpoint": 5.533985905294664,
+              "peak_xy": [
+                64.0,
+                64.0
+              ],
+              "step": 600,
+              "support_fraction_gt10pct_peak": 0.01959228515625,
+              "top1pct_centroid_xy": [
+                70.67520130359264,
+                61.29739180666029
+              ],
+              "top1pct_distance_to_split_midpoint": 11.585680561919228,
+              "top1pct_l1_share": 0.4506056739857533
+            },
+            "post_activation_common_steps": [
+              250,
+              300,
+              350,
+              400,
+              450,
+              500,
+              550,
+              600
+            ],
+            "post_l1_mean": 0.19081678614020348,
+            "post_mean_abs_mean": 1.1646532357190154e-05
+          }
+        },
+        "no_feedback_field_dump": "outputs/p30/step48d-paired-anchor-execute-eligibility-v1/48d_execute_48B_y3180_northcap30_seed2706/telemetry/simulation-v22-cuda-seed-2706-1779700295-42600.fields.npz",
+        "split_centroids_field": [
+          [
+            62.0,
+            69.25
+          ],
+          [
+            62.5,
+            69.25
+          ]
+        ],
+        "split_midpoint_field": [
+          62.25,
+          69.25
+        ]
+      },
+      "load_id": "48B_y3180_northcap30",
+      "metrics": {
+        "c_final_max_abs": 0.0036642923951148987,
+        "c_peak_max_abs": 0.0036642923951148987,
+        "daughter_identity_persistent": false,
+        "daughter_separation_field_px": 0.5,
+        "dominant_final_to_peak_ratio": 1.0,
+        "dominant_key": "post_J_postclamp__J_mag_field",
+        "dominant_label": "J_mag",
+        "dominant_max_abs": 0.003775097975449171,
+        "dominant_peak_step": 600,
+        "dominant_support_fraction_gt10pct_peak": 0.05517578125,
+        "dominant_top1pct_distance_to_split_midpoint": 12.584344097866461,
+        "feedback_core_step_count": 390,
+        "j_peak_max_abs": 0.003775097975449171,
+        "readback_peak_max_abs": 3.9312581634476373e-08,
+        "readback_relative_to_dominant": 1.0413658636183836e-05
+      },
+      "post_split_telemetry": {
+        "feedback_active_first_step": 211,
+        "feedback_active_last_step": 600,
+        "feedback_active_step_count": 390,
+        "feedback_core_coefficient_mean_median": 0.9797549247741699,
+        "feedback_core_coefficient_min_min": 0.8500000238418579,
+        "feedback_core_first_step": 211,
+        "feedback_core_last_step": 600,
+        "feedback_core_step_count": 390,
+        "post_split_committed_daughter_steps": [],
+        "post_split_daughter_identity_steps": [],
+        "post_split_reason_counts": {
+          "failure_code_not_allowed_nonpersistent_candidate": 39,
+          "unsampled_step": 351
+        },
+        "post_split_same_event_id_steps": [],
+        "post_split_status_counts": {
+          "none": 390
+        }
+      },
+      "row_id": "48f_feedback_48B_y3180_northcap30_seed2706",
+      "row_role": "loaded_late_prepare_anchor",
+      "seed": 2706,
+      "split_metadata": {
+        "daughter_centroids_512": [
+          [
+            248.0,
+            277.0
+          ],
+          [
+            250.0,
+            277.0
+          ]
+        ],
+        "daughter_identity_ids": [
+          "10b5d3a831218eb5:d1",
+          "10b5d3a831218eb5:d2"
+        ],
+        "daughter_strengths": [
+          0.5,
+          0.5
+        ],
+        "feedback_coefficient_map_digest": "7e2ada828499e8fb14b8301966486d301a2f58b94bb01fc7a85b599f0b0fc300",
+        "feedback_daughter_footprint_digest": "fe3cd03d33da04d27e3fa23687890995c9638884c607be015fd094a9177bbbd2",
+        "feedback_owner_mask_digest": "2a30cd6f3a4bb0d7bfd95d6e574bed71f29375691c55a0f85d48e39725201ec0",
+        "preview_support_bbox_512": [
+          248.0,
+          277.0,
+          250.0,
+          277.0
+        ],
+        "split_event_id": "10b5d3a831218eb5",
+        "split_found": true,
+        "split_step": 210,
+        "support_seed_footprints_512": [
+          [
+            247.0,
+            276.0,
+            249.0,
+            278.0
+          ],
+          [
+            249.0,
+            276.0,
+            251.0,
+            278.0
+          ]
+        ]
+      },
+      "split_step": 210
+    }
+  ],
+  "row_count": 6,
+  "schema_name": "P30Step48GFeedbackGeometryClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_step48f_manifest": "outputs/p30/step48f-split-feedback-intervention-v1/p30_step48f_split_feedback_intervention_manifest.json",
+  "source_step48f_summary": "outputs/p30/step48f-split-feedback-intervention-v1/p30_step48f_split_feedback_intervention_summary.json",
+  "source_step48f_verdict": "step48f_split_feedback_couples_into_geometry_non_promoting",
+  "status": "completed_audit_only_no_cuda",
+  "verdict": "step48g_feedback_geometry_classified_as_latched_split_neighborhood_scar_non_promoting"
+}

@@ -1,0 +1,99 @@
+{
+  "schema_name": "P26GFamilyA10Seed2701ProbeSummary",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_29j",
+  "summary_id": "p26g_family_a10_seed2701_probe_summary_v1",
+  "purpose": "Evaluate the A10 basin-ecology candidate on seed 2701 after A9 failed -2.5% seed 2701.",
+  "inputs": {
+    "prediction_record_ref": "experiments/configs/p26g_family_a10_prediction_record_v1.json",
+    "a9_full_screen_summary_ref": "experiments/configs/p26g_family_a9_positive_robustness_screen_summary_v1.json"
+  },
+  "candidate": {
+    "candidate_id": "a10_basin_ecology",
+    "source_ref": "configs/landscapes/p26g-family-a10-basin-ecology-routeb-positive-v1.json",
+    "field_ref": "outputs/p26/p26g-family-a10-basin-ecology-fields-512/positive/init_field.npz"
+  },
+  "probe_scope": {
+    "seed": 2701,
+    "perturbations": [
+      -0.025,
+      0.0,
+      0.05
+    ],
+    "steps": 600,
+    "lane": "positive",
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "detector_or_solver_changed": false
+  },
+  "probe_result": {
+    "manifest_ref": "outputs/p26/p26g-family-a10-basin-ecology-positive-seed2701-probe-v1/campaign_manifest.json",
+    "technical_status": "pass",
+    "triplet_pass_count": 3,
+    "triplet_run_count": 3,
+    "clears_seed2701_probe": true,
+    "minimum_fractions": {
+      "event": 0.085,
+      "action": 0.02666666666666667,
+      "split": 0.02666666666666667
+    },
+    "failed_runs": [],
+    "runs": [
+      {
+        "run_id": "minus025-positive-seed-2701",
+        "seed": 2701,
+        "perturbation": -0.025,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.10166666666666667,
+        "appendix_c_action_seedable_action_fraction": 0.03833333333333333,
+        "appendix_c_split_execution_eligible_fraction": 0.03833333333333333,
+        "normal_form_authoritative_fit_ok_fraction": 0.3770491803278688,
+        "normal_form_sigma080_mu_positive_fraction": 0.03225806451612903,
+        "hook_stream": "outputs/p26/p26g-family-a10-basin-ecology-positive-seed2701-probe-v1/minus025-positive-seed-2701/telemetry/simulation-v22-cuda-seed-2701-1777998162-274739.jsonl",
+        "pass_seed_probe_triplet": true
+      },
+      {
+        "run_id": "plus000-positive-seed-2701",
+        "seed": 2701,
+        "perturbation": 0.0,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.085,
+        "appendix_c_action_seedable_action_fraction": 0.03833333333333333,
+        "appendix_c_split_execution_eligible_fraction": 0.03833333333333333,
+        "normal_form_authoritative_fit_ok_fraction": 0.4918032786885246,
+        "normal_form_sigma080_mu_positive_fraction": 0.0967741935483871,
+        "hook_stream": "outputs/p26/p26g-family-a10-basin-ecology-positive-seed2701-probe-v1/plus000-positive-seed-2701/telemetry/simulation-v22-cuda-seed-2701-1777998162-274740.jsonl",
+        "pass_seed_probe_triplet": true
+      },
+      {
+        "run_id": "plus050-positive-seed-2701",
+        "seed": 2701,
+        "perturbation": 0.05,
+        "status": "pass",
+        "appendix_c_event_positive_fraction": 0.09833333333333333,
+        "appendix_c_action_seedable_action_fraction": 0.02666666666666667,
+        "appendix_c_split_execution_eligible_fraction": 0.02666666666666667,
+        "normal_form_authoritative_fit_ok_fraction": 0.47540983606557374,
+        "normal_form_sigma080_mu_positive_fraction": 0.12903225806451613,
+        "hook_stream": "outputs/p26/p26g-family-a10-basin-ecology-positive-seed2701-probe-v1/plus050-positive-seed-2701/telemetry/simulation-v22-cuda-seed-2701-1777998162-274741.jsonl",
+        "pass_seed_probe_triplet": true
+      }
+    ]
+  },
+  "classification": "seed2701_probe_pass_promote_to_full_positive_screen",
+  "primary_findings": [
+    "A10 repaired the A9 -2.5% seed-2701 full-dropout failure: -2.5% seed 2701 now has nonzero event/action/split fractions.",
+    "A10 seed-2701 baseline and +5% also passed with stronger margins than A9 seed-2701 baseline/+5%.",
+    "The basin-ecology design signal is promising: outer reserve shoulders appear to stabilize the underloaded seed-2701 case without suppressing baseline or +5%.",
+    "A10 is eligible for the full 9-run positive-only robustness screen, but it is not Step-30 eligible until that screen and retained-control validation pass."
+  ],
+  "next_action": "Run full positive-only robustness screen across seeds 2701/2702/2703 and perturbations -2.5%, baseline, +5%.",
+  "step30_assessment": {
+    "eligible_for_step30_validation": false,
+    "reason": "A10 passed the one-seed probe, but Step-30-style validation still requires a full positive-only screen first and retained-control validation after that."
+  },
+  "claim_boundary": {
+    "claim_upgrade_allowed": false,
+    "full_step30_pass_claimed": false
+  }
+}

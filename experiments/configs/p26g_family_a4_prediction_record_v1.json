@@ -1,0 +1,71 @@
+{
+  "schema_name": "P26GFamilyA4PredictionRecord",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26g_step_29d",
+  "record_id": "p26g_family_a4_prediction_record_v1",
+  "generated_at_utc": "2026-05-05T00:00:00Z",
+  "purpose": "Record how Step 29-D candidates were predicted from the A2-shape to A3-bridge seed-level shift.",
+  "input_artifacts": {
+    "family_a2_shape_validation_summary_ref": "experiments/configs/p26g_family_a2_shape_validation_campaign_summary_v1.json",
+    "family_a3_derivation_record_ref": "experiments/configs/p26g_family_a3_derivation_record_v1.json",
+    "family_a3_micro_sweep_summary_ref": "experiments/configs/p26g_family_a3_micro_sweep_batch1_summary_v1.json",
+    "family_a3_bridge_validation_summary_ref": "experiments/configs/p26g_family_a3_bridge_validation_campaign_summary_v1.json"
+  },
+  "observed_a2_to_a3_shift": {
+    "geometry_delta": {
+      "central_soft_separatrix_width": "0.036 -> 0.039",
+      "central_soft_separatrix_coherence": "0.34 -> 0.355",
+      "relief_band_width": "0.018 -> 0.019",
+      "relief_band_coherence": "0.22 -> 0.23",
+      "mass_delta_vs_step19_2_fraction": "-0.016999353194 -> -0.018213509559"
+    },
+    "seed_effects": {
+      "2701": {
+        "a2_event_action_split": [0.01, 0.0, 0.0],
+        "a3_bridge_event_action_split": [0.02666666666666667, 0.006666666666666667, 0.006666666666666667],
+        "interpretation": "central bridge strengthening repaired seed-2701 action/split"
+      },
+      "2702": {
+        "a2_event_action_split": [0.02666666666666667, 0.006666666666666667, 0.006666666666666667],
+        "a3_bridge_event_action_split": [0.013333333333333334, 0.0, 0.0],
+        "interpretation": "the same central bridge strengthening regressed seed-2702 action/split"
+      },
+      "2703": {
+        "a2_event_action_split": [0.01, 0.0016666666666666668, 0.0016666666666666668],
+        "a3_bridge_event_action_split": [0.01, 0.0, 0.0],
+        "interpretation": "the same central bridge strengthening regressed seed-2703 action/split"
+      }
+    },
+    "diagnostic_correlation": {
+      "normal_form_fit_effect": "A3 bridge degraded normal-form fit relative to A2 across seeds.",
+      "spark_proxy_effect": "A3 bridge reduced spark-proxy mean relative to A2 across seeds.",
+      "interpretation": "A3 was not a generic improvement; it shifted the field into a seed-sensitive timing basin. A4 should interpolate or add local persistence rather than further strengthen the center."
+    }
+  },
+  "prediction": {
+    "base_candidate": "positive_a2_shape",
+    "strategy": "test interpolation and local persistence rather than stronger central-bridge escalation",
+    "screening_scope": "positive seeds 2701, 2702, and 2703 only before full validation",
+    "success_condition_for_full_validation": "candidate has nonzero event/action/split on all three positive seeds"
+  },
+  "candidate_designs": [
+    {
+      "candidate_id": "positive_a4_half_bridge",
+      "base": "positive_a2_shape",
+      "change": "half-step central bridge interpolation between A2-shape and A3-bridge; relief bands also half-step",
+      "hypothesis": "retain enough central continuity to help seed 2701 while avoiding the A3 over-shift that suppressed seeds 2702 and 2703"
+    },
+    {
+      "candidate_id": "positive_a4_anchor_persistence",
+      "base": "positive_a2_shape",
+      "change": "keep central separatrix near A2-shape and increase daughter-anchor persistence locally",
+      "hypothesis": "convert report-only windows into seedable windows through local daughter persistence without changing the central timing basin"
+    }
+  ],
+  "non_claims": [
+    "This is a design prediction record, not runtime evidence.",
+    "No detector thresholds, solver semantics, runtime mode, Paper-25 gates, or holdout definitions are changed.",
+    "A positive-only screen cannot reopen Step 30; it can only select a candidate for full validation."
+  ]
+}

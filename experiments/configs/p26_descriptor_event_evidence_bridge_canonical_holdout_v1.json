@@ -1,0 +1,176 @@
+{
+  "schema_id": "p26_descriptor_event_evidence_bridge_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "bridge_id": "p26_descriptor_event_evidence_bridge_canonical_holdout_v1",
+  "generated_at_utc": "2026-05-04T13:25:00Z",
+  "lane_id": "p26_spindle_center_coupling_blocked_lane",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "rich_region_descriptor_ref": "experiments/configs/p26_rich_region_descriptor_canonical_holdout_v1.json",
+  "compiled_field_adequacy_report_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_holdout_rich_descriptor_v1.json",
+  "runtime_geometry_diagnostics_package_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_rich_descriptor_v1.json",
+  "event_artifact_package_ref": "experiments/configs/p26_event_artifact_package_canonical_holdout_v1.json",
+  "paper20_24_evidence_links": [
+    {
+      "link_id": "holdout_p20_perturb_return_placeholder",
+      "source_paper": "paper_20",
+      "artifact_ref": null,
+      "artifact_schema_or_contract": "Paper-20 perturb/return evidence packet",
+      "evidence_family": "p20_perturb_return",
+      "availability_status": "placeholder_not_yet_available",
+      "availability_reason_code": "paper20_artifact_not_attached",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": false,
+      "descriptor_localization_available": false,
+      "comparator_scope_match": false,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "No Paper-20 perturb/return artifact is attached for the canonical holdout spindle lane."
+      ]
+    },
+    {
+      "link_id": "holdout_p21_spark_proxy_placeholder",
+      "source_paper": "paper_21",
+      "artifact_ref": null,
+      "artifact_schema_or_contract": "Paper-21 spark-proxy sensitivity packet",
+      "evidence_family": "p21_spark_proxy_sensitivity",
+      "availability_status": "placeholder_not_yet_available",
+      "availability_reason_code": "paper21_artifact_not_attached",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": false,
+      "descriptor_localization_available": false,
+      "comparator_scope_match": false,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "No Paper-21 spark-proxy artifact is attached for the canonical holdout spindle lane."
+      ]
+    },
+    {
+      "link_id": "holdout_p22_witness_placeholder",
+      "source_paper": "paper_22",
+      "artifact_ref": null,
+      "artifact_schema_or_contract": "Paper-22 normal-form witness packet",
+      "evidence_family": "p22_normal_form_witness",
+      "availability_status": "placeholder_not_yet_available",
+      "availability_reason_code": "paper22_witness_not_attached",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": false,
+      "descriptor_localization_available": false,
+      "comparator_scope_match": false,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "No Paper-22 normal-form witness is attached for the canonical holdout spindle lane."
+      ]
+    },
+    {
+      "link_id": "holdout_p23_split_placeholder",
+      "source_paper": "paper_23",
+      "artifact_ref": null,
+      "artifact_schema_or_contract": "Paper-23 basin-split validation packet",
+      "evidence_family": "p23_basin_split_validation",
+      "availability_status": "placeholder_not_yet_available",
+      "availability_reason_code": "paper23_split_validation_not_attached",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": false,
+      "descriptor_localization_available": false,
+      "comparator_scope_match": false,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "No Paper-23 split-validation artifact is attached for the canonical holdout spindle lane."
+      ]
+    },
+    {
+      "link_id": "holdout_p24_campaign_placeholder",
+      "source_paper": "paper_24",
+      "artifact_ref": null,
+      "artifact_schema_or_contract": "Paper-24 governed campaign verdict packet",
+      "evidence_family": "p24_governed_campaign_verdict",
+      "availability_status": "placeholder_not_yet_available",
+      "availability_reason_code": "paper24_campaign_not_attached",
+      "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+      "scope_match": false,
+      "descriptor_localization_available": false,
+      "comparator_scope_match": false,
+      "claim_support_allowed": false,
+      "non_claims": [
+        "No Paper-24 governed campaign verdict is attached for the canonical holdout spindle lane."
+      ]
+    }
+  ],
+  "descriptor_event_evidence_records": [
+    {
+      "record_id": "holdout_spindle_descriptor_localized_guarded_window",
+      "candidate_event_type": "candidate_blocked_transfer",
+      "descriptor_ids": [
+        "holdout_left_reservoir",
+        "holdout_spindle_core",
+        "holdout_right_reservoir",
+        "holdout_guarded_center_corridor",
+        "holdout_spindle_guard_role"
+      ],
+      "descriptor_roles": [
+        "reservoir",
+        "guarded_sink",
+        "transport_corridor",
+        "retained_negative_boundary"
+      ],
+      "event_window_ref": "experiments/configs/p26_canonical_holdout_event_window_bundle_v1.json#/transition_window",
+      "field_dump_refs": [
+        "experiments/configs/p26_canonical_holdout_time_resolved_field_dump_manifest_v1.json"
+      ],
+      "telemetry_refs": [
+        "experiments/configs/p26_canonical_holdout_runtime_telemetry_evidence_v1.json",
+        "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_rich_descriptor_v1.json"
+      ],
+      "supporting_evidence_links": [],
+      "required_predicates": {
+        "pre_event_ambiguity_or_instability": "pass",
+        "descriptor_region_activation": "pass",
+        "transition_window_detected": "pass",
+        "post_event_persistence_or_relaxation": "pass",
+        "matched_holdout_contrast": "pass",
+        "same_seed_or_replicate_scope": "missing",
+        "paper25_boundary_pass": "missing"
+      },
+      "failed_or_missing_predicates": [
+        "same_seed_or_replicate_scope",
+        "paper25_boundary_pass"
+      ],
+      "descriptor_expectation_reason_codes": [],
+      "retained_negative_ref": "experiments/configs/p26_canonical_spindle_retained_negative_comparison_v1.json",
+      "claim_ceiling": "candidate_event_only",
+      "record_status": "blocked_missing_paper25_envelope",
+      "interpretation_boundary": "The holdout spindle bridge localizes Step-7/8 telemetry-backed guarded-region observations to rich descriptor ids, but it remains non-promoting because the stronger Paper-25 same-seed/replicate envelope is missing."
+    }
+  ],
+  "retained_negative_scope": {
+    "retained_negative_ref": "experiments/configs/p26_canonical_spindle_retained_negative_comparison_v1.json",
+    "same_claim_scope": true,
+    "matched_comparator_bundle": true,
+    "required_for_claim_support": true,
+    "status": "attached_but_not_sufficient_without_paper25_envelope",
+    "interpretation_boundary": "The guarded holdout is retained in the canonical comparator bundle, but the current pair is near-matched rather than same-seed/replicate claim evidence."
+  },
+  "paper25_claim_boundary": {
+    "paper25_envelope_status": "missing",
+    "paper25_envelope_ref": "experiments/configs/p26_canonical_spindle_p25_envelope_review_v1.json",
+    "paper25_requirement_ref": "experiments/configs/p26_descriptor_supported_paper25_envelope_requirement_v1.json",
+    "claim_support_allowed": false,
+    "stronger_event_language_allowed": false,
+    "allowed_current_uses": [
+      "descriptor-localized observation",
+      "non-promoting retained-negative event evidence"
+    ],
+    "blocked_current_uses": [
+      "blocked transfer claim",
+      "candidate continuation support",
+      "collapse language",
+      "commitment language"
+    ],
+    "upgrade_policy": "Create a new bridge artifact after same-seed control/positive/holdout runs, seed-replicate evidence, and closure-functional or ambiguity-to-selection evidence are attached; then rerun Step-10 and Step-11 audits."
+  },
+  "bridge_status": "paper25_envelope_missing"
+}

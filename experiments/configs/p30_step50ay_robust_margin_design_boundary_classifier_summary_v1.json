@@ -1,0 +1,140 @@
+{
+  "checks": {
+    "load_rows_classified": true,
+    "next_step_defined": true,
+    "source_50ax_completed": true,
+    "source_50ax_loaded": true
+  },
+  "date": "2026-05-30",
+  "post_result_classification": {
+    "load_boundary_counts": {
+      "focus_lift_runtime_stratified": 2,
+      "numeric_near_runtime_stratified": 1,
+      "selector_floor_absent": 2
+    },
+    "load_rows": [
+      {
+        "aligned_models": [],
+        "best_focus_score": 0.0,
+        "best_selector_score": 0.0,
+        "boundary_class": "selector_floor_absent",
+        "high_focus_models": [],
+        "load_id": "50AX_cap20_core04820_f0004_s00475",
+        "model_branch_counts": {
+          "NVIDIA GeForce RTX 3060": {
+            "catalog_empty": 2
+          },
+          "NVIDIA GeForce RTX 5060 Ti": {
+            "catalog_empty": 2
+          }
+        },
+        "numeric_near_models": [],
+        "selector_models": [],
+        "source_load_class": "cross_stratum_no_margin_candidate",
+        "strict_selector_models": []
+      },
+      {
+        "aligned_models": [],
+        "best_focus_score": 9.994784765118858,
+        "best_selector_score": 0.0954541308986733,
+        "boundary_class": "focus_lift_runtime_stratified",
+        "high_focus_models": [
+          "NVIDIA GeForce RTX 5060 Ti"
+        ],
+        "load_id": "50AX_cap20_core04820_f0008_s00475",
+        "model_branch_counts": {
+          "NVIDIA GeForce RTX 3060": {
+            "catalog_only": 2
+          },
+          "NVIDIA GeForce RTX 5060 Ti": {
+            "high_focus_only": 2
+          }
+        },
+        "numeric_near_models": [],
+        "selector_models": [
+          "NVIDIA GeForce RTX 5060 Ti"
+        ],
+        "source_load_class": "runtime_stratified_load_response",
+        "strict_selector_models": []
+      },
+      {
+        "aligned_models": [],
+        "best_focus_score": 3.17696796138795,
+        "best_selector_score": 0.018193561118361217,
+        "boundary_class": "focus_lift_runtime_stratified",
+        "high_focus_models": [
+          "NVIDIA GeForce RTX 5060 Ti"
+        ],
+        "load_id": "50AX_cap20_core04820_f0012_s00475",
+        "model_branch_counts": {
+          "NVIDIA GeForce RTX 3060": {
+            "catalog_empty": 2
+          },
+          "NVIDIA GeForce RTX 5060 Ti": {
+            "high_focus_only": 2
+          }
+        },
+        "numeric_near_models": [],
+        "selector_models": [],
+        "source_load_class": "runtime_stratified_load_response",
+        "strict_selector_models": []
+      },
+      {
+        "aligned_models": [],
+        "best_focus_score": 0.43882722927927914,
+        "best_selector_score": 0.013225728153582706,
+        "boundary_class": "selector_floor_absent",
+        "high_focus_models": [],
+        "load_id": "50AX_cap20_core04830_f0008_s00475",
+        "model_branch_counts": {
+          "NVIDIA GeForce RTX 3060": {
+            "catalog_only": 2
+          },
+          "NVIDIA GeForce RTX 5060 Ti": {
+            "catalog_only": 2
+          }
+        },
+        "numeric_near_models": [],
+        "selector_models": [],
+        "source_load_class": "cross_stratum_no_margin_candidate",
+        "strict_selector_models": []
+      },
+      {
+        "aligned_models": [],
+        "best_focus_score": 2.5814243429381336,
+        "best_selector_score": 0.4314568936567406,
+        "boundary_class": "numeric_near_runtime_stratified",
+        "high_focus_models": [],
+        "load_id": "50AX_reference_core04820_s00475",
+        "model_branch_counts": {
+          "NVIDIA GeForce RTX 3060": {
+            "catalog_only": 2
+          },
+          "NVIDIA GeForce RTX 5060 Ti": {
+            "numeric_near_selector_focus_overlap": 2
+          }
+        },
+        "numeric_near_models": [
+          "NVIDIA GeForce RTX 5060 Ti"
+        ],
+        "selector_models": [
+          "NVIDIA GeForce RTX 5060 Ti"
+        ],
+        "source_load_class": "runtime_stratified_load_response",
+        "strict_selector_models": [
+          "NVIDIA GeForce RTX 5060 Ti"
+        ]
+      }
+    ],
+    "next_step": "step50az_cross_stratum_selector_floor_design_defined_not_run",
+    "overall_class": "focus_cap_amplifies_runtime_stratum_without_selector_floor",
+    "source_50ax_class": "robust_margin_panel_still_runtime_stratified",
+    "source_50ax_verdict": "step50ax_panel_still_runtime_stratified_non_promoting",
+    "verdict": "step50ay_focus_cap_amplifies_runtime_stratum_without_selector_floor_non_promoting"
+  },
+  "report": "outputs/p30/step50ay-robust-margin-design-boundary-classifier-v1/p30_step50ay_robust_margin_design_boundary_classifier_report.md",
+  "schema_name": "P30Step50AYRobustMarginDesignBoundaryClassifierConfig",
+  "schema_version": "1.0.0",
+  "summary": "outputs/p30/step50ay-robust-margin-design-boundary-classifier-v1/p30_step50ay_robust_margin_design_boundary_classifier_summary.json",
+  "verdict": "step50ay_focus_cap_amplifies_runtime_stratum_without_selector_floor_non_promoting"
+}

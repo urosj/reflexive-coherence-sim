@@ -1,0 +1,59 @@
+{
+  "schema_id": "p22_appendix_c_true_split_boundary_lock_schema_v1",
+  "policy_id": "p22_appendix_c_true_split_boundary_lock_v1",
+  "version": 1,
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "runtime_split_operator_in_scope": true,
+    "phase": "appendix_ia_i0_boundary_lock"
+  },
+  "boundary_progression": [
+    {
+      "appendix": "F",
+      "semantic_role": "descriptive_preview_only_bounded_consequence"
+    },
+    {
+      "appendix": "G",
+      "semantic_role": "bounded_actionable_seedability_support_affecting_consequence"
+    },
+    {
+      "appendix": "H",
+      "semantic_role": "split_era_instrumentation_validation"
+    },
+    {
+      "appendix": "I_PROPOSAL",
+      "semantic_role": "true_split_semantics_contract_proposal"
+    },
+    {
+      "appendix": "I_EXEC",
+      "semantic_role": "first_execution_wave_true_split_semantics"
+    }
+  ],
+  "lineage_requirements": {
+    "required_prior_layers": [
+      "witness",
+      "event",
+      "preview_action",
+      "seedable_action",
+      "instrumentation"
+    ],
+    "execution_requires_all_prior_layers_validated": true
+  },
+  "boundary_guardrails": {
+    "proposal_layer_is_non_executing": true,
+    "execution_layer_is_first_mutating_stage": true,
+    "witness_event_preview_seedable_instrumentation_lineages_inherited_required": true,
+    "i_exec_first_stage_split_semantics_may_change_from_none": true,
+    "execution_tranche_must_remain_restricted": true
+  },
+  "non_claim_boundary": {
+    "claim_lane_promotion_allowed": false,
+    "unrestricted_branching_allowed": false,
+    "merge_semantics_without_separate_versioning_allowed": false
+  },
+  "notes": {
+    "intent": "I0 semantic boundary lock for Appendix I-Exec first execution wave. Contract only; no runtime execution in this phase.",
+    "next_dependency": "I1 split execution policy lock."
+  }
+}

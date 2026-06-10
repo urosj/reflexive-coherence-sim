@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "schema_id": "p24_candidate_vs_nearby_miss_rows_schema_v1",
+  "title": "p24_candidate_vs_nearby_miss_rows_schema_v1",
+  "description": "Schema for comparator rows between promoted candidates and nearby misses.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "policy_id",
+    "generated_at_utc",
+    "rows"
+  ],
+  "properties": {
+    "schema_id": {"type": "string", "const": "p24_candidate_vs_nearby_miss_rows_schema_v1"},
+    "policy_id": {"type": "string"},
+    "generated_at_utc": {"type": "string"},
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "campaign_id",
+          "comparator_package_id",
+          "stage_id",
+          "window_id",
+          "checkpoint_id",
+          "candidate_id",
+          "near_miss_id",
+          "near_miss_stage_status",
+          "near_miss_triggered_reason_codes",
+          "nearest_success_candidate_id_or_none",
+          "comparator_family",
+          "match_group_id",
+          "delta_metrics",
+          "delta_note",
+          "parity_checks",
+          "expansion_wave_id",
+          "branch_status",
+          "search_budget_profile_id",
+          "evidence_root",
+          "row_digest"
+        ],
+        "properties": {
+          "campaign_id": {"type": "string"},
+          "comparator_package_id": {"type": "string"},
+          "stage_id": {"type": "string"},
+          "window_id": {
+            "type": "string",
+            "enum": [
+              "growth_window",
+              "maturation_window",
+              "differentiation_window",
+              "bifurcation_onset_window",
+              "redistribution_window",
+              "persistence_window"
+            ]
+          },
+          "checkpoint_id": {
+            "type": "string",
+            "enum": [
+              "pre_growth",
+              "mature_parent",
+              "pre_bifurcation",
+              "immediate_post_bifurcation",
+              "late_redistribution",
+              "persistence_tail"
+            ]
+          },
+          "candidate_id": {"type": "string"},
+          "near_miss_id": {"type": "string"},
+          "near_miss_stage_status": {
+            "type": "string",
+            "enum": ["pass", "downgrade", "insufficient_evidence", "blocked"]
+          },
+          "near_miss_triggered_reason_codes": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "near_miss_selection_rule_id": {"type": "string"},
+          "nearest_success_candidate_id_or_none": {"type": "string"},
+          "comparator_family": {
+            "type": "string",
+            "enum": [
+              "baseline_neutral",
+              "neighbor_failure",
+              "adapt_pair",
+              "candidate_vs_near_miss"
+            ]
+          },
+          "match_group_id": {"type": "string"},
+          "delta_metrics": {"type": "object", "additionalProperties": true},
+          "delta_note": {"type": "string"},
+          "parity_checks": {"type": "object", "additionalProperties": true},
+          "expansion_wave_id": {"type": "string"},
+          "branch_status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "rollback_pending",
+              "band_frozen_for_deepening",
+              "branch_exhausted"
+            ]
+          },
+          "search_budget_profile_id": {"type": "string"},
+          "evidence_root": {"type": "string"},
+          "row_digest": {"type": "string"}
+        }
+      }
+    }
+  }
+}

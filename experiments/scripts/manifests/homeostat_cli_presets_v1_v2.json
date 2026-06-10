@@ -1,0 +1,56 @@
+{
+  "manifest_id": "homeostat_cli_presets_v1_v2_sat0p10_seedstrict_v1",
+  "paper": "17",
+  "sections": [
+    "10A"
+  ],
+  "policy_ids": {
+    "homeostat_validity_precedence_policy_id": "homeostat_validity_precedence_v1_domain_cap_then_saturation_then_h2_pending_sat0p10",
+    "homeostat_saturation_step_policy_id": "clamp_delta_action_eps1e-12_v1",
+    "low_bandwidth_policy_id": "domain_remap_interval_gate_v1",
+    "A_active_policy_id": "A0_postRK2_preRemap_thr0p5_nomorph"
+  },
+  "threshold_manifest": {
+    "saturation_eps": 1e-12,
+    "saturation_invalid_threshold": 0.1,
+    "domain_cap_hit_invalid_threshold": 0.1
+  },
+  "setpoint_defaults": {
+    "RC_HOMEOSTAT_VALUE_A_ACTIVE": 0.15,
+    "RC_HOMEOSTAT_VALUE_RG": 0.35,
+    "RC_HOMEOSTAT_VALUE_CORE_MASS_FRAC": 0.5
+  },
+  "presets": {
+    "v18_baseline_off": {
+      "sim_script": "simulations/active/simulation-v18-cuda.py",
+      "args": "--homeostat-mode off --homeostat-target A_active --homeostat-setpoint init --homeostat-gain 0.0 --homeostat-cap 0.0 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global",
+      "expected": {
+        "homeostat_mode": "off",
+        "homeostat_enabled_fraction": 0.0
+      }
+    },
+    "v18_h1_conservative": {
+      "sim_script": "simulations/active/simulation-v18-cuda.py",
+      "args": "--domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 1 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint EMA --homeostat-gain 0.002 --homeostat-cap 0.05 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global",
+      "expected": {
+        "homeostat_mode": "domain",
+        "homeostat_enabled_fraction_min": 0.99
+      }
+    },
+    "v18_h2_exploratory_disabled": {
+      "sim_script": "simulations/active/simulation-v18-cuda.py",
+      "enabled": false,
+      "args": "--homeostat-mode balanced --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.001 --homeostat-cap 0.02 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.01 --homeostat-source-balance global",
+      "note": "H2 runtime insertion is disabled in v1/v2 lanes; this preset is pinned for future iteration activation only."
+    },
+    "v17_v2_combined_conservative": {
+      "sim_script": "simulations/active/simulation-v17-cuda.py",
+      "args": "--rotation-mode seed_only --rot-seed-kind ring --rot-seed-center auto_com --rot-seed-strength 1.0 --rot-seed-radius 0.32 --rot-seed-width 0.03 --domain-mode adaptive --domain-adapt-strength 0.30 --domain-adapt-interval 1 --homeostat-mode domain --homeostat-target A_active --homeostat-setpoint VALUE --homeostat-gain 0.002 --homeostat-cap 0.05 --homeostat-ema-gamma 0.02 --homeostat-source-shape mask_high --homeostat-source-cap 0.0 --homeostat-source-balance global",
+      "expected": {
+        "rotation_mode": "seed_only",
+        "homeostat_mode": "domain",
+        "homeostat_enabled_fraction_min": 0.99
+      }
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "baseline_ca1_bridge_used_as_anchor": true,
+    "next_cuda_requires_surface_preservation": true,
+    "source_52e_loaded": true,
+    "source_52f_loaded": true,
+    "source_52g_loaded": true,
+    "surface_ejection_boundary_respected": true
+  },
+  "date": "2026-05-30",
+  "intro": "Step 52H reframes the generator after the 52E/52F/52G boundary.\n\nThe fixed retention contrast answered one question cleanly: adding weak broad\nbody support did not preserve the component-availability surface. It ejected\nthe classified surface into early field-rich, selector-weak rows. The CA1\nbridge in the baseline is therefore not a generic thing to \"feed\"; it is a\nphase relation that can be destroyed by the wrong support.\n\nThe reframing is to ask which function must be generated while preserving CA1.\nIn the baseline, field support exists before selector competence, a CA1 bridge\nappears near the middle, and selector competence appears later after field\nsupport has weakened. This suggests that the next generator should not first\ntry to add more broad field mass. It should preserve the bridge and either\nadvance selector resolution into the bridge window or broaden the bridge window\nwithout ejecting the surface.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "baseline_phase_curve": [
+      {
+        "component_class": "field_retained_selector_lost",
+        "field_focus_fraction": 0.928655248580505,
+        "interpretation": "field present, selector weak",
+        "prepare_step": 160,
+        "selector_competent": false,
+        "selector_fraction": 0.14494576355488176
+      },
+      {
+        "component_class": "CA1_bridge_reproduced_without_CA2",
+        "field_focus_fraction": 0.8654675460721196,
+        "interpretation": "CA1 bridge: near-field support and selector score coavailable but selector not competent",
+        "prepare_step": 190,
+        "selector_competent": false,
+        "selector_fraction": 1.0568410097572565
+      },
+      {
+        "component_class": "selector_retained_field_not_lifted",
+        "field_focus_fraction": 0.5567378836243119,
+        "interpretation": "selector competent, field support weakened",
+        "prepare_step": 280,
+        "selector_competent": true,
+        "selector_fraction": 2.0272924396577245
+      }
+    ],
+    "demoted_generator_function": {
+      "definition": "Add weak broad support to carry field focus into the later selector phase.",
+      "function_id": "broad_body_field_retention",
+      "why_demoted": "52F classified this exact move as SP0 surface ejection."
+    },
+    "method_decision": "The next CUDA step, if run, should be a fixed minimal contrast for selector-resolution advancement under CA1 preservation, not a field-retention dose sweep.",
+    "next_step": {
+      "mode": "design_then_small_fixed_validation_only_if_design_is_surface_preserving",
+      "purpose": "Define one fixed native prepare contrast that tries to make selector competence available in the CA1 bridge window.",
+      "step_id": "52I",
+      "title": "Surface-Preserving Selector-Resolution Contrast"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning"
+    ],
+    "overall_class": "ca1_preserving_selector_resolution_generator_reframed",
+    "preferred_generator_function": {
+      "definition": "Preserve the baseline CA1 bridge while making selector competence available in the bridge window, instead of trying to add broad field support to a later selector phase.",
+      "function_id": "surface_preserving_selector_resolution_advance",
+      "why_preferred": "The observed baseline phase curve says selector competence lags field support. 52E says broad field retention can eject the surface. Advancing selector resolution is therefore the cleaner next bounded question."
+    },
+    "secondary_generator_function": {
+      "definition": "Preserve CA1 and widen its temporal window without compressing the surface into steps 1-10.",
+      "function_id": "ca1_window_broadening_without_early_ejection",
+      "why_secondary": "Useful if selector advancement is not expressible without changing the support surface."
+    }
+  },
+  "schema_name": "P30Step52HCA1PreservingGeneratorReframingSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_52e_summary": "outputs/p30/step52e-fixed-phase-retention-contrast-v1/p30_step52e_fixed_phase_retention_contrast_summary.json",
+    "source_52f_summary": "outputs/p30/step52f-fixed-contrast-outcome-classifier-v1/p30_step52f_fixed_contrast_outcome_classifier_summary.json",
+    "source_52g_summary": "outputs/p30/step52g-surface-preserving-generator-criterion-v1/p30_step52g_surface_preserving_generator_criterion_summary.json"
+  },
+  "verdict": "step52h_generator_reframed_as_ca1_preserving_selector_resolution_non_promoting"
+}

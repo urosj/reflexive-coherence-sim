@@ -1,0 +1,105 @@
+{
+  "aggregate": {
+    "candidate_rows": 4,
+    "generation_local_role_counts": {
+      "pre_mature_unresolved_control_pool": 4
+    },
+    "inherited_lineage_role_counts": {
+      "non_resolved_neck_selector_pool": 2,
+      "pre_mature_unresolved_control_pool": 2
+    },
+    "mature_source_rows": 4,
+    "mature_source_rows_with_generation2_candidates": 2,
+    "maturity_clock_delta_counts": {
+      "inherited_lineage_reclassifies_local_premature_as_selector": 2,
+      "maturity_clock_agrees": 2
+    },
+    "premature_source_rows": 1,
+    "premature_source_rows_with_generation2_candidates": 1,
+    "source_dropout_rows": [
+      {
+        "load_id": "49V_g2_candidate_time_from_49R_y3175_northcap50",
+        "seed": 2734,
+        "source_candidate_class": "selected_low_delta_pair_like_second_hash_candidate",
+        "source_generation1_candidate_step": 190,
+        "source_observed_post_split_class": "local_pair_multiplicity_like",
+        "source_run_row_id": "49v_g2_prepare_49v_src01_49R_y3175_northcap50_seed2734_cand190_531e8fd7_g2fromstep190"
+      },
+      {
+        "load_id": "49V_g2_candidate_time_from_49R_y3180_northcap46",
+        "seed": 2732,
+        "source_candidate_class": "selected_low_delta_pair_like_second_hash_candidate",
+        "source_generation1_candidate_step": 180,
+        "source_observed_post_split_class": "local_pair_multiplicity_like",
+        "source_run_row_id": "49v_g2_prepare_49v_src03_49R_y3180_northcap46_seed2732_cand180_2eb94503_g2fromstep180"
+      }
+    ],
+    "source_lineage_maturity_counts_for_candidate_rows": {
+      "inherited_lineage_mature_selector_source": 2,
+      "inherited_lineage_premature_control_source": 2
+    },
+    "source_rows": 5,
+    "source_rows_with_generation2_candidates": 3
+  },
+  "claim_boundary": {
+    "classification_only": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "no_second_generation_execute_claim": true,
+    "paper_30_extension_only": true,
+    "simulator_v22_unchanged": true,
+    "summary": "P30 diagnostic only; classification-only maturity-clock audit. No CUDA, no v22 modification, no second-generation execute, no recurrent polarity generation, identity, abundance, basin, learning, collapse, or reproduction claim is promoted."
+  },
+  "classification": {
+    "generation_local_selector_rows": 0,
+    "inherited_lineage_selector_rows": 2,
+    "recurrent_polarity_generation_promoted": false,
+    "result_interpretation": "49W reclassifies the 49V candidate-time C rows under two maturity clocks. Generation-local maturity yields 0 selector rows. Inherited-lineage maturity yields 2 selector rows. 2 / 4 mature source-lineage C checkpoints produced generation-2 candidate rows, and 2 mature source-lineage checkpoints produced no generation-2 candidate rows. This means 49V's observed early polarity is not simply absent selector structure: under inherited lineage age, part of it becomes a selector-pool candidate. This is classification evidence only; v22 has not executed second-generation hashes under lineage-aware maturity.",
+    "second_generation_execute_promoted": false
+  },
+  "date": "2026-05-26",
+  "intro": "Step 49W follows from 49V.\n\n49V showed that candidate-time C staging does not restore the mature selector\npool under the current generation-local maturity classifier. It also showed\nthat the restarted generation-2 surface is not empty: it produces immediate,\nreadable polarity-bearing rows at steps 1/10/20.\n\nThe ambiguity is now the maturity clock.\n\nCurrent classifier:\n\n  mature selector requires generation-local prepare_step >= mature_step_threshold\n\nBut candidate-time C staging starts a new simulator run from a source-lineage C\nstate. The C state may be inherited from a mature source-lineage moment even\nthough generation-local time has reset to zero.\n\n49W is therefore classification-only. It asks:\n\n  What changes if the same observed 49V rows are classified by\n  generation-local maturity versus inherited lineage maturity?\n\nThis does not change v22, does not execute second-generation splits, and does\nnot promote recurrent polarity generation. It only separates two possible\nclassification clocks before any sequential policy layer is added.\n",
+  "method": {
+    "cuda_dispatched": false,
+    "mature_step_threshold": 170,
+    "mode": "classification_only_generation_local_vs_inherited_lineage_maturity",
+    "simulator_v22_modified": false,
+    "source_step": "49V"
+  },
+  "next_recommended_step": "Define a bounded lineage-aware second-generation execute candidate, or first classify whether inherited-lineage selector rows require a different early-polarity transform class. Do not treat lineage-aware reclassification as v22 execution evidence.",
+  "post_result_classification": {
+    "automatic_classification_layer": {
+      "class": "classification_only_post_result_layer",
+      "integrated": true
+    },
+    "claim_boundary": {
+      "class": "lineage_maturity_classifier_not_execution_or_reproduction",
+      "recurrent_polarity_generation_promoted": false,
+      "second_generation_execute_promoted": false
+    },
+    "generation_local_maturity": {
+      "class": "generation_local_maturity_blocks_selector_restoration",
+      "selector_pool_rows": 0
+    },
+    "inherited_lineage_maturity": {
+      "class": "inherited_lineage_maturity_partially_restores_selector_pool",
+      "selector_pool_rows": 2
+    },
+    "premature_control": {
+      "class": "premature_lineage_remains_premature_control_with_candidate_rows",
+      "premature_source_rows_with_generation2_candidates": 1
+    },
+    "source_dropout": {
+      "class": "mature_source_lineage_dropout_present",
+      "dropout_rows": 2
+    }
+  },
+  "schema_name": "P30Step49WLineageMaturityClassifierSummary",
+  "schema_version": "1.0.0",
+  "status": "completed_classification_only_no_cuda",
+  "verdict": "step49w_inherited_lineage_maturity_reclassifies_partial_selector_pool_non_promoting"
+}

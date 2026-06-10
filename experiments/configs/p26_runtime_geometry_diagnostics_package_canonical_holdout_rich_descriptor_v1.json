@@ -1,0 +1,249 @@
+{
+  "claim_readiness_blockers": [
+    "rich descriptor sidecar is non-authoritative source precondition, not runtime evidence"
+  ],
+  "compiled_field_adequacy_report_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_holdout_rich_descriptor_v1.json",
+  "compiled_field_adequacy_report_schema_id": "p26_compiled_field_adequacy_report_v1",
+  "compiled_field_adequacy_report_schema_version": "1.0.0",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "diagnostic_package_version": "1.0.0",
+  "diagnostics": {
+    "basin_compatibility": {
+      "anchor_metadata": {
+        "anchor_id": "corridor_compatibility_table",
+        "anchor_kind": "declared_basin_graph",
+        "realization_method": "declared_valley_corridor_inventory"
+      },
+      "artifact_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_holdout_rich_descriptor_v1.json#/reports/compatibility_hints_report",
+      "comparator_linked": true,
+      "diagnostic_type": "bounded_proxy",
+      "evidence_class": "compile_attached_proxy",
+      "interpretation_boundary": "Declared corridor compatibility reflects authored geometry and does not by itself prove runtime transfer.",
+      "scope_linked": true,
+      "status": "available",
+      "summary": {
+        "declared_corridors_count": 2,
+        "isolated_basins_count": 3
+      }
+    },
+    "curvature_soft_mode": {
+      "anchor_metadata": {
+        "anchor_id": "xi_hotspot_vs_ridge",
+        "anchor_kind": "ridge_overlap_proxy",
+        "realization_method": "quantile_hotspot_overlap"
+      },
+      "artifact_ref": "experiments/configs/p26_k_terms_summary_canonical_holdout_v1.json#/xi",
+      "comparator_linked": true,
+      "diagnostic_type": "bounded_proxy",
+      "evidence_class": "offline_proxy",
+      "interpretation_boundary": "Xi-map RMS and ridge overlap are curvature-like diagnostics, not a final Hessian object.",
+      "scope_linked": true,
+      "status": "available",
+      "summary": {
+        "hotspot_threshold": 0.012696219608187675,
+        "proxy_source": "xi_grad_sq_hotspot",
+        "ridge_overlap": 0.5679442508710801,
+        "rms": 0.007091708037389652
+      }
+    },
+    "effective_measure": {
+      "anchor_metadata": {
+        "anchor_id": "thresholded_c0_support",
+        "anchor_kind": "global_support",
+        "realization_method": "area_where_c0_exceeds_threshold"
+      },
+      "artifact_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_holdout_rich_descriptor_v1.json#/reports/effective_measure_proxy_report",
+      "comparator_linked": true,
+      "diagnostic_type": "bounded_proxy",
+      "evidence_class": "compile_attached_proxy",
+      "interpretation_boundary": "Thresholded support area is a bounded proxy and not a closure witness by itself.",
+      "scope_linked": true,
+      "status": "available",
+      "summary": {
+        "area_fraction": 0.05322265625,
+        "c0_max": 0.6454833745956421,
+        "c0_mean": 0.22796882920374628,
+        "threshold": 0.5
+      }
+    },
+    "readback_flux": {
+      "anchor_metadata": {
+        "anchor_id": "simulation_v22_dCdt_flux_rms",
+        "anchor_kind": "runtime_flux_readback",
+        "realization_method": "hook_stream_post_divergence_flux_rms"
+      },
+      "artifact_ref": "experiments/configs/p26_canonical_holdout_runtime_telemetry_evidence_v1.json#/readback_flux_summary",
+      "comparator_linked": true,
+      "diagnostic_type": "direct_measurement",
+      "evidence_class": "direct_runtime_measurement",
+      "interpretation_boundary": "Runtime hook-stream flux/readback telemetry is direct runtime measurement; it does not by itself prove semantic transfer.",
+      "scope_linked": true,
+      "status": "available",
+      "summary": {
+        "available": true,
+        "placeholder_reason": null,
+        "proxy_source": "simulation_v22_hook_stream_post_divergence_dCdt_flux_rms",
+        "rms": 1.3066199790684672
+      }
+    },
+    "rich_region_descriptor_proxies": {
+      "anchor_metadata": {
+        "anchor_id": "p26_rich_region_descriptor_canonical_holdout_v1",
+        "anchor_kind": "rich_region_descriptor",
+        "realization_method": "compiled_primitive_support_by_descriptor_id"
+      },
+      "artifact_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_holdout_rich_descriptor_v1.json#/reports/rich_region_descriptor_report",
+      "comparator_linked": true,
+      "diagnostic_type": "bounded_proxy",
+      "evidence_class": "compile_attached_proxy",
+      "interpretation_boundary": "Rich descriptor proxies are source/compile-attached region anchors and expected diagnostics, not runtime evidence or source-authoritative claim support.",
+      "scope_linked": true,
+      "status": "available",
+      "summary": {
+        "descriptor_bundle_id": "p26_rich_region_descriptor_canonical_holdout_v1",
+        "descriptor_count": 8,
+        "descriptor_status": "defined_not_authoritative",
+        "expected_diagnostics_count": 8,
+        "lowering_status": "descriptor_attached_precondition_only",
+        "non_claims_count": 10,
+        "region_proxies": [
+          {
+            "descriptor_id": "holdout_left_inlet_role",
+            "descriptor_kind": "region_role",
+            "expected_diagnostics": [
+              "left_inlet_flux"
+            ],
+            "landscape_primitive_ref": "left_inlet",
+            "landscape_primitive_type": "valley",
+            "non_claims": [
+              "inlet role does not assert measured inflow"
+            ],
+            "proxy_status": "computed_from_compiled_primitive_support",
+            "role": "inlet",
+            "support_fraction": 0.0052490234375,
+            "support_pixels": 86
+          },
+          {
+            "descriptor_id": "holdout_left_reservoir",
+            "descriptor_kind": "basin_descriptor",
+            "expected_diagnostics": [
+              "effective_support_by_region",
+              "left_inlet_flux"
+            ],
+            "landscape_primitive_ref": "left_reservoir",
+            "landscape_primitive_type": "basin",
+            "non_claims": [
+              "reservoir role does not assert blocked transfer"
+            ],
+            "proxy_status": "computed_from_compiled_primitive_support",
+            "role": "reservoir",
+            "support_fraction": 0.022216796875,
+            "support_pixels": 364
+          },
+          {
+            "descriptor_id": "holdout_right_outlet_role",
+            "descriptor_kind": "region_role",
+            "expected_diagnostics": [
+              "right_outlet_flux"
+            ],
+            "landscape_primitive_ref": "right_outlet",
+            "landscape_primitive_type": "valley",
+            "non_claims": [
+              "outlet role does not assert measured outflow"
+            ],
+            "proxy_status": "computed_from_compiled_primitive_support",
+            "role": "outlet",
+            "support_fraction": 0.0052490234375,
+            "support_pixels": 86
+          },
+          {
+            "descriptor_id": "holdout_right_reservoir",
+            "descriptor_kind": "basin_descriptor",
+            "expected_diagnostics": [
+              "effective_support_by_region",
+              "right_outlet_flux"
+            ],
+            "landscape_primitive_ref": "right_reservoir",
+            "landscape_primitive_type": "basin",
+            "non_claims": [
+              "target role does not assert blocked transfer"
+            ],
+            "proxy_status": "computed_from_compiled_primitive_support",
+            "role": "reservoir",
+            "support_fraction": 0.022216796875,
+            "support_pixels": 364
+          },
+          {
+            "descriptor_id": "holdout_spindle_core",
+            "descriptor_kind": "basin_descriptor",
+            "expected_diagnostics": [
+              "core_curvature_proxy",
+              "guarded_readback_flux_by_corridor"
+            ],
+            "landscape_primitive_ref": "spindle_core",
+            "landscape_primitive_type": "basin",
+            "non_claims": [
+              "guarded sink role is not evidence of failed continuation"
+            ],
+            "proxy_status": "computed_from_compiled_primitive_support",
+            "role": "guarded_sink",
+            "support_fraction": 0.044677734375,
+            "support_pixels": 732
+          },
+          {
+            "descriptor_id": "holdout_spindle_guard_role",
+            "descriptor_kind": "region_role",
+            "expected_diagnostics": [
+              "spindle_guard_overlap"
+            ],
+            "landscape_primitive_ref": "spindle_guard",
+            "landscape_primitive_type": "ridge",
+            "non_claims": [
+              "retained-negative boundary does not prove blocked transfer"
+            ],
+            "proxy_status": "computed_from_compiled_primitive_support",
+            "role": "retained_negative_boundary",
+            "support_fraction": 0.041015625,
+            "support_pixels": 672
+          }
+        ],
+        "region_proxy_count": 6,
+        "source_authority": false
+      }
+    },
+    "transition_window_summary": {
+      "anchor_metadata": {
+        "anchor_id": "runtime_transition_window",
+        "anchor_kind": "event_window",
+        "realization_method": "declared_runtime_window_artifact"
+      },
+      "artifact_ref": "experiments/configs/p26_canonical_holdout_transition_window_summary_v1.json",
+      "comparator_linked": true,
+      "diagnostic_type": "direct_measurement",
+      "evidence_class": "direct_runtime_measurement",
+      "interpretation_boundary": "Transition-window summaries are direct runtime measurements but still require later claim-control review.",
+      "scope_linked": true,
+      "status": "available",
+      "summary": {
+        "measurement_source": "experiments/configs/p26_canonical_holdout_runtime_telemetry_evidence_v1.json#/transition_window",
+        "placeholder_reason": null,
+        "window_count": 1
+      }
+    }
+  },
+  "generated_at_utc": "2026-05-04T10:41:14+00:00",
+  "lane_id": "p26_spindle_center_coupling_blocked_lane",
+  "package_status": "pass",
+  "paper_id": "paper_26",
+  "provenance": {
+    "declared_lane_role": "holdout",
+    "lowering_lane": "pde_native",
+    "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+    "semantic_authority": "explicit_enrichment",
+    "source_bundle_id": "p26_canonical_source_bundle_v1",
+    "source_semantics_mode": "kernel_plus_pde_extension",
+    "translation_mode": "explicit_enrichment"
+  },
+  "schema_id": "p26_runtime_geometry_diagnostics_package_v1",
+  "schema_version": "1.0.0"
+}

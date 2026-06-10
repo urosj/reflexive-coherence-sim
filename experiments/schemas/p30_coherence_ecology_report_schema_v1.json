@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_id": "p30_coherence_ecology_report_v1",
+  "schema_version": "1.0.0",
+  "title": "Paper 30 Coherence Ecology Diagnostic Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "paper_id",
+    "report_id",
+    "generated_at_utc",
+    "artifact_inventory_ref",
+    "taxonomy_ref",
+    "source_family",
+    "seed",
+    "envelope",
+    "resolution",
+    "cadence",
+    "operating_regime_inputs",
+    "lane_class",
+    "stability_search_class",
+    "support_regime_status",
+    "diagnostic_ladder_status",
+    "D0_whole_field_C_accounting",
+    "D1_regional_retention",
+    "D2_support_migration",
+    "D3_basin_bottom_concentration",
+    "D4_null_comparability",
+    "D5_landscape_survivability",
+    "D6_envelope_sensitivity",
+    "D7_design_rule_inputs",
+    "claim_ceiling",
+    "blocked_claims",
+    "analysis_provenance",
+    "report_status"
+  ],
+  "properties": {
+    "schema_id": { "const": "p30_coherence_ecology_report_v1" },
+    "schema_version": { "const": "1.0.0" },
+    "paper_id": { "const": "paper_30" },
+    "report_id": { "$ref": "#/$defs/non_empty_string" },
+    "generated_at_utc": { "$ref": "#/$defs/non_empty_string" },
+    "artifact_inventory_ref": { "$ref": "#/$defs/non_empty_string" },
+    "taxonomy_ref": { "$ref": "#/$defs/non_empty_string" },
+    "source_family": { "$ref": "#/$defs/non_empty_string" },
+    "seed": { "type": "integer" },
+    "envelope": { "$ref": "#/$defs/non_empty_string" },
+    "resolution": { "type": "integer", "minimum": 1 },
+    "cadence": { "$ref": "#/$defs/cadence" },
+    "operating_regime_inputs": { "$ref": "#/$defs/operating_regime_inputs" },
+    "lane_class": { "$ref": "#/$defs/lane_class" },
+    "stability_search_class": { "$ref": "#/$defs/stability_search_class" },
+    "support_regime_status": { "$ref": "#/$defs/support_regime_status" },
+    "diagnostic_ladder_status": { "$ref": "#/$defs/diagnostic_ladder_status" },
+    "D0_whole_field_C_accounting": { "$ref": "#/$defs/d_section" },
+    "D1_regional_retention": { "$ref": "#/$defs/d_section" },
+    "D2_support_migration": { "$ref": "#/$defs/d_section" },
+    "D3_basin_bottom_concentration": { "$ref": "#/$defs/d_section" },
+    "D4_null_comparability": { "$ref": "#/$defs/d_section" },
+    "D5_landscape_survivability": { "$ref": "#/$defs/d_section" },
+    "D6_envelope_sensitivity": { "$ref": "#/$defs/d_section" },
+    "D7_design_rule_inputs": { "$ref": "#/$defs/d_section" },
+    "claim_ceiling": {
+      "type": "string",
+      "enum": [
+        "diagnostic_coherence_ecology_only",
+        "design_protocol_only",
+        "unavailable"
+      ]
+    },
+    "blocked_claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/non_empty_string" }
+    },
+    "analysis_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "analyzer",
+        "analyzer_version",
+        "input_artifact_refs",
+        "field_dump_refs",
+        "mask_refs",
+        "limitations"
+      ],
+      "properties": {
+        "analyzer": { "$ref": "#/$defs/non_empty_string" },
+        "analyzer_version": { "$ref": "#/$defs/non_empty_string" },
+        "input_artifact_refs": { "$ref": "#/$defs/string_array" },
+        "field_dump_refs": { "$ref": "#/$defs/string_array" },
+        "mask_refs": { "$ref": "#/$defs/string_array" },
+        "limitations": { "$ref": "#/$defs/string_array" }
+      }
+    },
+    "report_status": {
+      "type": "string",
+      "enum": [
+        "contract_defined_not_executed",
+        "diagnostic_partial",
+        "diagnostic_complete",
+        "blocked_missing_artifacts",
+        "blocked_validation_error"
+      ]
+    }
+  },
+  "$defs": {
+    "non_empty_string": { "type": "string", "minLength": 1 },
+    "string_array": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "number_or_null": {
+      "anyOf": [{ "type": "number" }, { "type": "null" }]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["emitted", "unavailable", "blocked", "failed", "diagnostic_only"]
+    },
+    "lane_class": {
+      "type": "string",
+      "enum": [
+        "viable_target_lane",
+        "spill_or_background_lane_competition",
+        "suppression_or_contrast_reversal",
+        "target_depletion",
+        "basin_bottom_concentration",
+        "weak_positive_or_transition",
+        "pocket_candidate_requires_separate_tracking",
+        "unavailable"
+      ]
+    },
+    "stability_search_class": {
+      "type": "string",
+      "enum": [
+        "stable_candidate_core",
+        "transition_candidate",
+        "suppression_candidate",
+        "pocket_candidate_requires_separate_tracking",
+        "incomparable_candidate",
+        "unavailable"
+      ]
+    },
+    "support_regime": {
+      "type": "string",
+      "enum": [
+        "retained_scaffold_support",
+        "basin_bottom_concentration",
+        "evaporated_or_depleted_scaffold",
+        "migrated_support",
+        "diffuse_background",
+        "foreground_island_support",
+        "matched_background_support",
+        "background_dominated_support",
+        "support_regime_unresolved"
+      ]
+    },
+    "target_null_relation": {
+      "type": "string",
+      "enum": [
+        "same_support_regime",
+        "different_support_regime",
+        "support_regime_unresolved",
+        "local_null_same_regime",
+        "local_null_different_regime",
+        "active_null_comparable",
+        "active_null_not_comparable"
+      ]
+    },
+    "cadence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field_interval", "field_downsample", "window_length"],
+      "properties": {
+        "field_interval": { "type": "integer", "minimum": 1 },
+        "field_downsample": { "type": "integer", "minimum": 1 },
+        "window_length": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "operating_regime_inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "per_cell_background",
+        "foreground_delta",
+        "local_foreground_background_ratio",
+        "total_background_mass",
+        "foreground_added_mass",
+        "mask_support_size",
+        "runtime_envelope",
+        "window_length"
+      ],
+      "properties": {
+        "per_cell_background": { "$ref": "#/$defs/number_or_null" },
+        "foreground_delta": { "$ref": "#/$defs/number_or_null" },
+        "local_foreground_background_ratio": { "$ref": "#/$defs/number_or_null" },
+        "total_background_mass": { "$ref": "#/$defs/number_or_null" },
+        "foreground_added_mass": { "$ref": "#/$defs/number_or_null" },
+        "mask_support_size": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
+        "runtime_envelope": { "$ref": "#/$defs/non_empty_string" },
+        "window_length": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "support_regime_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "support_regime",
+        "target_null_relation",
+        "reason_codes"
+      ],
+      "properties": {
+        "support_regime": { "$ref": "#/$defs/support_regime" },
+        "target_null_relation": { "$ref": "#/$defs/target_null_relation" },
+        "reason_codes": { "$ref": "#/$defs/string_array" }
+      }
+    },
+    "d_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence_refs", "reason_codes", "missing_requirements"],
+      "properties": {
+        "status": { "$ref": "#/$defs/status" },
+        "evidence_refs": { "$ref": "#/$defs/string_array" },
+        "reason_codes": { "$ref": "#/$defs/string_array" },
+        "missing_requirements": { "$ref": "#/$defs/string_array" }
+      }
+    },
+    "diagnostic_ladder_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"],
+      "properties": {
+        "D0": { "$ref": "#/$defs/d_status" },
+        "D1": { "$ref": "#/$defs/d_status" },
+        "D2": { "$ref": "#/$defs/d_status" },
+        "D3": { "$ref": "#/$defs/d_status" },
+        "D4": { "$ref": "#/$defs/d_status" },
+        "D5": { "$ref": "#/$defs/d_status" },
+        "D6": { "$ref": "#/$defs/d_status" },
+        "D7": { "$ref": "#/$defs/d_status" }
+      }
+    },
+    "d_section": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["status", "metrics", "evidence_refs", "reason_codes"],
+      "properties": {
+        "status": { "$ref": "#/$defs/status" },
+        "metrics": { "type": "object" },
+        "evidence_refs": { "$ref": "#/$defs/string_array" },
+        "reason_codes": { "$ref": "#/$defs/string_array" }
+      }
+    }
+  }
+}

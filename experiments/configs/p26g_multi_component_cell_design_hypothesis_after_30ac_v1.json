@@ -1,0 +1,119 @@
+{
+  "schema_name": "P26GMultiComponentCellDesignHypothesisAfter30AC",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "generated_at_utc": "2026-05-09T00:00:00Z",
+  "purpose": "Record the reusable cell-with-nucleus design rule learned from the retained-control Step-30 search and translate it into a future cell-4-like multi-component design hypothesis.",
+  "source_evidence_refs": [
+    "configs/landscapes/cell-4.json",
+    "configs/landscapes/p26g-family-a10-hard-inner-membrane-restored-buffer-cell1-control-30ab-v1.json",
+    "configs/landscapes/p26g-family-a10-pressure-lobe-circularized-cell1-control-30ac-v1.json",
+    "experiments/configs/p26g_step30z_to_30ae_retained_control_mechanism_summary_v1.json",
+    "experiments/configs/p26g_step30_full_control30ac_robustness_summary_v1.json"
+  ],
+  "legacy_cell4_diagnosis": {
+    "legacy_cell4_ref": "configs/landscapes/cell-4.json",
+    "useful_features": [
+      "nested cytoplasm plus nucleus representation",
+      "three internal organelle-like basins around one central nucleus",
+      "routing-junction motif for multi-component coupling",
+      "no explicit initial flux"
+    ],
+    "likely_instability_sources_under_p26g_envelope": [
+      "thin organelle membranes without restored pericomponent pressure buffers",
+      "explicit low-coherence valleys that act like authored routing channels rather than pressure-neutral embedded components",
+      "routing junction placed close to the nucleus, increasing local separability pressure",
+      "cell-level and component-level anisotropies not separated into identity anchor, pressure buffer, and shared cytoplasmic shell roles"
+    ],
+    "interpretation": "Legacy cell-4 is a useful compositional sketch, but it predates the 30AC finding. It is not a three-nucleus object: it has one central nucleus plus three organelle basins, a routing junction, and channels. The organelle components are basins plus membranes, not pressure-handling retained-control structures. Under the P26G envelope, that is likely too leaky for a retained control or stable multi-component cell."
+  },
+  "learned_single_component_unit": {
+    "unit_name": "nucleus_plus_restored_buffer_pressure_cell",
+    "reference_landscape": "configs/landscapes/p26g-family-a10-pressure-lobe-circularized-cell1-control-30ac-v1.json",
+    "required_roles": [
+      {
+        "role": "identity_anchor",
+        "implemented_by": "moderate_nuclear_interior",
+        "design_rule": "The nucleus must remain large and coherent enough to preserve single-object identity; shrinking it weakened the anchor in Step 30-AA."
+      },
+      {
+        "role": "hard_inner_boundary",
+        "implemented_by": "hard_inner_nuclear_membrane",
+        "design_rule": "The inner membrane must be tough enough to resist split-like deformation, but toughness alone is brittle if it drops into a low-support moat."
+      },
+      {
+        "role": "restored_pressure_buffer",
+        "implemented_by": "restored_perinuclear_pressure_buffer",
+        "design_rule": "A compliant buffer outside the hard inner membrane prevents relief perturbations from separating the nucleus from the cytoplasm."
+      },
+      {
+        "role": "cytoplasmic_pressure_shell",
+        "implemented_by": "circularized_cytoplasmic_pressure_shell",
+        "design_rule": "Late cytoplasmic pressure must be circularized or dephased; a coherent anisotropic lobe can create deterministic startup leakage under positive perturbation."
+      },
+      {
+        "role": "outer_compliance",
+        "implemented_by": "outer_pressure_compliance_sheath",
+        "design_rule": "The outer sheath can remain mildly compliant, but it must not reintroduce a phase-aligned lobe into the cytoplasmic pressure shell."
+      }
+    ],
+    "nonlinear_composition_rule": "The stable unit is a coupled property bundle. Hardening, shrinking, damping, and anisotropy changes are not interchangeable scalar tweaks."
+  },
+  "future_cell4_like_design_hypothesis": {
+    "proposed_design_name": "cell4_componentized_buffered_units",
+    "design_intent": "Build multi-component cell geometry from one 30AC-like central identity nucleus plus three pressure-handling organelle basins, rather than from three additional nuclei or from bare organelle basins connected by low-coherence valleys.",
+    "component_template": {
+      "component_core": "organelle-like pressure-handling basin, not a second nucleus",
+      "component_inner_membrane": "hard but narrow local membrane",
+      "component_peripheral_buffer": "restored pressure buffer around each component",
+      "component_outer_transition": "soft transition into shared cytoplasm without explicit routing-channel semantics"
+    },
+    "shared_cell_template": {
+      "outer_cell_carrier": "one shared cytoplasm basin with no explicit daughter event role",
+      "outer_cell_membrane": "compliant external boundary",
+      "shared_pressure_shell": "circularized or deliberately dephased shell covering all components",
+      "routing_policy": "avoid low-coherence valleys at first; add corridors only after a stable no-route multi-component baseline exists"
+    },
+    "component_layout_principles": [
+      "Keep each component's buffer from overlapping hard membrane zones of neighbors.",
+      "Avoid placing a routing hub directly inside the nuclear pressure buffer.",
+      "Separate identity roles from transport roles: a component should first be stable as a retained object before it is connected as a route participant.",
+      "Use dephasing between component buffers if circular symmetry is impossible.",
+      "Treat valleys as late additions because they import graph-like routing semantics and can defeat retained-control neutrality."
+    ],
+    "minimum_static_acceptance_before_cuda": [
+      "all components have explicit core, hard membrane, and restored buffer roles",
+      "shared cytoplasmic shell has no late phase-aligned lobe",
+      "no component is connected by a low-coherence valley in the first retained-control baseline",
+      "mass allocation is recorded separately for core, membranes, buffers, and shared cytoplasm"
+    ],
+    "minimum_runtime_acceptance_for_future_run": [
+      "control event/action/split remain zero under baseline, -2.5 percent, and +5 percent perturbations",
+      "componentized control remains zero across seeds 2701, 2702, and 2703",
+      "if a routing corridor is later added, the no-route componentized baseline must remain as retained negative"
+    ]
+  },
+  "candidate_next_tests": [
+    {
+      "test_id": "cell4_v2_no_route_component_baseline",
+      "description": "Replace legacy cell-4 mitochondria with smaller 30AC-style buffered component units, remove routing valleys, and test whether a multi-component retained control stays zero.",
+      "expected_value": "Separates component stability from route-channel leakage."
+    },
+    {
+      "test_id": "cell4_v2_dephased_component_buffers",
+      "description": "Keep component units but dephase their buffer orientations inside a shared circularized shell.",
+      "expected_value": "Tests whether multi-component pressure fields need phase cancellation rather than perfect symmetry."
+    },
+    {
+      "test_id": "cell4_v2_late_corridor_addition",
+      "description": "After a stable no-route baseline exists, add one corridor at a time and measure whether leakage appears.",
+      "expected_value": "Distinguishes stable component identity from graph-like routing semantics."
+    }
+  ],
+  "non_claims": [
+    "This is a design hypothesis, not a completed runtime result.",
+    "It does not promote cell-4, split, spark, collapse, or transfer claims.",
+    "It should not replace the validated A10/30AC Step-31 result.",
+    "Any future multi-component result must pass the same P20 perturb-return and Paper-25 authority gates before audit consumption."
+  ]
+}

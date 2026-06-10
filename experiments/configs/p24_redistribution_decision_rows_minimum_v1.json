@@ -1,0 +1,50 @@
+{
+  "schema_id": "p24_redistribution_decision_rows_minimum_schema_v1",
+  "policy_id": "p24_redistribution_decision_rows_minimum_v1",
+  "purpose": "Minimum redistribution decision-row fixture for Step-17 contract validation.",
+  "intent": [
+    "Provide one explicit redistribution decision row with class, insufficiency flag, reason codes, and source field lineage.",
+    "Support schema validation and runner integration before full Stage-E hardening."
+  ],
+  "educational_notes": {
+    "why_this_exists": "Redistribution logic should be inspectable as its own artifact, not hidden inside generic stage rows.",
+    "how_to_use": "Validate this fixture against `p24_redistribution_decision_rows_schema_v1.json` and mirror the same row structure in Stage-E outputs.",
+    "what_not_to_do": "Do not emit redistribution class without reason codes and source-field lineage."
+  },
+  "rows": [
+    {
+      "campaign_id": "p24_example_campaign",
+      "row_id": "s202_cell1_execute_r1",
+      "stage_id": "E_redistribution_outcome",
+      "window_id": "redistribution_window",
+      "checkpoint_id": "late_redistribution",
+      "redistribution_class": "mixed_with_disruption",
+      "insufficient_evidence_flag": false,
+      "reason_codes": [
+        "REDISTRIBUTION_MIXED_WITH_DISRUPTION"
+      ],
+      "source_fields_used": [
+        "taxonomy_shape_class",
+        "division_like_separation_audit_status",
+        "reinforcement_panel_agreement_status",
+        "persistence_decision"
+      ],
+      "derivation_rule_ids": [
+        "p24_rdist_class_mixed_disruption_v1"
+      ],
+      "interaction_rule_ids": [
+        "p24_rdist_interaction_disruption_overrides_success_panel_v1"
+      ],
+      "input_surface_refs": [
+        "p23_taxonomy_readout_rows_v1",
+        "p23_p1f_b_reinforcement_regime_summary_v1",
+        "p23_persistence_remerge_summary_v1"
+      ],
+      "policy_ids": [
+        "p24_redistribution_contract_v1",
+        "p24_runtime_enum_lock_v1"
+      ],
+      "row_digest": "redistribution_decision_row_digest_example"
+    }
+  ]
+}

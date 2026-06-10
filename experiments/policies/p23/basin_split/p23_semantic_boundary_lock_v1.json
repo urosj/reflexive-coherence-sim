@@ -1,0 +1,32 @@
+{
+  "schema_id": "p23_semantic_boundary_lock_schema_v1",
+  "policy_id": "p23_semantic_boundary_lock_v1",
+  "scope": {
+    "explore_only": true,
+    "non_promotion": true,
+    "claim_lane_allowed": false,
+    "phase": "p23_pre_p1_lock"
+  },
+  "level_boundary": {
+    "level_b": "phenomenology",
+    "level_ij": "closed_execution_baseline",
+    "level_c": "formal_basin_birth_target",
+    "explicit_level_decision_required": true,
+    "silent_escalation_forbidden": true
+  },
+  "decision_contract": {
+    "allowed_level_decisions": [
+      "level_b_only",
+      "level_ij_only",
+      "level_c_not_reached",
+      "level_c_supported_explore_only"
+    ],
+    "level_c_requires_p23_evidence_channels": true,
+    "p22_split_execution_alone_cannot_certify_level_c": true
+  },
+  "non_claim_boundary": {
+    "claim_lane_promotion_allowed": false,
+    "unrestricted_topology_claims_allowed": false,
+    "merge_reversal_claims_allowed": false
+  }
+}

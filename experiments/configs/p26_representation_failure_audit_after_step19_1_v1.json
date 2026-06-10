@@ -1,0 +1,686 @@
+{
+  "schema_id": "p26_representation_failure_audit_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "audit_version": "1.0.0",
+  "generated_at_utc": "2026-05-04T15:06:00Z",
+  "audit_id": "p26_representation_failure_audit_after_step19_1_v1",
+  "audit_status": "downgrade_required",
+  "canonical_lane_bundle_ref": "experiments/configs/p26_canonical_lane_bundle_minimum_v1.json",
+  "canonical_lane_bundle_schema_id": "p26_canonical_lane_bundle_v1",
+  "canonical_lane_bundle_schema_version": "1.0.0",
+  "bundle_id": "p26_canonical_bundle_v1",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+  "runtime_code_surface_match_required": true,
+  "evidence_authority_policy": {
+    "expected_surfaces_are_evidence": false,
+    "visuals_are_primary_evidence": false,
+    "numeric_coefficient_transfer_allowed": false,
+    "runtime_modes_default_off": true,
+    "accepted_statuses_allowed_for_claim_support": [
+      "accepted"
+    ],
+    "downgrade_or_blocker_statuses": [
+      "strong_candidate",
+      "candidate",
+      "diagnostic",
+      "diagnostic_comparator",
+      "superseded",
+      "rejected",
+      "needs_rerun"
+    ]
+  },
+  "source_payload_audit": {
+    "forbidden_runtime_result_keys_present": [],
+    "hidden_lowering_private_blobs_present": false,
+    "status": "pass"
+  },
+  "expectation_surface_audits": [
+    {
+      "surface_id": "p26_spindle_expected_region_cache_v1",
+      "surface_kind": "expected_region_cache",
+      "source_ref": "experiments/configs/p26_representation_adequacy_optin_canonical_positive_v1.json",
+      "evidence_role": "expectation",
+      "claim_support_allowed": false,
+      "notes": "Expected spindle regions are source/lowering expectations until runtime diagnostics or selector reports measure them."
+    },
+    {
+      "surface_id": "p26_canonical_control_runtime_package_v1",
+      "surface_kind": "telemetry_result",
+      "source_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_control_v1.json",
+      "evidence_role": "runtime_evidence",
+      "claim_support_allowed": false,
+      "notes": "The control runtime package is evidence for representation diagnostics, not by itself a stronger collapse/split claim."
+    }
+  ],
+  "rich_descriptor_surface_audits": [
+    {
+      "descriptor_ref": "experiments/configs/p26_rich_region_descriptor_canonical_positive_v1.json",
+      "compiled_report_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_positive_rich_descriptor_v1.json#/reports/rich_region_descriptor_report",
+      "runtime_diagnostic_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_positive_rich_descriptor_v1.json#/diagnostics/rich_region_descriptor_proxies",
+      "descriptor_status": "defined_not_authoritative",
+      "source_authority": false,
+      "evidence_role": "precondition",
+      "claim_support_allowed": false,
+      "interpretation_boundary": "Positive rich descriptors are authored preconditions and expected diagnostic anchors, not runtime evidence or source-authoritative claim support."
+    },
+    {
+      "descriptor_ref": "experiments/configs/p26_rich_region_descriptor_canonical_holdout_v1.json",
+      "compiled_report_ref": "experiments/configs/p26_compiled_field_adequacy_report_canonical_holdout_rich_descriptor_v1.json#/reports/rich_region_descriptor_report",
+      "runtime_diagnostic_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_rich_descriptor_v1.json#/diagnostics/rich_region_descriptor_proxies",
+      "descriptor_status": "defined_not_authoritative",
+      "source_authority": false,
+      "evidence_role": "precondition",
+      "claim_support_allowed": false,
+      "interpretation_boundary": "Holdout rich descriptors are authored preconditions and retained-negative anchors, not runtime evidence or proof of blocked transfer."
+    }
+  ],
+  "descriptor_event_bridge_audits": [
+    {
+      "bridge_ref": "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_positive_after_step19_1_v1.json",
+      "lane_id": "p26_spindle_transfer_mediation_lane",
+      "bridge_status": "candidate_event_evidence",
+      "evidence_role": "adapter_audit",
+      "claim_support_allowed": false,
+      "audit_checks": [
+        "descriptor-overread blocked",
+        "geometry-only discrimination improved",
+        "replicate discrimination still unstable",
+        "claim support remains blocked"
+      ],
+      "interpretation_boundary": "The positive bridge consumes Step-19.1 as improved fixed-detector candidate evidence, but seed-level discrimination is still unstable."
+    },
+    {
+      "bridge_ref": "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_1_v1.json",
+      "lane_id": "p26_spindle_center_coupling_blocked_lane",
+      "bridge_status": "downgrade_required",
+      "evidence_role": "adapter_audit",
+      "claim_support_allowed": false,
+      "audit_checks": [
+        "descriptor-overread blocked",
+        "holdout leakage reduced",
+        "residual holdout leakage observed",
+        "claim support remains blocked"
+      ],
+      "interpretation_boundary": "The holdout bridge consumes Step-19.1 as an improved but still imperfect retained negative."
+    }
+  ],
+  "imported_or_analogue_evidence": [
+    {
+      "evidence_id": "grcl9v3_reviewed_lowered_catalog_s0072",
+      "source_project": "PyGRC",
+      "usage_role": "methodological_reference",
+      "catalog_status": "accepted",
+      "claim_support_allowed": false,
+      "scope_match": false,
+      "runtime_code_surface_match": false,
+      "diagnostic_pack_match": false,
+      "notes": "Accepted PyGRC catalog entries remain cross-project references, not PDE evidence."
+    },
+    {
+      "evidence_id": "grcv3_rich_v4_transfer_mediation_probe",
+      "source_project": "PyGRC",
+      "usage_role": "analogue_target",
+      "catalog_status": "strong_candidate",
+      "claim_support_allowed": false,
+      "scope_match": false,
+      "runtime_code_surface_match": false,
+      "diagnostic_pack_match": false,
+      "notes": "The rich-v4 probe can motivate a PDE analogue but cannot support a PDE claim directly."
+    }
+  ],
+  "runtime_mode_audit": [
+    {
+      "mode_id": "paper15_legacy_landscape_compile",
+      "activates_runtime_behavior": false,
+      "opt_in_required": false,
+      "opt_in_ref": null,
+      "default_off": true,
+      "notes": "Legacy Paper-15 compile/load behavior remains unchanged when P26 opt-in is absent."
+    },
+    {
+      "mode_id": "future_p26_rich_basin_runtime_mode",
+      "activates_runtime_behavior": true,
+      "opt_in_required": true,
+      "opt_in_ref": "future_explicit_runtime_mode_optin_required",
+      "default_off": true,
+      "notes": "Any future runtime-active rich basin mode must be explicit and default-off."
+    }
+  ],
+  "parameter_family_bridge_audit": {
+    "transfer_mode": "motif_target",
+    "numeric_coefficient_transfer_allowed": false,
+    "referenced_axes": [
+      "activity",
+      "identity_budget",
+      "spark_sensitivity",
+      "collapse_damping",
+      "closure_softness",
+      "nonlocality"
+    ],
+    "boundary_note": "PyGRC analogues are regime or motif references; P26 does not copy PyGRC coefficients into simulation-v22-cuda.py as authority."
+  },
+  "lane_audits": [
+    {
+      "lane_id": "p26_cell_1_control_lane",
+      "lane_status_at_audit": "artifact_incomplete",
+      "overall_lane_audit_status": "missing_artifact_remediation_required",
+      "remediation_routes": [
+        "missing_artifact_remediation",
+        "downgrade"
+      ],
+      "summary": "The control lane has the Step 3/6/7/8 sidecar chain but remains blocked from claim audit by incomplete event-window evidence.",
+      "failure_checks": [
+        {
+          "check_id": "concentration_vs_support_contraction",
+          "category": "diagnostic_discrimination",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_control_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "Effective-measure proxy is present for the control lane."
+        },
+        {
+          "check_id": "basin_compatibility_mapping",
+          "category": "diagnostic_discrimination",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_compiled_field_adequacy_report_canonical_control_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "Compatibility hints are emitted through the Step-6 sidecar."
+        },
+        {
+          "check_id": "transition_window_observability",
+          "category": "dynamic_observability",
+          "status": "blocked_pending_artifact",
+          "severity": "blocking",
+          "reason_codes": [
+            "transition_window_placeholder"
+          ],
+          "evidence_refs": [
+            "experiments/configs/p26_event_lifecycle_summary_canonical_control_v1.json"
+          ],
+          "remediation_route": "missing_artifact_remediation",
+          "notes": "Transition-window evidence is still placeholder-level."
+        },
+        {
+          "check_id": "curvature_soft_mode_diagnostics",
+          "category": "diagnostic_discrimination",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_control_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "Curvature or soft-mode proxy is attached as a bounded diagnostic."
+        },
+        {
+          "check_id": "retained_negative_comparator",
+          "category": "comparator_control",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_canonical_lane_bundle_minimum_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The canonical bundle declares the retained holdout comparator."
+        },
+        {
+          "check_id": "claim_language_gate",
+          "category": "claim_language_control",
+          "status": "blocked_pending_artifact",
+          "severity": "blocking",
+          "reason_codes": [
+            "artifact_review_not_ready"
+          ],
+          "evidence_refs": [
+            "experiments/configs/p26_event_artifact_package_canonical_control_v1.json"
+          ],
+          "remediation_route": "downgrade",
+          "notes": "The lane must remain below claim-readiness until artifact review is ready."
+        },
+        {
+          "check_id": "translation_authority_boundary",
+          "category": "translation_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_compiled_field_adequacy_report_canonical_control_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "Lossless source normalization remains direct-source authority."
+        },
+        {
+          "check_id": "authorability_before_source_growth",
+          "category": "source_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_authorability_check_canonical_bundle_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The canonical authorability check blocks richer source growth by default."
+        },
+        {
+          "check_id": "source_result_smuggling",
+          "category": "source_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_source_adequacy_contract_canonical_bundle_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "No solved runtime result keys are imported as source truth."
+        },
+        {
+          "check_id": "expectation_surface_not_evidence",
+          "category": "evidence_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "p26_spindle_expected_region_cache_v1"
+          ],
+          "remediation_route": "none",
+          "notes": "Expected regions are classified as expectations rather than runtime evidence."
+        },
+        {
+          "check_id": "catalog_status_authority",
+          "category": "evidence_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "grcl9v3_reviewed_lowered_catalog_s0072"
+          ],
+          "remediation_route": "none",
+          "notes": "PyGRC catalog status is retained as cross-project context only."
+        },
+        {
+          "check_id": "runtime_mode_optin_boundary",
+          "category": "runtime_mode_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "paper15_legacy_landscape_compile"
+          ],
+          "remediation_route": "none",
+          "notes": "No new runtime behavior is activated by P26 sidecars."
+        },
+        {
+          "check_id": "parameter_family_bridge_boundary",
+          "category": "cross_family_transfer",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "grcv3_rich_v4_transfer_mediation_probe"
+          ],
+          "remediation_route": "none",
+          "notes": "PyGRC references are motif targets, not coefficient-transfer authority."
+        }
+      ]
+    },
+    {
+      "lane_id": "p26_spindle_transfer_mediation_lane",
+      "lane_status_at_audit": "artifact_incomplete",
+      "overall_lane_audit_status": "downgrade_required",
+      "remediation_routes": [
+        "downgrade"
+      ],
+      "summary": "The positive lane retains fixed-detector candidate evidence under Step-19.1, and the sharpened holdout reduces leakage, but replicate-level discrimination remains unstable.",
+      "failure_checks": [
+        {
+          "check_id": "concentration_vs_support_contraction",
+          "category": "diagnostic_discrimination",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_positive_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The positive lane has an effective-measure proxy from its compiled field report."
+        },
+        {
+          "check_id": "basin_compatibility_mapping",
+          "category": "diagnostic_discrimination",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_compiled_field_adequacy_report_canonical_positive_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The positive lane has lane-local compatibility hints with two declared corridors."
+        },
+        {
+          "check_id": "transition_window_observability",
+          "category": "dynamic_observability",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_event_lifecycle_summary_canonical_positive_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The event lifecycle has a measured high-flux relaxation window from simulation-v22-cuda telemetry."
+        },
+        {
+          "check_id": "curvature_soft_mode_diagnostics",
+          "category": "diagnostic_discrimination",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_positive_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The positive lane has an offline xi curvature/soft-mode proxy."
+        },
+        {
+          "check_id": "retained_negative_comparator",
+          "category": "comparator_control",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_canonical_lane_bundle_minimum_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The matched holdout comparator is declared."
+        },
+        {
+          "check_id": "claim_language_gate",
+          "category": "claim_language_control",
+          "status": "fail",
+          "severity": "blocking",
+          "reason_codes": [
+            "replicate_discrimination_not_stable",
+            "seed_2702_not_discriminating_positive_against_holdout",
+            "step11_claim_readiness_not_passed"
+          ],
+          "evidence_refs": [
+            "experiments/configs/p26_step19_1_geometry_only_seed_review_v1.json",
+            "experiments/configs/p26_step19_1_geometry_only_campaign_summary_v1.json",
+            "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_positive_after_step19_1_v1.json",
+            "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_1_v1.json"
+          ],
+          "remediation_route": "downgrade",
+          "notes": "Step-19.1 reduced holdout leakage, but seed 2702 remains non-discriminating and therefore blocks claim-language promotion."
+        },
+        {
+          "check_id": "translation_authority_boundary",
+          "category": "translation_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_representation_adequacy_optin_canonical_positive_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The opt-in declares lossless source normalization."
+        },
+        {
+          "check_id": "authorability_before_source_growth",
+          "category": "source_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_authorability_check_canonical_bundle_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The spindle distinction is treated as an existing-structure authorability test."
+        },
+        {
+          "check_id": "source_result_smuggling",
+          "category": "source_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_source_adequacy_contract_canonical_bundle_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The source does not declare solved transfer or collapse outcomes."
+        },
+        {
+          "check_id": "expectation_surface_not_evidence",
+          "category": "evidence_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "p26_spindle_expected_region_cache_v1"
+          ],
+          "remediation_route": "none",
+          "notes": "Expected spindle regions are not used as evidence."
+        },
+        {
+          "check_id": "catalog_status_authority",
+          "category": "evidence_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "grcv3_rich_v4_transfer_mediation_probe"
+          ],
+          "remediation_route": "none",
+          "notes": "PyGRC analogue status is not promoted to PDE evidence."
+        },
+        {
+          "check_id": "runtime_mode_optin_boundary",
+          "category": "runtime_mode_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_representation_adequacy_optin_canonical_positive_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The P26 opt-in requests sidecars, not a simulator behavior change."
+        },
+        {
+          "check_id": "parameter_family_bridge_boundary",
+          "category": "cross_family_transfer",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "grcv3_rich_v4_transfer_mediation_probe"
+          ],
+          "remediation_route": "none",
+          "notes": "The PyGRC probe is a motif target only."
+        }
+      ]
+    },
+    {
+      "lane_id": "p26_spindle_center_coupling_blocked_lane",
+      "lane_status_at_audit": "artifact_incomplete",
+      "overall_lane_audit_status": "downgrade_required",
+      "remediation_routes": [
+        "downgrade"
+      ],
+      "summary": "The Step-19.1 holdout is sharper than Step-19 and reduces leakage by roughly an order of magnitude, but it remains a blocker because discrimination is not stable across all replicates.",
+      "failure_checks": [
+        {
+          "check_id": "concentration_vs_support_contraction",
+          "category": "diagnostic_discrimination",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The holdout lane has an effective-measure proxy from its compiled field report."
+        },
+        {
+          "check_id": "basin_compatibility_mapping",
+          "category": "diagnostic_discrimination",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_compiled_field_adequacy_report_canonical_holdout_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The holdout lane has lane-local compatibility hints with two declared corridors."
+        },
+        {
+          "check_id": "transition_window_observability",
+          "category": "dynamic_observability",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_event_lifecycle_summary_canonical_holdout_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The event lifecycle has a measured high-flux relaxation window from simulation-v22-cuda telemetry."
+        },
+        {
+          "check_id": "curvature_soft_mode_diagnostics",
+          "category": "diagnostic_discrimination",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_holdout_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The holdout lane has an offline xi curvature/soft-mode proxy."
+        },
+        {
+          "check_id": "retained_negative_comparator",
+          "category": "comparator_control",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_canonical_lane_bundle_minimum_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The holdout lane is the retained negative comparator."
+        },
+        {
+          "check_id": "claim_language_gate",
+          "category": "claim_language_control",
+          "status": "fail",
+          "severity": "blocking",
+          "reason_codes": [
+            "residual_holdout_leakage_observed",
+            "replicate_discrimination_not_stable"
+          ],
+          "evidence_refs": [
+            "experiments/configs/p26_step19_1_geometry_only_seed_review_v1.json",
+            "experiments/configs/p26_step19_1_geometry_only_campaign_summary_v1.json",
+            "experiments/configs/p26_descriptor_event_evidence_bridge_canonical_holdout_after_step19_1_v1.json"
+          ],
+          "remediation_route": "downgrade",
+          "notes": "The holdout leakage is much lower than Step-19, but nonzero event/action/split fractions remain in the panel."
+        },
+        {
+          "check_id": "translation_authority_boundary",
+          "category": "translation_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_representation_adequacy_optin_canonical_holdout_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The opt-in declares lossless source normalization."
+        },
+        {
+          "check_id": "authorability_before_source_growth",
+          "category": "source_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_authorability_check_canonical_bundle_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The holdout blocks overread without requiring a new source field."
+        },
+        {
+          "check_id": "source_result_smuggling",
+          "category": "source_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_source_adequacy_contract_canonical_bundle_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The source does not declare solved transfer or collapse outcomes."
+        },
+        {
+          "check_id": "expectation_surface_not_evidence",
+          "category": "evidence_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "p26_spindle_expected_region_cache_v1"
+          ],
+          "remediation_route": "none",
+          "notes": "Expected spindle regions are not used as evidence."
+        },
+        {
+          "check_id": "catalog_status_authority",
+          "category": "evidence_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "grcv3_rich_v4_transfer_mediation_probe"
+          ],
+          "remediation_route": "none",
+          "notes": "PyGRC analogue status is not promoted to PDE evidence."
+        },
+        {
+          "check_id": "runtime_mode_optin_boundary",
+          "category": "runtime_mode_authority",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "experiments/configs/p26_representation_adequacy_optin_canonical_holdout_v1.json"
+          ],
+          "remediation_route": "none",
+          "notes": "The P26 opt-in requests sidecars, not a simulator behavior change."
+        },
+        {
+          "check_id": "parameter_family_bridge_boundary",
+          "category": "cross_family_transfer",
+          "status": "pass",
+          "severity": "none",
+          "reason_codes": [],
+          "evidence_refs": [
+            "grcv3_rich_v4_transfer_mediation_probe"
+          ],
+          "remediation_route": "none",
+          "notes": "The PyGRC probe is a motif target only."
+        }
+      ]
+    }
+  ]
+}

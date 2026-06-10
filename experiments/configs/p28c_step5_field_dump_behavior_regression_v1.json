@@ -1,0 +1,547 @@
+{
+  "schema_id": "p28c_step5_field_dump_behavior_regression_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_28c",
+  "step_id": "step_5",
+  "generated_at_utc": "2026-05-11T10:27:53Z",
+  "purpose": "Verify Step 4 tensor telemetry preserves existing field-dump behavior, cadence, and downsample controls.",
+  "source_refs": {
+    "step1_freeze": "experiments/configs/p28c_step1_v22_freeze_record_v1.json",
+    "step4_audit": "experiments/configs/p28c_step4_tensor_payload_audit_readiness_v1.json",
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py"
+  },
+  "runtime_code_hash_after_step5": "93e31a6cb76dcbdddb6098a42f4f900a4bedaa947f9b82631ba868e9ce29fa64",
+  "default_off_run": {
+    "command": "unset RC_READBACK_OPERATOR_TENSOR_DUMP; RC_READBACK_HOOKS=1 RC_READBACK_FIELD_DUMP=1 RC_READBACK_FIELD_DOWNSAMPLE=8 RC_READBACK_FIELD_INTERVAL=2 RC_READBACK_TELEMETRY_BASE_DIR=outputs/p28c/step5-field-dump-behavior-regression-v1/default-off-telemetry ./venv/bin/python simulations/active/simulation-v22-cuda.py --headless --headless-steps 4 --nx 64 --ny 64 --seed 2802 --storage-mode memory --snapshot-interval 100 --closure-mode soft --nonlocal-mode off --domain-mode fixed --operator-diagnostics --operator-diagnostics-interval 1",
+    "log_ref": "outputs/p28c/step5-field-dump-behavior-regression-v1/default_off_smoke.log",
+    "log_sha256": "988250e1b72367b37ee874c4fc6fdd37f8710aace60909538641ea6e95614a4d",
+    "telemetry_jsonl_ref": "outputs/p28c/step5-field-dump-behavior-regression-v1/default-off-telemetry/simulation-v22-cuda-seed-2802-1778495252-439120.jsonl",
+    "telemetry_jsonl_sha256": "44d36d83aec553e4b591a0212ec6b7803cff20ee0ef6cff2b997dc7cccf858b1",
+    "field_dump_ref": "outputs/p28c/step5-field-dump-behavior-regression-v1/default-off-telemetry/simulation-v22-cuda-seed-2802-1778495252-439120.fields.npz",
+    "field_dump_sha256": "654a20b9c43336cc13734af91c5e6a2e8e7efa906b8af802458c75e1e79bb030",
+    "operator_tensor_dump_enabled": false,
+    "field_downsample": 8,
+    "field_interval": 2,
+    "field_key_count": 12,
+    "field_keys": [
+      "post_J_postclamp__J_mag_field",
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_rb_trace_field",
+      "post_core_pre_closure__C_field",
+      "post_core_pre_closure__M_field",
+      "post_core_pre_closure__spark_active_mask_field",
+      "post_core_pre_closure__spark_interface_mask_field",
+      "post_g_postblend__G_frob_field",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "existing_field_keys": [
+      "post_J_postclamp__J_mag_field",
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_rb_trace_field",
+      "post_core_pre_closure__C_field",
+      "post_core_pre_closure__M_field",
+      "post_core_pre_closure__spark_active_mask_field",
+      "post_core_pre_closure__spark_interface_mask_field",
+      "post_g_postblend__G_frob_field",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "operator_tensor_field_keys": [],
+    "field_shapes": {
+      "post_J_postclamp__J_mag_field": [
+        4,
+        8,
+        8
+      ],
+      "post_J_postclamp__Jx_field": [
+        4,
+        8,
+        8
+      ],
+      "post_J_postclamp__Jy_field": [
+        4,
+        8,
+        8
+      ],
+      "post_K_raw__T_grad_trace_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__T_rb_trace_field": [
+        2,
+        8,
+        8
+      ],
+      "post_core_pre_closure__C_field": [
+        2,
+        8,
+        8
+      ],
+      "post_core_pre_closure__M_field": [
+        2,
+        8,
+        8
+      ],
+      "post_core_pre_closure__spark_active_mask_field": [
+        2,
+        8,
+        8
+      ],
+      "post_core_pre_closure__spark_interface_mask_field": [
+        2,
+        8,
+        8
+      ],
+      "post_g_postblend__G_frob_field": [
+        2,
+        8,
+        8
+      ],
+      "post_gradC__gradC_dx_field": [
+        2,
+        8,
+        8
+      ],
+      "post_gradC__gradC_dy_field": [
+        2,
+        8,
+        8
+      ]
+    },
+    "field_steps": {
+      "post_J_postclamp__J_mag_field": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "post_J_postclamp__Jx_field": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "post_J_postclamp__Jy_field": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "post_K_raw__T_grad_trace_field": [
+        2,
+        4
+      ],
+      "post_K_raw__T_rb_trace_field": [
+        2,
+        4
+      ],
+      "post_core_pre_closure__C_field": [
+        2,
+        4
+      ],
+      "post_core_pre_closure__M_field": [
+        2,
+        4
+      ],
+      "post_core_pre_closure__spark_active_mask_field": [
+        2,
+        4
+      ],
+      "post_core_pre_closure__spark_interface_mask_field": [
+        2,
+        4
+      ],
+      "post_g_postblend__G_frob_field": [
+        2,
+        4
+      ],
+      "post_gradC__gradC_dx_field": [
+        2,
+        4
+      ],
+      "post_gradC__gradC_dy_field": [
+        2,
+        4
+      ]
+    }
+  },
+  "default_on_run": {
+    "command": "RC_READBACK_OPERATOR_TENSOR_DUMP=1 RC_READBACK_HOOKS=1 RC_READBACK_FIELD_DUMP=1 RC_READBACK_FIELD_DOWNSAMPLE=8 RC_READBACK_FIELD_INTERVAL=2 RC_READBACK_TELEMETRY_BASE_DIR=outputs/p28c/step5-field-dump-behavior-regression-v1/default-on-telemetry ./venv/bin/python simulations/active/simulation-v22-cuda.py --headless --headless-steps 4 --nx 64 --ny 64 --seed 2802 --storage-mode memory --snapshot-interval 100 --closure-mode soft --nonlocal-mode off --domain-mode fixed --operator-diagnostics --operator-diagnostics-interval 1",
+    "log_ref": "outputs/p28c/step5-field-dump-behavior-regression-v1/default_on_smoke.log",
+    "log_sha256": "dd9fa0f44d2f9a04b69f2f36a820641166e1f0ed49eb1b9711535c746885facf",
+    "telemetry_jsonl_ref": "outputs/p28c/step5-field-dump-behavior-regression-v1/default-on-telemetry/simulation-v22-cuda-seed-2802-1778495264-439378.jsonl",
+    "telemetry_jsonl_sha256": "ba65d79b65634a227a4d3c9e842b9a85ef89ed87b0748d1944b6880d8c790b26",
+    "field_dump_ref": "outputs/p28c/step5-field-dump-behavior-regression-v1/default-on-telemetry/simulation-v22-cuda-seed-2802-1778495264-439378.fields.npz",
+    "field_dump_sha256": "77011874ffbc59996dc689cf0794833f46e2497b5227ac6b9a7b6071448be084",
+    "operator_tensor_dump_enabled": true,
+    "field_downsample": 8,
+    "field_interval": 2,
+    "field_key_count": 27,
+    "field_keys": [
+      "post_J_postclamp__J_mag_field",
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_K_raw__K_raw_xx_field",
+      "post_K_raw__K_raw_xy_field",
+      "post_K_raw__K_raw_yy_field",
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_rb_trace_field",
+      "post_K_raw__grad_term_xx_field",
+      "post_K_raw__grad_term_xy_field",
+      "post_K_raw__grad_term_yy_field",
+      "post_K_raw__id_term_xx_field",
+      "post_K_raw__id_term_xy_field",
+      "post_K_raw__id_term_yy_field",
+      "post_K_raw__rb_term_xx_field",
+      "post_K_raw__rb_term_xy_field",
+      "post_K_raw__rb_term_yy_field",
+      "post_core_pre_closure__C_field",
+      "post_core_pre_closure__M_field",
+      "post_core_pre_closure__spark_active_mask_field",
+      "post_core_pre_closure__spark_interface_mask_field",
+      "post_g_postblend__G_frob_field",
+      "post_g_postblend__g_xx_field",
+      "post_g_postblend__g_xy_field",
+      "post_g_postblend__g_yy_field",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "existing_field_keys": [
+      "post_J_postclamp__J_mag_field",
+      "post_J_postclamp__Jx_field",
+      "post_J_postclamp__Jy_field",
+      "post_K_raw__T_grad_trace_field",
+      "post_K_raw__T_rb_trace_field",
+      "post_core_pre_closure__C_field",
+      "post_core_pre_closure__M_field",
+      "post_core_pre_closure__spark_active_mask_field",
+      "post_core_pre_closure__spark_interface_mask_field",
+      "post_g_postblend__G_frob_field",
+      "post_gradC__gradC_dx_field",
+      "post_gradC__gradC_dy_field"
+    ],
+    "operator_tensor_field_keys": [
+      "post_K_raw__K_raw_xx_field",
+      "post_K_raw__K_raw_xy_field",
+      "post_K_raw__K_raw_yy_field",
+      "post_K_raw__grad_term_xx_field",
+      "post_K_raw__grad_term_xy_field",
+      "post_K_raw__grad_term_yy_field",
+      "post_K_raw__id_term_xx_field",
+      "post_K_raw__id_term_xy_field",
+      "post_K_raw__id_term_yy_field",
+      "post_K_raw__rb_term_xx_field",
+      "post_K_raw__rb_term_xy_field",
+      "post_K_raw__rb_term_yy_field",
+      "post_g_postblend__g_xx_field",
+      "post_g_postblend__g_xy_field",
+      "post_g_postblend__g_yy_field"
+    ],
+    "field_shapes": {
+      "post_J_postclamp__J_mag_field": [
+        4,
+        8,
+        8
+      ],
+      "post_J_postclamp__Jx_field": [
+        4,
+        8,
+        8
+      ],
+      "post_J_postclamp__Jy_field": [
+        4,
+        8,
+        8
+      ],
+      "post_K_raw__K_raw_xx_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__K_raw_xy_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__K_raw_yy_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__T_grad_trace_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__T_rb_trace_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__grad_term_xx_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__grad_term_xy_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__grad_term_yy_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__id_term_xx_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__id_term_xy_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__id_term_yy_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__rb_term_xx_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__rb_term_xy_field": [
+        2,
+        8,
+        8
+      ],
+      "post_K_raw__rb_term_yy_field": [
+        2,
+        8,
+        8
+      ],
+      "post_core_pre_closure__C_field": [
+        2,
+        8,
+        8
+      ],
+      "post_core_pre_closure__M_field": [
+        2,
+        8,
+        8
+      ],
+      "post_core_pre_closure__spark_active_mask_field": [
+        2,
+        8,
+        8
+      ],
+      "post_core_pre_closure__spark_interface_mask_field": [
+        2,
+        8,
+        8
+      ],
+      "post_g_postblend__G_frob_field": [
+        2,
+        8,
+        8
+      ],
+      "post_g_postblend__g_xx_field": [
+        2,
+        8,
+        8
+      ],
+      "post_g_postblend__g_xy_field": [
+        2,
+        8,
+        8
+      ],
+      "post_g_postblend__g_yy_field": [
+        2,
+        8,
+        8
+      ],
+      "post_gradC__gradC_dx_field": [
+        2,
+        8,
+        8
+      ],
+      "post_gradC__gradC_dy_field": [
+        2,
+        8,
+        8
+      ]
+    },
+    "field_steps": {
+      "post_J_postclamp__J_mag_field": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "post_J_postclamp__Jx_field": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "post_J_postclamp__Jy_field": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "post_K_raw__K_raw_xx_field": [
+        2,
+        4
+      ],
+      "post_K_raw__K_raw_xy_field": [
+        2,
+        4
+      ],
+      "post_K_raw__K_raw_yy_field": [
+        2,
+        4
+      ],
+      "post_K_raw__T_grad_trace_field": [
+        2,
+        4
+      ],
+      "post_K_raw__T_rb_trace_field": [
+        2,
+        4
+      ],
+      "post_K_raw__grad_term_xx_field": [
+        2,
+        4
+      ],
+      "post_K_raw__grad_term_xy_field": [
+        2,
+        4
+      ],
+      "post_K_raw__grad_term_yy_field": [
+        2,
+        4
+      ],
+      "post_K_raw__id_term_xx_field": [
+        2,
+        4
+      ],
+      "post_K_raw__id_term_xy_field": [
+        2,
+        4
+      ],
+      "post_K_raw__id_term_yy_field": [
+        2,
+        4
+      ],
+      "post_K_raw__rb_term_xx_field": [
+        2,
+        4
+      ],
+      "post_K_raw__rb_term_xy_field": [
+        2,
+        4
+      ],
+      "post_K_raw__rb_term_yy_field": [
+        2,
+        4
+      ],
+      "post_core_pre_closure__C_field": [
+        2,
+        4
+      ],
+      "post_core_pre_closure__M_field": [
+        2,
+        4
+      ],
+      "post_core_pre_closure__spark_active_mask_field": [
+        2,
+        4
+      ],
+      "post_core_pre_closure__spark_interface_mask_field": [
+        2,
+        4
+      ],
+      "post_g_postblend__G_frob_field": [
+        2,
+        4
+      ],
+      "post_g_postblend__g_xx_field": [
+        2,
+        4
+      ],
+      "post_g_postblend__g_xy_field": [
+        2,
+        4
+      ],
+      "post_g_postblend__g_yy_field": [
+        2,
+        4
+      ],
+      "post_gradC__gradC_dx_field": [
+        2,
+        4
+      ],
+      "post_gradC__gradC_dy_field": [
+        2,
+        4
+      ]
+    }
+  },
+  "expected_tensor_keys": [
+    "post_K_raw__K_raw_xx_field",
+    "post_K_raw__K_raw_xy_field",
+    "post_K_raw__K_raw_yy_field",
+    "post_K_raw__grad_term_xx_field",
+    "post_K_raw__grad_term_xy_field",
+    "post_K_raw__grad_term_yy_field",
+    "post_K_raw__id_term_xx_field",
+    "post_K_raw__id_term_xy_field",
+    "post_K_raw__id_term_yy_field",
+    "post_K_raw__rb_term_xx_field",
+    "post_K_raw__rb_term_xy_field",
+    "post_K_raw__rb_term_yy_field",
+    "post_g_postblend__g_xx_field",
+    "post_g_postblend__g_xy_field",
+    "post_g_postblend__g_yy_field"
+  ],
+  "expected_interval_steps": [
+    2,
+    4
+  ],
+  "expected_downsampled_spatial_shape": [
+    8,
+    8
+  ],
+  "step5_checks": {
+    "step4_audit_was_passed": true,
+    "default_off_existing_keys_match_step1_freeze": true,
+    "default_off_emits_no_operator_tensor_fields": true,
+    "default_on_existing_keys_match_step1_plus_tensor_keys": true,
+    "default_on_tensor_keys_are_expected_only": true,
+    "downsample_8_applied_to_default_off_spatial_shape": true,
+    "downsample_8_applied_to_default_on_spatial_shape": true,
+    "interval_2_applied_to_default_off_existing_stages": true,
+    "interval_2_applied_to_default_on_existing_stages": true,
+    "interval_2_applied_to_default_on_tensor_stages": true,
+    "stage_key_naming_preserved": true
+  },
+  "verdict": {
+    "status": "field_dump_behavior_preserved",
+    "step5_pass": true,
+    "summary": "Existing field-dump behavior is preserved: default-off keys match Step 1, and default-on tensor fields obey the same interval/downsample controls."
+  },
+  "next_step": {
+    "recommended_step": "28C Step 6 - Add Contract Tests",
+    "guard": "Lock Step 4/5 behavior in tests before default-on tensor telemetry smoke."
+  }
+}

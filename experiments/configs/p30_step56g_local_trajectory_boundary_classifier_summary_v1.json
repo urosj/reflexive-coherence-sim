@@ -1,0 +1,45 @@
+{
+  "check_pass_count": 3,
+  "check_total_count": 3,
+  "checks": {
+    "analysis_only": true,
+    "source_56f_expected_class": true,
+    "tm1_tm4_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 56G classifies the local trajectory audit.\n\n56F showed that positive local turn while material is high is not sufficient.\nThe TM1 material-only control has a late positive mass-weighted turn integral\nas large as the TM4 rows, but does not become capture. The difference is not\n\"some positive turn happened.\" It is whether enough net relative outward turn\nis retained from step80 to step100 while the material floor exists around\nstep90.\n\nThis keeps the method from over-promoting a nicer-looking local integral.\n",
+  "phase_status": "completed_analysis_only",
+  "post_result_classification": {
+    "demoted_object": "late_positive_mass_weighted_turn_integral",
+    "evidence": {
+      "tm1_net_j_delta_80_100": 0.0007323992904275656,
+      "tm1_positive_integral": 0.020827549345407537,
+      "tm4_net_j_delta_80_100": 0.0018173318239860237,
+      "tm4_positive_integral": 0.019433972264014564
+    },
+    "interpretation": "56G narrows the local phase object again. TM1 proves that material plus positive turn pulses do not suffice. The relevant local function is net turn retention through the release window: the turn must survive the negative/positive oscillations from step80 to step100 while material is available at step90.",
+    "next_step": {
+      "mode": "analysis_only",
+      "purpose": "Inspect step80-100 trajectory shapes that retain net turn without reducing to positive pulses.",
+      "step_id": "56H",
+      "title": "Net Turn Retention Boundary Audit"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "positive_turn_integral_demoted_net_material_weighted_turn_retention_required",
+    "retained_object": "material_weighted_net_turn_retention_through_release_window"
+  },
+  "schema_name": "P30Step56GLocalTrajectoryBoundaryClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_56f_summary": "outputs/p30/step56f-local-field-phase-trajectory-audit-v1/p30_step56f_local_field_phase_trajectory_audit_summary.json"
+  },
+  "verdict": "step56g_positive_turn_integral_demoted_net_material_weighted_turn_retention_required_non_promoting"
+}

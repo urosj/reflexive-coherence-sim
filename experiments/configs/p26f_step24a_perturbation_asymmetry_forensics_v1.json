@@ -1,0 +1,187 @@
+{
+  "schema_name": "P26FStep24APerturbationAsymmetryForensics",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "step_id": "p26f_step_24a",
+  "baseline_summary_ref": "experiments/configs/p26_step19_2_positive_stability_campaign_summary_v1.json",
+  "p20_summary_ref": "experiments/configs/p26f_p20_perturb_return_campaign_summary_step19_2_positive_v1.json",
+  "forensic_scope": {
+    "telemetry_only": true,
+    "new_cuda_runs": false,
+    "detector_or_solver_changes": false,
+    "p21_spark_sensitivity_reopened": false
+  },
+  "perturbation_rows": {
+    "minus050": {
+      "perturbation": -0.05,
+      "candidate_support_pass": false,
+      "positive_beats_holdout_seed_count": 1,
+      "control_matching_seed_count": 2,
+      "lane_delta_means_vs_baseline": {
+        "control": {
+          "event": 0.005555555555555556,
+          "action": 0.0016666666666666668,
+          "split": 0.0016666666666666668,
+          "fit_ok": 0.1256830601092896,
+          "mu_positive": 0.26881720430107525,
+          "spark_pixels": 407.55111111111114
+        },
+        "positive": {
+          "event": -0.029999999999999992,
+          "action": -0.01388888888888889,
+          "split": -0.01388888888888889,
+          "fit_ok": 0.010928961748633892,
+          "mu_positive": -0.17204301075268819,
+          "spark_pixels": 6.046111111111109
+        },
+        "holdout": {
+          "event": 0.02666666666666667,
+          "action": 0.013333333333333334,
+          "split": 0.013333333333333334,
+          "fit_ok": -0.005464480874316946,
+          "mu_positive": -0.07526881720430109,
+          "spark_pixels": 102.285
+        }
+      },
+      "seed_rows": [
+        {
+          "seed": 2701,
+          "baseline_positive_minus_holdout_event": 0.03,
+          "perturbed_positive_minus_holdout_event": -0.043333333333333335,
+          "delta_vs_baseline_event": -0.07333333333333333,
+          "baseline_positive_minus_holdout_action": 0.016666666666666666,
+          "perturbed_positive_minus_holdout_action": -0.02333333333333333,
+          "delta_vs_baseline_action": -0.039999999999999994,
+          "baseline_positive_minus_holdout_split": 0.016666666666666666,
+          "perturbed_positive_minus_holdout_split": -0.02333333333333333,
+          "delta_vs_baseline_split": -0.039999999999999994,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": false
+        },
+        {
+          "seed": 2702,
+          "baseline_positive_minus_holdout_event": 0.07,
+          "perturbed_positive_minus_holdout_event": -0.006666666666666668,
+          "delta_vs_baseline_event": -0.07666666666666667,
+          "baseline_positive_minus_holdout_action": 0.035,
+          "perturbed_positive_minus_holdout_action": 0.003333333333333334,
+          "delta_vs_baseline_action": -0.03166666666666667,
+          "baseline_positive_minus_holdout_split": 0.035,
+          "perturbed_positive_minus_holdout_split": 0.003333333333333334,
+          "delta_vs_baseline_split": -0.03166666666666667,
+          "control_leakage_present": false,
+          "positive_beats_holdout_all_three_surfaces": false
+        },
+        {
+          "seed": 2703,
+          "baseline_positive_minus_holdout_event": 0.03,
+          "perturbed_positive_minus_holdout_event": 0.01,
+          "delta_vs_baseline_event": -0.019999999999999997,
+          "baseline_positive_minus_holdout_action": 0.016666666666666666,
+          "perturbed_positive_minus_holdout_action": 0.006666666666666666,
+          "delta_vs_baseline_action": -0.01,
+          "baseline_positive_minus_holdout_split": 0.016666666666666666,
+          "perturbed_positive_minus_holdout_split": 0.006666666666666666,
+          "delta_vs_baseline_split": -0.01,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": true
+        }
+      ]
+    },
+    "plus050": {
+      "perturbation": 0.05,
+      "candidate_support_pass": false,
+      "positive_beats_holdout_seed_count": 3,
+      "control_matching_seed_count": 2,
+      "lane_delta_means_vs_baseline": {
+        "control": {
+          "event": 0.0044444444444444444,
+          "action": 0.0016666666666666668,
+          "split": 0.0016666666666666668,
+          "fit_ok": 0.18579234972677588,
+          "mu_positive": 0.08602150537634409,
+          "spark_pixels": 9.776666666666657
+        },
+        "positive": {
+          "event": -0.017777777777777774,
+          "action": -0.007777777777777779,
+          "split": -0.007777777777777779,
+          "fit_ok": 1.1102230246251565e-16,
+          "mu_positive": -0.08602150537634412,
+          "spark_pixels": -6.1966666666666725
+        },
+        "holdout": {
+          "event": 0.0077777777777777776,
+          "action": 0.0011111111111111111,
+          "split": 0.0011111111111111111,
+          "fit_ok": 0.06557377049180324,
+          "mu_positive": 0.3333333333333333,
+          "spark_pixels": 101.52666666666667
+        }
+      },
+      "seed_rows": [
+        {
+          "seed": 2701,
+          "baseline_positive_minus_holdout_event": 0.03,
+          "perturbed_positive_minus_holdout_event": 0.02333333333333333,
+          "delta_vs_baseline_event": -0.006666666666666668,
+          "baseline_positive_minus_holdout_action": 0.016666666666666666,
+          "perturbed_positive_minus_holdout_action": 0.018333333333333333,
+          "delta_vs_baseline_action": 0.001666666666666667,
+          "baseline_positive_minus_holdout_split": 0.016666666666666666,
+          "perturbed_positive_minus_holdout_split": 0.018333333333333333,
+          "delta_vs_baseline_split": 0.001666666666666667,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": true
+        },
+        {
+          "seed": 2702,
+          "baseline_positive_minus_holdout_event": 0.07,
+          "perturbed_positive_minus_holdout_event": 0.02333333333333333,
+          "delta_vs_baseline_event": -0.046666666666666676,
+          "baseline_positive_minus_holdout_action": 0.035,
+          "perturbed_positive_minus_holdout_action": 0.018333333333333333,
+          "delta_vs_baseline_action": -0.01666666666666667,
+          "baseline_positive_minus_holdout_split": 0.035,
+          "perturbed_positive_minus_holdout_split": 0.018333333333333333,
+          "delta_vs_baseline_split": -0.01666666666666667,
+          "control_leakage_present": false,
+          "positive_beats_holdout_all_three_surfaces": true
+        },
+        {
+          "seed": 2703,
+          "baseline_positive_minus_holdout_event": 0.03,
+          "perturbed_positive_minus_holdout_event": 0.006666666666666666,
+          "delta_vs_baseline_event": -0.02333333333333333,
+          "baseline_positive_minus_holdout_action": 0.016666666666666666,
+          "perturbed_positive_minus_holdout_action": 0.005,
+          "delta_vs_baseline_action": -0.011666666666666665,
+          "baseline_positive_minus_holdout_split": 0.016666666666666666,
+          "perturbed_positive_minus_holdout_split": 0.005,
+          "delta_vs_baseline_split": -0.011666666666666665,
+          "control_leakage_present": true,
+          "positive_beats_holdout_all_three_surfaces": true
+        }
+      ]
+    }
+  },
+  "diagnosis": {
+    "primary_asymmetry": "negative_amplitude_perturbation_is_more_disruptive_than_positive_amplitude_perturbation",
+    "minus050_failure_mode": "holdout_strengthening_plus_positive_weakening_with_control_leakage",
+    "plus050_behavior": "positive_over_holdout_discrimination_preserved_but_control_leakage_not_zero",
+    "most_affected_seed": 2701,
+    "classification": "amplitude_threshold_brittleness_with_retained_negative_leakage",
+    "not_a_spark_sensitivity_result": true,
+    "reason": "-5% C0 amplitude lowers the positive lane out of part of the detector-legible two-daughter support window while increasing holdout/control detector activity; +5% preserves the positive lane above holdout but still shows control leakage. This is P20 perturb/return fragility, not P21 spark-threshold evidence."
+  },
+  "step25_implication": {
+    "p20_bridge_status_should_be": "available_partial_support_diagnostic",
+    "p21_bridge_status_should_be": "not_available_fixed_scope_skip",
+    "remaining_blocker_should_include": "p20_perturb_return_partial_support_due_to_minus050_asymmetry",
+    "claim_support_allowed": false
+  },
+  "non_claims": [
+    "This forensic report does not promote spark, collapse, commitment, semantic transfer, or PyGRC-equivalent graph-event language.",
+    "This report explains why P20 is partial support; it does not add new empirical runs."
+  ]
+}

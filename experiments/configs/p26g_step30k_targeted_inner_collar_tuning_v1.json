@@ -1,0 +1,107 @@
+{
+  "schema_name": "P26GStep30KTargetedInnerCollarTuning",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_30k",
+  "screen_id": "p26g_step30k_targeted_inner_collar_tuning_v1",
+  "generated_at_utc": "2026-05-08T00:00:00Z",
+  "purpose": "Test whether the remaining Step-30J -2.5 percent seed-2701 relief leak can be repaired by changing only the continuous inner tightening collar, without disturbing the sheath, membrane, or nucleus-placement improvements.",
+  "prediction": {
+    "basis": "30-J improved +5 percent and baseline behavior but left a localized -2.5 percent seed-2701 split-proxy failure.",
+    "expected_minus025_seed2701": "Drop relative to 30-J after increasing and widening the inner collar.",
+    "expected_plus050": "Remain near 30-J/30-H low leakage because outer sheath and membrane are unchanged.",
+    "expected_baseline": "Remain close to 30-J because baseline-improving knobs are unchanged."
+  },
+  "inputs": {
+    "step30j_record_ref": "experiments/configs/p26g_step30j_prediction_driven_dual_buffer_tuning_v1.json",
+    "source_landscape_ref": "configs/landscapes/p26g-family-a10-grcv3-dual-buffer-cell1-control-30k-v1.json",
+    "compiled_control_ref": "outputs/p26/p26g-step30k-inner-collar-tuning-fields-512/control/init_field.npz",
+    "campaign_manifest_ref": "outputs/p26/p26g-step30k-inner-collar-tuning-screen-v1/campaign_manifest.json",
+    "supplemental_corner_manifest_ref": "outputs/p26/p26g-step30k-inner-collar-tuning-screen-plus050-seed2703-v1/campaign_manifest.json"
+  },
+  "design_changes_from_30j": {
+    "new_primitives_added": false,
+    "only_inner_collar_changed": true,
+    "collar_coherence": {"from": [0.765, 0.725], "to": [0.775, 0.730]},
+    "collar_outer_radius": {"from": 0.235, "to": 0.245},
+    "collar_anisotropy": {"from": 1.01, "to": 1.01},
+    "collar_angular_modulation": {"from": 0.0, "to": 0.0},
+    "unchanged_surfaces": [
+      "carrier",
+      "plasma membrane",
+      "outer pressure sheath",
+      "nucleus placement",
+      "nuclear envelope",
+      "runtime detector policy",
+      "solver and Appendix-C gates"
+    ]
+  },
+  "screen_scope": {
+    "lanes": ["control"],
+    "seeds": [2701, 2702, 2703],
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "appendix_c_and_v_guard_unchanged": true,
+    "new_cuda_runs_primary_manifest": 8,
+    "new_cuda_runs_supplemental_corner": 1
+  },
+  "screen_results": {
+    "minus025": {
+      "2701": {"event": 0.095, "action": 0.04833333333333333, "split": 0.04833333333333333, "fit_ok": 0.4918032786885246, "mu080": 0.4838709677419355},
+      "2702": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.5409836065573771, "mu080": 0.3548387096774194},
+      "2703": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.5573770491803278, "mu080": 0.1935483870967742}
+    },
+    "baseline": {
+      "2701": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.4918032786885246, "mu080": 0.3548387096774194},
+      "2702": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.47540983606557374, "mu080": 0.3870967741935484},
+      "2703": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.4098360655737705, "mu080": 0.4838709677419355}
+    },
+    "plus050": {
+      "2701": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.5737704918032787, "mu080": 0.3548387096774194},
+      "2702": {"event": 0.0, "action": 0.0, "split": 0.0, "fit_ok": 0.5245901639344263, "mu080": 0.2903225806451613},
+      "2703": {"event": 0.085, "action": 0.035, "split": 0.035, "fit_ok": 0.45901639344262296, "mu080": 0.3870967741935484}
+    }
+  },
+  "prediction_review": {
+    "minus025_seed2701_prediction": "failed",
+    "minus025_seed2701_evidence": "30-K split 0.048333 remains essentially the same failure class as 30-J split 0.051667.",
+    "baseline_prediction": "confirmed",
+    "baseline_evidence": "All three baseline seeds are clean.",
+    "plus050_prediction": "partially_failed",
+    "plus050_evidence": "Seeds 2701 and 2702 are clean, but seed 2703 reopened to event/action/split 0.085000/0.035000/0.035000.",
+    "overall_prediction_status": "targeted_collar_tuning_cleaned_baseline_but_shifted_edge_leakage_between_seed_corners"
+  },
+  "comparison_to_step30j": {
+    "step30j_minus025_seed2701_split": 0.051666666666666666,
+    "step30k_minus025_seed2701_split": 0.04833333333333333,
+    "step30j_baseline_max_split": 0.016666666666666666,
+    "step30k_baseline_max_split": 0.0,
+    "step30j_plus050_max_split": 0.008333333333333333,
+    "step30k_plus050_max_split": 0.035,
+    "directional_result": "inner_collar_strengthening_cleaned_baseline_but_did_not_fix_seed2701_relief_and_reopened_seed2703_positive_loading"
+  },
+  "gate_review": {
+    "baseline_zero_control_pass": true,
+    "minus025_zero_control_pass": false,
+    "plus050_zero_control_pass": false,
+    "strict_retained_control_pass": false,
+    "full_all_lane_rerun_allowed": false,
+    "step31_allowed": false,
+    "claim_upgrade_allowed": false,
+    "classification": "targeted_collar_tuning_rejected_edge_leakage_shifted_not_resolved"
+  },
+  "interpretation": {
+    "primary_finding": "Changing only the inner collar is not sufficient to resolve the remaining control leakage. It cleaned the baseline completely but left the -2.5 percent seed-2701 failure and reopened +5 percent seed-2703.",
+    "why_it_matters": "The remaining failures are coupled edge corners, not a single collar-strength issue. The control can be made clean in the central/baseline regime, but relief and positive-loading edge seeds trade off.",
+    "design_inference": "The retained-control repair likely needs a two-knob coupled adjustment rather than single-collar tuning: preserve 30-K's baseline cleanliness, reduce collar strength or radius just enough to recover +5 seed 2703, and adjust nucleus offset/sheath smoothing to target -2.5 seed 2701.",
+    "next_design_direction": "If continuing, use 30-K as the baseline-clean anchor and test a narrow two-parameter compromise. Avoid broad redesigns; the architecture is informative but still edge-brittle."
+  },
+  "non_claims": [
+    "Step 30-K does not close Step 30.",
+    "Step 30-K does not justify checking Step 31.",
+    "Step 30-K does not permit replacing the retained control.",
+    "Step 30-K is evidence about retained-control edge-corner tuning, not evidence for claim promotion.",
+    "The nonzero split-proxy results are detector-legible retained-control leakage, not semantic split/collapse/spark/commitment claims."
+  ]
+}

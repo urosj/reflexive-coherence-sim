@@ -1,0 +1,185 @@
+{
+  "check_pass_count": 6,
+  "check_total_count": 6,
+  "checks": {
+    "all_cm4_on_time": true,
+    "analysis_only": true,
+    "cm4_rows_present": true,
+    "late_relation_near_misses_present": true,
+    "no_false_on_time_near_misses": true,
+    "source_59r_loaded": true
+  },
+  "date": "2026-05-31",
+  "intro": "Step 59S reclassifies the 59R timing result.\n\n59R showed that some near misses reach the full counterbalanced relation in a\nlater window. That means the difference between CM4 compatible edges and\nnear misses is not simply whether the relation ever appears. The key question\nis whether the relation is active on time, at the recovery-relevant window.\n",
+  "phase_status": "completed_analysis_only_timing_gate",
+  "post_result_classification": {
+    "cm4_on_time_count": 3,
+    "gate_step": 85,
+    "interpretation": "The CM4 material/balance composition is not selected by eventual relation availability. Near misses can reach the full counterbalanced relation after the recovery-relevant window, but they are not CM4 compatible edges. The reusable property is on-time temporal overlap.",
+    "late_relation_near_miss_count": 4,
+    "next_step": {
+      "mode": "analysis_first",
+      "purpose": "Define what could shift or preserve the counterbalanced relation at the recovery-relevant window without using additive balance or mass repair.",
+      "step_id": "59T",
+      "title": "On-Time Edge Generator Boundary"
+    },
+    "not_claimed": [
+      "support generator promoted",
+      "naturalization",
+      "abundance",
+      "identity",
+      "learning",
+      "exact replay",
+      "native runtime restore"
+    ],
+    "overall_class": "cm4_composition_requires_on_time_counterbalanced_relation",
+    "timing_rows": [
+      {
+        "actual_cm4_reference": true,
+        "boundary_class": "cm4_reference_edge",
+        "first_relation_step": 85,
+        "last_relation_step": 95,
+        "max_relation_run": 1,
+        "relation_at_gate": true,
+        "relation_steps": [
+          85,
+          95
+        ],
+        "route_class": "material_led_against_ambient_drag",
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2741",
+        "timing_gate_class": "cm4_on_time_relation"
+      },
+      {
+        "actual_cm4_reference": true,
+        "boundary_class": "cm4_reference_edge",
+        "first_relation_step": 85,
+        "last_relation_step": 95,
+        "max_relation_run": 3,
+        "relation_at_gate": true,
+        "relation_steps": [
+          85,
+          90,
+          95
+        ],
+        "route_class": "material_led_against_ambient_drag",
+        "row_id": "53f_prepare_53F_baseline_exact_c0_ring6_cap30_seed2742",
+        "timing_gate_class": "cm4_on_time_relation"
+      },
+      {
+        "actual_cm4_reference": false,
+        "boundary_class": "opposition_deficit_with_mass_and_margin",
+        "first_relation_step": 90,
+        "last_relation_step": 90,
+        "max_relation_run": 1,
+        "relation_at_gate": false,
+        "relation_steps": [
+          90
+        ],
+        "route_class": "both_subregions_collapsing",
+        "row_id": "53j_prepare_53J_baseline_context_role_availability_seed2745",
+        "timing_gate_class": "late_relation_without_cm4_recovery"
+      },
+      {
+        "actual_cm4_reference": false,
+        "boundary_class": "margin_deficit_with_material_and_opposition",
+        "first_relation_step": 90,
+        "last_relation_step": 95,
+        "max_relation_run": 2,
+        "relation_at_gate": false,
+        "relation_steps": [
+          90,
+          95
+        ],
+        "route_class": "material_led_against_ambient_drag",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2746",
+        "timing_gate_class": "late_relation_without_cm4_recovery"
+      },
+      {
+        "actual_cm4_reference": false,
+        "boundary_class": "margin_deficit_with_material_and_opposition",
+        "first_relation_step": 90,
+        "last_relation_step": 95,
+        "max_relation_run": 2,
+        "relation_at_gate": false,
+        "relation_steps": [
+          90,
+          95
+        ],
+        "route_class": "material_led_against_ambient_drag",
+        "row_id": "53p_prepare_53P_baseline_pre_domain_near_carrier_availability_seed2748",
+        "timing_gate_class": "late_relation_without_cm4_recovery"
+      },
+      {
+        "actual_cm4_reference": true,
+        "boundary_class": "cm4_reference_edge",
+        "first_relation_step": 85,
+        "last_relation_step": 90,
+        "max_relation_run": 2,
+        "relation_at_gate": true,
+        "relation_steps": [
+          85,
+          90
+        ],
+        "route_class": "ambient_led_against_material_drag",
+        "row_id": "54f_prepare_54F_baseline_early_route_availability_seed2749",
+        "timing_gate_class": "cm4_on_time_relation"
+      },
+      {
+        "actual_cm4_reference": false,
+        "boundary_class": "mass_deficit_with_balance_and_opposition",
+        "first_relation_step": null,
+        "last_relation_step": null,
+        "max_relation_run": 0,
+        "relation_at_gate": false,
+        "relation_steps": [],
+        "route_class": "material_led_against_ambient_drag",
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2752",
+        "timing_gate_class": "no_relation_window"
+      },
+      {
+        "actual_cm4_reference": false,
+        "boundary_class": "mass_deficit_with_balance_and_opposition",
+        "first_relation_step": 95,
+        "last_relation_step": 95,
+        "max_relation_run": 1,
+        "relation_at_gate": false,
+        "relation_steps": [
+          95
+        ],
+        "route_class": "ambient_led_against_material_drag",
+        "row_id": "54s_prepare_54S_baseline_inner_near_capture_availability_seed2753",
+        "timing_gate_class": "late_relation_without_cm4_recovery"
+      },
+      {
+        "actual_cm4_reference": false,
+        "boundary_class": "mass_deficit_with_balance_and_opposition",
+        "first_relation_step": null,
+        "last_relation_step": null,
+        "max_relation_run": 0,
+        "relation_at_gate": false,
+        "relation_steps": [],
+        "route_class": "material_led_against_ambient_drag",
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2753",
+        "timing_gate_class": "no_relation_window"
+      },
+      {
+        "actual_cm4_reference": false,
+        "boundary_class": "mass_deficit_with_balance_and_opposition",
+        "first_relation_step": null,
+        "last_relation_step": null,
+        "max_relation_run": 0,
+        "relation_at_gate": false,
+        "relation_steps": [],
+        "route_class": "ambient_led_against_material_drag",
+        "row_id": "55j_prepare_55J_interface_capture_lip_mass_preserving_seed2754",
+        "timing_gate_class": "no_relation_window"
+      }
+    ]
+  },
+  "schema_name": "P30Step59SOnTimeRelationGateClassifierSummary",
+  "schema_version": "1.0.0",
+  "source_artifacts": {
+    "source_59r": "outputs/p30/step59r-cm4-edge-trajectory-timing-audit-v1/p30_step59r_cm4_edge_trajectory_timing_audit_summary.json"
+  },
+  "verdict": "step59s_on_time_relation_gate_classified_non_promoting"
+}

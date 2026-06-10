@@ -1,0 +1,146 @@
+{
+  "aggregate": {
+    "candidate_rows": 4,
+    "early_c_restart_class_counts": {
+      "inherited_selector_like_early_polarity_seed": 2,
+      "premature_lineage_compact_early_polarity_control": 1,
+      "premature_lineage_neck_distant_early_polarity_control": 1
+    },
+    "early_generation_local_rows": 4,
+    "generation_local_role_counts": {
+      "pre_mature_unresolved_control_pool": 4
+    },
+    "inherited_lineage_role_counts": {
+      "non_resolved_neck_selector_pool": 2,
+      "pre_mature_unresolved_control_pool": 2
+    },
+    "inherited_selector_like_rows": 2,
+    "mature_source_dropout_details": [
+      {
+        "load_id": "49V_g2_candidate_time_from_49R_y3175_northcap50",
+        "seed": 2734,
+        "source_candidate_class": "selected_low_delta_pair_like_second_hash_candidate",
+        "source_generation1_candidate_step": 190,
+        "source_observed_post_split_class": "local_pair_multiplicity_like",
+        "source_run_row_id": "49v_g2_prepare_49v_src01_49R_y3175_northcap50_seed2734_cand190_531e8fd7_g2fromstep190"
+      },
+      {
+        "load_id": "49V_g2_candidate_time_from_49R_y3180_northcap46",
+        "seed": 2732,
+        "source_candidate_class": "selected_low_delta_pair_like_second_hash_candidate",
+        "source_generation1_candidate_step": 180,
+        "source_observed_post_split_class": "local_pair_multiplicity_like",
+        "source_run_row_id": "49v_g2_prepare_49v_src03_49R_y3180_northcap46_seed2732_cand180_2eb94503_g2fromstep180"
+      }
+    ],
+    "mature_source_dropout_rows": 2,
+    "median_magnitude_max_by_class": {
+      "inherited_selector_like_early_polarity_seed": 0.023076842308354575,
+      "premature_lineage_compact_early_polarity_control": 0.004119802370849949,
+      "premature_lineage_neck_distant_early_polarity_control": 0.03375937322419002
+    },
+    "median_principal_component_count_by_class": {
+      "inherited_selector_like_early_polarity_seed": 30.5,
+      "premature_lineage_compact_early_polarity_control": 55.0,
+      "premature_lineage_neck_distant_early_polarity_control": 55.0
+    },
+    "median_principal_signed_balance_by_class": {
+      "inherited_selector_like_early_polarity_seed": 0.9198100502803837,
+      "premature_lineage_compact_early_polarity_control": 0.9815521081451333,
+      "premature_lineage_neck_distant_early_polarity_control": 0.955064290262157
+    },
+    "median_selector_score_by_class": {
+      "inherited_selector_like_early_polarity_seed": 0.04100512341370268,
+      "premature_lineage_compact_early_polarity_control": 0.02750941698957763,
+      "premature_lineage_neck_distant_early_polarity_control": 0.0287045072532805
+    },
+    "premature_control_source_loads": [
+      "49V_g2_candidate_time_from_49R_y3185_northcap50"
+    ],
+    "premature_lineage_control_rows": 2,
+    "readable_early_polarity_rows": 4,
+    "selector_like_source_loads": [
+      "49V_g2_candidate_time_from_49R_y3180_northcap46",
+      "49V_g2_candidate_time_from_49R_y3180_northcap50"
+    ],
+    "source_lineage_maturity_counts": {
+      "inherited_lineage_mature_selector_source": 2,
+      "inherited_lineage_premature_control_source": 2
+    },
+    "step_range_generation_local": [
+      1,
+      20
+    ]
+  },
+  "claim_boundary": {
+    "classification_only": true,
+    "no_abundance_promotion": true,
+    "no_basin_object": true,
+    "no_collapse_claim": true,
+    "no_identity_promotion": true,
+    "no_learning_claim": true,
+    "no_lineage_aware_execution_claim": true,
+    "no_recurrent_polarity_generation_claim": true,
+    "no_second_generation_execute_claim": true,
+    "paper_30_extension_only": true,
+    "simulator_v22_unchanged": true,
+    "summary": "P30 diagnostic only; classification-only early C-restart polarity audit. No CUDA, no v22 modification, no second-generation execute, no lineage-aware execution promotion, no recurrent polarity generation, identity, abundance, basin, learning, collapse, or reproduction claim is promoted."
+  },
+  "classification": {
+    "early_polarity_promoted_as_observed_object": true,
+    "lineage_aware_execute_candidate_supported_as_next_test": true,
+    "lineage_aware_execute_promoted": false,
+    "recurrent_polarity_generation_promoted": false,
+    "result_interpretation": "49X classifies the 49V/49W early rows as early C-restart polarity, not as a simple selector absence. 4 / 4 candidate rows have readable immediate polarity. 2 rows are inherited-selector-like early polarity: they are generation-local pre-mature, but they come from mature low-delta pair-like source lineages and reclassify as non-resolved-neck selectors under inherited age. 2 rows are premature-lineage early polarity controls: they also carry polarity after C restart, but their source lineage is pre-mature and they remain pre-mature under both clocks. 2 mature source-lineage candidate-time C checkpoints produced no generation-2 candidate rows. Therefore early C-restart polarity is a real staged-boundary object, but not a single class and not execution evidence.",
+    "second_generation_execute_promoted": false
+  },
+  "date": "2026-05-26",
+  "intro": "Step 49X follows from 49V and 49W.\n\n49V showed that candidate-time C restart produces immediate readable\ngeneration-2 polarity rows, but generation-local maturity classifies all of\nthem as pre-mature. 49W showed that two of those rows reclassify as selector\nrows if maturity is read through inherited source-lineage age.\n\n49X does not ask whether those rows are already mature selectors. It asks what\nthey are as observed early C-restart objects:\n\n  what geometry did C carry across the generation boundary?\n  which rows are inherited-selector-like early polarity?\n  which rows are premature-lineage early polarity controls?\n  where does source-lineage dropout remain?\n\nThis is classification-only. It does not run CUDA, does not modify\nsimulation-v22-cuda.py, and does not execute second-generation hashes.\n",
+  "method": {
+    "cuda_dispatched": false,
+    "early_step_threshold": 20,
+    "mature_step_threshold": 170,
+    "mode": "classification_only_early_c_restart_polarity",
+    "simulator_v22_modified": false,
+    "source_steps": [
+      "49V",
+      "49W"
+    ]
+  },
+  "next_recommended_step": "If continuing toward execution, define a bounded 49Y lineage-aware second-generation execute validation over the two inherited-selector-like early-polarity rows, with matched premature-lineage early-polarity controls and no claim that this is native v22 recurrent execution. If staying within generation-local semantics, keep these rows as an early-polarity transform class after C-only restart.",
+  "post_result_classification": {
+    "automatic_classification_layer": {
+      "class": "classification_only_post_result_layer",
+      "integrated": true
+    },
+    "claim_boundary": {
+      "class": "early_polarity_classifier_not_execution_or_reproduction",
+      "recurrent_polarity_generation_promoted": false,
+      "second_generation_execute_promoted": false
+    },
+    "classification_fork": {
+      "class": "early_polarity_is_not_single_class"
+    },
+    "early_c_restart_polarity": {
+      "candidate_rows": 4,
+      "class": "early_c_restart_polarity_observed",
+      "readable_rows": 4
+    },
+    "inherited_selector_like_branch": {
+      "class": "inherited_selector_like_early_polarity_observed",
+      "rows": 2
+    },
+    "mature_source_dropout": {
+      "class": "mature_source_dropout_boundary_retained",
+      "rows": 2
+    },
+    "premature_control_branch": {
+      "class": "premature_lineage_early_polarity_control_observed",
+      "rows": 2
+    }
+  },
+  "schema_name": "P30Step49XEarlyPolarityCRestartClassifierSummary",
+  "schema_version": "1.0.0",
+  "status": "completed_classification_only_no_cuda",
+  "verdict": "step49x_early_c_restart_polarity_split_into_inherited_selector_like_and_premature_control_classes_non_promoting"
+}

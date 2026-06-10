@@ -1,0 +1,112 @@
+{
+  "paper": "16",
+  "iteration": "5",
+  "sim_script": "simulations/active/simulation-v17-cuda.py",
+  "seed": 1,
+  "nx": 64,
+  "ny": 64,
+  "dx": 0.1,
+  "steps": 12,
+  "snapshot_interval": 6,
+  "storage_mode": "memory",
+  "beta_star": 1.0,
+  "beta_delta": 0.1,
+  "conditions": [
+    {
+      "name": "blob",
+      "init_field": null
+    }
+  ],
+  "canonical_presets_10A": {
+    "seed_only": "--rotation-mode seed_only --rot-seed-kind ring --rot-seed-center auto_com --rot-seed-strength 1.0 --rot-seed-radius 0.32 --rot-seed-width 0.03",
+    "warmup_vortex": "--rotation-mode warmup_vortex --rot-warmup-steps 200 --rot-warmup-ramp 20 --rot-warmup-decay 20 --rot-cap-speed auto --rot-omega 0.5 --rot-sigma 0.05",
+    "reflexive_gradC": "--rotation-mode reflexive_gradC --rot-cap-speed auto --rot-omega 0.5 --rot-sigma 0.05",
+    "reflexive_J2_memory": "--rotation-mode reflexive_J2_memory --rot-cap-speed auto --rot-omega 0.5 --rot-sigma 0.05 --rot-memory-gamma 0.05"
+  },
+  "cases": [
+    {
+      "condition": "blob",
+      "init_field": null,
+      "case_id": "baseline-off",
+      "group": "baseline",
+      "preset_name": "baseline_off",
+      "sim_extra_args": "--closure-mode soft --nonlocal-mode off --domain-mode fixed --init-mode blob --rotation-mode off",
+      "run_root": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/baseline-off",
+      "packet_dir": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/baseline-off/simulation-v17-cuda/seed-1",
+      "scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/baseline-off/simulation-v17-cuda/seed-1/scores.json",
+      "tierc_scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/baseline-off/simulation-v17-cuda/seed-1/tierC_scores.json"
+    },
+    {
+      "condition": "blob",
+      "init_field": null,
+      "case_id": "r1a-seed-canonical",
+      "group": "R1a_seed_only",
+      "preset_name": "seed_only",
+      "sim_extra_args": "--closure-mode soft --nonlocal-mode off --domain-mode fixed --init-mode blob --rotation-mode seed_only --rot-seed-kind ring --rot-seed-center auto_com --rot-seed-strength 1.0 --rot-seed-radius 0.32 --rot-seed-width 0.03",
+      "run_root": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r1a-seed-canonical",
+      "packet_dir": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r1a-seed-canonical/simulation-v17-cuda/seed-1",
+      "scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r1a-seed-canonical/simulation-v17-cuda/seed-1/scores.json",
+      "tierc_scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r1a-seed-canonical/simulation-v17-cuda/seed-1/tierC_scores.json"
+    },
+    {
+      "condition": "blob",
+      "init_field": null,
+      "case_id": "r1a-seed-stronger",
+      "group": "R1a_seed_only",
+      "preset_name": "seed_only_variant",
+      "sim_extra_args": "--closure-mode soft --nonlocal-mode off --domain-mode fixed --init-mode blob --rotation-mode seed_only --rot-seed-kind ring --rot-seed-center auto_com --rot-seed-strength 1.25 --rot-seed-radius 0.28 --rot-seed-width 0.03",
+      "run_root": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r1a-seed-stronger",
+      "packet_dir": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r1a-seed-stronger/simulation-v17-cuda/seed-1",
+      "scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r1a-seed-stronger/simulation-v17-cuda/seed-1/scores.json",
+      "tierc_scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r1a-seed-stronger/simulation-v17-cuda/seed-1/tierC_scores.json"
+    },
+    {
+      "condition": "blob",
+      "init_field": null,
+      "case_id": "r1b-warmup8-omega0.5",
+      "group": "R1b_warmup",
+      "preset_name": "warmup_vortex",
+      "sim_extra_args": "--closure-mode soft --nonlocal-mode off --domain-mode fixed --init-mode blob --rotation-mode warmup_vortex --rot-warmup-steps 8 --rot-warmup-ramp 20 --rot-warmup-decay 20 --rot-cap-speed auto --rot-omega 0.5 --rot-sigma 0.05",
+      "run_root": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r1b-warmup8-omega0.5",
+      "packet_dir": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r1b-warmup8-omega0.5/simulation-v17-cuda/seed-1",
+      "scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r1b-warmup8-omega0.5/simulation-v17-cuda/seed-1/scores.json",
+      "tierc_scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r1b-warmup8-omega0.5/simulation-v17-cuda/seed-1/tierC_scores.json"
+    },
+    {
+      "condition": "blob",
+      "init_field": null,
+      "case_id": "r2-reflexive_gradC-omega0.5-sigma0.05",
+      "group": "R2_stateless",
+      "preset_name": "reflexive_gradC",
+      "sim_extra_args": "--closure-mode soft --nonlocal-mode off --domain-mode fixed --init-mode blob --rotation-mode reflexive_gradC --rot-cap-speed auto --rot-omega 0.5 --rot-sigma 0.05",
+      "run_root": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r2-reflexive_gradC-omega0.5-sigma0.05",
+      "packet_dir": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r2-reflexive_gradC-omega0.5-sigma0.05/simulation-v17-cuda/seed-1",
+      "scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r2-reflexive_gradC-omega0.5-sigma0.05/simulation-v17-cuda/seed-1/scores.json",
+      "tierc_scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r2-reflexive_gradC-omega0.5-sigma0.05/simulation-v17-cuda/seed-1/tierC_scores.json"
+    },
+    {
+      "condition": "blob",
+      "init_field": null,
+      "case_id": "r2-reflexive_J2-omega0.5-sigma0.05",
+      "group": "R2_stateless",
+      "preset_name": "reflexive_J2",
+      "sim_extra_args": "--closure-mode soft --nonlocal-mode off --domain-mode fixed --init-mode blob --rotation-mode reflexive_J2 --rot-cap-speed auto --rot-omega 0.5 --rot-sigma 0.05",
+      "run_root": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r2-reflexive_J2-omega0.5-sigma0.05",
+      "packet_dir": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r2-reflexive_J2-omega0.5-sigma0.05/simulation-v17-cuda/seed-1",
+      "scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r2-reflexive_J2-omega0.5-sigma0.05/simulation-v17-cuda/seed-1/scores.json",
+      "tierc_scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r2-reflexive_J2-omega0.5-sigma0.05/simulation-v17-cuda/seed-1/tierC_scores.json"
+    },
+    {
+      "condition": "blob",
+      "init_field": null,
+      "case_id": "r2b-j2mem-omega0.5-sigma0.05-gamma0.05",
+      "group": "R2B_memory",
+      "preset_name": "reflexive_J2_memory",
+      "sim_extra_args": "--closure-mode soft --nonlocal-mode off --domain-mode fixed --init-mode blob --rotation-mode reflexive_J2_memory --rot-cap-speed auto --rot-omega 0.5 --rot-sigma 0.05 --rot-memory-gamma 0.05",
+      "run_root": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r2b-j2mem-omega0.5-sigma0.05-gamma0.05",
+      "packet_dir": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r2b-j2mem-omega0.5-sigma0.05-gamma0.05/simulation-v17-cuda/seed-1",
+      "scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r2b-j2mem-omega0.5-sigma0.05-gamma0.05/simulation-v17-cuda/seed-1/scores.json",
+      "tierc_scores_json": "outputs/v17-iter5-rotation-matrix-smoke3/runs/blob/r2b-j2mem-omega0.5-sigma0.05-gamma0.05/simulation-v17-cuda/seed-1/tierC_scores.json"
+    }
+  ]
+}

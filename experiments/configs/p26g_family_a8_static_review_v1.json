@@ -1,0 +1,54 @@
+{
+  "schema_name": "P26GFamilyA8StaticReview",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26g",
+  "step_id": "p26g_step_29h",
+  "review_id": "p26g_family_a8_static_review_v1",
+  "purpose": "Record the static loading delta for A8 before the seed-2703 starter probe.",
+  "inputs": {
+    "prediction_record_ref": "experiments/configs/p26g_family_a8_prediction_record_v1.json",
+    "parent_field_ref": "outputs/p26/p26g-family-a5-anchor-relief-window-fields-512/positive/init_field.npz"
+  },
+  "candidate": {
+    "candidate_id": "a8_true_basin_buffered_relief",
+    "source_ref": "configs/landscapes/p26g-family-a8-true-basin-buffered-relief-routeb-positive-v1.json",
+    "source_sha256": "sha256:123530582f277c51a1d2f7b11a9a03ad6730945fbe8e017d78bb3b88321d9400",
+    "field_ref": "outputs/p26/p26g-family-a8-true-basin-buffered-relief-fields-512/positive/init_field.npz",
+    "field_sha256": "sha256:b2b55faf22b7cce44680d48d4b902691e148973374084c960ef76cc50790b468",
+    "design_intent": "Keep A5 relief-band negative-loading persistence and add local inner daughter buffers to stabilize action/split seedability without central bridge escalation.",
+    "c0_metrics": {
+      "min": 0.0,
+      "max": 0.9850000143051147,
+      "mean": 0.3623085916042328,
+      "sum": 94977.0234375,
+      "area_gt_0_05": 0.80706787109375,
+      "area_gt_0_10": 0.798553466796875,
+      "area_gt_0_20": 0.7769775390625,
+      "area_gt_0_30": 0.3571624755859375,
+      "area_gt_0_90": 0.1020965576171875
+    },
+    "delta_vs_a5_relief": {
+      "mean": 0.001335829496383667,
+      "sum": 350.1796875,
+      "area_gt_0_05": 0.0,
+      "area_gt_0_10": 0.0,
+      "area_gt_0_20": 0.0,
+      "area_gt_0_30": 0.0,
+      "area_gt_0_90": 0.0020904541015625
+    }
+  },
+  "static_interpretation": [
+    "A8 increases high-coherence local support while preserving the broad support areas inherited from A5.",
+    "The source change is not a global support widening: area thresholds through 0.30 are unchanged from A5.",
+    "The mass increase is localized in high-coherence inner daughter-buffer regions."
+  ],
+  "screen_plan": {
+    "scope": "positive_lane_one_seed_probe",
+    "seed": 2703,
+    "perturbations": [-0.025, 0.0, 0.05],
+    "steps": 600,
+    "runtime_code_surface": "simulations/active/simulation-v22-cuda.py",
+    "detector_or_solver_changed": false
+  },
+  "review_status": "ready_for_seed2703_probe"
+}

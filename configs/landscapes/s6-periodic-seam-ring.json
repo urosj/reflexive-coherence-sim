@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0.0",
+  "meta": {
+    "name": "S6 Periodic Seam Ring",
+    "author": "RC Landscape Iteration 2",
+    "date": "2026-04-02",
+    "description": "Canonical strict S6 substrate family: periodic seam-spanning support with explicit wrapped channel coupling.",
+    "domain": "2d"
+  },
+  "params": {
+    "lambda_C": 1.0,
+    "xi_C": 1.5,
+    "zeta_C": 0.8,
+    "kappa_C": 1.0,
+    "dt": 0.001
+  },
+  "potential": {
+    "type": "double_well",
+    "params": {
+      "a": 1.0,
+      "b": 1.2
+    },
+    "compile_policy": {
+      "profile_transform": "none"
+    }
+  },
+  "compile": {
+    "composition_mode": "blend",
+    "value_range": {
+      "mode": "clamp",
+      "min": 0.0,
+      "max": 1.0
+    },
+    "mass_normalization": {
+      "mode": "none"
+    }
+  },
+  "initial_flux": {
+    "enabled": false,
+    "direction": "none",
+    "magnitude": 0.0,
+    "channels": []
+  },
+  "geometry": {
+    "distance_mode": "periodic_torus",
+    "period_x": 1.0,
+    "period_y": 1.0
+  },
+  "primitives": [
+    {
+      "type": "basin",
+      "name": "seam_left",
+      "parent": null,
+      "center": [
+        0.95,
+        0.5
+      ],
+      "radius": 0.09,
+      "coherence": 0.83
+    },
+    {
+      "type": "ridge",
+      "name": "seam_left_boundary",
+      "parent": "seam_left",
+      "ridge_type": "boundary",
+      "inner_radius": 0.09,
+      "outer_radius": 0.11,
+      "interior_coherence": 0.83,
+      "exterior_coherence": 0.25
+    },
+    {
+      "type": "basin",
+      "name": "seam_right",
+      "parent": null,
+      "center": [
+        0.05,
+        0.5
+      ],
+      "radius": 0.09,
+      "coherence": 0.83
+    },
+    {
+      "type": "ridge",
+      "name": "seam_right_boundary",
+      "parent": "seam_right",
+      "ridge_type": "boundary",
+      "inner_radius": 0.09,
+      "outer_radius": 0.11,
+      "interior_coherence": 0.83,
+      "exterior_coherence": 0.25
+    },
+    {
+      "type": "valley",
+      "name": "seam_channel",
+      "from": "seam_left",
+      "to": "seam_right",
+      "path_type": "straight",
+      "width": 0.05,
+      "coherence": 0.32
+    }
+  ]
+}

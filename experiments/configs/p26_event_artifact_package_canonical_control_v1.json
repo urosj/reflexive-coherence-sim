@@ -1,0 +1,142 @@
+{
+  "schema_id": "p26_event_artifact_package_v1",
+  "schema_version": "1.0.0",
+  "paper_id": "paper_26",
+  "event_artifact_package_version": "1.0.0",
+  "generated_at_utc": "2026-04-22T00:00:00Z",
+  "lane_id": "p26_cell_1_control_lane",
+  "runtime_diagnostics_package_ref": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_control_v1.json",
+  "runtime_diagnostics_package_schema_id": "p26_runtime_geometry_diagnostics_package_v1",
+  "runtime_diagnostics_package_schema_version": "1.0.0",
+  "event_lifecycle_summary_ref": "experiments/configs/p26_event_lifecycle_summary_canonical_control_v1.json",
+  "event_lifecycle_summary_schema_id": "p26_event_lifecycle_summary_v1",
+  "event_lifecycle_summary_schema_version": "1.0.0",
+  "certificate_ref": "experiments/configs/p26_landscape_adequacy_certificate_canonical_control_v1.json",
+  "certificate_schema_id": "p26_landscape_adequacy_certificate_v1",
+  "certificate_schema_version": "1.0.0",
+  "source_bundle_id": "p26_canonical_source_bundle_v1",
+  "matched_comparator_bundle_id": "p26_canonical_bundle_v1",
+  "translation_mode": "lossless_source_normalization",
+  "lowering_lane": "pde_native",
+  "semantic_authority": "direct_source",
+  "diagnostic_pack_version": "p26_diag_pack_v1",
+  "runtime_code": {
+    "sim_script": "simulations/active/simulation-v22-cuda.py",
+    "sim_script_name": "simulation-v22-cuda.py"
+  },
+  "artifact_review_status": "review_required",
+  "artifact_review_completed": false,
+  "claim_boundary_note": "Canonical control package is manifest-backed lineage/reference evidence; claim authority remains with the adequacy and claim-control stack.",
+  "declared_artifacts": [
+    "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_control_v1.json",
+    "experiments/configs/p26_event_lifecycle_summary_canonical_control_v1.json",
+    "experiments/configs/p26_landscape_adequacy_certificate_canonical_control_v1.json",
+    "experiments/configs/p26_compiled_field_adequacy_report_canonical_control_v1.json",
+    "experiments/configs/p26_k_terms_summary_minimum_v1.json",
+    "experiments/configs/p26_event_window_bundle_minimum_v1.json",
+    "experiments/configs/p26_time_resolved_field_dump_manifest_minimum_v1.json",
+    "experiments/configs/p26_structured_snapshot_sidecar_minimum_v1.json"
+  ],
+  "artifact_hashes": {
+    "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_control_v1.json": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "experiments/configs/p26_event_lifecycle_summary_canonical_control_v1.json": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "experiments/configs/p26_landscape_adequacy_certificate_canonical_control_v1.json": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "experiments/configs/p26_compiled_field_adequacy_report_canonical_control_v1.json": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "experiments/configs/p26_k_terms_summary_minimum_v1.json": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "experiments/configs/p26_event_window_bundle_minimum_v1.json": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "experiments/configs/p26_time_resolved_field_dump_manifest_minimum_v1.json": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "experiments/configs/p26_structured_snapshot_sidecar_minimum_v1.json": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "artifact_proof_roles": {
+    "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_control_v1.json": "runtime geometry diagnostics package",
+    "experiments/configs/p26_event_lifecycle_summary_canonical_control_v1.json": "event lifecycle summary",
+    "experiments/configs/p26_landscape_adequacy_certificate_canonical_control_v1.json": "adequacy certificate lineage anchor",
+    "experiments/configs/p26_compiled_field_adequacy_report_canonical_control_v1.json": "basin/compatibility evidence root",
+    "experiments/configs/p26_k_terms_summary_minimum_v1.json": "aligned diagnostic summary",
+    "experiments/configs/p26_event_window_bundle_minimum_v1.json": "event lifecycle artifact",
+    "experiments/configs/p26_time_resolved_field_dump_manifest_minimum_v1.json": "time-resolved field dump lineage",
+    "experiments/configs/p26_structured_snapshot_sidecar_minimum_v1.json": "structured snapshot sidecar"
+  },
+  "artifact_classes": {
+    "time_resolved_field_dumps": [
+      "experiments/configs/p26_time_resolved_field_dump_manifest_minimum_v1.json"
+    ],
+    "basin_compatibility": [
+      "experiments/configs/p26_compiled_field_adequacy_report_canonical_control_v1.json"
+    ],
+    "aligned_diagnostic_summaries": [
+      "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_control_v1.json",
+      "experiments/configs/p26_k_terms_summary_minimum_v1.json"
+    ],
+    "event_lifecycle": [
+      "experiments/configs/p26_event_lifecycle_summary_canonical_control_v1.json",
+      "experiments/configs/p26_event_window_bundle_minimum_v1.json"
+    ],
+    "retained_negative": [],
+    "structured_snapshot_sidecars": [
+      "experiments/configs/p26_structured_snapshot_sidecar_minimum_v1.json"
+    ],
+    "concentration_cautions": [
+      "experiments/configs/p26_time_resolved_field_dump_manifest_minimum_v1.json"
+    ]
+  },
+  "reconstruction_metadata": {
+    "step_axis_kind": "simulation_step",
+    "snapshot_interval_steps": 10,
+    "field_dump_format": "npz_sequence",
+    "requires_external_replayer": false
+  },
+  "concentration_caution_annotations": [
+    {
+      "artifact_path": "experiments/configs/p26_time_resolved_field_dump_manifest_minimum_v1.json",
+      "note": "Fixed-grid intensity should not be overread without explicit concentration cautions."
+    }
+  ],
+  "evidence_index": [
+    {
+      "artifact_path": "experiments/configs/p26_runtime_geometry_diagnostics_package_canonical_control_v1.json",
+      "artifact_hash_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "proof_role": "runtime geometry diagnostics package"
+    },
+    {
+      "artifact_path": "experiments/configs/p26_event_lifecycle_summary_canonical_control_v1.json",
+      "artifact_hash_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "proof_role": "event lifecycle summary"
+    },
+    {
+      "artifact_path": "experiments/configs/p26_landscape_adequacy_certificate_canonical_control_v1.json",
+      "artifact_hash_sha256": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "proof_role": "adequacy certificate lineage anchor"
+    },
+    {
+      "artifact_path": "experiments/configs/p26_compiled_field_adequacy_report_canonical_control_v1.json",
+      "artifact_hash_sha256": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "proof_role": "basin/compatibility evidence root"
+    },
+    {
+      "artifact_path": "experiments/configs/p26_k_terms_summary_minimum_v1.json",
+      "artifact_hash_sha256": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "proof_role": "aligned diagnostic summary"
+    },
+    {
+      "artifact_path": "experiments/configs/p26_event_window_bundle_minimum_v1.json",
+      "artifact_hash_sha256": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "proof_role": "event lifecycle artifact"
+    },
+    {
+      "artifact_path": "experiments/configs/p26_time_resolved_field_dump_manifest_minimum_v1.json",
+      "artifact_hash_sha256": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "proof_role": "time-resolved field dump lineage"
+    },
+    {
+      "artifact_path": "experiments/configs/p26_structured_snapshot_sidecar_minimum_v1.json",
+      "artifact_hash_sha256": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "proof_role": "structured snapshot sidecar"
+    }
+  ],
+  "claim_readiness_blockers": [
+    "event lifecycle summary remains placeholder-only",
+    "retained negative counterexample artifact remains missing",
+    "artifact review pass has not yet been completed"
+  ]
+}
