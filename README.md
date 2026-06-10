@@ -91,36 +91,46 @@ how far PDE-only behavior can be pushed as those strict closure assumptions are 
 
 ## Current Research Arc
 
-Paper 16 extends this arc with a provenance-safe rotation channel in `v17` for
+**Paper 16** extends this arc with a provenance-safe rotation channel in `v17` for
 anti-implosion experiments under strict TierB/TierC comparability.
-Paper 17 extends it with a dedicated homeostasis lane in `v18` (and `v17` v2
+
+**Paper 17** extends it with a dedicated homeostasis lane in `v18` (and `v17` v2
 combined mode), including strict off-parity, validity gates, and sidecar/hash identity checks.
-Paper 18 adds parameter-sweep orchestration across claim and exploration tracks,
+
+**Paper 18** adds parameter-sweep orchestration across claim and exploration tracks,
 with locked manifests/hashes, deterministic staged execution, robustness/taxonomy/
 analysis/operator gates, boundary/cross-paper/nightly closure, and simulator seam binding.
-Paper 19 adds the dedicated `v19` scale-free lane with native severity telemetry,
+
+**Paper 19** adds the dedicated `v19` scale-free lane with native severity telemetry,
 strict Bucket A/B validity semantics, and two-axis calibration reconciliation
 (`policy_v3 -> bundle_v5`) for claim-mode defaults.
-Paper 20 adds a v19-sealed explore-only phenomenology program focused on
+
+**Paper 20** adds a v19-sealed explore-only phenomenology program focused on
 basins/identities/persistence/readback with strict non-promotion interpretation discipline.
-Paper 21 adds the dedicated `v21` explore-family sparks/effective-split lane with
+
+**Paper 21** adds the dedicated `v21` explore-family sparks/effective-split lane with
 identity-distinct simulator provenance, fail-closed boundary gating, and controlled
 Paper-20 consumer reuse as a compatibility layer (claim lane still deferred).
-Paper 22 adds the dedicated normal-form spark witness/import layer (`v22` provenance roots),
+
+**Paper 22** adds the dedicated normal-form spark witness/import layer (`v22` provenance roots),
 including direct field/surface witness tuples, strict lineage/hash locking, and claim-safe
 non-promotional interpretation boundaries.
-Paper 23 adds a detector-first basin/split validation ladder (`P1`→`P1f`) on top of Paper-22
+
+**Paper 23** adds a detector-first basin/split validation ladder (`P1`→`P1f`) on top of Paper-22
 imports, including strict separation morphology gating, primitive-composition calibration,
 and topology visualization (`P1viz`) for auditable per-step interpretation.
-Paper 24 adds governed discovery campaigns plus system-properties/predictive/operator guides
+
+**Paper 24** adds governed discovery campaigns plus system-properties/predictive/operator guides
 (`24A`..`24H`) over the Paper-22/23 observer stack, with explicit branch discipline,
 reuse-first boundary testing, and explorer-facing discovery documentation.
-Paper 25 adds the first post-24 conceptual synthesis layer, interpreting identity as conserved
+
+**Paper 25** adds the first post-24 conceptual synthesis layer, interpreting identity as conserved
 continuation, collapse as commitment under ambiguity, and sparks through a broader
 Hessian/closure lens grounded in the established `24*` base, with companion docs for
 implementation discipline, claim-language control, authority precedence, evidence-class
 mapping, significance framing, and forward vocabulary/historical annotation discipline.
-Paper 26 adds the representation-adequacy and retrospective positioning layer for PDE-RC
+
+**Paper 26** adds the representation-adequacy and retrospective positioning layer for PDE-RC
 landscape geometry. Its current verdict is deliberately bounded: PDE-RC is useful as a
 validation and boundary-mapping substrate for asking which PyGRC-style RC semantics can be
 honestly realized as continuous fixed-substrate geometry, not as the primary semantic graph
@@ -129,12 +139,14 @@ substrate itself. The 26G/26H closure adds reusable PDE-native stable cell equiv
 them across fixed/adaptive/homeostatic envelopes. The result is important but bounded:
 PDE geometry can be engineered into stable functional structures, while spark/dt-drop
 absence under stable-cell envelopes is interpreted as robustness, not failure to spark.
-Paper 27 then reframes the whole repository as an observability and seed-construction
+
+**Paper 27** then reframes the whole repository as an observability and seed-construction
 method: theory -> substrate -> authored geometry/loading -> runtime envelope -> detector
 surfaces -> failure diagnosis -> source revision -> retained-negative validation ->
 claim-boundary audit. Use Paper 27 as the conceptual checkpoint, 27B as the human field
 manual, and 27C as the AI-agent operations companion.
-Paper 28 closes the next diagnostic layer: experience as flux-curvature alignment in
+
+**Paper 28** closes the next diagnostic layer: experience as flux-curvature alignment in
 PDE-RC. It establishes a bounded diagnostic ladder showing that authored functional
 geometry can be measured as actually used by the field only under geometry qualification,
 regional scoping, active-null controls, and stage-specific tensor provenance. The final
@@ -143,7 +155,8 @@ true Hessian direction, L2t selected-region readback-tensor shape, targeted L3a 
 correlation, and L4rb selected-region readback-term operator direction. It remains
 diagnostic-only and does not claim subjective experience, agency, semantic transfer,
 formal spark, formal collapse, semantic L2, broad L3, or broad induced-geometry L4.
-Paper 29 begins the next diagnostic layer: learning as geometric aftereffect in PDE-RC.
+
+**Paper 29** begins the next diagnostic layer: learning as geometric aftereffect in PDE-RC.
 It asks whether prior field engagement leaves measurable support, curvature, or operator
 aftereffects that change later response under the same perturbation, without adding an
 explicit memory module. Its `G0`..`G7` ladder treats learning as a taxonomy of state,
@@ -153,13 +166,15 @@ does not claim cognitive learning, semantic learning, agency, choice, collapse, 
 or a memory module. Paper 29D is the live run log for adaptive micro-panels, recording
 stimulus-shape probes, repeated-engagement schedules, active-null outcomes, and the
 decision rationale for each next run.
-Paper 30 extends the PDE-RC program into coherence ecology, landscape survivability,
+
+**Paper 30** extends the PDE-RC program into coherence ecology, landscape survivability,
 observation-driven classification, recurrent split/polarity ladders, and the v23
 scalar-pair feedback extension. Its current simulator boundary is explicit:
 `simulation-v22-cuda.py` is frozen for existing P24-P30 evidence, while
 `simulation-v23-cuda.py` is a v22-derived, backward-compatible fork for opt-in
 `scalar_pair_feedback_v1` tests only.
-Paper 31 then tests adaptive local support capacity as a substrate axis using
+
+**Paper 31** then tests adaptive local support capacity as a substrate axis using
 the `simulation-voxel-v1.py` ... `simulation-voxel-v8.py` finite-volume line.
 Its closure is bounded but important: adaptive support capacity plus declared
 topology/readback policy produced a replicated carrier-relation candidate in
